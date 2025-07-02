@@ -1,4 +1,5 @@
 import { mockCategories, bestSellerProducts, featuredProducts, hotProducts, flashSaleProducts } from "@/lib/products";
+import { Menu } from "lucide-react";
 
 export default function SidebarCategories() {
   const renderStars = (rating: string) => {
@@ -22,7 +23,10 @@ export default function SidebarCategories() {
   return (
     <div className="w-1/4 hidden lg:block">
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
-        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white">Categories</h3>
+        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white flex items-center">
+          <Menu className="w-5 h-5 mr-2" />
+          All Categories
+        </h3>
         <ul className="space-y-2">
           {mockCategories.map((category) => (
             <li key={category.id}>
