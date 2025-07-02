@@ -2,7 +2,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white">
       {/* Newsletter Section */}
-      <div className="bg-yellow-400 text-gray-900 py-2">
+      <div className="bg-yellow-400 text-gray-900 py-3">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
