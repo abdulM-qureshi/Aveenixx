@@ -6,9 +6,9 @@ export default function HeaderUtility() {
           <span className="flex items-center">
             <i className="fas fa-flag-usa mr-1"></i> US | English | $ USD
           </span>
-          <span className="hidden md:flex items-center">
-            <i className="fas fa-calendar mr-1"></i> Tuesday, July 1, 2025 | 22°C Sydney
-          </span>
+        </div>
+        <div className="hidden md:flex items-center text-gray-600 dark:text-gray-300">
+          <i className="fas fa-calendar mr-1"></i> Tuesday, July 1, 2025 | 22°C Sydney
         </div>
         <div className="flex space-x-4 text-gray-600 dark:text-gray-300">
           <a href="#" className="hover:text-orange-500 transition-colors">Sellers</a>
