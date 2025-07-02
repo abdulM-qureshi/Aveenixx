@@ -1,6 +1,6 @@
 export default function HeaderUtility() {
   return (
-    <div className="bg-gray-100 dark:bg-gray-800 text-sm py-2 px-4 border-b dark:border-gray-700">
+    <div className="bg-gray-100 dark:bg-gray-800 text-sm py-3 px-4 border-b dark:border-gray-700">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <div className="flex space-x-4 text-gray-600 dark:text-gray-300">
           <span className="flex items-center">
