@@ -1,5 +1,5 @@
 import { useTheme } from "../providers/ThemeProvider";
-import { Smartphone, Laptop, Gamepad2, Headphones, Camera, Tablet, Watch, Home, ShirtIcon as Shirt, Gift, Moon } from "lucide-react";
+import { Smartphone, Laptop, Gamepad2, Headphones, Camera, Tablet, Watch, Home, ShirtIcon as Shirt, Gift, Moon, Palette } from "lucide-react";
 
 export default function SubNavbar() {
   const { theme, setTheme } = useTheme();
@@ -42,6 +42,11 @@ export default function SubNavbar() {
           <Gift className="w-4 h-4 mr-1" /> Gifts
         </a>
         <div className="ml-auto flex space-x-4">
+          <button 
+            className="flex items-center hover:text-orange-500 transition-colors"
+          >
+            <Palette className="w-4 h-4 mr-1" /> Color
+          </button>
           <button 
             onClick={toggleDarkMode}
             className="flex items-center hover:text-orange-500 transition-colors"
