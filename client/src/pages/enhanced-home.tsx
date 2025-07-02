@@ -8,7 +8,7 @@ import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
 import CountdownTimer from "@/components/home/CountdownTimer";
 import CategoryHighlightTiles from "@/components/home/CategoryHighlightTiles";
 import PaymentTrustBadges from "@/components/home/PaymentTrustBadges";
-import TestimonialsCarousel from "@/components/home/TestimonialsCarousel";
+
 
 export default function EnhancedHome() {
   return (
@@ -44,9 +44,6 @@ export default function EnhancedHome() {
       
       {/* Trust & Payment Section */}
       <PaymentTrustBadges />
-      
-      {/* Customer Testimonials */}
-      <TestimonialsCarousel />
       
       {/* Footer */}
       <Footer />
