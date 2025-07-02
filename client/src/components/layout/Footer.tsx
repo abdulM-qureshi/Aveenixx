@@ -31,76 +31,76 @@ export default function Footer() {
       </div>
 
       {/* Main Footer Content */}
-      <div className="py-12">
+      <div className="py-8">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
             
             {/* Company */}
             <div>
-              <h3 className="text-lg font-semibold mb-6 text-gray-900 dark:text-white">Company</h3>
-              <ul className="space-y-3">
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>About Us</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Blogs</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Community</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Contact Us</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Help Center</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Track your Order</a></li>
+              <h3 className="text-base font-semibold mb-4 text-gray-900 dark:text-white">Company</h3>
+              <ul className="space-y-2">
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>About Us</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Blogs</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Community</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Contact Us</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Help Center</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Track your Order</a></li>
               </ul>
             </div>
 
             {/* Services Column 1 */}
             <div>
-              <h3 className="text-lg font-semibold mb-6 text-gray-900 dark:text-white">Services</h3>
-              <ul className="space-y-3">
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Business</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Digital</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Domains</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Hosting</a></li>
+              <h3 className="text-base font-semibold mb-4 text-gray-900 dark:text-white">Services</h3>
+              <ul className="space-y-2">
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Business</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Digital</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Domains</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Hosting</a></li>
               </ul>
             </div>
 
             {/* Services Column 2 */}
             <div>
-              <h3 className="text-lg font-semibold mb-6 text-gray-900 dark:text-white">Services</h3>
-              <ul className="space-y-3">
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>My Account</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Track your Order</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Customer Service</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Returns/Exchange</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>FAQs</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Product Support</a></li>
+              <h3 className="text-base font-semibold mb-4 text-gray-900 dark:text-white">Services</h3>
+              <ul className="space-y-2">
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>My Account</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Track your Order</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Customer Service</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Returns/Exchange</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>FAQs</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Product Support</a></li>
               </ul>
             </div>
 
             {/* Services Column 3 */}
             <div>
-              <h3 className="text-lg font-semibold mb-6 text-gray-900 dark:text-white">Services</h3>
-              <ul className="space-y-3">
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>My Account</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Track your Order</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Customer Service</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Returns/Exchange</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>FAQs</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Product Support</a></li>
+              <h3 className="text-base font-semibold mb-4 text-gray-900 dark:text-white">Services</h3>
+              <ul className="space-y-2">
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>My Account</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Track your Order</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Customer Service</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Returns/Exchange</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>FAQs</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Product Support</a></li>
               </ul>
             </div>
 
             {/* Customers */}
             <div>
-              <h3 className="text-lg font-semibold mb-6 text-gray-900 dark:text-white">Customers</h3>
-              <ul className="space-y-3">
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Affiliate Program</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Become a Seller</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Buyer Protection</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Cashback Program</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Returns Policy</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center"><span className="text-yellow-500 mr-2">»</span>Shipping Policy</a></li>
+              <h3 className="text-base font-semibold mb-4 text-gray-900 dark:text-white">Customers</h3>
+              <ul className="space-y-2">
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Affiliate Program</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Become a Seller</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Buyer Protection</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Cashback Program</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Returns Policy</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Shipping Policy</a></li>
               </ul>
             </div>
           </div>
 
           {/* Social Media & App Store */}
-          <div className="mt-12 pt-8 border-t border-gray-300 dark:border-gray-600">
+          <div className="mt-8 pt-6 border-t border-gray-300 dark:border-gray-600">
             <div className="flex flex-col md:flex-row justify-between items-center">
               
               {/* Social Media Icons */}
@@ -165,10 +165,10 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="bg-white dark:bg-gray-900 border-t border-gray-300 dark:border-gray-600 py-6">
+      <div className="bg-white dark:bg-gray-900 border-t border-gray-300 dark:border-gray-600 py-4">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center text-sm">
-            <div className="flex space-x-6 mb-4 md:mb-0">
+            <div className="flex space-x-6 mb-2 md:mb-0">
               <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Cookie Policy</a>
               <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Privacy Policy</a>
               <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Security Policy</a>
