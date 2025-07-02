@@ -5,24 +5,24 @@ export default function Footer() {
       <div className="bg-yellow-400 text-gray-900 py-2">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <div className="w-6 h-6 bg-red-500 rounded flex items-center justify-center mr-2">
+            <div className="flex items-center space-x-2">
+              <div className="w-6 h-6 bg-red-500 rounded flex items-center justify-center">
                 <span className="text-white font-bold text-xs">A</span>
               </div>
-              <span className="font-bold mr-4">AVEENIX</span>
-              <i className="fas fa-envelope mr-2 text-sm"></i>
+              <span className="font-bold text-sm">AVEENIX</span>
+              <i className="fas fa-envelope text-sm ml-4"></i>
               <span className="font-medium text-sm">Sign up to Newsletter</span>
-              <span className="ml-1 text-sm">...and receive</span>
-              <span className="mx-1 font-bold text-sm">$20 coupon</span>
+              <span className="text-sm">...and receive</span>
+              <span className="font-bold text-sm underline">$20 coupon</span>
               <span className="text-sm">for first shopping</span>
             </div>
             <div className="flex">
               <input
                 type="email"
                 placeholder="Enter your email address"
-                className="px-3 py-1.5 text-sm rounded-l border-none focus:outline-none focus:ring-2 focus:ring-yellow-600 w-48"
+                className="px-3 py-1.5 text-sm rounded-l border-none focus:outline-none focus:ring-2 focus:ring-yellow-600 w-52"
               />
-              <button className="bg-gray-800 text-white px-3 py-1.5 text-sm rounded-r hover:bg-gray-700 transition-colors font-medium">
+              <button className="bg-gray-800 text-white px-4 py-1.5 text-sm rounded-r hover:bg-gray-700 transition-colors font-medium">
                 Get My $20 Coupon
               </button>
             </div>
