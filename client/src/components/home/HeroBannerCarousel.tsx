@@ -54,7 +54,7 @@ export default function HeroBannerCarousel() {
 
   return (
     <div className="relative mb-8 rounded-xl overflow-hidden shadow-lg">
-      <div className="relative h-80 md:h-96 lg:h-[26rem]">
+      <div className="relative h-72 md:h-80 lg:h-[22rem]">
         {banners.map((banner, index) => (
           <div
             key={banner.id}
