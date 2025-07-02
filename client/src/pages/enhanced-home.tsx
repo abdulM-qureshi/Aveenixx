@@ -3,7 +3,6 @@ import StickyHeader from "@/components/home/StickyHeader";
 import Footer from "@/components/layout/Footer";
 import SidebarCategories from "@/components/home/SidebarCategories";
 import ProductGrid from "@/components/home/ProductGrid";
-import NewsletterBanner from "@/components/home/NewsletterBanner";
 import FloatingCart from "@/components/home/FloatingCart";
 import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
 import CountdownTimer from "@/components/home/CountdownTimer";
@@ -48,9 +47,6 @@ export default function EnhancedHome() {
       
       {/* Customer Testimonials */}
       <TestimonialsCarousel />
-      
-      {/* Newsletter Signup */}
-      <NewsletterBanner />
       
       {/* Footer */}
       <Footer />

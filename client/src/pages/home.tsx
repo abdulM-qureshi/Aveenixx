@@ -4,7 +4,6 @@ import SubNavbar from "@/components/layout/SubNavbar";
 import Footer from "@/components/layout/Footer";
 import SidebarCategories from "@/components/home/SidebarCategories";
 import ProductGrid from "@/components/home/ProductGrid";
-import NewsletterBanner from "@/components/home/NewsletterBanner";
 
 export default function Home() {
   return (
@@ -18,7 +17,6 @@ export default function Home() {
           <ProductGrid />
         </div>
       </div>
-      <NewsletterBanner />
       <Footer />
     </div>
   );
