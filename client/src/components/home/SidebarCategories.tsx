@@ -54,7 +54,7 @@ export default function SidebarCategories() {
 
       {/* Best Sellers */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4">
-        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white">Best Sellers</h3>
+        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 border-yellow-400 pb-2">Best Sellers</h3>
         <div className="space-y-3">
           {bestSellerProducts.map((product) => (
             <div key={product.id} className="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">
