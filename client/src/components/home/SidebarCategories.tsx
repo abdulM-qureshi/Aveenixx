@@ -1,4 +1,4 @@
-import { mockCategories, bestSellerProducts, featuredProducts } from "@/lib/products";
+import { mockCategories, bestSellerProducts, featuredProducts, hotProducts } from "@/lib/products";
 
 export default function SidebarCategories() {
   const renderStars = (rating: string) => {
@@ -98,6 +98,32 @@ export default function SidebarCategories() {
                   <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
                 </div>
                 <p className="text-sm font-bold text-green-600">${product.price}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Hot Products */}
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mt-6">
+        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 border-yellow-400 pb-2">Hot Products</h3>
+        <div className="space-y-3">
+          {hotProducts.map((product) => (
+            <div key={product.id} className="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">
+              <img 
+                src={product.imageUrl} 
+                alt={product.name} 
+                className="w-12 h-12 object-cover rounded" 
+              />
+              <div className="flex-1">
+                <h4 className="text-sm font-medium text-gray-900 dark:text-white">
+                  {product.name}
+                </h4>
+                <div className="flex items-center">
+                  {renderStars(product.rating || "0")}
+                  <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
+                </div>
+                <p className="text-sm font-bold text-red-600">${product.price}</p>
               </div>
             </div>
           ))}
