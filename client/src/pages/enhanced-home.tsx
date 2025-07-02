@@ -7,7 +7,7 @@ import FloatingCart from "@/components/home/FloatingCart";
 import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
 import CountdownTimer from "@/components/home/CountdownTimer";
 import CategoryHighlightTiles from "@/components/home/CategoryHighlightTiles";
-import PaymentTrustBadges from "@/components/home/PaymentTrustBadges";
+
 
 
 export default function EnhancedHome() {
@@ -41,9 +41,6 @@ export default function EnhancedHome() {
           </div>
         </div>
       </div>
-      
-      {/* Trust & Payment Section */}
-      <PaymentTrustBadges />
       
       {/* Footer */}
       <Footer />
