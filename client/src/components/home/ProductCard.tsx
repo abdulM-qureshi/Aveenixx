@@ -24,12 +24,12 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden group">
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group transform hover:-translate-y-1">
       <div className="relative">
         <img 
           src={product.imageUrl} 
           alt={product.name} 
-          className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" 
+          className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" 
         />
         {product.isOnSale && (
           <div className="absolute top-2 right-2">
