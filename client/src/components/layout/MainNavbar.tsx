@@ -4,9 +4,9 @@ export default function MainNavbar() {
   const [cartTotal] = useState("0.00");
 
   return (
-    <div className="bg-yellow-400 px-4 py-3 shadow-md">
+    <div className="bg-gray-100 dark:bg-gray-800 px-4 py-3 shadow-md">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <div className="text-2xl font-bold text-gray-900 flex items-center">
+        <div className="text-2xl font-bold text-gray-900 dark:text-white flex items-center">
           <span className="bg-red-500 text-white px-2 py-1 rounded mr-2">A</span>
           AVEENIX
         </div>
@@ -30,7 +30,7 @@ export default function MainNavbar() {
             </button>
           </div>
         </div>
-        <div className="flex space-x-6 items-center text-gray-900">
+        <div className="flex space-x-6 items-center text-gray-900 dark:text-white">
           <a href="#" className="hover:text-orange-500 transition-colors flex items-center">
             <i className="fas fa-balance-scale mr-1"></i>
             <span className="hidden lg:block">Compare</span>
