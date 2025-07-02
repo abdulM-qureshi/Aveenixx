@@ -11,20 +11,24 @@ export default function MainNavbar() {
           AVEENIX
         </div>
         <div className="flex flex-grow mx-4 max-w-2xl">
-          <input 
-            type="text" 
-            placeholder="Search for Products" 
-            className="w-full px-4 py-2 rounded-l border-none outline-none text-gray-900" 
-          />
-          <select className="bg-white px-4 py-2 border-l border-gray-300 text-gray-700 outline-none">
-            <option>All Categories</option>
-            <option>Electronics</option>
-            <option>Fashion</option>
-            <option>Home & Garden</option>
-          </select>
-          <button className="bg-white px-4 py-2 rounded-r hover:bg-gray-50 transition-colors">
-            <i className="fas fa-search text-gray-700"></i>
-          </button>
+          <div className="flex w-full bg-white rounded-full shadow-sm border border-gray-200 overflow-hidden">
+            <input 
+              type="text" 
+              placeholder="Search for Products" 
+              className="flex-grow px-4 py-3 border-none outline-none text-gray-900 bg-transparent" 
+            />
+            <select className="bg-transparent px-4 py-3 border-l border-gray-200 text-gray-700 outline-none cursor-pointer">
+              <option>All Categories</option>
+              <option>Electronics</option>
+              <option>Fashion</option>
+              <option>Home & Garden</option>
+              <option>Gaming</option>
+              <option>Cameras</option>
+            </select>
+            <button className="bg-yellow-400 px-6 py-3 hover:bg-yellow-500 transition-colors flex items-center justify-center">
+              <i className="fas fa-search text-gray-900"></i>
+            </button>
+          </div>
         </div>
         <div className="flex space-x-6 items-center text-gray-900">
           <a href="#" className="hover:text-orange-500 transition-colors flex items-center">
