@@ -1,0 +1,89 @@
+import { mockProducts, recentProducts } from "@/lib/products";
+import ProductCard from "./ProductCard";
+import HeroBanners from "./HeroBanners";
+
+export default function ProductGrid() {
+  const getIconForCategory = (category: string) => {
+    const icons: { [key: string]: string } = {
+      "Tablets": "fas fa-tablet-alt",
+      "Cameras": "fas fa-camera",
+      "Gaming": "fas fa-gamepad",
+      "TVs": "fas fa-tv",
+      "Monitors": "fas fa-desktop",
+      "Networking": "fas fa-router",
+    };
+    return icons[category] || "fas fa-box";
+  };
+
+  return (
+    <div className="flex-1">
+      <HeroBanners />
+
+      {/* Featured Products Section */}
+      <div className="mb-8">
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Featured Products</h2>
+          <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">View All →</a>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {mockProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </div>
+
+      {/* Recently Added Section */}
+      <div className="mb-8">
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Recently Added</h2>
+          <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">View All →</a>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          {recentProducts.map((product) => (
+            <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 text-center">
+              <div className="h-24 bg-gray-200 dark:bg-gray-700 rounded mb-2 flex items-center justify-center">
+                <i className={`${getIconForCategory(product.category)} text-2xl text-gray-400`}></i>
+              </div>
+              <h4 className="text-xs font-medium mb-1">{product.name}</h4>
+              <p className="text-sm font-bold text-orange-500">${product.price}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Recently Viewed Section */}
+      <div className="mb-8">
+        <h3 className="text-lg font-bold mb-4 text-gray-900 dark:text-white">Recently Viewed</h3>
+        <div className="flex space-x-3 overflow-x-auto pb-2">
+          <div className="flex-shrink-0 w-16 h-16 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+            <i className="fas fa-headphones text-xl text-gray-400"></i>
+          </div>
+          <div className="flex-shrink-0 w-16 h-16 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+            <i className="fas fa-laptop text-xl text-gray-400"></i>
+          </div>
+          <div className="flex-shrink-0 w-16 h-16 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+            <i className="fas fa-mouse text-xl text-gray-400"></i>
+          </div>
+        </div>
+      </div>
+
+      {/* Brand Logos */}
+      <div className="mb-8">
+        <h3 className="text-lg font-bold mb-4 text-gray-900 dark:text-white text-center">Popular Brands</h3>
+        <div className="flex justify-center items-center space-x-8 opacity-60 overflow-x-auto">
+          <span className="text-2xl font-bold whitespace-nowrap">Microsoft</span>
+          <span className="text-2xl font-bold whitespace-nowrap">Snapchat</span>
+          <span className="text-2xl font-bold whitespace-nowrap">Discord</span>
+          <span className="text-2xl font-bold whitespace-nowrap">Apple</span>
+          <span className="text-2xl font-bold whitespace-nowrap">Google</span>
+          <span className="text-2xl font-bold whitespace-nowrap">Netflix</span>
+          <span className="text-2xl font-bold whitespace-nowrap">Slack</span>
+          <span className="text-2xl font-bold whitespace-nowrap">Twitter</span>
+          <span className="text-2xl font-bold whitespace-nowrap">Meta</span>
+        </div>
+      </div>
+    </div>
+  );
+}

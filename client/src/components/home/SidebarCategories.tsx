@@ -1,0 +1,82 @@
+import { mockCategories, bestSellerProducts } from "@/lib/products";
+
+export default function SidebarCategories() {
+  const renderStars = (rating: string) => {
+    const ratingNum = parseFloat(rating);
+    const fullStars = Math.floor(ratingNum);
+    const hasHalfStar = ratingNum % 1 !== 0;
+    
+    return (
+      <div className="flex text-yellow-400 text-xs">
+        {[...Array(fullStars)].map((_, i) => (
+          <i key={i} className="fas fa-star"></i>
+        ))}
+        {hasHalfStar && <i className="fas fa-star-half-alt"></i>}
+        {[...Array(5 - Math.ceil(ratingNum))].map((_, i) => (
+          <i key={i + fullStars} className="far fa-star"></i>
+        ))}
+      </div>
+    );
+  };
+
+  return (
+    <div className="w-1/4 hidden lg:block">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
+        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white">Categories</h3>
+        <ul className="space-y-2">
+          {mockCategories.map((category) => (
+            <li key={category.id}>
+              <a 
+                href="#" 
+                className={`flex items-center text-gray-700 dark:text-gray-300 hover:text-orange-500 transition-colors py-1 ${
+                  category.isHot ? 'bg-red-100 dark:bg-red-900 px-2 rounded' : ''
+                }`}
+              >
+                <i className={`${category.icon} mr-2`}></i> 
+                {category.name}
+                {category.isHot && (
+                  <span className="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded">Hot</span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Best Sellers */}
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
+        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white">Best Sellers</h3>
+        <div className="space-y-3">
+          {bestSellerProducts.map((product) => (
+            <div key={product.id} className="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">
+              <img 
+                src={product.imageUrl} 
+                alt={product.name} 
+                className="w-12 h-12 object-cover rounded" 
+              />
+              <div className="flex-1">
+                <h4 className="text-sm font-medium text-gray-900 dark:text-white">
+                  {product.name}
+                </h4>
+                <div className="flex items-center">
+                  {renderStars(product.rating || "0")}
+                  <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
+                </div>
+                <p className="text-sm font-bold text-orange-500">${product.price}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Daily Deals */}
+      <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg shadow-md p-4 text-white">
+        <h3 className="font-bold text-lg mb-2">Daily Deals</h3>
+        <p className="text-sm mb-4">Save up to 50% on selected items</p>
+        <button className="bg-white text-gray-900 px-4 py-2 rounded font-medium hover:bg-gray-100 transition-colors">
+          View All Deals
+        </button>
+      </div>
+    </div>
+  );
+}
