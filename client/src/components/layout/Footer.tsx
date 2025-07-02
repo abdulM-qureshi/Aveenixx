@@ -37,7 +37,7 @@ export default function Footer() {
             
             {/* Company */}
             <div>
-              <h3 className="text-base font-semibold mb-4 text-gray-900 dark:text-white">Company</h3>
+              <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Company</h3>
               <ul className="space-y-2">
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>About Us</a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Blogs</a></li>
@@ -50,7 +50,7 @@ export default function Footer() {
 
             {/* Services Column 1 */}
             <div>
-              <h3 className="text-base font-semibold mb-4 text-gray-900 dark:text-white">Services</h3>
+              <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Services</h3>
               <ul className="space-y-2">
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Business</a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Digital</a></li>
@@ -61,7 +61,7 @@ export default function Footer() {
 
             {/* Services Column 2 */}
             <div>
-              <h3 className="text-base font-semibold mb-4 text-gray-900 dark:text-white">Services</h3>
+              <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Services</h3>
               <ul className="space-y-2">
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>My Account</a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Track your Order</a></li>
@@ -74,7 +74,7 @@ export default function Footer() {
 
             {/* Services Column 3 */}
             <div>
-              <h3 className="text-base font-semibold mb-4 text-gray-900 dark:text-white">Services</h3>
+              <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Services</h3>
               <ul className="space-y-2">
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>My Account</a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Track your Order</a></li>
@@ -87,7 +87,7 @@ export default function Footer() {
 
             {/* Customers */}
             <div>
-              <h3 className="text-base font-semibold mb-4 text-gray-900 dark:text-white">Customers</h3>
+              <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Customers</h3>
               <ul className="space-y-2">
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Affiliate Program</a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Become a Seller</a></li>
