@@ -43,8 +43,17 @@ export default function SidebarCategories() {
         </ul>
       </div>
 
+      {/* Daily Deals */}
+      <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg shadow-md p-4 text-white mb-6">
+        <h3 className="font-bold text-lg mb-2">Daily Deals</h3>
+        <p className="text-sm mb-4">Save up to 50% on selected items</p>
+        <button className="bg-white text-gray-900 px-4 py-2 rounded font-medium hover:bg-gray-100 transition-colors">
+          View All Deals
+        </button>
+      </div>
+
       {/* Best Sellers */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4">
         <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white">Best Sellers</h3>
         <div className="space-y-3">
           {bestSellerProducts.map((product) => (
@@ -67,15 +76,6 @@ export default function SidebarCategories() {
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Daily Deals */}
-      <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg shadow-md p-4 text-white">
-        <h3 className="font-bold text-lg mb-2">Daily Deals</h3>
-        <p className="text-sm mb-4">Save up to 50% on selected items</p>
-        <button className="bg-white text-gray-900 px-4 py-2 rounded font-medium hover:bg-gray-100 transition-colors">
-          View All Deals
-        </button>
       </div>
     </div>
   );
