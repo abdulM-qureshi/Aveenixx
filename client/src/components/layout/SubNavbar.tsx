@@ -1,5 +1,5 @@
 import { useTheme } from "../providers/ThemeProvider";
-import { Smartphone, Laptop, Gamepad2, Headphones, Camera, Tablet, Watch, Home, ShirtIcon as Shirt, Car, Gift, Moon, Wand2 } from "lucide-react";
+import { Smartphone, Laptop, Gamepad2, Headphones, Camera, Tablet, Watch, Home, ShirtIcon as Shirt, Gift, Moon } from "lucide-react";
 
 export default function SubNavbar() {
   const { theme, setTheme } = useTheme();
@@ -39,9 +39,6 @@ export default function SubNavbar() {
           <Shirt className="w-4 h-4 mr-1" /> Fashion
         </a>
         <a href="#" className="flex items-center hover:text-orange-500 transition-colors whitespace-nowrap">
-          <Car className="w-4 h-4 mr-1" /> Automotive
-        </a>
-        <a href="#" className="flex items-center hover:text-orange-500 transition-colors whitespace-nowrap">
           <Gift className="w-4 h-4 mr-1" /> Gifts
         </a>
         <div className="ml-auto flex space-x-4">
@@ -51,9 +48,6 @@ export default function SubNavbar() {
           >
             <Moon className="w-4 h-4 mr-1" /> Dark
           </button>
-          <a href="#" className="flex items-center hover:text-orange-500 transition-colors">
-            <Wand2 className="w-4 h-4 mr-1" /> Mixed Effects
-          </a>
         </div>
       </div>
     </div>
