@@ -2,27 +2,31 @@ export default function Footer() {
   return (
     <footer className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white">
       {/* Newsletter Section */}
-      <div className="bg-yellow-400 text-gray-900 py-4">
+      <div className="bg-yellow-400 text-gray-900 py-3">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-col md:flex-row items-center justify-between">
-            <div className="flex items-center mb-4 md:mb-0">
-              <div className="w-8 h-8 bg-red-500 rounded flex items-center justify-center mr-3">
-                <span className="text-white font-bold text-lg">A</span>
-              </div>
-              <span className="text-xl font-bold mr-8">AVEENIX</span>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-6">
               <div className="flex items-center">
-                <i className="fas fa-envelope mr-2"></i>
-                <span className="font-medium">Sign up to Newsletter</span>
-                <span className="ml-2">...and receive <strong>$20 coupon</strong> for first shopping</span>
+                <div className="w-7 h-7 bg-red-500 rounded flex items-center justify-center mr-2">
+                  <span className="text-white font-bold text-sm">A</span>
+                </div>
+                <span className="text-lg font-bold">AVEENIX</span>
+              </div>
+              <div className="flex items-center">
+                <i className="fas fa-envelope mr-2 text-sm"></i>
+                <span className="font-medium text-sm">Sign up to Newsletter</span>
+                <span className="ml-1 text-sm">...and receive</span>
+                <span className="mx-1 font-bold text-sm underline">$20 coupon</span>
+                <span className="text-sm">for first shopping</span>
               </div>
             </div>
             <div className="flex">
               <input
                 type="email"
                 placeholder="Enter your email address"
-                className="px-4 py-2 rounded-l border-none focus:outline-none focus:ring-2 focus:ring-yellow-600 w-64"
+                className="px-3 py-2 text-sm rounded-l border-none focus:outline-none focus:ring-2 focus:ring-yellow-600 w-56"
               />
-              <button className="bg-gray-800 text-white px-6 py-2 rounded-r hover:bg-gray-700 transition-colors font-medium">
+              <button className="bg-gray-800 text-white px-4 py-2 text-sm rounded-r hover:bg-gray-700 transition-colors font-medium">
                 Get My $20 Coupon
               </button>
             </div>
