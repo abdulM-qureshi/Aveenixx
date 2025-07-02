@@ -165,10 +165,10 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="bg-white dark:bg-gray-900 border-t border-gray-300 dark:border-gray-600 py-4">
+      <div className="bg-white dark:bg-gray-900 border-t border-gray-300 dark:border-gray-600 py-3">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center text-sm">
-            <div className="flex space-x-6 mb-2 md:mb-0">
+            <div className="flex space-x-6 mb-1 md:mb-0">
               <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Cookie Policy</a>
               <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Privacy Policy</a>
               <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Security Policy</a>
