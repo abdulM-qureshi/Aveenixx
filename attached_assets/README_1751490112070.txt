@@ -1,0 +1,39 @@
+# 🚀 Aveenix E-Commerce Platform – Full Project Brief (START HERE)
+
+## 🧠 OVERVIEW
+Aveenix is a unified, modular platform combining:
+- E-Commerce
+- Business Listings (Automotive, Property, Services, Jobs)
+- SaaS Tools (CRM, Invoicing, POS, etc.)
+- Affiliate Autoblogs
+- AI Assistant (Jarvis)
+
+This brief outlines the E-Commerce Front Page, which is the MAIN ENTRY POINT of the entire platform.
+
+---
+
+## 🎯 GOAL
+Build a modern, responsive, and visually rich **E-Commerce Homepage** using **React + Tailwind CSS**, matching the provided **design screenshots** exactly.
+
+This homepage:
+- Is the root page `/`
+- Serves as a gateway to other verticals (automotive, jobs, services, property)
+- Must reflect a real-world e-commerce UI like Flipkart or Amazon
+
+---
+
+## 📎 INCLUDED FILES
+- `client/src/pages/index.tsx` – Root homepage entry
+- `client/src/components/layout/` – Header, Footer, Navigation
+- `client/src/components/home/` – Sidebar, Product Grid, Newsletter
+- 📸 **IMPORTANT**: You must follow the uploaded **design screenshots** when rendering the layout (upload separately into Replit)
+
+---
+
+## ✅ CHECKLIST FOR REPLIT
+- [x] DO NOT use a default template
+- [x] START from the `index.tsx` provided
+- [x] USE Tailwind for all styling
+- [x] FOLLOW THE DESIGN IN THE IMAGE FILES
+- [x] Components must be modular
+- [x] Layout must be responsive and polished
