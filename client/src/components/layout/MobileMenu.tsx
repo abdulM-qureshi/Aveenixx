@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Moon, Palette, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag } from "lucide-react";
+import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag } from "lucide-react";
 import { useTheme } from "../providers/ThemeProvider";
 import { mockCategories } from "@/lib/products";
 
@@ -207,16 +207,20 @@ export default function MobileMenu() {
                 
                 {isExpanded('account') && (
                   <div className="space-y-2 ml-4">
-                    <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                      <User className="w-4 h-4 mr-3 text-gray-500" />
                       My Account
                     </a>
-                    <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                      <Store className="w-4 h-4 mr-3 text-gray-500" />
                       Sellers
                     </a>
-                    <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                      <MapPin className="w-4 h-4 mr-3 text-gray-500" />
                       Store Locator
                     </a>
-                    <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                      <Package className="w-4 h-4 mr-3 text-gray-500" />
                       Track Order
                     </a>
                   </div>
