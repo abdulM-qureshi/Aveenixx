@@ -73,10 +73,12 @@ export default function ColorPicker() {
                   }`}
                   title={`Switch to ${option.name} theme`}
                 >
-                  <Palette 
-                    className="w-8 h-8 group-hover:scale-110 transition-transform duration-200"
-                    style={{ color: option.color }}
-                  />
+                  <div 
+                    className="w-8 h-8 rounded-md border border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110 transition-transform duration-200 flex items-center justify-center"
+                    style={{ backgroundColor: option.color }}
+                  >
+                    <Palette className="w-5 h-5 text-white drop-shadow-sm" />
+                  </div>
                   <span className="text-xs text-gray-700 dark:text-gray-300 font-medium">{option.name}</span>
                 </button>
               ))}
@@ -99,10 +101,12 @@ export default function ColorPicker() {
                   }`}
                   title={`Switch to ${option.name} theme`}
                 >
-                  <Palette 
-                    className="w-6 h-6 group-hover:scale-110 transition-transform duration-200"
-                    style={{ color: option.color }}
-                  />
+                  <div 
+                    className="w-6 h-6 rounded-md border border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110 transition-transform duration-200 flex items-center justify-center"
+                    style={{ backgroundColor: option.color }}
+                  >
+                    <Palette className="w-3 h-3 text-white drop-shadow-sm" />
+                  </div>
                   <span className="text-xs text-gray-700 dark:text-gray-300">{option.name}</span>
                 </button>
               ))}
