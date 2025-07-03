@@ -227,25 +227,6 @@ export default function MobileMenu() {
                 )}
               </div>
 
-              {/* Quick Links */}
-              <div className="pt-4 border-t dark:border-gray-700">
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Quick Links</h3>
-                <div className="space-y-2">
-                  <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
-                    Daily Deals
-                  </a>
-                  <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
-                    Best Sellers
-                  </a>
-                  <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
-                    New Arrivals
-                  </a>
-                  <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
-                    Help & Support
-                  </a>
-                </div>
-              </div>
-
               {/* Legal & Policies */}
               <div className="pt-4 border-t dark:border-gray-700">
                 <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Legal & Policies</h3>
