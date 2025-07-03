@@ -8,7 +8,7 @@ export default function AdvertisingTiles() {
       subtitle2: "TABLETS",
       discount: "UP TO 60% OFF!",
       buttonText: "SHOP NOW",
-      icon: <Tablet className="w-16 h-16" />,
+      icon: <Tablet className="w-12 h-12" />,
       bgColor: "bg-gradient-to-r from-blue-400 to-purple-600",
       textColor: "text-white"
     },
@@ -18,7 +18,7 @@ export default function AdvertisingTiles() {
       subtitle2: "MONITORS",
       discount: "UP TO 55% OFF!",
       buttonText: "SHOP NOW",
-      icon: <Monitor className="w-16 h-16" />,
+      icon: <Monitor className="w-12 h-12" />,
       bgColor: "bg-gradient-to-r from-gray-600 to-gray-800",
       textColor: "text-white"
     },
@@ -28,7 +28,7 @@ export default function AdvertisingTiles() {
       subtitle2: "HEADPHONES",
       discount: "UP TO 45% OFF!",
       buttonText: "SHOP NOW",
-      icon: <Headphones className="w-16 h-16" />,
+      icon: <Headphones className="w-12 h-12" />,
       bgColor: "bg-gradient-to-r from-yellow-400 to-orange-500",
       textColor: "text-white"
     }
@@ -40,23 +40,21 @@ export default function AdvertisingTiles() {
         {tiles.map((tile, index) => (
           <div
             key={index}
-            className={`${tile.bgColor} ${tile.textColor} rounded-lg p-4 relative overflow-hidden group hover:shadow-lg transition-all duration-300 cursor-pointer`}
+            className={`${tile.bgColor} ${tile.textColor} rounded-lg p-4 relative overflow-hidden group hover:shadow-lg transition-all duration-300 cursor-pointer h-32`}
           >
-            <div className="flex flex-col h-full">
+            <div className="flex items-center justify-between h-full">
               <div className="flex-1">
                 <h3 className="text-sm font-bold mb-1">{tile.title}</h3>
-                <p className="text-lg font-bold">{tile.subtitle}</p>
-                <p className="text-lg font-bold mb-2">{tile.subtitle2}</p>
-                <p className="text-sm font-semibold text-orange-200 mb-3">{tile.discount}</p>
-              </div>
-              
-              <div className="flex items-center justify-between">
+                <p className="text-base font-bold">{tile.subtitle}</p>
+                <p className="text-base font-bold mb-2">{tile.subtitle2}</p>
+                <p className="text-xs font-semibold text-orange-200 mb-2">{tile.discount}</p>
                 <button className="text-xs font-semibold underline hover:no-underline transition-all">
                   {tile.buttonText} →
                 </button>
-                <div className="opacity-60 group-hover:opacity-80 transition-opacity">
-                  {tile.icon}
-                </div>
+              </div>
+              
+              <div className="opacity-60 group-hover:opacity-80 transition-opacity ml-4">
+                {tile.icon}
               </div>
             </div>
           </div>
