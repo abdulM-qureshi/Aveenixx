@@ -1,7 +1,24 @@
 import { mockCategories, bestSellerProducts, featuredProducts, hotProducts, flashSaleProducts } from "@/lib/products";
-import { Menu } from "lucide-react";
+import { Menu, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, HardHat, ShoppingBag } from "lucide-react";
 
 export default function SidebarCategories() {
+  // Map category names to Lucide icons
+  const getCategoryIcon = (categoryName: string) => {
+    const iconMap: { [key: string]: any } = {
+      "Athletic Shoes": Zap,
+      "Leather Shoes": Shirt,
+      "Boots": Mountain,
+      "Loafers": User,
+      "High Heels": Crown,
+      "Sneakers": Flame,
+      "Sandals": Waves,
+      "Backpacks": Briefcase,
+      "Belts": HardHat,
+      "Handbags": ShoppingBag,
+    };
+    return iconMap[categoryName] || ShoppingBag;
+  };
+
   const renderStars = (rating: string) => {
     const ratingNum = parseFloat(rating);
     const fullStars = Math.floor(ratingNum);
@@ -36,7 +53,10 @@ export default function SidebarCategories() {
                   category.isHot ? 'bg-red-100 dark:bg-red-900 px-2 rounded' : ''
                 }`}
               >
-                <i className={`${category.icon} mr-2`}></i> 
+                {(() => {
+                  const IconComponent = getCategoryIcon(category.name);
+                  return <IconComponent className="w-4 h-4 mr-2" />;
+                })()}
                 {category.name}
                 {category.isHot && (
                   <span className="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded">Hot</span>
