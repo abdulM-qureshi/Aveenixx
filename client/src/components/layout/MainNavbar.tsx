@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart, Scale } from "lucide-react";
 
 export default function MainNavbar() {
   const [cartTotal] = useState("0.00");
@@ -33,7 +33,7 @@ export default function MainNavbar() {
         </div>
         <div className="flex space-x-6 items-center text-gray-900 dark:text-white">
           <a href="#" className="hover:text-orange-500 transition-colors flex items-center font-normal">
-            <i className="fas fa-balance-scale mr-1"></i>
+            <Scale className="w-4 h-4 mr-1" />
             <span className="hidden lg:block" style={{ fontWeight: 'normal' }}>Compare</span>
           </a>
           <a href="#" className="hover:text-orange-500 transition-colors flex items-center">
