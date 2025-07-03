@@ -49,7 +49,7 @@ export default function ColorPicker() {
           />
         </div>
         <span className="text-sm font-medium hidden md:inline">Color</span>
-        <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {isOpen && (
