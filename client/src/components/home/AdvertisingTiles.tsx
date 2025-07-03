@@ -46,28 +46,27 @@ export default function AdvertisingTiles() {
 
   return (
     <div className="-mt-6">
-      {/* Mobile: Single Column Layout */}
-      <div className="block md:hidden space-y-3">
+      {/* Mobile: Horizontal Card Layout */}
+      <div className="block md:hidden space-y-2">
         {tiles.map((tile, index) => (
           <div
             key={index}
-            className={`${tile.bgColor} ${tile.textColor} rounded-lg p-4 relative overflow-hidden group hover:shadow-lg transition-all duration-300 cursor-pointer`}
+            className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden group hover:shadow-lg transition-all duration-300 cursor-pointer"
           >
-            <div className="flex items-center justify-between">
-              <div className="flex-1">
-                <div className="flex items-center space-x-2 mb-2">
-                  <div className="opacity-80">
-                    {tile.icon}
-                  </div>
-                  <h3 className="text-sm font-bold">{tile.title}</h3>
-                </div>
-                <p className="text-lg font-bold leading-tight">{tile.subtitle}</p>
-                <p className="text-lg font-bold mb-2 leading-tight">{tile.subtitle2}</p>
-                <p className="text-sm font-bold bg-white bg-opacity-20 inline-block px-2 py-1 rounded mb-2">{tile.discount}</p>
-                <div>
-                  <button className="text-sm font-semibold underline hover:no-underline transition-all">
-                    {tile.buttonText} →
-                  </button>
+            <div className="flex items-center h-20">
+              <div className="flex-1 p-3">
+                <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-1">{tile.title}</h3>
+                <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">{tile.subtitle}</p>
+                <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">{tile.subtitle2}</p>
+                <p className="text-xs font-bold text-red-600 dark:text-red-400 mb-1">{tile.discount}</p>
+                <button className="text-xs font-semibold text-yellow-600 hover:text-yellow-700 transition-colors">
+                  {tile.buttonText} →
+                </button>
+              </div>
+              
+              <div className={`${tile.bgColor} w-20 h-20 flex items-center justify-center ${tile.textColor}`}>
+                <div className="opacity-80">
+                  {tile.icon}
                 </div>
               </div>
             </div>
