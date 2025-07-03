@@ -59,8 +59,8 @@ export default function MobileMenu() {
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0">
               <div className="flex items-center">
-                <span className="bg-red-500 text-white px-2 py-1 rounded mr-2 font-bold">A</span>
-                <span className="text-xl font-bold text-gray-900 dark:text-white">AVEENIX</span>
+                <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 font-bold text-lg">A</span>
+                <span className="text-2xl font-bold text-gray-900 dark:text-white">AVEENIX</span>
               </div>
               <button
                 onClick={() => setIsOpen(false)}

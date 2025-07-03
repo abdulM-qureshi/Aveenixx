@@ -18,11 +18,11 @@ export default function Footer() {
           {/* Mobile Layout */}
           <div className="block md:hidden">
             <div className="flex items-center justify-center mb-2">
-              <div className="w-6 h-6 bg-red-500 rounded flex items-center justify-center">
-                <span className="text-white font-bold text-xs">A</span>
+              <div className="w-8 h-8 bg-red-500 rounded flex items-center justify-center">
+                <span className="text-white font-bold text-base">A</span>
               </div>
-              <span className="font-bold text-sm ml-2">AVEENIX</span>
-              <i className="fas fa-envelope text-sm ml-3"></i>
+              <span className="font-bold text-lg ml-2">AVEENIX</span>
+              <i className="fas fa-envelope text-base ml-3"></i>
             </div>
             <div className="text-center mb-3">
               <div className="text-sm">
@@ -47,15 +47,15 @@ export default function Footer() {
           {/* Desktop Layout */}
           <div className="hidden md:flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <div className="w-6 h-6 bg-red-500 rounded flex items-center justify-center">
-                <span className="text-white font-bold text-xs">A</span>
+              <div className="w-8 h-8 bg-red-500 rounded flex items-center justify-center">
+                <span className="text-white font-bold text-base">A</span>
               </div>
-              <span className="font-bold text-sm">AVEENIX</span>
-              <i className="fas fa-envelope text-sm ml-4"></i>
-              <span className="font-medium text-sm">Sign up to Newsletter</span>
-              <span className="text-sm">...and receive</span>
-              <span className="font-bold text-sm underline">$20 coupon</span>
-              <span className="text-sm">for first shopping</span>
+              <span className="font-bold text-lg">AVEENIX</span>
+              <i className="fas fa-envelope text-base ml-4"></i>
+              <span className="font-medium text-base">Sign up to Newsletter</span>
+              <span className="text-base">...and receive</span>
+              <span className="font-bold text-base underline">$20 coupon</span>
+              <span className="text-base">for first shopping</span>
             </div>
             <div className="flex">
               <input
