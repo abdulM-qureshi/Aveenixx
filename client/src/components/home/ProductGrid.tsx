@@ -93,6 +93,23 @@ export default function ProductGrid() {
         </div>
       </div>
 
+      {/* Brand Scroller */}
+      <div className="mb-8">
+        <div className="w-full overflow-hidden">
+          <div className="flex justify-center items-center space-x-8 py-6 overflow-x-auto scrollbar-hide">
+            <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Microsoft</span>
+            <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Snapchat</span>
+            <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Discord</span>
+            <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Apple</span>
+            <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Google</span>
+            <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Netflix</span>
+            <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Slack</span>
+            <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Twitter</span>
+            <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Meta</span>
+          </div>
+        </div>
+      </div>
+
       {/* Brand Logos */}
       <div className="mb-8">
         <h3 className="text-lg font-bold mb-4 text-gray-900 dark:text-white text-center">Popular Brands</h3>
