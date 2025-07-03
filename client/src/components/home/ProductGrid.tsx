@@ -15,10 +15,10 @@ export default function ProductGrid() {
   };
 
   return (
-    <div className="flex-1">
+    <div className="space-y-8">
       {/* Just For You Section */}
-      <div className="mb-6">
-        <div className="flex justify-between items-center mb-4">
+      <div>
+        <div className="flex justify-between items-center mb-6">
           <div className="relative">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white pb-2">Just For You</h2>
             <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
@@ -34,8 +34,8 @@ export default function ProductGrid() {
       </div>
 
       {/* Recently Added Section */}
-      <div className="mb-6">
-        <div className="flex justify-between items-center mb-4">
+      <div>
+        <div className="flex justify-between items-center mb-6">
           <div className="relative">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white pb-2">Recently Added</h2>
             <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
@@ -43,7 +43,7 @@ export default function ProductGrid() {
           <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">View All →</a>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-4">
           {recentProducts.map((product) => (
             <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 p-4 text-center group transform hover:-translate-y-1">
               <div className="h-24 rounded mb-2 overflow-hidden relative">
@@ -64,8 +64,8 @@ export default function ProductGrid() {
       </div>
 
       {/* Recently Viewed Section */}
-      <div className="mb-8">
-        <div className="flex justify-between items-center mb-4">
+      <div>
+        <div className="flex justify-between items-center mb-6">
           <div className="relative">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white pb-2">Recently Viewed</h2>
             <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
@@ -73,7 +73,7 @@ export default function ProductGrid() {
           <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">View All →</a>
         </div>
         
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-4">
           {recentlyViewedProducts.map((product) => (
             <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 p-4 text-center group transform hover:-translate-y-1">
               <div className="h-24 rounded mb-2 overflow-hidden relative">

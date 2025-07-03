@@ -35,7 +35,7 @@ export default function TrustBadges() {
   ];
 
   return (
-    <div className="bg-gray-50 dark:bg-gray-800 py-6 mb-6 rounded-lg">
+    <div className="bg-gray-50 dark:bg-gray-800 py-6 rounded-lg">
       <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
         {badges.map((badge, index) => (
           <div key={index} className="flex items-center space-x-3 text-center">

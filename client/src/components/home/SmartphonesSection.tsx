@@ -90,7 +90,7 @@ export default function SmartphonesSection() {
   };
 
   return (
-    <div className="mb-8">
+    <div>
       {/* Section Header with Yellow Underline */}
       <div className="flex justify-between items-center mb-6">
         <div className="relative">

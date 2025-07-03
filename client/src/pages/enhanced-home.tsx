@@ -25,14 +25,14 @@ export default function EnhancedHome() {
       <StickyHeader />
       
       {/* Main Content */}
-      <div className="mx-auto px-4 py-4" style={{ maxWidth: '1500px' }}>
-        <div className="flex gap-4">
+      <div className="mx-auto px-4 py-6" style={{ maxWidth: '1500px' }}>
+        <div className="flex gap-6">
           <SidebarCategories />
-          <div className="flex-1">
+          <div className="flex-1 space-y-8">
             {/* Enhanced Hero Section */}
             <HeroBannerCarousel />
             
-            {/* Advertising Tiles - Right after hero banner */}
+            {/* Advertising Tiles */}
             <AdvertisingTiles />
             
             {/* Trust Badges */}
@@ -47,7 +47,7 @@ export default function EnhancedHome() {
             {/* Smartphones Section */}
             <SmartphonesSection />
             
-            {/* Product Grid with enhanced hover effects */}
+            {/* Product Grid */}
             <ProductGrid />
           </div>
         </div>
