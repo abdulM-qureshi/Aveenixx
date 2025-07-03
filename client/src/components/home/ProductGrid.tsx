@@ -56,7 +56,7 @@ export default function ProductGrid() {
                   className="w-full h-full object-cover rounded group-hover:scale-110 transition-transform duration-500" 
                 />
                 <button className="absolute top-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700">
-                  <i className="fas fa-heart text-xs text-gray-600 dark:text-gray-300"></i>
+                  <i className="fas fa-heart text-xs text-red-500"></i>
                 </button>
               </div>
               <h4 className="text-xs font-medium mb-1">{product.name}</h4>
@@ -86,7 +86,7 @@ export default function ProductGrid() {
                   className="w-full h-full object-cover rounded group-hover:scale-110 transition-transform duration-500" 
                 />
                 <button className="absolute top-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700">
-                  <i className="fas fa-heart text-xs text-gray-600 dark:text-gray-300"></i>
+                  <i className="fas fa-heart text-xs text-red-500"></i>
                 </button>
               </div>
               <h4 className="text-xs font-medium mb-1">{product.name}</h4>

@@ -47,7 +47,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
         )}
         <button className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700">
-          <i className="fas fa-heart text-gray-600 dark:text-gray-300"></i>
+          <i className="fas fa-heart text-red-500"></i>
         </button>
       </div>
       <div className="p-3">
