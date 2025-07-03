@@ -3,7 +3,7 @@ export default function Footer() {
     <footer className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white">
       {/* Newsletter Section */}
       <div className="bg-yellow-400 text-gray-900 py-3">
-        <div className="max-w-7xl mx-auto px-4">
+        <div className="mx-auto px-4" style={{ maxWidth: '1500px' }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <div className="w-6 h-6 bg-red-500 rounded flex items-center justify-center">
@@ -32,7 +32,7 @@ export default function Footer() {
 
       {/* Main Footer Content */}
       <div className="py-8">
-        <div className="max-w-7xl mx-auto px-4">
+        <div className="mx-auto px-4" style={{ maxWidth: '1500px' }}>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
             
             {/* Company */}
@@ -166,7 +166,7 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="bg-white dark:bg-gray-900 border-t border-gray-300 dark:border-gray-600 py-3">
-        <div className="max-w-7xl mx-auto px-4">
+        <div className="mx-auto px-4" style={{ maxWidth: '1500px' }}>
           <div className="flex flex-col md:flex-row justify-between items-center text-sm">
             <div className="flex space-x-6 mb-1 md:mb-0">
               <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Cookie Policy</a>
