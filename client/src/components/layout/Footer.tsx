@@ -293,14 +293,14 @@ export default function Footer() {
 
               {/* App Store Badges */}
               <div className="flex space-x-2.5">
-                <a href="#" className="bg-black text-white px-3 py-1.5 rounded-lg flex items-center space-x-1.5 hover:bg-gray-800 transition-colors">
+                <a href="#" className="bg-black text-white px-3 py-1.5 rounded-lg flex items-center space-x-1.5 border border-gray-600 dark:border-gray-500 hover:bg-gray-800 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-300 transition-all duration-200">
                   <i className="fab fa-apple text-lg"></i>
                   <div className="text-left">
                     <div className="text-xs">Download on the</div>
                     <div className="text-xs font-semibold">App Store</div>
                   </div>
                 </a>
-                <a href="#" className="bg-black text-white px-3 py-1.5 rounded-lg flex items-center space-x-1.5 hover:bg-gray-800 transition-colors">
+                <a href="#" className="bg-black text-white px-3 py-1.5 rounded-lg flex items-center space-x-1.5 border border-gray-600 dark:border-gray-500 hover:bg-gray-800 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-300 transition-all duration-200">
                   <i className="fab fa-google-play text-lg"></i>
                   <div className="text-left">
                     <div className="text-xs">Get it on</div>
