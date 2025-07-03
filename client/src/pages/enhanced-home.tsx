@@ -21,8 +21,10 @@ export default function EnhancedHome() {
       <FloatingCart />
       
       {/* Header Section */}
-      <HeaderUtility />
-      <StickyHeader />
+      <div className="sticky top-0 z-50">
+        <HeaderUtility />
+        <StickyHeader />
+      </div>
       
       {/* Main Content */}
       <div className="mx-auto px-2 md:px-4 py-3 md:py-5" style={{ maxWidth: '1500px' }}>
