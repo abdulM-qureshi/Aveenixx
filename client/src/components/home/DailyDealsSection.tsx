@@ -89,7 +89,7 @@ export default function DailyDealsSection() {
   };
 
   return (
-    <div>
+    <div className="mt-3">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="relative">
