@@ -127,20 +127,6 @@ export default function DailyDealsSection() {
               <i className="fas fa-heart text-red-500"></i>
             </button>
             
-            {/* Quick View and Compare Icons - Only for Gaming Headset Pro RGB */}
-            {product.id === 1 && (
-              <div className="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                <div className="flex gap-2 justify-center">
-                  <button className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                    <Eye className="w-4 h-4 text-gray-600 dark:text-gray-300" />
-                  </button>
-                  <button className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                    <Scale className="w-4 h-4 text-gray-600 dark:text-gray-300" />
-                  </button>
-                </div>
-              </div>
-            )}
-            
             {/* Product Image */}
             <div className="relative overflow-hidden">
               <img 
@@ -148,6 +134,20 @@ export default function DailyDealsSection() {
                 alt={product.name} 
                 className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" 
               />
+              
+              {/* Quick View and Compare Icons - Only for Gaming Headset Pro RGB */}
+              {product.id === 1 && (
+                <div className="absolute top-1/2 right-3 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                  <div className="flex flex-col gap-2">
+                    <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Quick View">
+                      <Eye className="w-3.5 h-3.5 text-gray-600 dark:text-gray-300" />
+                    </button>
+                    <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Compare">
+                      <Scale className="w-3.5 h-3.5 text-gray-600 dark:text-gray-300" />
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
             
             {/* Product Details */}
