@@ -47,6 +47,18 @@ export default function SmartphonesSection() {
       discount: "-15%",
       brand: "Xiaomi",
       storage: "512GB"
+    },
+    {
+      id: 5,
+      name: "Google Pixel 7 Pro 128GB",
+      image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=300&h=300&fit=crop&crop=center",
+      originalPrice: "$899.99",
+      salePrice: "$749.00",
+      rating: 4.7,
+      reviews: 298,
+      discount: "-17%",
+      brand: "Google",
+      storage: "128GB"
     }
   ];
 
@@ -105,7 +117,7 @@ export default function SmartphonesSection() {
       </div>
 
       {/* Products Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         {smartphones.map((product) => (
           <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-1">
             {/* Discount Badge */}
