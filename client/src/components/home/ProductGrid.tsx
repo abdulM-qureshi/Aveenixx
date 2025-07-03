@@ -19,10 +19,13 @@ export default function ProductGrid() {
     <div className="flex-1">
       <HeroBanners />
 
-      {/* Featured Products Section */}
+      {/* Just For You Section */}
       <div className="mb-6">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Featured Products</h2>
+          <div className="relative">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white pb-2">Just For You</h2>
+            <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
+          </div>
           <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">View All →</a>
         </div>
 
