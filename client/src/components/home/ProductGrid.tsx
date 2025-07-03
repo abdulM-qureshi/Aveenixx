@@ -20,8 +20,8 @@ export default function ProductGrid() {
       <HeroBanners />
 
       {/* Featured Products Section */}
-      <div className="mb-8">
-        <div className="flex justify-between items-center mb-6">
+      <div className="mb-6">
+        <div className="flex justify-between items-center mb-4">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Featured Products</h2>
           <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">View All →</a>
         </div>
@@ -34,8 +34,8 @@ export default function ProductGrid() {
       </div>
 
       {/* Recently Added Section */}
-      <div className="mb-8">
-        <div className="flex justify-between items-center mb-6">
+      <div className="mb-6">
+        <div className="flex justify-between items-center mb-4">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Recently Added</h2>
           <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">View All →</a>
         </div>

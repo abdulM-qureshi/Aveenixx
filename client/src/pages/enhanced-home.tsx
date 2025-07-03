@@ -21,7 +21,7 @@ export default function EnhancedHome() {
       <StickyHeader />
       
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 py-6">
+      <div className="max-w-7xl mx-auto px-4 py-4">
         <div className="flex gap-6">
           <SidebarCategories />
           <div className="flex-1">
@@ -32,7 +32,7 @@ export default function EnhancedHome() {
             <CategoryHighlightTiles />
             
             {/* Countdown Timer */}
-            <div className="mb-8">
+            <div className="mb-6">
               <CountdownTimer />
             </div>
             

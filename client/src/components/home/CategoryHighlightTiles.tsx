@@ -4,8 +4,8 @@ export default function CategoryHighlightTiles() {
   const featuredCategories = mockCategories.slice(0, 6);
 
   return (
-    <div className="mb-8">
-      <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">Shop by Category</h2>
+    <div className="mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">Shop by Category</h2>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         {featuredCategories.map((category) => (
           <div 
