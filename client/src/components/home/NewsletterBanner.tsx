@@ -51,7 +51,7 @@ export default function NewsletterBanner() {
             placeholder="Enter your email address" 
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="flex-1 px-5 py-4 rounded-l-lg border-none outline-none text-gray-900 shadow-lg focus:ring-2 focus:ring-orange-500 text-base" 
+            className="flex-1 px-5 py-4 rounded-l-lg border-none outline-none bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 shadow-lg focus:ring-2 focus:ring-orange-500 text-base" 
             required
           />
           <button 
