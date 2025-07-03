@@ -38,7 +38,7 @@ export default function ColorPicker() {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center space-x-2 px-3 py-2 hover:text-white transition-colors"
+        className="flex items-center hover:text-white transition-colors px-2 py-1"
         title="Change color theme"
       >
         <Palette className="w-4 h-4 mr-1" />
