@@ -1,0 +1,198 @@
+import { useState } from "react";
+import { X, Menu, ChevronDown, ChevronRight, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag } from "lucide-react";
+import { mockCategories } from "@/lib/products";
+
+export default function MobileMenu() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [expandedSections, setExpandedSections] = useState<string[]>([]);
+
+  const toggleSection = (section: string) => {
+    setExpandedSections(prev => 
+      prev.includes(section) 
+        ? prev.filter(s => s !== section)
+        : [...prev, section]
+    );
+  };
+
+  const isExpanded = (section: string) => expandedSections.includes(section);
+
+  // Map category names to Lucide icons
+  const getCategoryIcon = (categoryName: string) => {
+    const iconMap: { [key: string]: any } = {
+      "Athletic Shoes": Zap,
+      "Leather Shoes": Shirt,
+      "Boots": Mountain,
+      "Loafers": User,
+      "High Heels": Crown,
+      "Sneakers": Flame,
+      "Sandals": Waves,
+      "Backpacks": Briefcase,
+      "Belts": Circle,
+      "Handbags": ShoppingBag,
+    };
+    return iconMap[categoryName] || ShoppingBag;
+  };
+
+  return (
+    <>
+      {/* Hamburger Menu Button */}
+      <button
+        onClick={() => setIsOpen(true)}
+        className="lg:hidden p-2 text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md"
+      >
+        <Menu className="w-6 h-6" />
+      </button>
+
+      {/* Mobile Menu Overlay */}
+      {isOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          {/* Backdrop */}
+          <div 
+            className="fixed inset-0 bg-black bg-opacity-50"
+            onClick={() => setIsOpen(false)}
+          />
+          
+          {/* Menu Panel */}
+          <div className="fixed left-0 top-0 h-full w-80 bg-white dark:bg-gray-800 shadow-xl overflow-y-auto">
+            {/* Header */}
+            <div className="flex items-center justify-between p-4 border-b dark:border-gray-700">
+              <div className="flex items-center">
+                <span className="bg-red-500 text-white px-2 py-1 rounded mr-2 font-bold">A</span>
+                <span className="text-xl font-bold text-gray-900 dark:text-white">AVEENIX</span>
+              </div>
+              <button
+                onClick={() => setIsOpen(false)}
+                className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Menu Content */}
+            <div className="p-4 space-y-6">
+              {/* Categories Section */}
+              <div>
+                <button
+                  onClick={() => toggleSection('categories')}
+                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3"
+                >
+                  <span>Categories</span>
+                  {isExpanded('categories') ? (
+                    <ChevronDown className="w-5 h-5" />
+                  ) : (
+                    <ChevronRight className="w-5 h-5" />
+                  )}
+                </button>
+                
+                {isExpanded('categories') && (
+                  <div className="space-y-2 ml-4">
+                    {mockCategories.map((category) => (
+                      <a
+                        key={category.id}
+                        href="#"
+                        className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2"
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {(() => {
+                          const IconComponent = getCategoryIcon(category.name);
+                          return <IconComponent className="w-4 h-4 mr-3" />;
+                        })()}
+                        <span>{category.name}</span>
+                        {category.isHot && (
+                          <span className="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded">Hot</span>
+                        )}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Settings Section */}
+              <div>
+                <button
+                  onClick={() => toggleSection('settings')}
+                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3"
+                >
+                  <span>Settings</span>
+                  {isExpanded('settings') ? (
+                    <ChevronDown className="w-5 h-5" />
+                  ) : (
+                    <ChevronRight className="w-5 h-5" />
+                  )}
+                </button>
+                
+                {isExpanded('settings') && (
+                  <div className="space-y-2 ml-4">
+                    <div className="flex items-center justify-between py-2">
+                      <span className="text-gray-600 dark:text-gray-300">Country</span>
+                      <span className="text-sm text-gray-500">US</span>
+                    </div>
+                    <div className="flex items-center justify-between py-2">
+                      <span className="text-gray-600 dark:text-gray-300">Language</span>
+                      <span className="text-sm text-gray-500">English</span>
+                    </div>
+                    <div className="flex items-center justify-between py-2">
+                      <span className="text-gray-600 dark:text-gray-300">Currency</span>
+                      <span className="text-sm text-gray-500">USD</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Account Section */}
+              <div>
+                <button
+                  onClick={() => toggleSection('account')}
+                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3"
+                >
+                  <span>Account</span>
+                  {isExpanded('account') ? (
+                    <ChevronDown className="w-5 h-5" />
+                  ) : (
+                    <ChevronRight className="w-5 h-5" />
+                  )}
+                </button>
+                
+                {isExpanded('account') && (
+                  <div className="space-y-2 ml-4">
+                    <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                      My Account
+                    </a>
+                    <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                      Sellers
+                    </a>
+                    <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                      Store Locator
+                    </a>
+                    <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                      Track Order
+                    </a>
+                  </div>
+                )}
+              </div>
+
+              {/* Quick Links */}
+              <div className="pt-4 border-t dark:border-gray-700">
+                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Quick Links</h3>
+                <div className="space-y-2">
+                  <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    Daily Deals
+                  </a>
+                  <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    Best Sellers
+                  </a>
+                  <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    New Arrivals
+                  </a>
+                  <a href="#" className="block text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    Help & Support
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

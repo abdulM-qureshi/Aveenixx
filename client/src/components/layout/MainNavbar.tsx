@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ShoppingCart, Scale } from "lucide-react";
+import MobileMenu from "./MobileMenu";
 
 export default function MainNavbar() {
   const [cartTotal] = useState("0.00");
@@ -7,9 +8,12 @@ export default function MainNavbar() {
   return (
     <div className="bg-gray-100 dark:bg-gray-800 px-4 py-4 shadow-md">
       <div className="mx-auto flex justify-between items-center" style={{ maxWidth: '1500px' }}>
-        <div className="text-2xl font-bold text-gray-900 dark:text-white flex items-center">
-          <span className="bg-red-500 text-white px-2 py-1 rounded mr-2">A</span>
-          AVEENIX
+        <div className="flex items-center">
+          <MobileMenu />
+          <div className="text-xl lg:text-2xl font-bold text-gray-900 dark:text-white flex items-center ml-2 lg:ml-0">
+            <span className="bg-red-500 text-white px-2 py-1 rounded mr-2">A</span>
+            AVEENIX
+          </div>
         </div>
         <div className="flex flex-grow mx-4 max-w-2xl">
           <div className="flex w-full bg-white rounded-full shadow-sm border-2 border-gray-300 overflow-hidden">
