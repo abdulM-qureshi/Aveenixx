@@ -1,4 +1,15 @@
+import { useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+
 export default function Footer() {
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
+
+  const toggleSection = (section: string) => {
+    setOpenSections(prev => ({
+      ...prev,
+      [section]: !prev[section]
+    }));
+  };
   return (
     <footer className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white">
       {/* Newsletter Section */}
@@ -63,7 +74,99 @@ export default function Footer() {
       {/* Main Footer Content */}
       <div className="py-8">
         <div className="mx-auto px-4" style={{ maxWidth: '1500px' }}>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          {/* Mobile Accordion Layout */}
+          <div className="block md:hidden space-y-1">
+            {/* Company Accordion */}
+            <div className="border-b border-gray-200 dark:border-gray-700">
+              <button
+                onClick={() => toggleSection('company')}
+                className="w-full flex items-center justify-between bg-yellow-400 text-gray-900 p-4 text-left font-bold"
+              >
+                <span>Company</span>
+                {openSections.company ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+              </button>
+              {openSections.company && (
+                <div className="bg-gray-50 dark:bg-gray-700 p-4">
+                  <ul className="space-y-3">
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>About Us</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Blogs</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Community</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Contact Us</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Help Center</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Track your Order</a></li>
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            {/* Services Accordion */}
+            <div className="border-b border-gray-200 dark:border-gray-700">
+              <button
+                onClick={() => toggleSection('services')}
+                className="w-full flex items-center justify-between bg-yellow-400 text-gray-900 p-4 text-left font-bold"
+              >
+                <span>Services</span>
+                {openSections.services ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+              </button>
+              {openSections.services && (
+                <div className="bg-gray-50 dark:bg-gray-700 p-4">
+                  <ul className="space-y-3">
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Business</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Digital</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Domains</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Hosting</a></li>
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            {/* Customers Accordion */}
+            <div className="border-b border-gray-200 dark:border-gray-700">
+              <button
+                onClick={() => toggleSection('customers')}
+                className="w-full flex items-center justify-between bg-yellow-400 text-gray-900 p-4 text-left font-bold"
+              >
+                <span>Customers</span>
+                {openSections.customers ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+              </button>
+              {openSections.customers && (
+                <div className="bg-gray-50 dark:bg-gray-700 p-4">
+                  <ul className="space-y-3">
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>My Account</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Track your Order</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Customer Service</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Returns/Exchange</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>FAQs</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Product Support</a></li>
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            {/* Support Accordion */}
+            <div className="border-b border-gray-200 dark:border-gray-700">
+              <button
+                onClick={() => toggleSection('support')}
+                className="w-full flex items-center justify-between bg-yellow-400 text-gray-900 p-4 text-left font-bold"
+              >
+                <span>Support</span>
+                {openSections.support ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+              </button>
+              {openSections.support && (
+                <div className="bg-gray-50 dark:bg-gray-700 p-4">
+                  <ul className="space-y-3">
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Help Center</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Contact Support</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Live Chat</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Email Support</a></li>
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Desktop Grid Layout */}
+          <div className="hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
             
             {/* Company */}
             <div>
