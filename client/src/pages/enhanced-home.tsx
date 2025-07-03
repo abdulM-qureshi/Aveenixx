@@ -7,6 +7,7 @@ import FloatingCart from "@/components/home/FloatingCart";
 import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
 import CountdownTimer from "@/components/home/CountdownTimer";
 import CategoryHighlightTiles from "@/components/home/CategoryHighlightTiles";
+import AdvertisingTiles from "@/components/home/AdvertisingTiles";
 
 
 
@@ -27,7 +28,17 @@ export default function EnhancedHome() {
           <div className="flex-1">
             {/* Enhanced Hero Section */}
             <HeroBannerCarousel />
-            
+          </div>
+        </div>
+        
+        {/* Advertising Tiles - Full Width Below Hero */}
+        <AdvertisingTiles />
+        
+        <div className="flex gap-6">
+          <div className="w-64 flex-shrink-0">
+            {/* Empty space to align with sidebar */}
+          </div>
+          <div className="flex-1">
             {/* Category Tiles */}
             <CategoryHighlightTiles />
             
