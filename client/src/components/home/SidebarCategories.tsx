@@ -1,5 +1,5 @@
 import { mockCategories, bestSellerProducts, featuredProducts, hotProducts, flashSaleProducts } from "@/lib/products";
-import { Menu, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, HardHat, ShoppingBag } from "lucide-react";
+import { Menu, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag } from "lucide-react";
 
 export default function SidebarCategories() {
   // Map category names to Lucide icons
@@ -13,7 +13,7 @@ export default function SidebarCategories() {
       "Sneakers": Flame,
       "Sandals": Waves,
       "Backpacks": Briefcase,
-      "Belts": HardHat,
+      "Belts": Circle,
       "Handbags": ShoppingBag,
     };
     return iconMap[categoryName] || ShoppingBag;
@@ -45,7 +45,7 @@ export default function SidebarCategories() {
           All Categories
         </h3>
         <ul className="space-y-1.5">
-          {mockCategories.slice(0, 8).map((category) => (
+          {mockCategories.slice(0, 9).map((category) => (
             <li key={category.id}>
               <a 
                 href="#" 
