@@ -40,6 +40,43 @@
   --aveenix-dark: hsl(220, 13%, 18%);
 }
 
+/* Color Theme Variations */
+.theme-yellow {
+  --primary-color: hsl(45, 93%, 47%);
+  --primary-color-dark: hsl(45, 93%, 40%);
+  --primary-bg: hsl(45, 93%, 85%);
+}
+
+.theme-blue {
+  --primary-color: hsl(207, 90%, 54%);
+  --primary-color-dark: hsl(207, 90%, 47%);
+  --primary-bg: hsl(207, 90%, 85%);
+}
+
+.theme-green {
+  --primary-color: hsl(142, 71%, 45%);
+  --primary-color-dark: hsl(142, 71%, 38%);
+  --primary-bg: hsl(142, 71%, 85%);
+}
+
+.theme-purple {
+  --primary-color: hsl(262, 83%, 58%);
+  --primary-color-dark: hsl(262, 83%, 51%);
+  --primary-bg: hsl(262, 83%, 85%);
+}
+
+.theme-red {
+  --primary-color: hsl(0, 84%, 60%);
+  --primary-color-dark: hsl(0, 84%, 53%);
+  --primary-bg: hsl(0, 84%, 85%);
+}
+
+.theme-orange {
+  --primary-color: hsl(21, 90%, 48%);
+  --primary-color-dark: hsl(21, 90%, 41%);
+  --primary-bg: hsl(21, 90%, 85%);
+}
+
 .dark {
   --background: hsl(220, 13%, 18%);
   --foreground: hsl(0, 0%, 98%);

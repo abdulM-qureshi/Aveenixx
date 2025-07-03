@@ -1,10 +1,13 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 type Theme = "dark" | "light";
+type ColorTheme = "yellow" | "blue" | "green" | "purple" | "red" | "orange";
 
 type ThemeProviderContextType = {
   theme: Theme;
   setTheme: (theme: Theme) => void;
+  colorTheme: ColorTheme;
+  setColorTheme: (colorTheme: ColorTheme) => void;
 };
 
 const ThemeProviderContext = createContext<ThemeProviderContextType | undefined>(undefined);
@@ -20,6 +23,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       return systemPreference;
     }
     return "light";
+  });
+
+  const [colorTheme, setColorTheme] = useState<ColorTheme>(() => {
+    if (typeof window !== "undefined") {
+      const stored = localStorage.getItem("colorTheme") as ColorTheme;
+      if (stored) return stored;
+    }
+    return "yellow";
   });
 
   useEffect(() => {
@@ -44,6 +55,19 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.classList.remove("no-transition");
     }, 50);
   }, [theme]);
+
+  // Handle color theme changes
+  useEffect(() => {
+    const root = window.document.documentElement;
+    
+    // Remove existing color theme classes
+    root.classList.remove("theme-yellow", "theme-blue", "theme-green", "theme-purple", "theme-red", "theme-orange");
+    
+    // Add new color theme class
+    root.classList.add(`theme-${colorTheme}`);
+    
+    localStorage.setItem("colorTheme", colorTheme);
+  }, [colorTheme]);
 
   // Listen for system theme changes and keyboard shortcuts
   useEffect(() => {
@@ -75,6 +99,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const value = {
     theme,
     setTheme,
+    colorTheme,
+    setColorTheme,
   };
 
   return (

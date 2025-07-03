@@ -16,7 +16,7 @@ export default function MainNavbar() {
           </div>
         </div>
         <div className="hidden md:flex flex-grow mx-4 max-w-2xl">
-          <div className="flex bg-yellow-400 rounded-full p-1 w-full">
+          <div className="flex rounded-full p-1 w-full" style={{ backgroundColor: 'var(--primary-color)' }}>
             <input
               type="text"
               placeholder="Search for Products"

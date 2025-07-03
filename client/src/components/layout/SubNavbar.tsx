@@ -1,5 +1,6 @@
 import { useTheme } from "../providers/ThemeProvider";
-import { Smartphone, Laptop, Gamepad2, Headphones, Camera, Tablet, Watch, Home, ShirtIcon as Shirt, Gift, Moon, Sun, Palette } from "lucide-react";
+import { Smartphone, Laptop, Gamepad2, Headphones, Camera, Tablet, Watch, Home, ShirtIcon as Shirt, Gift, Moon, Sun } from "lucide-react";
+import ColorPicker from "../ui/ColorPicker";
 
 export default function SubNavbar() {
   const { theme, setTheme } = useTheme();
@@ -9,7 +10,7 @@ export default function SubNavbar() {
   };
 
   return (
-    <div className="bg-yellow-300 dark:bg-yellow-600 px-2 md:px-4 py-3">
+    <div className="px-2 md:px-4 py-3" style={{ backgroundColor: 'var(--primary-color)' }}>
       <div className="mx-auto flex space-x-2 md:space-x-4 text-sm font-medium overflow-hidden" style={{ maxWidth: '1500px' }}>
         <a href="#" className="flex items-center hover:text-orange-500 transition-colors whitespace-nowrap">
           <Smartphone className="w-4 h-4 mr-1" /> Phones
@@ -42,15 +43,10 @@ export default function SubNavbar() {
           <Gift className="w-4 h-4 mr-1" /> Gifts
         </a>
         <div className="ml-auto flex space-x-2 md:space-x-4 flex-shrink-0">
-          <button 
-            className="hidden md:flex items-center hover:text-orange-500 transition-all duration-300 hover:scale-105 px-2 py-1 rounded-md hover:bg-yellow-200 dark:hover:bg-yellow-700"
-            title="Color themes and customization"
-          >
-            <Palette className="w-4 h-4 mr-1" /> Color
-          </button>
+          <ColorPicker />
           <button 
             onClick={toggleDarkMode}
-            className="flex items-center hover:text-orange-500 transition-all duration-300 hover:scale-105 px-2 py-1 rounded-md hover:bg-yellow-200 dark:hover:bg-yellow-700"
+            className="flex items-center hover:text-orange-500 transition-all duration-300 hover:scale-105 px-2 py-1 rounded-md hover:bg-black/10 dark:hover:bg-white/10"
             title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
             {theme === "dark" ? (
