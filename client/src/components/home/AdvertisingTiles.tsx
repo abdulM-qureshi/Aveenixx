@@ -45,12 +45,12 @@ export default function AdvertisingTiles() {
   ];
 
   return (
-    <div>
+    <div className="mb-8 -mt-2">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
         {tiles.map((tile, index) => (
           <div
             key={index}
-            className={`${tile.bgColor} ${tile.textColor} rounded-lg p-3 relative overflow-hidden group hover:shadow-lg transition-all duration-300 cursor-pointer h-32`}
+            className={`${tile.bgColor} ${tile.textColor} rounded-lg p-3 relative overflow-hidden group hover:shadow-lg transition-all duration-300 cursor-pointer h-[6.5rem]`}
           >
             <div className="flex items-center justify-between h-full">
               <div className="flex-1">
