@@ -51,23 +51,28 @@ export default function AdvertisingTiles() {
         {tiles.map((tile, index) => (
           <div
             key={index}
-            className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden group hover:shadow-lg transition-all duration-300 cursor-pointer"
+            className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden group hover:shadow-md transition-all duration-300 cursor-pointer"
           >
-            <div className="flex items-center h-20">
-              <div className="flex-1 p-3">
-                <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-1">{tile.title}</h3>
-                <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">{tile.subtitle}</p>
-                <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">{tile.subtitle2}</p>
-                <p className="text-xs font-bold text-red-600 dark:text-red-400 mb-1">{tile.discount}</p>
-                <button className="text-xs font-semibold text-yellow-600 hover:text-yellow-700 transition-colors">
-                  {tile.buttonText} →
-                </button>
+            <div className="flex items-stretch h-20">
+              <div className="flex-1 p-4 flex flex-col justify-center bg-gradient-to-r from-gray-50 to-white dark:from-gray-800 dark:to-gray-700">
+                <div className="space-y-1">
+                  <p className="text-sm font-bold text-gray-900 dark:text-white leading-tight">{tile.subtitle}</p>
+                  <p className="text-sm font-bold text-gray-900 dark:text-white leading-tight">{tile.subtitle2}</p>
+                  <p className="text-sm font-bold text-red-600 dark:text-red-400">{tile.discount}</p>
+                  <button className="text-xs font-semibold text-yellow-600 hover:text-yellow-700 transition-colors inline-flex items-center">
+                    {tile.buttonText} <span className="ml-1">→</span>
+                  </button>
+                </div>
               </div>
               
-              <div className={`${tile.bgColor} w-20 h-20 flex items-center justify-center ${tile.textColor}`}>
-                <div className="opacity-80">
+              <div className={`${tile.bgColor} w-20 h-20 flex items-center justify-center ${tile.textColor} relative overflow-hidden`}>
+                <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+                <div className="relative z-10 transform group-hover:scale-110 transition-transform duration-300">
                   {tile.icon}
                 </div>
+                {/* Decorative pattern */}
+                <div className="absolute -top-2 -right-2 w-8 h-8 bg-white/10 rounded-full"></div>
+                <div className="absolute -bottom-1 -left-1 w-6 h-6 bg-white/5 rounded-full"></div>
               </div>
             </div>
           </div>
