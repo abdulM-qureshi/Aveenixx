@@ -1,4 +1,4 @@
-import { Store, MapPin, Package, ShoppingBag, User, Flag, Globe, DollarSign } from "lucide-react";
+import { Store, MapPin, Package, ShoppingBag, User, MapIcon, Languages, CircleDollarSign } from "lucide-react";
 
 export default function HeaderUtility() {
   return (
@@ -6,13 +6,13 @@ export default function HeaderUtility() {
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <div className="flex space-x-4 text-gray-600 dark:text-gray-300">
           <span className="flex items-center space-x-2">
-            <Flag className="w-3 h-3" />
+            <MapIcon className="w-3 h-3" />
             <span>US</span>
             <span>|</span>
-            <Globe className="w-3 h-3" />
+            <Languages className="w-3 h-3" />
             <span>English</span>
             <span>|</span>
-            <DollarSign className="w-3 h-3" />
+            <CircleDollarSign className="w-3 h-3" />
             <span>USD</span>
           </span>
         </div>
