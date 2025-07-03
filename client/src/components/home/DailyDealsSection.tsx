@@ -1,7 +1,9 @@
 import { Clock } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function DailyDealsSection() {
+  const isMobile = useIsMobile();
   const [timeLeft, setTimeLeft] = useState({
     hours: 7,
     minutes: 56,
@@ -111,7 +113,7 @@ export default function DailyDealsSection() {
 
       {/* Products Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-3">
-        {dailyDeals.map((product) => (
+        {dailyDeals.slice(0, isMobile ? 4 : 6).map((product) => (
           <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-1">
             {/* Discount Badge */}
             <div className="absolute top-3 right-3 z-10">
