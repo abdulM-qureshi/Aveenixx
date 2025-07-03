@@ -490,6 +490,22 @@ export const recentlyViewedProducts: Product[] = [
     isOnSale: false,
     discountPercentage: 0,
   },
+  {
+    id: 31,
+    name: "Mechanical Keyboard RGB",
+    description: "Premium mechanical keyboard with RGB backlighting",
+    price: "129.99",
+    originalPrice: "179.99",
+    category: "Accessories",
+    brand: "Corsair",
+    imageUrl: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=300&h=300&fit=crop&crop=center",
+    rating: "4.7",
+    reviewCount: 198,
+    isNew: false,
+    isBestseller: false,
+    isOnSale: true,
+    discountPercentage: 28,
+  },
 ];
 
 export const recentProducts: Product[] = [
