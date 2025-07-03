@@ -45,7 +45,7 @@ export default function SidebarCategories() {
           All Categories
         </h3>
         <ul className="space-y-1.5">
-          {mockCategories.slice(0, 9).map((category) => (
+          {mockCategories.slice(0, 10).map((category) => (
             <li key={category.id}>
               <a 
                 href="#" 
