@@ -8,6 +8,7 @@ import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
 import CountdownTimer from "@/components/home/CountdownTimer";
 import CategoryHighlightTiles from "@/components/home/CategoryHighlightTiles";
 import AdvertisingTiles from "@/components/home/AdvertisingTiles";
+import TrustBadges from "@/components/home/TrustBadges";
 
 
 
@@ -31,6 +32,9 @@ export default function EnhancedHome() {
             
             {/* Advertising Tiles - Right after hero banner */}
             <AdvertisingTiles />
+            
+            {/* Trust Badges */}
+            <TrustBadges />
             
             {/* Category Tiles */}
             <CategoryHighlightTiles />
