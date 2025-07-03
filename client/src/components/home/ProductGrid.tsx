@@ -1,6 +1,7 @@
 import { mockProducts, recentProducts, recentlyViewedProducts } from "@/lib/products";
 import ProductCard from "./ProductCard";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { Heart, Eye, Scale } from "lucide-react";
 
 export default function ProductGrid() {
   const isMobile = useIsMobile();
@@ -55,9 +56,22 @@ export default function ProductGrid() {
                   alt={product.name} 
                   className="w-full h-full object-cover rounded group-hover:scale-110 transition-transform duration-500" 
                 />
-                <button className="absolute top-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700">
-                  <i className="fas fa-heart text-xs text-red-500"></i>
+                {/* Wishlist Button */}
+                <button className="absolute top-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10" title="Add to Wishlist">
+                  <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
                 </button>
+                
+                {/* Quick View and Compare Icons */}
+                <div className="absolute top-1/2 right-1 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                  <div className="flex flex-col gap-1">
+                    <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Quick View">
+                      <Eye className="w-3.5 h-3.5 text-gray-600 dark:text-gray-300" />
+                    </button>
+                    <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Compare">
+                      <Scale className="w-3.5 h-3.5 text-gray-600 dark:text-gray-300" />
+                    </button>
+                  </div>
+                </div>
               </div>
               <h4 className="text-xs font-medium mb-1">{product.name}</h4>
               <p className="text-sm font-bold text-orange-500">${product.price}</p>
@@ -85,9 +99,22 @@ export default function ProductGrid() {
                   alt={product.name} 
                   className="w-full h-full object-cover rounded group-hover:scale-110 transition-transform duration-500" 
                 />
-                <button className="absolute top-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700">
-                  <i className="fas fa-heart text-xs text-red-500"></i>
+                {/* Wishlist Button */}
+                <button className="absolute top-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10" title="Add to Wishlist">
+                  <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
                 </button>
+                
+                {/* Quick View and Compare Icons */}
+                <div className="absolute top-1/2 right-1 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                  <div className="flex flex-col gap-1">
+                    <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Quick View">
+                      <Eye className="w-3.5 h-3.5 text-gray-600 dark:text-gray-300" />
+                    </button>
+                    <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Compare">
+                      <Scale className="w-3.5 h-3.5 text-gray-600 dark:text-gray-300" />
+                    </button>
+                  </div>
+                </div>
               </div>
               <h4 className="text-xs font-medium mb-1">{product.name}</h4>
               <p className="text-sm font-bold text-orange-500">${product.price}</p>

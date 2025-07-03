@@ -1,4 +1,5 @@
 import { Product } from "@shared/schema";
+import { Heart, Eye, Scale } from "lucide-react";
 
 interface ProductCardProps {
   product: Product;
@@ -46,9 +47,22 @@ export default function ProductCard({ product }: ProductCardProps) {
             <span className="bg-blue-500 text-white text-xs px-2 py-1 rounded">Bestseller</span>
           </div>
         )}
-        <button className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700">
-          <i className="fas fa-heart text-red-500"></i>
+        {/* Wishlist Button */}
+        <button className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10" title="Add to Wishlist">
+          <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
         </button>
+        
+        {/* Quick View and Compare Icons */}
+        <div className="absolute top-1/2 right-3 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+          <div className="flex flex-col gap-2">
+            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Quick View">
+              <Eye className="w-3.5 h-3.5 text-gray-600 dark:text-gray-300" />
+            </button>
+            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Compare">
+              <Scale className="w-3.5 h-3.5 text-gray-600 dark:text-gray-300" />
+            </button>
+          </div>
+        </div>
       </div>
       <div className="p-3">
         <h3 className="font-semibold text-sm mb-1.5 text-gray-900 dark:text-white line-clamp-2 leading-tight">
