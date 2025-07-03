@@ -25,7 +25,7 @@ export default function HeaderUtility() {
         <div className="hidden md:flex items-center text-gray-600 dark:text-gray-300">
           Tuesday, July 1, 2025 | 22°C Sydney
         </div>
-        <div className="flex items-center space-x-1 text-gray-600 dark:text-gray-300 text-xs font-medium mr-2">
+        <div className="flex items-center space-x-1 text-gray-600 dark:text-gray-300 text-xs font-medium mr-8">
           <a href="#" className="flex items-center hover:text-orange-500 transition-colors px-1 md:px-2">
             <Store className="w-3 h-3 mr-1" />
             <span className="hidden sm:inline">Sellers</span>
