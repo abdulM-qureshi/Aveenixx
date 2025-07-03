@@ -100,22 +100,27 @@ export default function SmartphonesSection() {
           <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-2 leading-tight">Smartphones & Tablets</h2>
           <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
         </div>
-        <div className="flex gap-1 sm:gap-2 overflow-x-auto">
-          <button className="bg-yellow-500 text-white px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">
-            Featured Phones
-          </button>
-          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
-            Accessories
-          </button>
-          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap hidden sm:block">
-            Cases
-          </button>
-          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap hidden sm:block">
-            All in One
-          </button>
-          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap hidden md:block">
-            Audio Speakers
-          </button>
+        <div className="flex items-center gap-3">
+          <div className="flex gap-1 sm:gap-2 overflow-x-auto">
+            <button className="bg-yellow-500 text-white px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">
+              Featured Phones
+            </button>
+            <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
+              Accessories
+            </button>
+            <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap hidden sm:block">
+              Cases
+            </button>
+            <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap hidden sm:block">
+              All in One
+            </button>
+            <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap hidden md:block">
+              Audio Speakers
+            </button>
+          </div>
+          <a href="#" className="text-orange-500 hover:text-orange-600 text-sm font-medium whitespace-nowrap">
+            View All →
+          </a>
         </div>
       </div>
 
