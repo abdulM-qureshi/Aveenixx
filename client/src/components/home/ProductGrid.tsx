@@ -16,57 +16,6 @@ export default function ProductGrid() {
 
   return (
     <div className="flex-1">
-      {/* Featured Deals Scroller */}
-      <div className="mb-6">
-        <div className="overflow-x-auto">
-          <div className="flex space-x-4 pb-4">
-            <div className="flex-shrink-0 w-80 h-32 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl p-4 text-white relative overflow-hidden cursor-pointer hover:shadow-lg transition-shadow">
-              <div className="relative z-10">
-                <h3 className="text-lg font-bold mb-1">Flash Sale</h3>
-                <p className="text-sm mb-2">Up to 50% Off Electronics</p>
-                <span className="text-xs bg-white bg-opacity-20 px-2 py-1 rounded">Limited Time</span>
-              </div>
-              <div className="absolute right-4 top-4 opacity-30">
-                <i className="fas fa-bolt text-3xl"></i>
-              </div>
-            </div>
-            
-            <div className="flex-shrink-0 w-80 h-32 bg-gradient-to-r from-green-500 to-teal-500 rounded-xl p-4 text-white relative overflow-hidden cursor-pointer hover:shadow-lg transition-shadow">
-              <div className="relative z-10">
-                <h3 className="text-lg font-bold mb-1">Free Shipping</h3>
-                <p className="text-sm mb-2">On orders over $50</p>
-                <span className="text-xs bg-white bg-opacity-20 px-2 py-1 rounded">No minimum</span>
-              </div>
-              <div className="absolute right-4 top-4 opacity-30">
-                <i className="fas fa-shipping-fast text-3xl"></i>
-              </div>
-            </div>
-            
-            <div className="flex-shrink-0 w-80 h-32 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl p-4 text-white relative overflow-hidden cursor-pointer hover:shadow-lg transition-shadow">
-              <div className="relative z-10">
-                <h3 className="text-lg font-bold mb-1">New Arrivals</h3>
-                <p className="text-sm mb-2">Latest tech gadgets</p>
-                <span className="text-xs bg-white bg-opacity-20 px-2 py-1 rounded">Trending</span>
-              </div>
-              <div className="absolute right-4 top-4 opacity-30">
-                <i className="fas fa-star text-3xl"></i>
-              </div>
-            </div>
-            
-            <div className="flex-shrink-0 w-80 h-32 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl p-4 text-white relative overflow-hidden cursor-pointer hover:shadow-lg transition-shadow">
-              <div className="relative z-10">
-                <h3 className="text-lg font-bold mb-1">Member Deals</h3>
-                <p className="text-sm mb-2">Exclusive member pricing</p>
-                <span className="text-xs bg-white bg-opacity-20 px-2 py-1 rounded">VIP Access</span>
-              </div>
-              <div className="absolute right-4 top-4 opacity-30">
-                <i className="fas fa-crown text-3xl"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Just For You Section */}
       <div className="mb-6">
         <div className="flex justify-between items-center mb-4">
