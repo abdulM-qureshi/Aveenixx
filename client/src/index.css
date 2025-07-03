@@ -77,6 +77,78 @@
   --primary-bg: hsl(21, 90%, 85%);
 }
 
+.theme-teal {
+  --primary-color: hsl(173, 58%, 39%);
+  --primary-color-dark: hsl(173, 58%, 32%);
+  --primary-bg: hsl(173, 58%, 85%);
+}
+
+.theme-indigo {
+  --primary-color: hsl(231, 48%, 48%);
+  --primary-color-dark: hsl(231, 48%, 41%);
+  --primary-bg: hsl(231, 48%, 85%);
+}
+
+.theme-pink {
+  --primary-color: hsl(328, 85%, 70%);
+  --primary-color-dark: hsl(328, 85%, 63%);
+  --primary-bg: hsl(328, 85%, 90%);
+}
+
+.theme-lime {
+  --primary-color: hsl(84, 81%, 44%);
+  --primary-color-dark: hsl(84, 81%, 37%);
+  --primary-bg: hsl(84, 81%, 85%);
+}
+
+.theme-cyan {
+  --primary-color: hsl(188, 78%, 41%);
+  --primary-color-dark: hsl(188, 78%, 34%);
+  --primary-bg: hsl(188, 78%, 85%);
+}
+
+.theme-amber {
+  --primary-color: hsl(43, 96%, 56%);
+  --primary-color-dark: hsl(43, 96%, 49%);
+  --primary-bg: hsl(43, 96%, 85%);
+}
+
+.theme-emerald {
+  --primary-color: hsl(160, 84%, 39%);
+  --primary-color-dark: hsl(160, 84%, 32%);
+  --primary-bg: hsl(160, 84%, 85%);
+}
+
+.theme-violet {
+  --primary-color: hsl(258, 90%, 66%);
+  --primary-color-dark: hsl(258, 90%, 59%);
+  --primary-bg: hsl(258, 90%, 90%);
+}
+
+.theme-rose {
+  --primary-color: hsl(330, 81%, 60%);
+  --primary-color-dark: hsl(330, 81%, 53%);
+  --primary-bg: hsl(330, 81%, 85%);
+}
+
+.theme-sky {
+  --primary-color: hsl(200, 98%, 39%);
+  --primary-color-dark: hsl(200, 98%, 32%);
+  --primary-bg: hsl(200, 98%, 85%);
+}
+
+.theme-fuchsia {
+  --primary-color: hsl(292, 84%, 61%);
+  --primary-color-dark: hsl(292, 84%, 54%);
+  --primary-bg: hsl(292, 84%, 85%);
+}
+
+.theme-slate {
+  --primary-color: hsl(215, 16%, 47%);
+  --primary-color-dark: hsl(215, 16%, 40%);
+  --primary-bg: hsl(215, 16%, 85%);
+}
+
 .dark {
   --background: hsl(220, 13%, 18%);
   --foreground: hsl(0, 0%, 98%);

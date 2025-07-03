@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 type Theme = "dark" | "light";
-type ColorTheme = "yellow" | "blue" | "green" | "purple" | "red" | "orange";
+type ColorTheme = "yellow" | "blue" | "green" | "purple" | "red" | "orange" | "teal" | "indigo" | "pink" | "lime" | "cyan" | "amber" | "emerald" | "violet" | "rose" | "sky" | "fuchsia" | "slate";
 
 type ThemeProviderContextType = {
   theme: Theme;
@@ -61,7 +61,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const root = window.document.documentElement;
     
     // Remove existing color theme classes
-    root.classList.remove("theme-yellow", "theme-blue", "theme-green", "theme-purple", "theme-red", "theme-orange");
+    root.classList.remove("theme-yellow", "theme-blue", "theme-green", "theme-purple", "theme-red", "theme-orange", "theme-teal", "theme-indigo", "theme-pink", "theme-lime", "theme-cyan", "theme-amber", "theme-emerald", "theme-violet", "theme-rose", "theme-sky", "theme-fuchsia", "theme-slate");
     
     // Add new color theme class
     root.classList.add(`theme-${colorTheme}`);
