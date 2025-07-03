@@ -1,12 +1,19 @@
-import { Store, MapPin, Package, ShoppingBag, User } from "lucide-react";
+import { Store, MapPin, Package, ShoppingBag, User, Flag, Globe, DollarSign } from "lucide-react";
 
 export default function HeaderUtility() {
   return (
     <div className="bg-gray-100 dark:bg-gray-800 text-sm py-3 px-4 border-b dark:border-gray-700">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <div className="flex space-x-4 text-gray-600 dark:text-gray-300">
-          <span className="flex items-center">
-            <i className="fas fa-flag-usa mr-1"></i> US | English | $ USD
+          <span className="flex items-center space-x-2">
+            <Flag className="w-3 h-3" />
+            <span>US</span>
+            <span>|</span>
+            <Globe className="w-3 h-3" />
+            <span>English</span>
+            <span>|</span>
+            <DollarSign className="w-3 h-3" />
+            <span>USD</span>
           </span>
         </div>
         <div className="hidden md:flex items-center text-gray-600 dark:text-gray-300">
