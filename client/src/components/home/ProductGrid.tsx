@@ -48,13 +48,16 @@ export default function ProductGrid() {
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {recentProducts.map((product) => (
-            <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 text-center">
-              <div className="h-24 rounded mb-2 overflow-hidden">
+            <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 p-4 text-center group transform hover:-translate-y-1">
+              <div className="h-24 rounded mb-2 overflow-hidden relative">
                 <img 
                   src={product.imageUrl} 
                   alt={product.name} 
-                  className="w-full h-full object-cover rounded" 
+                  className="w-full h-full object-cover rounded group-hover:scale-110 transition-transform duration-500" 
                 />
+                <button className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700">
+                  <i className="fas fa-heart text-xs text-gray-600 dark:text-gray-300"></i>
+                </button>
               </div>
               <h4 className="text-xs font-medium mb-1">{product.name}</h4>
               <p className="text-sm font-bold text-orange-500">${product.price}</p>
@@ -70,26 +73,35 @@ export default function ProductGrid() {
           <div className="absolute bottom-2 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
         </div>
         <div className="flex space-x-3 overflow-x-auto pb-2">
-          <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden">
+          <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden group transform hover:-translate-y-1 transition-all duration-300 hover:shadow-lg relative">
             <img 
               src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=100&h=100&fit=crop&crop=center" 
               alt="Gaming Headset" 
-              className="w-full h-full object-cover" 
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
             />
+            <button className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700">
+              <i className="fas fa-heart text-xs text-gray-600 dark:text-gray-300"></i>
+            </button>
           </div>
-          <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden">
+          <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden group transform hover:-translate-y-1 transition-all duration-300 hover:shadow-lg relative">
             <img 
               src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=100&h=100&fit=crop&crop=center" 
               alt="Laptop" 
-              className="w-full h-full object-cover" 
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
             />
+            <button className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700">
+              <i className="fas fa-heart text-xs text-gray-600 dark:text-gray-300"></i>
+            </button>
           </div>
-          <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden">
+          <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden group transform hover:-translate-y-1 transition-all duration-300 hover:shadow-lg relative">
             <img 
               src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=100&h=100&fit=crop&crop=center" 
               alt="Wireless Mouse" 
-              className="w-full h-full object-cover" 
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
             />
+            <button className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700">
+              <i className="fas fa-heart text-xs text-gray-600 dark:text-gray-300"></i>
+            </button>
           </div>
         </div>
       </div>
