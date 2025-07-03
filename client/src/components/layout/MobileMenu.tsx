@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag } from "lucide-react";
+import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Moon, Palette, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag } from "lucide-react";
+import { useTheme } from "../providers/ThemeProvider";
 import { mockCategories } from "@/lib/products";
 
 export default function MobileMenu() {
+  const { theme, setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
 
@@ -157,6 +159,33 @@ export default function MobileMenu() {
                         <span className="text-gray-600 dark:text-gray-300">Currency</span>
                       </div>
                       <span className="text-sm text-gray-500">USD</span>
+                    </div>
+                    <div className="flex items-center justify-between py-2">
+                      <div className="flex items-center">
+                        <Moon className="w-4 h-4 mr-3 text-gray-500" />
+                        <span className="text-gray-600 dark:text-gray-300">Dark Mode</span>
+                      </div>
+                      <button
+                        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                          theme === "dark" ? "bg-yellow-500" : "bg-gray-300"
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                            theme === "dark" ? "translate-x-6" : "translate-x-1"
+                          }`}
+                        />
+                      </button>
+                    </div>
+                    <div className="flex items-center justify-between py-2">
+                      <div className="flex items-center">
+                        <Palette className="w-4 h-4 mr-3 text-gray-500" />
+                        <span className="text-gray-600 dark:text-gray-300">Color Theme</span>
+                      </div>
+                      <button className="text-sm text-gray-500 hover:text-orange-500">
+                        Yellow
+                      </button>
                     </div>
                   </div>
                 )}
