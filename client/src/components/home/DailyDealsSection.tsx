@@ -99,7 +99,7 @@ export default function DailyDealsSection() {
       {/* Products Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {dailyDeals.map((product) => (
-          <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-shadow relative overflow-hidden">
+          <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-1">
             {/* Discount Badge */}
             <div className="absolute top-3 right-3 z-10">
               <span className="bg-red-500 text-white text-sm font-bold px-2 py-1 rounded">
@@ -107,9 +107,14 @@ export default function DailyDealsSection() {
               </span>
             </div>
             
+            {/* Wishlist Button */}
+            <button className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10">
+              <i className="fas fa-heart text-gray-600 dark:text-gray-300"></i>
+            </button>
+            
             {/* Product Image */}
-            <div className="bg-gray-100 dark:bg-gray-700 p-6 flex items-center justify-center h-48">
-              <div className="w-32 h-32 bg-gray-300 dark:bg-gray-600 rounded-lg flex items-center justify-center">
+            <div className="bg-gray-100 dark:bg-gray-700 p-6 flex items-center justify-center h-48 overflow-hidden">
+              <div className="w-32 h-32 bg-gray-300 dark:bg-gray-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
                 <svg className="w-16 h-16 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" />
                 </svg>
@@ -138,7 +143,7 @@ export default function DailyDealsSection() {
               </div>
               
               {/* Add to Cart Button */}
-              <button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 px-4 rounded-lg transition-colors">
+              <button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
                 Add to Cart
               </button>
             </div>
