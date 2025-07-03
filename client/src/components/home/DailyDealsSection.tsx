@@ -28,63 +28,43 @@ export default function DailyDealsSection() {
   const dailyDeals = [
     {
       id: 1,
-      category: "Sony • Audio",
-      name: "Sony WH-1000XM5 Headphones",
-      description: "Noise Cancelling • 30H Battery • Hi-Res",
-      image: "/api/placeholder/200/200",
-      originalPrice: "$399.00",
-      salePrice: "$299.00",
-      rating: 4.7,
-      reviews: 67,
-      shipping: "Free Shipping",
-      delivery: "Arrives tomorrow",
-      badge: "Hot",
-      badgeColor: "bg-red-500"
+      name: "Gaming Headset Pro RGB",
+      image: "/api/placeholder/300/300",
+      originalPrice: "$199.99",
+      salePrice: "$149.99",
+      rating: 4.5,
+      reviews: 45,
+      discount: "-25%"
     },
     {
       id: 2,
-      category: "PlayStation • Gaming",
-      name: "Game Console Controller • USB 3.0",
-      description: "Wireless • Dual Shock • 15H Battery • RGB",
-      image: "/api/placeholder/200/200",
-      originalPrice: "$129.00",
-      salePrice: "$99.00",
-      rating: 4.9,
-      reviews: 234,
-      shipping: "Free Shipping",
-      delivery: "Arrives in 1-2 days",
-      badge: "Gaming",
-      badgeColor: "bg-blue-500"
+      name: "Wireless Gaming Mouse Pro",
+      image: "/api/placeholder/300/300",
+      originalPrice: "$79.99",
+      salePrice: "$59.99",
+      rating: 4.8,
+      reviews: 128,
+      discount: "-25%"
     },
     {
       id: 3,
-      category: "Bose • Audio Speakers",
-      name: "Wireless Audio System Multiroom",
-      description: "360° Sound • WiFi 6 • Voice Control • Alexa",
-      image: "/api/placeholder/200/200",
-      originalPrice: "$2,199.00",
-      salePrice: "$2,299.00",
+      name: "Mechanical Keyboard RGB",
+      image: "/api/placeholder/300/300",
+      originalPrice: "$159.99",
+      salePrice: "$119.99",
       rating: 4.6,
-      reviews: 45,
-      shipping: "Free Shipping",
-      delivery: "Arrives in 3-5 days",
-      badge: "Premium Audio",
-      badgeColor: "bg-orange-500"
+      reviews: 89,
+      discount: "-25%"
     },
     {
       id: 4,
-      category: "HP • Laptops",
-      name: "Tablet White EliteBook Revolve",
-      description: "Intel i7 • 16GB RAM • 512GB SSD • Touch",
-      image: "/api/placeholder/200/200",
-      originalPrice: "$1,499.00",
-      salePrice: "$1,300.00",
-      rating: 4.4,
+      name: "4K Gaming Monitor 27inch",
+      image: "/api/placeholder/300/300",
+      originalPrice: "$449.99",
+      salePrice: "$349.99",
+      rating: 4.7,
       reviews: 156,
-      shipping: "Free Shipping",
-      delivery: "Arrives in 2-3 days",
-      badge: "Business",
-      badgeColor: "bg-blue-600"
+      discount: "-22%"
     }
   ];
 
@@ -117,46 +97,50 @@ export default function DailyDealsSection() {
       </div>
 
       {/* Products Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {dailyDeals.map((product) => (
-          <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 hover:shadow-lg transition-shadow">
-            {/* Category */}
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">{product.category}</p>
-            
-            {/* Product Name */}
-            <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-2 line-clamp-2">
-              {product.name}
-            </h3>
-            
-            {/* Description */}
-            <p className="text-xs text-gray-600 dark:text-gray-300 mb-3">{product.description}</p>
+          <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-shadow relative overflow-hidden">
+            {/* Discount Badge */}
+            <div className="absolute top-3 right-3 z-10">
+              <span className="bg-red-500 text-white text-sm font-bold px-2 py-1 rounded">
+                {product.discount}
+              </span>
+            </div>
             
             {/* Product Image */}
-            <div className="bg-gray-100 dark:bg-gray-700 rounded-lg mb-4 h-40 flex items-center justify-center">
-              <div className="w-20 h-20 bg-gray-300 dark:bg-gray-600 rounded"></div>
-            </div>
-            
-            {/* Shipping & Delivery */}
-            <div className="space-y-1 mb-3">
-              <p className="text-xs text-green-600 dark:text-green-400">{product.shipping}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">{product.delivery}</p>
-            </div>
-            
-            {/* Rating */}
-            <div className="flex items-center space-x-2 mb-3">
-              {renderStars(product.rating)}
-              <span className="text-xs text-gray-500">({product.reviews})</span>
-            </div>
-            
-            {/* Pricing */}
-            <div className="flex items-center justify-between mb-3">
-              <div>
-                <p className="text-lg font-bold text-red-600 dark:text-red-400">{product.salePrice}</p>
-                <p className="text-sm text-gray-500 line-through">{product.originalPrice}</p>
+            <div className="bg-gray-100 dark:bg-gray-700 p-6 flex items-center justify-center h-48">
+              <div className="w-32 h-32 bg-gray-300 dark:bg-gray-600 rounded-lg flex items-center justify-center">
+                <svg className="w-16 h-16 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" />
+                </svg>
               </div>
-              <span className={`${product.badgeColor} text-white text-xs px-2 py-1 rounded`}>
-                {product.badge}
-              </span>
+            </div>
+            
+            {/* Product Details */}
+            <div className="p-4">
+              {/* Product Name */}
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                {product.name}
+              </h3>
+              
+              {/* Rating */}
+              <div className="flex items-center space-x-2 mb-3">
+                {renderStars(product.rating)}
+                <span className="text-sm text-gray-500">({product.reviews})</span>
+              </div>
+              
+              {/* Pricing */}
+              <div className="mb-4">
+                <div className="flex items-center space-x-2">
+                  <span className="text-2xl font-bold text-orange-500">{product.salePrice}</span>
+                  <span className="text-lg text-gray-500 line-through">{product.originalPrice}</span>
+                </div>
+              </div>
+              
+              {/* Add to Cart Button */}
+              <button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 px-4 rounded-lg transition-colors">
+                Add to Cart
+              </button>
             </div>
           </div>
         ))}
