@@ -20,29 +20,29 @@ export default function HeaderUtility() {
           Tuesday, July 1, 2025 | 22°C Sydney
         </div>
         <div className="flex items-center space-x-1 text-gray-600 dark:text-gray-300 text-xs font-medium">
-          <a href="#" className="flex items-center hover:text-orange-500 transition-colors px-2">
+          <a href="#" className="flex items-center hover:text-orange-500 transition-colors px-1 md:px-2">
             <Store className="w-3 h-3 mr-1" />
-            Sellers
+            <span className="hidden sm:inline">Sellers</span>
           </a>
-          <span className="text-gray-400">|</span>
-          <a href="#" className="flex items-center hover:text-orange-500 transition-colors px-2">
+          <span className="text-gray-400 hidden sm:inline">|</span>
+          <a href="#" className="flex items-center hover:text-orange-500 transition-colors px-1 md:px-2 hidden sm:flex">
             <MapPin className="w-3 h-3 mr-1" />
             Store Locator
           </a>
-          <span className="text-gray-400">|</span>
-          <a href="#" className="flex items-center hover:text-orange-500 transition-colors px-2">
+          <span className="text-gray-400 hidden sm:inline">|</span>
+          <a href="#" className="flex items-center hover:text-orange-500 transition-colors px-1 md:px-2">
             <Package className="w-3 h-3 mr-1" />
-            Track Order
+            <span className="hidden sm:inline">Track Order</span>
           </a>
-          <span className="text-gray-400">|</span>
-          <a href="#" className="flex items-center hover:text-orange-500 transition-colors px-2">
+          <span className="text-gray-400 hidden sm:inline">|</span>
+          <a href="#" className="flex items-center hover:text-orange-500 transition-colors px-1 md:px-2 hidden sm:flex">
             <ShoppingBag className="w-3 h-3 mr-1" />
             Shop
           </a>
-          <span className="text-gray-400">|</span>
-          <a href="#" className="flex items-center hover:text-orange-500 transition-colors px-2">
+          <span className="text-gray-400 hidden sm:inline">|</span>
+          <a href="#" className="flex items-center hover:text-orange-500 transition-colors px-1 md:px-2">
             <User className="w-3 h-3 mr-1" />
-            My Account
+            <span className="hidden sm:inline">My Account</span>
           </a>
         </div>
       </div>

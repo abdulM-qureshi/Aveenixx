@@ -25,10 +25,10 @@ export default function EnhancedHome() {
       <StickyHeader />
       
       {/* Main Content */}
-      <div className="mx-auto px-4 py-5" style={{ maxWidth: '1500px' }}>
-        <div className="flex gap-6">
+      <div className="mx-auto px-2 md:px-4 py-3 md:py-5" style={{ maxWidth: '1500px' }}>
+        <div className="flex flex-col lg:flex-row gap-3 md:gap-6">
           <SidebarCategories />
-          <div className="flex-1 space-y-6">
+          <div className="flex-1 space-y-4 md:space-y-6">
             {/* Enhanced Hero Section */}
             <HeroBannerCarousel />
             

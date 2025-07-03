@@ -46,17 +46,17 @@ export default function AdvertisingTiles() {
 
   return (
     <div className="-mt-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 items-start">
+      <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3 items-start">
         {tiles.map((tile, index) => (
           <div
             key={index}
-            className={`${tile.bgColor} ${tile.textColor} rounded-lg p-3 relative overflow-hidden group hover:shadow-lg transition-all duration-300 cursor-pointer h-28`}
+            className={`${tile.bgColor} ${tile.textColor} rounded-lg p-2 md:p-3 relative overflow-hidden group hover:shadow-lg transition-all duration-300 cursor-pointer h-20 sm:h-24 lg:h-28`}
           >
             <div className="flex items-center justify-between h-full">
               <div className="flex-1">
-                <h3 className="text-xs font-bold mb-1">{tile.title}</h3>
-                <p className="text-sm font-bold">{tile.subtitle}</p>
-                <p className="text-sm font-bold mb-1">{tile.subtitle2}</p>
+                <h3 className="text-xs font-bold mb-1 leading-tight">{tile.title}</h3>
+                <p className="text-xs sm:text-sm font-bold leading-tight">{tile.subtitle}</p>
+                <p className="text-xs sm:text-sm font-bold mb-1 leading-tight">{tile.subtitle2}</p>
                 <p className="text-xs font-semibold text-orange-200 mb-1">{tile.discount}</p>
                 <button className="text-xs font-semibold underline hover:no-underline transition-all">
                   {tile.buttonText} →

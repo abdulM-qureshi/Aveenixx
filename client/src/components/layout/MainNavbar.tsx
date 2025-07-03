@@ -31,23 +31,23 @@ export default function MainNavbar() {
             </button>
           </div>
         </div>
-        <div className="flex space-x-5 items-center text-gray-900 dark:text-white text-sm font-medium">
+        <div className="flex space-x-3 md:space-x-5 items-center text-gray-900 dark:text-white text-sm font-medium">
           <a href="#" className="hover:text-orange-500 transition-colors flex items-center font-normal">
             <Scale className="w-4 h-4 mr-1" />
-            <span className="hidden lg:block" style={{ fontWeight: 'normal' }}>Compare</span>
+            <span className="hidden md:block" style={{ fontWeight: 'normal' }}>Compare</span>
           </a>
           <a href="#" className="hover:text-orange-500 transition-colors flex items-center">
             <i className="far fa-heart mr-1"></i>
-            <span className="hidden lg:block">Wishlist</span>
+            <span className="hidden md:block">Wishlist</span>
           </a>
           <a href="#" className="hover:text-orange-500 transition-colors flex items-center">
             <i className="far fa-user mr-1"></i>
-            <span className="hidden lg:block">Login</span>
+            <span className="hidden md:block">Login</span>
           </a>
           <a href="#" className="hover:text-orange-500 transition-colors flex items-center">
             <ShoppingCart className="w-4 h-4 mr-1" />
-            <span className="hidden lg:block">Shopping Cart</span>
-            <span className="ml-1">${cartTotal}</span>
+            <span className="hidden md:block">Shopping Cart</span>
+            <span className="ml-1 text-xs md:text-sm">${cartTotal}</span>
           </a>
         </div>
       </div>

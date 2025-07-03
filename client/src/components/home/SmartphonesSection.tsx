@@ -97,27 +97,27 @@ export default function SmartphonesSection() {
           <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-2 leading-tight">Smartphones & Tablets</h2>
           <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
         </div>
-        <div className="flex gap-2 overflow-x-auto">
-          <button className="bg-yellow-500 text-white px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">
+        <div className="flex gap-1 sm:gap-2 overflow-x-auto">
+          <button className="bg-yellow-500 text-white px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">
             Featured Phones
           </button>
-          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
+          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
             Accessories
           </button>
-          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
+          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap hidden sm:block">
             Cases
           </button>
-          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
+          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap hidden sm:block">
             All in One
           </button>
-          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
+          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap hidden md:block">
             Audio Speakers
           </button>
         </div>
       </div>
 
       {/* Products Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-3">
         {smartphones.map((product) => (
           <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-1">
             {/* Discount Badge */}

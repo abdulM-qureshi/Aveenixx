@@ -30,11 +30,11 @@ export default function CategoryHighlightTiles() {
 
   return (
     <div>
-      <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
+      <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-6 lg:grid-cols-8 gap-2 md:gap-3">
         {featuredCategories.map((category) => (
           <div 
             key={category.id}
-            className="bg-white dark:bg-gray-800 rounded-lg p-3 text-center hover:shadow-md transition-all duration-300 cursor-pointer group transform hover:-translate-y-1"
+            className="bg-white dark:bg-gray-800 rounded-lg p-2 md:p-3 text-center hover:shadow-md transition-all duration-300 cursor-pointer group transform hover:-translate-y-1"
           >
             <div className="relative">
               <div className="w-12 h-12 mx-auto mb-2 flex items-center justify-center">

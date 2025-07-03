@@ -38,18 +38,18 @@ export default function SidebarCategories() {
   };
 
   return (
-    <div className="w-56 hidden lg:block">
+    <div className="w-full lg:w-56 mb-4 lg:mb-0">
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-3.5 mb-5">
         <h3 className="font-bold text-base mb-3 text-gray-900 dark:text-white flex items-center border-b-2 border-yellow-400 pb-2 leading-tight">
           <Menu className="w-5 h-5 mr-2" />
           All Categories
         </h3>
-        <ul className="space-y-1.5">
+        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2 lg:gap-0 lg:space-y-1.5">
           {mockCategories.slice(0, 10).map((category) => (
             <li key={category.id}>
               <a 
                 href="#" 
-                className={`flex items-center text-sm text-gray-700 dark:text-gray-300 hover:text-orange-500 hover:underline transition-colors py-1 font-medium ${
+                className={`flex items-center text-xs sm:text-sm text-gray-700 dark:text-gray-300 hover:text-orange-500 hover:underline transition-colors py-1 font-medium ${
                   category.isHot ? 'bg-red-100 dark:bg-red-900 px-2 rounded' : ''
                 }`}
               >
@@ -68,7 +68,7 @@ export default function SidebarCategories() {
       </div>
 
       {/* Daily Deals */}
-      <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg shadow-md p-3 text-white mb-6 h-28 flex flex-col justify-between">
+      <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg shadow-md p-3 text-white mb-4 lg:mb-6 h-20 sm:h-24 lg:h-28 flex flex-col justify-between">
         <div>
           <h3 className="font-bold text-sm mb-1">Daily Deals</h3>
           <p className="text-xs mb-2">Save up to 50% on selected items</p>
