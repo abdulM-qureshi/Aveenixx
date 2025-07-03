@@ -41,10 +41,9 @@ export default function ColorPicker() {
         className={`flex items-center space-x-2 px-3 py-2 rounded-md hover:bg-black/10 dark:hover:bg-white/10 transition-all duration-300 hover:scale-105 ${isOpen ? 'bg-black/20 dark:bg-white/20' : ''}`}
         title="Change color theme"
       >
-        <Palette className="w-4 h-4" />
-        <div 
-          className="w-4 h-4 rounded-full border-2 border-white shadow-sm"
-          style={{ backgroundColor: currentColor?.color }}
+        <Palette 
+          className="w-4 h-4" 
+          style={{ color: currentColor?.color || 'currentColor' }}
         />
         <span className="text-sm font-medium hidden md:inline">Color</span>
         <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
@@ -74,9 +73,9 @@ export default function ColorPicker() {
                   }`}
                   title={`Switch to ${option.name} theme`}
                 >
-                  <div 
-                    className="w-8 h-8 rounded-full border-2 border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110 transition-transform duration-200"
-                    style={{ backgroundColor: option.color }}
+                  <Palette 
+                    className="w-8 h-8 group-hover:scale-110 transition-transform duration-200"
+                    style={{ color: option.color }}
                   />
                   <span className="text-xs text-gray-700 dark:text-gray-300 font-medium">{option.name}</span>
                 </button>
@@ -100,9 +99,9 @@ export default function ColorPicker() {
                   }`}
                   title={`Switch to ${option.name} theme`}
                 >
-                  <div 
-                    className="w-6 h-6 rounded-full border-2 border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110 transition-transform duration-200"
-                    style={{ backgroundColor: option.color }}
+                  <Palette 
+                    className="w-6 h-6 group-hover:scale-110 transition-transform duration-200"
+                    style={{ color: option.color }}
                   />
                   <span className="text-xs text-gray-700 dark:text-gray-300">{option.name}</span>
                 </button>
