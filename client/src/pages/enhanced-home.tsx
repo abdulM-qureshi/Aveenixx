@@ -38,11 +38,11 @@ export default function EnhancedHome() {
             {/* Trust Badges */}
             <TrustBadges />
             
-            {/* Daily Deals Section */}
-            <DailyDealsSection />
-            
             {/* Category Tiles */}
             <CategoryHighlightTiles />
+            
+            {/* Daily Deals Section */}
+            <DailyDealsSection />
             
             {/* Smartphones Section */}
             <SmartphonesSection />
