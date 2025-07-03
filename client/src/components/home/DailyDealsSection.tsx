@@ -1,4 +1,4 @@
-import { Clock } from "lucide-react";
+import { Clock, Eye, Scale } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -126,6 +126,20 @@ export default function DailyDealsSection() {
             <button className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10">
               <i className="fas fa-heart text-red-500"></i>
             </button>
+            
+            {/* Quick View and Compare Icons - Only for Gaming Headset Pro RGB */}
+            {product.id === 1 && (
+              <div className="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                <div className="flex gap-2 justify-center">
+                  <button className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    <Eye className="w-4 h-4 text-gray-600 dark:text-gray-300" />
+                  </button>
+                  <button className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    <Scale className="w-4 h-4 text-gray-600 dark:text-gray-300" />
+                  </button>
+                </div>
+              </div>
+            )}
             
             {/* Product Image */}
             <div className="relative overflow-hidden">
