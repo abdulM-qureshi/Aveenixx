@@ -35,18 +35,18 @@ export default function TrustBadges() {
   ];
 
   return (
-    <div className="bg-gray-50 dark:bg-gray-800 py-6 rounded-lg">
-      <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
+    <div className="bg-gray-50 dark:bg-gray-800 py-4 rounded-lg">
+      <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8">
         {badges.map((badge, index) => (
-          <div key={index} className="flex items-center space-x-3 text-center">
+          <div key={index} className="flex items-center space-x-2.5 text-center">
             <div className="flex-shrink-0">
               {badge.icon}
             </div>
             <div className="text-left">
-              <h4 className="text-sm font-semibold text-gray-900 dark:text-white">
+              <h4 className="text-xs font-semibold text-gray-900 dark:text-white leading-tight">
                 {badge.title}
               </h4>
-              <p className="text-xs text-gray-600 dark:text-gray-400">
+              <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">
                 {badge.subtitle}
               </p>
             </div>

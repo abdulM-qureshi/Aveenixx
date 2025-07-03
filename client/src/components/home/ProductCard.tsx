@@ -50,23 +50,23 @@ export default function ProductCard({ product }: ProductCardProps) {
           <i className="fas fa-heart text-gray-600 dark:text-gray-300"></i>
         </button>
       </div>
-      <div className="p-4">
-        <h3 className="font-semibold text-sm mb-2 text-gray-900 dark:text-white line-clamp-2">
+      <div className="p-3">
+        <h3 className="font-semibold text-sm mb-1.5 text-gray-900 dark:text-white line-clamp-2 leading-tight">
           {product.name}
         </h3>
         <div className="flex items-center mb-2">
           {renderStars(product.rating || "0")}
-          <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
+          <span className="text-xs text-gray-500 ml-1 font-medium">({product.reviewCount})</span>
         </div>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between mb-2">
           <div>
-            <span className="text-lg font-bold text-orange-500">${product.price}</span>
+            <span className="text-base font-bold text-orange-500">${product.price}</span>
             {product.originalPrice && (
-              <span className="text-sm text-gray-500 line-through ml-2">${product.originalPrice}</span>
+              <span className="text-xs text-gray-500 line-through ml-1.5">${product.originalPrice}</span>
             )}
           </div>
         </div>
-        <button className="w-full mt-3 bg-yellow-400 hover:bg-yellow-500 text-gray-900 py-2 rounded font-medium transition-colors">
+        <button className="w-full mt-2 bg-yellow-400 hover:bg-yellow-500 text-gray-900 py-1.5 rounded text-sm font-semibold transition-colors">
           Add to Cart
         </button>
       </div>

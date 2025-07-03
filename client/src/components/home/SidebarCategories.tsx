@@ -22,17 +22,17 @@ export default function SidebarCategories() {
 
   return (
     <div className="w-56 hidden lg:block">
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
-        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white flex items-center border-b-2 border-yellow-400 pb-2">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-3.5 mb-5">
+        <h3 className="font-bold text-base mb-3 text-gray-900 dark:text-white flex items-center border-b-2 border-yellow-400 pb-2 leading-tight">
           <Menu className="w-5 h-5 mr-2" />
           All Categories
         </h3>
-        <ul className="space-y-2">
+        <ul className="space-y-1.5">
           {mockCategories.slice(0, 8).map((category) => (
             <li key={category.id}>
               <a 
                 href="#" 
-                className={`flex items-center text-gray-700 dark:text-gray-300 hover:text-orange-500 transition-colors py-1 ${
+                className={`flex items-center text-sm text-gray-700 dark:text-gray-300 hover:text-orange-500 transition-colors py-1 font-medium ${
                   category.isHot ? 'bg-red-100 dark:bg-red-900 px-2 rounded' : ''
                 }`}
               >

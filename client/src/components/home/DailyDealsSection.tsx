@@ -91,26 +91,26 @@ export default function DailyDealsSection() {
   return (
     <div>
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center justify-between mb-5">
         <div className="relative">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white pb-2">Daily Deals</h2>
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-2 leading-tight">Daily Deals</h2>
           <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
         </div>
-        <div className="flex items-center space-x-4">
-          <div className="flex items-center space-x-2 bg-yellow-500 text-white px-4 py-2 rounded-full">
-            <Clock className="w-4 h-4" />
-            <span className="text-sm font-semibold">
+        <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 bg-yellow-500 text-white px-3 py-1.5 rounded-full">
+            <Clock className="w-3.5 h-3.5" />
+            <span className="text-xs font-semibold">
               Ends In: {timeLeft.hours}:{timeLeft.minutes.toString().padStart(2, '0')}:{timeLeft.seconds.toString().padStart(2, '0')}
             </span>
           </div>
-          <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-orange-500 text-sm">
+          <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-orange-500 text-xs font-medium">
             Go to Daily Deals Section →
           </a>
         </div>
       </div>
 
       {/* Products Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
         {dailyDeals.map((product) => (
           <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-1">
             {/* Discount Badge */}
