@@ -1,6 +1,5 @@
 import { mockProducts, recentProducts } from "@/lib/products";
 import ProductCard from "./ProductCard";
-import HeroBanners from "./HeroBanners";
 
 export default function ProductGrid() {
   const getIconForCategory = (category: string) => {
@@ -17,8 +16,6 @@ export default function ProductGrid() {
 
   return (
     <div className="flex-1">
-      <HeroBanners />
-
       {/* Just For You Section */}
       <div className="mb-6">
         <div className="flex justify-between items-center mb-4">
