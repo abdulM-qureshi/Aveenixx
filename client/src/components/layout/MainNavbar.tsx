@@ -5,7 +5,7 @@ export default function MainNavbar() {
 
   return (
     <div className="bg-gray-100 dark:bg-gray-800 px-4 py-3 shadow-md">
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
+      <div className="mx-auto flex justify-between items-center" style={{ maxWidth: '1500px' }}>
         <div className="text-2xl font-bold text-gray-900 dark:text-white flex items-center">
           <span className="bg-red-500 text-white px-2 py-1 rounded mr-2">A</span>
           AVEENIX
