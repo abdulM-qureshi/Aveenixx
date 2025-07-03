@@ -9,6 +9,7 @@ import CountdownTimer from "@/components/home/CountdownTimer";
 import CategoryHighlightTiles from "@/components/home/CategoryHighlightTiles";
 import AdvertisingTiles from "@/components/home/AdvertisingTiles";
 import TrustBadges from "@/components/home/TrustBadges";
+import DailyDealsSection from "@/components/home/DailyDealsSection";
 
 
 
@@ -35,6 +36,9 @@ export default function EnhancedHome() {
             
             {/* Trust Badges */}
             <TrustBadges />
+            
+            {/* Daily Deals Section */}
+            <DailyDealsSection />
             
             {/* Category Tiles */}
             <CategoryHighlightTiles />
