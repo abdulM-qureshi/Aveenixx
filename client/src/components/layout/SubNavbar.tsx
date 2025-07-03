@@ -1,5 +1,5 @@
 import { useTheme } from "../providers/ThemeProvider";
-import { Smartphone, Laptop, Gamepad2, Headphones, Camera, Tablet, Watch, Home, ShirtIcon as Shirt, Gift, Moon, Palette } from "lucide-react";
+import { Smartphone, Laptop, Gamepad2, Headphones, Camera, Tablet, Watch, Home, ShirtIcon as Shirt, Gift, Moon, Sun, Palette } from "lucide-react";
 
 export default function SubNavbar() {
   const { theme, setTheme } = useTheme();
@@ -49,9 +49,18 @@ export default function SubNavbar() {
           </button>
           <button 
             onClick={toggleDarkMode}
-            className="flex items-center hover:text-orange-500 transition-colors"
+            className="flex items-center hover:text-orange-500 transition-all duration-300 hover:scale-105 px-2 py-1 rounded-md hover:bg-yellow-200 dark:hover:bg-yellow-700"
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
-            <Moon className="w-4 h-4 mr-1" /> Dark
+            {theme === "dark" ? (
+              <>
+                <Sun className="w-4 h-4 mr-1" /> Light
+              </>
+            ) : (
+              <>
+                <Moon className="w-4 h-4 mr-1" /> Dark
+              </>
+            )}
           </button>
         </div>
       </div>

@@ -80,7 +80,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             )}
           </div>
         </div>
-        <button className="w-full mt-2 bg-yellow-400 hover:bg-yellow-500 text-gray-900 py-1.5 rounded text-sm font-semibold transition-colors">
+        <button className="w-full mt-2 bg-yellow-400 hover:bg-yellow-500 dark:bg-yellow-500 dark:hover:bg-yellow-600 text-gray-900 dark:text-gray-100 py-1.5 rounded text-sm font-semibold transition-colors">
           Add to Cart
         </button>
       </div>
