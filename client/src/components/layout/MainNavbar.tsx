@@ -20,10 +20,10 @@ export default function MainNavbar() {
             <input
               type="text"
               placeholder="Search for Products"
-              className="flex-1 px-4 py-3 bg-white rounded-full text-gray-900 placeholder-gray-500 text-sm focus:outline-none"
+              className="flex-1 px-4 py-3 bg-white dark:bg-gray-700 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none"
             />
-            <button className="bg-yellow-500 hover:bg-yellow-600 px-6 py-3 rounded-full transition-colors flex items-center justify-center">
-              <i className="fas fa-search text-white text-base"></i>
+            <button className="px-6 py-3 rounded-full transition-colors flex items-center justify-center hover:bg-yellow-500/20">
+              <i className="fas fa-search text-gray-600 text-base"></i>
             </button>
           </div>
         </div>
