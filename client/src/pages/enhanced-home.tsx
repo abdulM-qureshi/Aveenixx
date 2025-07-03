@@ -41,11 +41,11 @@ export default function EnhancedHome() {
             {/* Daily Deals Section */}
             <DailyDealsSection />
             
-            {/* Smartphones Section */}
-            <SmartphonesSection />
-            
             {/* Category Tiles */}
             <CategoryHighlightTiles />
+            
+            {/* Smartphones Section */}
+            <SmartphonesSection />
             
             {/* Product Grid with enhanced hover effects */}
             <ProductGrid />
