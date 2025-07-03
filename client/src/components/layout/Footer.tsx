@@ -80,7 +80,11 @@ export default function Footer() {
             <div className="border-b border-gray-200 dark:border-gray-700">
               <button
                 onClick={() => toggleSection('company')}
-                className="w-full flex items-center justify-between bg-yellow-400 text-gray-900 p-4 text-left font-bold"
+                className={`w-full flex items-center justify-between p-4 text-left font-bold transition-colors ${
+                  openSections.company 
+                    ? 'bg-yellow-400 text-gray-900' 
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700'
+                }`}
               >
                 <span>Company</span>
                 {openSections.company ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
@@ -103,7 +107,11 @@ export default function Footer() {
             <div className="border-b border-gray-200 dark:border-gray-700">
               <button
                 onClick={() => toggleSection('services')}
-                className="w-full flex items-center justify-between bg-yellow-400 text-gray-900 p-4 text-left font-bold"
+                className={`w-full flex items-center justify-between p-4 text-left font-bold transition-colors ${
+                  openSections.services 
+                    ? 'bg-yellow-400 text-gray-900' 
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700'
+                }`}
               >
                 <span>Services</span>
                 {openSections.services ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
@@ -124,7 +132,11 @@ export default function Footer() {
             <div className="border-b border-gray-200 dark:border-gray-700">
               <button
                 onClick={() => toggleSection('customers')}
-                className="w-full flex items-center justify-between bg-yellow-400 text-gray-900 p-4 text-left font-bold"
+                className={`w-full flex items-center justify-between p-4 text-left font-bold transition-colors ${
+                  openSections.customers 
+                    ? 'bg-yellow-400 text-gray-900' 
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700'
+                }`}
               >
                 <span>Customers</span>
                 {openSections.customers ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
@@ -147,7 +159,11 @@ export default function Footer() {
             <div className="border-b border-gray-200 dark:border-gray-700">
               <button
                 onClick={() => toggleSection('support')}
-                className="w-full flex items-center justify-between bg-yellow-400 text-gray-900 p-4 text-left font-bold"
+                className={`w-full flex items-center justify-between p-4 text-left font-bold transition-colors ${
+                  openSections.support 
+                    ? 'bg-yellow-400 text-gray-900' 
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700'
+                }`}
               >
                 <span>Support</span>
                 {openSections.support ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
