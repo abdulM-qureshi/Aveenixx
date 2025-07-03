@@ -31,14 +31,14 @@ export default function EnhancedHome() {
           </div>
         </div>
         
-        {/* Advertising Tiles - Full Width Below Hero */}
-        <AdvertisingTiles />
-        
         <div className="flex gap-6">
           <div className="w-64 flex-shrink-0">
             {/* Empty space to align with sidebar */}
           </div>
           <div className="flex-1">
+            {/* Advertising Tiles */}
+            <AdvertisingTiles />
+            
             {/* Category Tiles */}
             <CategoryHighlightTiles />
             
