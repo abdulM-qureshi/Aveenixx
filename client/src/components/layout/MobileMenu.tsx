@@ -71,7 +71,7 @@ export default function MobileMenu() {
             </div>
 
             {/* Menu Content */}
-            <div className="p-4 space-y-6">
+            <div className="p-4 space-y-6 pb-8">
               {/* Search Bar */}
               <div className="relative">
                 <div className="flex bg-yellow-400 rounded-full p-1">
@@ -269,6 +269,14 @@ export default function MobileMenu() {
                     </a>
                   </div>
                 )}
+              </div>
+
+              {/* Footer Section */}
+              <div className="pt-6 border-t dark:border-gray-700">
+                <div className="text-center text-xs text-gray-500 dark:text-gray-400 space-y-2">
+                  <p>© 2025 Aveenix. All rights reserved.</p>
+                  <p>Version 1.0.0</p>
+                </div>
               </div>
             </div>
           </div>
