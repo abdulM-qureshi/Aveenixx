@@ -35,16 +35,23 @@ export default function ProductGrid() {
 
       {/* Brand Scroller */}
       <div className="mb-8">
-        <div className="flex justify-center items-center space-x-8 py-4 overflow-x-auto scrollbar-hide">
-          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Microsoft</span>
-          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Snapchat</span>
-          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Discord</span>
-          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Apple</span>
-          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Google</span>
-          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Netflix</span>
-          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Slack</span>
-          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Twitter</span>
-          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Meta</span>
+        <div className="flex items-center space-x-12 py-4 overflow-x-auto scrollbar-hide px-4">
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">Microsoft</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">Snapchat</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">Discord</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">Apple</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">Google</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">Netflix</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">Slack</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">Twitter</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">Meta</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">Amazon</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">Samsung</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">Adobe</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">Spotify</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">LinkedIn</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">PlayStation</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap min-w-fit">Nintendo</span>
         </div>
       </div>
 
