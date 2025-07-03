@@ -35,7 +35,7 @@ export default function AdvertisingTiles() {
   ];
 
   return (
-    <div className="mb-6">
+    <div className="mb-6 -mt-2">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {tiles.map((tile, index) => (
           <div
