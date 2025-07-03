@@ -165,7 +165,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="bg-white dark:bg-gray-900 border-t border-gray-300 dark:border-gray-600 py-3">
+      <div className="bg-gray-100 dark:bg-gray-800 border-t border-gray-300 dark:border-gray-600 py-3">
         <div className="mx-auto px-4" style={{ maxWidth: '1500px' }}>
           <div className="flex flex-col md:flex-row justify-between items-center text-sm">
             <div className="flex space-x-6 mb-1 md:mb-0">
