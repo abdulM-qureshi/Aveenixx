@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, FileText, Shield, Lock, Store, Map, ScrollText } from 'lucide-react';
 
 export default function Footer() {
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
@@ -318,9 +318,18 @@ export default function Footer() {
         <div className="mx-auto px-4" style={{ maxWidth: '1500px' }}>
           <div className="flex flex-col md:flex-row justify-between items-center text-sm">
             <div className="hidden md:flex space-x-6 mb-1 md:mb-0">
-              <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Cookie Policy</a>
-              <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Privacy Policy</a>
-              <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Security Policy</a>
+              <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center">
+                <FileText className="w-4 h-4 mr-1" />
+                Cookie Policy
+              </a>
+              <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center">
+                <Shield className="w-4 h-4 mr-1" />
+                Privacy Policy
+              </a>
+              <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center">
+                <Lock className="w-4 h-4 mr-1" />
+                Security Policy
+              </a>
             </div>
             
             <div className="text-center w-full md:w-auto">
@@ -330,9 +339,18 @@ export default function Footer() {
             </div>
             
             <div className="hidden md:flex space-x-6 mt-4 md:mt-0">
-              <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Seller Policy</a>
-              <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Site Map</a>
-              <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Terms of Service</a>
+              <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center">
+                <Store className="w-4 h-4 mr-1" />
+                Seller Policy
+              </a>
+              <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center">
+                <Map className="w-4 h-4 mr-1" />
+                Site Map
+              </a>
+              <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center">
+                <ScrollText className="w-4 h-4 mr-1" />
+                Terms of Service
+              </a>
             </div>
           </div>
         </div>
