@@ -1,7 +1,10 @@
 import { mockProducts, recentProducts, recentlyViewedProducts } from "@/lib/products";
 import ProductCard from "./ProductCard";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function ProductGrid() {
+  const isMobile = useIsMobile();
+  
   const getIconForCategory = (category: string) => {
     const icons: { [key: string]: string } = {
       "Tablets": "fas fa-tablet-alt",
@@ -27,7 +30,7 @@ export default function ProductGrid() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-3">
-          {mockProducts.slice(0, 5).map((product) => (
+          {mockProducts.slice(0, isMobile ? 4 : 5).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
