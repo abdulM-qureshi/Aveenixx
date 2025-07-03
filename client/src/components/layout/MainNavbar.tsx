@@ -32,7 +32,7 @@ export default function MainNavbar() {
           </div>
         </div>
         <div className="flex space-x-6 items-center text-gray-900 dark:text-white">
-          <a href="#" className="hover:text-orange-500 transition-colors flex items-center">
+          <a href="#" className="hover:text-orange-500 transition-colors flex items-center font-normal">
             <i className="fas fa-balance-scale mr-1"></i>
             <span className="hidden lg:block">Compare</span>
           </a>
