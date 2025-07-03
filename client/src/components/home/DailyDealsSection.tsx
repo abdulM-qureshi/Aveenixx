@@ -113,37 +113,39 @@ export default function DailyDealsSection() {
             </button>
             
             {/* Product Image */}
-            <div className="bg-gray-100 dark:bg-gray-700 p-6 flex items-center justify-center h-48 overflow-hidden">
-              <div className="w-32 h-32 bg-gray-300 dark:bg-gray-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                <svg className="w-16 h-16 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" />
-                </svg>
+            <div className="relative overflow-hidden">
+              <div className="w-full h-48 bg-gradient-to-br from-amber-100 to-orange-200 dark:from-amber-900 dark:to-orange-800 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                <div className="w-24 h-24 bg-gray-800 dark:bg-gray-200 rounded-full flex items-center justify-center">
+                  <svg className="w-12 h-12 text-white dark:text-gray-800" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+                  </svg>
+                </div>
               </div>
             </div>
             
             {/* Product Details */}
             <div className="p-4">
               {/* Product Name */}
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+              <h3 className="font-semibold text-sm mb-2 text-gray-900 dark:text-white line-clamp-2">
                 {product.name}
               </h3>
               
               {/* Rating */}
-              <div className="flex items-center space-x-2 mb-3">
+              <div className="flex items-center space-x-1 mb-3">
                 {renderStars(product.rating)}
-                <span className="text-sm text-gray-500">({product.reviews})</span>
+                <span className="text-xs text-gray-500 ml-1">({product.reviews})</span>
               </div>
               
               {/* Pricing */}
               <div className="mb-4">
                 <div className="flex items-center space-x-2">
-                  <span className="text-2xl font-bold text-orange-500">{product.salePrice}</span>
-                  <span className="text-lg text-gray-500 line-through">{product.originalPrice}</span>
+                  <span className="text-lg font-bold text-orange-500">{product.salePrice}</span>
+                  <span className="text-sm text-gray-500 line-through">{product.originalPrice}</span>
                 </div>
               </div>
               
               {/* Add to Cart Button */}
-              <button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
+              <button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2.5 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg text-sm">
                 Add to Cart
               </button>
             </div>
