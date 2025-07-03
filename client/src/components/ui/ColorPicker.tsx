@@ -38,7 +38,7 @@ export default function ColorPicker() {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center space-x-2 px-3 py-2 rounded-md hover:bg-black/10 dark:hover:bg-white/10 transition-all duration-300 hover:scale-105"
+        className={`flex items-center space-x-2 px-3 py-2 rounded-md hover:bg-black/10 dark:hover:bg-white/10 transition-all duration-300 hover:scale-105 ${isOpen ? 'bg-black/20 dark:bg-white/20' : ''}`}
         title="Change color theme"
       >
         <Palette className="w-4 h-4" />
@@ -51,7 +51,7 @@ export default function ColorPicker() {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full mt-2 right-0 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 p-4 z-50 min-w-[320px]">
+        <div className="absolute top-full mt-2 right-0 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 p-4 z-[9999] w-[300px]">
           {/* Header */}
           <div className="flex items-center space-x-2 mb-3 pb-2 border-b border-gray-200 dark:border-gray-600">
             <Palette className="w-4 h-4 text-gray-600 dark:text-gray-400" />
