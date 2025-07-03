@@ -1,0 +1,170 @@
+export default function SmartphonesSection() {
+  const smartphones = [
+    {
+      id: 1,
+      name: "Samsung Galaxy S23 Ultra",
+      image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300&h=300&fit=crop&crop=center",
+      originalPrice: "$1299.99",
+      salePrice: "$1199.00",
+      rating: 4.8,
+      reviews: 256,
+      discount: "-8%",
+      brand: "Samsung",
+      storage: "256GB"
+    },
+    {
+      id: 2,
+      name: "iPhone 14 Pro 128GB",
+      image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=300&h=300&fit=crop&crop=center",
+      originalPrice: "$999.99",
+      salePrice: "$799.00",
+      rating: 4.9,
+      reviews: 512,
+      discount: "-20%",
+      brand: "Apple",
+      storage: "128GB"
+    },
+    {
+      id: 3,
+      name: "OnePlus 11 5G 256GB",
+      image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=300&fit=crop&crop=center",
+      originalPrice: "$799.99",
+      salePrice: "$699.00",
+      rating: 4.7,
+      reviews: 189,
+      discount: "-13%",
+      brand: "OnePlus",
+      storage: "256GB"
+    },
+    {
+      id: 4,
+      name: "Xiaomi 13 Pro 512GB",
+      image: "https://images.unsplash.com/photo-1567581935884-3349723552ca?w=300&h=300&fit=crop&crop=center",
+      originalPrice: "$1199.99",
+      salePrice: "$1019.00",
+      rating: 4.6,
+      reviews: 134,
+      discount: "-15%",
+      brand: "Xiaomi",
+      storage: "512GB"
+    }
+  ];
+
+  const renderStars = (rating: number) => {
+    const stars = [];
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = rating % 1 !== 0;
+
+    for (let i = 0; i < fullStars; i++) {
+      stars.push(
+        <i key={i} className="fas fa-star text-yellow-400"></i>
+      );
+    }
+
+    if (hasHalfStar) {
+      stars.push(
+        <i key="half" className="fas fa-star-half-alt text-yellow-400"></i>
+      );
+    }
+
+    const remainingStars = 5 - Math.ceil(rating);
+    for (let i = 0; i < remainingStars; i++) {
+      stars.push(
+        <i key={`empty-${i}`} className="far fa-star text-yellow-400"></i>
+      );
+    }
+
+    return stars;
+  };
+
+  return (
+    <div className="mb-8">
+      {/* Section Header */}
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Smartphones & Tablets</h2>
+        <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">View All →</a>
+      </div>
+
+      {/* Category Tags */}
+      <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
+        <button className="bg-yellow-500 text-white px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap">
+          Featured Phones
+        </button>
+        <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
+          Accessories
+        </button>
+        <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
+          Cases
+        </button>
+        <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
+          All in One
+        </button>
+        <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
+          Audio Speakers
+        </button>
+      </div>
+
+      {/* Products Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {smartphones.map((product) => (
+          <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-1">
+            {/* Discount Badge */}
+            <div className="absolute top-3 right-3 z-10">
+              <span className="bg-red-500 text-white text-sm font-bold px-2 py-1 rounded">
+                {product.discount}
+              </span>
+            </div>
+            
+            {/* Wishlist Button */}
+            <button className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10">
+              <i className="fas fa-heart text-gray-600 dark:text-gray-300"></i>
+            </button>
+            
+            {/* Product Image */}
+            <div className="relative overflow-hidden">
+              <img 
+                src={product.image} 
+                alt={product.name} 
+                className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" 
+              />
+            </div>
+            
+            {/* Product Details */}
+            <div className="p-4">
+              {/* Brand & Storage */}
+              <div className="flex justify-between items-center mb-2">
+                <span className="text-xs text-gray-500 bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded">
+                  {product.brand} • {product.storage}
+                </span>
+              </div>
+              
+              {/* Product Name */}
+              <h3 className="font-semibold text-sm mb-2 text-gray-900 dark:text-white line-clamp-2">
+                {product.name}
+              </h3>
+              
+              {/* Rating */}
+              <div className="flex items-center space-x-1 mb-3">
+                {renderStars(product.rating)}
+                <span className="text-xs text-gray-500 ml-1">({product.reviews})</span>
+              </div>
+              
+              {/* Pricing */}
+              <div className="mb-4">
+                <div className="flex items-center space-x-2">
+                  <span className="text-lg font-bold text-orange-500">{product.salePrice}</span>
+                  <span className="text-sm text-gray-500 line-through">{product.originalPrice}</span>
+                </div>
+              </div>
+              
+              {/* Add to Cart Button */}
+              <button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2.5 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg text-sm">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

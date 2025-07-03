@@ -10,6 +10,7 @@ import CategoryHighlightTiles from "@/components/home/CategoryHighlightTiles";
 import AdvertisingTiles from "@/components/home/AdvertisingTiles";
 import TrustBadges from "@/components/home/TrustBadges";
 import DailyDealsSection from "@/components/home/DailyDealsSection";
+import SmartphonesSection from "@/components/home/SmartphonesSection";
 
 
 
@@ -39,6 +40,9 @@ export default function EnhancedHome() {
             
             {/* Daily Deals Section */}
             <DailyDealsSection />
+            
+            {/* Smartphones Section */}
+            <SmartphonesSection />
             
             {/* Category Tiles */}
             <CategoryHighlightTiles />
