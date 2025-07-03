@@ -2,7 +2,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white">
       {/* Newsletter Section */}
-      <div className="bg-yellow-400 text-gray-900 py-3 hidden md:block">
+      <div className="bg-yellow-400 text-gray-900 py-3">
         <div className="mx-auto px-4" style={{ maxWidth: '1500px' }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
@@ -31,7 +31,7 @@ export default function Footer() {
       </div>
 
       {/* Main Footer Content */}
-      <div className="py-8 hidden md:block">
+      <div className="py-8">
         <div className="mx-auto px-4" style={{ maxWidth: '1500px' }}>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
             
@@ -168,19 +168,19 @@ export default function Footer() {
       <div className="bg-gray-100 dark:bg-gray-800 border-t border-gray-300 dark:border-gray-600 py-3">
         <div className="mx-auto px-4" style={{ maxWidth: '1500px' }}>
           <div className="flex flex-col md:flex-row justify-between items-center text-sm">
-            <div className="hidden md:flex space-x-6 mb-1 md:mb-0">
+            <div className="flex space-x-6 mb-1 md:mb-0">
               <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Cookie Policy</a>
               <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Privacy Policy</a>
               <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Security Policy</a>
             </div>
             
-            <div className="text-center w-full md:w-auto">
+            <div className="text-center">
               <p className="text-gray-600 dark:text-gray-400">
                 © 2025 AVEENIX. All rights reserved.
               </p>
             </div>
             
-            <div className="hidden md:flex space-x-6 mt-4 md:mt-0">
+            <div className="flex space-x-6 mt-4 md:mt-0">
               <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Seller Policy</a>
               <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Site Map</a>
               <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Terms of Service</a>
