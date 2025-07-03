@@ -38,16 +38,10 @@ export default function ColorPicker() {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center space-x-2 px-3 py-2 rounded-md hover:bg-black/10 dark:hover:bg-white/10 transition-all duration-300 hover:scale-105 ${isOpen ? 'bg-black/20 dark:bg-white/20' : ''}`}
+        className="flex items-center space-x-2 px-3 py-2 hover:text-orange-500 transition-colors"
         title="Change color theme"
       >
-        <div className="flex items-center space-x-1">
-          <Palette className="w-4 h-4 text-black dark:text-white" />
-          <div 
-            className="w-3 h-3 rounded-sm border border-white dark:border-gray-300"
-            style={{ backgroundColor: currentColor?.color }}
-          />
-        </div>
+        <Palette className="w-4 h-4 mr-1" />
         <span className="text-sm font-medium hidden md:inline">Color</span>
         <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
       </button>

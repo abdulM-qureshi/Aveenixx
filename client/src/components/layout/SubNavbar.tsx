@@ -46,7 +46,7 @@ export default function SubNavbar() {
           <ColorPicker />
           <button 
             onClick={toggleDarkMode}
-            className="flex items-center hover:text-orange-500 transition-all duration-300 hover:scale-105 px-2 py-1 rounded-md hover:bg-black/10 dark:hover:bg-white/10"
+            className="flex items-center hover:text-orange-500 transition-colors px-2 py-1"
             title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
             {theme === "dark" ? (
