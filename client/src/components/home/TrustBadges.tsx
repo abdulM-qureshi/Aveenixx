@@ -58,9 +58,9 @@ export default function TrustBadges() {
       </div>
 
       {/* Desktop: Flex Layout */}
-      <div className="hidden md:flex flex-wrap justify-center items-center gap-6 md:gap-8">
+      <div className="hidden md:flex justify-between items-center px-4 lg:px-8">
         {badges.map((badge, index) => (
-          <div key={index} className="flex items-center space-x-2.5 text-center">
+          <div key={index} className="flex items-center space-x-2.5 text-center flex-1 justify-center">
             <div className="flex-shrink-0">
               {badge.icon}
             </div>
