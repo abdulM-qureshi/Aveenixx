@@ -13,7 +13,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white">
       {/* Newsletter Section */}
-      <div className="bg-yellow-400 text-gray-900 py-3">
+      <div className="bg-yellow-400 text-gray-900 py-2">
         <div className="mx-auto px-4" style={{ maxWidth: '1500px' }}>
           {/* Mobile Layout */}
           <div className="block md:hidden">
