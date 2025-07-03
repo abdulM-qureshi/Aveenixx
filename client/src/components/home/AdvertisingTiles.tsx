@@ -31,26 +31,16 @@ export default function AdvertisingTiles() {
       icon: <Headphones className="w-16 h-16" />,
       bgColor: "bg-gradient-to-r from-yellow-400 to-orange-500",
       textColor: "text-white"
-    },
-    {
-      title: "MEGA SALE!",
-      subtitle: "SMART",
-      subtitle2: "ACCESSORIES",
-      discount: "UP TO 70% OFF!",
-      buttonText: "SHOP NOW",
-      icon: <ShoppingBag className="w-16 h-16" />,
-      bgColor: "bg-gradient-to-r from-green-400 to-teal-600",
-      textColor: "text-white"
     }
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="max-w-7xl mx-auto px-4 py-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {tiles.map((tile, index) => (
           <div
             key={index}
-            className={`${tile.bgColor} ${tile.textColor} rounded-lg p-6 relative overflow-hidden group hover:shadow-lg transition-all duration-300 cursor-pointer`}
+            className={`${tile.bgColor} ${tile.textColor} rounded-lg p-4 relative overflow-hidden group hover:shadow-lg transition-all duration-300 cursor-pointer`}
           >
             <div className="flex flex-col h-full">
               <div className="flex-1">
