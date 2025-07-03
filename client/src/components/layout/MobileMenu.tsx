@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { X, Menu, ChevronDown, ChevronRight, Search, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag } from "lucide-react";
+import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag } from "lucide-react";
 import { mockCategories } from "@/lib/products";
 
 export default function MobileMenu() {
@@ -138,15 +138,24 @@ export default function MobileMenu() {
                 {isExpanded('settings') && (
                   <div className="space-y-2 ml-4">
                     <div className="flex items-center justify-between py-2">
-                      <span className="text-gray-600 dark:text-gray-300">Country</span>
+                      <div className="flex items-center">
+                        <Globe className="w-4 h-4 mr-3 text-gray-500" />
+                        <span className="text-gray-600 dark:text-gray-300">Country</span>
+                      </div>
                       <span className="text-sm text-gray-500">US</span>
                     </div>
                     <div className="flex items-center justify-between py-2">
-                      <span className="text-gray-600 dark:text-gray-300">Language</span>
+                      <div className="flex items-center">
+                        <Languages className="w-4 h-4 mr-3 text-gray-500" />
+                        <span className="text-gray-600 dark:text-gray-300">Language</span>
+                      </div>
                       <span className="text-sm text-gray-500">English</span>
                     </div>
                     <div className="flex items-center justify-between py-2">
-                      <span className="text-gray-600 dark:text-gray-300">Currency</span>
+                      <div className="flex items-center">
+                        <DollarSign className="w-4 h-4 mr-3 text-gray-500" />
+                        <span className="text-gray-600 dark:text-gray-300">Currency</span>
+                      </div>
                       <span className="text-sm text-gray-500">USD</span>
                     </div>
                   </div>
