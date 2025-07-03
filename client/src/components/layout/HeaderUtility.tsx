@@ -10,7 +10,7 @@ export default function HeaderUtility() {
           </span>
         </div>
         <div className="hidden md:flex items-center text-gray-600 dark:text-gray-300">
-          <i className="fas fa-calendar mr-1"></i> Tuesday, July 1, 2025 | 22°C Sydney
+          Tuesday, July 1, 2025 | 22°C Sydney
         </div>
         <div className="flex items-center space-x-1 text-gray-600 dark:text-gray-300 text-xs">
           <a href="#" className="flex items-center hover:text-orange-500 transition-colors px-2">
