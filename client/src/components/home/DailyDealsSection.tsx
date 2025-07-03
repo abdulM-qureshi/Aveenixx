@@ -82,7 +82,10 @@ export default function DailyDealsSection() {
     <div className="mb-8">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Daily Deals</h2>
+        <div className="relative">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white pb-2">Daily Deals</h2>
+          <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
+        </div>
         <div className="flex items-center space-x-4">
           <div className="flex items-center space-x-2 bg-yellow-500 text-white px-4 py-2 rounded-full">
             <Clock className="w-4 h-4" />
