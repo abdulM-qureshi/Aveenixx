@@ -55,9 +55,9 @@ export default function MobileMenu() {
           />
           
           {/* Menu Panel */}
-          <div className="fixed left-0 top-0 h-full w-full max-w-sm bg-white dark:bg-gray-800 shadow-xl overflow-y-auto flex flex-col">
+          <div className="fixed left-0 top-0 h-full w-full max-w-sm bg-white dark:bg-gray-800 shadow-xl flex flex-col">
             {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b dark:border-gray-700">
+            <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0">
               <div className="flex items-center">
                 <span className="bg-red-500 text-white px-2 py-1 rounded mr-2 font-bold">A</span>
                 <span className="text-xl font-bold text-gray-900 dark:text-white">AVEENIX</span>
@@ -71,7 +71,7 @@ export default function MobileMenu() {
             </div>
 
             {/* Menu Content */}
-            <div className="flex-1 p-4 space-y-6 min-h-0">
+            <div className="flex-1 overflow-y-auto p-4 space-y-6">
               {/* Search Bar */}
               <div className="relative">
                 <div className="flex bg-yellow-400 rounded-full p-1">
@@ -274,7 +274,7 @@ export default function MobileMenu() {
             </div>
 
             {/* Footer Section - Fixed at bottom */}
-            <div className="p-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+            <div className="flex-shrink-0 p-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
               <div className="text-center text-xs text-gray-500 dark:text-gray-400 space-y-1">
                 <p>© 2025 Aveenix. All rights reserved.</p>
                 <p>Version 1.0.0</p>
