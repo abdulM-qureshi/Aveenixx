@@ -47,11 +47,6 @@ export default function EnhancedHome() {
             {/* Category Tiles */}
             <CategoryHighlightTiles />
             
-            {/* Countdown Timer */}
-            <div className="mb-6">
-              <CountdownTimer />
-            </div>
-            
             {/* Product Grid with enhanced hover effects */}
             <ProductGrid />
           </div>
