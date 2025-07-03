@@ -38,10 +38,10 @@ export default function CategoryHighlightTiles() {
             className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center hover:shadow-md transition-all duration-300 cursor-pointer group transform hover:-translate-y-1"
           >
             <div className="relative">
-              <div className="w-12 h-12 mx-auto mb-2 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center group-hover:bg-yellow-200 dark:group-hover:bg-yellow-800 transition-colors">
+              <div className="w-12 h-12 mx-auto mb-2 flex items-center justify-center">
                 {(() => {
                   const IconComponent = getIconForCategory(category.name);
-                  return <IconComponent className="w-6 h-6 text-gray-600 dark:text-gray-400 group-hover:text-yellow-600 dark:group-hover:text-yellow-400 transition-colors" />;
+                  return <IconComponent className="w-8 h-8 text-gray-600 dark:text-gray-400 group-hover:text-yellow-600 dark:group-hover:text-yellow-400 transition-colors" />;
                 })()}
               </div>
               {category.isHot && (
