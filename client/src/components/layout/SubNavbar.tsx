@@ -10,7 +10,7 @@ export default function SubNavbar() {
 
   return (
     <div className="bg-yellow-300 dark:bg-yellow-600 px-2 md:px-4 py-3">
-      <div className="mx-auto flex space-x-3 md:space-x-6 text-sm font-medium md:overflow-x-auto" style={{ maxWidth: '1500px' }}>
+      <div className="mx-auto flex space-x-2 md:space-x-4 text-sm font-medium overflow-hidden" style={{ maxWidth: '1500px' }}>
         <a href="#" className="flex items-center hover:text-orange-500 transition-colors whitespace-nowrap">
           <Smartphone className="w-4 h-4 mr-1" /> Phones
         </a>
@@ -41,7 +41,7 @@ export default function SubNavbar() {
         <a href="#" className="hidden md:flex items-center hover:text-orange-500 transition-colors whitespace-nowrap">
           <Gift className="w-4 h-4 mr-1" /> Gifts
         </a>
-        <div className="ml-auto flex space-x-4">
+        <div className="ml-auto flex space-x-2 md:space-x-4 flex-shrink-0">
           <button 
             className="hidden md:flex items-center hover:text-orange-500 transition-colors"
           >
