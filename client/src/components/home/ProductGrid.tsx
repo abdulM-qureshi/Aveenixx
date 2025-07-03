@@ -39,7 +39,10 @@ export default function ProductGrid() {
       {/* Recently Added Section */}
       <div className="mb-6">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Recently Added</h2>
+          <div className="relative">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white pb-2">Recently Added</h2>
+            <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
+          </div>
           <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">View All →</a>
         </div>
 
@@ -58,7 +61,10 @@ export default function ProductGrid() {
 
       {/* Recently Viewed Section */}
       <div className="mb-8">
-        <h3 className="text-lg font-bold mb-4 text-gray-900 dark:text-white">Recently Viewed</h3>
+        <div className="relative">
+          <h3 className="text-lg font-bold mb-4 text-gray-900 dark:text-white pb-2">Recently Viewed</h3>
+          <div className="absolute bottom-2 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
+        </div>
         <div className="flex space-x-3 overflow-x-auto pb-2">
           <div className="flex-shrink-0 w-16 h-16 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center">
             <i className="fas fa-headphones text-xl text-gray-400"></i>
