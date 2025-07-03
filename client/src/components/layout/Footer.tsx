@@ -13,7 +13,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white">
       {/* Newsletter Section */}
-      <div className="bg-yellow-400 text-gray-900 py-2">
+      <div className="bg-yellow-400 text-gray-900 py-3">
         <div className="mx-auto px-4" style={{ maxWidth: '1500px' }}>
           {/* Mobile Layout */}
           <div className="block md:hidden">
@@ -38,7 +38,7 @@ export default function Footer() {
                 placeholder="Enter email"
                 className="flex-1 px-3 py-2 text-sm bg-transparent border-none focus:outline-none focus:ring-0 rounded-full"
               />
-              <button className="bg-gray-800 text-white px-8 py-4 text-sm rounded-full hover:bg-gray-700 transition-colors font-medium whitespace-nowrap">
+              <button className="bg-gray-800 text-white px-6 py-3 text-sm rounded-full hover:bg-gray-700 transition-colors font-medium whitespace-nowrap">
                 Get Coupon
               </button>
             </div>
@@ -63,7 +63,7 @@ export default function Footer() {
                 placeholder="Enter your email address"
                 className="px-3 py-1.5 text-sm bg-transparent border-none focus:outline-none focus:ring-0 w-52 rounded-full"
               />
-              <button className="bg-gray-800 text-white px-8 py-3.5 text-sm rounded-full hover:bg-gray-700 transition-colors font-medium">
+              <button className="bg-gray-800 text-white px-6 py-2.5 text-sm rounded-full hover:bg-gray-700 transition-colors font-medium">
                 Get My $20 Coupon
               </button>
             </div>
