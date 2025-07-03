@@ -43,10 +43,11 @@ export default function MainNavbar() {
             <i className="far fa-user mr-1"></i>
             <span className="hidden lg:block">Login</span>
           </a>
-          <div className="flex items-center bg-gray-900 text-white px-3 py-2 rounded hover:bg-gray-800 transition-colors cursor-pointer">
-            <i className="fas fa-shopping-cart mr-2"></i>
-            <span>${cartTotal}</span>
-          </div>
+          <a href="#" className="hover:text-orange-500 transition-colors flex items-center">
+            <i className="far fa-shopping-cart mr-1"></i>
+            <span className="hidden lg:block">Shopping Cart</span>
+            <span className="ml-1">${cartTotal}</span>
+          </a>
         </div>
       </div>
     </div>
