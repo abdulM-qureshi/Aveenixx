@@ -65,6 +65,16 @@ export default function DailyDealsSection() {
       rating: 4.7,
       reviews: 156,
       discount: "-22%"
+    },
+    {
+      id: 5,
+      name: "Wireless Bluetooth Speaker",
+      image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300&h=300&fit=crop&crop=center",
+      originalPrice: "$89.99",
+      salePrice: "$64.99",
+      rating: 4.4,
+      reviews: 73,
+      discount: "-28%"
     }
   ];
 
@@ -100,7 +110,7 @@ export default function DailyDealsSection() {
       </div>
 
       {/* Products Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         {dailyDeals.map((product) => (
           <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-1">
             {/* Discount Badge */}
