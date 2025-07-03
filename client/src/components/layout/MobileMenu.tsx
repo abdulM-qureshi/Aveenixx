@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { X, Menu, ChevronDown, ChevronRight, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag } from "lucide-react";
+import { X, Menu, ChevronDown, ChevronRight, Search, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag } from "lucide-react";
 import { mockCategories } from "@/lib/products";
 
 export default function MobileMenu() {
@@ -70,6 +70,20 @@ export default function MobileMenu() {
 
             {/* Menu Content */}
             <div className="p-4 space-y-6">
+              {/* Search Bar */}
+              <div className="relative">
+                <div className="flex bg-yellow-400 rounded-full p-1">
+                  <input
+                    type="text"
+                    placeholder="Search for Products"
+                    className="flex-1 px-4 py-2 bg-white rounded-full text-gray-900 placeholder-gray-500 text-sm focus:outline-none"
+                  />
+                  <button className="bg-yellow-500 hover:bg-yellow-600 p-2 rounded-full transition-colors">
+                    <Search className="w-5 h-5 text-white" />
+                  </button>
+                </div>
+              </div>
+
               {/* Categories Section */}
               <div>
                 <button
