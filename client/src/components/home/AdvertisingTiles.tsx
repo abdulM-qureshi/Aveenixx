@@ -50,7 +50,7 @@ export default function AdvertisingTiles() {
         {tiles.map((tile, index) => (
           <div
             key={index}
-            className={`${tile.bgColor} ${tile.textColor} rounded-lg p-3 relative overflow-hidden group hover:shadow-lg transition-all duration-300 cursor-pointer h-32`}
+            className={`${tile.bgColor} ${tile.textColor} rounded-lg p-4 relative overflow-hidden group hover:shadow-lg transition-all duration-300 cursor-pointer h-36`}
           >
             <div className="flex items-center justify-between h-full">
               <div className="flex-1">
