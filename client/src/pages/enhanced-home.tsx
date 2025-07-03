@@ -26,7 +26,7 @@ export default function EnhancedHome() {
       
       {/* Main Content */}
       <div className="mx-auto px-4 py-4" style={{ maxWidth: '1500px' }}>
-        <div className="flex gap-6">
+        <div className="flex gap-4">
           <SidebarCategories />
           <div className="flex-1">
             {/* Enhanced Hero Section */}

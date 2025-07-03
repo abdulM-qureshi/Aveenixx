@@ -26,7 +26,7 @@ export default function ProductGrid() {
           <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">View All →</a>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {mockProducts.slice(0, 4).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
