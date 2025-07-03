@@ -77,7 +77,7 @@ export default function ProductGrid() {
         </div>
         
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-4">
-          {recentlyViewedProducts.slice(0, isMobile ? 5 : 4).map((product) => (
+          {recentlyViewedProducts.slice(0, isMobile ? 6 : 4).map((product) => (
             <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 p-4 text-center group transform hover:-translate-y-1">
               <div className="h-24 rounded mb-2 overflow-hidden relative">
                 <img 
