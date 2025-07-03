@@ -28,15 +28,8 @@ export default function EnhancedHome() {
           <div className="flex-1">
             {/* Enhanced Hero Section */}
             <HeroBannerCarousel />
-          </div>
-        </div>
-        
-        <div className="flex gap-6">
-          <div className="w-64 flex-shrink-0">
-            {/* Empty space to align with sidebar */}
-          </div>
-          <div className="flex-1">
-            {/* Advertising Tiles */}
+            
+            {/* Advertising Tiles - Right after hero banner */}
             <AdvertisingTiles />
             
             {/* Category Tiles */}
