@@ -15,14 +15,14 @@ export default function MainNavbar() {
             AVEENIX
           </div>
         </div>
-        <div className="flex flex-grow mx-4 max-w-2xl">
+        <div className="flex flex-grow mx-2 md:mx-4 max-w-2xl">
           <div className="flex w-full bg-white rounded-full shadow-sm border-2 border-gray-300 overflow-hidden">
             <input 
               type="text" 
               placeholder="Search for Products" 
-              className="flex-grow px-5 py-2.5 border-none outline-none text-gray-900 bg-transparent text-sm" 
+              className="flex-grow px-3 md:px-5 py-2 md:py-2.5 border-none outline-none text-gray-900 bg-transparent text-sm" 
             />
-            <select className="bg-transparent px-4 py-2.5 border-l border-gray-300 text-gray-700 outline-none cursor-pointer text-sm">
+            <select className="hidden md:block bg-transparent px-4 py-2.5 border-l border-gray-300 text-gray-700 outline-none cursor-pointer text-sm">
               <option>All Categories</option>
               <option>Electronics</option>
               <option>Fashion</option>
@@ -30,7 +30,7 @@ export default function MainNavbar() {
               <option>Gaming</option>
               <option>Cameras</option>
             </select>
-            <button className="bg-yellow-400 px-5 py-2.5 hover:bg-yellow-500 transition-colors flex items-center justify-center">
+            <button className="bg-yellow-400 px-3 md:px-5 py-2 md:py-2.5 hover:bg-yellow-500 transition-colors flex items-center justify-center">
               <i className="fas fa-search text-gray-900 text-sm"></i>
             </button>
           </div>
