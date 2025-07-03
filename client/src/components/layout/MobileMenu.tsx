@@ -228,34 +228,47 @@ export default function MobileMenu() {
               </div>
 
               {/* Legal & Policies */}
-              <div className="pt-4 border-t dark:border-gray-700">
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Legal & Policies</h3>
-                <div className="space-y-2">
-                  <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
-                    <FileText className="w-4 h-4 mr-3 text-gray-500" />
-                    Cookie Policy
-                  </a>
-                  <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
-                    <Shield className="w-4 h-4 mr-3 text-gray-500" />
-                    Privacy Policy
-                  </a>
-                  <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
-                    <Lock className="w-4 h-4 mr-3 text-gray-500" />
-                    Security Policy
-                  </a>
-                  <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
-                    <Store className="w-4 h-4 mr-3 text-gray-500" />
-                    Seller Policy
-                  </a>
-                  <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
-                    <Map className="w-4 h-4 mr-3 text-gray-500" />
-                    Site Map
-                  </a>
-                  <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
-                    <ScrollText className="w-4 h-4 mr-3 text-gray-500" />
-                    Terms of Service
-                  </a>
-                </div>
+              <div>
+                <button
+                  onClick={() => toggleSection('legal')}
+                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3"
+                >
+                  <span>Legal & Policies</span>
+                  {isExpanded('legal') ? (
+                    <ChevronDown className="w-5 h-5" />
+                  ) : (
+                    <ChevronRight className="w-5 h-5" />
+                  )}
+                </button>
+                
+                {isExpanded('legal') && (
+                  <div className="space-y-2 ml-4">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                      <FileText className="w-4 h-4 mr-3 text-gray-500" />
+                      Cookie Policy
+                    </a>
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                      <Shield className="w-4 h-4 mr-3 text-gray-500" />
+                      Privacy Policy
+                    </a>
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                      <Lock className="w-4 h-4 mr-3 text-gray-500" />
+                      Security Policy
+                    </a>
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                      <Store className="w-4 h-4 mr-3 text-gray-500" />
+                      Seller Policy
+                    </a>
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                      <Map className="w-4 h-4 mr-3 text-gray-500" />
+                      Site Map
+                    </a>
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                      <ScrollText className="w-4 h-4 mr-3 text-gray-500" />
+                      Terms of Service
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
           </div>
