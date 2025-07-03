@@ -49,8 +49,12 @@ export default function ProductGrid() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {recentProducts.map((product) => (
             <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 text-center">
-              <div className="h-24 bg-gray-200 dark:bg-gray-700 rounded mb-2 flex items-center justify-center">
-                <i className={`${getIconForCategory(product.category)} text-2xl text-gray-400`}></i>
+              <div className="h-24 rounded mb-2 overflow-hidden">
+                <img 
+                  src={product.imageUrl} 
+                  alt={product.name} 
+                  className="w-full h-full object-cover rounded" 
+                />
               </div>
               <h4 className="text-xs font-medium mb-1">{product.name}</h4>
               <p className="text-sm font-bold text-orange-500">${product.price}</p>
@@ -66,14 +70,26 @@ export default function ProductGrid() {
           <div className="absolute bottom-2 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
         </div>
         <div className="flex space-x-3 overflow-x-auto pb-2">
-          <div className="flex-shrink-0 w-16 h-16 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center">
-            <i className="fas fa-headphones text-xl text-gray-400"></i>
+          <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=100&h=100&fit=crop&crop=center" 
+              alt="Gaming Headset" 
+              className="w-full h-full object-cover" 
+            />
           </div>
-          <div className="flex-shrink-0 w-16 h-16 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center">
-            <i className="fas fa-laptop text-xl text-gray-400"></i>
+          <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=100&h=100&fit=crop&crop=center" 
+              alt="Laptop" 
+              className="w-full h-full object-cover" 
+            />
           </div>
-          <div className="flex-shrink-0 w-16 h-16 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center">
-            <i className="fas fa-mouse text-xl text-gray-400"></i>
+          <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=100&h=100&fit=crop&crop=center" 
+              alt="Wireless Mouse" 
+              className="w-full h-full object-cover" 
+            />
           </div>
         </div>
       </div>
