@@ -43,7 +43,7 @@ export default function ProductGrid() {
           <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">View All →</a>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3">
           {recentProducts.map((product) => (
             <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 p-4 text-center group transform hover:-translate-y-1">
               <div className="h-24 rounded mb-2 overflow-hidden relative">

@@ -589,6 +589,22 @@ export const recentProducts: Product[] = [
     isOnSale: false,
     discountPercentage: 0,
   },
+  {
+    id: 15,
+    name: "Wireless Earbuds Pro",
+    description: "Premium noise-canceling wireless earbuds",
+    price: "179.99",
+    originalPrice: null,
+    category: "Audio",
+    brand: "Apple",
+    imageUrl: "https://images.unsplash.com/photo-1588423771073-b8903fbb85b5?w=300&h=300&fit=crop&crop=center",
+    rating: "4.8",
+    reviewCount: 156,
+    isNew: true,
+    isBestseller: false,
+    isOnSale: false,
+    discountPercentage: 0,
+  },
 ];
 
 export const bestSellerProducts: Product[] = [
