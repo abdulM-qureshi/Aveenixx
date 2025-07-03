@@ -46,28 +46,30 @@ export default function NewsletterBanner() {
         
         {/* Form */}
         <form onSubmit={handleSubmit} className="flex justify-center max-w-lg mx-auto mb-6">
-          <input 
-            type="email" 
-            placeholder="Enter your email address" 
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="flex-1 px-5 py-4 rounded-l-lg border-none outline-none bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 shadow-lg focus:ring-2 focus:ring-orange-500 text-base" 
-            required
-          />
-          <button 
-            type="submit"
-            disabled={isSubmitted}
-            className="bg-orange-500 hover:bg-orange-600 disabled:bg-green-500 text-white px-8 py-4 rounded-r-lg font-bold transition-all duration-300 shadow-lg hover:shadow-xl text-base"
-          >
-            {isSubmitted ? (
-              <span className="flex items-center">
-                <Star className="w-5 h-5 mr-2 fill-current" />
-                Success!
-              </span>
-            ) : (
-              "Get My $20 Coupon"
-            )}
-          </button>
+          <div className="flex rounded-full p-1 w-full bg-white dark:bg-gray-700 shadow-lg">
+            <input 
+              type="email" 
+              placeholder="Enter your email address" 
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="flex-1 px-5 py-4 bg-transparent border-none outline-none text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:ring-0 text-base rounded-full" 
+              required
+            />
+            <button 
+              type="submit"
+              disabled={isSubmitted}
+              className="bg-orange-500 hover:bg-orange-600 disabled:bg-green-500 text-white px-8 py-4 rounded-full font-bold transition-all duration-300 shadow-lg hover:shadow-xl text-base flex-shrink-0"
+            >
+              {isSubmitted ? (
+                <span className="flex items-center">
+                  <Star className="w-5 h-5 mr-2 fill-current" />
+                  Success!
+                </span>
+              ) : (
+                "Get My $20 Coupon"
+              )}
+            </button>
+          </div>
         </form>
         
         {/* Trust Indicators */}
