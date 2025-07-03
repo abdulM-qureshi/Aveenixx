@@ -123,8 +123,8 @@ export default function DailyDealsSection() {
             </div>
             
             {/* Wishlist Button */}
-            <button className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10">
-              <i className="fas fa-heart text-red-500"></i>
+            <button className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10" title="Add to Wishlist">
+              <i className="fas fa-heart text-red-500 text-sm"></i>
             </button>
             
             {/* Product Image */}
