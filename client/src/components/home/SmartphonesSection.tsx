@@ -79,29 +79,29 @@ export default function SmartphonesSection() {
 
   return (
     <div className="mb-8">
-      {/* Section Header */}
+      {/* Section Header with Yellow Underline */}
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Smartphones & Tablets</h2>
-        <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">View All →</a>
-      </div>
-
-      {/* Category Tags */}
-      <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
-        <button className="bg-yellow-500 text-white px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap">
-          Featured Phones
-        </button>
-        <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
-          Accessories
-        </button>
-        <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
-          Cases
-        </button>
-        <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
-          All in One
-        </button>
-        <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
-          Audio Speakers
-        </button>
+        <div className="relative">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white pb-2">Smartphones & Tablets</h2>
+          <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
+        </div>
+        <div className="flex gap-2 overflow-x-auto">
+          <button className="bg-yellow-500 text-white px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap">
+            Featured Phones
+          </button>
+          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
+            Accessories
+          </button>
+          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
+            Cases
+          </button>
+          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
+            All in One
+          </button>
+          <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
+            Audio Speakers
+          </button>
+        </div>
       </div>
 
       {/* Products Grid */}
