@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ShoppingCart } from "lucide-react";
 
 export default function MainNavbar() {
   const [cartTotal] = useState("0.00");
@@ -44,7 +45,7 @@ export default function MainNavbar() {
             <span className="hidden lg:block">Login</span>
           </a>
           <a href="#" className="hover:text-orange-500 transition-colors flex items-center">
-            <i className="far fa-shopping-cart mr-1"></i>
+            <ShoppingCart className="w-4 h-4 mr-1" />
             <span className="hidden lg:block">Shopping Cart</span>
             <span className="ml-1">${cartTotal}</span>
           </a>
