@@ -100,7 +100,7 @@ export default function Footer() {
           </div>
 
           {/* Social Media & App Store */}
-          <div className="mt-6 pt-4 border-t border-gray-300 dark:border-gray-600">
+          <div className="mt-6 pt-4">
             <div className="flex flex-col md:flex-row justify-between items-center">
               
               {/* Social Media Icons */}
