@@ -29,7 +29,7 @@ export default function DailyDealsSection() {
     {
       id: 1,
       name: "Gaming Headset Pro RGB",
-      image: "/api/placeholder/300/300",
+      image: "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=300&h=300&fit=crop&crop=center",
       originalPrice: "$199.99",
       salePrice: "$149.99",
       rating: 4.5,
@@ -39,7 +39,7 @@ export default function DailyDealsSection() {
     {
       id: 2,
       name: "Wireless Gaming Mouse Pro",
-      image: "/api/placeholder/300/300",
+      image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=300&h=300&fit=crop&crop=center",
       originalPrice: "$79.99",
       salePrice: "$59.99",
       rating: 4.8,
@@ -49,7 +49,7 @@ export default function DailyDealsSection() {
     {
       id: 3,
       name: "Mechanical Keyboard RGB",
-      image: "/api/placeholder/300/300",
+      image: "https://images.unsplash.com/photo-1601445638532-3c6f6c3aa1d6?w=300&h=300&fit=crop&crop=center",
       originalPrice: "$159.99",
       salePrice: "$119.99",
       rating: 4.6,
@@ -59,7 +59,7 @@ export default function DailyDealsSection() {
     {
       id: 4,
       name: "4K Gaming Monitor 27inch",
-      image: "/api/placeholder/300/300",
+      image: "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?w=300&h=300&fit=crop&crop=center",
       originalPrice: "$449.99",
       salePrice: "$349.99",
       rating: 4.7,
@@ -114,13 +114,11 @@ export default function DailyDealsSection() {
             
             {/* Product Image */}
             <div className="relative overflow-hidden">
-              <div className="w-full h-48 bg-gradient-to-br from-amber-100 to-orange-200 dark:from-amber-900 dark:to-orange-800 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                <div className="w-24 h-24 bg-gray-800 dark:bg-gray-200 rounded-full flex items-center justify-center">
-                  <svg className="w-12 h-12 text-white dark:text-gray-800" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
-                  </svg>
-                </div>
-              </div>
+              <img 
+                src={product.image} 
+                alt={product.name} 
+                className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" 
+              />
             </div>
             
             {/* Product Details */}
