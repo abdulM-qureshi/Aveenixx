@@ -188,12 +188,12 @@ export default function Footer() {
             <div>
               <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Company</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>About Us</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Blogs</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Community</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Contact Us</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Help Center</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Track your Order</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">About Us</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Blogs</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Community</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Contact Us</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Help Center</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Track your Order</span></a></li>
               </ul>
             </div>
 
@@ -201,10 +201,10 @@ export default function Footer() {
             <div>
               <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Services</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Business</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Digital</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Domains</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Hosting</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Business</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Digital</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Domains</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Hosting</span></a></li>
               </ul>
             </div>
 
@@ -212,12 +212,12 @@ export default function Footer() {
             <div>
               <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Services</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>My Account</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Track your Order</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Customer Service</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Returns/Exchange</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>FAQs</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Product Support</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">My Account</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Track your Order</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Customer Service</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Returns/Exchange</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">FAQs</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Product Support</span></a></li>
               </ul>
             </div>
 
@@ -225,12 +225,12 @@ export default function Footer() {
             <div>
               <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Services</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>My Account</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Track your Order</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Customer Service</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Returns/Exchange</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>FAQs</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Product Support</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">My Account</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Track your Order</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Customer Service</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Returns/Exchange</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">FAQs</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Product Support</span></a></li>
               </ul>
             </div>
 
@@ -238,12 +238,12 @@ export default function Footer() {
             <div>
               <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Customers</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Affiliate Program</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Become a Seller</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Buyer Protection</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Cashback Program</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Returns Policy</a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span>Shipping Policy</a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Affiliate Program</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Become a Seller</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Buyer Protection</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Cashback Program</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Returns Policy</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors flex items-center text-sm"><span className="text-yellow-500 mr-2">»</span><span className="hover:underline">Shipping Policy</span></a></li>
               </ul>
             </div>
           </div>
