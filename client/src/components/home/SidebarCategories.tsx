@@ -48,10 +48,12 @@ export default function SidebarCategories() {
       </div>
 
       {/* Daily Deals */}
-      <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg shadow-md p-4 text-white mb-6">
-        <h3 className="font-bold text-lg mb-2">Daily Deals</h3>
-        <p className="text-sm mb-4">Save up to 50% on selected items</p>
-        <button className="bg-white text-gray-900 px-4 py-2 rounded font-medium hover:bg-gray-100 transition-colors">
+      <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg shadow-md p-3 text-white mb-6 h-32 flex flex-col justify-between">
+        <div>
+          <h3 className="font-bold text-sm mb-1">Daily Deals</h3>
+          <p className="text-xs mb-2">Save up to 50% on selected items</p>
+        </div>
+        <button className="bg-white text-gray-900 px-3 py-1.5 rounded text-xs font-medium hover:bg-gray-100 transition-colors">
           View All Deals
         </button>
       </div>
