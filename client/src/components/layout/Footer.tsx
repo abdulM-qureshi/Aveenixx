@@ -4,7 +4,37 @@ export default function Footer() {
       {/* Newsletter Section */}
       <div className="bg-yellow-400 text-gray-900 py-3">
         <div className="mx-auto px-4" style={{ maxWidth: '1500px' }}>
-          <div className="flex items-center justify-between">
+          {/* Mobile Layout */}
+          <div className="block md:hidden">
+            <div className="flex items-center justify-center mb-2">
+              <div className="w-6 h-6 bg-red-500 rounded flex items-center justify-center">
+                <span className="text-white font-bold text-xs">A</span>
+              </div>
+              <span className="font-bold text-sm ml-2">AVEENIX</span>
+              <i className="fas fa-envelope text-sm ml-3"></i>
+            </div>
+            <div className="text-center mb-3">
+              <div className="text-sm">
+                <span className="font-medium">Sign up to Newsletter</span>
+                <span className="mx-1">and receive</span>
+                <span className="font-bold underline">$20 coupon</span>
+              </div>
+              <div className="text-sm">for first shopping</div>
+            </div>
+            <div className="flex">
+              <input
+                type="email"
+                placeholder="Enter email"
+                className="flex-1 px-3 py-2 text-sm rounded-l border-none focus:outline-none focus:ring-2 focus:ring-yellow-600"
+              />
+              <button className="bg-gray-800 text-white px-4 py-2 text-sm rounded-r hover:bg-gray-700 transition-colors font-medium whitespace-nowrap">
+                Get Coupon
+              </button>
+            </div>
+          </div>
+
+          {/* Desktop Layout */}
+          <div className="hidden md:flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <div className="w-6 h-6 bg-red-500 rounded flex items-center justify-center">
                 <span className="text-white font-bold text-xs">A</span>
