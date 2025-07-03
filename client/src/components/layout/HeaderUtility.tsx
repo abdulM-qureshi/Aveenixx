@@ -2,7 +2,7 @@ import { Store, MapPin, Package, ShoppingBag, User, Map, Globe2, DollarSign } fr
 
 export default function HeaderUtility() {
   return (
-    <div className="bg-gray-100 dark:bg-gray-800 text-xs py-2.5 px-4 border-b dark:border-gray-700 hidden md:block">
+    <div className="bg-gray-100 dark:bg-gray-800 text-xs py-3 px-4 border-b dark:border-gray-700 hidden md:block">
       <div className="mx-auto flex justify-between items-center" style={{ maxWidth: '1500px' }}>
         <div className="flex space-x-4 text-gray-600 dark:text-gray-300">
           <div className="flex items-center space-x-2">
