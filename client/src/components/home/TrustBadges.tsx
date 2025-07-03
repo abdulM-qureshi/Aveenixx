@@ -1,4 +1,4 @@
-import { Shield, Zap, Truck, Gift, HelpCircle } from "lucide-react";
+import { Shield, Lock, Zap, Truck, Gift, HelpCircle } from "lucide-react";
 
 export default function TrustBadges() {
   const badges = [
@@ -6,6 +6,11 @@ export default function TrustBadges() {
       icon: <Shield className="w-8 h-8 text-yellow-500" />,
       title: "Secure Payment",
       subtitle: "SSL Protected"
+    },
+    {
+      icon: <Lock className="w-8 h-8 text-yellow-500" />,
+      title: "SSL Encrypted",
+      subtitle: "Data Protected"
     },
     {
       icon: <Zap className="w-8 h-8 text-yellow-500" />,
