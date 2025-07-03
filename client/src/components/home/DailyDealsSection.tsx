@@ -1,4 +1,4 @@
-import { Clock, Eye, Scale } from "lucide-react";
+import { Clock, Eye, Scale, Heart } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -124,7 +124,7 @@ export default function DailyDealsSection() {
             
             {/* Wishlist Button */}
             <button className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10" title="Add to Wishlist">
-              <i className="fas fa-heart text-red-500 text-sm"></i>
+              <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
             </button>
             
             {/* Product Image */}
