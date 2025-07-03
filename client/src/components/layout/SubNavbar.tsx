@@ -43,7 +43,7 @@ export default function SubNavbar() {
         </a>
         <div className="ml-auto flex space-x-4">
           <button 
-            className="flex items-center hover:text-orange-500 transition-colors"
+            className="hidden md:flex items-center hover:text-orange-500 transition-colors"
           >
             <Palette className="w-4 h-4 mr-1" /> Color
           </button>
