@@ -32,13 +32,13 @@ export default function Footer() {
               </div>
               <div className="text-sm">for first shopping</div>
             </div>
-            <div className="flex">
+            <div className="flex rounded-full p-1 bg-white shadow-lg">
               <input
                 type="email"
                 placeholder="Enter email"
-                className="flex-1 px-3 py-2 text-sm rounded-l border-none focus:outline-none focus:ring-2 focus:ring-yellow-600"
+                className="flex-1 px-3 py-2 text-sm bg-transparent border-none focus:outline-none focus:ring-0 rounded-full"
               />
-              <button className="bg-gray-800 text-white px-4 py-2 text-sm rounded-r hover:bg-gray-700 transition-colors font-medium whitespace-nowrap">
+              <button className="bg-gray-800 text-white px-4 py-2 text-sm rounded-full hover:bg-gray-700 transition-colors font-medium whitespace-nowrap">
                 Get Coupon
               </button>
             </div>
@@ -57,13 +57,13 @@ export default function Footer() {
               <span className="font-bold text-base underline">$20 coupon</span>
               <span className="text-base">for first shopping</span>
             </div>
-            <div className="flex">
+            <div className="flex rounded-full p-1 bg-white shadow-lg">
               <input
                 type="email"
                 placeholder="Enter your email address"
-                className="px-3 py-1.5 text-sm rounded-l border-none focus:outline-none focus:ring-2 focus:ring-yellow-600 w-52"
+                className="px-3 py-1.5 text-sm bg-transparent border-none focus:outline-none focus:ring-0 w-52 rounded-full"
               />
-              <button className="bg-gray-800 text-white px-4 py-1.5 text-sm rounded-r hover:bg-gray-700 transition-colors font-medium">
+              <button className="bg-gray-800 text-white px-4 py-1.5 text-sm rounded-full hover:bg-gray-700 transition-colors font-medium">
                 Get My $20 Coupon
               </button>
             </div>
