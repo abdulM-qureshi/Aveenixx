@@ -33,6 +33,21 @@ export default function ProductGrid() {
         </div>
       </div>
 
+      {/* Brand Scroller */}
+      <div className="mb-8">
+        <div className="flex justify-center items-center space-x-8 py-4 overflow-x-auto scrollbar-hide">
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Microsoft</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Snapchat</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Discord</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Apple</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Google</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Netflix</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Slack</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Twitter</span>
+          <span className="text-lg font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap">Meta</span>
+        </div>
+      </div>
+
       {/* Recently Added Section */}
       <div className="mb-6">
         <div className="flex justify-between items-center mb-4">
