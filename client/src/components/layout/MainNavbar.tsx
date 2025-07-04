@@ -1,52 +1,65 @@
 import { useState } from "react";
 import { ShoppingCart, Scale } from "lucide-react";
 import MobileMenu from "./MobileMenu";
+import CartDropdown from "../cart/CartDropdown";
 
 export default function MainNavbar() {
   const [cartTotal] = useState("0.00");
+  const [isCartOpen, setIsCartOpen] = useState(false);
 
   return (
-    <div className="bg-gray-100 dark:bg-gray-800 px-4 py-4 shadow-md">
-      <div className="mx-auto flex justify-between items-center" style={{ maxWidth: '1500px' }}>
-        <div className="flex items-center">
-          <MobileMenu />
-          <div className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white flex items-center ml-2 lg:ml-0">
-            <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 text-xl lg:text-2xl">A</span>
-            AVEENIX
+    <>
+      <div className="bg-gray-100 dark:bg-gray-800 px-4 py-4 shadow-md">
+        <div className="mx-auto flex justify-between items-center" style={{ maxWidth: '1500px' }}>
+          <div className="flex items-center">
+            <MobileMenu />
+            <div className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white flex items-center ml-2 lg:ml-0">
+              <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 text-xl lg:text-2xl">A</span>
+              AVEENIX
+            </div>
           </div>
-        </div>
-        <div className="hidden md:flex flex-grow mx-4 max-w-2xl">
-          <div className="flex rounded-full p-1 w-full" style={{ backgroundColor: 'var(--primary-color)' }}>
-            <input
-              type="text"
-              placeholder="Search for Products"
-              className="flex-1 px-4 py-3 bg-white dark:bg-gray-700 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none"
-            />
-            <button className="px-5 py-3 rounded-full transition-colors flex items-center justify-center hover:bg-white/20">
-              <i className="fas fa-search text-white hover:text-white/80 text-sm transition-colors"></i>
+          <div className="hidden md:flex flex-grow mx-4 max-w-2xl">
+            <div className="flex rounded-full p-1 w-full" style={{ backgroundColor: 'var(--primary-color)' }}>
+              <input
+                type="text"
+                placeholder="Search for Products"
+                className="flex-1 px-4 py-3 bg-white dark:bg-gray-700 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none"
+              />
+              <button className="px-5 py-3 rounded-full transition-colors flex items-center justify-center hover:bg-white/20">
+                <i className="fas fa-search text-white hover:text-white/80 text-sm transition-colors"></i>
+              </button>
+            </div>
+          </div>
+          <div className="flex space-x-3 md:space-x-5 items-center text-gray-900 dark:text-white text-sm font-medium">
+            <a href="#" className="transition-colors flex items-center hover-color-text">
+              <Scale className="w-4 h-4 mr-1" />
+              <span className="hidden md:block">Compare</span>
+            </a>
+            <a href="#" className="transition-colors flex items-center hover-color-text">
+              <i className="far fa-heart mr-1"></i>
+              <span className="hidden md:block">Wishlist</span>
+            </a>
+            <a href="#" className="transition-colors flex items-center hover-color-text">
+              <i className="far fa-user mr-1"></i>
+              <span className="hidden md:block">Login</span>
+            </a>
+            <button 
+              onClick={() => setIsCartOpen(true)}
+              className="transition-colors flex items-center hover-color-text"
+            >
+              <ShoppingCart className="w-4 h-4 mr-1" />
+              <span className="hidden md:block">Shopping Cart</span>
+              <span className="ml-1 text-xs md:text-sm">${cartTotal}</span>
             </button>
           </div>
         </div>
-        <div className="flex space-x-3 md:space-x-5 items-center text-gray-900 dark:text-white text-sm font-medium">
-          <a href="#" className="transition-colors flex items-center hover-color-text">
-            <Scale className="w-4 h-4 mr-1" />
-            <span className="hidden md:block">Compare</span>
-          </a>
-          <a href="#" className="transition-colors flex items-center hover-color-text">
-            <i className="far fa-heart mr-1"></i>
-            <span className="hidden md:block">Wishlist</span>
-          </a>
-          <a href="#" className="transition-colors flex items-center hover-color-text">
-            <i className="far fa-user mr-1"></i>
-            <span className="hidden md:block">Login</span>
-          </a>
-          <a href="#" className="transition-colors flex items-center hover-color-text">
-            <ShoppingCart className="w-4 h-4 mr-1" />
-            <span className="hidden md:block">Shopping Cart</span>
-            <span className="ml-1 text-xs md:text-sm">${cartTotal}</span>
-          </a>
-        </div>
       </div>
-    </div>
+
+      {/* Cart Dropdown */}
+      <CartDropdown 
+        isOpen={isCartOpen} 
+        onClose={() => setIsCartOpen(false)} 
+      />
+    </>
   );
 }
