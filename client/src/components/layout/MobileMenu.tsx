@@ -80,8 +80,8 @@ export default function MobileMenu() {
                     placeholder="Search for Products"
                     className="flex-1 px-4 py-2 bg-white dark:bg-gray-700 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none"
                   />
-                  <button className="p-2 rounded-full transition-colors hover:bg-yellow-500/20">
-                    <Search className="w-5 h-5 text-gray-600" />
+                  <button className="p-2 rounded-full transition-colors hover:bg-white/20">
+                    <Search className="w-5 h-5 text-white hover:text-white/80 transition-colors" />
                   </button>
                 </div>
               </div>

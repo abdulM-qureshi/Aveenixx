@@ -22,8 +22,8 @@ export default function MainNavbar() {
               placeholder="Search for Products"
               className="flex-1 px-4 py-3 bg-white dark:bg-gray-700 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none"
             />
-            <button className="px-5 py-3 rounded-full transition-colors flex items-center justify-center hover:bg-yellow-500/20">
-              <i className="fas fa-search text-gray-600 dark:text-gray-400 text-sm"></i>
+            <button className="px-5 py-3 rounded-full transition-colors flex items-center justify-center hover:bg-white/20">
+              <i className="fas fa-search text-white hover:text-white/80 text-sm transition-colors"></i>
             </button>
           </div>
         </div>
