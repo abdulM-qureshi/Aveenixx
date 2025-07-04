@@ -49,7 +49,7 @@ export default function SidebarCategories() {
             <li key={category.id}>
               <a 
                 href="#" 
-                className={`flex items-center text-xs sm:text-sm text-gray-700 dark:text-gray-300 hover:text-orange-500 hover:underline transition-colors py-1 font-medium ${
+                className={`flex items-center text-xs sm:text-sm text-gray-700 dark:text-gray-300 hover-color-text hover:underline transition-colors py-1 font-medium ${
                   category.isHot ? 'bg-red-100 dark:bg-red-900 px-2 rounded' : ''
                 }`}
               >

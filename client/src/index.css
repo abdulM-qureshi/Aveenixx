@@ -40,113 +40,144 @@
   --aveenix-dark: hsl(220, 13%, 18%);
 }
 
+/* Utility class for dynamic hover colors */
+.hover-color-text:hover {
+  color: var(--hover-color) !important;
+}
+
+.hover-color-bg:hover {
+  background-color: var(--hover-color) !important;
+}
+
+.hover-color-border:hover {
+  border-color: var(--hover-color) !important;
+}
+
 /* Color Theme Variations */
 .theme-yellow {
   --primary-color: hsl(45, 93%, 47%);
   --primary-color-dark: hsl(45, 93%, 40%);
   --primary-bg: hsl(45, 93%, 85%);
+  --hover-color: hsl(21, 90%, 48%);
 }
 
 .theme-blue {
   --primary-color: hsl(207, 90%, 54%);
   --primary-color-dark: hsl(207, 90%, 47%);
   --primary-bg: hsl(207, 90%, 85%);
+  --hover-color: hsl(207, 90%, 60%);
 }
 
 .theme-green {
   --primary-color: hsl(142, 71%, 45%);
   --primary-color-dark: hsl(142, 71%, 38%);
   --primary-bg: hsl(142, 71%, 85%);
+  --hover-color: hsl(142, 71%, 52%);
 }
 
 .theme-purple {
   --primary-color: hsl(262, 83%, 58%);
   --primary-color-dark: hsl(262, 83%, 51%);
   --primary-bg: hsl(262, 83%, 85%);
+  --hover-color: hsl(262, 83%, 65%);
 }
 
 .theme-red {
   --primary-color: hsl(0, 84%, 60%);
   --primary-color-dark: hsl(0, 84%, 53%);
   --primary-bg: hsl(0, 84%, 85%);
+  --hover-color: hsl(0, 84%, 67%);
 }
 
 .theme-orange {
   --primary-color: hsl(21, 90%, 48%);
   --primary-color-dark: hsl(21, 90%, 41%);
   --primary-bg: hsl(21, 90%, 85%);
+  --hover-color: hsl(21, 90%, 55%);
 }
 
 .theme-teal {
   --primary-color: hsl(173, 58%, 39%);
   --primary-color-dark: hsl(173, 58%, 32%);
   --primary-bg: hsl(173, 58%, 85%);
+  --hover-color: hsl(173, 58%, 46%);
 }
 
 .theme-indigo {
   --primary-color: hsl(231, 48%, 48%);
   --primary-color-dark: hsl(231, 48%, 41%);
   --primary-bg: hsl(231, 48%, 85%);
+  --hover-color: hsl(231, 48%, 55%);
 }
 
 .theme-pink {
   --primary-color: hsl(328, 85%, 70%);
   --primary-color-dark: hsl(328, 85%, 63%);
   --primary-bg: hsl(328, 85%, 90%);
+  --hover-color: hsl(328, 85%, 75%);
 }
 
 .theme-lime {
   --primary-color: hsl(84, 81%, 44%);
   --primary-color-dark: hsl(84, 81%, 37%);
   --primary-bg: hsl(84, 81%, 85%);
+  --hover-color: hsl(84, 81%, 51%);
 }
 
 .theme-cyan {
   --primary-color: hsl(188, 78%, 41%);
   --primary-color-dark: hsl(188, 78%, 34%);
   --primary-bg: hsl(188, 78%, 85%);
+  --hover-color: hsl(188, 78%, 48%);
 }
 
 .theme-amber {
   --primary-color: hsl(43, 96%, 56%);
   --primary-color-dark: hsl(43, 96%, 49%);
   --primary-bg: hsl(43, 96%, 85%);
+  --hover-color: hsl(43, 96%, 63%);
 }
 
 .theme-emerald {
   --primary-color: hsl(160, 84%, 39%);
   --primary-color-dark: hsl(160, 84%, 32%);
   --primary-bg: hsl(160, 84%, 85%);
+  --hover-color: hsl(160, 84%, 46%);
 }
 
 .theme-violet {
   --primary-color: hsl(258, 90%, 66%);
   --primary-color-dark: hsl(258, 90%, 59%);
   --primary-bg: hsl(258, 90%, 90%);
+  --hover-color: hsl(258, 90%, 73%);
 }
 
 .theme-rose {
   --primary-color: hsl(330, 81%, 60%);
   --primary-color-dark: hsl(330, 81%, 53%);
   --primary-bg: hsl(330, 81%, 85%);
+  --hover-color: hsl(330, 81%, 67%);
 }
 
 .theme-sky {
   --primary-color: hsl(200, 98%, 39%);
   --primary-color-dark: hsl(200, 98%, 32%);
   --primary-bg: hsl(200, 98%, 85%);
+  --hover-color: hsl(200, 98%, 46%);
 }
 
 .theme-fuchsia {
   --primary-color: hsl(292, 84%, 61%);
   --primary-color-dark: hsl(292, 84%, 54%);
   --primary-bg: hsl(292, 84%, 85%);
+  --hover-color: hsl(292, 84%, 68%);
 }
 
 .theme-slate {
   --primary-color: hsl(215, 16%, 47%);
   --primary-color-dark: hsl(215, 16%, 40%);
   --primary-bg: hsl(215, 16%, 85%);
+  --hover-color: hsl(215, 16%, 54%);
 }
 
 .dark {
