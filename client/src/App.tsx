@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import EnhancedHome from "@/pages/enhanced-home";
 import Home from "@/pages/home";
+import TestLayout from "@/pages/test-layout";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -13,6 +14,7 @@ function Router() {
     <Switch>
       <Route path="/" component={EnhancedHome} />
       <Route path="/basic" component={Home} />
+      <Route path="/test-layout" component={TestLayout} />
       <Route component={NotFound} />
     </Switch>
   );
