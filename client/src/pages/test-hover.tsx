@@ -1,8 +1,21 @@
 import { FileText, Shield, Lock, Store, Map, ScrollText } from "lucide-react";
 import { useTheme } from "@/components/providers/ThemeProvider";
+import { useEffect } from "react";
 
 export default function TestHoverPage() {
   const { theme, colorTheme } = useTheme();
+  
+  // Force CSS variable refresh when theme changes
+  useEffect(() => {
+    // Force a re-render of CSS variables by temporarily removing and re-adding the class
+    const root = document.documentElement;
+    const currentClass = `theme-${colorTheme}`;
+    root.classList.remove(currentClass);
+    // Use requestAnimationFrame to ensure the removal happens first
+    requestAnimationFrame(() => {
+      root.classList.add(currentClass);
+    });
+  }, [colorTheme]);
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 p-8">
       <div className="max-w-4xl mx-auto">
