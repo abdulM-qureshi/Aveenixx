@@ -42,13 +42,13 @@ export default function NewsletterBanner() {
                 placeholder="Enter your email address" 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="px-4 py-2 bg-transparent border-none outline-none text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:ring-0 text-sm w-64 rounded-full" 
+                className="px-4 py-1.5 bg-transparent border-none outline-none text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:ring-0 text-sm w-64 rounded-full" 
                 required
               />
               <button 
                 type="submit"
                 disabled={isSubmitted}
-                className="bg-gray-800 hover:bg-gray-700 disabled:bg-green-500 text-white px-6 py-2 rounded-full font-medium transition-all duration-300 text-sm"
+                className="bg-gray-800 hover:bg-gray-700 disabled:bg-green-500 text-white px-6 py-1.5 rounded-full font-medium transition-all duration-300 text-sm"
               >
                 {isSubmitted ? (
                   <span className="flex items-center">
