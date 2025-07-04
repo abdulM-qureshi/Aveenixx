@@ -13,7 +13,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white">
       {/* Newsletter Section */}
-      <div className="text-gray-900 py-3" style={{ backgroundColor: 'var(--primary-color)' }}>
+      <div className="text-gray-900 dark:text-white py-3" style={{ backgroundColor: 'var(--primary-color)' }}>
         <div className="mx-auto px-4" style={{ maxWidth: '1500px' }}>
           {/* Mobile Layout */}
           <div className="block md:hidden">
@@ -21,24 +21,24 @@ export default function Footer() {
               <div className="w-8 h-8 bg-red-500 rounded flex items-center justify-center">
                 <span className="text-white font-bold text-base">A</span>
               </div>
-              <span className="font-bold text-lg ml-2">AVEENIX</span>
-              <i className="fas fa-envelope text-base ml-3"></i>
+              <span className="font-bold text-lg ml-2 text-gray-900 dark:text-white">AVEENIX</span>
+              <i className="fas fa-envelope text-base ml-3 text-gray-900 dark:text-white"></i>
             </div>
             <div className="text-center mb-3">
               <div className="text-sm">
-                <span className="font-medium">Sign up to Newsletter</span>
-                <span className="mx-1">and receive</span>
-                <span className="font-bold underline">$20 coupon</span>
+                <span className="font-medium text-gray-900 dark:text-white">Sign up to Newsletter</span>
+                <span className="mx-1 text-gray-900 dark:text-white">and receive</span>
+                <span className="font-bold underline text-gray-900 dark:text-white">$20 coupon</span>
               </div>
-              <div className="text-sm">for first shopping</div>
+              <div className="text-sm text-gray-900 dark:text-white">for first shopping</div>
             </div>
-            <div className="flex rounded-full p-1 bg-white shadow-lg">
+            <div className="flex rounded-full p-1 bg-white dark:bg-gray-700 shadow-lg">
               <input
                 type="email"
                 placeholder="Enter email"
-                className="flex-1 px-3 py-2 text-sm bg-transparent border-none focus:outline-none focus:ring-0 rounded-full"
+                className="flex-1 px-3 py-2 text-sm bg-transparent border-none focus:outline-none focus:ring-0 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
               />
-              <button className="bg-gray-800 text-white px-6 py-3 text-sm rounded-full hover:bg-gray-700 transition-colors font-medium whitespace-nowrap">
+              <button className="bg-gray-800 dark:bg-gray-600 text-white px-6 py-3 text-sm rounded-full hover:bg-gray-700 dark:hover:bg-gray-500 transition-colors font-medium whitespace-nowrap">
                 Get Coupon
               </button>
             </div>
@@ -50,20 +50,20 @@ export default function Footer() {
               <div className="w-8 h-8 bg-red-500 rounded flex items-center justify-center">
                 <span className="text-white font-bold text-base">A</span>
               </div>
-              <span className="font-bold text-lg">AVEENIX</span>
-              <i className="fas fa-envelope text-base ml-4"></i>
-              <span className="font-medium text-base">Sign up to Newsletter</span>
-              <span className="text-base">...and receive</span>
-              <span className="font-bold text-base underline">$20 coupon</span>
-              <span className="text-base">for first shopping</span>
+              <span className="font-bold text-lg text-gray-900 dark:text-white">AVEENIX</span>
+              <i className="fas fa-envelope text-base ml-4 text-gray-900 dark:text-white"></i>
+              <span className="font-medium text-base text-gray-900 dark:text-white">Sign up to Newsletter</span>
+              <span className="text-base text-gray-900 dark:text-white">...and receive</span>
+              <span className="font-bold text-base underline text-gray-900 dark:text-white">$20 coupon</span>
+              <span className="text-base text-gray-900 dark:text-white">for first shopping</span>
             </div>
-            <div className="flex rounded-full p-1 bg-white shadow-lg">
+            <div className="flex rounded-full p-1 bg-white dark:bg-gray-700 shadow-lg">
               <input
                 type="email"
                 placeholder="Enter your email address"
-                className="px-3 py-1.5 text-sm bg-transparent border-none focus:outline-none focus:ring-0 w-52 rounded-full"
+                className="px-3 py-1.5 text-sm bg-transparent border-none focus:outline-none focus:ring-0 w-52 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
               />
-              <button className="bg-gray-800 text-white px-6 py-2.5 text-sm rounded-full hover:bg-gray-700 transition-colors font-medium">
+              <button className="bg-gray-800 dark:bg-gray-600 text-white px-6 py-2.5 text-sm rounded-full hover:bg-gray-700 dark:hover:bg-gray-500 transition-colors font-medium">
                 Get My $20 Coupon
               </button>
             </div>
