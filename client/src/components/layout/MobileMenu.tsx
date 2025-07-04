@@ -50,12 +50,12 @@ export default function MobileMenu() {
         <div className="fixed inset-0 z-50 lg:hidden">
           {/* Backdrop */}
           <div 
-            className="fixed inset-0 bg-black bg-opacity-50"
+            className="fixed inset-0 bg-black bg-opacity-50 z-40"
             onClick={() => setIsOpen(false)}
           />
           
           {/* Menu Panel */}
-          <div className="fixed left-0 top-0 h-full w-full max-w-sm bg-white dark:bg-gray-800 shadow-xl flex flex-col">
+          <div className="fixed left-0 top-0 h-full w-80 bg-white dark:bg-gray-800 shadow-xl flex flex-col z-50 transform transition-transform duration-300">
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0">
               <div className="flex items-center">
@@ -71,10 +71,10 @@ export default function MobileMenu() {
             </div>
 
             {/* Menu Content */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-6">
+            <div className="flex-1 overflow-y-auto p-4 space-y-6" style={{ maxHeight: 'calc(100vh - 140px)' }}>
               {/* Search Bar */}
               <div className="relative">
-                <div className="flex bg-yellow-400 rounded-full p-1">
+                <div className="flex rounded-full p-1" style={{ backgroundColor: 'var(--primary-color)' }}>
                   <input
                     type="text"
                     placeholder="Search for Products"
