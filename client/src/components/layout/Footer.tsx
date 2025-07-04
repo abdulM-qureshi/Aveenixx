@@ -293,24 +293,24 @@ export default function Footer() {
 
               {/* App Store Badges - Mobile: Vertical Stack, Desktop: Horizontal */}
               <div className="flex flex-col md:flex-row justify-center md:justify-end gap-2 w-full md:w-auto">
-                <a href="#" className="bg-black text-white px-6 py-3 rounded-lg flex items-center justify-center space-x-3 border border-gray-600 dark:border-gray-500 hover:bg-gray-800 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-300 transition-all duration-200 w-full md:w-auto md:min-w-[140px]">
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <a href="#" className="bg-black text-white px-4 py-2.5 rounded-lg flex items-center justify-center space-x-2.5 border border-gray-600 dark:border-gray-500 hover:bg-gray-800 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-300 transition-all duration-200 w-full md:w-auto md:min-w-[130px]">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
                   </svg>
                   <div className="text-left">
-                    <div className="text-xs opacity-90">Download on the</div>
+                    <div className="text-xs opacity-80">Download on the</div>
                     <div className="text-sm font-semibold">App Store</div>
                   </div>
                 </a>
-                <a href="#" className="bg-black text-white px-6 py-3 rounded-lg flex items-center justify-center space-x-3 border border-gray-600 dark:border-gray-500 hover:bg-gray-800 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-300 transition-all duration-200 w-full md:w-auto md:min-w-[140px]">
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <a href="#" className="bg-black text-white px-4 py-2.5 rounded-lg flex items-center justify-center space-x-2.5 border border-gray-600 dark:border-gray-500 hover:bg-gray-800 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-300 transition-all duration-200 w-full md:w-auto md:min-w-[130px]">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M22.018 13.298l-3.919-2.218-3.515 3.493 3.543 3.521 3.891-2.198c1.008-.571 1.008-2.025 0-2.598z"/>
                     <path d="M10.625 8.375l-7.083 4.062 7.083 4.062 1.646-1.646-5.437-2.416 5.437-2.416z"/>
                     <path d="M14.584 11.937L3.542 18.625c.292.179.636.292 1.009.292.396 0 .77-.125 1.083-.333L22.018 10.7l-3.919-2.218-3.515 3.455z"/>
                     <path d="M22.018 10.702L5.634 2.818c-.313-.208-.687-.333-1.083-.333-.373 0-.717.113-1.009.292L14.584 12.063l3.515-3.455 3.919 2.218c1.008.571 1.008 2.025 0 2.598z"/>
                   </svg>
                   <div className="text-left">
-                    <div className="text-xs opacity-90">Get it on</div>
+                    <div className="text-xs opacity-80">Get it on</div>
                     <div className="text-sm font-semibold">Google Play</div>
                   </div>
                 </a>
