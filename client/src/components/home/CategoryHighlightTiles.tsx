@@ -40,7 +40,7 @@ export default function CategoryHighlightTiles() {
               <div className="w-12 h-12 mx-auto mb-2 flex items-center justify-center">
                 {(() => {
                   const IconComponent = getIconForCategory(category.name);
-                  return <IconComponent className="w-8 h-8 text-gray-600 dark:text-gray-400 group-hover:hover-color-text transition-colors" />;
+                  return <IconComponent className="w-8 h-8 text-gray-600 dark:text-gray-400 group-hover:text-[var(--hover-color)] transition-colors" />;
                 })()}
               </div>
               {category.isHot && (
@@ -49,7 +49,7 @@ export default function CategoryHighlightTiles() {
                 </span>
               )}
             </div>
-            <h3 className="font-medium text-xs text-gray-900 dark:text-white group-hover:hover-color-text transition-colors">
+            <h3 className="font-medium text-xs text-gray-900 dark:text-white group-hover:text-[var(--hover-color)] transition-colors">
               {category.name}
             </h3>
           </div>
