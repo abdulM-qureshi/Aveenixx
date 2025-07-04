@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ShoppingCart, Scale } from "lucide-react";
+import { ShoppingCart, Scale, Search } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
 
