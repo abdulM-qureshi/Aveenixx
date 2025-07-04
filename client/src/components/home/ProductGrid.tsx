@@ -27,7 +27,7 @@ export default function ProductGrid() {
             <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-2 leading-tight">Just For You</h2>
             <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
           </div>
-          <a href="#" className="text-orange-500 hover:text-orange-600 text-sm font-medium">View All →</a>
+          <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-3">
@@ -44,7 +44,7 @@ export default function ProductGrid() {
             <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-2 leading-tight">Recently Added</h2>
             <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
           </div>
-          <a href="#" className="text-orange-500 hover:text-orange-600 text-sm font-medium">View All →</a>
+          <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2 md:gap-3">
@@ -74,7 +74,7 @@ export default function ProductGrid() {
                 </div>
               </div>
               <h4 className="text-xs font-medium mb-1">{product.name}</h4>
-              <p className="text-sm font-bold text-orange-500">${product.price}</p>
+              <p className="text-sm font-bold hover-color-text">${product.price}</p>
             </div>
           ))}
         </div>
@@ -87,7 +87,7 @@ export default function ProductGrid() {
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white pb-2">Recently Viewed</h2>
             <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
           </div>
-          <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">View All →</a>
+          <a href="#" className="hover-color-text font-medium">View All →</a>
         </div>
         
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-4">
@@ -117,7 +117,7 @@ export default function ProductGrid() {
                 </div>
               </div>
               <h4 className="text-xs font-medium mb-1">{product.name}</h4>
-              <p className="text-sm font-bold text-orange-500">${product.price}</p>
+              <p className="text-sm font-bold hover-color-text">${product.price}</p>
             </div>
           ))}
         </div>

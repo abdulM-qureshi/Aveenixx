@@ -106,7 +106,7 @@ export default function MobileMenu() {
                       <a
                         key={category.id}
                         href="#"
-                        className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2"
+                        className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2"
                         onClick={() => setIsOpen(false)}
                       >
                         {(() => {
@@ -168,7 +168,7 @@ export default function MobileMenu() {
                       <button
                         onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
                         className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                          theme === "dark" ? "bg-yellow-500" : "bg-gray-300"
+                          theme === "dark" ? "hover-color-bg" : "bg-gray-300"
                         }`}
                       >
                         <span
@@ -207,19 +207,19 @@ export default function MobileMenu() {
                 
                 {isExpanded('account') && (
                   <div className="space-y-2 ml-4">
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
                       <User className="w-4 h-4 mr-3 text-gray-500" />
                       My Account
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
                       <Store className="w-4 h-4 mr-3 text-gray-500" />
                       Sellers
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
                       <MapPin className="w-4 h-4 mr-3 text-gray-500" />
                       Store Locator
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
                       <Package className="w-4 h-4 mr-3 text-gray-500" />
                       Track Order
                     </a>
@@ -243,27 +243,27 @@ export default function MobileMenu() {
                 
                 {isExpanded('legal') && (
                   <div className="space-y-2 ml-4">
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
                       <FileText className="w-4 h-4 mr-3 text-gray-500" />
                       Cookie Policy
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
                       <Shield className="w-4 h-4 mr-3 text-gray-500" />
                       Privacy Policy
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
                       <Lock className="w-4 h-4 mr-3 text-gray-500" />
                       Security Policy
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
                       <Store className="w-4 h-4 mr-3 text-gray-500" />
                       Seller Policy
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
                       <Map className="w-4 h-4 mr-3 text-gray-500" />
                       Site Map
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-500 py-2">
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
                       <ScrollText className="w-4 h-4 mr-3 text-gray-500" />
                       Terms of Service
                     </a>
