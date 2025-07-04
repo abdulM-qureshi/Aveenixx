@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag, Shield, FileText, Lock, Scale, Map, ScrollText } from "lucide-react";
 import { useTheme } from "../providers/ThemeProvider";
 import { mockCategories } from "@/lib/products";
@@ -6,6 +6,7 @@ import { mockCategories } from "@/lib/products";
 export default function MobileMenu() {
   const { theme, setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
 
   const toggleSection = (section: string) => {
@@ -17,6 +18,27 @@ export default function MobileMenu() {
   };
 
   const isExpanded = (section: string) => expandedSections.includes(section);
+
+  const openMenu = () => {
+    setIsOpen(true);
+    setTimeout(() => setIsAnimating(true), 10);
+  };
+
+  const closeMenu = () => {
+    setIsAnimating(false);
+    setTimeout(() => setIsOpen(false), 300);
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
 
   // Map category names to Lucide icons
   const getCategoryIcon = (categoryName: string) => {
@@ -39,7 +61,7 @@ export default function MobileMenu() {
     <>
       {/* Hamburger Menu Button */}
       <button
-        onClick={() => setIsOpen(true)}
+        onClick={openMenu}
         className="lg:hidden p-2 text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md"
       >
         <Menu className="w-6 h-6" />
@@ -50,12 +72,12 @@ export default function MobileMenu() {
         <div className="fixed inset-0 z-50 lg:hidden">
           {/* Backdrop */}
           <div 
-            className="fixed inset-0 bg-black bg-opacity-50 z-40"
-            onClick={() => setIsOpen(false)}
+            className={`fixed inset-0 bg-black bg-opacity-50 z-40 transition-opacity duration-300 ${isAnimating ? 'opacity-100' : 'opacity-0'}`}
+            onClick={closeMenu}
           />
           
           {/* Menu Panel */}
-          <div className="fixed left-0 top-0 h-full w-80 bg-white dark:bg-gray-800 shadow-xl flex flex-col z-50 transform transition-transform duration-300">
+          <div className={`fixed left-0 top-0 h-full w-80 max-w-sm bg-white dark:bg-gray-800 shadow-xl flex flex-col z-50 transform transition-transform duration-300 ease-out ${isAnimating ? 'translate-x-0' : '-translate-x-full'}`}>
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0">
               <div className="flex items-center">
@@ -63,7 +85,7 @@ export default function MobileMenu() {
                 <span className="text-2xl font-bold text-gray-900 dark:text-white">AVEENIX</span>
               </div>
               <button
-                onClick={() => setIsOpen(false)}
+                onClick={closeMenu}
                 className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
               >
                 <X className="w-6 h-6" />
