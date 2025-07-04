@@ -19,7 +19,7 @@ export default function NewsletterBanner() {
   };
 
   return (
-    <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 dark:from-yellow-500 dark:to-yellow-600 text-center py-4 mt-8 relative overflow-hidden">
+    <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 dark:from-yellow-500 dark:to-yellow-600 text-center py-2 mt-8 relative overflow-hidden">
 
       
       <div className="max-w-7xl mx-auto px-4 relative z-10">
