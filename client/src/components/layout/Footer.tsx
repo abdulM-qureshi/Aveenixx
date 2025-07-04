@@ -301,10 +301,7 @@ export default function Footer() {
                 </a>
                 <a href="#" className="bg-black text-white px-3 py-2.5 rounded-md flex items-center justify-center space-x-2 border border-gray-600 dark:border-gray-500 hover:bg-gray-800 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-300 transition-all duration-200 w-full md:w-auto md:min-w-[140px]">
                   <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M22.018 13.298l-3.919-2.218-3.515 3.493 3.543 3.521 3.891-2.198c1.008-.571 1.008-2.025 0-2.598z"/>
-                    <path d="M10.625 8.375l-7.083 4.062 7.083 4.062 1.646-1.646-5.437-2.416 5.437-2.416z"/>
-                    <path d="M14.584 11.937L3.542 18.625c.292.179.636.292 1.009.292.396 0 .77-.125 1.083-.333L22.018 10.7l-3.919-2.218-3.515 3.455z"/>
-                    <path d="M22.018 10.702L5.634 2.818c-.313-.208-.687-.333-1.083-.333-.373 0-.717.113-1.009.292L14.584 12.063l3.515-3.455 3.919 2.218c1.008.571 1.008 2.025 0 2.598z"/>
+                    <path d="M8 5v14l11-7z"/>
                   </svg>
                   <span className="text-sm font-medium whitespace-nowrap">Get it on Google Play</span>
                 </a>
