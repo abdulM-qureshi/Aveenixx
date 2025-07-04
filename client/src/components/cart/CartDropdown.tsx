@@ -63,7 +63,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
         </div>
 
         {/* Cart Items */}
-        <div className="flex-1 p-3 sm:p-4 space-y-3 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 200px)' }}>
+        <div className="flex-1 p-3 sm:p-4 space-y-3 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 180px)' }}>
           {cartItems.length === 0 ? (
             <div className="text-center py-8">
               <p className="text-gray-500 dark:text-gray-400">Your cart is empty</p>
@@ -85,7 +85,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
                   </p>
                 </div>
                 <div className="flex flex-col sm:flex-row items-end sm:items-center space-y-1 sm:space-y-0 sm:space-x-2">
-                  <span className="text-sm font-semibold text-[var(--hover-color)]">
+                  <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">
                     ${item.price.toFixed(2)}
                   </span>
                   <button
@@ -106,7 +106,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
             {/* Total */}
             <div className="flex justify-between items-center">
               <span className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">Total:</span>
-              <span className="text-lg sm:text-xl font-bold text-[var(--hover-color)]">
+              <span className="text-lg sm:text-xl font-bold text-green-600 dark:text-green-400">
                 ${total.toFixed(2)}
               </span>
             </div>
@@ -114,17 +114,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
             {/* Buttons */}
             <div className="space-y-2">
               <button 
-                className="w-full py-2.5 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base"
-                style={{ 
-                  backgroundColor: 'var(--hover-color)', 
-                  color: 'white' 
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.opacity = '0.9';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.opacity = '1';
-                }}
+                className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors text-sm sm:text-base"
               >
                 Checkout
               </button>
