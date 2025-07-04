@@ -3,7 +3,7 @@ import StickyHeader from "@/components/home/StickyHeader";
 import Footer from "@/components/layout/Footer";
 import SidebarCategories from "@/components/home/SidebarCategories";
 import ProductGrid from "@/components/home/ProductGrid";
-import FloatingCart from "@/components/home/FloatingCart";
+
 import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
 import CountdownTimer from "@/components/home/CountdownTimer";
 import CategoryHighlightTiles from "@/components/home/CategoryHighlightTiles";
@@ -17,8 +17,7 @@ import SmartphonesSection from "@/components/home/SmartphonesSection";
 export default function EnhancedHome() {
   return (
     <div className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300">
-      {/* Fixed Elements */}
-      <FloatingCart />
+      {/* Fixed Elements - Reserved for Jarvis AI Assistant */}
       
       {/* Header Section */}
       <div className="sticky top-0 z-50">
