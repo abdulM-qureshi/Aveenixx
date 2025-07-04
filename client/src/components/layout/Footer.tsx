@@ -300,7 +300,7 @@ export default function Footer() {
                   <span className="text-sm font-medium whitespace-nowrap">Download on App Store</span>
                 </a>
                 <a href="#" className="bg-black text-white px-3 py-2.5 rounded-md flex items-center justify-center space-x-2 border border-gray-600 dark:border-gray-500 hover:bg-gray-800 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-300 transition-all duration-200 w-full md:w-auto md:min-w-[140px]">
-                  <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7z"/>
                   </svg>
                   <span className="text-sm font-medium whitespace-nowrap">Get it on Google Play</span>
