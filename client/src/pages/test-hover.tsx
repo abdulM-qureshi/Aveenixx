@@ -1,12 +1,23 @@
 import { FileText, Shield, Lock, Store, Map, ScrollText } from "lucide-react";
+import { useTheme } from "@/components/providers/ThemeProvider";
 
 export default function TestHoverPage() {
+  const { theme, colorTheme } = useTheme();
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 p-8">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
           Hover Color Test Page
         </h1>
+        
+        <div className="bg-yellow-100 dark:bg-yellow-900/20 p-4 rounded-lg mb-8">
+          <p className="text-yellow-800 dark:text-yellow-300">
+            <strong>Current Theme:</strong> {theme} mode, <strong>Color:</strong> {colorTheme}
+          </p>
+          <p className="text-sm text-yellow-700 dark:text-yellow-400 mt-1">
+            The hover color should match your selected color theme. If it's stuck on green, there's a theme sync issue.
+          </p>
+        </div>
         
         <div className="space-y-8">
           {/* Test Section 1: Using Tailwind Arbitrary Values (Current Method) */}
