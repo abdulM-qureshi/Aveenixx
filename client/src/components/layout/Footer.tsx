@@ -292,18 +292,18 @@ export default function Footer() {
               </div>
 
               {/* App Store Badges - Mobile: Vertical Stack, Desktop: Horizontal */}
-              <div className="flex flex-col md:flex-row justify-center md:justify-end gap-1.5 w-full md:w-auto max-w-xs md:max-w-none mx-auto md:mx-0">
-                <a href="#" className="bg-black text-white px-3 py-2.5 rounded-md flex items-center justify-center space-x-2 border border-gray-600 dark:border-gray-500 hover:bg-gray-800 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-300 transition-all duration-200 w-full md:w-auto md:min-w-[140px]">
-                  <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <div className="flex flex-col md:flex-row justify-center md:justify-end gap-2 w-full md:w-auto max-w-sm md:max-w-none mx-auto md:mx-0">
+                <a href="#" className="bg-black text-white px-4 py-3 rounded-lg flex items-center justify-center space-x-3 hover:bg-gray-800 transition-all duration-200 w-full md:w-auto md:min-w-[180px]">
+                  <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4"/>
                   </svg>
-                  <span className="text-sm font-medium whitespace-nowrap">Download on App Store</span>
+                  <span className="text-base font-medium whitespace-nowrap">Download on App Store</span>
                 </a>
-                <a href="#" className="bg-black text-white px-3 py-2.5 rounded-md flex items-center justify-center space-x-2 border border-gray-600 dark:border-gray-500 hover:bg-gray-800 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-300 transition-all duration-200 w-full md:w-auto md:min-w-[140px]">
-                  <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <a href="#" className="bg-black text-white px-4 py-3 rounded-lg flex items-center justify-center space-x-3 hover:bg-gray-800 transition-all duration-200 w-full md:w-auto md:min-w-[180px]">
+                  <svg className="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7z"/>
                   </svg>
-                  <span className="text-sm font-medium whitespace-nowrap">Get it on Google Play</span>
+                  <span className="text-base font-medium whitespace-nowrap">Get it on Google Play</span>
                 </a>
               </div>
             </div>
