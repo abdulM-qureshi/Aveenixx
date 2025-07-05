@@ -58,7 +58,7 @@ export default function ProductGrid() {
                 />
                 {/* Wishlist Button */}
                 <button className="absolute top-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10" title="Add to Wishlist">
-                  <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
+                  <Heart className="w-3.5 h-3.5 hover-color-text" />
                 </button>
                 
                 {/* Quick View and Compare Icons */}
@@ -84,14 +84,14 @@ export default function ProductGrid() {
       <div>
         <div className="flex justify-between items-center mb-6">
           <div className="relative">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white pb-2">Recently Viewed</h2>
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-2 leading-tight">Recently Viewed</h2>
             <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
           </div>
           <a href="#" className="hover-color-text font-medium">View All →</a>
         </div>
         
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-4">
-          {recentlyViewedProducts.slice(0, isMobile ? 6 : 7).map((product) => (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
+          {recentlyViewedProducts.slice(0, isMobile ? 6 : 6).map((product) => (
             <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 p-4 text-center group transform hover:-translate-y-1">
               <div className="h-24 rounded mb-2 overflow-hidden relative">
                 <img 
@@ -101,7 +101,7 @@ export default function ProductGrid() {
                 />
                 {/* Wishlist Button */}
                 <button className="absolute top-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10" title="Add to Wishlist">
-                  <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
+                  <Heart className="w-3.5 h-3.5 hover-color-text" />
                 </button>
                 
                 {/* Quick View and Compare Icons */}
