@@ -177,7 +177,7 @@ export default function SidebarCategories() {
       </div>
 
       {/* Advertisement Section */}
-      <div className="bg-gradient-to-br from-orange-500 via-red-500 to-pink-600 rounded-lg shadow-lg p-0 mb-5 relative overflow-hidden">
+      <div className="bg-gradient-to-br from-orange-500 via-red-500 to-pink-600 rounded-lg shadow-lg p-0 mb-5 mt-8 relative overflow-hidden">
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 left-0 w-full h-full" style={{
