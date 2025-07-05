@@ -136,16 +136,11 @@ export default function DailyDealsSection() {
         {dailyDeals.slice(0, isMobile ? 4 : 6).map((product) => (
           <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-1">
             {/* Discount Badge */}
-            <div className="absolute top-3 right-3 z-10">
+            <div className="absolute top-3 left-3 z-10">
               <span className="bg-red-500 text-white text-sm font-bold px-2 py-1 rounded">
                 {product.discount}
               </span>
             </div>
-            
-            {/* Wishlist Button */}
-            <button className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10" title="Add to Wishlist">
-              <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
-            </button>
             
             {/* Product Image */}
             <div className="relative overflow-hidden">
@@ -155,14 +150,17 @@ export default function DailyDealsSection() {
                 className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" 
               />
               
-              {/* Quick View and Compare Icons */}
-              <div className="absolute top-1/2 right-3 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                <div className="flex flex-col gap-2">
+              {/* All Icons in Vertical Stack */}
+              <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                <div className="flex flex-col gap-1">
+                  <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Add to Wishlist">
+                    <Heart className="w-3.5 h-3.5 theme-color" />
+                  </button>
                   <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Quick View">
-                    <Eye className="w-3.5 h-3.5 text-gray-600 dark:text-gray-300" />
+                    <Eye className="w-3.5 h-3.5 theme-color" />
                   </button>
                   <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Compare">
-                    <Scale className="w-3.5 h-3.5 text-gray-600 dark:text-gray-300" />
+                    <Scale className="w-3.5 h-3.5 theme-color" />
                   </button>
                 </div>
               </div>
