@@ -27,14 +27,14 @@ export default function TestLayoutPage() {
               Current Style
             </button>
             
-            {/* Test Button with Border Effect */}
-            <button className="bg-black text-white px-5 py-2.5 text-sm rounded-full hover:ring-2 hover:ring-[var(--hover-color)] hover:ring-opacity-50 transition-all duration-300 font-semibold">
-              Border Ring Effect
+            {/* Perfect Match - Black button with text color change */}
+            <button className="bg-black text-white px-5 py-2.5 text-sm rounded-full hover:text-[var(--hover-color)] transition-colors font-semibold">
+              Perfect Match
             </button>
             
-            {/* Test Button with Subtle Glow */}
-            <button className="bg-black text-white px-5 py-2.5 text-sm rounded-full hover:shadow-lg hover:shadow-[var(--hover-color)]/40 hover:bg-opacity-90 transition-all duration-300 font-semibold">
-              Subtle Glow
+            {/* Alternative - Text color with subtle glow */}
+            <button className="bg-black text-white px-5 py-2.5 text-sm rounded-full hover:text-[var(--hover-color)] hover:shadow-md hover:shadow-[var(--hover-color)]/20 transition-all duration-300 font-semibold">
+              Text + Glow
             </button>
           </div>
         </div>
