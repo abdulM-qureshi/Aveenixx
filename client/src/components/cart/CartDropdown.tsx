@@ -45,12 +45,12 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
     <>
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black bg-opacity-50 z-[60]"
+        className="fixed inset-0 bg-black bg-opacity-50 z-[80]"
         onClick={onClose}
       />
       
       {/* Cart Dropdown */}
-      <div className="fixed top-0 right-0 h-full w-full sm:w-80 bg-white dark:bg-gray-800 shadow-2xl z-[70] transform transition-transform duration-300">
+      <div className="fixed top-0 right-0 h-full w-full sm:w-80 bg-white dark:bg-gray-800 shadow-2xl z-[90] transform transition-transform duration-300 ease-out translate-x-0">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b dark:border-gray-700">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Shopping Cart</h2>
