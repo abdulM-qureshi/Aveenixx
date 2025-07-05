@@ -21,7 +21,7 @@ export default function SubNavbar() {
         <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1">
           <Gamepad2 className="w-4 h-4 mr-1" /> Gaming
         </a>
-        <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1">
+        <a href="#" className="hidden md:flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1">
           <Headphones className="w-4 h-4 mr-1" /> Headphones
         </a>
         <a href="#" className="hidden md:flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1">
