@@ -40,7 +40,7 @@ export default function Footer() {
               <div className="text-sm">
                 <span className="font-medium text-gray-900 dark:text-white">Sign up to Newsletter</span>
                 <span className="mx-1 text-gray-900 dark:text-white">and receive</span>
-                <span className="font-bold underline text-gray-900 dark:text-white">$20 coupon</span>
+                <span className="font-bold text-gray-900 dark:text-white" style={{ textDecoration: 'underline', textDecorationColor: 'var(--primary-color)' }}>$20 coupon</span>
               </div>
               <div className="text-sm text-gray-900 dark:text-white">for first shopping</div>
             </div>
@@ -66,7 +66,7 @@ export default function Footer() {
               <i className="fas fa-envelope text-base ml-4 text-gray-900 dark:text-white"></i>
               <span className="font-medium text-base text-gray-900 dark:text-white">Sign up to Newsletter</span>
               <span className="text-base text-gray-900 dark:text-white">...and receive</span>
-              <span className="font-bold text-base underline text-gray-900 dark:text-white">$20 coupon</span>
+              <span className="font-bold text-base text-gray-900 dark:text-white" style={{ textDecoration: 'underline', textDecorationColor: 'var(--primary-color)' }}>$20 coupon</span>
               <span className="text-base text-gray-900 dark:text-white">for first shopping</span>
             </div>
             <div className="flex rounded-full bg-white dark:bg-gray-700 shadow-lg overflow-hidden">
