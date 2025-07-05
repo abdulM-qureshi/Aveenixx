@@ -19,7 +19,7 @@ export default function NewsletterBanner() {
   };
 
   return (
-    <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 dark:from-yellow-500 dark:to-yellow-600 text-center py-2 mt-8 relative overflow-hidden">
+    <div className="text-center py-2 mt-8 relative overflow-hidden" style={{ background: 'linear-gradient(to right, var(--primary-color), var(--primary-hover))' }}>
 
       
       <div className="max-w-7xl mx-auto px-4 relative z-10">
@@ -30,7 +30,7 @@ export default function NewsletterBanner() {
             <Mail className="w-4 h-4 md:w-5 md:h-5 text-gray-900 dark:text-gray-100" />
             <span className="text-base md:text-lg font-medium text-gray-900 dark:text-gray-100">Sign up to Newsletter</span>
             <span className="text-base md:text-lg text-gray-700 dark:text-gray-200">...and receive</span>
-            <span className="text-base md:text-lg font-bold text-orange-600 dark:text-orange-400">$20 coupon</span>
+            <span className="text-base md:text-lg font-bold text-white">$20 coupon</span>
             <span className="hidden md:inline text-lg text-gray-700 dark:text-gray-200">for first shopping</span>
           </div>
           
