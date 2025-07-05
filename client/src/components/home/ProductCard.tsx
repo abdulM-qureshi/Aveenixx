@@ -33,22 +33,22 @@ export default function ProductCard({ product }: ProductCardProps) {
           className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" 
         />
         {product.isOnSale && (
-          <div className="absolute top-2 right-2">
+          <div className="absolute top-2 left-2 z-20">
             <span className="bg-red-500 text-white text-xs px-2 py-1 rounded">-{product.discountPercentage}%</span>
           </div>
         )}
         {product.isNew && (
-          <div className="absolute top-2 right-2">
+          <div className="absolute top-2 left-2 z-20">
             <span className="bg-green-500 text-white text-xs px-2 py-1 rounded">New</span>
           </div>
         )}
         {product.isBestseller && (
-          <div className="absolute top-2 right-2">
+          <div className="absolute top-2 left-2 z-20">
             <span className="bg-blue-500 text-white text-xs px-2 py-1 rounded">Bestseller</span>
           </div>
         )}
         {/* All Icons in Vertical Stack */}
-        <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+        <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
           <div className="flex flex-col gap-1">
             <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Add to Wishlist">
               <Heart className="w-3.5 h-3.5 theme-color" />
