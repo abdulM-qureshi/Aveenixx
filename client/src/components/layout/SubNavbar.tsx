@@ -43,7 +43,9 @@ export default function SubNavbar() {
           <Gift className="w-4 h-4 mr-1" /> Gifts
         </a>
         <div className="ml-auto flex space-x-2 md:space-x-4 flex-shrink-0">
-          <ColorPicker />
+          <div className="hidden md:block">
+            <ColorPicker />
+          </div>
           <button 
             onClick={toggleDarkMode}
             className="hidden md:flex items-center hover:text-white transition-colors px-2 py-1"
