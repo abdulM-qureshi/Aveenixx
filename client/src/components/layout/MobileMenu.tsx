@@ -80,16 +80,16 @@ export default function MobileMenu() {
           <div className={`fixed left-0 top-0 h-full w-full bg-white dark:bg-gray-800 shadow-xl flex flex-col z-50 transform transition-transform duration-300 ease-out ${isAnimating ? 'translate-x-0' : '-translate-x-full'}`}>
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0">
-              <div className="flex items-center flex-1">
+              <div className="flex items-center">
                 <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 font-bold text-xl">A</span>
-                <div className="flex items-baseline space-x-2 flex-1">
-                  <span className="text-2xl font-bold text-gray-900 dark:text-white">AVEENIX</span>
-                  <span className="text-xs text-gray-500 dark:text-gray-400 ml-auto">Express</span>
+                <div className="flex flex-col">
+                  <span className="text-2xl font-bold text-gray-900 dark:text-white leading-tight">AVEENIX</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400 -mt-1 self-end">Express</span>
                 </div>
               </div>
               <button
                 onClick={closeMenu}
-                className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 ml-2"
+                className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
               >
                 <X className="w-6 h-6" />
               </button>
