@@ -130,7 +130,10 @@ export default function MobileMenu() {
                 <button
                   onClick={() => toggleSection('categories')}
                   onTouchEnd={(e) => e.currentTarget.blur()}
-                  className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white bg-gray-600 dark:bg-gray-700 hover-color-bg"
+                  className={`flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg ${
+                    isExpanded('categories') ? '' : 'bg-gray-600 dark:bg-gray-700'
+                  }`}
+                  style={isExpanded('categories') ? { backgroundColor: 'var(--primary-color)' } : {}}
                 >
                   <span>Categories</span>
                   {isExpanded('categories') ? (
@@ -314,7 +317,10 @@ export default function MobileMenu() {
                   <button
                     onClick={() => toggleSection('account2')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
-                    className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white bg-gray-600 dark:bg-gray-700 hover-color-bg"
+                    className={`flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg ${
+                      isExpanded('account2') ? '' : 'bg-gray-600 dark:bg-gray-700'
+                    }`}
+                    style={isExpanded('account2') ? { backgroundColor: 'var(--primary-color)' } : {}}
                   >
                     <span>Account</span>
                     {isExpanded('account2') ? (
@@ -351,7 +357,10 @@ export default function MobileMenu() {
                   <button
                     onClick={() => toggleSection('settings2')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
-                    className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white bg-gray-600 dark:bg-gray-700 hover-color-bg"
+                    className={`flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg ${
+                      isExpanded('settings2') ? '' : 'bg-gray-600 dark:bg-gray-700'
+                    }`}
+                    style={isExpanded('settings2') ? { backgroundColor: 'var(--primary-color)' } : {}}
                   >
                     <span>Settings</span>
                     {isExpanded('settings2') ? (
@@ -508,7 +517,10 @@ export default function MobileMenu() {
                   <button
                     onClick={() => toggleSection('legal2')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
-                    className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white bg-gray-600 dark:bg-gray-700 hover-color-bg"
+                    className={`flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg ${
+                      isExpanded('legal2') ? '' : 'bg-gray-600 dark:bg-gray-700'
+                    }`}
+                    style={isExpanded('legal2') ? { backgroundColor: 'var(--primary-color)' } : {}}
                   >
                     <span>Legal & Policies</span>
                     {isExpanded('legal2') ? (
