@@ -15,9 +15,9 @@ export default function MainNavbar() {
             <MobileMenu />
             <div className="flex items-center ml-2 lg:ml-0">
               <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 text-xl lg:text-2xl font-bold">A</span>
-              <div className="flex flex-col">
+              <div className="flex items-center">
                 <span className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white">AVEENIX</span>
-                <span className="text-sm lg:text-base text-gray-600 dark:text-gray-400 -mt-1">Express</span>
+                <span className="text-sm lg:text-base text-gray-600 dark:text-gray-400 ml-2">Express</span>
               </div>
             </div>
           </div>
