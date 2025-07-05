@@ -72,23 +72,21 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
       <div className="fixed top-0 right-0 h-full w-full max-w-md sm:w-80 bg-white dark:bg-gray-800 shadow-2xl z-[90] transform transition-transform duration-300 ease-out translate-x-0 flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0 bg-white dark:bg-gray-800">
-          <div className="flex items-center flex-1">
+          <div className="flex items-center">
             <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 text-xl lg:text-2xl font-bold">A</span>
-            <div className="flex items-baseline space-x-2 flex-1">
+            <div className="flex items-baseline space-x-2">
               <span className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white">AVEENIX</span>
-              <div className="flex items-center space-x-2 ml-auto">
-                <span className="text-xs lg:text-sm text-gray-500 dark:text-gray-400">Cart</span>
-                {cartItems.length > 0 && (
-                  <span className="bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full">
-                    {cartItems.reduce((sum, item) => sum + item.quantity, 0)}
-                  </span>
-                )}
-              </div>
+              <span className="text-xs lg:text-sm text-gray-500 dark:text-gray-400">Cart</span>
+              {cartItems.length > 0 && (
+                <span className="bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full">
+                  {cartItems.reduce((sum, item) => sum + item.quantity, 0)}
+                </span>
+              )}
             </div>
           </div>
           <button 
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors ml-2"
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors"
           >
             <X className="w-5 h-5 text-gray-500 dark:text-gray-400" />
           </button>
