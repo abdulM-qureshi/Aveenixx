@@ -191,7 +191,7 @@ export default function SmartphonesSection() {
               </div>
               
               {/* Add to Cart Button */}
-              <button className="w-full text-white font-semibold py-2.5 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg text-sm hover-color-bg" style={{ backgroundColor: 'var(--primary-color)' }}>
+              <button className="w-full mt-2 py-1.5 rounded text-sm font-semibold transition-colors text-white hover-color-bg" style={{ backgroundColor: 'var(--primary-color)' }}>
                 Add to Cart
               </button>
             </div>
