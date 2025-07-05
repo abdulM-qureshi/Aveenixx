@@ -517,10 +517,10 @@ export default function MobileMenu() {
                   <button
                     onClick={() => toggleSection('legal2')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
-                    className={`flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg ${
+                    className={`flex items-center justify-between w-full text-left font-semibold mb-3 transition-all duration-200 focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg ${
                       isExpanded('legal2') ? '' : 'bg-gray-600 dark:bg-gray-700'
                     }`}
-                    style={isExpanded('legal2') ? { backgroundColor: 'var(--primary-color)' } : {}}
+                    style={isExpanded('legal2') ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
                   >
                     <span>Legal & Policies</span>
                     {isExpanded('legal2') ? (
