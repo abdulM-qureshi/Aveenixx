@@ -7,7 +7,7 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import EnhancedHome from "@/pages/enhanced-home";
 import Home from "@/pages/home";
 import TestShowcase from "@/pages/test-showcase";
-import TestMenu from "@/pages/test-menu";
+
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -16,7 +16,7 @@ function Router() {
       <Route path="/" component={EnhancedHome} />
       <Route path="/basic" component={Home} />
       <Route path="/test-showcase" component={TestShowcase} />
-      <Route path="/test-menu" component={TestMenu} />
+
       <Route component={NotFound} />
     </Switch>
   );
