@@ -151,14 +151,12 @@ export default function BannerTest() {
           {/* Current vs Option 1 */}
           <div className="grid lg:grid-cols-2 gap-8">
             <div>
-              <div className="flex gap-6">
+              <h2 className="text-lg font-bold mb-4 bg-red-100 dark:bg-red-900 p-3 rounded text-center">
+                CURRENT: Too Tall - Banner First, Then Sidebar
+              </h2>
+              <div className="space-y-6">
+                <TestBannerCarousel height="h-[18rem] sm:h-[20rem] md:h-[22rem] lg:h-[28rem]" />
                 <SidebarCategories />
-                <div className="flex-1">
-                  <h2 className="text-lg font-bold mb-4 bg-red-100 dark:bg-red-900 p-3 rounded text-center">
-                    CURRENT: Too Tall
-                  </h2>
-                  <TestBannerCarousel height="h-[18rem] sm:h-[20rem] md:h-[22rem] lg:h-[28rem]" />
-                </div>
               </div>
             </div>
             <div>
