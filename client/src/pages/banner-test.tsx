@@ -138,43 +138,68 @@ export default function BannerTest() {
       </div>
       
       {/* Main Content */}
-      <div className="mx-auto px-4 py-6 md:py-8" style={{ maxWidth: '1500px' }}>
+      <div className="mx-auto px-4 py-6 md:py-8" style={{ maxWidth: '1900px' }}>
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-6">Banner Height Test Page</h1>
+          <h1 className="text-3xl font-bold mb-6">Banner Height Test - Side by Side Comparison</h1>
           <p className="text-gray-600 dark:text-gray-300 mb-4">
-            Testing different banner heights to find the perfect match with the sidebar.
+            Compare banner heights to find the perfect match with the sidebar. Look at how the banner aligns with the bottom of the sidebar categories.
           </p>
         </div>
 
-        <div className="flex gap-6 lg:gap-8">
-          <SidebarCategories />
-          <div className="flex-1 space-y-8">
-            
-            {/* Current Height Test */}
+        <div className="space-y-16">
+          
+          {/* Current vs Option 1 */}
+          <div className="grid lg:grid-cols-2 gap-8">
             <div>
-              <h2 className="text-xl font-bold mb-4">Current Height: h-[18rem] sm:h-[20rem] md:h-[22rem] lg:h-[28rem]</h2>
-              <TestBannerCarousel height="h-[18rem] sm:h-[20rem] md:h-[22rem] lg:h-[28rem]" />
+              <div className="flex gap-6">
+                <SidebarCategories />
+                <div className="flex-1">
+                  <h2 className="text-lg font-bold mb-4 bg-red-100 dark:bg-red-900 p-3 rounded text-center">
+                    CURRENT: Too Tall
+                  </h2>
+                  <TestBannerCarousel height="h-[18rem] sm:h-[20rem] md:h-[22rem] lg:h-[28rem]" />
+                </div>
+              </div>
             </div>
-
-            {/* Reduced Height Option 1 */}
             <div>
-              <h2 className="text-xl font-bold mb-4">Option 1: h-[17rem] sm:h-[19rem] md:h-[21rem] lg:h-[26rem]</h2>
-              <TestBannerCarousel height="h-[17rem] sm:h-[19rem] md:h-[21rem] lg:h-[26rem]" />
+              <div className="flex gap-6">
+                <SidebarCategories />
+                <div className="flex-1">
+                  <h2 className="text-lg font-bold mb-4 bg-green-100 dark:bg-green-900 p-3 rounded text-center">
+                    OPTION 1: Reduced
+                  </h2>
+                  <TestBannerCarousel height="h-[17rem] sm:h-[19rem] md:h-[21rem] lg:h-[26rem]" />
+                </div>
+              </div>
             </div>
-
-            {/* Reduced Height Option 2 */}
-            <div>
-              <h2 className="text-xl font-bold mb-4">Option 2: h-[16.5rem] sm:h-[18.5rem] md:h-[20.5rem] lg:h-[25rem]</h2>
-              <TestBannerCarousel height="h-[16.5rem] sm:h-[18.5rem] md:h-[20.5rem] lg:h-[25rem]" />
-            </div>
-
-            {/* Reduced Height Option 3 */}
-            <div>
-              <h2 className="text-xl font-bold mb-4">Option 3: h-[16rem] sm:h-[18rem] md:h-[20rem] lg:h-[24rem]</h2>
-              <TestBannerCarousel height="h-[16rem] sm:h-[18rem] md:h-[20rem] lg:h-[24rem]" />
-            </div>
-
           </div>
+
+          {/* Option 2 vs Option 3 */}
+          <div className="grid lg:grid-cols-2 gap-8">
+            <div>
+              <div className="flex gap-6">
+                <SidebarCategories />
+                <div className="flex-1">
+                  <h2 className="text-lg font-bold mb-4 bg-blue-100 dark:bg-blue-900 p-3 rounded text-center">
+                    OPTION 2: More Reduced
+                  </h2>
+                  <TestBannerCarousel height="h-[16.5rem] sm:h-[18.5rem] md:h-[20.5rem] lg:h-[25rem]" />
+                </div>
+              </div>
+            </div>
+            <div>
+              <div className="flex gap-6">
+                <SidebarCategories />
+                <div className="flex-1">
+                  <h2 className="text-lg font-bold mb-4 bg-purple-100 dark:bg-purple-900 p-3 rounded text-center">
+                    OPTION 3: Most Reduced
+                  </h2>
+                  <TestBannerCarousel height="h-[16rem] sm:h-[18rem] md:h-[20rem] lg:h-[24rem]" />
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
       
