@@ -115,7 +115,8 @@ export default function MobileMenu() {
               <div>
                 <button
                   onClick={() => toggleSection('categories')}
-                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors"
+                  onTouchEnd={(e) => e.currentTarget.blur()}
+                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors focus:outline-none active:scale-95"
                 >
                   <span>Categories</span>
                   {isExpanded('categories') ? (
@@ -152,7 +153,8 @@ export default function MobileMenu() {
               <div>
                 <button
                   onClick={() => toggleSection('settings')}
-                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors"
+                  onTouchEnd={(e) => e.currentTarget.blur()}
+                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors focus:outline-none active:scale-95"
                 >
                   <span>Settings</span>
                   {isExpanded('settings') ? (
@@ -308,7 +310,8 @@ export default function MobileMenu() {
               <div>
                 <button
                   onClick={() => toggleSection('account')}
-                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors"
+                  onTouchEnd={(e) => e.currentTarget.blur()}
+                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors focus:outline-none active:scale-95"
                 >
                   <span>Account</span>
                   {isExpanded('account') ? (
@@ -344,7 +347,8 @@ export default function MobileMenu() {
               <div>
                 <button
                   onClick={() => toggleSection('legal')}
-                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors"
+                  onTouchEnd={(e) => e.currentTarget.blur()}
+                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors focus:outline-none active:scale-95"
                 >
                   <span>Legal & Policies</span>
                   {isExpanded('legal') ? (

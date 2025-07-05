@@ -69,6 +69,22 @@
   border-color: var(--hover-color) !important;
 }
 
+/* Fix mobile touch behavior to prevent buttons from staying active */
+@media (hover: none) and (pointer: coarse) {
+  .hover-color-text:hover {
+    transform: none;
+  }
+  
+  .hover-color-text:active {
+    color: var(--hover-color) !important;
+    transform: scale(0.95);
+  }
+  
+  .hover-color-text:focus {
+    outline: none;
+  }
+}
+
 /* New utility class for theme color hover - to replace Tailwind arbitrary values */
 .hover-theme-color:hover {
   color: var(--hover-color) !important;
