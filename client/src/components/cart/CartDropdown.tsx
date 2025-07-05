@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, Trash2 } from 'lucide-react';
+import { X, Trash2, Plus, Minus } from 'lucide-react';
 
 interface CartItem {
   id: string;
@@ -37,6 +37,18 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
     setCartItems(prev => prev.filter(item => item.id !== id));
   };
 
+  const updateQuantity = (id: string, newQuantity: number) => {
+    if (newQuantity === 0) {
+      removeItem(id);
+      return;
+    }
+    setCartItems(prev => 
+      prev.map(item => 
+        item.id === id ? { ...item, quantity: newQuantity } : item
+      )
+    );
+  };
+
   const total = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
   if (!isOpen) return null;
@@ -50,7 +62,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
       />
       
       {/* Cart Dropdown */}
-      <div className="fixed top-0 right-0 h-full w-full sm:w-80 bg-white dark:bg-gray-800 shadow-2xl z-[90] transform transition-transform duration-300 ease-out translate-x-0">
+      <div className="fixed top-0 right-0 h-full w-full max-w-md sm:w-80 bg-white dark:bg-gray-800 shadow-2xl z-[90] transform transition-transform duration-300 ease-out translate-x-0">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b dark:border-gray-700">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Shopping Cart</h2>
@@ -70,30 +82,49 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
             </div>
           ) : (
             cartItems.map((item) => (
-              <div key={item.id} className="flex items-center space-x-3 p-2 sm:p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                <img 
-                  src={item.image} 
-                  alt={item.name}
-                  className="w-10 h-10 sm:w-12 sm:h-12 object-cover rounded bg-gray-200 dark:bg-gray-600 flex-shrink-0"
-                />
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-sm font-medium text-gray-900 dark:text-white truncate">
-                    {item.name}
-                  </h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
-                    Qty: {item.quantity}
-                  </p>
-                </div>
-                <div className="flex flex-col sm:flex-row items-end sm:items-center space-y-1 sm:space-y-0 sm:space-x-2">
-                  <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">
-                    ${item.price.toFixed(2)}
-                  </span>
-                  <button
-                    onClick={() => removeItem(item.id)}
-                    className="p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded transition-colors"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+              <div key={item.id} className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
+                <div className="flex items-start space-x-3">
+                  <img 
+                    src={item.image} 
+                    alt={item.name}
+                    className="w-16 h-16 object-cover rounded-lg bg-gray-200 dark:bg-gray-600 flex-shrink-0"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-1">
+                      {item.name}
+                    </h3>
+                    <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">
+                      ${item.price.toFixed(2)}
+                    </p>
+                    
+                    {/* Quantity Controls */}
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-2">
+                        <button
+                          onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                          className="p-1 rounded-full bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
+                        >
+                          <Minus className="w-3 h-3" />
+                        </button>
+                        <span className="text-sm font-medium min-w-[2rem] text-center">
+                          {item.quantity}
+                        </span>
+                        <button
+                          onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                          className="p-1 rounded-full bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
+                        >
+                          <Plus className="w-3 h-3" />
+                        </button>
+                      </div>
+                      <button
+                        onClick={() => removeItem(item.id)}
+                        className="p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded transition-colors"
+                        title="Remove item"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             ))
@@ -103,12 +134,26 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
         {/* Footer */}
         {cartItems.length > 0 && (
           <div className="border-t dark:border-gray-700 p-3 sm:p-4 space-y-3 sm:space-y-4">
-            {/* Total */}
-            <div className="flex justify-between items-center">
-              <span className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">Total:</span>
-              <span className="text-lg sm:text-xl font-bold text-green-600 dark:text-green-400">
-                ${total.toFixed(2)}
-              </span>
+            {/* Subtotal and Total */}
+            <div className="space-y-2">
+              <div className="flex justify-between items-center text-sm">
+                <span className="text-gray-600 dark:text-gray-400">Subtotal ({cartItems.reduce((sum, item) => sum + item.quantity, 0)} items):</span>
+                <span className="font-medium text-gray-900 dark:text-white">
+                  ${total.toFixed(2)}
+                </span>
+              </div>
+              <div className="flex justify-between items-center text-sm">
+                <span className="text-gray-600 dark:text-gray-400">Shipping:</span>
+                <span className="font-medium text-green-600 dark:text-green-400">FREE</span>
+              </div>
+              <div className="border-t border-gray-200 dark:border-gray-600 pt-2">
+                <div className="flex justify-between items-center">
+                  <span className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">Total:</span>
+                  <span className="text-lg sm:text-xl font-bold text-green-600 dark:text-green-400">
+                    ${total.toFixed(2)}
+                  </span>
+                </div>
+              </div>
             </div>
 
             {/* Buttons */}
