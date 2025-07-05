@@ -67,17 +67,6 @@ export default function SidebarCategories() {
         </ul>
       </div>
 
-      {/* Daily Deals */}
-      <div className="rounded-lg shadow-md p-3 text-white mb-4 lg:mb-6 h-20 sm:h-24 lg:h-28 flex flex-col justify-between" style={{ background: 'linear-gradient(to right, var(--primary-color), var(--primary-hover))' }}>
-        <div>
-          <h3 className="font-bold text-sm mb-1">Daily Deals</h3>
-          <p className="text-xs mb-2">Save up to 50% on selected items</p>
-        </div>
-        <button className="bg-white text-gray-900 px-3 py-1.5 rounded text-xs font-medium hover:bg-gray-100 transition-colors">
-          View All Deals
-        </button>
-      </div>
-
       {/* Best Sellers */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4">
         <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-2" style={{ borderColor: 'var(--primary-color)' }}>Best Sellers</h3>
