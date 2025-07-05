@@ -89,17 +89,13 @@ export default function Footer() {
           {/* Mobile Accordion Layout */}
           <div className="block md:hidden space-y-1">
             {/* Company Accordion */}
-            <div className="border-b border-gray-200 dark:border-gray-700">
+            <div className="mb-3">
               <button
                 onClick={() => toggleSection('company')}
-                className={`w-full flex items-center justify-between p-4 text-left font-bold transition-colors ${
-                  openSections.company 
-                    ? 'bg-[var(--hover-color)] text-gray-900' 
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700'
-                }`}
+                className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-colors bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600"
               >
                 <span>Company</span>
-                {openSections.company ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                {openSections.company ? <ChevronUp size={20} className="text-white" /> : <ChevronDown size={20} className="text-white" />}
               </button>
               {openSections.company && (
                 <div className="bg-gray-50 dark:bg-gray-700 p-4">
@@ -116,17 +112,13 @@ export default function Footer() {
             </div>
 
             {/* Services Accordion */}
-            <div className="border-b border-gray-200 dark:border-gray-700">
+            <div className="mb-3">
               <button
                 onClick={() => toggleSection('services')}
-                className={`w-full flex items-center justify-between p-4 text-left font-bold transition-colors ${
-                  openSections.services 
-                    ? 'bg-[var(--hover-color)] text-gray-900' 
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700'
-                }`}
+                className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-colors bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
               >
                 <span>Services</span>
-                {openSections.services ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                {openSections.services ? <ChevronUp size={20} className="text-white" /> : <ChevronDown size={20} className="text-white" />}
               </button>
               {openSections.services && (
                 <div className="bg-gray-50 dark:bg-gray-700 p-4">
@@ -141,17 +133,13 @@ export default function Footer() {
             </div>
 
             {/* Customers Accordion */}
-            <div className="border-b border-gray-200 dark:border-gray-700">
+            <div className="mb-3">
               <button
                 onClick={() => toggleSection('customers')}
-                className={`w-full flex items-center justify-between p-4 text-left font-bold transition-colors ${
-                  openSections.customers 
-                    ? 'bg-[var(--hover-color)] text-gray-900' 
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700'
-                }`}
+                className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-colors bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-600 hover:to-teal-700"
               >
                 <span>Customers</span>
-                {openSections.customers ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                {openSections.customers ? <ChevronUp size={20} className="text-white" /> : <ChevronDown size={20} className="text-white" />}
               </button>
               {openSections.customers && (
                 <div className="bg-gray-50 dark:bg-gray-700 p-4">
@@ -168,17 +156,13 @@ export default function Footer() {
             </div>
 
             {/* Support Accordion */}
-            <div className="border-b border-gray-200 dark:border-gray-700">
+            <div className="mb-3">
               <button
                 onClick={() => toggleSection('support')}
-                className={`w-full flex items-center justify-between p-4 text-left font-bold transition-colors ${
-                  openSections.support 
-                    ? 'bg-[var(--hover-color)] text-gray-900' 
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700'
-                }`}
+                className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-colors bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700"
               >
                 <span>Support</span>
-                {openSections.support ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                {openSections.support ? <ChevronUp size={20} className="text-white" /> : <ChevronDown size={20} className="text-white" />}
               </button>
               {openSections.support && (
                 <div className="bg-gray-50 dark:bg-gray-700 p-4">
