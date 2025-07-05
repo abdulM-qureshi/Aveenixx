@@ -157,7 +157,7 @@ export default function MobileMenu() {
 
 
               {/* Continuous Content Section */}
-              <div className="border-t dark:border-gray-700 pt-4 space-y-4">
+              <div className="border-t dark:border-gray-700 pt-4 space-y-6">
 
 
                 {/* Best Sellers */}
@@ -171,13 +171,13 @@ export default function MobileMenu() {
                     </div>
                     <p className="text-sm opacity-90">Top-rated customer favorites!</p>
                   </div>
-                  <div className="space-y-3">
-                    {bestSellerProducts.map((product) => (
-                      <a key={product.id} href="#" className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                  <div className="space-y-2">
+                    {bestSellerProducts.slice(0, 3).map((product, index) => (
+                      <a key={product.id} href="#" className="flex items-center space-x-3 p-2.5 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
                         <img 
                           src={product.imageUrl} 
                           alt={product.name}
-                          className="w-12 h-12 object-cover rounded-lg bg-gray-200 dark:bg-gray-600"
+                          className="w-10 h-10 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
                         />
                         <div className="flex-1 min-w-0">
                           <h5 className="text-sm font-medium text-gray-900 dark:text-white truncate">
@@ -187,7 +187,7 @@ export default function MobileMenu() {
                             ${product.price}
                           </p>
                         </div>
-                        <span className="text-xs font-medium theme-color">#1</span>
+                        <span className="text-xs font-medium theme-color">#{index + 1}</span>
                       </a>
                     ))}
                   </div>
@@ -204,13 +204,13 @@ export default function MobileMenu() {
                     </div>
                     <p className="text-sm opacity-90">Hand-picked by our experts!</p>
                   </div>
-                  <div className="space-y-3">
-                    {featuredProducts.slice(0, 4).map((product) => (
-                      <a key={product.id} href="#" className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                  <div className="space-y-2">
+                    {featuredProducts.slice(0, 3).map((product) => (
+                      <a key={product.id} href="#" className="flex items-center space-x-3 p-2.5 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
                         <img 
                           src={product.imageUrl} 
                           alt={product.name}
-                          className="w-12 h-12 object-cover rounded-lg bg-gray-200 dark:bg-gray-600"
+                          className="w-10 h-10 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
                         />
                         <div className="flex-1 min-w-0">
                           <h5 className="text-sm font-medium text-gray-900 dark:text-white truncate">
@@ -220,40 +220,7 @@ export default function MobileMenu() {
                             ${product.price}
                           </p>
                         </div>
-                        <span className="text-xs font-medium theme-color">NEW</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Hot Products */}
-                <div>
-                  <div className="bg-gradient-to-r from-orange-600 to-red-600 rounded-lg p-4 text-white mb-3">
-                    <div className="flex items-center justify-between mb-2">
-                      <h4 className="font-bold text-lg">🔥 Hot Products</h4>
-                      <div className="bg-white/20 px-2 py-1 rounded text-xs font-medium animate-pulse">
-                        Trending
-                      </div>
-                    </div>
-                    <p className="text-sm opacity-90">Most popular items right now!</p>
-                  </div>
-                  <div className="space-y-3">
-                    {hotProducts.map((product) => (
-                      <a key={product.id} href="#" className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
-                        <img 
-                          src={product.imageUrl} 
-                          alt={product.name}
-                          className="w-12 h-12 object-cover rounded-lg bg-gray-200 dark:bg-gray-600"
-                        />
-                        <div className="flex-1 min-w-0">
-                          <h5 className="text-sm font-medium text-gray-900 dark:text-white truncate">
-                            {product.name}
-                          </h5>
-                          <p className="text-sm font-semibold theme-color">
-                            ${product.price}
-                          </p>
-                        </div>
-                        <span className="text-xs font-medium theme-color">HOT</span>
+                        <span className="text-xs font-medium bg-green-100 text-green-800 px-2 py-0.5 rounded">NEW</span>
                       </a>
                     ))}
                   </div>
@@ -270,31 +237,28 @@ export default function MobileMenu() {
                     </div>
                     <p className="text-sm opacity-90">Limited time offers - Don't miss out!</p>
                   </div>
-                  <div className="space-y-3">
-                    {flashSaleProducts.map((product) => (
-                      <a key={product.id} href="#" className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                  <div className="space-y-2">
+                    {flashSaleProducts.slice(0, 3).map((product) => (
+                      <a key={product.id} href="#" className="flex items-center space-x-3 p-2.5 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
                         <img 
                           src={product.imageUrl} 
                           alt={product.name}
-                          className="w-12 h-12 object-cover rounded-lg bg-gray-200 dark:bg-gray-600"
+                          className="w-10 h-10 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
                         />
                         <div className="flex-1 min-w-0">
                           <h5 className="text-sm font-medium text-gray-900 dark:text-white truncate">
                             {product.name}
                           </h5>
-                          <div className="flex items-center space-x-2">
+                          <div className="flex items-center space-x-1">
                             <p className="text-sm font-semibold theme-color">
                               ${product.price}
                             </p>
                             <span className="text-xs text-gray-500 line-through">
                               ${(parseFloat(product.price) * 1.5).toFixed(2)}
                             </span>
-                            <span className="text-xs bg-red-100 text-red-800 px-1 py-0.5 rounded">
-                              -33%
-                            </span>
                           </div>
                         </div>
-                        <span className="text-xs font-medium theme-color">SALE</span>
+                        <span className="text-xs bg-red-100 text-red-800 px-2 py-0.5 rounded font-medium">-33%</span>
                       </a>
                     ))}
                   </div>
