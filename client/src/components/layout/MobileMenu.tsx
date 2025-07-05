@@ -130,8 +130,7 @@ export default function MobileMenu() {
                 <button
                   onClick={() => toggleSection('categories')}
                   onTouchEnd={(e) => e.currentTarget.blur()}
-                  className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white"
-                  style={{ backgroundColor: 'var(--primary-color)' }}
+                  className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white bg-gray-600 dark:bg-gray-700 hover-color-bg"
                 >
                   <span>Categories</span>
                   {isExpanded('categories') ? (
