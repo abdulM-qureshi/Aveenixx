@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag, Shield, FileText, Lock, Scale, Map, ScrollText } from "lucide-react";
 import { useTheme } from "../providers/ThemeProvider";
-import { mockCategories } from "@/lib/products";
+import { mockCategories, featuredProducts, bestSellerProducts, hotProducts, flashSaleProducts } from "@/lib/products";
 
 export default function MobileMenu() {
   const { theme, setTheme } = useTheme();
@@ -291,6 +291,154 @@ export default function MobileMenu() {
                     </a>
                   </div>
                 )}
+              </div>
+
+              {/* Continuous Content Section */}
+              <div className="border-t dark:border-gray-700 pt-4 space-y-4">
+                {/* Browse Products Header */}
+                <div className="text-center">
+                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Browse Products</h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Discover amazing deals and new arrivals</p>
+                </div>
+
+                {/* Best Sellers */}
+                <div>
+                  <div className="flex items-center mb-3">
+                    <h4 className="font-semibold text-gray-900 dark:text-white">Best Sellers</h4>
+                    <span className="ml-2 bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Popular</span>
+                  </div>
+                  <div className="space-y-3">
+                    {bestSellerProducts.map((product) => (
+                      <a key={product.id} href="#" className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                        <img 
+                          src={product.imageUrl} 
+                          alt={product.name}
+                          className="w-12 h-12 object-cover rounded-lg bg-gray-200 dark:bg-gray-600"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <h5 className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                            {product.name}
+                          </h5>
+                          <p className="text-sm text-orange-600 dark:text-orange-400 font-semibold">
+                            ${product.price}
+                          </p>
+                        </div>
+                        <span className="text-xs text-orange-600 font-medium">#1</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Featured Products */}
+                <div>
+                  <div className="flex items-center mb-3">
+                    <h4 className="font-semibold text-gray-900 dark:text-white">Featured Products</h4>
+                    <span className="ml-2 bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Curated</span>
+                  </div>
+                  <div className="space-y-3">
+                    {featuredProducts.slice(0, 4).map((product) => (
+                      <a key={product.id} href="#" className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                        <img 
+                          src={product.imageUrl} 
+                          alt={product.name}
+                          className="w-12 h-12 object-cover rounded-lg bg-gray-200 dark:bg-gray-600"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <h5 className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                            {product.name}
+                          </h5>
+                          <p className="text-sm text-green-600 dark:text-green-400 font-semibold">
+                            ${product.price}
+                          </p>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Hot Products */}
+                <div>
+                  <div className="flex items-center mb-3">
+                    <h4 className="font-semibold text-gray-900 dark:text-white">Hot Products</h4>
+                    <span className="ml-2 bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full animate-pulse">🔥 Trending</span>
+                  </div>
+                  <div className="space-y-3">
+                    {hotProducts.map((product) => (
+                      <a key={product.id} href="#" className="flex items-center space-x-3 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors border border-red-200 dark:border-red-800">
+                        <img 
+                          src={product.imageUrl} 
+                          alt={product.name}
+                          className="w-12 h-12 object-cover rounded-lg bg-gray-200 dark:bg-gray-600"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <h5 className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                            {product.name}
+                          </h5>
+                          <p className="text-sm text-red-600 dark:text-red-400 font-semibold">
+                            ${product.price}
+                          </p>
+                        </div>
+                        <span className="text-xs text-red-600 font-medium">HOT</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Flash Sale */}
+                <div>
+                  <div className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg p-4 text-white mb-3">
+                    <div className="flex items-center justify-between mb-2">
+                      <h4 className="font-bold text-lg">⚡ Flash Sale</h4>
+                      <div className="bg-white/20 px-2 py-1 rounded text-xs font-mono">
+                        23:45:12
+                      </div>
+                    </div>
+                    <p className="text-sm opacity-90">Limited time offers - Don't miss out!</p>
+                  </div>
+                  <div className="space-y-3">
+                    {flashSaleProducts.map((product) => (
+                      <a key={product.id} href="#" className="flex items-center space-x-3 p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg hover:bg-purple-100 dark:hover:bg-purple-900/30 transition-colors border border-purple-200 dark:border-purple-800">
+                        <img 
+                          src={product.imageUrl} 
+                          alt={product.name}
+                          className="w-12 h-12 object-cover rounded-lg bg-gray-200 dark:bg-gray-600"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <h5 className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                            {product.name}
+                          </h5>
+                          <div className="flex items-center space-x-2">
+                            <p className="text-sm text-red-600 dark:text-red-400 font-semibold">
+                              ${product.price}
+                            </p>
+                            <span className="text-xs text-gray-500 line-through">
+                              ${(product.price * 1.5).toFixed(2)}
+                            </span>
+                            <span className="text-xs bg-red-100 text-red-800 px-1 py-0.5 rounded">
+                              -33%
+                            </span>
+                          </div>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Newsletter Section */}
+                <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                  <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Stay Updated</h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Get exclusive deals and new arrivals</p>
+                  <div className="flex space-x-2">
+                    <input
+                      type="email"
+                      placeholder="Enter your email"
+                      className="flex-1 px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                    />
+                    <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors">
+                      Subscribe
+                    </button>
+                  </div>
+                </div>
               </div>
 
             </div>
