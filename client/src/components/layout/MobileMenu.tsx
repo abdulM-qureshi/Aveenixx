@@ -315,7 +315,8 @@ export default function MobileMenu() {
                   <button
                     onClick={() => toggleSection('account2')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
-                    className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white bg-gradient-to-r from-green-500 to-teal-600"
+                    className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg"
+                    style={{ backgroundColor: 'var(--primary-color)' }}
                   >
                     <span>Account</span>
                     {isExpanded('account2') ? (
@@ -352,7 +353,8 @@ export default function MobileMenu() {
                   <button
                     onClick={() => toggleSection('settings2')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
-                    className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white bg-gradient-to-r from-blue-500 to-purple-600"
+                    className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg"
+                    style={{ backgroundColor: 'var(--primary-color)' }}
                   >
                     <span>Settings</span>
                     {isExpanded('settings2') ? (
@@ -509,7 +511,8 @@ export default function MobileMenu() {
                   <button
                     onClick={() => toggleSection('legal2')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
-                    className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white bg-gradient-to-r from-orange-500 to-red-600"
+                    className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg"
+                    style={{ backgroundColor: 'var(--primary-color)' }}
                   >
                     <span>Legal & Policies</span>
                     {isExpanded('legal2') ? (
