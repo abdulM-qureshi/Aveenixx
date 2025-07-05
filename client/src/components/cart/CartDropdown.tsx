@@ -76,7 +76,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
             <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 text-xl lg:text-2xl font-bold">A</span>
             <div className="flex items-baseline space-x-2">
               <span className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white">AVEENIX</span>
-              <span className="text-xs lg:text-sm text-gray-500 dark:text-gray-400">Cart</span>
+              <span className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white">Cart</span>
               {cartItems.length > 0 && (
                 <span className="bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full">
                   {cartItems.reduce((sum, item) => sum + item.quantity, 0)}
