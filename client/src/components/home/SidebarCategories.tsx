@@ -38,13 +38,13 @@ export default function SidebarCategories() {
   };
 
   return (
-    <div className="w-full lg:w-64 mb-4 lg:mb-0 lg:block hidden">
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-3.5 mb-5">
-        <h3 className="font-bold text-base mb-3 text-gray-900 dark:text-white flex items-center border-b-2 pb-2 leading-tight" style={{ borderColor: 'var(--primary-color)' }}>
+    <div className="w-full lg:w-64 mb-6 lg:mb-0 lg:block hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
+        <h3 className="font-bold text-base mb-4 text-gray-900 dark:text-white flex items-center border-b-2 pb-3 leading-tight" style={{ borderColor: 'var(--primary-color)' }}>
           <Menu className="w-5 h-5 mr-2" />
           All Categories
         </h3>
-        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2 lg:gap-0 lg:space-y-1.5">
+        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2 lg:gap-0 lg:space-y-2">
           {mockCategories.slice(0, 10).map((category) => (
             <li key={category.id}>
               <a 
@@ -68,9 +68,9 @@ export default function SidebarCategories() {
       </div>
 
       {/* Best Sellers */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4">
-        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-2" style={{ borderColor: 'var(--primary-color)' }}>Best Sellers</h3>
-        <div className="space-y-3">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
+        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-3" style={{ borderColor: 'var(--primary-color)' }}>Best Sellers</h3>
+        <div className="space-y-4">
           {bestSellerProducts.map((product) => (
             <div key={product.id} className="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">
               <img 
@@ -94,9 +94,9 @@ export default function SidebarCategories() {
       </div>
 
       {/* Featured Products */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mt-6">
-        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-2" style={{ borderColor: 'var(--primary-color)' }}>Featured Products</h3>
-        <div className="space-y-3">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
+        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-3" style={{ borderColor: 'var(--primary-color)' }}>Featured Products</h3>
+        <div className="space-y-4">
           {featuredProducts.map((product) => (
             <div key={product.id} className="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">
               <img 
@@ -120,9 +120,9 @@ export default function SidebarCategories() {
       </div>
 
       {/* Hot Products */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mt-6">
-        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-2" style={{ borderColor: 'var(--primary-color)' }}>Hot Products</h3>
-        <div className="space-y-3">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
+        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-3" style={{ borderColor: 'var(--primary-color)' }}>Hot Products</h3>
+        <div className="space-y-4">
           {hotProducts.map((product) => (
             <div key={product.id} className="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">
               <img 
@@ -146,9 +146,9 @@ export default function SidebarCategories() {
       </div>
 
       {/* Flash Sale */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mt-6">
-        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-2" style={{ borderColor: 'var(--primary-color)' }}>Flash Sale</h3>
-        <div className="space-y-3">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
+        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-3" style={{ borderColor: 'var(--primary-color)' }}>Flash Sale</h3>
+        <div className="space-y-4">
           {flashSaleProducts.map((product) => (
             <div key={product.id} className="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">
               <img 

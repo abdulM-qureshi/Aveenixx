@@ -22,9 +22,9 @@ export default function ProductGrid() {
     <div className="space-y-8">
       {/* Just For You Section */}
       <div>
-        <div className="flex justify-between items-center mb-5">
+        <div className="flex justify-between items-center mb-6">
           <div className="relative">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-2 leading-tight">Just For You</h2>
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3 leading-tight">Just For You</h2>
             <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
           </div>
           <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
@@ -39,9 +39,9 @@ export default function ProductGrid() {
 
       {/* Recently Added Section */}
       <div>
-        <div className="flex justify-between items-center mb-5">
+        <div className="flex justify-between items-center mb-6">
           <div className="relative">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-2 leading-tight">Recently Added</h2>
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3 leading-tight">Recently Added</h2>
             <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
           </div>
           <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
@@ -82,10 +82,10 @@ export default function ProductGrid() {
       <div>
         <div className="flex justify-between items-center mb-6">
           <div className="relative">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-2 leading-tight">Recently Viewed</h2>
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3 leading-tight">Recently Viewed</h2>
             <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
           </div>
-          <a href="#" className="hover-color-text font-medium">View All →</a>
+          <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
         </div>
         
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">

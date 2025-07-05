@@ -132,9 +132,9 @@ export default function SmartphonesSection() {
   return (
     <div>
       {/* Section Header with Yellow Underline */}
-      <div className="flex justify-between items-center mb-5">
+      <div className="flex justify-between items-center mb-6">
         <div className="relative">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-2 leading-tight">Smartphones</h2>
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3 leading-tight">Smartphones</h2>
           <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
         </div>
         <div className="flex items-center gap-3">
