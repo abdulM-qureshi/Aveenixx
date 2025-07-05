@@ -547,6 +547,148 @@ export default function MobileMenu() {
                   </div>
                 </div>
 
+                {/* Account Section - Moved after Flash Sale */}
+                <div>
+                  <button
+                    onClick={() => toggleSection('account2')}
+                    onTouchEnd={(e) => e.currentTarget.blur()}
+                    className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white bg-gradient-to-r from-green-500 to-teal-600"
+                  >
+                    <span>Account</span>
+                    {isExpanded('account2') ? (
+                      <ChevronDown className="w-5 h-5 text-white" />
+                    ) : (
+                      <ChevronRight className="w-5 h-5 text-white" />
+                    )}
+                  </button>
+                  
+                  {isExpanded('account2') && (
+                    <div className="space-y-2 ml-4">
+                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                        <User className="w-4 h-4 mr-3 theme-color" />
+                        <span className="flex-1">My Account</span>
+                      </a>
+                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                        <Store className="w-4 h-4 mr-3 theme-color" />
+                        <span className="flex-1">Sellers</span>
+                      </a>
+                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                        <MapPin className="w-4 h-4 mr-3 theme-color" />
+                        <span className="flex-1">Store Locator</span>
+                      </a>
+                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                        <Package className="w-4 h-4 mr-3 theme-color" />
+                        <span className="flex-1">Track Order</span>
+                      </a>
+                    </div>
+                  )}
+                </div>
+
+                {/* Settings Section - Moved after Flash Sale */}
+                <div>
+                  <button
+                    onClick={() => toggleSection('settings2')}
+                    onTouchEnd={(e) => e.currentTarget.blur()}
+                    className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white bg-gradient-to-r from-blue-500 to-purple-600"
+                  >
+                    <span>Settings</span>
+                    {isExpanded('settings2') ? (
+                      <ChevronDown className="w-5 h-5 text-white" />
+                    ) : (
+                      <ChevronRight className="w-5 h-5 text-white" />
+                    )}
+                  </button>
+                  
+                  {isExpanded('settings2') && (
+                    <div className="space-y-2 ml-4">
+                      <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
+                        <div className="flex items-center">
+                          <Globe className="w-4 h-4 mr-3 theme-color" />
+                          <span className="text-gray-600 dark:text-gray-300">Country</span>
+                        </div>
+                        <span className="text-sm text-gray-500">US</span>
+                      </div>
+                      <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
+                        <div className="flex items-center">
+                          <Languages className="w-4 h-4 mr-3 theme-color" />
+                          <span className="text-gray-600 dark:text-gray-300">Language</span>
+                        </div>
+                        <span className="text-sm text-gray-500">English</span>
+                      </div>
+                      <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
+                        <div className="flex items-center">
+                          <DollarSign className="w-4 h-4 mr-3 theme-color" />
+                          <span className="text-gray-600 dark:text-gray-300">Currency</span>
+                        </div>
+                        <span className="text-sm text-gray-500">USD</span>
+                      </div>
+                      <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
+                        <div className="flex items-center">
+                          <Moon className="w-4 h-4 mr-3 theme-color" />
+                          <span className="text-gray-600 dark:text-gray-300">Dark Mode</span>
+                        </div>
+                        <button
+                          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                            theme === "dark" ? "hover-color-bg" : "bg-gray-300"
+                          }`}
+                        >
+                          <span
+                            className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                              theme === "dark" ? "translate-x-6" : "translate-x-1"
+                            }`}
+                          />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Legal & Policies - Moved after Flash Sale */}
+                <div>
+                  <button
+                    onClick={() => toggleSection('legal2')}
+                    onTouchEnd={(e) => e.currentTarget.blur()}
+                    className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white bg-gradient-to-r from-orange-500 to-red-600"
+                  >
+                    <span>Legal & Policies</span>
+                    {isExpanded('legal2') ? (
+                      <ChevronDown className="w-5 h-5 text-white" />
+                    ) : (
+                      <ChevronRight className="w-5 h-5 text-white" />
+                    )}
+                  </button>
+                  
+                  {isExpanded('legal2') && (
+                    <div className="space-y-2 ml-4">
+                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                        <FileText className="w-4 h-4 mr-3 theme-color" />
+                        <span className="flex-1">Cookie Policy</span>
+                      </a>
+                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                        <Shield className="w-4 h-4 mr-3 theme-color" />
+                        <span className="flex-1">Privacy Policy</span>
+                      </a>
+                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                        <Lock className="w-4 h-4 mr-3 theme-color" />
+                        <span className="flex-1">Security Policy</span>
+                      </a>
+                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                        <Store className="w-4 h-4 mr-3 theme-color" />
+                        <span className="flex-1">Seller Policy</span>
+                      </a>
+                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                        <Map className="w-4 h-4 mr-3 theme-color" />
+                        <span className="flex-1">Site Map</span>
+                      </a>
+                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                        <ScrollText className="w-4 h-4 mr-3 theme-color" />
+                        <span className="flex-1">Terms of Service</span>
+                      </a>
+                    </div>
+                  )}
+                </div>
+
 
               </div>
 
