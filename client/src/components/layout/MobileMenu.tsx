@@ -226,6 +226,39 @@ export default function MobileMenu() {
                   </div>
                 </div>
 
+                {/* Hot Products */}
+                <div>
+                  <div className="bg-gradient-to-r from-orange-600 to-red-600 rounded-lg p-4 text-white mb-3">
+                    <div className="flex items-center justify-between mb-2">
+                      <h4 className="font-bold text-lg">🔥 Hot Products</h4>
+                      <div className="bg-white/20 px-2 py-1 rounded text-xs font-medium animate-pulse">
+                        Trending
+                      </div>
+                    </div>
+                    <p className="text-sm opacity-90">Most popular items right now!</p>
+                  </div>
+                  <div className="space-y-2">
+                    {hotProducts.slice(0, 3).map((product) => (
+                      <a key={product.id} href="#" className="flex items-center space-x-3 p-2.5 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                        <img 
+                          src={product.imageUrl} 
+                          alt={product.name}
+                          className="w-10 h-10 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <h5 className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                            {product.name}
+                          </h5>
+                          <p className="text-sm font-semibold theme-color">
+                            ${product.price}
+                          </p>
+                        </div>
+                        <span className="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-medium">HOT</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
                 {/* Flash Sale */}
                 <div>
                   <div className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg p-4 text-white mb-3">
