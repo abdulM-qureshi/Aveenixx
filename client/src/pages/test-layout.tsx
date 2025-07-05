@@ -186,6 +186,118 @@ export default function MyPage() {
         {/* Newsletter Section Tests */}
         <div className="space-y-8">
           
+          {/* Improved Newsletter Bar - Based on Current Design */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-8 border border-gray-200 dark:border-gray-700">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
+              Improved Newsletter Bar
+            </h2>
+            
+            {/* Current Style with Improvements */}
+            <div className="bg-[var(--primary-color)] rounded-lg p-4 text-gray-900 mb-6">
+              <div className="max-w-6xl mx-auto">
+                <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
+                  <div className="flex items-center gap-3 text-center lg:text-left">
+                    <div className="bg-gray-900/10 rounded-full p-2">
+                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <span className="font-semibold text-lg">Sign up to Newsletter</span>
+                      <span className="mx-1">and receive</span>
+                      <span className="font-bold text-lg">$20 coupon</span>
+                      <span className="hidden lg:inline ml-1">for first shopping</span>
+                    </div>
+                  </div>
+                  
+                  <div className="flex rounded-full bg-white shadow-lg w-full lg:w-auto max-w-md overflow-hidden">
+                    <input
+                      type="email"
+                      placeholder="Enter your email address"
+                      className="flex-1 px-4 py-3 bg-transparent border-0 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-0 text-sm"
+                    />
+                    <button 
+                      type="submit"
+                      className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-full hover:bg-gray-800 transition-colors whitespace-nowrap text-sm -ml-1"
+                    >
+                      Get My $20 Coupon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Alternative with Better Input Spacing */}
+            <div className="bg-[var(--primary-color)] rounded-lg p-4 text-gray-900 mb-6">
+              <div className="max-w-6xl mx-auto">
+                <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
+                  <div className="flex items-center gap-3 text-center lg:text-left">
+                    <div className="bg-gray-900/10 rounded-full p-2">
+                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <span className="font-semibold text-lg">Sign up to Newsletter</span>
+                      <span className="mx-1">and receive</span>
+                      <span className="font-bold text-lg">$20 coupon</span>
+                      <span className="hidden lg:inline ml-1">for first shopping</span>
+                    </div>
+                  </div>
+                  
+                  <div className="flex rounded-full bg-white shadow-lg w-full lg:w-auto max-w-md overflow-hidden border border-gray-200">
+                    <input
+                      type="email"
+                      placeholder="Enter your email address"
+                      className="flex-1 px-4 py-3 bg-transparent border-0 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-0 text-sm"
+                    />
+                    <button 
+                      type="submit"
+                      className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-full hover:bg-gray-800 transition-colors whitespace-nowrap text-sm -ml-1"
+                    >
+                      Get My $20 Coupon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Version with Better Typography */}
+            <div className="bg-[var(--primary-color)] rounded-lg p-4 text-gray-900">
+              <div className="max-w-6xl mx-auto">
+                <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
+                  <div className="flex items-center gap-3 text-center lg:text-left">
+                    <div className="bg-gray-900/10 rounded-full p-2">
+                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <span className="font-semibold">Sign up to Newsletter</span>
+                      <span className="mx-1">and receive</span>
+                      <span className="font-bold">$20 coupon</span>
+                      <span className="hidden lg:inline ml-1">for first shopping</span>
+                    </div>
+                  </div>
+                  
+                  <div className="flex rounded-full bg-white/95 backdrop-blur-sm shadow-lg w-full lg:w-auto max-w-md border border-gray-200 overflow-hidden">
+                    <input
+                      type="email"
+                      placeholder="Enter your email address"
+                      className="flex-1 px-4 py-2.5 bg-transparent border-0 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-0 text-sm font-medium"
+                    />
+                    <button 
+                      type="submit"
+                      className="px-5 py-2.5 bg-gray-900 text-white font-semibold rounded-full hover:bg-gray-800 transition-all duration-200 whitespace-nowrap text-sm hover:shadow-lg -ml-1"
+                    >
+                      Get My $20 Coupon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
           {/* Newsletter Option 1: Modern Card Style */}
           <div className="bg-white dark:bg-gray-800 rounded-lg p-8 border border-gray-200 dark:border-gray-700">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
