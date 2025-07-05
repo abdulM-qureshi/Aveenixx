@@ -16,6 +16,29 @@ export default function TestLayoutPage() {
           </p>
         </div>
 
+        {/* Newsletter Button Test */}
+        <div className="text-center mb-12">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+            Newsletter Button Test
+          </h2>
+          <div className="flex justify-center space-x-4">
+            {/* Current Button Style */}
+            <button className="bg-black text-white px-5 py-2.5 text-sm rounded-full hover-color-bg hover:text-gray-900 transition-colors font-semibold">
+              Current Style
+            </button>
+            
+            {/* Test Button with Overlay Effect */}
+            <button className="bg-black text-white px-5 py-2.5 text-sm rounded-full hover:bg-gradient-to-r hover:from-black hover:to-[var(--hover-color)] hover:text-gray-900 transition-all duration-300 font-semibold">
+              Overlay Effect
+            </button>
+            
+            {/* Test Button with Box Shadow */}
+            <button className="bg-black text-white px-5 py-2.5 text-sm rounded-full hover:shadow-lg hover:shadow-[var(--hover-color)]/50 hover:bg-[var(--hover-color)] hover:text-gray-900 transition-all duration-300 font-semibold">
+              Shadow Effect
+            </button>
+          </div>
+        </div>
+
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
