@@ -96,16 +96,16 @@ export default function DailyDealsSection() {
       <div className="flex items-center justify-between mb-5">
         <div className="relative">
           <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-2 leading-tight">Daily Deals</h2>
-          <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
+          <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
         </div>
         <div className="flex items-center space-x-3">
-          <div className="flex items-center space-x-2 bg-yellow-500 text-white px-3 py-1.5 rounded-full">
+          <div className="flex items-center space-x-2 text-white px-3 py-1.5 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}>
             <Clock className="w-3.5 h-3.5" />
             <span className="text-xs font-semibold">
               Ends In: {timeLeft.hours}:{timeLeft.minutes.toString().padStart(2, '0')}:{timeLeft.seconds.toString().padStart(2, '0')}
             </span>
           </div>
-          <a href="#" className="text-orange-500 hover:text-orange-600 text-sm font-medium">
+          <a href="#" className="hover-color-text text-sm font-medium">
             View All →
           </a>
         </div>
@@ -164,13 +164,13 @@ export default function DailyDealsSection() {
               {/* Pricing */}
               <div className="mb-4">
                 <div className="flex items-center space-x-2">
-                  <span className="text-lg font-bold text-orange-500">{product.salePrice}</span>
+                  <span className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>{product.salePrice}</span>
                   <span className="text-sm text-gray-500 line-through">{product.originalPrice}</span>
                 </div>
               </div>
               
               {/* Add to Cart Button */}
-              <button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2.5 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg text-sm">
+              <button className="w-full text-white font-semibold py-2.5 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg text-sm hover-color-bg" style={{ backgroundColor: 'var(--primary-color)' }}>
                 Add to Cart
               </button>
             </div>

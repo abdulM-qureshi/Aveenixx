@@ -99,11 +99,11 @@ export default function SmartphonesSection() {
       <div className="flex justify-between items-center mb-5">
         <div className="relative">
           <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-2 leading-tight">Smartphones & Tablets</h2>
-          <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
+          <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex gap-1 sm:gap-2 overflow-x-auto">
-            <button className="bg-yellow-500 text-white px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">
+            <button className="text-white px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap" style={{ backgroundColor: 'var(--primary-color)' }}>
               Featured Phones
             </button>
             <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium hover:bg-gray-300 dark:hover:bg-gray-600 whitespace-nowrap">
@@ -119,7 +119,7 @@ export default function SmartphonesSection() {
               Audio Speakers
             </button>
           </div>
-          <a href="#" className="text-orange-500 hover:text-orange-600 text-sm font-medium whitespace-nowrap">
+          <a href="#" className="hover-color-text text-sm font-medium whitespace-nowrap">
             View All →
           </a>
         </div>
@@ -185,13 +185,13 @@ export default function SmartphonesSection() {
               {/* Pricing */}
               <div className="mb-4">
                 <div className="flex items-center space-x-2">
-                  <span className="text-lg font-bold text-orange-500">{product.salePrice}</span>
+                  <span className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>{product.salePrice}</span>
                   <span className="text-sm text-gray-500 line-through">{product.originalPrice}</span>
                 </div>
               </div>
               
               {/* Add to Cart Button */}
-              <button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2.5 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg text-sm">
+              <button className="w-full text-white font-semibold py-2.5 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg text-sm hover-color-bg" style={{ backgroundColor: 'var(--primary-color)' }}>
                 Add to Cart
               </button>
             </div>

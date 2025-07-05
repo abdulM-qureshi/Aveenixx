@@ -205,7 +205,7 @@ export default function MobileMenu() {
                         <Palette className="w-4 h-4 mr-3 text-gray-500" />
                         <span className="text-gray-600 dark:text-gray-300">Color Theme</span>
                       </div>
-                      <button className="text-sm text-gray-500 hover:text-orange-500">
+                      <button className="text-sm text-gray-500 hover-color-text">
                         Yellow
                       </button>
                     </div>
@@ -305,7 +305,7 @@ export default function MobileMenu() {
                 <div>
                   <div className="flex items-center mb-3">
                     <h4 className="font-semibold text-gray-900 dark:text-white">Best Sellers</h4>
-                    <span className="ml-2 bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Popular</span>
+                    <span className="ml-2 text-xs px-2 py-1 rounded-full text-white" style={{ backgroundColor: 'var(--primary-color)' }}>Popular</span>
                   </div>
                   <div className="space-y-3">
                     {bestSellerProducts.map((product) => (
@@ -319,11 +319,11 @@ export default function MobileMenu() {
                           <h5 className="text-sm font-medium text-gray-900 dark:text-white truncate">
                             {product.name}
                           </h5>
-                          <p className="text-sm text-orange-600 dark:text-orange-400 font-semibold">
+                          <p className="text-sm font-semibold" style={{ color: 'var(--primary-color)' }}>
                             ${product.price}
                           </p>
                         </div>
-                        <span className="text-xs text-orange-600 font-medium">#1</span>
+                        <span className="text-xs font-medium" style={{ color: 'var(--primary-color)' }}>#1</span>
                       </a>
                     ))}
                   </div>

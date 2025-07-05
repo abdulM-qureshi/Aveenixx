@@ -123,7 +123,7 @@ export default function SidebarCategories() {
                   {renderStars(product.rating || "0")}
                   <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
                 </div>
-                <p className="text-sm font-bold text-green-600">${product.price}</p>
+                <p className="text-sm font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
               </div>
             </div>
           ))}
