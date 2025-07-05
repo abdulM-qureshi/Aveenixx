@@ -422,9 +422,14 @@ export default function MobileMenu() {
 
                 {/* Featured Products */}
                 <div>
-                  <div className="flex items-center mb-3">
-                    <h4 className="font-semibold text-gray-900 dark:text-white">Featured Products</h4>
-                    <span className="ml-2 bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Curated</span>
+                  <div className="bg-gradient-to-r from-green-600 to-blue-600 rounded-lg p-4 text-white mb-3">
+                    <div className="flex items-center justify-between mb-2">
+                      <h4 className="font-bold text-lg">⭐ Featured Products</h4>
+                      <div className="bg-white/20 px-2 py-1 rounded text-xs font-medium">
+                        Curated
+                      </div>
+                    </div>
+                    <p className="text-sm opacity-90">Hand-picked by our experts!</p>
                   </div>
                   <div className="space-y-3">
                     {featuredProducts.slice(0, 4).map((product) => (
