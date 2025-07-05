@@ -76,7 +76,7 @@ export default function FinalTest() {
           <div className="flex gap-6">
             <SidebarCategories />
             <div className="flex-1">
-              <Banner height="h-[17.25rem] sm:h-[19.25rem] md:h-[21.25rem] lg:h-[26.75rem]" label="CURRENT" />
+              <Banner height="h-[17.75rem] sm:h-[19.75rem] md:h-[21.75rem] lg:h-[27.25rem]" label="CURRENT" />
             </div>
           </div>
 
