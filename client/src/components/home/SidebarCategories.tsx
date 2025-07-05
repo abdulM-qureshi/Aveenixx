@@ -186,6 +186,68 @@ export default function SidebarCategories() {
           ))}
         </div>
       </div>
+
+      {/* Advertisement Section */}
+      <div className="bg-gradient-to-br from-orange-500 via-red-500 to-pink-600 rounded-lg shadow-lg p-0 mb-5 relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 left-0 w-full h-full" style={{
+            backgroundImage: 'radial-gradient(circle at 30% 20%, rgba(255,255,255,0.2) 0%, transparent 50%), radial-gradient(circle at 70% 80%, rgba(255,255,255,0.2) 0%, transparent 50%)'
+          }}></div>
+        </div>
+        
+        {/* Content */}
+        <div className="relative z-10 p-6">
+          <div className="flex items-center mb-3">
+            <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center mr-2">
+              <Zap className="w-4 h-4 text-orange-600" />
+            </div>
+            <h3 className="text-white font-bold text-lg">
+              Flash Sale
+            </h3>
+          </div>
+          
+          <p className="text-white/95 text-sm mb-4 leading-relaxed">
+            <span className="font-semibold">70% OFF</span> Electronics & Gaming
+          </p>
+          
+          {/* Product Preview with Image */}
+          <div className="bg-white/10 backdrop-blur-sm rounded-lg p-3 mb-4">
+            <div className="flex items-center">
+              <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mr-3">
+                <ShoppingBag className="w-6 h-6 text-white" />
+              </div>
+              <div className="text-white">
+                <p className="font-semibold text-sm">Gaming Accessories</p>
+                <p className="text-xs text-white/80">From $19.99</p>
+              </div>
+            </div>
+          </div>
+          
+          {/* Countdown Timer */}
+          <div className="flex items-center justify-center mb-4">
+            <div className="text-center">
+              <div className="flex space-x-2 text-white">
+                <div className="bg-white/20 rounded px-2 py-1">
+                  <span className="text-xs font-bold">12</span>
+                </div>
+                <div className="bg-white/20 rounded px-2 py-1">
+                  <span className="text-xs font-bold">34</span>
+                </div>
+                <div className="bg-white/20 rounded px-2 py-1">
+                  <span className="text-xs font-bold">56</span>
+                </div>
+              </div>
+              <p className="text-xs text-white/80 mt-1">Hours Left</p>
+            </div>
+          </div>
+          
+          {/* Call to Action */}
+          <button className="w-full bg-white text-orange-600 font-semibold py-2.5 px-4 rounded-lg hover:bg-gray-100 transition-all transform hover:scale-105 text-sm shadow-lg">
+            Shop Flash Sale
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
