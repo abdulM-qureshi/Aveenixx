@@ -182,6 +182,139 @@ export default function MyPage() {
             </a>
           </div>
         </div>
+
+        {/* Newsletter Section Tests */}
+        <div className="space-y-8">
+          
+          {/* Newsletter Option 1: Modern Card Style */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-8 border border-gray-200 dark:border-gray-700">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
+              Newsletter Option 1: Modern Card Style
+            </h2>
+            
+            <div className="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl p-8 text-white relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-16 translate-x-16"></div>
+              <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full translate-y-12 -translate-x-12"></div>
+              
+              <div className="relative z-10">
+                <div className="flex items-center justify-center mb-6">
+                  <div className="bg-white/20 backdrop-blur-sm rounded-full p-3 mr-4">
+                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                  </div>
+                  <div className="text-center">
+                    <h3 className="text-2xl font-bold mb-2">Join Our Newsletter</h3>
+                    <p className="text-white/90">Get exclusive deals and $20 off your first order</p>
+                  </div>
+                </div>
+                
+                <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                  <input
+                    type="email"
+                    placeholder="Enter your email address"
+                    className="flex-1 px-4 py-3 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 placeholder-white/70 text-white focus:outline-none focus:ring-2 focus:ring-white/50"
+                  />
+                  <button 
+                    type="submit"
+                    className="px-6 py-3 bg-white text-blue-600 font-semibold rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap"
+                  >
+                    Subscribe Now
+                  </button>
+                </form>
+                
+                <div className="flex items-center justify-center mt-4 text-sm text-white/80">
+                  <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M10,17L6,13L7.41,11.59L10,14.17L16.59,7.58L18,9L10,17Z"/>
+                  </svg>
+                  No spam, unsubscribe at any time
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Newsletter Option 2: Minimal Clean */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-8 border border-gray-200 dark:border-gray-700">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
+              Newsletter Option 2: Minimal Clean
+            </h2>
+            
+            <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-8 border border-gray-200 dark:border-gray-700">
+              <div className="max-w-2xl mx-auto text-center">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-[var(--primary-color)] rounded-full mb-6">
+                  <svg className="w-8 h-8 text-gray-900" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                  </svg>
+                </div>
+                
+                <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                  Stay in the loop
+                </h3>
+                <p className="text-lg text-gray-600 dark:text-gray-400 mb-8">
+                  Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.
+                </p>
+                
+                <form className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                  <input
+                    type="email"
+                    placeholder="Enter your email"
+                    className="flex-1 px-6 py-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent"
+                  />
+                  <button 
+                    type="submit"
+                    className="px-8 py-4 bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-gray-900 font-semibold rounded-lg transition-colors whitespace-nowrap"
+                  >
+                    Subscribe
+                  </button>
+                </form>
+                
+                <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">
+                  Join 50,000+ subscribers. No spam, unsubscribe anytime.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Newsletter Option 3: Theme Color Bar */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-8 border border-gray-200 dark:border-gray-700">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
+              Newsletter Option 3: Theme Color Bar
+            </h2>
+            
+            <div className="bg-[var(--primary-color)] rounded-lg p-6 text-gray-900">
+              <div className="max-w-6xl mx-auto">
+                <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
+                  <div className="flex items-center gap-4 text-center lg:text-left">
+                    <div className="bg-gray-900/10 rounded-full p-3">
+                      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold mb-1">Newsletter Signup</h3>
+                      <p className="text-gray-900/80">Get $20 off your first purchase + exclusive deals</p>
+                    </div>
+                  </div>
+                  
+                  <form className="flex gap-2 w-full lg:w-auto">
+                    <input
+                      type="email"
+                      placeholder="Your email address"
+                      className="flex-1 lg:w-80 px-4 py-3 rounded-lg bg-white/90 border-0 text-gray-900 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-900/20"
+                    />
+                    <button 
+                      type="submit"
+                      className="px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition-colors whitespace-nowrap"
+                    >
+                      Subscribe
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </Layout>
   );
