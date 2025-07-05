@@ -111,6 +111,20 @@ export default function MobileMenu() {
                 </div>
               </div>
 
+              {/* Browse Products Banner */}
+              <div className="bg-gradient-to-r from-yellow-600 to-orange-600 rounded-lg p-4 text-white">
+                <div className="flex items-center justify-between mb-2">
+                  <h4 className="font-bold text-lg flex items-center">
+                    <ShoppingBag className="w-5 h-5 mr-2" />
+                    Browse Products
+                  </h4>
+                  <div className="bg-white/20 px-2 py-1 rounded text-xs font-medium">
+                    Popular
+                  </div>
+                </div>
+                <p className="text-sm opacity-90">Discover our entire product catalog!</p>
+              </div>
+
               {/* Categories Section */}
               <div>
                 <button
