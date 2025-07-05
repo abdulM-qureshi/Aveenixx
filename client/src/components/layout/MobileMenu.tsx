@@ -116,13 +116,14 @@ export default function MobileMenu() {
                 <button
                   onClick={() => toggleSection('categories')}
                   onTouchEnd={(e) => e.currentTarget.blur()}
-                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors focus:outline-none active:scale-95"
+                  className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white"
+                  style={{ backgroundColor: 'var(--primary-color)' }}
                 >
                   <span>Categories</span>
                   {isExpanded('categories') ? (
-                    <ChevronDown className="w-5 h-5 theme-color" />
+                    <ChevronDown className="w-5 h-5 text-white" />
                   ) : (
-                    <ChevronRight className="w-5 h-5 theme-color" />
+                    <ChevronRight className="w-5 h-5 text-white" />
                   )}
                 </button>
                 
@@ -154,13 +155,13 @@ export default function MobileMenu() {
                 <button
                   onClick={() => toggleSection('settings')}
                   onTouchEnd={(e) => e.currentTarget.blur()}
-                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors focus:outline-none active:scale-95"
+                  className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white bg-gradient-to-r from-blue-500 to-purple-600"
                 >
                   <span>Settings</span>
                   {isExpanded('settings') ? (
-                    <ChevronDown className="w-5 h-5 theme-color" />
+                    <ChevronDown className="w-5 h-5 text-white" />
                   ) : (
-                    <ChevronRight className="w-5 h-5 theme-color" />
+                    <ChevronRight className="w-5 h-5 text-white" />
                   )}
                 </button>
                 
@@ -311,13 +312,13 @@ export default function MobileMenu() {
                 <button
                   onClick={() => toggleSection('account')}
                   onTouchEnd={(e) => e.currentTarget.blur()}
-                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors focus:outline-none active:scale-95"
+                  className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white bg-gradient-to-r from-green-500 to-teal-600"
                 >
                   <span>Account</span>
                   {isExpanded('account') ? (
-                    <ChevronDown className="w-5 h-5 theme-color" />
+                    <ChevronDown className="w-5 h-5 text-white" />
                   ) : (
-                    <ChevronRight className="w-5 h-5 theme-color" />
+                    <ChevronRight className="w-5 h-5 text-white" />
                   )}
                 </button>
                 
@@ -348,13 +349,13 @@ export default function MobileMenu() {
                 <button
                   onClick={() => toggleSection('legal')}
                   onTouchEnd={(e) => e.currentTarget.blur()}
-                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors focus:outline-none active:scale-95"
+                  className="flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white bg-gradient-to-r from-orange-500 to-red-600"
                 >
                   <span>Legal & Policies</span>
                   {isExpanded('legal') ? (
-                    <ChevronDown className="w-5 h-5 theme-color" />
+                    <ChevronDown className="w-5 h-5 text-white" />
                   ) : (
-                    <ChevronRight className="w-5 h-5 theme-color" />
+                    <ChevronRight className="w-5 h-5 text-white" />
                   )}
                 </button>
                 
