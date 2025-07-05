@@ -77,7 +77,7 @@ export default function MobileMenu() {
           />
           
           {/* Menu Panel */}
-          <div className={`fixed left-0 top-0 h-full w-80 max-w-sm bg-white dark:bg-gray-800 shadow-xl flex flex-col z-50 transform transition-transform duration-300 ease-out ${isAnimating ? 'translate-x-0' : '-translate-x-full'}`}>
+          <div className={`fixed left-0 top-0 h-full w-4/5 sm:w-80 bg-white dark:bg-gray-800 shadow-xl flex flex-col z-50 transform transition-transform duration-300 ease-out ${isAnimating ? 'translate-x-0' : '-translate-x-full'}`}>
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0">
               <div className="flex items-center">
