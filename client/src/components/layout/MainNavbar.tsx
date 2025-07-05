@@ -13,9 +13,12 @@ export default function MainNavbar() {
         <div className="mx-auto flex justify-between items-center" style={{ maxWidth: '1500px' }}>
           <div className="flex items-center">
             <MobileMenu />
-            <div className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white flex items-center ml-2 lg:ml-0">
-              <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 text-xl lg:text-2xl">A</span>
-              AVEENIX
+            <div className="flex items-center ml-2 lg:ml-0">
+              <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 text-xl lg:text-2xl font-bold">A</span>
+              <div className="flex flex-col">
+                <span className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white">AVEENIX</span>
+                <span className="text-sm lg:text-base text-gray-600 dark:text-gray-400 -mt-1">Express</span>
+              </div>
             </div>
           </div>
           <div className="hidden md:flex flex-grow mx-4 max-w-2xl">
