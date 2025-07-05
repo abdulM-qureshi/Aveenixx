@@ -172,7 +172,7 @@ export default function MobileMenu() {
                     <p className="text-sm opacity-90">Top-rated customer favorites!</p>
                   </div>
                   <div className="space-y-2">
-                    {bestSellerProducts.slice(0, 3).map((product, index) => (
+                    {bestSellerProducts.slice(0, 5).map((product, index) => (
                       <a key={product.id} href="#" className="flex items-center space-x-3 p-2.5 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
                         <img 
                           src={product.imageUrl} 
@@ -205,7 +205,7 @@ export default function MobileMenu() {
                     <p className="text-sm opacity-90">Hand-picked by our experts!</p>
                   </div>
                   <div className="space-y-2">
-                    {featuredProducts.slice(0, 3).map((product) => (
+                    {featuredProducts.slice(0, 5).map((product) => (
                       <a key={product.id} href="#" className="flex items-center space-x-3 p-2.5 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
                         <img 
                           src={product.imageUrl} 
@@ -238,7 +238,7 @@ export default function MobileMenu() {
                     <p className="text-sm opacity-90">Most popular items right now!</p>
                   </div>
                   <div className="space-y-2">
-                    {hotProducts.slice(0, 3).map((product) => (
+                    {hotProducts.slice(0, 5).map((product) => (
                       <a key={product.id} href="#" className="flex items-center space-x-3 p-2.5 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
                         <img 
                           src={product.imageUrl} 
@@ -271,7 +271,7 @@ export default function MobileMenu() {
                     <p className="text-sm opacity-90">Limited time offers - Don't miss out!</p>
                   </div>
                   <div className="space-y-2">
-                    {flashSaleProducts.slice(0, 3).map((product) => (
+                    {flashSaleProducts.slice(0, 5).map((product) => (
                       <a key={product.id} href="#" className="flex items-center space-x-3 p-2.5 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
                         <img 
                           src={product.imageUrl} 
