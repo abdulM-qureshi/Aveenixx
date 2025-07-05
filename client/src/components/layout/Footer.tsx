@@ -50,7 +50,7 @@ export default function Footer() {
                 placeholder="Enter your email address"
                 className="flex-1 px-4 py-2 text-sm bg-transparent border-none focus:outline-none focus:ring-0 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
               />
-              <button className="bg-black text-white px-5 py-2.5 text-sm rounded-full hover-color-bg hover:text-gray-900 transition-colors font-semibold whitespace-nowrap ">
+              <button className="bg-black text-white px-5 py-2.5 text-sm rounded-full hover:bg-gradient-to-r hover:from-black hover:to-[var(--hover-color)] hover:shadow-lg hover:shadow-[var(--hover-color)]/30 transition-all duration-300 font-semibold whitespace-nowrap ">
                 Get My $20 Coupon
               </button>
             </div>
@@ -75,7 +75,7 @@ export default function Footer() {
                 placeholder="Enter your email address"
                 className="px-4 py-2 text-sm bg-transparent border-none focus:outline-none focus:ring-0 w-52 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
               />
-              <button className="bg-black text-white px-5 py-2.5 text-sm rounded-full hover-color-bg hover:text-gray-900 transition-colors font-semibold whitespace-nowrap ">
+              <button className="bg-black text-white px-5 py-2.5 text-sm rounded-full hover:bg-gradient-to-r hover:from-black hover:to-[var(--hover-color)] hover:shadow-lg hover:shadow-[var(--hover-color)]/30 transition-all duration-300 font-semibold whitespace-nowrap ">
                 Get My $20 Coupon
               </button>
             </div>
