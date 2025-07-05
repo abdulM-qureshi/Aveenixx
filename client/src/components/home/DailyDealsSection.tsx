@@ -77,6 +77,26 @@ export default function DailyDealsSection() {
       rating: 4.4,
       reviews: 73,
       discount: "-28%"
+    },
+    {
+      id: 6,
+      name: "Smart Fitness Watch",
+      image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop&crop=center",
+      originalPrice: "$299.99",
+      salePrice: "$199.99",
+      rating: 4.6,
+      reviews: 234,
+      discount: "-33%"
+    },
+    {
+      id: 7,
+      name: "Wireless Earbuds Pro",
+      image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300&h=300&fit=crop&crop=center",
+      originalPrice: "$179.99",
+      salePrice: "$129.99",
+      rating: 4.7,
+      reviews: 189,
+      discount: "-28%"
     }
   ];
 
