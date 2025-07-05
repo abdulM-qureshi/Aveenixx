@@ -49,17 +49,17 @@ export default function ProductCard({ product }: ProductCardProps) {
         )}
         {/* Wishlist Button */}
         <button className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10" title="Add to Wishlist">
-          <Heart className="w-3.5 h-3.5 hover-color-text" />
+          <Heart className="w-3.5 h-3.5 theme-color" />
         </button>
         
         {/* Quick View and Compare Icons */}
         <div className="absolute top-1/2 right-3 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
           <div className="flex flex-col gap-2">
             <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Quick View">
-              <Eye className="w-3.5 h-3.5 hover-color-text" />
+              <Eye className="w-3.5 h-3.5 theme-color" />
             </button>
             <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Compare">
-              <Scale className="w-3.5 h-3.5 hover-color-text" />
+              <Scale className="w-3.5 h-3.5 theme-color" />
             </button>
           </div>
         </div>

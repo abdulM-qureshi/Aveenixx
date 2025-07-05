@@ -74,6 +74,11 @@
   color: var(--hover-color) !important;
 }
 
+/* Utility class for direct theme color (not just on hover) */
+.theme-color {
+  color: var(--hover-color) !important;
+}
+
 /* Enhanced button animations */
 .btn-enhanced {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
