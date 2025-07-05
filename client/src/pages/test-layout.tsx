@@ -158,78 +158,28 @@ export default function MyPage() {
           </pre>
         </div>
 
-        {/* Download Buttons Test Section */}
+        {/* Final Download Buttons */}
         <div className="bg-white dark:bg-gray-800 rounded-lg p-8 border border-gray-200 dark:border-gray-700 mb-8">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">
-            Google Play Icon Options
+            Final Capsule Download Buttons
           </h2>
           <p className="text-gray-600 dark:text-gray-400 text-center mb-6">
-            Choose your preferred Google Play icon style
+            Option 2 (Play Store Badge) applied - now active in main footer
           </p>
           
-          {/* Option 1: Simple Play Triangle */}
-          <div className="mb-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Option 1: Simple Play Triangle</h3>
-            <div className="flex flex-col md:flex-row justify-center gap-4">
-              <a href="#" className="bg-black text-white px-6 py-3 rounded-full flex items-center justify-center space-x-3 border border-gray-600 dark:border-gray-500 hover:border-[var(--hover-color)] hover:shadow-lg hover:shadow-[var(--hover-color)]/20 transition-all duration-200 w-full md:w-auto md:min-w-[180px] hover:text-[var(--hover-color)] transform hover:scale-105">
-                <svg className="w-6 h-6 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
-                <span className="text-base font-semibold whitespace-nowrap">Get it on Google Play</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Option 2: Play Store Badge */}
-          <div className="mb-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Option 2: Play Store Badge</h3>
-            <div className="flex flex-col md:flex-row justify-center gap-4">
-              <a href="#" className="bg-black text-white px-6 py-3 rounded-full flex items-center justify-center space-x-3 border border-gray-600 dark:border-gray-500 hover:border-[var(--hover-color)] hover:shadow-lg hover:shadow-[var(--hover-color)]/20 transition-all duration-200 w-full md:w-auto md:min-w-[180px] hover:text-[var(--hover-color)] transform hover:scale-105">
-                <svg className="w-6 h-6 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
-                </svg>
-                <span className="text-base font-semibold whitespace-nowrap">Get it on Google Play</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Option 3: Android Robot */}
-          <div className="mb-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Option 3: Android Robot</h3>
-            <div className="flex flex-col md:flex-row justify-center gap-4">
-              <a href="#" className="bg-black text-white px-6 py-3 rounded-full flex items-center justify-center space-x-3 border border-gray-600 dark:border-gray-500 hover:border-[var(--hover-color)] hover:shadow-lg hover:shadow-[var(--hover-color)]/20 transition-all duration-200 w-full md:w-auto md:min-w-[180px] hover:text-[var(--hover-color)] transform hover:scale-105">
-                <svg className="w-6 h-6 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M17.6,9.48L16.57,8.45C16.17,8.05 15.54,8.05 15.13,8.45L14.1,9.48L15.13,10.52C15.54,10.92 16.17,10.92 16.57,10.52L17.6,9.48M21.61,2.39C21.61,2.39 16.66,2.39 16.66,2.39C16.66,2.39 16.66,7.34 16.66,7.34C16.66,7.95 17.05,8.34 17.66,8.34C18.27,8.34 18.66,7.95 18.66,7.34C18.66,7.34 18.66,2.39 18.66,2.39C18.66,2.39 21.61,2.39 21.61,2.39M6.5,17.5C6.5,19.71 8.29,21.5 10.5,21.5C12.71,21.5 14.5,19.71 14.5,17.5C14.5,15.29 12.71,13.5 10.5,13.5C8.29,13.5 6.5,15.29 6.5,17.5M9.5,17.5C9.5,16.95 9.95,16.5 10.5,16.5C11.05,16.5 11.5,16.95 11.5,17.5C11.5,18.05 11.05,18.5 10.5,18.5C9.95,18.5 9.5,18.05 9.5,17.5Z"/>
-                </svg>
-                <span className="text-base font-semibold whitespace-nowrap">Get it on Google Play</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Option 4: Download with Arrow */}
-          <div className="mb-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Option 4: Download Arrow</h3>
-            <div className="flex flex-col md:flex-row justify-center gap-4">
-              <a href="#" className="bg-black text-white px-6 py-3 rounded-full flex items-center justify-center space-x-3 border border-gray-600 dark:border-gray-500 hover:border-[var(--hover-color)] hover:shadow-lg hover:shadow-[var(--hover-color)]/20 transition-all duration-200 w-full md:w-auto md:min-w-[180px] hover:text-[var(--hover-color)] transform hover:scale-105">
-                <svg className="w-6 h-6 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/>
-                </svg>
-                <span className="text-base font-semibold whitespace-nowrap">Get it on Google Play</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Option 5: Mobile Phone */}
-          <div className="mb-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Option 5: Mobile Phone</h3>
-            <div className="flex flex-col md:flex-row justify-center gap-4">
-              <a href="#" className="bg-black text-white px-6 py-3 rounded-full flex items-center justify-center space-x-3 border border-gray-600 dark:border-gray-500 hover:border-[var(--hover-color)] hover:shadow-lg hover:shadow-[var(--hover-color)]/20 transition-all duration-200 w-full md:w-auto md:min-w-[180px] hover:text-[var(--hover-color)] transform hover:scale-105">
-                <svg className="w-6 h-6 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M17,19H7V5H17M17,1H7C5.89,1 5,1.89 5,3V21C5,22.11 5.89,23 7,23H17C18.11,23 19,22.11 19,21V3C19,1.89 18.11,1 17,1Z"/>
-                </svg>
-                <span className="text-base font-semibold whitespace-nowrap">Get it on Google Play</span>
-              </a>
-            </div>
+          <div className="flex flex-col md:flex-row justify-center gap-4">
+            <a href="#" className="bg-black text-white px-6 py-3 rounded-full flex items-center justify-center space-x-3 border border-gray-600 dark:border-gray-500 hover:border-[var(--hover-color)] hover:shadow-lg hover:shadow-[var(--hover-color)]/20 transition-all duration-200 w-full md:w-auto md:min-w-[180px] hover:text-[var(--hover-color)] transform hover:scale-105">
+              <svg className="w-6 h-6 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+              </svg>
+              <span className="text-base font-semibold whitespace-nowrap">Download on App Store</span>
+            </a>
+            <a href="#" className="bg-black text-white px-6 py-3 rounded-full flex items-center justify-center space-x-3 border border-gray-600 dark:border-gray-500 hover:border-[var(--hover-color)] hover:shadow-lg hover:shadow-[var(--hover-color)]/20 transition-all duration-200 w-full md:w-auto md:min-w-[180px] hover:text-[var(--hover-color)] transform hover:scale-105">
+              <svg className="w-6 h-6 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+              </svg>
+              <span className="text-base font-semibold whitespace-nowrap">Get it on Google Play</span>
+            </a>
           </div>
         </div>
       </div>
