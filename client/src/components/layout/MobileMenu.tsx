@@ -319,11 +319,11 @@ export default function MobileMenu() {
                           <h5 className="text-sm font-medium text-gray-900 dark:text-white truncate">
                             {product.name}
                           </h5>
-                          <p className="text-sm text-orange-600 dark:text-orange-400 font-semibold">
+                          <p className="text-sm font-semibold theme-color">
                             ${product.price}
                           </p>
                         </div>
-                        <span className="text-xs font-medium text-orange-600">#1</span>
+                        <span className="text-xs font-medium theme-color">#1</span>
                       </a>
                     ))}
                   </div>
@@ -347,11 +347,11 @@ export default function MobileMenu() {
                           <h5 className="text-sm font-medium text-gray-900 dark:text-white truncate">
                             {product.name}
                           </h5>
-                          <p className="text-sm text-green-600 dark:text-green-400 font-semibold">
+                          <p className="text-sm font-semibold theme-color">
                             ${product.price}
                           </p>
                         </div>
-                        <span className="text-xs font-medium text-green-600">NEW</span>
+                        <span className="text-xs font-medium theme-color">NEW</span>
                       </a>
                     ))}
                   </div>
@@ -375,11 +375,11 @@ export default function MobileMenu() {
                           <h5 className="text-sm font-medium text-gray-900 dark:text-white truncate">
                             {product.name}
                           </h5>
-                          <p className="text-sm text-red-600 dark:text-red-400 font-semibold">
+                          <p className="text-sm font-semibold theme-color">
                             ${product.price}
                           </p>
                         </div>
-                        <span className="text-xs text-red-600 font-medium">HOT</span>
+                        <span className="text-xs font-medium theme-color">HOT</span>
                       </a>
                     ))}
                   </div>
@@ -409,7 +409,7 @@ export default function MobileMenu() {
                             {product.name}
                           </h5>
                           <div className="flex items-center space-x-2">
-                            <p className="text-sm text-red-600 dark:text-red-400 font-semibold">
+                            <p className="text-sm font-semibold theme-color">
                               ${product.price}
                             </p>
                             <span className="text-xs text-gray-500 line-through">
@@ -420,7 +420,7 @@ export default function MobileMenu() {
                             </span>
                           </div>
                         </div>
-                        <span className="text-xs text-purple-600 font-medium">SALE</span>
+                        <span className="text-xs font-medium theme-color">SALE</span>
                       </a>
                     ))}
                   </div>
