@@ -65,7 +65,13 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
       <div className="fixed top-0 right-0 h-full w-full max-w-md sm:w-80 bg-white dark:bg-gray-800 shadow-2xl z-[90] transform transition-transform duration-300 ease-out translate-x-0">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b dark:border-gray-700">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Shopping Cart</h2>
+          <div className="flex items-center">
+            <span className="bg-red-500 text-white px-2 py-1 rounded mr-2 font-bold text-sm">A</span>
+            <div>
+              <h2 className="text-sm font-bold text-gray-900 dark:text-white">AVEENIX</h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Shopping Cart</p>
+            </div>
+          </div>
           <button 
             onClick={onClose}
             className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors"
