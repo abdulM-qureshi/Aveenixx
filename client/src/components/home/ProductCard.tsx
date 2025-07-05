@@ -74,13 +74,13 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
         <div className="flex items-center justify-between mb-2">
           <div>
-            <span className="text-base font-bold text-orange-500">${product.price}</span>
+            <span className="text-base font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</span>
             {product.originalPrice && (
               <span className="text-xs text-gray-500 line-through ml-1.5">${product.originalPrice}</span>
             )}
           </div>
         </div>
-        <button className="w-full mt-2 bg-yellow-400 hover:bg-yellow-500 dark:bg-yellow-500 dark:hover:bg-yellow-600 text-gray-900 dark:text-gray-100 py-1.5 rounded text-sm font-semibold transition-colors">
+        <button className="w-full mt-2 py-1.5 rounded text-sm font-semibold transition-colors text-white hover-color-bg" style={{ backgroundColor: 'var(--primary-color)' }}>
           Add to Cart
         </button>
       </div>

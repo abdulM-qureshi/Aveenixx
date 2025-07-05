@@ -40,7 +40,7 @@ export default function SidebarCategories() {
   return (
     <div className="w-full lg:w-56 mb-4 lg:mb-0 lg:block hidden">
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-3.5 mb-5">
-        <h3 className="font-bold text-base mb-3 text-gray-900 dark:text-white flex items-center border-b-2 border-yellow-400 pb-2 leading-tight">
+        <h3 className="font-bold text-base mb-3 text-gray-900 dark:text-white flex items-center border-b-2 pb-2 leading-tight" style={{ borderColor: 'var(--primary-color)' }}>
           <Menu className="w-5 h-5 mr-2" />
           All Categories
         </h3>
@@ -68,7 +68,7 @@ export default function SidebarCategories() {
       </div>
 
       {/* Daily Deals */}
-      <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg shadow-md p-3 text-white mb-4 lg:mb-6 h-20 sm:h-24 lg:h-28 flex flex-col justify-between">
+      <div className="rounded-lg shadow-md p-3 text-white mb-4 lg:mb-6 h-20 sm:h-24 lg:h-28 flex flex-col justify-between" style={{ background: 'linear-gradient(to right, var(--primary-color), var(--primary-hover))' }}>
         <div>
           <h3 className="font-bold text-sm mb-1">Daily Deals</h3>
           <p className="text-xs mb-2">Save up to 50% on selected items</p>
@@ -80,7 +80,7 @@ export default function SidebarCategories() {
 
       {/* Best Sellers */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4">
-        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 border-yellow-400 pb-2">Best Sellers</h3>
+        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-2" style={{ borderColor: 'var(--primary-color)' }}>Best Sellers</h3>
         <div className="space-y-3">
           {bestSellerProducts.map((product) => (
             <div key={product.id} className="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">
@@ -97,7 +97,7 @@ export default function SidebarCategories() {
                   {renderStars(product.rating || "0")}
                   <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
                 </div>
-                <p className="text-sm font-bold text-orange-500">${product.price}</p>
+                <p className="text-sm font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
               </div>
             </div>
           ))}
@@ -106,7 +106,7 @@ export default function SidebarCategories() {
 
       {/* Featured Products */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mt-6">
-        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 border-yellow-400 pb-2">Featured Products</h3>
+        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-2" style={{ borderColor: 'var(--primary-color)' }}>Featured Products</h3>
         <div className="space-y-3">
           {featuredProducts.map((product) => (
             <div key={product.id} className="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">
@@ -132,7 +132,7 @@ export default function SidebarCategories() {
 
       {/* Hot Products */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mt-6">
-        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 border-yellow-400 pb-2">Hot Products</h3>
+        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-2" style={{ borderColor: 'var(--primary-color)' }}>Hot Products</h3>
         <div className="space-y-3">
           {hotProducts.map((product) => (
             <div key={product.id} className="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">
@@ -158,7 +158,7 @@ export default function SidebarCategories() {
 
       {/* Flash Sale */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mt-6">
-        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 border-yellow-400 pb-2">Flash Sale</h3>
+        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-2" style={{ borderColor: 'var(--primary-color)' }}>Flash Sale</h3>
         <div className="space-y-3">
           {flashSaleProducts.map((product) => (
             <div key={product.id} className="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">

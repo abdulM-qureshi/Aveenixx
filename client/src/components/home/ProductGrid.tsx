@@ -25,7 +25,7 @@ export default function ProductGrid() {
         <div className="flex justify-between items-center mb-5">
           <div className="relative">
             <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-2 leading-tight">Just For You</h2>
-            <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
+            <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
           </div>
           <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
         </div>
@@ -42,7 +42,7 @@ export default function ProductGrid() {
         <div className="flex justify-between items-center mb-5">
           <div className="relative">
             <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-2 leading-tight">Recently Added</h2>
-            <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
+            <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
           </div>
           <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
         </div>
@@ -85,7 +85,7 @@ export default function ProductGrid() {
         <div className="flex justify-between items-center mb-6">
           <div className="relative">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white pb-2">Recently Viewed</h2>
-            <div className="absolute bottom-0 left-0 w-full h-1 bg-yellow-400 rounded-full"></div>
+            <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
           </div>
           <a href="#" className="hover-color-text font-medium">View All →</a>
         </div>
