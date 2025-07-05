@@ -149,7 +149,7 @@ export default function SidebarCategories() {
                   {renderStars(product.rating || "0")}
                   <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
                 </div>
-                <p className="text-sm font-bold text-red-600">${product.price}</p>
+                <p className="text-sm font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
               </div>
             </div>
           ))}
@@ -176,7 +176,7 @@ export default function SidebarCategories() {
                   <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <p className="text-sm font-bold text-red-600">${product.price}</p>
+                  <p className="text-sm font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
                   {product.originalPrice && (
                     <p className="text-xs text-gray-500 line-through">${product.originalPrice}</p>
                   )}
