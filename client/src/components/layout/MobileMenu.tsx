@@ -351,6 +351,7 @@ export default function MobileMenu() {
                             ${product.price}
                           </p>
                         </div>
+                        <span className="text-xs font-medium text-green-600">NEW</span>
                       </a>
                     ))}
                   </div>
@@ -364,7 +365,7 @@ export default function MobileMenu() {
                   </div>
                   <div className="space-y-3">
                     {hotProducts.map((product) => (
-                      <a key={product.id} href="#" className="flex items-center space-x-3 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors border border-red-200 dark:border-red-800">
+                      <a key={product.id} href="#" className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
                         <img 
                           src={product.imageUrl} 
                           alt={product.name}
@@ -397,7 +398,7 @@ export default function MobileMenu() {
                   </div>
                   <div className="space-y-3">
                     {flashSaleProducts.map((product) => (
-                      <a key={product.id} href="#" className="flex items-center space-x-3 p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg hover:bg-purple-100 dark:hover:bg-purple-900/30 transition-colors border border-purple-200 dark:border-purple-800">
+                      <a key={product.id} href="#" className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
                         <img 
                           src={product.imageUrl} 
                           alt={product.name}
@@ -419,6 +420,7 @@ export default function MobileMenu() {
                             </span>
                           </div>
                         </div>
+                        <span className="text-xs text-purple-600 font-medium">SALE</span>
                       </a>
                     ))}
                   </div>
