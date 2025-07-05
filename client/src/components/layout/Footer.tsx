@@ -44,14 +44,14 @@ export default function Footer() {
               </div>
               <div className="text-sm text-gray-900 dark:text-white">for first shopping</div>
             </div>
-            <div className="flex rounded-full p-1 bg-white dark:bg-gray-700 shadow-lg">
+            <div className="flex rounded-full bg-white dark:bg-gray-700 shadow-lg overflow-hidden">
               <input
                 type="email"
-                placeholder="Enter email"
-                className="flex-1 px-3 py-2 text-sm bg-transparent border-none focus:outline-none focus:ring-0 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
+                placeholder="Enter your email address"
+                className="flex-1 px-4 py-2 text-sm bg-transparent border-none focus:outline-none focus:ring-0 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
               />
-              <button className="bg-gray-800 dark:bg-gray-600 text-white px-6 py-3 text-sm rounded-full hover:bg-gray-700 dark:hover:bg-gray-500 transition-colors font-medium whitespace-nowrap">
-                Get Coupon
+              <button className="bg-gray-800 dark:bg-gray-600 text-white px-6 py-2 text-sm rounded-full hover:bg-gray-700 dark:hover:bg-gray-500 transition-colors font-medium whitespace-nowrap -ml-1">
+                Get My $20 Coupon
               </button>
             </div>
           </div>
