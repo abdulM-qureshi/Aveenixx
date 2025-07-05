@@ -87,9 +87,9 @@ export default function Footer() {
       <div className="py-8">
         <div className="mx-auto px-4" style={{ maxWidth: '1500px' }}>
           {/* Mobile Accordion Layout */}
-          <div className="block md:hidden space-y-1">
+          <div className="block md:hidden space-y-4">
             {/* Company Accordion */}
-            <div className="mb-3">
+            <div>
               <button
                 onClick={() => toggleSection('company')}
                 className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-colors bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600"
@@ -112,7 +112,7 @@ export default function Footer() {
             </div>
 
             {/* Services Accordion */}
-            <div className="mb-3">
+            <div>
               <button
                 onClick={() => toggleSection('services')}
                 className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-colors bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
@@ -133,7 +133,7 @@ export default function Footer() {
             </div>
 
             {/* Customers Accordion */}
-            <div className="mb-3">
+            <div>
               <button
                 onClick={() => toggleSection('customers')}
                 className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-colors bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-600 hover:to-teal-700"
@@ -156,7 +156,7 @@ export default function Footer() {
             </div>
 
             {/* Support Accordion */}
-            <div className="mb-3">
+            <div>
               <button
                 onClick={() => toggleSection('support')}
                 className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-colors bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700"
