@@ -28,6 +28,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [colorTheme, setColorTheme] = useState<ColorTheme>(() => {
     if (typeof window !== "undefined") {
       const stored = localStorage.getItem("colorTheme") as ColorTheme;
+      // Force reset to yellow if any green theme is stored
+      if (stored && (stored === "green" || stored === "emerald" || stored === "lime" || stored === "teal")) {
+        localStorage.removeItem("colorTheme");
+        return "yellow";
+      }
       if (stored) return stored;
     }
     return "yellow";

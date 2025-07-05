@@ -412,7 +412,7 @@ export default function MobileMenu() {
                               ${product.price}
                             </p>
                             <span className="text-xs text-gray-500 line-through">
-                              ${(product.price * 1.5).toFixed(2)}
+                              ${(parseFloat(product.price) * 1.5).toFixed(2)}
                             </span>
                             <span className="text-xs bg-red-100 text-red-800 px-1 py-0.5 rounded">
                               -33%
