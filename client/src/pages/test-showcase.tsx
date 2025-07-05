@@ -15,7 +15,7 @@ export default function TestShowcasePage() {
           <div className="flex-1 space-y-6">
             
             {/* Main Banner - Home & Garden */}
-            <div className="relative bg-gradient-to-r from-green-400 to-emerald-500 rounded-lg overflow-hidden h-[22rem]">
+            <div className="relative bg-gradient-to-r from-green-400 to-emerald-500 rounded-lg overflow-hidden h-80">
               <div className="absolute inset-0 bg-gradient-to-r from-green-400/90 to-emerald-500/90"></div>
               
               {/* Background Pattern */}
