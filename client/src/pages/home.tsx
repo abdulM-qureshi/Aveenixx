@@ -11,8 +11,8 @@ export default function Home() {
       <HeaderUtility />
       <MainNavbar />
       <SubNavbar />
-      <div className="max-w-7xl mx-auto px-4 py-6">
-        <div className="flex gap-6">
+      <div className="mx-auto px-2 md:px-4 py-3 md:py-5" style={{ maxWidth: '1500px' }}>
+        <div className="flex gap-8">
           <SidebarCategories />
           <ProductGrid />
         </div>

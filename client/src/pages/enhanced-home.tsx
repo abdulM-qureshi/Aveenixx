@@ -27,9 +27,9 @@ export default function EnhancedHome() {
       
       {/* Main Content */}
       <div className="mx-auto px-2 md:px-4 py-3 md:py-5" style={{ maxWidth: '1500px' }}>
-        <div className="flex gap-6">
+        <div className="flex gap-8">
           <SidebarCategories />
-          <div className="flex-1 space-y-4 md:space-y-6">
+          <div className="flex-1 space-y-6 md:space-y-8">
             {/* Enhanced Hero Section */}
             <HeroBannerCarousel />
             
