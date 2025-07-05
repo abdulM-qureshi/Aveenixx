@@ -99,7 +99,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
                     <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-1">
                       {item.name}
                     </h3>
-                    <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">
+                    <p className="text-sm font-semibold theme-color mb-2">
                       ${item.price.toFixed(2)}
                     </p>
                     
@@ -155,7 +155,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
               <div className="border-t border-gray-200 dark:border-gray-600 pt-2">
                 <div className="flex justify-between items-center">
                   <span className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">Total:</span>
-                  <span className="text-lg sm:text-xl font-bold text-green-600 dark:text-green-400">
+                  <span className="text-lg sm:text-xl font-bold theme-color">
                     ${total.toFixed(2)}
                   </span>
                 </div>
@@ -165,7 +165,8 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
             {/* Buttons */}
             <div className="space-y-2">
               <button 
-                className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors text-sm sm:text-base"
+                className="w-full py-3 text-white rounded-lg font-medium transition-colors text-sm sm:text-base hover-color-bg"
+                style={{ backgroundColor: 'var(--primary-color)' }}
               >
                 Checkout
               </button>
