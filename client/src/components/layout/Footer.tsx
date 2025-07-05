@@ -92,7 +92,10 @@ export default function Footer() {
             <div>
               <button
                 onClick={() => toggleSection('company')}
-                className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-colors bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600"
+                className={`w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
+                  openSections.company ? '' : 'bg-gray-600 dark:bg-gray-700'
+                }`}
+                style={openSections.company ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
               >
                 <span>Company</span>
                 {openSections.company ? <ChevronUp size={20} className="text-white" /> : <ChevronDown size={20} className="text-white" />}
@@ -115,7 +118,10 @@ export default function Footer() {
             <div>
               <button
                 onClick={() => toggleSection('services')}
-                className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-colors bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
+                className={`w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
+                  openSections.services ? '' : 'bg-gray-600 dark:bg-gray-700'
+                }`}
+                style={openSections.services ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
               >
                 <span>Services</span>
                 {openSections.services ? <ChevronUp size={20} className="text-white" /> : <ChevronDown size={20} className="text-white" />}
@@ -136,7 +142,10 @@ export default function Footer() {
             <div>
               <button
                 onClick={() => toggleSection('customers')}
-                className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-colors bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-600 hover:to-teal-700"
+                className={`w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
+                  openSections.customers ? '' : 'bg-gray-600 dark:bg-gray-700'
+                }`}
+                style={openSections.customers ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
               >
                 <span>Customers</span>
                 {openSections.customers ? <ChevronUp size={20} className="text-white" /> : <ChevronDown size={20} className="text-white" />}
@@ -159,7 +168,10 @@ export default function Footer() {
             <div>
               <button
                 onClick={() => toggleSection('support')}
-                className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-colors bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700"
+                className={`w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
+                  openSections.support ? '' : 'bg-gray-600 dark:bg-gray-700'
+                }`}
+                style={openSections.support ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
               >
                 <span>Support</span>
                 {openSections.support ? <ChevronUp size={20} className="text-white" /> : <ChevronDown size={20} className="text-white" />}
