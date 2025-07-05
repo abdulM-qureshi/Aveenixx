@@ -161,30 +161,30 @@ export default function MobileMenu() {
                 
                 {isExpanded('settings') && (
                   <div className="space-y-2 ml-4">
-                    <div className="flex items-center justify-between py-2">
+                    <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
                       <div className="flex items-center">
-                        <Globe className="w-4 h-4 mr-3 text-gray-500" />
+                        <Globe className="w-4 h-4 mr-3 theme-color" />
                         <span className="text-gray-600 dark:text-gray-300">Country</span>
                       </div>
                       <span className="text-sm text-gray-500">US</span>
                     </div>
-                    <div className="flex items-center justify-between py-2">
+                    <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
                       <div className="flex items-center">
-                        <Languages className="w-4 h-4 mr-3 text-gray-500" />
+                        <Languages className="w-4 h-4 mr-3 theme-color" />
                         <span className="text-gray-600 dark:text-gray-300">Language</span>
                       </div>
                       <span className="text-sm text-gray-500">English</span>
                     </div>
-                    <div className="flex items-center justify-between py-2">
+                    <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
                       <div className="flex items-center">
-                        <DollarSign className="w-4 h-4 mr-3 text-gray-500" />
+                        <DollarSign className="w-4 h-4 mr-3 theme-color" />
                         <span className="text-gray-600 dark:text-gray-300">Currency</span>
                       </div>
                       <span className="text-sm text-gray-500">USD</span>
                     </div>
-                    <div className="flex items-center justify-between py-2">
+                    <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
                       <div className="flex items-center">
-                        <Moon className="w-4 h-4 mr-3 text-gray-500" />
+                        <Moon className="w-4 h-4 mr-3 theme-color" />
                         <span className="text-gray-600 dark:text-gray-300">Dark Mode</span>
                       </div>
                       <button
@@ -200,9 +200,9 @@ export default function MobileMenu() {
                         />
                       </button>
                     </div>
-                    <div className="flex items-center justify-between py-2">
+                    <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
                       <div className="flex items-center">
-                        <Palette className="w-4 h-4 mr-3 text-gray-500" />
+                        <Palette className="w-4 h-4 mr-3 theme-color" />
                         <span className="text-gray-600 dark:text-gray-300">Color Theme</span>
                       </div>
                       <button className="text-sm text-gray-500 hover-color-text">
@@ -217,33 +217,33 @@ export default function MobileMenu() {
               <div>
                 <button
                   onClick={() => toggleSection('account')}
-                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3"
+                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors"
                 >
                   <span>Account</span>
                   {isExpanded('account') ? (
-                    <ChevronDown className="w-5 h-5" />
+                    <ChevronDown className="w-5 h-5 theme-color" />
                   ) : (
-                    <ChevronRight className="w-5 h-5" />
+                    <ChevronRight className="w-5 h-5 theme-color" />
                   )}
                 </button>
                 
                 {isExpanded('account') && (
                   <div className="space-y-2 ml-4">
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
-                      <User className="w-4 h-4 mr-3 text-gray-500" />
-                      My Account
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                      <User className="w-4 h-4 mr-3 theme-color" />
+                      <span className="flex-1">My Account</span>
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
-                      <Store className="w-4 h-4 mr-3 text-gray-500" />
-                      Sellers
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                      <Store className="w-4 h-4 mr-3 theme-color" />
+                      <span className="flex-1">Sellers</span>
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
-                      <MapPin className="w-4 h-4 mr-3 text-gray-500" />
-                      Store Locator
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                      <MapPin className="w-4 h-4 mr-3 theme-color" />
+                      <span className="flex-1">Store Locator</span>
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
-                      <Package className="w-4 h-4 mr-3 text-gray-500" />
-                      Track Order
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                      <Package className="w-4 h-4 mr-3 theme-color" />
+                      <span className="flex-1">Track Order</span>
                     </a>
                   </div>
                 )}
@@ -253,41 +253,41 @@ export default function MobileMenu() {
               <div>
                 <button
                   onClick={() => toggleSection('legal')}
-                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3"
+                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors"
                 >
                   <span>Legal & Policies</span>
                   {isExpanded('legal') ? (
-                    <ChevronDown className="w-5 h-5" />
+                    <ChevronDown className="w-5 h-5 theme-color" />
                   ) : (
-                    <ChevronRight className="w-5 h-5" />
+                    <ChevronRight className="w-5 h-5 theme-color" />
                   )}
                 </button>
                 
                 {isExpanded('legal') && (
                   <div className="space-y-2 ml-4">
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
-                      <FileText className="w-4 h-4 mr-3 text-gray-500" />
-                      Cookie Policy
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                      <FileText className="w-4 h-4 mr-3 theme-color" />
+                      <span className="flex-1">Cookie Policy</span>
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
-                      <Shield className="w-4 h-4 mr-3 text-gray-500" />
-                      Privacy Policy
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                      <Shield className="w-4 h-4 mr-3 theme-color" />
+                      <span className="flex-1">Privacy Policy</span>
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
-                      <Lock className="w-4 h-4 mr-3 text-gray-500" />
-                      Security Policy
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                      <Lock className="w-4 h-4 mr-3 theme-color" />
+                      <span className="flex-1">Security Policy</span>
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
-                      <Store className="w-4 h-4 mr-3 text-gray-500" />
-                      Seller Policy
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                      <Store className="w-4 h-4 mr-3 theme-color" />
+                      <span className="flex-1">Seller Policy</span>
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
-                      <Map className="w-4 h-4 mr-3 text-gray-500" />
-                      Site Map
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                      <Map className="w-4 h-4 mr-3 theme-color" />
+                      <span className="flex-1">Site Map</span>
                     </a>
-                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2">
-                      <ScrollText className="w-4 h-4 mr-3 text-gray-500" />
-                      Terms of Service
+                    <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                      <ScrollText className="w-4 h-4 mr-3 theme-color" />
+                      <span className="flex-1">Terms of Service</span>
                     </a>
                   </div>
                 )}
