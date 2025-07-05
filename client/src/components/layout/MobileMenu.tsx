@@ -386,11 +386,7 @@ export default function MobileMenu() {
 
               {/* Continuous Content Section */}
               <div className="border-t dark:border-gray-700 pt-4 space-y-4">
-                {/* Browse Products Header */}
-                <div className="text-center">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Browse Products</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Discover amazing deals and new arrivals</p>
-                </div>
+
 
                 {/* Best Sellers */}
                 <div>
