@@ -63,6 +63,42 @@ export default function SmartphonesSection() {
       discount: "-17%",
       brand: "Google",
       storage: "128GB"
+    },
+    {
+      id: 6,
+      name: "iPhone 15 Pro Max 256GB",
+      image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=300&h=300&fit=crop&crop=center",
+      originalPrice: "$1299.99",
+      salePrice: "$1149.00",
+      rating: 4.9,
+      reviews: 412,
+      discount: "-12%",
+      brand: "Apple",
+      storage: "256GB"
+    },
+    {
+      id: 7,
+      name: "Samsung Galaxy Z Fold5 512GB",
+      image: "https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=300&h=300&fit=crop&crop=center",
+      originalPrice: "$1899.99",
+      salePrice: "$1599.00",
+      rating: 4.8,
+      reviews: 187,
+      discount: "-16%",
+      brand: "Samsung",
+      storage: "512GB"
+    },
+    {
+      id: 8,
+      name: "Nothing Phone (2) 256GB",
+      image: "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=300&h=300&fit=crop&crop=center",
+      originalPrice: "$699.99",
+      salePrice: "$579.00",
+      rating: 4.5,
+      reviews: 156,
+      discount: "-17%",
+      brand: "Nothing",
+      storage: "256GB"
     }
   ];
 
