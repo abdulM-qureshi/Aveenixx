@@ -56,14 +56,12 @@ export default function ProductGrid() {
                   alt={product.name} 
                   className="w-full h-full object-cover rounded group-hover:scale-110 transition-transform duration-500" 
                 />
-                {/* Wishlist Button */}
-                <button className="absolute top-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10" title="Add to Wishlist">
-                  <Heart className="w-3.5 h-3.5 theme-color" />
-                </button>
-                
-                {/* Quick View and Compare Icons */}
-                <div className="absolute top-1/2 right-1 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                {/* All Icons in Vertical Stack */}
+                <div className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
                   <div className="flex flex-col gap-1">
+                    <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Add to Wishlist">
+                      <Heart className="w-3.5 h-3.5 theme-color" />
+                    </button>
                     <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Quick View">
                       <Eye className="w-3.5 h-3.5 theme-color" />
                     </button>
@@ -99,14 +97,12 @@ export default function ProductGrid() {
                   alt={product.name} 
                   className="w-full h-full object-cover rounded group-hover:scale-110 transition-transform duration-500" 
                 />
-                {/* Wishlist Button */}
-                <button className="absolute top-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 z-10" title="Add to Wishlist">
-                  <Heart className="w-3.5 h-3.5 theme-color" />
-                </button>
-                
-                {/* Quick View and Compare Icons */}
-                <div className="absolute top-1/2 right-1 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                {/* All Icons in Vertical Stack */}
+                <div className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
                   <div className="flex flex-col gap-1">
+                    <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Add to Wishlist">
+                      <Heart className="w-3.5 h-3.5 theme-color" />
+                    </button>
                     <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Quick View">
                       <Eye className="w-3.5 h-3.5 theme-color" />
                     </button>
