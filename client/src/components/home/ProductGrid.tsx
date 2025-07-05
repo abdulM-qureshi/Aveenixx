@@ -74,7 +74,7 @@ export default function ProductGrid() {
                 </div>
               </div>
               <h4 className="text-xs font-medium mb-1">{product.name}</h4>
-              <p className="text-sm font-bold hover-color-text">${product.price}</p>
+              <p className="text-sm font-bold theme-color">${product.price}</p>
             </div>
           ))}
         </div>
@@ -117,7 +117,7 @@ export default function ProductGrid() {
                 </div>
               </div>
               <h4 className="text-xs font-medium mb-1">{product.name}</h4>
-              <p className="text-sm font-bold hover-color-text">${product.price}</p>
+              <p className="text-sm font-bold theme-color">${product.price}</p>
             </div>
           ))}
         </div>
