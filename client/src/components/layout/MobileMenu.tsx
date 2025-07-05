@@ -528,21 +528,7 @@ export default function MobileMenu() {
                   </div>
                 </div>
 
-                {/* Newsletter Section */}
-                <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-                  <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Stay Updated</h4>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Get exclusive deals and new arrivals</p>
-                  <div className="flex space-x-2">
-                    <input
-                      type="email"
-                      placeholder="Enter your email"
-                      className="flex-1 px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-                    />
-                    <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors">
-                      Subscribe
-                    </button>
-                  </div>
-                </div>
+
               </div>
 
             </div>
