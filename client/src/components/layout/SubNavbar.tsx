@@ -11,17 +11,17 @@ export default function SubNavbar() {
 
   return (
     <div className="px-2 md:px-4 py-3" style={{ backgroundColor: 'var(--primary-color)' }}>
-      <div className="mx-auto flex space-x-2 md:space-x-4 text-sm font-medium overflow-visible text-black" style={{ maxWidth: '1500px' }}>
-        <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1">
+      <div className="mx-auto flex space-x-1 md:space-x-4 text-sm font-medium overflow-visible text-black" style={{ maxWidth: '1500px' }}>
+        <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1 bg-transparent">
           <Smartphone className="w-4 h-4 mr-1" /> Phones
         </a>
-        <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1">
+        <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1 bg-transparent">
           <Laptop className="w-4 h-4 mr-1" /> Laptops
         </a>
-        <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1">
+        <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1 bg-transparent">
           <Gamepad2 className="w-4 h-4 mr-1" /> Gaming
         </a>
-        <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1">
+        <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1 bg-transparent">
           <Watch className="w-4 h-4 mr-1" /> Watches
         </a>
         <a href="#" className="hidden md:flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1">
