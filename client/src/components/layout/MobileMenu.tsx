@@ -450,9 +450,14 @@ export default function MobileMenu() {
 
                 {/* Hot Products */}
                 <div>
-                  <div className="flex items-center mb-3">
-                    <h4 className="font-semibold text-gray-900 dark:text-white">Hot Products</h4>
-                    <span className="ml-2 bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full animate-pulse">🔥 Trending</span>
+                  <div className="bg-gradient-to-r from-orange-600 to-red-600 rounded-lg p-4 text-white mb-3">
+                    <div className="flex items-center justify-between mb-2">
+                      <h4 className="font-bold text-lg">🔥 Hot Products</h4>
+                      <div className="bg-white/20 px-2 py-1 rounded text-xs font-medium animate-pulse">
+                        Trending
+                      </div>
+                    </div>
+                    <p className="text-sm opacity-90">Most popular items right now!</p>
                   </div>
                   <div className="space-y-3">
                     {hotProducts.map((product) => (
