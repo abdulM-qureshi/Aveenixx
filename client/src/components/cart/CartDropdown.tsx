@@ -68,8 +68,11 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
           <div className="flex items-center">
             <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 font-bold text-xl">A</span>
             <div>
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">AVEENIX</h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Shopping Cart</p>
+              <div className="flex flex-col">
+                <span className="text-xl font-bold text-gray-900 dark:text-white leading-tight">AVEENIX</span>
+                <span className="text-xs text-gray-500 dark:text-gray-400 -mt-1 self-end">Express</span>
+              </div>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Shopping Cart</p>
             </div>
           </div>
           <button 
