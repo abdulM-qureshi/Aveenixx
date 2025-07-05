@@ -1,4 +1,5 @@
 import Layout from "../components/layout/Layout";
+import SidebarCategories from "../components/home/SidebarCategories";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function TestShowcasePage() {
@@ -7,52 +8,8 @@ export default function TestShowcasePage() {
       <div className="mx-auto px-4 py-8" style={{ maxWidth: '1500px' }}>
         <div className="flex gap-6">
           
-          {/* Left Sidebar - Categories */}
-          <div className="w-64 flex-shrink-0">
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
-              {/* All Categories Header */}
-              <div className="bg-gray-900 text-white p-4 flex items-center justify-between">
-                <div className="flex items-center space-x-2">
-                  <div className="w-4 h-4 flex flex-col justify-center space-y-0.5">
-                    <div className="w-full h-0.5 bg-white"></div>
-                    <div className="w-full h-0.5 bg-white"></div>
-                    <div className="w-full h-0.5 bg-white"></div>
-                  </div>
-                  <span className="font-semibold">All Categories</span>
-                </div>
-              </div>
-              
-              {/* Categories List */}
-              <div className="bg-white dark:bg-gray-800">
-                {[
-                  { name: "Athletic Shoes", icon: "👟" },
-                  { name: "Leather Shoes", icon: "👞" },
-                  { name: "Boots", icon: "🥾" },
-                  { name: "Loafers", icon: "🥿" },
-                  { name: "High Heels", icon: "👠" },
-                  { name: "Sneakers", icon: "🔥", badge: "Hot" },
-                  { name: "Sandals", icon: "🩴" },
-                  { name: "Backpacks", icon: "🎒" },
-                  { name: "Belts", icon: "👔" },
-                  { name: "Handbags", icon: "👜" },
-                ].map((category, index) => (
-                  <div key={index} className="border-b border-gray-100 dark:border-gray-700 last:border-b-0">
-                    <a href="#" className="flex items-center justify-between p-3 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                      <div className="flex items-center space-x-3">
-                        <span className="text-lg">{category.icon}</span>
-                        <span className="text-gray-800 dark:text-gray-200 text-sm">{category.name}</span>
-                      </div>
-                      {category.badge && (
-                        <span className="bg-red-500 text-white text-xs px-2 py-1 rounded-full font-medium">
-                          {category.badge}
-                        </span>
-                      )}
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          {/* Left Sidebar - Real Categories Component */}
+          <SidebarCategories />
 
           {/* Right Content Area */}
           <div className="flex-1 space-y-6">
