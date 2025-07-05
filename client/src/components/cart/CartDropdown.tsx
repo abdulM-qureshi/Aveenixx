@@ -81,7 +81,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
         </div>
 
         {/* Cart Items */}
-        <div className="flex-1 p-3 sm:p-4 space-y-3 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 180px)' }}>
+        <div className="flex-1 p-3 sm:p-4 space-y-3 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 240px)' }}>
           {cartItems.length === 0 ? (
             <div className="text-center py-8">
               <p className="text-gray-500 dark:text-gray-400">Your cart is empty</p>
