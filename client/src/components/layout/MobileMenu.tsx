@@ -112,13 +112,13 @@ export default function MobileMenu() {
               <div>
                 <button
                   onClick={() => toggleSection('categories')}
-                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3"
+                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors"
                 >
                   <span>Categories</span>
                   {isExpanded('categories') ? (
-                    <ChevronDown className="w-5 h-5" />
+                    <ChevronDown className="w-5 h-5 theme-color" />
                   ) : (
-                    <ChevronRight className="w-5 h-5" />
+                    <ChevronRight className="w-5 h-5 theme-color" />
                   )}
                 </button>
                 
@@ -128,14 +128,14 @@ export default function MobileMenu() {
                       <a
                         key={category.id}
                         href="#"
-                        className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text py-2"
+                        className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600"
                         onClick={() => setIsOpen(false)}
                       >
                         {(() => {
                           const IconComponent = getCategoryIcon(category.name);
-                          return <IconComponent className="w-4 h-4 mr-3" />;
+                          return <IconComponent className="w-4 h-4 mr-3 theme-color" />;
                         })()}
-                        <span>{category.name}</span>
+                        <span className="flex-1">{category.name}</span>
                         {category.isHot && (
                           <span className="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded">Hot</span>
                         )}
@@ -149,13 +149,13 @@ export default function MobileMenu() {
               <div>
                 <button
                   onClick={() => toggleSection('settings')}
-                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3"
+                  className="flex items-center justify-between w-full text-left font-semibold text-gray-900 dark:text-white mb-3 hover-color-text transition-colors"
                 >
                   <span>Settings</span>
                   {isExpanded('settings') ? (
-                    <ChevronDown className="w-5 h-5" />
+                    <ChevronDown className="w-5 h-5 theme-color" />
                   ) : (
-                    <ChevronRight className="w-5 h-5" />
+                    <ChevronRight className="w-5 h-5 theme-color" />
                   )}
                 </button>
                 
