@@ -1,12 +1,16 @@
 import { useState } from "react";
-import { ShoppingCart, Scale, Search, Bell } from "lucide-react";
+import { ShoppingCart, Scale, Search, Bell, User } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
+import LoginModal from "../auth/LoginModal";
+import { useAuth } from "../providers/AuthProvider";
 
 export default function MainNavbar() {
   const [cartTotal] = useState("0.00");
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [notificationCount] = useState(3); // Example notification count
+  const { user, isLoggedIn } = useAuth();
 
   return (
     <>
@@ -56,10 +60,30 @@ export default function MainNavbar() {
                 </span>
               )}
             </button>
-            <a href="#" className="transition-colors flex items-center hover-color-text">
-              <i className="far fa-user mr-1"></i>
-              <span className="hidden md:block">Login</span>
-            </a>
+            <button 
+              onClick={() => isLoggedIn ? console.log('User menu clicked') : setIsLoginOpen(true)}
+              className="transition-colors flex items-center hover-color-text"
+            >
+              {isLoggedIn ? (
+                <>
+                  {user?.avatar ? (
+                    <img 
+                      src={user.avatar} 
+                      alt={user.name}
+                      className="w-4 h-4 mr-1 rounded-full"
+                    />
+                  ) : (
+                    <User className="w-4 h-4 mr-1" />
+                  )}
+                  <span className="hidden md:block">Hi, {user?.name}</span>
+                </>
+              ) : (
+                <>
+                  <User className="w-4 h-4 mr-1" />
+                  <span className="hidden md:block">Login</span>
+                </>
+              )}
+            </button>
             <button 
               onClick={() => setIsCartOpen(true)}
               className="transition-colors flex items-center hover-color-text"
@@ -76,6 +100,12 @@ export default function MainNavbar() {
       <CartDropdown 
         isOpen={isCartOpen} 
         onClose={() => setIsCartOpen(false)} 
+      />
+      
+      {/* Login Modal */}
+      <LoginModal 
+        isOpen={isLoginOpen} 
+        onClose={() => setIsLoginOpen(false)} 
       />
     </>
   );

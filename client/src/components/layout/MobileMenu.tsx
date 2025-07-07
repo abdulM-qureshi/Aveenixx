@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
-import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag, Shield, FileText, Lock, Scale, Map, ScrollText, Heart, UserCircle, Bell } from "lucide-react";
+import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag, Shield, FileText, Lock, Scale, Map, ScrollText, Heart, UserCircle, Bell, LogOut } from "lucide-react";
 import { useTheme } from "../providers/ThemeProvider";
+import { useAuth } from "../providers/AuthProvider";
 import { mockCategories, featuredProducts, bestSellerProducts, hotProducts, flashSaleProducts } from "@/lib/products";
 
 export default function MobileMenu() {
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
+  const { user, isLoggedIn, logout } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
@@ -331,14 +333,46 @@ export default function MobileMenu() {
                   
                   {isExpanded('account2') && (
                     <div className="space-y-2 ml-4">
-                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
-                        <UserCircle className="w-4 h-4 mr-3 theme-color" />
-                        <span className="flex-1">Login / Register</span>
-                      </a>
-                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
-                        <User className="w-4 h-4 mr-3 theme-color" />
-                        <span className="flex-1">My Account</span>
-                      </a>
+                      {isLoggedIn ? (
+                        <>
+                          <div className="flex items-center text-gray-600 dark:text-gray-300 py-2 px-3 rounded-lg bg-gray-100 dark:bg-gray-700">
+                            {user?.avatar ? (
+                              <img 
+                                src={user.avatar} 
+                                alt={user.name}
+                                className="w-4 h-4 mr-3 rounded-full"
+                              />
+                            ) : (
+                              <UserCircle className="w-4 h-4 mr-3 theme-color" />
+                            )}
+                            <span className="flex-1 font-medium">Welcome, {user?.name}!</span>
+                          </div>
+                          <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                            <User className="w-4 h-4 mr-3 theme-color" />
+                            <span className="flex-1">My Account</span>
+                          </a>
+                          <button 
+                            onClick={logout}
+                            className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600 w-full text-left"
+                          >
+                            <LogOut className="w-4 h-4 mr-3 theme-color" />
+                            <span className="flex-1">Logout</span>
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button 
+                            onClick={() => {
+                              // Will be implemented with login modal
+                              console.log('Login clicked from mobile menu');
+                            }}
+                            className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600 w-full text-left"
+                          >
+                            <UserCircle className="w-4 h-4 mr-3 theme-color" />
+                            <span className="flex-1">Login / Register</span>
+                          </button>
+                        </>
+                      )}
                       <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
                         <Scale className="w-4 h-4 mr-3 theme-color" />
                         <span className="flex-1">Compare Products</span>
