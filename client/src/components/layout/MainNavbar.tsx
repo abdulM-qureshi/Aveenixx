@@ -14,7 +14,7 @@ export default function MainNavbar() {
 
   return (
     <>
-      <div className="bg-gray-100 dark:bg-gray-800 px-4 py-4 shadow-md">
+      <div className="sticky top-0 z-50 bg-gray-100 dark:bg-gray-800 px-4 py-4 shadow-md">
         <div className="mx-auto flex justify-between items-center" style={{ maxWidth: '1500px' }}>
           <div className="flex items-center">
             <MobileMenu />
