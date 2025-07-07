@@ -4,13 +4,14 @@ import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
 import LoginModal from "../auth/LoginModal";
 import { useAuth } from "../providers/AuthProvider";
+import { useCart } from "../providers/CartProvider";
 
 export default function MainNavbar() {
-  const [cartTotal] = useState("0.00");
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [notificationCount] = useState(3); // Example notification count
   const { user, isLoggedIn } = useAuth();
+  const { getCartTotal, getCartItemCount } = useCart();
 
   return (
     <>
@@ -88,9 +89,16 @@ export default function MainNavbar() {
               onClick={() => setIsCartOpen(true)}
               className="transition-colors flex items-center hover-color-text"
             >
-              <ShoppingCart className="w-4 h-4 mr-1" />
+              <div className="relative">
+                <ShoppingCart className="w-4 h-4 mr-1" />
+                {getCartItemCount() > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium min-w-[16px]">
+                    {getCartItemCount() > 99 ? '99+' : getCartItemCount()}
+                  </span>
+                )}
+              </div>
               <span className="hidden md:block">Shopping Cart</span>
-              <span className="ml-1 text-xs md:text-sm">${cartTotal}</span>
+              <span className="ml-1 text-xs md:text-sm">${getCartTotal().toFixed(2)}</span>
             </button>
           </div>
         </div>
