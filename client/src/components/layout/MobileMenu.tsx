@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag, Shield, FileText, Lock, Scale, Map, ScrollText, Heart, UserCircle } from "lucide-react";
+import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag, Shield, FileText, Lock, Scale, Map, ScrollText, Heart, UserCircle, Bell } from "lucide-react";
 import { useTheme } from "../providers/ThemeProvider";
 import { mockCategories, featuredProducts, bestSellerProducts, hotProducts, flashSaleProducts } from "@/lib/products";
 
@@ -8,6 +8,7 @@ export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
+  const [notificationCount] = useState(3); // Example notification count
 
   const toggleSection = (section: string) => {
     setExpandedSections(prev => 
@@ -79,7 +80,7 @@ export default function MobileMenu() {
           {/* Menu Panel */}
           <div className={`fixed left-0 top-0 h-full w-full bg-white dark:bg-gray-800 shadow-xl flex flex-col z-50 transform transition-transform duration-300 ease-out ${isAnimating ? 'translate-x-0' : '-translate-x-full'}`}>
             {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0">
+            <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
               <div className="flex items-center">
                 <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 font-bold text-xl">A</span>
                 <div className="flex flex-col">
@@ -87,12 +88,25 @@ export default function MobileMenu() {
                   <span className="text-xs text-gray-500 dark:text-gray-400 -mt-1 self-end">Express</span>
                 </div>
               </div>
-              <button
-                onClick={closeMenu}
-                className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-              >
-                <X className="w-6 h-6" />
-              </button>
+              <div className="flex items-center space-x-2">
+                <button 
+                  onClick={() => console.log('Mobile menu notifications')}
+                  className="relative p-2 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors"
+                >
+                  <Bell className="w-5 h-5" />
+                  {notificationCount > 0 && (
+                    <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
+                      {notificationCount}
+                    </span>
+                  )}
+                </button>
+                <button
+                  onClick={closeMenu}
+                  className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
             </div>
 
             {/* Menu Content */}
