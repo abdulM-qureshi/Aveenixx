@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { ShoppingCart, Scale, Search } from "lucide-react";
+import { ShoppingCart, Scale, Search, Bell } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
 
 export default function MainNavbar() {
   const [cartTotal] = useState("0.00");
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [notificationCount] = useState(3); // Example notification count
 
   return (
     <>
@@ -34,14 +35,26 @@ export default function MainNavbar() {
             </div>
           </div>
           <div className="flex space-x-3 md:space-x-5 items-center text-gray-900 dark:text-white text-sm font-medium">
-            <a href="#" className="transition-colors flex items-center hover-color-text">
+            <a href="#" className="hidden md:flex transition-colors items-center hover-color-text">
               <Scale className="w-4 h-4 mr-1" />
-              <span className="hidden md:block">Compare</span>
+              <span>Compare</span>
             </a>
-            <a href="#" className="transition-colors flex items-center hover-color-text">
+            <a href="#" className="hidden md:flex transition-colors items-center hover-color-text">
               <i className="far fa-heart mr-1"></i>
-              <span className="hidden md:block">Wishlist</span>
+              <span>Wishlist</span>
             </a>
+            <button 
+              onClick={() => console.log('Notifications clicked')}
+              className="relative transition-colors flex items-center hover-color-text"
+            >
+              <Bell className="w-4 h-4 mr-1" />
+              <span className="hidden md:block">Notifications</span>
+              {notificationCount > 0 && (
+                <span className="absolute -top-2 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                  {notificationCount}
+                </span>
+              )}
+            </button>
             <a href="#" className="transition-colors flex items-center hover-color-text">
               <i className="far fa-user mr-1"></i>
               <span className="hidden md:block">Login</span>
