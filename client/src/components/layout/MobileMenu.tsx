@@ -318,6 +318,10 @@ export default function MobileMenu() {
                   {isExpanded('account2') && (
                     <div className="space-y-2 ml-4">
                       <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                        <UserCircle className="w-4 h-4 mr-3 theme-color" />
+                        <span className="flex-1">Login / Register</span>
+                      </a>
+                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
                         <User className="w-4 h-4 mr-3 theme-color" />
                         <span className="flex-1">My Account</span>
                       </a>
