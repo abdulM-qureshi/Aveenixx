@@ -223,7 +223,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
         )}
 
         {/* Copyright Footer - Always visible at bottom */}
-        <div className="flex-shrink-0 p-3 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-900 mt-auto">
+        <div className="flex-shrink-0 p-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-900 mt-auto">
           <div className="text-center text-xs text-gray-500 dark:text-gray-400">
             <p>© 2025 AVEENIX. All rights reserved.</p>
           </div>
