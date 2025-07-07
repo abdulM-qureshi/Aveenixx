@@ -50,7 +50,7 @@ export default function MainNavbar() {
               <Bell className="w-4 h-4 mr-1" />
               <span className="hidden md:block">Notifications</span>
               {notificationCount > 0 && (
-                <span className="absolute -top-1 -right-0 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
+                <span className="absolute -top-1 right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
                   {notificationCount}
                 </span>
               )}
