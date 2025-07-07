@@ -1,5 +1,13 @@
+import { useState } from 'react';
 import { X, Trash2, Plus, Minus } from 'lucide-react';
-import { useCart } from '../providers/CartProvider';
+
+interface CartItem {
+  id: string;
+  name: string;
+  price: number;
+  quantity: number;
+  image: string;
+}
 
 interface CartDropdownProps {
   isOpen: boolean;
@@ -7,7 +15,93 @@ interface CartDropdownProps {
 }
 
 export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
-  const { cartItems, updateQuantity, removeFromCart, getCartTotal } = useCart();
+  // Mock cart items - in a real app, this would come from state management
+  const [cartItems, setCartItems] = useState<CartItem[]>([
+    {
+      id: '1',
+      name: 'Wireless Bluetooth Headphones',
+      price: 79.99,
+      quantity: 1,
+      image: '/api/placeholder/60/60'
+    },
+    {
+      id: '2',
+      name: 'Smart Watch Series 7',
+      price: 199.99,
+      quantity: 2,
+      image: '/api/placeholder/60/60'
+    },
+    {
+      id: '3',
+      name: 'Gaming Mouse Pro',
+      price: 89.99,
+      quantity: 1,
+      image: '/api/placeholder/60/60'
+    },
+    {
+      id: '4',
+      name: 'iPhone 15 Pro Max',
+      price: 1199.99,
+      quantity: 1,
+      image: '/api/placeholder/60/60'
+    },
+    {
+      id: '5',
+      name: 'MacBook Pro 16"',
+      price: 2499.99,
+      quantity: 1,
+      image: '/api/placeholder/60/60'
+    },
+    {
+      id: '6',
+      name: 'AirPods Pro 2',
+      price: 249.99,
+      quantity: 3,
+      image: '/api/placeholder/60/60'
+    },
+    {
+      id: '7',
+      name: 'iPad Air 5th Gen',
+      price: 599.99,
+      quantity: 2,
+      image: '/api/placeholder/60/60'
+    },
+    {
+      id: '8',
+      name: 'Apple Watch Ultra',
+      price: 799.99,
+      quantity: 1,
+      image: '/api/placeholder/60/60'
+    },
+    {
+      id: '9',
+      name: 'Sony WH-1000XM5',
+      price: 399.99,
+      quantity: 1,
+      image: '/api/placeholder/60/60'
+    },
+    {
+      id: '10',
+      name: 'Samsung Galaxy S24',
+      price: 899.99,
+      quantity: 2,
+      image: '/api/placeholder/60/60'
+    },
+    {
+      id: '11',
+      name: 'Dell XPS 13',
+      price: 1299.99,
+      quantity: 1,
+      image: '/api/placeholder/60/60'
+    },
+    {
+      id: '12',
+      name: 'Nintendo Switch OLED',
+      price: 349.99,
+      quantity: 4,
+      image: '/api/placeholder/60/60'
+    }
+  ]);
 
   const removeItem = (id: string) => {
     setCartItems(prev => prev.filter(item => item.id !== id));
