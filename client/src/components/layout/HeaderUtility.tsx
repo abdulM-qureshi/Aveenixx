@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Store, MapPin, Package, ShoppingBag, User, ChevronDown } from "lucide-react";
 import { useAuth } from '../providers/AuthProvider';
 import WeatherWidget from '../ui/WeatherWidget';
+import LoginModal from '../auth/LoginModal';
 
 const countries = [
   { code: 'US', name: 'United States', flag: '🇺🇸' },
@@ -63,6 +64,7 @@ export default function HeaderUtility() {
   const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
   const [selectedCurrency, setSelectedCurrency] = useState(currencies[0]);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Auto-detect user preferences when they login
@@ -267,12 +269,21 @@ export default function HeaderUtility() {
             <span className="text-xs">Shop</span>
           </a>
           <span className="text-gray-400 hidden sm:inline text-xs">|</span>
-          <a href="#" className="flex items-center hover-color-text transition-colors px-2">
+          <button 
+            onClick={() => isLoggedIn ? console.log('User account clicked') : setIsLoginOpen(true)}
+            className="flex items-center hover-color-text transition-colors px-2"
+          >
             <User className="w-3 h-3 mr-1" />
             <span className="hidden sm:inline text-xs">My Account</span>
-          </a>
+          </button>
         </div>
       </div>
+      
+      {/* Login Modal */}
+      <LoginModal 
+        isOpen={isLoginOpen}
+        onClose={() => setIsLoginOpen(false)}
+      />
     </div>
   );
 }
