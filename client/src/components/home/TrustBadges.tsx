@@ -6,37 +6,37 @@ export default function TrustBadges() {
       icon: Shield,
       title: "Secure Payment",
       subtitle: "SSL Protected",
-      color: "text-yellow-500"
+      color: "theme-color"
     },
     {
       icon: Lock,
       title: "SSL Encrypted",
       subtitle: "Data Protected",
-      color: "text-yellow-500"
+      color: "theme-color"
     },
     {
       icon: Truck,
       title: "Fast Shipping",
       subtitle: "1-2 Days",
-      color: "text-yellow-500"
+      color: "theme-color"
     },
     {
       icon: Package,
       title: "Free Delivery",
       subtitle: "from $50",
-      color: "text-yellow-500"
+      color: "theme-color"
     },
     {
       icon: Gift,
       title: "Earn Rewards",
       subtitle: "Points & Cashback",
-      color: "text-yellow-500"
+      color: "theme-color"
     },
     {
       icon: HelpCircle,
       title: "Help Centre",
       subtitle: "24/7 Support",
-      color: "text-yellow-500"
+      color: "theme-color"
     }
   ];
 
