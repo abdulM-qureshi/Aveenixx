@@ -96,7 +96,7 @@ export default function WeatherWidget() {
           <span className="text-xs">{weatherData.location}</span>
         </div>
         {weatherData.temperature && (
-          <div className="flex items-center gap-1 ml-4">
+          <div className="flex items-center gap-1 ml-1">
             <span className="text-xs">{weatherData.icon}</span>
             <span className="text-xs font-medium">{weatherData.temperature}°C</span>
           </div>
