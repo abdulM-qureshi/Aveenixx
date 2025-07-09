@@ -35,14 +35,24 @@ const banners = [
 
 export default function HeroBannerCarousel() {
   const [currentBanner, setCurrentBanner] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
+    if (isHovered) return; // Pause auto-rotation on hover
+    
     const timer = setInterval(() => {
       setCurrentBanner((prev) => (prev + 1) % banners.length);
     }, 5000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [isHovered]);
+
+  // Preload next banner image for better performance
+  useEffect(() => {
+    const nextBannerIndex = (currentBanner + 1) % banners.length;
+    const nextImage = new Image();
+    nextImage.src = banners[nextBannerIndex].image;
+  }, [currentBanner]);
 
   const nextBanner = () => {
     setCurrentBanner((prev) => (prev + 1) % banners.length);
@@ -53,7 +63,11 @@ export default function HeroBannerCarousel() {
   };
 
   return (
-    <div className="relative mb-8 rounded-xl overflow-hidden shadow-lg">
+    <div 
+      className="relative mb-8 rounded-xl overflow-hidden shadow-lg group cursor-pointer"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       <div className="relative h-[17.75rem] sm:h-[19.75rem] md:h-[21.75rem] lg:h-[27.25rem]">
         {banners.map((banner, index) => (
           <div
@@ -66,7 +80,7 @@ export default function HeroBannerCarousel() {
               <img
                 src={banner.image}
                 alt={banner.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               
               {/* Gradient Overlay */}
@@ -84,7 +98,7 @@ export default function HeroBannerCarousel() {
                   <p className="text-lg mb-6 opacity-90">
                     {banner.description}
                   </p>
-                  <button className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold py-3 px-8 rounded-full transition-colors transform hover:scale-105">
+                  <button className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 hover:shadow-lg active:scale-95">
                     {banner.buttonText}
                   </button>
                 </div>
@@ -97,14 +111,14 @@ export default function HeroBannerCarousel() {
       {/* Navigation Arrows */}
       <button
         onClick={prevBanner}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-2 rounded-full transition-all"
+        className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100 hover:scale-110 active:scale-95"
       >
         <i className="fas fa-chevron-left"></i>
       </button>
       
       <button
         onClick={nextBanner}
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-2 rounded-full transition-all"
+        className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100 hover:scale-110 active:scale-95"
       >
         <i className="fas fa-chevron-right"></i>
       </button>

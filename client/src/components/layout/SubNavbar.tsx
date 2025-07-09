@@ -12,19 +12,19 @@ export default function SubNavbar() {
   return (
     <div className="px-2 md:px-4 py-3" style={{ backgroundColor: 'var(--primary-color)' }}>
       <div className="mx-auto flex space-x-2 md:space-x-5 text-sm font-medium overflow-visible text-black pl-8" style={{ maxWidth: '1500px' }}>
-        <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1.5 bg-transparent">
+        <a href="#" className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-2 py-1.5 bg-transparent rounded-lg hover:bg-black/10 transform hover:scale-105">
           <Smartphone className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Phones</span>
         </a>
-        <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1.5 bg-transparent">
+        <a href="#" className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-2 py-1.5 bg-transparent rounded-lg hover:bg-black/10 transform hover:scale-105">
           <Laptop className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Laptops</span>
         </a>
-        <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1.5 bg-transparent">
+        <a href="#" className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-2 py-1.5 bg-transparent rounded-lg hover:bg-black/10 transform hover:scale-105">
           <Gamepad2 className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Gaming</span>
         </a>
-        <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1.5 bg-transparent">
+        <a href="#" className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-2 py-1.5 bg-transparent rounded-lg hover:bg-black/10 transform hover:scale-105">
           <Watch className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Watches</span>
         </a>
@@ -62,7 +62,7 @@ export default function SubNavbar() {
           </div>
           <button 
             onClick={toggleDarkMode}
-            className="hidden md:flex items-center hover:text-white transition-colors px-2 py-1.5"
+            className="hidden md:flex items-center hover:text-white transition-all duration-300 px-2 py-1.5 rounded-lg hover:bg-black/10 transform hover:scale-105"
             title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
             {theme === "dark" ? (

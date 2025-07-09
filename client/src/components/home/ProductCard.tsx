@@ -1,6 +1,7 @@
 import { Product } from "@shared/schema";
 import { Heart, Eye, Scale } from "lucide-react";
 import { useState } from "react";
+import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 
 interface ProductCardProps {
   product: Product;
@@ -9,6 +10,8 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const { elementRef, hasIntersected } = useIntersectionObserver({ threshold: 0.1, rootMargin: '100px' });
 
   const renderStars = (rating: string) => {
     const ratingNum = parseFloat(rating);
@@ -29,7 +32,12 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group transform hover:-translate-y-1">
+    <div 
+      ref={elementRef}
+      className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group transform hover:-translate-y-1 hover:scale-[1.02] cursor-pointer hw-accel"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       <div className="relative">
         {/* Loading placeholder */}
         {!imageLoaded && !imageError && (
@@ -48,17 +56,21 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
         )}
         
-        {/* Actual image */}
-        <img 
-          src={product.imageUrl} 
-          alt={product.name} 
-          loading="lazy"
-          onLoad={() => setImageLoaded(true)}
-          onError={() => setImageError(true)}
-          className={`w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500 ${
-            imageLoaded && !imageError ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
+        {/* Actual image - only load when in viewport */}
+        {hasIntersected && (
+          <img 
+            src={product.imageUrl} 
+            alt={product.name} 
+            loading="lazy"
+            onLoad={() => setImageLoaded(true)}
+            onError={() => setImageError(true)}
+            className={`w-full h-48 object-cover transition-all duration-500 hw-accel ${
+              isHovered ? 'scale-110 brightness-110' : 'scale-100'
+            } ${
+              imageLoaded && !imageError ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        )}
         {product.isOnSale && (
           <div className="absolute top-2 left-2 z-20">
             <span className="bg-red-500 text-white text-xs px-2 py-1 rounded">-{product.discountPercentage}%</span>
@@ -75,16 +87,18 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
         )}
         {/* All Icons in Vertical Stack */}
-        <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+        <div className={`absolute top-2 right-2 transition-all duration-300 z-10 ${
+          isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2'
+        }`}>
           <div className="flex flex-col gap-1">
-            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Add to Wishlist">
-              <Heart className="w-3.5 h-3.5 theme-color" />
+            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" title="Add to Wishlist">
+              <Heart className="w-3.5 h-3.5 theme-color hover:fill-current transition-colors" />
             </button>
-            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Quick View">
-              <Eye className="w-3.5 h-3.5 theme-color" />
+            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" title="Quick View">
+              <Eye className="w-3.5 h-3.5 theme-color transition-colors" />
             </button>
-            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Compare">
-              <Scale className="w-3.5 h-3.5 theme-color" />
+            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" title="Compare">
+              <Scale className="w-3.5 h-3.5 theme-color transition-colors" />
             </button>
           </div>
         </div>

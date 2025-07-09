@@ -4,6 +4,37 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Desktop Optimization: Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Desktop Optimization: Hardware acceleration for animations */
+.hw-accel {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Desktop Optimization: Improved button hover effects */
+.btn-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Desktop Optimization: Improved card hover effects */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
 /* Dark mode and theme transition animations */
 * {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, 
