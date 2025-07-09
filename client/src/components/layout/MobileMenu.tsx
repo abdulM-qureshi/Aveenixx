@@ -165,7 +165,7 @@ export default function MobileMenu() {
                   <span className="text-xs text-gray-500 dark:text-gray-400 -mt-1 self-end">Express</span>
                 </div>
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-4">
                 <div className="relative">
                   <Bell className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
                   {notificationCount > 0 && (
