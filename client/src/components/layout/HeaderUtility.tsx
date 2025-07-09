@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Store, MapPin, Package, ShoppingBag, User, ChevronDown } from "lucide-react";
+import { useAuth } from '../providers/AuthProvider';
 
 const countries = [
   { code: 'US', name: 'United States', flag: '🇺🇸' },
@@ -10,6 +11,13 @@ const countries = [
   { code: 'AU', name: 'Australia', flag: '🇦🇺' },
   { code: 'JP', name: 'Japan', flag: '🇯🇵' },
   { code: 'KR', name: 'South Korea', flag: '🇰🇷' },
+  { code: 'IN', name: 'India', flag: '🇮🇳' },
+  { code: 'BR', name: 'Brazil', flag: '🇧🇷' },
+  { code: 'MX', name: 'Mexico', flag: '🇲🇽' },
+  { code: 'IT', name: 'Italy', flag: '🇮🇹' },
+  { code: 'ES', name: 'Spain', flag: '🇪🇸' },
+  { code: 'NL', name: 'Netherlands', flag: '🇳🇱' },
+  { code: 'SE', name: 'Sweden', flag: '🇸🇪' },
 ];
 
 const languages = [
@@ -23,6 +31,11 @@ const languages = [
   { code: 'ja', name: 'Japanese', nativeName: '日本語' },
   { code: 'ko', name: 'Korean', nativeName: '한국어' },
   { code: 'zh', name: 'Chinese', nativeName: '中文' },
+  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी' },
+  { code: 'ar', name: 'Arabic', nativeName: 'العربية' },
+  { code: 'th', name: 'Thai', nativeName: 'ไทย' },
+  { code: 'vi', name: 'Vietnamese', nativeName: 'Tiếng Việt' },
+  { code: 'tr', name: 'Turkish', nativeName: 'Türkçe' },
 ];
 
 const currencies = [
@@ -35,14 +48,98 @@ const currencies = [
   { code: 'CHF', name: 'Swiss Franc', symbol: 'Fr' },
   { code: 'CNY', name: 'Chinese Yuan', symbol: '¥' },
   { code: 'KRW', name: 'South Korean Won', symbol: '₩' },
+  { code: 'INR', name: 'Indian Rupee', symbol: '₹' },
+  { code: 'BRL', name: 'Brazilian Real', symbol: 'R$' },
+  { code: 'MXN', name: 'Mexican Peso', symbol: '$' },
+  { code: 'SEK', name: 'Swedish Krona', symbol: 'kr' },
+  { code: 'NOK', name: 'Norwegian Krone', symbol: 'kr' },
+  { code: 'DKK', name: 'Danish Krone', symbol: 'kr' },
 ];
 
 export default function HeaderUtility() {
+  const { user, isLoggedIn } = useAuth();
   const [selectedCountry, setSelectedCountry] = useState(countries[0]);
   const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
   const [selectedCurrency, setSelectedCurrency] = useState(currencies[0]);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Auto-detect user preferences when they login
+  useEffect(() => {
+    const loadUserPreferences = async () => {
+      if (isLoggedIn && user) {
+        // Check if user has saved preferences
+        const savedPrefs = localStorage.getItem(`user_prefs_${user.id}`);
+        
+        if (savedPrefs) {
+          try {
+            const parsed = JSON.parse(savedPrefs);
+            const country = countries.find(c => c.code === parsed.country) || countries[0];
+            const language = languages.find(l => l.code === parsed.language) || languages[0];
+            const currency = currencies.find(c => c.code === parsed.currency) || currencies[0];
+            
+            setSelectedCountry(country);
+            setSelectedLanguage(language);
+            setSelectedCurrency(currency);
+          } catch (error) {
+            console.error('Error loading saved preferences:', error);
+            autoDetectPreferences();
+          }
+        } else {
+          // Auto-detect for new users
+          autoDetectPreferences();
+        }
+      } else {
+        // Guest user - use auto-detection
+        autoDetectPreferences();
+      }
+    };
+
+    const autoDetectPreferences = async () => {
+      try {
+        // Get user's location from IP
+        const response = await fetch('https://ipapi.co/json/');
+        const locationData = await response.json();
+        
+        // Find matching country
+        const userCountry = countries.find(c => c.code === locationData.country_code) || countries[0];
+        
+        // Detect browser language
+        const browserLang = navigator.language.split('-')[0];
+        const userLanguage = languages.find(l => l.code === browserLang) || languages[0];
+        
+        // Map country to common currency
+        const currencyMap: { [key: string]: string } = {
+          'US': 'USD', 'CA': 'CAD', 'GB': 'GBP', 'DE': 'EUR', 'FR': 'EUR',
+          'AU': 'AUD', 'JP': 'JPY', 'KR': 'KRW', 'IN': 'INR', 'BR': 'BRL',
+          'MX': 'MXN', 'IT': 'EUR', 'ES': 'EUR', 'NL': 'EUR', 'SE': 'SEK'
+        };
+        
+        const currencyCode = currencyMap[userCountry.code] || 'USD';
+        const userCurrency = currencies.find(c => c.code === currencyCode) || currencies[0];
+        
+        setSelectedCountry(userCountry);
+        setSelectedLanguage(userLanguage);
+        setSelectedCurrency(userCurrency);
+      } catch (error) {
+        console.error('Error auto-detecting preferences:', error);
+      }
+    };
+
+    loadUserPreferences();
+  }, [isLoggedIn, user]);
+
+  // Save preferences when user makes changes
+  useEffect(() => {
+    if (isLoggedIn && user) {
+      const prefs = {
+        country: selectedCountry.code,
+        language: selectedLanguage.code,
+        currency: selectedCurrency.code
+      };
+      localStorage.setItem(`user_prefs_${user.id}`, JSON.stringify(prefs));
+    }
+  }, [selectedCountry, selectedLanguage, selectedCurrency, isLoggedIn, user]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
