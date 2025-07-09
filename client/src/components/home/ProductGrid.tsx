@@ -48,7 +48,7 @@ export default function ProductGrid() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
-          {mockProducts.slice(8, isMobile ? 12 : 14).map((product) => (
+          {mockProducts.slice(6, isMobile ? 10 : 12).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
