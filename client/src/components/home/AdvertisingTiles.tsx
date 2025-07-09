@@ -83,29 +83,29 @@ export default function AdvertisingTiles() {
             LIMITED
           </div>
           
-          <div className="flex items-center justify-between mb-1">
-            <div>
-              <h3 className="font-bold text-xs text-white group-hover:text-yellow-200 transition-colors duration-200">{tile.title}</h3>
-              <p className="text-xs text-white/90 leading-tight">{tile.subtitle}</p>
+          <div className="flex items-center justify-between h-full">
+            <div className="flex-1">
+              <h3 className="font-bold text-xs mb-1 leading-tight text-white group-hover:text-yellow-200 transition-colors duration-200">{tile.title}</h3>
+              <p className="text-sm font-bold leading-tight text-white/90">{tile.subtitle}</p>
+              <p className="text-xs font-semibold text-orange-200 mb-1">{tile.discount}</p>
+              
+              {/* Countdown Timer */}
+              <div className="text-xs text-white/90 mb-1">
+                <span className="font-medium">Ends in: </span>
+                <span className="font-mono bg-black/20 px-1 rounded text-xs">
+                  {formatTime(countdown.hours)}:{formatTime(countdown.minutes)}:{formatTime(countdown.seconds)}
+                </span>
+              </div>
+              
+              <button className="text-xs font-semibold underline hover:no-underline transition-all text-white hover:text-yellow-200">
+                {tile.buttonText}
+              </button>
             </div>
-            <div className="opacity-60 group-hover:opacity-80 transition-opacity ml-2">
+            
+            <div className="opacity-60 group-hover:opacity-80 transition-opacity ml-4">
               {tile.icon}
             </div>
           </div>
-          
-          <p className="text-xs font-semibold text-orange-200 mb-1">{tile.discount}</p>
-          
-          {/* Countdown Timer */}
-          <div className="text-xs text-white/90 mb-1">
-            <span className="font-medium">Ends in: </span>
-            <span className="font-mono bg-black/20 px-1 rounded text-xs">
-              {formatTime(countdown.hours)}:{formatTime(countdown.minutes)}:{formatTime(countdown.seconds)}
-            </span>
-          </div>
-          
-          <button className="text-xs font-semibold text-white hover:text-yellow-200 transition-colors duration-200 underline hover:no-underline">
-            {tile.buttonText}
-          </button>
           
           {/* Stock indicator */}
           <div className="absolute bottom-1 right-1 text-xs text-white/70">
