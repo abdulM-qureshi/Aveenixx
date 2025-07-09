@@ -177,10 +177,8 @@ export default function MobileMenu() {
               </button>
             </div>
 
-            {/* Menu Content */}
-            <div className="flex-1 overflow-y-auto">
-              <div className="p-4 space-y-4 pb-6">
-              {/* Search Bar */}
+            {/* Sticky Search Bar */}
+            <div className="sticky top-0 z-10 bg-white dark:bg-gray-800 px-4 py-3 border-b border-gray-200 dark:border-gray-600 shadow-sm">
               <div className="relative" ref={searchRef}>
                 <form onSubmit={handleSearchSubmit} className="flex rounded-full p-1" style={{ backgroundColor: 'var(--primary-color)' }}>
                   <input
@@ -257,9 +255,11 @@ export default function MobileMenu() {
                   </div>
                 )}
               </div>
+            </div>
 
-
-
+            {/* Menu Content */}
+            <div className="flex-1 overflow-y-auto">
+              <div className="p-4 space-y-4 pb-6">
               {/* Categories Section */}
               <div>
                 <button

@@ -131,8 +131,8 @@ export default function MobileOptimizedNavbar() {
         </div>
       </div>
 
-      {/* Mobile Search Bar */}
-      <div className="bg-white dark:bg-gray-800 px-4 py-3 border-b border-gray-200 dark:border-gray-600">
+      {/* Mobile Search Bar - Sticky below header */}
+      <div className="sticky top-[80px] z-40 bg-white dark:bg-gray-800 px-4 py-3 border-b border-gray-200 dark:border-gray-600 shadow-sm">
         <div className="relative" ref={searchRef}>
           <form onSubmit={handleSearchSubmit} className="flex rounded-full p-1" style={{ backgroundColor: 'var(--primary-color)' }}>
             <input
