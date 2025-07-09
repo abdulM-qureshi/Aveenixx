@@ -24,7 +24,13 @@ export default function WeatherWidget() {
   // Get user's location from server API
   const getUserLocation = async () => {
     try {
-      const response = await fetch('/api/location');
+      const response = await fetch('/api/location', {
+        method: 'GET',
+        headers: {
+          'Cache-Control': 'no-cache',
+          'Pragma': 'no-cache'
+        }
+      });
       if (!response.ok) {
         throw new Error('Failed to fetch location');
       }

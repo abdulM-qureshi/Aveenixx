@@ -11,18 +11,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.json({ location: 'Your Location' });
       }
 
-      // Get client IP address (for localhost/development, use public IP detection)
-      const clientIP = req.headers['x-forwarded-for'] || req.connection.remoteAddress || req.socket.remoteAddress;
-      
-      // For development environment, don't pass IP parameter to auto-detect
-      const apiUrl = clientIP === '::1' || clientIP === '127.0.0.1' || clientIP?.includes('::ffff:127.0.0.1') 
-        ? `https://api.ipgeolocation.io/ipgeo?apiKey=${apiKey}`
-        : `https://api.ipgeolocation.io/ipgeo?apiKey=${apiKey}&ip=${clientIP}`;
+      // Always use auto-detection for simplicity and reliability
+      const apiUrl = `https://api.ipgeolocation.io/ipgeo?apiKey=${apiKey}`;
       
       const response = await fetch(apiUrl);
       
       if (!response.ok) {
-        throw new Error('Failed to fetch location');
+        throw new Error(`Failed to fetch location: ${response.status}`);
       }
       
       const data = await response.json();
