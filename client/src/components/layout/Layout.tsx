@@ -30,7 +30,7 @@ export default function Layout({
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-gray-900 overflow-x-hidden max-w-screen">
+    <div className="min-h-screen bg-white dark:bg-gray-900 overflow-x-hidden max-w-screen">
       {/* Header Section - Mobile optimized */}
       {isMobile ? (
         <MobileOptimizedNavbar />
@@ -43,7 +43,7 @@ export default function Layout({
       )}
 
       {/* Main Content */}
-      <main className={`flex-1 ${className}`}>
+      <main className={className}>
         {children}
       </main>
 
