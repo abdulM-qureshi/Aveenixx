@@ -47,13 +47,13 @@ export default function MobileOptimizedNavbar() {
               <User className="w-6 h-6 text-gray-600 dark:text-gray-300" />
             </div>
 
-            {/* Cart Icon WITH value display */}
+            {/* Cart Icon WITH value display - Fresh Implementation */}
             <div className="relative flex items-center">
               <ShoppingCart 
                 className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors"
                 onClick={() => setIsCartOpen(true)}
               />
-              <span className="ml-1 text-sm font-bold text-red-600 bg-yellow-200 px-1 rounded">$1,299.99</span>
+              <span className="ml-1 text-sm font-bold text-gray-900 dark:text-white">$1,299.99</span>
             </div>
           </div>
         </div>
