@@ -89,15 +89,17 @@ export default function WeatherWidget() {
   return (
     <div className="flex items-center text-xs text-gray-600 dark:text-gray-300">
       {/* Date and Location */}
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-2">
         <span className="font-medium text-xs">{weatherData.date}</span>
-        <MapPin className="h-3 w-3 text-green-500 ml-1" />
-        <span className="text-xs">{weatherData.location}</span>
+        <div className="flex items-center gap-1">
+          <MapPin className="h-3 w-3 text-green-500" />
+          <span className="text-xs">{weatherData.location}</span>
+        </div>
         {weatherData.temperature && (
-          <>
-            <span className="text-xs ml-2">{weatherData.icon}</span>
+          <div className="flex items-center gap-1 ml-2">
+            <span className="text-xs">{weatherData.icon}</span>
             <span className="text-xs font-medium">{weatherData.temperature}°C</span>
-          </>
+          </div>
         )}
       </div>
     </div>
