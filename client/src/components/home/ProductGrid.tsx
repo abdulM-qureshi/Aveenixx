@@ -20,11 +20,11 @@ export default function ProductGrid() {
 
   return (
     <div className="space-y-8">
-      {/* Recently Added Section */}
+      {/* Laptops Section */}
       <div>
         <div className="flex justify-between items-center mb-6">
           <div className="relative">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3 leading-tight">Recently Added</h2>
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3 leading-tight">Laptops</h2>
             <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
           </div>
           <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
