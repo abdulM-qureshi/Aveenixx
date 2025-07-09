@@ -197,12 +197,10 @@ function RecentlyViewedStrip() {
 
 export default function HomepageTest() {
   const [scrollY, setScrollY] = useState(0);
-  const [showStickySearch, setShowStickySearch] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrollY(window.scrollY);
-      setShowStickySearch(window.scrollY > 200);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -227,8 +225,7 @@ export default function HomepageTest() {
         <StickyHeader />
       </div>
       
-      {/* Sticky Search Bar */}
-      <StickySearchBar isVisible={showStickySearch} />
+
       
       {/* Main Content - Exact copy of main page structure */}
       <div className="mx-auto px-4 py-6 md:py-8" style={{ maxWidth: '1500px' }}>
@@ -280,7 +277,7 @@ export default function HomepageTest() {
       {/* Footer */}
       <Footer />
       
-      {/* Back to Top Button */}
+      {/* Back to Top Button - Future Jarvis AI Location */}
       <BackToTopButton />
     </div>
   );
