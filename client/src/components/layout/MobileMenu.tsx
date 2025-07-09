@@ -87,7 +87,7 @@ export default function MobileMenu() {
       localStorage.setItem('recentSearches', JSON.stringify(updatedRecent));
       
       // Perform search
-      console.log('Searching for:', query);
+      // Perform search functionality
       setSearchQuery(query);
       setIsSearchFocused(false);
       setIsOpen(false); // Close mobile menu
@@ -166,7 +166,7 @@ export default function MobileMenu() {
               </div>
               <div className="flex items-center space-x-2">
                 <button 
-                  onClick={() => console.log('Mobile menu notifications')}
+                  onClick={() => {}}
                   className="relative p-2 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors"
                 >
                   <Bell className="w-5 h-5" />
@@ -502,7 +502,7 @@ export default function MobileMenu() {
                           <button 
                             onClick={() => {
                               // Will be implemented with login modal
-                              console.log('Login clicked from mobile menu');
+                              // Login clicked from mobile menu
                             }}
                             className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600 w-full text-left"
                           >

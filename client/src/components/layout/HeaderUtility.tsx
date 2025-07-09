@@ -85,7 +85,7 @@ export default function HeaderUtility() {
             setSelectedLanguage(language);
             setSelectedCurrency(currency);
           } catch (error) {
-            console.error('Error loading saved preferences:', error);
+            // Error loading saved preferences
             autoDetectPreferences();
           }
         } else {
@@ -270,7 +270,7 @@ export default function HeaderUtility() {
           </a>
           <span className="text-gray-400 hidden sm:inline text-xs">|</span>
           <button 
-            onClick={() => isLoggedIn ? console.log('User account clicked') : setIsLoginOpen(true)}
+            onClick={() => isLoggedIn ? {} : setIsLoginOpen(true)}
             className="flex items-center hover-color-text transition-colors px-2"
           >
             <User className="w-3 h-3 mr-1" />

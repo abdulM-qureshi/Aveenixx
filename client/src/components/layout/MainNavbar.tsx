@@ -111,7 +111,7 @@ export default function MainNavbar() {
       localStorage.setItem('recentSearches', JSON.stringify(updatedRecent));
       
       // Perform search
-      console.log('Searching for:', query);
+      // Perform search functionality
       setSearchQuery(query);
       setIsSearchFocused(false);
     }
@@ -245,7 +245,7 @@ export default function MainNavbar() {
               <span>Wishlist</span>
             </a>
             <button 
-              onClick={() => console.log('Notifications clicked')}
+              onClick={() => {}}
               className="relative transition-colors flex items-center hover-color-text text-sm font-medium"
             >
               <Bell className="w-4 h-4 mr-2" />
@@ -258,7 +258,7 @@ export default function MainNavbar() {
               )}
             </button>
             <button 
-              onClick={() => isLoggedIn ? console.log('User menu clicked') : setIsLoginOpen(true)}
+              onClick={() => isLoggedIn ? {} : setIsLoginOpen(true)}
               className="transition-colors flex items-center hover-color-text text-sm font-medium"
             >
               {isLoggedIn ? (
