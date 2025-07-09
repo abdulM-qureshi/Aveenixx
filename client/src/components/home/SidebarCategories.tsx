@@ -82,11 +82,6 @@ export default function SidebarCategories() {
         <div className="space-y-3">
           {bestSellerProducts.map((product, index) => (
             <div key={product.id} className="group relative flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-all duration-200 hover:shadow-md">
-              {/* Ranking Badge */}
-              <div className="absolute -top-1 -left-1 w-5 h-5 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center text-xs font-bold text-white z-10">
-                {index + 1}
-              </div>
-              
               {/* Product Image */}
               <div className="relative">
                 <img 
