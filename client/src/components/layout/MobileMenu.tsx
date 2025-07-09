@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag, Shield, FileText, Lock, Scale, Map, ScrollText, Heart, UserCircle, Bell, LogOut, Clock, TrendingUp } from "lucide-react";
+import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag, Shield, FileText, Lock, Scale, Map, ScrollText, Heart, UserCircle, Bell, LogOut, Clock, TrendingUp, ShoppingCart } from "lucide-react";
 import { useTheme } from "../providers/ThemeProvider";
 import { useAuth } from "../providers/AuthProvider";
 import { mockCategories, featuredProducts, bestSellerProducts, hotProducts, flashSaleProducts } from "@/lib/products";
@@ -11,6 +11,7 @@ export default function MobileMenu() {
   const [isAnimating, setIsAnimating] = useState(false);
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
   const [notificationCount] = useState(3); // Example notification count
+  const [cartTotal] = useState("500.00");
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
@@ -172,6 +173,10 @@ export default function MobileMenu() {
                       {notificationCount}
                     </span>
                   )}
+                </div>
+                <div className="relative flex items-center">
+                  <ShoppingCart className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
+                  <span className="ml-1.5 text-sm font-semibold text-gray-900 dark:text-white">${cartTotal}</span>
                 </div>
                 <button
                   onClick={closeMenu}
