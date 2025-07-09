@@ -9,6 +9,7 @@ export default function MobileOptimizedNavbar() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [notificationCount] = useState(3);
+  const [cartTotal] = useState("1,299.99");
   const { user, isLoggedIn } = useAuth();
 
 
@@ -30,28 +31,30 @@ export default function MobileOptimizedNavbar() {
             </div>
           </div>
 
-          {/* Mobile-optimized right side - NO SEARCH BAR */}
-          <div className="flex items-center space-x-2">
-            {/* Only show essential icons for mobile */}
+          {/* Mobile-optimized right side with cart value */}
+          <div className="flex items-center space-x-1.5">
+            {/* Notification icon */}
             <div className="relative">
-              <Bell className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
+              <Bell className="w-5 h-5 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
               {notificationCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center font-medium">
                   {notificationCount}
                 </span>
               )}
             </div>
 
+            {/* User icon */}
             <div className="flex items-center cursor-pointer" onClick={() => setIsLoginOpen(true)}>
-              <User className="w-6 h-6 text-gray-600 dark:text-gray-300" />
+              <User className="w-5 h-5 text-gray-600 dark:text-gray-300" />
             </div>
 
-            {/* Cart Icon without value display */}
-            <div className="relative">
+            {/* Cart Icon with value display */}
+            <div className="relative flex items-center">
               <ShoppingCart 
-                className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors"
+                className="w-5 h-5 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors"
                 onClick={() => setIsCartOpen(true)}
               />
+              <span className="ml-1 text-xs font-semibold text-gray-900 dark:text-white">${cartTotal}</span>
             </div>
           </div>
         </div>
