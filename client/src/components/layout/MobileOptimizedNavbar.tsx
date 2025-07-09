@@ -11,6 +11,9 @@ export default function MobileOptimizedNavbar() {
   const [notificationCount] = useState(3);
   const { user, isLoggedIn } = useAuth();
 
+  // Debug: Check if this component is being rendered
+  console.log('MobileOptimizedNavbar is rendering');
+
   return (
     <>
       <div className="sticky top-0 z-50 bg-gray-100 dark:bg-gray-800 px-4 py-4 shadow-md">
@@ -50,7 +53,7 @@ export default function MobileOptimizedNavbar() {
                 className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors"
                 onClick={() => setIsCartOpen(true)}
               />
-              <span className="ml-1 text-sm font-semibold text-gray-900 dark:text-white">$1,299.99</span>
+              <span className="ml-1 text-sm font-bold text-gray-900 dark:text-white">$1,299.99</span>
             </div>
           </div>
         </div>
