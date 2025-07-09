@@ -32,11 +32,15 @@ export default function Layout({
     <div className="min-h-screen flex flex-col bg-white dark:bg-gray-900">
       {/* Header Section - Mobile optimized */}
       <header className="sticky top-0 z-40 bg-white dark:bg-gray-900">
-        <HeaderUtility />
         {isMobile ? (
-          <MobileOptimizedNavbar />
+          <>
+            <HeaderUtility />
+            <MobileOptimizedNavbar />
+            {/* No SubNavbar on mobile */}
+          </>
         ) : (
           <>
+            <HeaderUtility />
             <MainNavbar />
             {showSubNavbar && <SubNavbar />}
           </>
