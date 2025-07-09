@@ -11,7 +11,7 @@ export default function SubNavbar() {
 
   return (
     <div className="px-2 md:px-4 py-3" style={{ backgroundColor: 'var(--primary-color)' }}>
-      <div className="mx-auto flex space-x-2 md:space-x-5 text-sm font-medium overflow-visible text-black pl-4" style={{ maxWidth: '1500px' }}>
+      <div className="mx-auto flex space-x-2 md:space-x-5 text-sm font-medium overflow-visible text-black pl-8" style={{ maxWidth: '1500px' }}>
         <a href="#" className="flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1.5 bg-transparent">
           <Smartphone className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Phones</span>
