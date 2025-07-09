@@ -82,57 +82,60 @@ export default function MobileOptimizedNavbar() {
 
   return (
     <>
-      <div className="sticky top-0 z-50 bg-gray-100 dark:bg-gray-800 px-4 py-4 shadow-md">
-        <div className="mx-auto flex justify-between items-center max-w-full">
-          <div className="flex items-center">
-            <MobileMenu />
-            <div className="flex items-center ml-2">
-              <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 text-xl font-bold">A</span>
-              <div className="flex flex-col">
-                <span className="text-2xl font-bold text-gray-900 dark:text-white leading-tight">AVEENIX</span>
-                <div className="flex items-center space-x-2 -mt-1 self-end">
-                  <span className="text-xs text-gray-500 dark:text-gray-400">Express</span>
+      {/* Combined Header and Search Bar Container */}
+      <div className="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-md">
+        {/* Header Section */}
+        <div className="bg-gray-100 dark:bg-gray-800 px-4 py-4 border-b border-gray-200 dark:border-gray-600">
+          <div className="mx-auto flex justify-between items-center max-w-full">
+            <div className="flex items-center">
+              <MobileMenu />
+              <div className="flex items-center ml-2">
+                <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 text-xl font-bold">A</span>
+                <div className="flex flex-col">
+                  <span className="text-2xl font-bold text-gray-900 dark:text-white leading-tight">AVEENIX</span>
+                  <div className="flex items-center space-x-2 -mt-1 self-end">
+                    <span className="text-xs text-gray-500 dark:text-gray-400">Express</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Mobile-optimized right side with cart value */}
-          <div className="flex items-center space-x-2">
-            {/* Notification icon */}
-            <div className="relative">
-              <Bell className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
-              {notificationCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
-                  {notificationCount}
+            {/* Mobile-optimized right side with cart value */}
+            <div className="flex items-center space-x-2">
+              {/* Notification icon */}
+              <div className="relative">
+                <Bell className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
+                {notificationCount > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                    {notificationCount}
+                  </span>
+                )}
+              </div>
+
+              {/* User icon */}
+              <div className="flex items-center cursor-pointer" onClick={() => setIsLoginOpen(true)}>
+                <User className="w-6 h-6 text-gray-600 dark:text-gray-300" />
+              </div>
+
+              {/* Cart Icon with value display */}
+              <div className="relative flex items-center">
+                <ShoppingCart 
+                  className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors"
+                  onClick={() => setIsCartOpen(true)}
+                />
+                <span 
+                  className="ml-1.5 text-sm font-semibold text-gray-900 dark:text-white cursor-pointer hover:text-primary-color transition-colors"
+                  onClick={() => setIsCartOpen(true)}
+                >
+                  ${cartTotal}
                 </span>
-              )}
-            </div>
-
-            {/* User icon */}
-            <div className="flex items-center cursor-pointer" onClick={() => setIsLoginOpen(true)}>
-              <User className="w-6 h-6 text-gray-600 dark:text-gray-300" />
-            </div>
-
-            {/* Cart Icon with value display */}
-            <div className="relative flex items-center">
-              <ShoppingCart 
-                className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors"
-                onClick={() => setIsCartOpen(true)}
-              />
-              <span 
-                className="ml-1.5 text-sm font-semibold text-gray-900 dark:text-white cursor-pointer hover:text-primary-color transition-colors"
-                onClick={() => setIsCartOpen(true)}
-              >
-                ${cartTotal}
-              </span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Mobile Search Bar - Sticky below header */}
-      <div className="sticky top-[80px] z-40 bg-white dark:bg-gray-800 px-4 py-3 border-b border-gray-200 dark:border-gray-600 shadow-sm">
+        {/* Search Bar Section */}
+        <div className="px-4 py-3 bg-white dark:bg-gray-800">
         <div className="relative" ref={searchRef}>
           <form onSubmit={handleSearchSubmit} className="flex rounded-full p-1" style={{ backgroundColor: 'var(--primary-color)' }}>
             <input
@@ -208,6 +211,7 @@ export default function MobileOptimizedNavbar() {
               )}
             </div>
           )}
+        </div>
         </div>
       </div>
 
