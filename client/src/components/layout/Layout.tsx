@@ -33,7 +33,9 @@ export default function Layout({
     <div className="min-h-screen bg-white dark:bg-gray-900 overflow-x-hidden max-w-screen">
       {/* Header Section - Mobile optimized */}
       {isMobile ? (
-        <MobileOptimizedNavbar />
+        <div className="sticky top-0 z-50">
+          <MobileOptimizedNavbar />
+        </div>
       ) : (
         <header className="sticky top-0 z-40 bg-white dark:bg-gray-900">
           <HeaderUtility />
