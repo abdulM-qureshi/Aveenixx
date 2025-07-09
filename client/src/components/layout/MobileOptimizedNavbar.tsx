@@ -11,8 +11,7 @@ export default function MobileOptimizedNavbar() {
   const [notificationCount] = useState(3);
   const { user, isLoggedIn } = useAuth();
 
-  // Debug: Check if this component is being rendered
-  console.log('MobileOptimizedNavbar is rendering - FORCED MOBILE MODE');
+
 
   return (
     <>

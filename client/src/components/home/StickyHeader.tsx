@@ -14,7 +14,6 @@ export default function StickyHeader() {
 
     const checkMobile = () => {
       const isMobileWidth = window.innerWidth < 768;
-      console.log('StickyHeader - Window width:', window.innerWidth, 'isMobile:', isMobileWidth);
       setIsMobile(isMobileWidth);
     };
 

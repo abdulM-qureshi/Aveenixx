@@ -21,7 +21,6 @@ export default function Layout({
   useEffect(() => {
     const checkMobile = () => {
       const isMobileWidth = window.innerWidth < 768;
-      console.log('Window width:', window.innerWidth, 'isMobile:', isMobileWidth);
       setIsMobile(isMobileWidth);
     };
     
