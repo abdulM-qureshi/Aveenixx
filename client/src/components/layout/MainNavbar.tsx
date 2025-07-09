@@ -38,31 +38,31 @@ export default function MainNavbar() {
               </button>
             </div>
           </div>
-          <div className="flex space-x-3 md:space-x-5 items-center text-gray-900 dark:text-white text-sm font-medium">
-            <a href="#" className="hidden md:flex transition-colors items-center hover-color-text">
-              <Scale className="w-4 h-4 mr-1" />
+          <div className="flex space-x-4 md:space-x-6 items-center text-gray-900 dark:text-white">
+            <a href="#" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-medium">
+              <Scale className="w-4 h-4 mr-2" />
               <span>Compare</span>
             </a>
-            <a href="#" className="hidden md:flex transition-colors items-center hover-color-text">
-              <i className="far fa-heart mr-1"></i>
+            <a href="#" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-medium">
+              <i className="far fa-heart mr-2 text-sm"></i>
               <span>Wishlist</span>
             </a>
             <button 
               onClick={() => console.log('Notifications clicked')}
-              className="relative transition-colors flex items-center hover-color-text"
+              className="relative transition-colors flex items-center hover-color-text text-sm font-medium"
             >
-              <Bell className="w-4 h-4 mr-1" />
+              <Bell className="w-4 h-4 mr-2" />
               <span className="hidden md:block">Notifications</span>
               {/* Notification badge */}
               {notificationCount > 0 && (
-                <span className="absolute -top-1 right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
                   {notificationCount}
                 </span>
               )}
             </button>
             <button 
               onClick={() => isLoggedIn ? console.log('User menu clicked') : setIsLoginOpen(true)}
-              className="transition-colors flex items-center hover-color-text"
+              className="transition-colors flex items-center hover-color-text text-sm font-medium"
             >
               {isLoggedIn ? (
                 <>
@@ -70,27 +70,27 @@ export default function MainNavbar() {
                     <img 
                       src={user.avatar} 
                       alt={user.name}
-                      className="w-4 h-4 mr-1 rounded-full"
+                      className="w-4 h-4 mr-2 rounded-full"
                     />
                   ) : (
-                    <User className="w-4 h-4 mr-1" />
+                    <User className="w-4 h-4 mr-2" />
                   )}
                   <span className="hidden md:block">Hi, {user?.name}</span>
                 </>
               ) : (
                 <>
-                  <User className="w-4 h-4 mr-1" />
+                  <User className="w-4 h-4 mr-2" />
                   <span className="hidden md:block">Login</span>
                 </>
               )}
             </button>
             <button 
               onClick={() => setIsCartOpen(true)}
-              className="transition-colors flex items-center hover-color-text"
+              className="transition-colors flex items-center hover-color-text text-sm font-medium"
             >
-              <ShoppingCart className="w-4 h-4 mr-1" />
+              <ShoppingCart className="w-4 h-4 mr-2" />
               <span className="hidden md:block">Shopping Cart</span>
-              <span className="ml-1 text-xs md:text-sm">${cartTotal}</span>
+              <span className="ml-1 text-sm font-semibold">${cartTotal}</span>
             </button>
           </div>
         </div>
