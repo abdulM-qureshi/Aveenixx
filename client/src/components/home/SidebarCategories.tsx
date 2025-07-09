@@ -1,5 +1,5 @@
 import { mockCategories, bestSellerProducts, featuredProducts, hotProducts, flashSaleProducts } from "@/lib/products";
-import { Menu, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag, TrendingUp, ShoppingCart, Eye, Star } from "lucide-react";
+import { Menu, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag, TrendingUp, ShoppingCart, Eye, Star, Award, Sparkles } from "lucide-react";
 
 export default function SidebarCategories() {
   // Map category names to Lucide icons
@@ -161,84 +161,277 @@ export default function SidebarCategories() {
 
       {/* Featured Products */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
-        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-3" style={{ borderColor: 'var(--primary-color)' }}>Featured Products</h3>
-        <div className="space-y-4">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="font-bold text-lg text-gray-900 dark:text-white border-b-2 pb-3 flex items-center" style={{ borderColor: 'var(--primary-color)' }}>
+            <Award className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+            Featured Products
+          </h3>
+          <div className="flex items-center text-xs text-gray-500">
+            <Sparkles className="w-3 h-3 mr-1" style={{ color: 'var(--primary-color)' }} />
+            Curated
+          </div>
+        </div>
+        <div className="space-y-3">
           {featuredProducts.map((product) => (
-            <div key={product.id} className="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">
-              <img 
-                src={product.imageUrl} 
-                alt={product.name} 
-                className="w-12 h-12 object-cover rounded" 
-              />
-              <div className="flex-1">
-                <h4 className="text-sm font-medium text-gray-900 dark:text-white">
+            <div key={product.id} className="group relative flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-all duration-200 hover:shadow-md">
+              {/* Product Image */}
+              <div className="relative">
+                <img 
+                  src={product.imageUrl} 
+                  alt={product.name} 
+                  className="w-12 h-12 object-cover rounded-lg group-hover:scale-105 transition-transform duration-200" 
+                />
+                {/* Featured Badge */}
+                <div className="absolute -top-1 -right-1 w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center">
+                  <Award className="w-2 h-2 text-white" />
+                </div>
+              </div>
+              
+              {/* Product Details */}
+              <div className="flex-1 min-w-0">
+                <h4 className="text-sm font-medium text-gray-900 dark:text-white truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                   {product.name}
                 </h4>
-                <div className="flex items-center">
+                <div className="flex items-center mt-1">
                   {renderStars(product.rating || "0")}
                   <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
                 </div>
-                <p className="text-sm font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
+                <div className="flex items-center justify-between mt-1">
+                  <div className="flex items-center space-x-2">
+                    <p className="text-sm font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
+                    {product.originalPrice && (
+                      <span className="text-xs text-gray-500 line-through">${product.originalPrice}</span>
+                    )}
+                  </div>
+                  {product.originalPrice && (
+                    <span className="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full font-medium">
+                      {Math.round(((parseFloat(product.originalPrice) - parseFloat(product.price)) / parseFloat(product.originalPrice)) * 100)}% OFF
+                    </span>
+                  )}
+                </div>
+                
+                {/* Stock Status */}
+                <div className="flex items-center mt-1 text-xs">
+                  <div className="w-2 h-2 bg-green-500 rounded-full mr-1"></div>
+                  <span className="text-gray-500">In Stock</span>
+                  <span className="ml-auto text-blue-600 font-medium">Editor's Choice</span>
+                </div>
+              </div>
+              
+              {/* Quick Actions */}
+              <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col space-y-1">
+                <button className="p-1.5 bg-white dark:bg-gray-700 rounded-full shadow-md hover:shadow-lg transition-all transform hover:scale-110" style={{ color: 'var(--primary-color)' }} title="Quick View">
+                  <Eye className="w-3 h-3" />
+                </button>
+                <button className="p-1.5 bg-white dark:bg-gray-700 rounded-full shadow-md hover:shadow-lg transition-all transform hover:scale-110" style={{ color: 'var(--primary-color)' }} title="Add to Cart">
+                  <ShoppingCart className="w-3 h-3" />
+                </button>
               </div>
             </div>
           ))}
+        </div>
+        
+        {/* View All Link */}
+        <div className="mt-4 pt-3 border-t border-gray-200 dark:border-gray-700">
+          <button className="w-full text-sm font-medium py-2 px-4 rounded-lg border-2 transition-all duration-200 hover:shadow-md transform hover:scale-105" 
+                  style={{ 
+                    borderColor: 'var(--primary-color)', 
+                    color: 'var(--primary-color)' 
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = 'var(--primary-color)';
+                    e.currentTarget.style.color = 'white';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                    e.currentTarget.style.color = 'var(--primary-color)';
+                  }}>
+            View All Featured Products →
+          </button>
         </div>
       </div>
 
       {/* Hot Products */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
-        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-3" style={{ borderColor: 'var(--primary-color)' }}>Hot Products</h3>
-        <div className="space-y-4">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="font-bold text-lg text-gray-900 dark:text-white border-b-2 pb-3 flex items-center" style={{ borderColor: 'var(--primary-color)' }}>
+            <Flame className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+            Hot Products
+          </h3>
+          <div className="flex items-center text-xs text-gray-500">
+            <TrendingUp className="w-3 h-3 mr-1 text-red-500" />
+            Rising
+          </div>
+        </div>
+        <div className="space-y-3">
           {hotProducts.map((product) => (
-            <div key={product.id} className="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">
-              <img 
-                src={product.imageUrl} 
-                alt={product.name} 
-                className="w-12 h-12 object-cover rounded" 
-              />
-              <div className="flex-1">
-                <h4 className="text-sm font-medium text-gray-900 dark:text-white">
+            <div key={product.id} className="group relative flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-all duration-200 hover:shadow-md">
+              {/* Product Image */}
+              <div className="relative">
+                <img 
+                  src={product.imageUrl} 
+                  alt={product.name} 
+                  className="w-12 h-12 object-cover rounded-lg group-hover:scale-105 transition-transform duration-200" 
+                />
+                {/* Hot Badge */}
+                <div className="absolute -top-1 -right-1 w-4 h-4 bg-orange-500 rounded-full flex items-center justify-center">
+                  <Flame className="w-2 h-2 text-white" />
+                </div>
+              </div>
+              
+              {/* Product Details */}
+              <div className="flex-1 min-w-0">
+                <h4 className="text-sm font-medium text-gray-900 dark:text-white truncate group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
                   {product.name}
                 </h4>
-                <div className="flex items-center">
+                <div className="flex items-center mt-1">
                   {renderStars(product.rating || "0")}
                   <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
                 </div>
-                <p className="text-sm font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
+                <div className="flex items-center justify-between mt-1">
+                  <div className="flex items-center space-x-2">
+                    <p className="text-sm font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
+                    {product.originalPrice && (
+                      <span className="text-xs text-gray-500 line-through">${product.originalPrice}</span>
+                    )}
+                  </div>
+                  {product.originalPrice && (
+                    <span className="text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded-full font-medium">
+                      {Math.round(((parseFloat(product.originalPrice) - parseFloat(product.price)) / parseFloat(product.originalPrice)) * 100)}% OFF
+                    </span>
+                  )}
+                </div>
+                
+                {/* Stock Status */}
+                <div className="flex items-center mt-1 text-xs">
+                  <div className="w-2 h-2 bg-green-500 rounded-full mr-1"></div>
+                  <span className="text-gray-500">In Stock</span>
+                  <span className="ml-auto text-orange-600 font-medium">🔥 Hot Deal!</span>
+                </div>
+              </div>
+              
+              {/* Quick Actions */}
+              <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col space-y-1">
+                <button className="p-1.5 bg-white dark:bg-gray-700 rounded-full shadow-md hover:shadow-lg transition-all transform hover:scale-110" style={{ color: 'var(--primary-color)' }} title="Quick View">
+                  <Eye className="w-3 h-3" />
+                </button>
+                <button className="p-1.5 bg-white dark:bg-gray-700 rounded-full shadow-md hover:shadow-lg transition-all transform hover:scale-110" style={{ color: 'var(--primary-color)' }} title="Add to Cart">
+                  <ShoppingCart className="w-3 h-3" />
+                </button>
               </div>
             </div>
           ))}
+        </div>
+        
+        {/* View All Link */}
+        <div className="mt-4 pt-3 border-t border-gray-200 dark:border-gray-700">
+          <button className="w-full text-sm font-medium py-2 px-4 rounded-lg border-2 transition-all duration-200 hover:shadow-md transform hover:scale-105" 
+                  style={{ 
+                    borderColor: 'var(--primary-color)', 
+                    color: 'var(--primary-color)' 
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = 'var(--primary-color)';
+                    e.currentTarget.style.color = 'white';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                    e.currentTarget.style.color = 'var(--primary-color)';
+                  }}>
+            View All Hot Products →
+          </button>
         </div>
       </div>
 
       {/* Flash Sale */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
-        <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b-2 pb-3" style={{ borderColor: 'var(--primary-color)' }}>Flash Sale</h3>
-        <div className="space-y-4">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="font-bold text-lg text-gray-900 dark:text-white border-b-2 pb-3 flex items-center" style={{ borderColor: 'var(--primary-color)' }}>
+            <Zap className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+            Flash Sale
+          </h3>
+          <div className="flex items-center text-xs text-red-600 bg-red-100 px-2 py-1 rounded-full">
+            <Zap className="w-3 h-3 mr-1" />
+            Limited Time
+          </div>
+        </div>
+        <div className="space-y-3">
           {flashSaleProducts.map((product) => (
-            <div key={product.id} className="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded transition-colors">
-              <img 
-                src={product.imageUrl} 
-                alt={product.name} 
-                className="w-12 h-12 object-cover rounded" 
-              />
-              <div className="flex-1">
-                <h4 className="text-sm font-medium text-gray-900 dark:text-white">
+            <div key={product.id} className="group relative flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-all duration-200 hover:shadow-md">
+              {/* Product Image */}
+              <div className="relative">
+                <img 
+                  src={product.imageUrl} 
+                  alt={product.name} 
+                  className="w-12 h-12 object-cover rounded-lg group-hover:scale-105 transition-transform duration-200" 
+                />
+                {/* Flash Sale Badge */}
+                <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
+                  <Zap className="w-2 h-2 text-white" />
+                </div>
+              </div>
+              
+              {/* Product Details */}
+              <div className="flex-1 min-w-0">
+                <h4 className="text-sm font-medium text-gray-900 dark:text-white truncate group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
                   {product.name}
                 </h4>
-                <div className="flex items-center">
+                <div className="flex items-center mt-1">
                   {renderStars(product.rating || "0")}
                   <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <p className="text-sm font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
+                <div className="flex items-center justify-between mt-1">
+                  <div className="flex items-center space-x-2">
+                    <p className="text-sm font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
+                    {product.originalPrice && (
+                      <span className="text-xs text-gray-500 line-through">${product.originalPrice}</span>
+                    )}
+                  </div>
                   {product.originalPrice && (
-                    <p className="text-xs text-gray-500 line-through">${product.originalPrice}</p>
+                    <span className="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full font-medium">
+                      {Math.round(((parseFloat(product.originalPrice) - parseFloat(product.price)) / parseFloat(product.originalPrice)) * 100)}% OFF
+                    </span>
                   )}
                 </div>
+                
+                {/* Stock Status */}
+                <div className="flex items-center mt-1 text-xs">
+                  <div className="w-2 h-2 bg-green-500 rounded-full mr-1"></div>
+                  <span className="text-gray-500">In Stock</span>
+                  <span className="ml-auto text-red-600 font-medium">⚡ Flash Price!</span>
+                </div>
+              </div>
+              
+              {/* Quick Actions */}
+              <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col space-y-1">
+                <button className="p-1.5 bg-white dark:bg-gray-700 rounded-full shadow-md hover:shadow-lg transition-all transform hover:scale-110" style={{ color: 'var(--primary-color)' }} title="Quick View">
+                  <Eye className="w-3 h-3" />
+                </button>
+                <button className="p-1.5 bg-white dark:bg-gray-700 rounded-full shadow-md hover:shadow-lg transition-all transform hover:scale-110" style={{ color: 'var(--primary-color)' }} title="Add to Cart">
+                  <ShoppingCart className="w-3 h-3" />
+                </button>
               </div>
             </div>
           ))}
+        </div>
+        
+        {/* View All Link */}
+        <div className="mt-4 pt-3 border-t border-gray-200 dark:border-gray-700">
+          <button className="w-full text-sm font-medium py-2 px-4 rounded-lg border-2 transition-all duration-200 hover:shadow-md transform hover:scale-105" 
+                  style={{ 
+                    borderColor: 'var(--primary-color)', 
+                    color: 'var(--primary-color)' 
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = 'var(--primary-color)';
+                    e.currentTarget.style.color = 'white';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                    e.currentTarget.style.color = 'var(--primary-color)';
+                  }}>
+            View All Flash Sale →
+          </button>
         </div>
       </div>
 
