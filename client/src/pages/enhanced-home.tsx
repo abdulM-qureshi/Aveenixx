@@ -1,6 +1,4 @@
-import HeaderUtility from "@/components/layout/HeaderUtility";
-import StickyHeader from "@/components/home/StickyHeader";
-import Footer from "@/components/layout/Footer";
+import Layout from "@/components/layout/Layout";
 import SidebarCategories from "@/components/home/SidebarCategories";
 import ProductGrid from "@/components/home/ProductGrid";
 import ProductCard from "@/components/home/ProductCard";
@@ -15,66 +13,57 @@ import SmartphonesSection from "@/components/home/SmartphonesSection";
 import { recentProducts } from "@/lib/products";
 import { useIsMobile } from "@/hooks/use-mobile";
 
-
-
 export default function EnhancedHome() {
   const isMobile = useIsMobile();
   return (
-    <div className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
-      {/* Fixed Elements - Reserved for Jarvis AI Assistant */}
-      
-      {/* Header Section */}
-      <HeaderUtility />
-      <StickyHeader />
-      
-      {/* Main Content */}
-      <div className="mx-auto px-4 py-6 md:py-8 max-w-full md:max-w-7xl">
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
-          <SidebarCategories />
-          <div className="flex-1 space-y-8 w-full lg:w-auto">
-            {/* Enhanced Hero Section */}
-            <HeroBannerCarousel />
-            
-            {/* Advertising Tiles */}
-            <AdvertisingTiles />
-            
-            {/* Trust Badges */}
-            <TrustBadges />
-            
-            {/* Category Tiles */}
-            <CategoryHighlightTiles />
-            
-            {/* Recently Added Section */}
-            <div>
-              <div className="flex justify-between items-center mb-6">
-                <div className="relative">
-                  <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3 leading-tight">Recently Added</h2>
-                  <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+    <Layout>
+      <div className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
+        {/* Main Content */}
+        <div className="mx-auto px-4 py-6 md:py-8 max-w-full md:max-w-7xl">
+          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
+            <SidebarCategories />
+            <div className="flex-1 space-y-8 w-full lg:w-auto">
+              {/* Enhanced Hero Section */}
+              <HeroBannerCarousel />
+              
+              {/* Advertising Tiles */}
+              <AdvertisingTiles />
+              
+              {/* Trust Badges */}
+              <TrustBadges />
+              
+              {/* Category Tiles */}
+              <CategoryHighlightTiles />
+              
+              {/* Recently Added Section */}
+              <div>
+                <div className="flex justify-between items-center mb-6">
+                  <div className="relative">
+                    <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3 leading-tight">Recently Added</h2>
+                    <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+                  </div>
+                  <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
                 </div>
-                <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
+                  {recentProducts.slice(0, isMobile ? 4 : 6).map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
-                {recentProducts.slice(0, isMobile ? 4 : 6).map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
+              {/* Daily Deals Section */}
+              <DailyDealsSection />
+              
+              {/* Smartphones Section */}
+              <SmartphonesSection />
+              
+              {/* Product Grid */}
+              <ProductGrid />
             </div>
-
-            {/* Daily Deals Section */}
-            <DailyDealsSection />
-            
-            {/* Smartphones Section */}
-            <SmartphonesSection />
-            
-            {/* Product Grid */}
-            <ProductGrid />
           </div>
         </div>
       </div>
-      
-      {/* Footer */}
-      <Footer />
-    </div>
+    </Layout>
   );
 }
