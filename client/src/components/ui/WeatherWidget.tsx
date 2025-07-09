@@ -21,12 +21,16 @@ export default function WeatherWidget() {
     return { date };
   };
 
-  // Get user's location
+  // Get user's location from server API
   const getUserLocation = async () => {
     try {
-      const response = await fetch('https://ipapi.co/json/');
+      const response = await fetch('/api/location');
+      if (!response.ok) {
+        throw new Error('Failed to fetch location');
+      }
+      
       const data = await response.json();
-      return data.city && data.region ? `${data.city}, ${data.region}` : 'Your Location';
+      return data.location || 'Your Location';
     } catch (error) {
       console.error('Error getting location:', error);
       return 'Your Location';
