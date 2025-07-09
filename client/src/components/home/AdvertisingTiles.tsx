@@ -39,7 +39,7 @@ export default function AdvertisingTiles() {
       subtitle: "PREMIUM TABLETS",
       discount: "UP TO 60% OFF!",
       buttonText: "SHOP NOW →",
-      icon: <Tablet className="w-8 h-8 text-white/80 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />,
+      icon: <Tablet className="w-6 h-6 text-white/80 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />,
       stockLeft: Math.floor(Math.random() * 10) + 1
     },
     {
@@ -47,7 +47,7 @@ export default function AdvertisingTiles() {
       subtitle: "4K GAMING MONITORS",
       discount: "UP TO 55% OFF!",
       buttonText: "SHOP NOW →",
-      icon: <Monitor className="w-8 h-8 text-white/80 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />,
+      icon: <Monitor className="w-6 h-6 text-white/80 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />,
       stockLeft: Math.floor(Math.random() * 10) + 1
     },
     {
@@ -55,7 +55,7 @@ export default function AdvertisingTiles() {
       subtitle: "WIRELESS HEADPHONES",
       discount: "UP TO 75% OFF!",
       buttonText: "SHOP NOW →",
-      icon: <Headphones className="w-8 h-8 text-white/80 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />,
+      icon: <Headphones className="w-6 h-6 text-white/80 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />,
       stockLeft: Math.floor(Math.random() * 10) + 1
     },
     {
@@ -63,7 +63,7 @@ export default function AdvertisingTiles() {
       subtitle: "PREMIUM SMARTPHONES",
       discount: "UP TO 70% OFF!",
       buttonText: "SHOP NOW →",
-      icon: <Smartphone className="w-8 h-8 text-white/80 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />,
+      icon: <Smartphone className="w-6 h-6 text-white/80 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />,
       stockLeft: Math.floor(Math.random() * 10) + 1
     }
   ];
@@ -73,40 +73,42 @@ export default function AdvertisingTiles() {
       {tiles.map((tile, index) => (
         <div
           key={index}
-          className="group bg-white dark:bg-gray-800 rounded-lg p-4 relative overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 cursor-pointer"
+          className="group bg-white dark:bg-gray-800 rounded-lg p-3 relative overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 cursor-pointer h-28"
           style={{
             background: `linear-gradient(135deg, var(--primary-color), color-mix(in srgb, var(--primary-color) 80%, black 20%))`
           }}
         >
           {/* Limited Time Badge */}
-          <div className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full animate-pulse">
+          <div className="absolute top-1 right-1 bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full animate-pulse">
             LIMITED
           </div>
           
-          <div className="flex items-center justify-between mb-2">
+          <div className="flex items-center justify-between mb-1">
             <div>
-              <h3 className="font-bold text-sm text-white group-hover:text-yellow-200 transition-colors duration-200">{tile.title}</h3>
-              <p className="text-xs text-white/90">{tile.subtitle}</p>
+              <h3 className="font-bold text-xs text-white group-hover:text-yellow-200 transition-colors duration-200">{tile.title}</h3>
+              <p className="text-xs text-white/90 leading-tight">{tile.subtitle}</p>
             </div>
-            {tile.icon}
+            <div className="opacity-60 group-hover:opacity-80 transition-opacity ml-2">
+              {tile.icon}
+            </div>
           </div>
           
-          <p className="text-lg font-bold mb-2 text-white group-hover:text-yellow-200 transition-all duration-200">{tile.discount}</p>
+          <p className="text-xs font-semibold text-orange-200 mb-1">{tile.discount}</p>
           
           {/* Countdown Timer */}
-          <div className="text-xs text-white/90 mb-3">
+          <div className="text-xs text-white/90 mb-1">
             <span className="font-medium">Ends in: </span>
-            <span className="font-mono bg-black/20 px-1 rounded">
+            <span className="font-mono bg-black/20 px-1 rounded text-xs">
               {formatTime(countdown.hours)}:{formatTime(countdown.minutes)}:{formatTime(countdown.seconds)}
             </span>
           </div>
           
-          <button className="text-xs font-semibold text-white hover:text-yellow-200 transition-colors duration-200 group-hover:underline bg-black/20 px-3 py-1 rounded-full">
+          <button className="text-xs font-semibold text-white hover:text-yellow-200 transition-colors duration-200 underline hover:no-underline">
             {tile.buttonText}
           </button>
           
           {/* Stock indicator */}
-          <div className="absolute bottom-2 right-2 text-xs text-white/70">
+          <div className="absolute bottom-1 right-1 text-xs text-white/70">
             Only {tile.stockLeft} left!
           </div>
           
