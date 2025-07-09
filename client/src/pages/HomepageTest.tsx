@@ -1,12 +1,17 @@
 import { useState, useEffect } from 'react';
 import { ArrowUp, Eye, Heart, Scale, Star } from 'lucide-react';
 import HeaderUtility from "@/components/layout/HeaderUtility";
-import MainNavbar from "@/components/layout/MainNavbar";
-import SubNavbar from "@/components/layout/SubNavbar";
-import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
+import StickyHeader from "@/components/home/StickyHeader";
+import Footer from "@/components/layout/Footer";
 import SidebarCategories from "@/components/home/SidebarCategories";
 import ProductGrid from "@/components/home/ProductGrid";
-import Footer from "@/components/layout/Footer";
+import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
+import CountdownTimer from "@/components/home/CountdownTimer";
+import CategoryHighlightTiles from "@/components/home/CategoryHighlightTiles";
+import AdvertisingTiles from "@/components/home/AdvertisingTiles";
+import TrustBadges from "@/components/home/TrustBadges";
+import DailyDealsSection from "@/components/home/DailyDealsSection";
+import SmartphonesSection from "@/components/home/SmartphonesSection";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 
 // Enhanced Product Card with advanced optimizations
@@ -215,44 +220,64 @@ export default function HomepageTest() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <HeaderUtility />
-      <MainNavbar />
-      <SubNavbar />
+    <div className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300">
+      {/* Header Section - Same as main page */}
+      <div className="sticky top-0 z-50">
+        <HeaderUtility />
+        <StickyHeader />
+      </div>
       
       {/* Sticky Search Bar */}
       <StickySearchBar isVisible={showStickySearch} />
       
-      {/* Enhanced Hero with Parallax */}
-      <div className="relative" style={{ transform: `translateY(${scrollY * 0.5}px)` }}>
-        <HeroBannerCarousel />
-      </div>
-      
-      <div className="flex" style={{ maxWidth: '1500px', margin: '0 auto' }}>
-        <SidebarCategories />
-        
-        <div className="flex-1 px-4">
-          {/* Recently Viewed Strip */}
-          <RecentlyViewedStrip />
-          
-          {/* Test Product Grid with Enhanced Cards */}
-          <div className="mb-8">
-            <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Test Enhanced Products</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {mockProducts.map((product, index) => (
-                <TestProductCard key={product.id} product={product} index={index} />
-              ))}
+      {/* Main Content - Exact copy of main page structure */}
+      <div className="mx-auto px-4 py-6 md:py-8" style={{ maxWidth: '1500px' }}>
+        <div className="flex gap-6 lg:gap-8">
+          <SidebarCategories />
+          <div className="flex-1 space-y-8">
+            {/* Enhanced Hero Section with Parallax */}
+            <div className="relative" style={{ transform: `translateY(${scrollY * 0.3}px)` }}>
+              <HeroBannerCarousel />
             </div>
-          </div>
-          
-          {/* Original Product Grid for comparison */}
-          <div className="mb-8">
-            <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Original Products (for comparison)</h2>
+            
+            {/* Recently Viewed Strip */}
+            <RecentlyViewedStrip />
+            
+            {/* Advertising Tiles */}
+            <AdvertisingTiles />
+            
+            {/* Trust Badges */}
+            <TrustBadges />
+            
+            {/* Category Tiles */}
+            <CategoryHighlightTiles />
+            
+            {/* Daily Deals Section */}
+            <DailyDealsSection />
+            
+            {/* Smartphones Section */}
+            <SmartphonesSection />
+            
+            {/* Original Product Grid */}
             <ProductGrid />
+            
+            {/* Test Enhanced Products Section */}
+            <div className="mb-8">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Test Enhanced Products</h2>
+                <span className="text-sm bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Testing Mode</span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {mockProducts.map((product, index) => (
+                  <TestProductCard key={product.id} product={product} index={index} />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
       
+      {/* Footer */}
       <Footer />
       
       {/* Back to Top Button */}
