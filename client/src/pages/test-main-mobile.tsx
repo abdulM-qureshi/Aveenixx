@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import HeaderUtility from "@/components/layout/HeaderUtility";
 import MainNavbar from "@/components/layout/MainNavbar";
 import TestMainNavbar from "@/components/layout/TestMainNavbar";
+import MobileOptimizedNavbar from "@/components/layout/MobileOptimizedNavbar";
 import SubNavbar from "@/components/layout/SubNavbar";
 import MobileMenu from "@/components/layout/MobileMenu";
 import Footer from "@/components/layout/Footer";
@@ -185,14 +186,14 @@ export default function TestMainMobile() {
       <div className="border-2 border-purple-500 m-4 p-4">
         <h2 className="text-lg font-bold mb-4 text-purple-600">Test Case 3: Mobile-Only Structure (No SubNavbar)</h2>
         
-        {/* Mobile-optimized header WITHOUT SubNavbar and cart value */}
+        {/* Mobile-optimized header WITHOUT SubNavbar, cart value, and search bar */}
         <div className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b-2 border-purple-500">
           <div className="bg-purple-100 dark:bg-purple-900 p-2">
-            <p className="text-xs text-center text-purple-800 dark:text-purple-200">Mobile-Only Layout - NO SubNavbar, NO cart value (Should fix Samsung S23 issues)</p>
+            <p className="text-xs text-center text-purple-800 dark:text-purple-200">Mobile-Only Layout - NO SubNavbar, NO cart value, NO search bar (Should fix Samsung S23 issues)</p>
           </div>
           <HeaderUtility />
-          <TestMainNavbar />
-          {/* No SubNavbar and no cart value - should prevent all overflow */}
+          <MobileOptimizedNavbar />
+          {/* No SubNavbar, no cart value, no search bar - should prevent all overflow */}
         </div>
         
         {/* Simplified mobile content */}
@@ -227,7 +228,7 @@ export default function TestMainMobile() {
         <div className="text-sm space-y-1">
           <div>1. <strong>Test Case 1 (Blue):</strong> Original with SubNavbar - should show overflow issues</div>
           <div>2. <strong>Test Case 2 (Green):</strong> Fixed z-index, no SubNavbar, no cart value - should be better</div>
-          <div>3. <strong>Test Case 3 (Purple):</strong> Mobile-only, no SubNavbar, no cart value - should be perfect</div>
+          <div>3. <strong>Test Case 3 (Purple):</strong> Mobile-only, no SubNavbar, no cart value, no search bar - should be perfect</div>
           <div>4. Open mobile menu in each section and compare behavior</div>
           <div>5. Check if content moves differently in each test case</div>
           <div>6. Verify Samsung S23 specific issues are resolved</div>
