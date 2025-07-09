@@ -1,13 +1,16 @@
 import { useState, useEffect } from 'react';
 import { MapPin } from 'lucide-react';
 
-interface DateLocationData {
+interface WeatherData {
   date: string;
   location: string;
+  temperature: number | null;
+  description: string | null;
+  icon: string | null;
 }
 
 export default function WeatherWidget() {
-  const [dateLocation, setDateLocation] = useState<DateLocationData | null>(null);
+  const [weatherData, setWeatherData] = useState<WeatherData | null>(null);
 
   // Format current date
   const formatDate = () => {
@@ -21,10 +24,10 @@ export default function WeatherWidget() {
     return { date };
   };
 
-  // Get user's location from server API
-  const getUserLocation = async () => {
+  // Get weather data from server API
+  const getWeatherData = async () => {
     try {
-      const response = await fetch('/api/location', {
+      const response = await fetch('/api/weather', {
         method: 'GET',
         headers: {
           'Cache-Control': 'no-cache',
@@ -32,25 +35,38 @@ export default function WeatherWidget() {
         }
       });
       if (!response.ok) {
-        throw new Error('Failed to fetch location');
+        throw new Error('Failed to fetch weather');
       }
       
       const data = await response.json();
-      return data.location || 'Your Location';
+      return {
+        location: data.location || 'Your Location',
+        temperature: data.temperature,
+        description: data.description,
+        icon: data.icon
+      };
     } catch (error) {
-      console.error('Error getting location:', error);
-      return 'Your Location';
+      console.error('Error getting weather:', error);
+      return {
+        location: 'Your Location',
+        temperature: null,
+        description: null,
+        icon: null
+      };
     }
   };
 
-  // Update date and location
+  // Update date and weather data
   const updateData = async () => {
     const { date } = formatDate();
-    const location = await getUserLocation();
+    const weather = await getWeatherData();
     
-    setDateLocation({
+    setWeatherData({
       date,
-      location
+      location: weather.location,
+      temperature: weather.temperature,
+      description: weather.description,
+      icon: weather.icon
     });
   };
 
@@ -62,7 +78,7 @@ export default function WeatherWidget() {
     return () => clearInterval(interval);
   }, []);
 
-  if (!dateLocation) {
+  if (!weatherData) {
     return (
       <div className="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
         <span>Loading...</span>
@@ -74,9 +90,15 @@ export default function WeatherWidget() {
     <div className="flex items-center text-xs text-gray-600 dark:text-gray-300">
       {/* Date and Location */}
       <div className="flex items-center gap-1">
-        <span className="font-medium text-xs">{dateLocation.date}</span>
+        <span className="font-medium text-xs">{weatherData.date}</span>
         <MapPin className="h-3 w-3 text-green-500 ml-1" />
-        <span className="text-xs">{dateLocation.location}</span>
+        <span className="text-xs">{weatherData.location}</span>
+        {weatherData.temperature && (
+          <>
+            <span className="text-xs ml-2">{weatherData.icon}</span>
+            <span className="text-xs font-medium">{weatherData.temperature}°F</span>
+          </>
+        )}
       </div>
     </div>
   );
