@@ -64,19 +64,19 @@ export default function WeatherWidget() {
 
   if (!dateLocation) {
     return (
-      <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+      <div className="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
         <span>Loading...</span>
       </div>
     );
   }
 
   return (
-    <div className="flex items-center text-sm text-gray-700 dark:text-gray-300">
+    <div className="flex items-center text-xs text-gray-600 dark:text-gray-300">
       {/* Date and Location */}
       <div className="flex items-center gap-1">
-        <span className="font-medium">{dateLocation.date}</span>
-        <MapPin className="h-4 w-4 text-green-500 ml-1" />
-        <span>{dateLocation.location}</span>
+        <span className="font-medium text-xs">{dateLocation.date}</span>
+        <MapPin className="h-3 w-3 text-green-500 ml-1" />
+        <span className="text-xs">{dateLocation.location}</span>
       </div>
     </div>
   );
