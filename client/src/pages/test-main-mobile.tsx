@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import HeaderUtility from "@/components/layout/HeaderUtility";
-import StickyHeader from "@/components/home/StickyHeader";
+import MainNavbar from "@/components/layout/MainNavbar";
+import SubNavbar from "@/components/layout/SubNavbar";
 import MobileMenu from "@/components/layout/MobileMenu";
 import Footer from "@/components/layout/Footer";
 import SidebarCategories from "@/components/home/SidebarCategories";
@@ -94,10 +95,11 @@ export default function TestMainMobile() {
       <div className="border-2 border-blue-500 m-4 p-4">
         <h2 className="text-lg font-bold mb-4 text-blue-600">Test Case 1: Original Structure (Current Issue)</h2>
         
-        {/* Original sticky header setup */}
+        {/* Original sticky header setup WITH SubNavbar (causes overflow) */}
         <div className="sticky top-0 z-50 bg-white dark:bg-gray-900 border-b-2 border-red-500">
           <HeaderUtility />
-          <StickyHeader />
+          <MainNavbar />
+          <SubNavbar />
         </div>
         
         {/* Main content that might cause overflow */}
@@ -135,13 +137,14 @@ export default function TestMainMobile() {
       <div className="border-2 border-green-500 m-4 p-4">
         <h2 className="text-lg font-bold mb-4 text-green-600">Test Case 2: Fixed Structure (Proposed Solution)</h2>
         
-        {/* Fixed header with different z-index */}
+        {/* Fixed header WITHOUT SubNavbar (no overflow) */}
         <div className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b-2 border-green-500">
           <div className="bg-gray-100 dark:bg-gray-800 p-2">
-            <p className="text-xs text-center">Fixed Header (z-40) - Should not conflict with mobile menu (z-50)</p>
+            <p className="text-xs text-center">Fixed Header (z-40) - NO SubNavbar = No horizontal overflow</p>
           </div>
           <HeaderUtility />
-          <StickyHeader />
+          <MainNavbar />
+          {/* SubNavbar removed to test overflow fix */}
         </div>
         
         {/* Controlled content area */}
@@ -174,42 +177,56 @@ export default function TestMainMobile() {
         </div>
       </div>
 
-      {/* Test Case 3: Mobile-Only Structure */}
-      {isMobile && (
-        <div className="border-2 border-purple-500 m-4 p-4">
-          <h2 className="text-lg font-bold mb-4 text-purple-600">Test Case 3: Mobile-Only Structure</h2>
+      {/* Test Case 3: Mobile-Only Structure (No SubNavbar) */}
+      <div className="border-2 border-purple-500 m-4 p-4">
+        <h2 className="text-lg font-bold mb-4 text-purple-600">Test Case 3: Mobile-Only Structure (No SubNavbar)</h2>
+        
+        {/* Mobile-optimized header WITHOUT SubNavbar */}
+        <div className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b-2 border-purple-500">
+          <div className="bg-purple-100 dark:bg-purple-900 p-2">
+            <p className="text-xs text-center">Mobile-Only Layout - NO SubNavbar (Should fix Samsung S23 issues)</p>
+          </div>
+          <HeaderUtility />
+          <MainNavbar />
+          {/* No SubNavbar - should prevent horizontal overflow */}
+        </div>
+        
+        {/* Simplified mobile content */}
+        <div className="p-4 space-y-4">
+          <HeroBannerCarousel />
+          <AdvertisingTiles />
           
-          {/* Mobile-optimized header */}
-          <div className="relative">
-            <div className="bg-purple-100 dark:bg-purple-900 p-2">
-              <p className="text-xs text-center">Mobile-Only Layout - Optimized for touch devices</p>
-            </div>
-            
-            {/* Simplified mobile content */}
-            <div className="p-4 space-y-4">
-              <HeroBannerCarousel />
-              <AdvertisingTiles />
-              
-              <div className="bg-purple-50 dark:bg-purple-900 p-4 rounded">
-                <h3 className="font-semibold">Mobile-Optimized Content</h3>
-                <p className="text-sm">
-                  This section is specifically designed for mobile devices and should work better with the mobile menu.
+          <div className="bg-purple-50 dark:bg-purple-900 p-4 rounded">
+            <h3 className="font-semibold">Mobile-Optimized Content</h3>
+            <p className="text-sm">
+              This section has no SubNavbar overflow and should work perfectly with the mobile menu.
+            </p>
+          </div>
+          
+          {/* Test content for scrolling */}
+          <div className="space-y-4">
+            {Array.from({ length: 3 }, (_, i) => (
+              <div key={i} className="border border-gray-300 p-4 rounded">
+                <h4 className="font-semibold">No-Overflow Content Block {i + 1}</h4>
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  This content should not interfere with mobile menu since there's no SubNavbar overflow.
                 </p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
-      )}
+      </div>
 
       {/* Instructions for testing */}
       <div className="bg-gray-100 dark:bg-gray-800 p-4 m-4 rounded">
         <h3 className="font-bold mb-2">Testing Instructions:</h3>
         <div className="text-sm space-y-1">
-          <div>1. Open mobile menu (hamburger icon) and observe if content moves</div>
-          <div>2. Try scrolling while menu is open</div>
-          <div>3. Check if all menu sections are accessible</div>
-          <div>4. Test on different screen orientations</div>
-          <div>5. Verify diagnostic info in top-right corner</div>
+          <div>1. <strong>Test Case 1 (Blue):</strong> Original with SubNavbar - should show overflow issues</div>
+          <div>2. <strong>Test Case 2 (Green):</strong> Fixed z-index, no SubNavbar - should be better</div>
+          <div>3. <strong>Test Case 3 (Purple):</strong> Mobile-only, no SubNavbar - should be perfect</div>
+          <div>4. Open mobile menu in each section and compare behavior</div>
+          <div>5. Check if content moves differently in each test case</div>
+          <div>6. Verify Samsung S23 specific issues are resolved</div>
         </div>
       </div>
 
