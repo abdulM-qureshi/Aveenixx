@@ -3,15 +3,14 @@ import { MapPin } from 'lucide-react';
 
 interface DateLocationData {
   date: string;
-  time: string;
   location: string;
 }
 
 export default function WeatherWidget() {
   const [dateLocation, setDateLocation] = useState<DateLocationData | null>(null);
 
-  // Format current date and time
-  const formatDateTime = () => {
+  // Format current date
+  const formatDate = () => {
     const now = new Date();
     const date = now.toLocaleDateString('en-US', {
       weekday: 'long',
@@ -19,12 +18,7 @@ export default function WeatherWidget() {
       month: 'long',
       day: 'numeric'
     });
-    const time = now.toLocaleTimeString('en-US', {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
-    });
-    return { date, time };
+    return { date };
   };
 
   // Get user's location
@@ -39,14 +33,13 @@ export default function WeatherWidget() {
     }
   };
 
-  // Update date, time, and location
+  // Update date and location
   const updateData = async () => {
-    const { date, time } = formatDateTime();
+    const { date } = formatDate();
     const location = await getUserLocation();
     
     setDateLocation({
       date,
-      time,
       location
     });
   };
@@ -69,11 +62,9 @@ export default function WeatherWidget() {
 
   return (
     <div className="flex items-center gap-4 text-sm text-gray-700 dark:text-gray-300">
-      {/* Date, Time, and Location */}
+      {/* Date and Location */}
       <div className="flex items-center gap-2">
         <span className="font-medium">{dateLocation.date}</span>
-        <span className="text-gray-500 dark:text-gray-400">•</span>
-        <span>{dateLocation.time}</span>
         <span className="text-gray-500 dark:text-gray-400">•</span>
         <MapPin className="h-4 w-4 text-green-500" />
         <span>{dateLocation.location}</span>
