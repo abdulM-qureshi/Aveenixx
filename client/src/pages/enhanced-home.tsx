@@ -20,7 +20,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 export default function EnhancedHome() {
   const isMobile = useIsMobile();
   return (
-    <div className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300">
+    <div className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
       {/* Fixed Elements - Reserved for Jarvis AI Assistant */}
       
       {/* Header Section */}

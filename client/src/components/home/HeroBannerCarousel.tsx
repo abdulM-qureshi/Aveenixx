@@ -64,7 +64,7 @@ export default function HeroBannerCarousel() {
 
   return (
     <div 
-      className="relative mb-8 rounded-xl overflow-hidden shadow-lg group cursor-pointer"
+      className="relative mb-8 rounded-xl overflow-hidden shadow-lg group cursor-pointer w-full"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -76,11 +76,12 @@ export default function HeroBannerCarousel() {
               index === currentBanner ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            <div className="relative h-full">
+            <div className="relative h-full overflow-hidden">
               <img
                 src={banner.image}
                 alt={banner.title}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                style={{ minWidth: '100%', maxWidth: '100%' }}
               />
               
               {/* Gradient Overlay */}

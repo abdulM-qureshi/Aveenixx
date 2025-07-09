@@ -172,7 +172,7 @@ export default function MainNavbar() {
             
             {/* Search Dropdown */}
             {isSearchFocused && (
-              <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg shadow-lg z-[100] max-h-96 overflow-y-auto">
+              <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg shadow-lg z-[100] max-h-96 overflow-y-auto max-w-full">
                 {/* Recent Searches */}
                 {recentSearches.length > 0 && (
                   <div className="p-3 border-b border-gray-200 dark:border-gray-600">
