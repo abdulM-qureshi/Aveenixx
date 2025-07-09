@@ -57,7 +57,7 @@ export default function ColorPicker() {
           {/* Primary Colors */}
           <div className="mb-4">
             <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2 uppercase tracking-wide">Popular</h4>
-            <div className="grid grid-cols-6 gap-2">
+            <div className="grid grid-cols-6 gap-3">
               {primaryColors.map((option) => (
                 <button
                   key={option.value}
@@ -65,7 +65,7 @@ export default function ColorPicker() {
                     setColorTheme(option.value);
                     setIsOpen(false);
                   }}
-                  className={`group flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
+                  className={`group flex flex-col items-center space-y-1.5 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
                     colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
                   }`}
                   title={`Switch to ${option.name} theme`}
@@ -74,9 +74,9 @@ export default function ColorPicker() {
                     className="w-8 h-8 rounded-md border border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110 transition-transform duration-200 flex items-center justify-center"
                     style={{ backgroundColor: option.color }}
                   >
-                    <Palette className="w-5 h-5 text-white drop-shadow-sm" />
+                    <Palette className="w-4 h-4 text-white drop-shadow-sm" />
                   </div>
-                  <span className="text-xs text-gray-700 dark:text-gray-300 font-medium">{option.name}</span>
+                  <span className="text-xs text-gray-700 dark:text-gray-300 font-medium text-center leading-tight truncate max-w-full">{option.name}</span>
                 </button>
               ))}
             </div>
@@ -85,7 +85,7 @@ export default function ColorPicker() {
           {/* Extended Palette */}
           <div>
             <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2 uppercase tracking-wide">Extended Palette</h4>
-            <div className="grid grid-cols-6 gap-2">
+            <div className="grid grid-cols-6 gap-3">
               {extendedColors.map((option) => (
                 <button
                   key={option.value}
@@ -93,18 +93,18 @@ export default function ColorPicker() {
                     setColorTheme(option.value);
                     setIsOpen(false);
                   }}
-                  className={`group flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
+                  className={`group flex flex-col items-center space-y-1.5 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
                     colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
                   }`}
                   title={`Switch to ${option.name} theme`}
                 >
                   <div 
-                    className="w-6 h-6 rounded-md border border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110 transition-transform duration-200 flex items-center justify-center"
+                    className="w-8 h-8 rounded-md border border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110 transition-transform duration-200 flex items-center justify-center"
                     style={{ backgroundColor: option.color }}
                   >
-                    <Palette className="w-3 h-3 text-white drop-shadow-sm" />
+                    <Palette className="w-4 h-4 text-white drop-shadow-sm" />
                   </div>
-                  <span className="text-xs text-gray-700 dark:text-gray-300">{option.name}</span>
+                  <span className="text-xs text-gray-700 dark:text-gray-300 font-medium text-center leading-tight truncate max-w-full">{option.name}</span>
                 </button>
               ))}
             </div>
