@@ -54,7 +54,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b dark:border-gray-700">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
               <Shield className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -113,7 +113,8 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full pl-10 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  style={{ '--tw-ring-color': 'var(--primary-color)' } as React.CSSProperties}
                   placeholder="Enter your full name"
                   required={!isLogin}
                 />
@@ -131,7 +132,8 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                className="w-full pl-10 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                style={{ '--tw-ring-color': 'var(--primary-color)' } as React.CSSProperties}
                 placeholder="Enter your email"
                 required
               />
@@ -148,7 +150,8 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-10 pr-10 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                className="w-full pl-10 pr-10 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                style={{ '--tw-ring-color': 'var(--primary-color)' } as React.CSSProperties}
                 placeholder="Enter your password"
                 required
               />
@@ -169,13 +172,18 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  className="h-4 w-4 border-gray-300 rounded theme-color"
+                  style={{ 
+                    accentColor: 'var(--primary-color)',
+                    '--tw-ring-color': 'var(--primary-color)'
+                  } as React.CSSProperties}
                 />
                 <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">Remember me</span>
               </label>
               <button
                 type="button"
-                className="text-sm text-blue-600 hover:text-blue-500 font-medium"
+                className="text-sm font-medium hover:opacity-80 transition-opacity"
+                style={{ color: 'var(--primary-color)' }}
               >
                 Forgot password?
               </button>
@@ -191,7 +199,8 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2"
+            className="w-full text-white font-medium py-3 px-4 rounded-lg transition-all duration-200 flex items-center justify-center space-x-2 hover:opacity-90 disabled:opacity-50"
+            style={{ backgroundColor: 'var(--primary-color)' }}
           >
             <span>{isLoading ? 'Please wait...' : (isLogin ? 'Sign In' : 'Sign Up')}</span>
             {!isLoading && <span>→</span>}
@@ -242,7 +251,8 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
               Already have an account?
               <button
                 onClick={() => setIsLogin(true)}
-                className="ml-1 text-blue-600 hover:text-blue-500 font-medium"
+                className="ml-1 font-medium hover:opacity-80 transition-opacity"
+                style={{ color: 'var(--primary-color)' }}
               >
                 Sign In
               </button>
