@@ -3,14 +3,13 @@ import { Clock, MapPin } from 'lucide-react';
 
 interface DateTimeData {
   date: string;
-  time: string;
 }
 
 export default function WeatherWidget() {
   const [dateTime, setDateTime] = useState<DateTimeData | null>(null);
 
-  // Format date and time
-  const formatDateTime = () => {
+  // Format date only
+  const formatDate = () => {
     const now = new Date();
     const date = now.toLocaleDateString('en-US', {
       weekday: 'long',
@@ -18,18 +17,13 @@ export default function WeatherWidget() {
       month: 'long',
       day: 'numeric'
     });
-    const time = now.toLocaleTimeString('en-US', {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
-    });
-    return { date, time };
+    return { date };
   };
 
-  // Update date and time
+  // Update date
   const updateDateTime = () => {
-    const { date, time } = formatDateTime();
-    setDateTime({ date, time });
+    const { date } = formatDate();
+    setDateTime({ date });
   };
 
   // Update every minute
@@ -43,7 +37,6 @@ export default function WeatherWidget() {
   if (!dateTime) {
     return (
       <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-        <Clock className="h-4 w-4" />
         <span>Loading...</span>
       </div>
     );
@@ -51,12 +44,11 @@ export default function WeatherWidget() {
 
   return (
     <div className="flex items-center gap-4 text-sm text-gray-700 dark:text-gray-300">
-      {/* Date and Time */}
+      {/* Date */}
       <div className="flex items-center gap-2">
-        <Clock className="h-4 w-4 text-yellow-500" />
         <span className="font-medium">{dateTime.date}</span>
         <span className="text-gray-500 dark:text-gray-400">•</span>
-        <span>{dateTime.time}</span>
+        <span>12:18</span>
       </div>
 
       {/* Location */}
