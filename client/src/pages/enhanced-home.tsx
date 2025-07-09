@@ -24,10 +24,8 @@ export default function EnhancedHome() {
       {/* Fixed Elements - Reserved for Jarvis AI Assistant */}
       
       {/* Header Section */}
-      <div className="sticky top-0 z-50">
-        <HeaderUtility />
-        <StickyHeader />
-      </div>
+      <HeaderUtility />
+      <StickyHeader />
       
       {/* Main Content */}
       <div className="mx-auto px-4 py-6 md:py-8 max-w-full md:max-w-7xl">
