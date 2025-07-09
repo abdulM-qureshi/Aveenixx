@@ -82,7 +82,7 @@ export default function MobileOptimizedNavbar() {
 
   return (
     <>
-      <div className="sticky top-0 z-50 bg-gray-100 dark:bg-gray-800 px-4 py-4 shadow-md">
+      <div className="sticky top-0 z-50 bg-gray-100 dark:bg-gray-800 px-4 py-4 shadow-md border-b border-gray-200 dark:border-gray-600">
         <div className="mx-auto flex justify-between items-center max-w-full">
           <div className="flex items-center">
             <MobileMenu />
@@ -132,7 +132,7 @@ export default function MobileOptimizedNavbar() {
       </div>
 
       {/* Mobile Search Bar - Sticky below header */}
-      <div className="sticky top-[80px] z-40 bg-white dark:bg-gray-800 px-4 py-3 border-b border-gray-200 dark:border-gray-600 shadow-sm">
+      <div className="sticky top-[80px] z-40 bg-white dark:bg-gray-800 px-4 py-3 border-b border-gray-200 dark:border-gray-600 shadow-sm backdrop-blur-sm">
         <div className="relative" ref={searchRef}>
           <form onSubmit={handleSearchSubmit} className="flex rounded-full p-1" style={{ backgroundColor: 'var(--primary-color)' }}>
             <input
