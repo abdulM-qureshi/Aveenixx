@@ -12,8 +12,6 @@ import AdvertisingTiles from "@/components/home/AdvertisingTiles";
 import TrustBadges from "@/components/home/TrustBadges";
 import DailyDealsSection from "@/components/home/DailyDealsSection";
 import SmartphonesSection from "@/components/home/SmartphonesSection";
-import PromotionalBanners from "@/components/home/PromotionalBanners";
-import CategoryNavigation from "@/components/home/CategoryNavigation";
 import { recentProducts } from "@/lib/products";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -39,17 +37,11 @@ export default function EnhancedHome() {
             {/* Enhanced Hero Section */}
             <HeroBannerCarousel />
             
-            {/* Promotional Banners */}
-            <PromotionalBanners />
+            {/* Advertising Tiles */}
+            <AdvertisingTiles />
             
             {/* Trust Badges */}
             <TrustBadges />
-            
-            {/* Category Navigation */}
-            <CategoryNavigation />
-            
-            {/* Advertising Tiles */}
-            <AdvertisingTiles />
             
             {/* Category Tiles */}
             <CategoryHighlightTiles />
