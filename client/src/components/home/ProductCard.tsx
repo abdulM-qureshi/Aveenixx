@@ -1,18 +1,14 @@
 import { Product } from "@shared/schema";
-import { Heart, Eye, Scale, ShoppingCart, Plus } from "lucide-react";
+import { Heart, Eye, Scale } from "lucide-react";
 import { useState } from "react";
-import QuickViewModal from "./QuickViewModal";
 
 interface ProductCardProps {
   product: Product;
-  enableQuickActions?: boolean;
 }
 
-export default function ProductCard({ product, enableQuickActions = false }: ProductCardProps) {
+export default function ProductCard({ product }: ProductCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
-  const [isQuickViewOpen, setIsQuickViewOpen] = useState(false);
-  const [showQuickAdd, setShowQuickAdd] = useState(false);
 
   const renderStars = (rating: string) => {
     const ratingNum = parseFloat(rating);
@@ -32,21 +28,8 @@ export default function ProductCard({ product, enableQuickActions = false }: Pro
     );
   };
 
-  const handleQuickAddToCart = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    console.log(`Quick added ${product.name} to cart`);
-    setShowQuickAdd(true);
-    setTimeout(() => setShowQuickAdd(false), 2000);
-  };
-
-  const handleQuickView = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIsQuickViewOpen(true);
-  };
-
   return (
-    <>
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group transform hover:-translate-y-1">
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group transform hover:-translate-y-1">
       <div className="relative">
         {/* Loading placeholder */}
         {!imageLoaded && !imageError && (
@@ -97,48 +80,14 @@ export default function ProductCard({ product, enableQuickActions = false }: Pro
             <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Add to Wishlist">
               <Heart className="w-3.5 h-3.5 theme-color" />
             </button>
-            <button 
-              onClick={handleQuickView}
-              className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
-              title="Quick View"
-            >
+            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Quick View">
               <Eye className="w-3.5 h-3.5 theme-color" />
             </button>
             <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Compare">
               <Scale className="w-3.5 h-3.5 theme-color" />
             </button>
-            {enableQuickActions && (
-              <button 
-                onClick={handleQuickAddToCart}
-                className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
-                title="Quick Add to Cart"
-              >
-                <Plus className="w-3.5 h-3.5 theme-color" />
-              </button>
-            )}
           </div>
         </div>
-
-        {/* Quick Add Success Notification */}
-        {showQuickAdd && (
-          <div className="absolute top-2 left-2 right-2 bg-green-500 text-white text-xs px-2 py-1 rounded shadow-md z-20 animate-bounce">
-            Added to Cart!
-          </div>
-        )}
-
-        {/* Quick Add to Cart Button (Bottom Hover) */}
-        {enableQuickActions && (
-          <div className="absolute bottom-0 left-0 right-0 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-            <button
-              onClick={handleQuickAddToCart}
-              className="w-full py-2 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 hover:opacity-90"
-              style={{ backgroundColor: 'var(--primary-color)' }}
-            >
-              <ShoppingCart className="w-4 h-4" />
-              Quick Add
-            </button>
-          </div>
-        )}
       </div>
       <div className="p-3">
         <h3 className="font-semibold text-sm mb-1.5 text-gray-900 dark:text-white line-clamp-2 leading-tight">
@@ -161,13 +110,5 @@ export default function ProductCard({ product, enableQuickActions = false }: Pro
         </button>
       </div>
     </div>
-
-    {/* Quick View Modal */}
-    <QuickViewModal 
-      product={product}
-      isOpen={isQuickViewOpen}
-      onClose={() => setIsQuickViewOpen(false)}
-    />
-  </>
   );
 }
