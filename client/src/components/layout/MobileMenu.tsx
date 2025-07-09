@@ -174,10 +174,6 @@ export default function MobileMenu() {
                     </span>
                   )}
                 </div>
-                <div className="relative flex items-center">
-                  <ShoppingCart className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
-                  <span className="ml-1.5 text-sm font-semibold text-gray-900 dark:text-white">${cartTotal}</span>
-                </div>
                 <button
                   onClick={closeMenu}
                   className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"

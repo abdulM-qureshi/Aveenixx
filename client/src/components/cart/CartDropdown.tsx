@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, Trash2, Plus, Minus, Bell } from 'lucide-react';
+import { X, Trash2, Plus, Minus, Bell, ShoppingCart } from 'lucide-react';
 
 interface CartItem {
   id: string;
@@ -155,6 +155,10 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
               <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
                 3
               </span>
+            </div>
+            <div className="relative flex items-center">
+              <ShoppingCart className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
+              <span className="ml-1.5 text-sm font-semibold text-gray-900 dark:text-white">$500.00</span>
             </div>
             <button 
               onClick={onClose}
