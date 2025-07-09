@@ -157,14 +157,14 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
           </button>
         </div>
 
-        {/* Free Shipping Banner */}
+        {/* Enhanced Free Shipping Banner */}
         {cartItems.length > 0 && total < 50 && (
-          <div className="mx-3 mt-3 p-3 bg-gradient-to-r from-green-500 to-blue-500 rounded-lg text-white text-sm">
+          <div className="mx-3 mt-3 p-3 bg-gradient-to-r from-green-500 via-emerald-500 to-blue-500 rounded-lg text-white text-sm shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 cursor-pointer">
             <div className="flex items-center justify-between">
-              <span>Add ${(50 - total).toFixed(2)} more for FREE shipping!</span>
-              <div className="w-16 bg-white/20 rounded-full h-2">
+              <span className="font-medium">Add ${(50 - total).toFixed(2)} more for FREE shipping!</span>
+              <div className="w-16 bg-white/20 rounded-full h-2 overflow-hidden">
                 <div 
-                  className="bg-white h-2 rounded-full transition-all duration-300"
+                  className="bg-white h-2 rounded-full transition-all duration-500 shadow-sm"
                   style={{ width: `${Math.min((total / 50) * 100, 100)}%` }}
                 />
               </div>
@@ -179,56 +179,68 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
               <p className="text-gray-500 dark:text-gray-400">Your cart is empty</p>
             </div>
           ) : (
-            cartItems.map((item) => (
-              <div key={item.id} className="bg-gray-50 dark:bg-gray-700 rounded-lg p-2.5">
+            cartItems.map((item, index) => (
+              <div 
+                key={item.id} 
+                className="bg-gray-50 dark:bg-gray-700 rounded-lg p-2.5 transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-600 hover:shadow-md group border border-transparent hover:border-gray-200 dark:hover:border-gray-600"
+                style={{ animationDelay: `${index * 50}ms` }}
+              >
                 <div className="flex items-start space-x-3">
-                  <img 
-                    src={item.image} 
-                    alt={item.name}
-                    className="w-12 h-12 object-cover rounded-md bg-gray-200 dark:bg-gray-600 flex-shrink-0"
-                  />
+                  <div className="relative">
+                    <img 
+                      src={item.image} 
+                      alt={item.name}
+                      className="w-12 h-12 object-cover rounded-md bg-gray-200 dark:bg-gray-600 flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
+                    />
+                    {/* Subtle overlay on hover */}
+                    <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-5 rounded-md transition-all duration-300" />
+                  </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-1 line-clamp-2">
+                    <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-1 line-clamp-2 group-hover:text-gray-700 dark:group-hover:text-gray-200 transition-colors">
                       {item.name}
                     </h3>
                     <div className="flex items-center justify-between mb-2">
-                      <p className="text-sm font-semibold theme-color">
+                      <p className="text-sm font-semibold theme-color transition-all duration-300 group-hover:scale-105">
                         ${item.price.toFixed(2)}
                       </p>
-                      <span className="text-xs text-gray-500 dark:text-gray-400">
+                      <span className="text-xs text-gray-500 dark:text-gray-400 font-medium group-hover:text-gray-700 dark:group-hover:text-gray-300 transition-colors">
                         ${(item.price * item.quantity).toFixed(2)}
                       </span>
                     </div>
                     
-                    {/* Quantity Controls */}
+                    {/* Enhanced Quantity Controls */}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-2">
                         <button
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                          className="p-1 rounded-full bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
+                          className="p-1 rounded-full bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 transition-all duration-200 hover:scale-110 active:scale-95"
+                          disabled={item.quantity <= 1}
                         >
-                          <Minus className="w-3 h-3" />
+                          <Minus className="w-3 h-3 transition-colors" />
                         </button>
-                        <span className="text-sm font-medium min-w-[2rem] text-center bg-white dark:bg-gray-800 px-2 py-1 rounded">
+                        <span className="text-sm font-medium min-w-[2rem] text-center bg-white dark:bg-gray-800 px-2 py-1 rounded border border-gray-200 dark:border-gray-600 group-hover:border-gray-300 dark:group-hover:border-gray-500 transition-all duration-300">
                           {item.quantity}
                         </span>
                         <button
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                          className="p-1 rounded-full bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
+                          className="p-1 rounded-full bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 transition-all duration-200 hover:scale-110 active:scale-95"
                         >
-                          <Plus className="w-3 h-3" />
+                          <Plus className="w-3 h-3 transition-colors" />
                         </button>
                       </div>
                       <button
                         onClick={() => removeItem(item.id)}
-                        className="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded transition-colors"
+                        className="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded transition-all duration-200 hover:scale-110 active:scale-95 opacity-70 group-hover:opacity-100"
                         title="Remove item"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-4 h-4 transition-transform duration-200 hover:rotate-12" />
                       </button>
                     </div>
                   </div>
                 </div>
+                
+                {/* Subtle divider line */}
+                <div className="h-px bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
             ))
           )}
@@ -259,10 +271,10 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
               </div>
             </div>
 
-            {/* Action Buttons */}
+            {/* Enhanced Action Buttons */}
             <div className="space-y-2">
               <button 
-                className="w-full py-3 text-white rounded-lg font-semibold transition-all text-sm hover-color-bg shadow-lg"
+                className="w-full py-3 text-white rounded-lg font-semibold transition-all text-sm hover-color-bg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-lg"
                 style={{ backgroundColor: 'var(--primary-color)' }}
               >
                 Proceed to Checkout
@@ -270,13 +282,13 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
               <div className="flex space-x-2">
                 <button 
                   onClick={onClose}
-                  className="flex-1 py-2 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors border border-gray-300 dark:border-gray-600 rounded-lg"
+                  className="flex-1 py-2 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all duration-200 border border-gray-300 dark:border-gray-600 rounded-lg hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700 transform hover:scale-105 active:scale-95"
                 >
                   View Cart
                 </button>
                 <button 
                   onClick={onClose}
-                  className="flex-1 py-2 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors border border-gray-300 dark:border-gray-600 rounded-lg"
+                  className="flex-1 py-2 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all duration-200 border border-gray-300 dark:border-gray-600 rounded-lg hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700 transform hover:scale-105 active:scale-95"
                 >
                   Continue Shopping
                 </button>
