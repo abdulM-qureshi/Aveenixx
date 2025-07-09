@@ -1,0 +1,220 @@
+import { useState, useEffect } from "react";
+import HeaderUtility from "@/components/layout/HeaderUtility";
+import StickyHeader from "@/components/home/StickyHeader";
+import MobileMenu from "@/components/layout/MobileMenu";
+import Footer from "@/components/layout/Footer";
+import SidebarCategories from "@/components/home/SidebarCategories";
+import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
+import AdvertisingTiles from "@/components/home/AdvertisingTiles";
+import TrustBadges from "@/components/home/TrustBadges";
+import { useIsMobile } from "@/hooks/use-mobile";
+
+export default function TestMainMobile() {
+  const isMobile = useIsMobile();
+  const [documentInfo, setDocumentInfo] = useState({
+    viewportWidth: 0,
+    viewportHeight: 0,
+    bodyScrollHeight: 0,
+    documentHeight: 0,
+    hasViewportMeta: false,
+    userAgent: ""
+  });
+
+  useEffect(() => {
+    // Check viewport meta tag
+    const viewportMeta = document.querySelector('meta[name="viewport"]');
+    
+    const updateDocumentInfo = () => {
+      setDocumentInfo({
+        viewportWidth: window.innerWidth,
+        viewportHeight: window.innerHeight,
+        bodyScrollHeight: document.body.scrollHeight,
+        documentHeight: document.documentElement.scrollHeight,
+        hasViewportMeta: !!viewportMeta,
+        userAgent: navigator.userAgent
+      });
+    };
+
+    updateDocumentInfo();
+    
+    // Update on resize (Samsung devices change viewport height frequently)
+    const handleResize = () => {
+      updateDocumentInfo();
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  return (
+    <div className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300">
+      {/* Diagnostic Information */}
+      <div className="fixed top-0 right-0 z-[60] bg-red-500 text-white text-xs p-2 opacity-90 max-w-xs">
+        <div className="space-y-1">
+          <div>Viewport: {documentInfo.viewportWidth}x{documentInfo.viewportHeight}</div>
+          <div>Body Height: {documentInfo.bodyScrollHeight}px</div>
+          <div>Doc Height: {documentInfo.documentHeight}px</div>
+          <div>Viewport Meta: {documentInfo.hasViewportMeta ? '✓' : '✗'}</div>
+          <div>Mobile: {isMobile ? '✓' : '✗'}</div>
+          <div>Samsung: {documentInfo.userAgent.includes('Samsung') ? '✓' : '✗'}</div>
+        </div>
+      </div>
+
+      {/* Test different header configurations */}
+      <div className="space-y-4 p-4 bg-yellow-100 dark:bg-yellow-900">
+        <h1 className="text-2xl font-bold">Main Mobile Page Test</h1>
+        <p className="text-sm">Testing overflow issues on Samsung S23 and mobile menu interactions</p>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div className="space-y-2">
+            <h3 className="font-semibold">Configuration Tests:</h3>
+            <div className="space-y-1">
+              <div>• Sticky header with z-50</div>
+              <div>• Mobile menu with z-50</div>
+              <div>• Body overflow control</div>
+              <div>• Global transitions</div>
+              <div>• Touch event handling</div>
+            </div>
+          </div>
+          
+          <div className="space-y-2">
+            <h3 className="font-semibold">Expected Issues:</h3>
+            <div className="space-y-1">
+              <div>• Content moving when menu opens</div>
+              <div>• Background scrolling</div>
+              <div>• Z-index conflicts</div>
+              <div>• Viewport height changes</div>
+              <div>• Touch interference</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Test Case 1: Original Structure */}
+      <div className="border-2 border-blue-500 m-4 p-4">
+        <h2 className="text-lg font-bold mb-4 text-blue-600">Test Case 1: Original Structure (Current Issue)</h2>
+        
+        {/* Original sticky header setup */}
+        <div className="sticky top-0 z-50 bg-white dark:bg-gray-900 border-b-2 border-red-500">
+          <HeaderUtility />
+          <StickyHeader />
+        </div>
+        
+        {/* Main content that might cause overflow */}
+        <div className="mx-auto px-4 py-6 md:py-8" style={{ maxWidth: '1500px' }}>
+          <div className="flex gap-6 lg:gap-8">
+            {!isMobile && <SidebarCategories />}
+            <div className="flex-1 space-y-8">
+              <HeroBannerCarousel />
+              <AdvertisingTiles />
+              <TrustBadges />
+              
+              {/* Test content that might overflow */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-semibold">Test Content Sections</h3>
+                
+                {/* Long content to test scrolling */}
+                <div className="space-y-4">
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <div key={i} className="border border-gray-300 p-4 rounded">
+                      <h4 className="font-semibold">Content Block {i + 1}</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        This is test content to simulate the real page structure and identify overflow issues.
+                        The content needs to be long enough to trigger scrolling and potential conflicts with the mobile menu.
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Test Case 2: Fixed Structure */}
+      <div className="border-2 border-green-500 m-4 p-4">
+        <h2 className="text-lg font-bold mb-4 text-green-600">Test Case 2: Fixed Structure (Proposed Solution)</h2>
+        
+        {/* Fixed header with different z-index */}
+        <div className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b-2 border-green-500">
+          <div className="bg-gray-100 dark:bg-gray-800 p-2">
+            <p className="text-xs text-center">Fixed Header (z-40) - Should not conflict with mobile menu (z-50)</p>
+          </div>
+          <HeaderUtility />
+          <StickyHeader />
+        </div>
+        
+        {/* Controlled content area */}
+        <div className="relative overflow-hidden">
+          <div className="mx-auto px-4 py-6 md:py-8" style={{ maxWidth: '1500px' }}>
+            <div className="flex gap-6 lg:gap-8">
+              {!isMobile && <SidebarCategories />}
+              <div className="flex-1 space-y-8">
+                <div className="bg-green-100 dark:bg-green-900 p-4 rounded">
+                  <h3 className="text-lg font-semibold">Fixed Content Area</h3>
+                  <p className="text-sm">
+                    This section has controlled overflow and should not interfere with mobile menu positioning.
+                  </p>
+                </div>
+                
+                {/* Controlled test content */}
+                <div className="space-y-4">
+                  {Array.from({ length: 3 }, (_, i) => (
+                    <div key={i} className="border border-gray-300 p-4 rounded">
+                      <h4 className="font-semibold">Fixed Content Block {i + 1}</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        This content is in a controlled container that should not cause mobile menu issues.
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Test Case 3: Mobile-Only Structure */}
+      {isMobile && (
+        <div className="border-2 border-purple-500 m-4 p-4">
+          <h2 className="text-lg font-bold mb-4 text-purple-600">Test Case 3: Mobile-Only Structure</h2>
+          
+          {/* Mobile-optimized header */}
+          <div className="relative">
+            <div className="bg-purple-100 dark:bg-purple-900 p-2">
+              <p className="text-xs text-center">Mobile-Only Layout - Optimized for touch devices</p>
+            </div>
+            
+            {/* Simplified mobile content */}
+            <div className="p-4 space-y-4">
+              <HeroBannerCarousel />
+              <AdvertisingTiles />
+              
+              <div className="bg-purple-50 dark:bg-purple-900 p-4 rounded">
+                <h3 className="font-semibold">Mobile-Optimized Content</h3>
+                <p className="text-sm">
+                  This section is specifically designed for mobile devices and should work better with the mobile menu.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Instructions for testing */}
+      <div className="bg-gray-100 dark:bg-gray-800 p-4 m-4 rounded">
+        <h3 className="font-bold mb-2">Testing Instructions:</h3>
+        <div className="text-sm space-y-1">
+          <div>1. Open mobile menu (hamburger icon) and observe if content moves</div>
+          <div>2. Try scrolling while menu is open</div>
+          <div>3. Check if all menu sections are accessible</div>
+          <div>4. Test on different screen orientations</div>
+          <div>5. Verify diagnostic info in top-right corner</div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <Footer />
+    </div>
+  );
+}
