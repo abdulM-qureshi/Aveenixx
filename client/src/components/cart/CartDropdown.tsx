@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Trash2, Plus, Minus, ShoppingCart } from 'lucide-react';
 
 interface CartItem {
@@ -103,6 +103,19 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
     }
   ]);
 
+  // Add body scroll lock effects
+  useEffect(() => {
+    if (isOpen) {
+      document.body.classList.add('menu-open');
+    } else {
+      document.body.classList.remove('menu-open');
+    }
+    
+    return () => {
+      document.body.classList.remove('menu-open');
+    };
+  }, [isOpen]);
+
   const removeItem = (id: string) => {
     setCartItems(prev => prev.filter(item => item.id !== id));
   };
@@ -127,12 +140,14 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
     <>
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black bg-opacity-50 z-[80]"
+        className="fixed inset-0 bg-black bg-opacity-60 z-[110]"
         onClick={onClose}
+        style={{ touchAction: 'none' }}
       />
       
       {/* Cart Dropdown */}
-      <div className="fixed top-0 right-0 h-full w-full max-w-md sm:w-80 bg-white dark:bg-gray-800 shadow-2xl z-[90] transform transition-transform duration-300 ease-out translate-x-0 flex flex-col">
+      <div className="fixed top-0 right-0 h-full w-full max-w-md sm:w-80 bg-white dark:bg-gray-800 shadow-2xl z-[120] transform transition-transform duration-300 ease-out translate-x-0 flex flex-col"
+        style={{ touchAction: 'pan-y' }}>
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
           <div className="flex items-center">

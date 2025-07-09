@@ -41,11 +41,13 @@ export default function MobileMenu() {
 
   const openMenu = () => {
     setIsOpen(true);
+    document.body.classList.add('menu-open');
     setTimeout(() => setIsAnimating(true), 10);
   };
 
   const closeMenu = () => {
     setIsAnimating(false);
+    document.body.classList.remove('menu-open');
     setTimeout(() => setIsOpen(false), 300);
   };
 
@@ -147,15 +149,17 @@ export default function MobileMenu() {
 
       {/* Mobile Menu Overlay */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-[100] lg:hidden">
           {/* Backdrop */}
           <div 
-            className={`fixed inset-0 bg-black bg-opacity-50 z-40 transition-opacity duration-300 ${isAnimating ? 'opacity-100' : 'opacity-0'}`}
+            className={`fixed inset-0 bg-black bg-opacity-60 z-[90] transition-opacity duration-300 ${isAnimating ? 'opacity-100' : 'opacity-0'}`}
             onClick={closeMenu}
+            style={{ touchAction: 'none' }}
           />
           
           {/* Menu Panel */}
-          <div className={`fixed left-0 top-0 h-full w-full bg-white dark:bg-gray-800 shadow-xl flex flex-col z-50 transform transition-transform duration-300 ease-out ${isAnimating ? 'translate-x-0' : '-translate-x-full'}`}>
+          <div className={`fixed left-0 top-0 h-full w-full bg-white dark:bg-gray-800 shadow-xl flex flex-col z-[100] transform transition-transform duration-300 ease-out ${isAnimating ? 'translate-x-0' : '-translate-x-full'}`}
+            style={{ touchAction: 'pan-y' }}>
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
               <div className="flex items-center">
