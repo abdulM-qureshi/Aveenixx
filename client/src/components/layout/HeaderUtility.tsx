@@ -96,35 +96,18 @@ export default function HeaderUtility() {
       }
     };
 
-    const autoDetectPreferences = async () => {
-      try {
-        // Get user's location from IP
-        const response = await fetch('https://ipapi.co/json/');
-        const locationData = await response.json();
-        
-        // Find matching country
-        const userCountry = countries.find(c => c.code === locationData.country_code) || countries[0];
-        
-        // Detect browser language
-        const browserLang = navigator.language.split('-')[0];
-        const userLanguage = languages.find(l => l.code === browserLang) || languages[0];
-        
-        // Map country to common currency
-        const currencyMap: { [key: string]: string } = {
-          'US': 'USD', 'CA': 'CAD', 'GB': 'GBP', 'DE': 'EUR', 'FR': 'EUR',
-          'AU': 'AUD', 'JP': 'JPY', 'KR': 'KRW', 'IN': 'INR', 'BR': 'BRL',
-          'MX': 'MXN', 'IT': 'EUR', 'ES': 'EUR', 'NL': 'EUR', 'SE': 'SEK'
-        };
-        
-        const currencyCode = currencyMap[userCountry.code] || 'USD';
-        const userCurrency = currencies.find(c => c.code === currencyCode) || currencies[0];
-        
-        setSelectedCountry(userCountry);
-        setSelectedLanguage(userLanguage);
-        setSelectedCurrency(userCurrency);
-      } catch (error) {
-        console.error('Error auto-detecting preferences:', error);
-      }
+    const autoDetectPreferences = () => {
+      // Detect browser language
+      const browserLang = navigator.language.split('-')[0];
+      const userLanguage = languages.find(l => l.code === browserLang) || languages[0];
+      
+      // Default to US country and USD currency for simplicity
+      const defaultCountry = countries[0]; // US
+      const defaultCurrency = currencies[0]; // USD
+      
+      setSelectedCountry(defaultCountry);
+      setSelectedLanguage(userLanguage);
+      setSelectedCurrency(defaultCurrency);
     };
 
     loadUserPreferences();
