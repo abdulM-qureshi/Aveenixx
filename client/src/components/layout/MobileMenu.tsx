@@ -186,7 +186,8 @@ export default function MobileMenu() {
             </div>
 
             {/* Menu Content */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4" style={{ maxHeight: 'calc(100vh - 140px)' }}>
+            <div className="flex-1 overflow-y-auto">
+              <div className="p-4 space-y-4 pb-6">
               {/* Search Bar */}
               <div className="relative" ref={searchRef}>
                 <form onSubmit={handleSearchSubmit} className="flex rounded-full p-1" style={{ backgroundColor: 'var(--primary-color)' }}>
@@ -748,6 +749,7 @@ export default function MobileMenu() {
               </div>
 
             </div>
+          </div>
 
             {/* Footer Section - Fixed at bottom */}
             <div className="flex-shrink-0 p-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-900">

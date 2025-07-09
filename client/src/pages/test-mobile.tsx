@@ -63,9 +63,9 @@ export default function TestMobile() {
       </div>
 
       {/* Mobile Menu Test Container */}
-      <div className="max-w-md mx-auto bg-white dark:bg-gray-800 shadow-xl h-screen overflow-hidden">
-        {/* Mobile Menu Header */}
-        <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 bg-gray-100 dark:bg-gray-800">
+      <div className="max-w-md mx-auto bg-white dark:bg-gray-800 shadow-xl h-screen flex flex-col">
+        {/* Mobile Menu Header - Fixed */}
+        <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex-shrink-0">
           <div className="flex items-center">
             <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 font-bold text-xl">A</span>
             <div className="flex flex-col">
@@ -86,9 +86,9 @@ export default function TestMobile() {
           </div>
         </div>
 
-        {/* Scrollable Content Area */}
-        <div className="h-full overflow-y-auto pb-20">
-          <div className="p-4 space-y-4">
+        {/* Scrollable Content Area - Properly constrained */}
+        <div className="flex-1 overflow-y-auto">
+          <div className="p-4 space-y-4 pb-6">
             {/* Search Bar */}
             <div className="relative">
               <form className="flex rounded-full p-1" style={{ backgroundColor: 'var(--primary-color)' }}>
