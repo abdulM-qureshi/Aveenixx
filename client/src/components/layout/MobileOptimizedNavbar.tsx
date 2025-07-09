@@ -16,7 +16,7 @@ export default function MobileOptimizedNavbar() {
 
   return (
     <>
-      <div className="sticky top-0 z-50 bg-red-100 dark:bg-red-800 px-4 py-4 shadow-md border-4 border-red-500">
+      <div className="sticky top-0 z-50 bg-gray-100 dark:bg-gray-800 px-4 py-4 shadow-md">
         <div className="mx-auto flex justify-between items-center max-w-full">
           <div className="flex items-center">
             <MobileMenu />
