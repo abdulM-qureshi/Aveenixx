@@ -47,11 +47,8 @@ export default function EnhancedHome() {
       )}
       
       <div className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
-        {/* Main Content */}
-        <div className="mx-auto px-4 py-6 md:py-8 max-w-full md:max-w-7xl">
-          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
-            <SidebarCategories />
-            <div className="flex-1 space-y-8 w-full lg:w-auto">
+        {/* Main Content - Add padding top for fixed header */}
+        <div className={`mx-auto px-4 py-6 md:py-8 max-w-full md:max-w-7xl ${isActualMobile ? 'pt-[140px]' : ''}`}>
           <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
             <SidebarCategories />
             <div className="flex-1 space-y-8 w-full lg:w-auto">
