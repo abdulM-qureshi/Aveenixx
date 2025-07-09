@@ -27,15 +27,15 @@ export default function StickyHeader() {
   }, []);
 
   return (
-    <div className={`transition-all duration-300 ${isSticky ? 'fixed top-0 left-0 right-0 z-40 shadow-lg' : 'relative'}`}>
+    <>
       {isMobile ? (
         <MobileOptimizedNavbar />
       ) : (
-        <>
+        <div className={`transition-all duration-300 ${isSticky ? 'fixed top-0 left-0 right-0 z-40 shadow-lg' : 'relative'}`}>
           <MainNavbar />
           <SubNavbar />
-        </>
+        </div>
       )}
-    </div>
+    </>
   );
 }
