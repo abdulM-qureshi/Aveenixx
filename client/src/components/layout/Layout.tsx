@@ -16,7 +16,7 @@ export default function Layout({
   showSubNavbar = true, 
   className = "" 
 }: LayoutProps) {
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(true); // Force mobile to test
 
   useEffect(() => {
     const checkMobile = () => {
