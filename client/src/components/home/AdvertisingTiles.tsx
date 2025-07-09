@@ -40,7 +40,8 @@ export default function AdvertisingTiles() {
       discount: "UP TO 60% OFF!",
       buttonText: "SHOP NOW →",
       icon: <Tablet className="w-6 h-6 text-white/80 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />,
-      stockLeft: Math.floor(Math.random() * 10) + 1
+      stockLeft: Math.floor(Math.random() * 10) + 1,
+      bgColor: "bg-gradient-to-br from-purple-500 to-purple-600"
     },
     {
       title: "HOT SALE!",
@@ -48,7 +49,8 @@ export default function AdvertisingTiles() {
       discount: "UP TO 55% OFF!",
       buttonText: "SHOP NOW →",
       icon: <Monitor className="w-6 h-6 text-white/80 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />,
-      stockLeft: Math.floor(Math.random() * 10) + 1
+      stockLeft: Math.floor(Math.random() * 10) + 1,
+      bgColor: "bg-gradient-to-br from-gray-600 to-gray-700"
     },
     {
       title: "FLASH SALE!",
@@ -56,7 +58,8 @@ export default function AdvertisingTiles() {
       discount: "UP TO 75% OFF!",
       buttonText: "SHOP NOW →",
       icon: <Headphones className="w-6 h-6 text-white/80 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />,
-      stockLeft: Math.floor(Math.random() * 10) + 1
+      stockLeft: Math.floor(Math.random() * 10) + 1,
+      bgColor: "bg-gradient-to-br from-orange-500 to-orange-600"
     },
     {
       title: "MEGA SALE!",
@@ -64,7 +67,8 @@ export default function AdvertisingTiles() {
       discount: "UP TO 70% OFF!",
       buttonText: "SHOP NOW →",
       icon: <Smartphone className="w-6 h-6 text-white/80 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />,
-      stockLeft: Math.floor(Math.random() * 10) + 1
+      stockLeft: Math.floor(Math.random() * 10) + 1,
+      bgColor: "bg-gradient-to-br from-green-500 to-green-600"
     }
   ];
 
@@ -73,10 +77,7 @@ export default function AdvertisingTiles() {
       {tiles.map((tile, index) => (
         <div
           key={index}
-          className="group bg-white dark:bg-gray-800 rounded-lg p-3 relative overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 cursor-pointer h-28"
-          style={{
-            background: `linear-gradient(135deg, var(--primary-color), color-mix(in srgb, var(--primary-color) 80%, black 20%))`
-          }}
+          className={`group ${tile.bgColor} rounded-lg p-3 relative overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 cursor-pointer h-28 text-white`}
         >
           {/* Limited Time Badge */}
           <div className="absolute top-1 right-1 bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full animate-pulse">
