@@ -70,7 +70,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Get weather data from Open-Meteo API (free, no API key required)
       const weatherResponse = await fetch(
-        `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&temperature_unit=fahrenheit&timezone=auto`
+        `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&temperature_unit=celsius&timezone=auto`
       );
       
       if (!weatherResponse.ok) {
