@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { ShoppingCart, Scale, Search, Bell, User, Clock, TrendingUp, X } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
@@ -13,7 +13,10 @@ export default function MainNavbar() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [selectedSuggestionIndex, setSelectedSuggestionIndex] = useState(-1);
   const searchRef = useRef<HTMLDivElement>(null);
+  const debounceTimer = useRef<NodeJS.Timeout>();
   const { user, isLoggedIn } = useAuth();
 
   // Trending searches data
@@ -48,6 +51,58 @@ export default function MainNavbar() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  // Debounce function
+  const debouncedSearch = useCallback((query: string) => {
+    if (debounceTimer.current) {
+      clearTimeout(debounceTimer.current);
+    }
+    
+    debounceTimer.current = setTimeout(() => {
+      setDebouncedQuery(query);
+    }, 300);
+  }, []);
+
+  // Handle search input change with debouncing
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setSearchQuery(value);
+    setSelectedSuggestionIndex(-1); // Reset selection when typing
+    debouncedSearch(value);
+  };
+
+  // Handle keyboard navigation
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!isSearchFocused) return;
+    
+    const filteredTrending = trendingSearches.filter(item => 
+      item.toLowerCase().includes(debouncedQuery.toLowerCase())
+    );
+    const filteredRecent = recentSearches.filter(item => 
+      item.toLowerCase().includes(debouncedQuery.toLowerCase())
+    );
+    const allSuggestions = [...filteredRecent, ...filteredTrending];
+    
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSelectedSuggestionIndex(prev => 
+        prev < allSuggestions.length - 1 ? prev + 1 : 0
+      );
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSelectedSuggestionIndex(prev => 
+        prev > 0 ? prev - 1 : allSuggestions.length - 1
+      );
+    } else if (e.key === 'Enter') {
+      if (selectedSuggestionIndex >= 0 && allSuggestions[selectedSuggestionIndex]) {
+        e.preventDefault();
+        handleSearch(allSuggestions[selectedSuggestionIndex]);
+      }
+    } else if (e.key === 'Escape') {
+      setIsSearchFocused(false);
+      setSelectedSuggestionIndex(-1);
+    }
+  };
+
   const handleSearch = (query: string) => {
     if (query.trim()) {
       // Add to recent searches
@@ -78,7 +133,7 @@ export default function MainNavbar() {
   };
 
   const filteredTrending = trendingSearches.filter(item => 
-    item.toLowerCase().includes(searchQuery.toLowerCase())
+    item.toLowerCase().includes(debouncedQuery.toLowerCase())
   );
 
   const filteredRecent = recentSearches.filter(item => 
@@ -105,7 +160,8 @@ export default function MainNavbar() {
                 type="text"
                 placeholder="Search for Products"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={handleSearchChange}
+                onKeyDown={handleKeyDown}
                 onFocus={() => setIsSearchFocused(true)}
                 className="flex-1 px-4 py-3 bg-white dark:bg-gray-700 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none"
               />
@@ -138,7 +194,9 @@ export default function MainNavbar() {
                         <button
                           key={index}
                           onClick={() => selectSuggestion(search)}
-                          className="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
+                          className={`w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors ${
+                            selectedSuggestionIndex === index ? 'bg-gray-100 dark:bg-gray-700' : ''
+                          }`}
                         >
                           {search}
                         </button>
@@ -158,7 +216,9 @@ export default function MainNavbar() {
                       <button
                         key={index}
                         onClick={() => selectSuggestion(search)}
-                        className="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
+                        className={`w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors ${
+                          selectedSuggestionIndex === (filteredRecent.length + index) ? 'bg-gray-100 dark:bg-gray-700' : ''
+                        }`}
                       >
                         {search}
                       </button>

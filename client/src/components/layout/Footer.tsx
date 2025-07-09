@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
-import { ChevronDown, ChevronUp, FileText, Shield, Lock, Store, Map, ScrollText } from 'lucide-react';
+import { ChevronDown, ChevronUp, FileText, Shield, Lock, Store, Map, ScrollText, CheckCircle, Loader2 } from 'lucide-react';
 import { useTheme } from '@/components/providers/ThemeProvider';
 
 export default function Footer() {
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [emailError, setEmailError] = useState('');
   const { colorTheme } = useTheme();
 
   // Force CSS variable refresh when theme changes
@@ -21,6 +24,50 @@ export default function Footer() {
       ...prev,
       [section]: !prev[section]
     }));
+  };
+
+  // Email validation
+  const validateEmail = (email: string) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  // Handle newsletter signup
+  const handleNewsletterSignup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Reset states
+    setEmailError('');
+    
+    // Validate email
+    if (!newsletterEmail.trim()) {
+      setEmailError('Please enter your email address');
+      return;
+    }
+    
+    if (!validateEmail(newsletterEmail)) {
+      setEmailError('Please enter a valid email address');
+      return;
+    }
+    
+    setNewsletterStatus('loading');
+    
+    try {
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      // Success
+      setNewsletterStatus('success');
+      setNewsletterEmail('');
+      
+      // Reset success state after 3 seconds
+      setTimeout(() => {
+        setNewsletterStatus('idle');
+      }, 3000);
+    } catch (error) {
+      setNewsletterStatus('error');
+      setEmailError('Failed to subscribe. Please try again.');
+    }
   };
   return (
     <footer className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white">
@@ -44,16 +91,44 @@ export default function Footer() {
               </div>
               <div className="text-sm text-gray-900 dark:text-white">for first shopping</div>
             </div>
-            <div className="flex rounded-full bg-white dark:bg-gray-700 shadow-lg overflow-hidden">
-              <input
-                type="email"
-                placeholder="Enter your email address"
-                className="flex-1 px-4 py-2 text-sm bg-transparent border-none focus:outline-none focus:ring-0 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
-              />
-              <button className="bg-black text-white px-5 py-2.5 text-sm rounded-full hover:text-[var(--hover-color)] transition-colors font-semibold whitespace-nowrap ">
-                Get My $20 Coupon
-              </button>
-            </div>
+            <form onSubmit={handleNewsletterSignup} className="space-y-2">
+              <div className="flex rounded-full bg-white dark:bg-gray-700 shadow-lg overflow-hidden">
+                <input
+                  type="email"
+                  value={newsletterEmail}
+                  onChange={(e) => setNewsletterEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  className="flex-1 px-4 py-2 text-sm bg-transparent border-none focus:outline-none focus:ring-0 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
+                  disabled={newsletterStatus === 'loading'}
+                />
+                <button 
+                  type="submit"
+                  disabled={newsletterStatus === 'loading'}
+                  className={`px-5 py-2.5 text-sm rounded-full font-semibold whitespace-nowrap transition-all duration-200 flex items-center ${
+                    newsletterStatus === 'success' 
+                      ? 'bg-green-500 text-white' 
+                      : 'bg-black text-white hover:text-[var(--hover-color)]'
+                  }`}
+                >
+                  {newsletterStatus === 'loading' ? (
+                    <>
+                      <Loader2 className="w-3 h-3 mr-2 animate-spin" />
+                      Subscribing...
+                    </>
+                  ) : newsletterStatus === 'success' ? (
+                    <>
+                      <CheckCircle className="w-3 h-3 mr-2" />
+                      Success!
+                    </>
+                  ) : (
+                    'Get My $20 Coupon'
+                  )}
+                </button>
+              </div>
+              {emailError && (
+                <p className="text-red-500 text-xs text-center">{emailError}</p>
+              )}
+            </form>
           </div>
 
           {/* Desktop Layout */}
@@ -69,16 +144,44 @@ export default function Footer() {
               <span className="font-bold text-base text-gray-900 dark:text-white" style={{ textDecoration: 'underline', textDecorationColor: 'var(--primary-color)' }}>$20 coupon</span>
               <span className="text-base text-gray-900 dark:text-white">for first shopping</span>
             </div>
-            <div className="flex rounded-full bg-white dark:bg-gray-700 shadow-lg overflow-hidden">
-              <input
-                type="email"
-                placeholder="Enter your email address"
-                className="px-4 py-2 text-sm bg-transparent border-none focus:outline-none focus:ring-0 w-52 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
-              />
-              <button className="bg-black text-white px-5 py-2.5 text-sm rounded-full hover:text-[var(--hover-color)] transition-colors font-semibold whitespace-nowrap ">
-                Get My $20 Coupon
-              </button>
-            </div>
+            <form onSubmit={handleNewsletterSignup} className="flex flex-col">
+              <div className="flex rounded-full bg-white dark:bg-gray-700 shadow-lg overflow-hidden">
+                <input
+                  type="email"
+                  value={newsletterEmail}
+                  onChange={(e) => setNewsletterEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  className="px-4 py-2 text-sm bg-transparent border-none focus:outline-none focus:ring-0 w-52 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
+                  disabled={newsletterStatus === 'loading'}
+                />
+                <button 
+                  type="submit"
+                  disabled={newsletterStatus === 'loading'}
+                  className={`px-5 py-2.5 text-sm rounded-full font-semibold whitespace-nowrap transition-all duration-200 flex items-center ${
+                    newsletterStatus === 'success' 
+                      ? 'bg-green-500 text-white' 
+                      : 'bg-black text-white hover:text-[var(--hover-color)]'
+                  }`}
+                >
+                  {newsletterStatus === 'loading' ? (
+                    <>
+                      <Loader2 className="w-3 h-3 mr-2 animate-spin" />
+                      Subscribing...
+                    </>
+                  ) : newsletterStatus === 'success' ? (
+                    <>
+                      <CheckCircle className="w-3 h-3 mr-2" />
+                      Success!
+                    </>
+                  ) : (
+                    'Get My $20 Coupon'
+                  )}
+                </button>
+              </div>
+              {emailError && (
+                <p className="text-red-500 text-xs mt-1">{emailError}</p>
+              )}
+            </form>
           </div>
         </div>
       </div>

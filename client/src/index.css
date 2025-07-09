@@ -4,9 +4,15 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Dark mode transition animations */
+/* Dark mode and theme transition animations */
 * {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, 
+             fill 0.3s ease, stroke 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Smooth theme color transitions */
+:root {
+  --theme-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Prevent transition on page load */
@@ -93,6 +99,18 @@
 /* Utility class for direct theme color (not just on hover) */
 .theme-color {
   color: var(--hover-color) !important;
+  transition: var(--theme-transition);
+}
+
+/* Smooth theme color transitions for all elements */
+[style*="--primary-color"], 
+[style*="--hover-color"] {
+  transition: var(--theme-transition);
+}
+
+/* Enhanced smooth transitions for theme elements */
+.theme-transition {
+  transition: var(--theme-transition);
 }
 
 /* Enhanced button animations */
