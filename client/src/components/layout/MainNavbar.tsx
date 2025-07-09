@@ -223,10 +223,10 @@ export default function MainNavbar() {
             </button>
             <button 
               onClick={() => setIsCartOpen(true)}
-              className="transition-colors flex items-center hover-color-text text-sm font-medium"
+              className="transition-colors flex items-center hover-color-text text-sm font-medium ml-2"
             >
               <ShoppingCart className="w-4 h-4 mr-2" />
-              <span className="hidden md:block">Shopping Cart</span>
+              <span className="hidden md:block">Cart</span>
               <span className="ml-1 text-sm font-semibold">${cartTotal}</span>
             </button>
           </div>
