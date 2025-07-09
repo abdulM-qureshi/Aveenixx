@@ -165,22 +165,12 @@ export default function MobileMenu() {
                   <span className="text-xs text-gray-500 dark:text-gray-400 -mt-1 self-end">Express</span>
                 </div>
               </div>
-              <div className="flex items-center space-x-4">
-                <div className="relative">
-                  <Bell className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
-                  {notificationCount > 0 && (
-                    <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
-                      {notificationCount}
-                    </span>
-                  )}
-                </div>
-                <button
-                  onClick={closeMenu}
-                  className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
-                >
-                  <X className="w-6 h-6" />
-                </button>
-              </div>
+              <button
+                onClick={closeMenu}
+                className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+              >
+                <X className="w-6 h-6" />
+              </button>
             </div>
 
             {/* Menu Content */}
