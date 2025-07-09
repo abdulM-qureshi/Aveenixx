@@ -29,9 +29,7 @@ export default function StickyHeader() {
   return (
     <>
       {isMobile ? (
-        <div className="sticky top-0 z-50">
-          <MobileOptimizedNavbar />
-        </div>
+        <MobileOptimizedNavbar />
       ) : (
         <div className={`transition-all duration-300 ${isSticky ? 'fixed top-0 left-0 right-0 z-40 shadow-lg' : 'relative'}`}>
           <MainNavbar />
