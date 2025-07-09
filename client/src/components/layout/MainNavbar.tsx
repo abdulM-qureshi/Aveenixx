@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ShoppingCart, Scale, Search, Bell, User } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { ShoppingCart, Scale, Search, Bell, User, Clock, TrendingUp, X } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
 import LoginModal from "../auth/LoginModal";
@@ -10,7 +10,80 @@ export default function MainNavbar() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [notificationCount] = useState(3); // Example notification count
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  const searchRef = useRef<HTMLDivElement>(null);
   const { user, isLoggedIn } = useAuth();
+
+  // Trending searches data
+  const trendingSearches = [
+    "iPhone 15 Pro",
+    "Samsung Galaxy S24",
+    "MacBook Air M3",
+    "AirPods Pro 2",
+    "PlayStation 5",
+    "Nintendo Switch",
+    "iPad Pro",
+    "Apple Watch Series 9"
+  ];
+
+  // Load recent searches from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem('recentSearches');
+    if (saved) {
+      setRecentSearches(JSON.parse(saved));
+    }
+  }, []);
+
+  // Close search dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
+        setIsSearchFocused(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const handleSearch = (query: string) => {
+    if (query.trim()) {
+      // Add to recent searches
+      const updatedRecent = [query, ...recentSearches.filter(s => s !== query)].slice(0, 5);
+      setRecentSearches(updatedRecent);
+      localStorage.setItem('recentSearches', JSON.stringify(updatedRecent));
+      
+      // Perform search
+      console.log('Searching for:', query);
+      setSearchQuery(query);
+      setIsSearchFocused(false);
+    }
+  };
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    handleSearch(searchQuery);
+  };
+
+  const selectSuggestion = (suggestion: string) => {
+    setSearchQuery(suggestion);
+    handleSearch(suggestion);
+  };
+
+  const clearRecentSearches = () => {
+    setRecentSearches([]);
+    localStorage.removeItem('recentSearches');
+  };
+
+  const filteredTrending = trendingSearches.filter(item => 
+    item.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const filteredRecent = recentSearches.filter(item => 
+    item.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <>
@@ -26,17 +99,81 @@ export default function MainNavbar() {
               </div>
             </div>
           </div>
-          <div className="hidden md:flex flex-grow mx-4 max-w-2xl">
-            <div className="flex rounded-full p-1 w-full" style={{ backgroundColor: 'var(--primary-color)' }}>
+          <div className="hidden md:flex flex-grow mx-4 max-w-2xl relative" ref={searchRef}>
+            <form onSubmit={handleSearchSubmit} className="flex rounded-full p-1 w-full" style={{ backgroundColor: 'var(--primary-color)' }}>
               <input
                 type="text"
                 placeholder="Search for Products"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onFocus={() => setIsSearchFocused(true)}
                 className="flex-1 px-4 py-3 bg-white dark:bg-gray-700 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none"
               />
-              <button className="px-5 py-3 rounded-full transition-colors flex items-center justify-center hover:bg-white/20">
+              <button type="submit" className="px-5 py-3 rounded-full transition-colors flex items-center justify-center hover:bg-white/20">
                 <i className="fas fa-search text-white hover:text-white/80 text-sm transition-colors"></i>
               </button>
-            </div>
+            </form>
+            
+            {/* Search Dropdown */}
+            {isSearchFocused && (
+              <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg shadow-lg z-[100] max-h-96 overflow-y-auto">
+                {/* Recent Searches */}
+                {recentSearches.length > 0 && (
+                  <div className="p-3 border-b border-gray-200 dark:border-gray-600">
+                    <div className="flex items-center justify-between mb-2">
+                      <h3 className="text-sm font-medium text-gray-900 dark:text-white flex items-center">
+                        <Clock className="w-4 h-4 mr-2 text-gray-500" />
+                        Recent Searches
+                      </h3>
+                      <button
+                        onClick={clearRecentSearches}
+                        className="text-xs text-gray-500 hover:text-red-500 transition-colors flex items-center"
+                      >
+                        <X className="w-3 h-3 mr-1" />
+                        Clear
+                      </button>
+                    </div>
+                    <div className="space-y-1">
+                      {filteredRecent.map((search, index) => (
+                        <button
+                          key={index}
+                          onClick={() => selectSuggestion(search)}
+                          className="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
+                        >
+                          {search}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                
+                {/* Trending Searches */}
+                <div className="p-3">
+                  <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-2 flex items-center">
+                    <TrendingUp className="w-4 h-4 mr-2 text-gray-500" />
+                    Trending Searches
+                  </h3>
+                  <div className="space-y-1">
+                    {filteredTrending.map((search, index) => (
+                      <button
+                        key={index}
+                        onClick={() => selectSuggestion(search)}
+                        className="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
+                      >
+                        {search}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                
+                {/* No Results */}
+                {searchQuery && filteredTrending.length === 0 && filteredRecent.length === 0 && (
+                  <div className="p-4 text-center text-gray-500 dark:text-gray-400 text-sm">
+                    No suggestions found for "{searchQuery}"
+                  </div>
+                )}
+              </div>
+            )}
           </div>
           <div className="flex space-x-4 md:space-x-6 items-center text-gray-900 dark:text-white">
             <a href="#" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-medium">
