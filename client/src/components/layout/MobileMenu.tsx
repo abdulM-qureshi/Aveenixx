@@ -169,7 +169,7 @@ export default function MobileMenu() {
                   onClick={() => {}}
                   className="relative p-2 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors"
                 >
-                  <Bell className="w-5 h-5" />
+                  <Bell className="w-6 h-6" />
                   {notificationCount > 0 && (
                     <span className="absolute -top-1 right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
                       {notificationCount}
