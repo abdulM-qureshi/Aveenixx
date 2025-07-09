@@ -1,11 +1,15 @@
 import { Product } from "@shared/schema";
 import { Heart, Eye, Scale } from "lucide-react";
+import { useState } from "react";
 
 interface ProductCardProps {
   product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
+
   const renderStars = (rating: string) => {
     const ratingNum = parseFloat(rating);
     const fullStars = Math.floor(ratingNum);
@@ -27,10 +31,33 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group transform hover:-translate-y-1">
       <div className="relative">
+        {/* Loading placeholder */}
+        {!imageLoaded && !imageError && (
+          <div className="w-full h-48 bg-gray-200 dark:bg-gray-700 animate-pulse flex items-center justify-center">
+            <div className="w-16 h-16 bg-gray-300 dark:bg-gray-600 rounded-full animate-pulse"></div>
+          </div>
+        )}
+        
+        {/* Error placeholder */}
+        {imageError && (
+          <div className="w-full h-48 bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+            <div className="text-center text-gray-500 dark:text-gray-400">
+              <div className="w-16 h-16 bg-gray-200 dark:bg-gray-600 rounded-full mx-auto mb-2"></div>
+              <p className="text-xs">Image unavailable</p>
+            </div>
+          </div>
+        )}
+        
+        {/* Actual image */}
         <img 
           src={product.imageUrl} 
           alt={product.name} 
-          className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" 
+          loading="lazy"
+          onLoad={() => setImageLoaded(true)}
+          onError={() => setImageError(true)}
+          className={`w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500 ${
+            imageLoaded && !imageError ? 'opacity-100' : 'opacity-0'
+          }`}
         />
         {product.isOnSale && (
           <div className="absolute top-2 left-2 z-20">
