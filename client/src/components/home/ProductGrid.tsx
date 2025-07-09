@@ -48,32 +48,8 @@ export default function ProductGrid() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
-          {recentProducts.slice(0, isMobile ? 6 : 6).map((product) => (
-            <div key={product.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 p-4 text-center group transform hover:-translate-y-1">
-              <div className="h-24 rounded mb-2 overflow-hidden relative">
-                <img 
-                  src={product.imageUrl} 
-                  alt={product.name} 
-                  className="w-full h-full object-cover rounded group-hover:scale-110 transition-transform duration-500" 
-                />
-                {/* All Icons in Vertical Stack */}
-                <div className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                  <div className="flex flex-col gap-1">
-                    <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Add to Wishlist">
-                      <Heart className="w-3.5 h-3.5 theme-color" />
-                    </button>
-                    <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Quick View">
-                      <Eye className="w-3.5 h-3.5 theme-color" />
-                    </button>
-                    <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Compare">
-                      <Scale className="w-3.5 h-3.5 theme-color" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <h4 className="text-xs font-medium mb-1">{product.name}</h4>
-              <p className="text-sm font-bold theme-color">${product.price}</p>
-            </div>
+          {recentProducts.slice(0, isMobile ? 4 : 6).map((product) => (
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </div>
