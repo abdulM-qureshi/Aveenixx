@@ -91,7 +91,7 @@ export default function HeaderUtility() {
                 <ChevronDown className="w-3 h-3" />
               </button>
               {openDropdown === 'country' && (
-                <div className="absolute top-full left-0 mt-1 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-50 min-w-48">
+                <div className="absolute top-full left-0 mt-1 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-[100] min-w-48">
                   {countries.map((country) => (
                     <button
                       key={country.code}
@@ -118,7 +118,7 @@ export default function HeaderUtility() {
                 <ChevronDown className="w-3 h-3" />
               </button>
               {openDropdown === 'language' && (
-                <div className="absolute top-full left-0 mt-1 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-50 min-w-48">
+                <div className="absolute top-full left-0 mt-1 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-[100] min-w-48">
                   {languages.map((language) => (
                     <button
                       key={language.code}
@@ -146,7 +146,7 @@ export default function HeaderUtility() {
                 <ChevronDown className="w-3 h-3" />
               </button>
               {openDropdown === 'currency' && (
-                <div className="absolute top-full left-0 mt-1 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-50 min-w-48">
+                <div className="absolute top-full left-0 mt-1 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-[100] min-w-48">
                   {currencies.map((currency) => (
                     <button
                       key={currency.code}
