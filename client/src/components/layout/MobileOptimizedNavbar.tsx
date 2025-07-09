@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ShoppingCart, Bell, User } from "lucide-react";
 import MobileMenu from "./MobileMenu";
-import TestCartDropdown from "../cart/TestCartDropdown";
+import CartDropdown from "../cart/CartDropdown";
 import LoginModal from "../auth/LoginModal";
 import { useAuth } from "../providers/AuthProvider";
 
@@ -57,7 +57,7 @@ export default function MobileOptimizedNavbar() {
       </div>
 
       {/* Mobile-optimized Cart Dropdown */}
-      <TestCartDropdown 
+      <CartDropdown 
         isOpen={isCartOpen} 
         onClose={() => setIsCartOpen(false)} 
       />
