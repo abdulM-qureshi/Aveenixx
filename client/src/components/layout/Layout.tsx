@@ -16,11 +16,13 @@ export default function Layout({
   showSubNavbar = true, 
   className = "" 
 }: LayoutProps) {
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(true); // Force mobile for testing
 
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
+      const isMobileWidth = window.innerWidth < 768;
+      console.log('Window width:', window.innerWidth, 'isMobile:', isMobileWidth);
+      setIsMobile(isMobileWidth);
     };
     
     checkMobile();
