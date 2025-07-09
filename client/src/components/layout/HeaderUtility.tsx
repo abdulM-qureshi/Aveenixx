@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Store, MapPin, Package, ShoppingBag, User, ChevronDown } from "lucide-react";
 import { useAuth } from '../providers/AuthProvider';
+import WeatherWidget from '../ui/WeatherWidget';
 
 const countries = [
   { code: 'US', name: 'United States', flag: '🇺🇸' },
@@ -259,8 +260,8 @@ export default function HeaderUtility() {
             </div>
           </div>
         </div>
-        <div className="hidden md:flex items-center text-gray-600 dark:text-gray-300">
-          Tuesday, July 1, 2025 | 22°C Sydney
+        <div className="hidden md:flex items-center">
+          <WeatherWidget />
         </div>
         <div className="flex items-center space-x-1 text-gray-600 dark:text-gray-300 text-xs font-medium mr-8">
           <a href="#" className="flex items-center hover-color-text transition-colors px-1 md:px-2">
