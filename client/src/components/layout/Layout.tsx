@@ -32,21 +32,15 @@ export default function Layout({
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-gray-900 overflow-x-hidden max-w-screen">
       {/* Header Section - Mobile optimized */}
-      <header className="sticky top-0 z-40 bg-white dark:bg-gray-900">
-        {isMobile ? (
-          <>
-            <HeaderUtility />
-            <MobileOptimizedNavbar />
-            {/* No SubNavbar on mobile */}
-          </>
-        ) : (
-          <>
-            <HeaderUtility />
-            <MainNavbar />
-            {showSubNavbar && <SubNavbar />}
-          </>
-        )}
-      </header>
+      {isMobile ? (
+        <MobileOptimizedNavbar />
+      ) : (
+        <header className="sticky top-0 z-40 bg-white dark:bg-gray-900">
+          <HeaderUtility />
+          <MainNavbar />
+          {showSubNavbar && <SubNavbar />}
+        </header>
+      )}
 
       {/* Main Content */}
       <main className={`flex-1 ${className}`}>
