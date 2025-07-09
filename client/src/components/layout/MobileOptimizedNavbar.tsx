@@ -32,7 +32,7 @@ export default function MobileOptimizedNavbar() {
           </div>
 
           {/* Mobile-optimized right side - NO SEARCH BAR */}
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2">
             {/* Only show essential icons for mobile */}
             <div className="relative">
               <Bell className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
@@ -47,13 +47,12 @@ export default function MobileOptimizedNavbar() {
               <User className="w-6 h-6 text-gray-600 dark:text-gray-300" />
             </div>
 
-            {/* Cart Icon WITH value display - Fresh Implementation */}
-            <div className="relative flex items-center">
+            {/* Cart Icon without value display */}
+            <div className="relative">
               <ShoppingCart 
                 className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors"
                 onClick={() => setIsCartOpen(true)}
               />
-              <span className="ml-1 text-sm font-bold text-gray-900 dark:text-white">$1,299.99</span>
             </div>
           </div>
         </div>
