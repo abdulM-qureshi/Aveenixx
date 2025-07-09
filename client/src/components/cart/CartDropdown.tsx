@@ -125,14 +125,14 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
 
   return (
     <>
-      {/* Backdrop */}
+      {/* Backdrop with lower z-index */}
       <div 
-        className="fixed inset-0 bg-black bg-opacity-50 z-[80]"
+        className="fixed inset-0 bg-black bg-opacity-50 z-[35]"
         onClick={onClose}
       />
       
-      {/* Cart Dropdown */}
-      <div className="fixed top-0 right-0 h-full w-full max-w-md sm:w-80 bg-white dark:bg-gray-800 shadow-2xl z-[90] transform transition-transform duration-300 ease-out translate-x-0 flex flex-col">
+      {/* Cart Dropdown with mobile optimization */}
+      <div className="fixed top-0 right-0 h-full w-full max-w-md sm:w-80 bg-white dark:bg-gray-800 shadow-2xl z-[45] transform transition-transform duration-300 ease-out translate-x-0 flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
           <div className="flex items-center">

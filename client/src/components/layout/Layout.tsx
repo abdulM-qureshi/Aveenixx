@@ -1,6 +1,7 @@
-import { ReactNode } from "react";
+import { ReactNode, useState, useEffect } from "react";
 import HeaderUtility from "./HeaderUtility";
 import MainNavbar from "./MainNavbar";
+import MobileOptimizedNavbar from "./MobileOptimizedNavbar";
 import SubNavbar from "./SubNavbar";
 import Footer from "./Footer";
 
@@ -15,13 +16,31 @@ export default function Layout({
   showSubNavbar = true, 
   className = "" 
 }: LayoutProps) {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-gray-900">
-      {/* Header Section */}
+      {/* Header Section - Mobile optimized */}
       <header className="sticky top-0 z-40 bg-white dark:bg-gray-900">
         <HeaderUtility />
-        <MainNavbar />
-        {showSubNavbar && <SubNavbar />}
+        {isMobile ? (
+          <MobileOptimizedNavbar />
+        ) : (
+          <>
+            <MainNavbar />
+            {showSubNavbar && <SubNavbar />}
+          </>
+        )}
       </header>
 
       {/* Main Content */}

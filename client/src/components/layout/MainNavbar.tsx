@@ -287,7 +287,7 @@ export default function MainNavbar() {
             >
               <ShoppingCart className="w-4 h-4 mr-2" />
               <span className="hidden md:block">Cart</span>
-              <span className="ml-1 text-sm font-semibold">${cartTotal}</span>
+              <span className="ml-1 text-sm font-semibold hidden lg:inline">${cartTotal}</span>
             </button>
           </div>
         </div>
