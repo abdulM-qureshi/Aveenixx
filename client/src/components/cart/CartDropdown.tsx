@@ -139,19 +139,19 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
             <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 text-xl lg:text-2xl font-bold">A</span>
             <div className="flex flex-col">
               <span className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white leading-tight">AVEENIX</span>
-              <div className="flex items-center space-x-2 -mt-1 self-end">
-                <span className="text-xs lg:text-sm text-gray-500 dark:text-gray-400">Cart</span>
-                {cartItems.length > 0 && (
-                  <span className="bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full min-w-[18px] flex items-center justify-center">
-                    {cartItems.reduce((sum, item) => sum + item.quantity, 0) > 99 ? '99+' : cartItems.reduce((sum, item) => sum + item.quantity, 0)}
-                  </span>
-                )}
-              </div>
+              <span className="text-xs lg:text-sm text-gray-500 dark:text-gray-400 -mt-1 self-end">Cart</span>
             </div>
           </div>
           <div className="flex items-center space-x-2">
             <div className="relative flex items-center">
-              <ShoppingCart className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
+              <div className="relative">
+                <ShoppingCart className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
+                {cartItems.length > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                    {cartItems.reduce((sum, item) => sum + item.quantity, 0) > 99 ? '99+' : cartItems.reduce((sum, item) => sum + item.quantity, 0)}
+                  </span>
+                )}
+              </div>
               <span className="ml-1.5 text-sm font-semibold text-gray-900 dark:text-white">$500.00</span>
             </div>
             <button 
