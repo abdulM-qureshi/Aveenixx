@@ -54,7 +54,12 @@ export default function MobileOptimizedNavbar() {
                 className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors"
                 onClick={() => setIsCartOpen(true)}
               />
-              <span className="ml-1.5 text-sm font-semibold text-gray-900 dark:text-white">${cartTotal}</span>
+              <span 
+                className="ml-1.5 text-sm font-semibold text-gray-900 dark:text-white cursor-pointer hover:text-primary-color transition-colors"
+                onClick={() => setIsCartOpen(true)}
+              >
+                ${cartTotal}
+              </span>
             </div>
           </div>
         </div>
