@@ -99,6 +99,9 @@ export default function TestMainMobile() {
         <div className="sticky top-0 z-50 bg-white dark:bg-gray-900 border-b-2 border-red-500">
           <HeaderUtility />
           <MainNavbar />
+          <div className="bg-red-100 dark:bg-red-900 p-1">
+            <p className="text-xs text-center text-red-800 dark:text-red-200">SubNavbar with horizontal overflow (causes Samsung S23 issues)</p>
+          </div>
           <SubNavbar />
         </div>
         
@@ -139,12 +142,12 @@ export default function TestMainMobile() {
         
         {/* Fixed header WITHOUT SubNavbar (no overflow) */}
         <div className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b-2 border-green-500">
-          <div className="bg-gray-100 dark:bg-gray-800 p-2">
-            <p className="text-xs text-center">Fixed Header (z-40) - NO SubNavbar = No horizontal overflow</p>
+          <div className="bg-green-100 dark:bg-green-900 p-2">
+            <p className="text-xs text-center text-green-800 dark:text-green-200">Fixed Header (z-40) - NO SubNavbar = No horizontal overflow</p>
           </div>
           <HeaderUtility />
           <MainNavbar />
-          {/* SubNavbar removed to test overflow fix */}
+          {/* SubNavbar intentionally removed to test overflow fix */}
         </div>
         
         {/* Controlled content area */}
@@ -184,7 +187,7 @@ export default function TestMainMobile() {
         {/* Mobile-optimized header WITHOUT SubNavbar */}
         <div className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b-2 border-purple-500">
           <div className="bg-purple-100 dark:bg-purple-900 p-2">
-            <p className="text-xs text-center">Mobile-Only Layout - NO SubNavbar (Should fix Samsung S23 issues)</p>
+            <p className="text-xs text-center text-purple-800 dark:text-purple-200">Mobile-Only Layout - NO SubNavbar (Should fix Samsung S23 issues)</p>
           </div>
           <HeaderUtility />
           <MainNavbar />
