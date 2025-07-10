@@ -28,31 +28,27 @@ export default function SubNavbar() {
           <Watch className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Watches</span>
         </a>
-        <a href="#" className="hidden md:flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1.5">
+        <a href="#" className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-2 py-1.5 bg-transparent rounded-lg hover:bg-black/10 transform hover:scale-105">
           <Headphones className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Headphones</span>
         </a>
-        <a href="#" className="hidden md:flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1.5">
+        <a href="#" className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-2 py-1.5 bg-transparent rounded-lg hover:bg-black/10 transform hover:scale-105">
           <Camera className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Cameras</span>
         </a>
-        <a href="#" className="hidden md:flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1.5">
+        <a href="#" className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-2 py-1.5 bg-transparent rounded-lg hover:bg-black/10 transform hover:scale-105">
           <Tablet className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Tablets</span>
         </a>
-        <a href="#" className="hidden md:flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1.5">
-          <Watch className="w-4 h-4 mr-1.5" /> 
-          <span className="text-sm">Watches</span>
-        </a>
-        <a href="#" className="hidden md:flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1.5">
+        <a href="#" className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-2 py-1.5 bg-transparent rounded-lg hover:bg-black/10 transform hover:scale-105">
           <Home className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Home & Garden</span>
         </a>
-        <a href="#" className="hidden md:flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1.5">
+        <a href="#" className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-2 py-1.5 bg-transparent rounded-lg hover:bg-black/10 transform hover:scale-105">
           <Shirt className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Fashion</span>
         </a>
-        <a href="#" className="hidden md:flex items-center hover:text-white transition-colors whitespace-nowrap px-2 py-1.5">
+        <a href="#" className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-2 py-1.5 bg-transparent rounded-lg hover:bg-black/10 transform hover:scale-105">
           <Gift className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Gifts</span>
         </a>
