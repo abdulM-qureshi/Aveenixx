@@ -1,6 +1,6 @@
 import { useTheme } from "../providers/ThemeProvider";
 import { Smartphone, Laptop, Gamepad2, Headphones, Camera, Tablet, Watch, Home, ShirtIcon as Shirt, Gift, Moon, Sun } from "lucide-react";
-import SimpleColorPicker from "../ui/SimpleColorPicker";
+import MobileColorPicker from "../ui/MobileColorPicker";
 
 export default function SubNavbar() {
   const { theme, setTheme } = useTheme();
@@ -54,7 +54,7 @@ export default function SubNavbar() {
         </a>
         <div className="ml-auto flex space-x-3 md:space-x-4 flex-shrink-0">
           <div className="hidden md:block">
-            <SimpleColorPicker />
+            <MobileColorPicker />
           </div>
           <button 
             onClick={toggleDarkMode}
