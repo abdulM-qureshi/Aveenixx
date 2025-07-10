@@ -58,7 +58,7 @@ export default function SubNavbar() {
           </div>
           <button 
             onClick={toggleDarkMode}
-            className="hidden md:flex items-center hover:text-white transition-all duration-300 px-2 py-1.5 rounded-lg hover:bg-black/10 transform hover:scale-105"
+            className="hidden md:flex items-center hover:text-white transition-all duration-300 px-2 py-1.5 transform hover:scale-105"
             title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
             {theme === "dark" ? (
