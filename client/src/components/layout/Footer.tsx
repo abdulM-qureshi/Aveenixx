@@ -73,7 +73,7 @@ export default function Footer() {
     <footer className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white">
       {/* Newsletter Section */}
       <div className="text-gray-900 dark:text-white py-3" style={{ backgroundColor: 'var(--primary-color)' }}>
-        <div className="mx-auto px-4 max-w-full md:max-w-7xl">
+        <div className="mx-auto px-4 max-w-full md:max-w-1500">
           {/* Mobile Layout */}
           <div className="block md:hidden">
             <div className="flex items-center justify-center mb-2">
@@ -188,7 +188,7 @@ export default function Footer() {
 
       {/* Main Footer Content */}
       <div className="py-8">
-        <div className="mx-auto px-4 max-w-full md:max-w-7xl">
+        <div className="mx-auto px-4 max-w-full md:max-w-1500">
           {/* Mobile Accordion Layout */}
           <div className="block md:hidden space-y-4">
             {/* Company Accordion */}
@@ -424,7 +424,7 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="bg-gray-100 dark:bg-gray-800 border-t border-gray-300 dark:border-gray-600 py-3">
-        <div className="mx-auto px-4 max-w-full md:max-w-7xl">
+        <div className="mx-auto px-4 max-w-full md:max-w-1500">
           <div className="flex flex-col md:flex-row justify-between items-center text-sm">
             <div className="hidden md:flex space-x-6 mb-1 md:mb-0">
               <a href="#" className="text-gray-600 dark:text-gray-400 hover-theme-color transition-colors flex items-center">

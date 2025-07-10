@@ -359,4 +359,9 @@ body {
     top: 0 !important;
     left: 0 !important;
   }
+
+  /* Custom 1500px max-width constraint */
+  .max-w-1500 {
+    max-width: 1500px;
+  }
 }
