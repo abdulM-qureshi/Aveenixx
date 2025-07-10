@@ -68,8 +68,8 @@ export default function ColorPicker() {
                   title={`Switch to ${option.name} theme`}
                 >
                   <div 
-                    className="w-10 h-10 rounded-xl border-2 border-gray-300 dark:border-gray-600 shadow-lg group-hover:scale-110 transition-transform duration-200 flex items-center justify-center"
-                    style={{ backgroundColor: option.color }}
+                    className="w-10 h-10 rounded-xl border-2 border-gray-300 dark:border-gray-600 shadow-lg group-hover:scale-110 flex items-center justify-center color-swatch-override"
+                    style={{ backgroundColor: option.color, backgroundImage: 'none', transition: 'transform 0.2s ease' }}
                   >
                     <Palette className="w-5 h-5 text-white drop-shadow-sm" />
                   </div>
@@ -96,8 +96,8 @@ export default function ColorPicker() {
                   title={`Switch to ${option.name} theme`}
                 >
                   <div 
-                    className="w-10 h-10 rounded-xl border-2 border-gray-300 dark:border-gray-600 shadow-lg group-hover:scale-110 transition-transform duration-200 flex items-center justify-center"
-                    style={{ backgroundColor: option.color }}
+                    className="w-10 h-10 rounded-xl border-2 border-gray-300 dark:border-gray-600 shadow-lg group-hover:scale-110 flex items-center justify-center color-swatch-override"
+                    style={{ backgroundColor: option.color, backgroundImage: 'none', transition: 'transform 0.2s ease' }}
                   >
                     <Palette className="w-5 h-5 text-white drop-shadow-sm" />
                   </div>

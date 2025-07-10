@@ -50,6 +50,11 @@ body {
              fill 0.3s ease, stroke 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
 }
 
+/* Override global transitions for color swatches */
+.color-swatch-override {
+  transition: transform 0.2s ease !important;
+}
+
 /* Prevent horizontal overflow on all elements */
 * {
   max-width: 100%;
