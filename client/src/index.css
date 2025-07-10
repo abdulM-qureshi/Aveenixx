@@ -364,4 +364,13 @@ body {
   .max-w-1500 {
     max-width: 1500px;
   }
+
+  /* Color picker swatch styles - override global transitions */
+  .color-swatch {
+    transition: transform 0.2s ease !important;
+  }
+
+  .color-swatch[style*="background-color"] {
+    background-image: none !important;
+  }
 }

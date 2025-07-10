@@ -34,12 +34,7 @@ export default function ColorPicker() {
   const primaryColors = colorOptions.filter(option => option.category === "primary");
   const extendedColors = colorOptions.filter(option => option.category === "extended");
 
-  // Override CSS transition interference
-  const colorSwatchStyle = (color: string) => ({
-    backgroundColor: color,
-    transition: 'transform 0.2s ease',
-    backgroundImage: 'none'
-  });
+
 
   return (
     <div className="relative">
@@ -78,8 +73,8 @@ export default function ColorPicker() {
                   title={`Switch to ${option.name} theme`}
                 >
                   <div 
-                    className="w-8 h-8 rounded-md border border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110"
-                    style={colorSwatchStyle(option.color)}
+                    className="w-8 h-8 rounded-md border border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110 color-swatch"
+                    style={{ backgroundColor: option.color }}
                   >
                   </div>
                   <span className="text-xs text-gray-700 dark:text-gray-300 font-medium text-center leading-tight truncate max-w-full">{option.name}</span>
@@ -105,8 +100,8 @@ export default function ColorPicker() {
                   title={`Switch to ${option.name} theme`}
                 >
                   <div 
-                    className="w-8 h-8 rounded-md border border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110"
-                    style={colorSwatchStyle(option.color)}
+                    className="w-8 h-8 rounded-md border border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110 color-swatch"
+                    style={{ backgroundColor: option.color }}
                   >
                   </div>
                   <span className="text-xs text-gray-700 dark:text-gray-300 font-medium text-center leading-tight truncate max-w-full">{option.name}</span>
