@@ -71,6 +71,18 @@ body {
   transition: transform 0.2s ease !important;
 }
 
+/* Force ALL elements with inline background-color styles to display properly */
+[style*="background-color"] {
+  background-image: none !important;
+}
+
+/* Override any CSS that might be hiding background colors */
+.w-10.h-10[style*="background-color"] {
+  background-image: none !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+}
+
 /* Prevent horizontal overflow on all elements */
 * {
   max-width: 100%;
