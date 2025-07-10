@@ -63,11 +63,11 @@ export default function SimpleColorPicker() {
                     colorTheme === color.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500' : ''
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-xl border-2 border-gray-300 dark:border-gray-600 shadow-lg flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <div 
-                      className="w-8 h-8 rounded-lg"
-                      style={{ backgroundColor: color.hex }}
-                    />
+                  <div 
+                    className="w-10 h-10 rounded-xl border-2 border-gray-300 dark:border-gray-600 shadow-lg flex items-center justify-center group-hover:scale-110 transition-transform"
+                    style={{ backgroundColor: color.hex, backgroundImage: 'none' }}
+                  >
+                    <Palette className="w-4 h-4 text-white opacity-80" />
                   </div>
                   <span className="text-xs text-gray-700 dark:text-gray-300 font-medium">{color.name}</span>
                 </button>
@@ -89,11 +89,11 @@ export default function SimpleColorPicker() {
                     colorTheme === color.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500' : ''
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-xl border-2 border-gray-300 dark:border-gray-600 shadow-lg flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <div 
-                      className="w-8 h-8 rounded-lg"
-                      style={{ backgroundColor: color.hex }}
-                    />
+                  <div 
+                    className="w-10 h-10 rounded-xl border-2 border-gray-300 dark:border-gray-600 shadow-lg flex items-center justify-center group-hover:scale-110 transition-transform"
+                    style={{ backgroundColor: color.hex, backgroundImage: 'none' }}
+                  >
+                    <Palette className="w-4 h-4 text-white opacity-80" />
                   </div>
                   <span className="text-xs text-gray-700 dark:text-gray-300 font-medium">{color.name}</span>
                 </button>
