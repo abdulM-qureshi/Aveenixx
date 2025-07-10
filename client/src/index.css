@@ -44,8 +44,8 @@ body {
 
 
 
-/* Dark mode and theme transition animations */
-* {
+/* Dark mode and theme transition animations - exclude background-color for color swatches */
+*:not(.color-swatch-override) {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, 
              fill 0.3s ease, stroke 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
 }
@@ -53,6 +53,14 @@ body {
 /* Override global transitions for color swatches */
 .color-swatch-override {
   transition: transform 0.2s ease !important;
+  background-image: none !important;
+}
+
+/* Force background colors to display */
+.color-swatch-override[style*="background-color"] {
+  background-image: none !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
 }
 
 /* Prevent horizontal overflow on all elements */
