@@ -63,6 +63,14 @@ body {
   background-repeat: no-repeat !important;
 }
 
+/* Force color picker swatches to display colors */
+.color-picker-swatch {
+  background-image: none !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+  transition: transform 0.2s ease !important;
+}
+
 /* Prevent horizontal overflow on all elements */
 * {
   max-width: 100%;
