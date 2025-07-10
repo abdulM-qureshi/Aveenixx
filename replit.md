@@ -238,6 +238,14 @@ Preferred communication style: Simple, everyday language.
 - ✓ Prevented momentum scrolling from showing underlying content during menu interactions
 - ✓ Resolved visual glitches and improved professional appearance across all mobile devices
 
+### July 09, 2025 - Mobile Header Browser Address Bar Behavior Analysis
+- ✓ Identified root cause of mobile browser address bar movement in main view vs left mobile menu
+- ✓ Left mobile menu: Uses overlay positioning (z-index layers) that doesn't affect page scroll - browser address bar stays fixed
+- ✓ Main mobile menu: Uses fixed header positioning that allows content to scroll underneath - browser address bar moves and locks
+- ✓ Fixed header with top-[76px] search bar positioning creates scrollable content area
+- ✓ Browser address bar behavior is normal mobile web behavior - not a bug but different UX patterns
+- ✓ Mobile menu overlays don't trigger scroll events, main page fixed headers do trigger scroll events
+
 ### July 09, 2025 - Test Page Cleanup and Code Organization
 - ✓ Removed /test-mobile page and all test-related components for cleaner codebase
 - ✓ Cleaned up App.tsx routing to remove test page references
