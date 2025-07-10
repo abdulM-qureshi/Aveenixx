@@ -47,7 +47,7 @@ export default function ColorPicker() {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full mt-2 right-0 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 p-4 w-[300px]" style={{ zIndex: 99999 }}>
+        <div className="absolute top-full mt-2 left-0 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 p-4 w-[300px]" style={{ zIndex: 99999 }}>
           {/* Header */}
           <div className="flex items-center space-x-2 mb-3 pb-2 border-b border-gray-200 dark:border-gray-600">
             <Palette className="w-4 h-4 text-gray-600 dark:text-gray-400" />
