@@ -10,7 +10,7 @@ export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
-  const [notificationCount] = useState(3); // Example notification count
+  const [notificationCount] = useState(3);
   const [cartTotal] = useState("500.00");
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
@@ -444,25 +444,25 @@ export default function MobileMenu() {
                   </div>
                 </div>
 
-                {/* Account Section - Moved after Flash Sale */}
+                {/* Account Section */}
                 <div>
                   <button
-                    onClick={() => toggleSection('account2')}
+                    onClick={() => toggleSection('account')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
                     className={`flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg ${
-                      isExpanded('account2') ? '' : 'bg-gray-600 dark:bg-gray-700'
+                      isExpanded('account') ? '' : 'bg-gray-600 dark:bg-gray-700'
                     }`}
-                    style={isExpanded('account2') ? { backgroundColor: 'var(--primary-color)' } : {}}
+                    style={isExpanded('account') ? { backgroundColor: 'var(--primary-color)' } : {}}
                   >
                     <span>Account</span>
-                    {isExpanded('account2') ? (
+                    {isExpanded('account') ? (
                       <ChevronDown className="w-5 h-5 text-white" />
                     ) : (
                       <ChevronRight className="w-5 h-5 text-white" />
                     )}
                   </button>
                   
-                  {isExpanded('account2') && (
+                  {isExpanded('account') && (
                     <div className="space-y-2 ml-4">
                       {isLoggedIn ? (
                         <>
@@ -527,25 +527,25 @@ export default function MobileMenu() {
                   )}
                 </div>
 
-                {/* Settings Section - Moved after Flash Sale */}
+                {/* Settings Section */}
                 <div>
                   <button
-                    onClick={() => toggleSection('settings2')}
+                    onClick={() => toggleSection('settings')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
                     className={`flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg ${
-                      isExpanded('settings2') ? '' : 'bg-gray-600 dark:bg-gray-700'
+                      isExpanded('settings') ? '' : 'bg-gray-600 dark:bg-gray-700'
                     }`}
-                    style={isExpanded('settings2') ? { backgroundColor: 'var(--primary-color)' } : {}}
+                    style={isExpanded('settings') ? { backgroundColor: 'var(--primary-color)' } : {}}
                   >
                     <span>Settings</span>
-                    {isExpanded('settings2') ? (
+                    {isExpanded('settings') ? (
                       <ChevronDown className="w-5 h-5 text-white" />
                     ) : (
                       <ChevronRight className="w-5 h-5 text-white" />
                     )}
                   </button>
                   
-                  {isExpanded('settings2') && (
+                  {isExpanded('settings') && (
                     <div className="space-y-2 ml-4">
                       <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
                         <div className="flex items-center">
@@ -588,7 +588,7 @@ export default function MobileMenu() {
                       </div>
                       <div className="py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
                         <button 
-                          onClick={() => toggleSection('colorPicker2')}
+                          onClick={() => toggleSection('colorPicker')}
                           className="flex items-center justify-between w-full"
                         >
                           <div className="flex items-center">
@@ -599,11 +599,11 @@ export default function MobileMenu() {
                             <span className="text-sm text-gray-500 hover-color-text capitalize">
                               {colorTheme}
                             </span>
-                            <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isExpanded('colorPicker2') ? 'rotate-180' : ''}`} />
+                            <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isExpanded('colorPicker') ? 'rotate-180' : ''}`} />
                           </div>
                         </button>
                         
-                        {isExpanded('colorPicker2') && (
+                        {isExpanded('colorPicker') && (
                           <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-600">
                             {/* Header */}
                             <div className="flex items-center space-x-2 mb-4">
@@ -687,26 +687,25 @@ export default function MobileMenu() {
                   )}
                 </div>
 
-
-                {/* Legal & Policies - Moved after Flash Sale */}
+                {/* Legal & Policies */}
                 <div>
                   <button
-                    onClick={() => toggleSection('legal2')}
+                    onClick={() => toggleSection('legal')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
                     className={`flex items-center justify-between w-full text-left font-semibold mb-3 transition-all duration-200 focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg ${
-                      isExpanded('legal2') ? '' : 'bg-gray-600 dark:bg-gray-700'
+                      isExpanded('legal') ? '' : 'bg-gray-600 dark:bg-gray-700'
                     }`}
-                    style={isExpanded('legal2') ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
+                    style={isExpanded('legal') ? { backgroundColor: 'var(--primary-color)' } : {}}
                   >
                     <span>Legal & Policies</span>
-                    {isExpanded('legal2') ? (
+                    {isExpanded('legal') ? (
                       <ChevronDown className="w-5 h-5 text-white" />
                     ) : (
                       <ChevronRight className="w-5 h-5 text-white" />
                     )}
                   </button>
                   
-                  {isExpanded('legal2') && (
+                  {isExpanded('legal') && (
                     <div className="space-y-2 ml-4">
                       <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
                         <FileText className="w-4 h-4 mr-3 theme-color" />
