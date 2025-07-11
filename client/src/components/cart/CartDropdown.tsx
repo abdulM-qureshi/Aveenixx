@@ -158,17 +158,15 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
             </div>
           </div>
           <div className="flex items-center space-x-2">
-            <div className="relative flex items-center">
-              <div className="relative">
-                <ShoppingCart className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
-                {cartItems.length > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
-                    {cartItems.reduce((sum, item) => sum + item.quantity, 0) > 99 ? '99+' : cartItems.reduce((sum, item) => sum + item.quantity, 0)}
-                  </span>
-                )}
-              </div>
-              <span className="ml-1.5 text-sm font-semibold text-gray-900 dark:text-white">$500.00</span>
+            <div className="relative">
+              <ShoppingCart className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
+              {cartItems.length > 0 && (
+                <span className="absolute -top-3 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                  {cartItems.reduce((sum, item) => sum + item.quantity, 0) > 99 ? '99+' : cartItems.reduce((sum, item) => sum + item.quantity, 0)}
+                </span>
+              )}
             </div>
+            <span className="text-sm font-semibold text-gray-900 dark:text-white">${total.toFixed(2)}</span>
             <button 
               onClick={onClose}
               className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
