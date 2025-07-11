@@ -1,0 +1,57 @@
+import { Home, Search, Heart, User, ShoppingBag, Grid3X3 } from "lucide-react";
+import { useState } from "react";
+
+export default function MobileBottomNav() {
+  const [activeTab, setActiveTab] = useState('home');
+
+  const navItems = [
+    { id: 'home', icon: Home, label: 'Home', href: '/' },
+    { id: 'categories', icon: Grid3X3, label: 'Categories', href: '/categories' },
+    { id: 'search', icon: Search, label: 'Search', href: '/search' },
+    { id: 'wishlist', icon: Heart, label: 'Wishlist', href: '/wishlist', badge: 5 },
+    { id: 'account', icon: User, label: 'Account', href: '/account' }
+  ];
+
+  return (
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 shadow-lg">
+      {/* Top gradient line */}
+      <div className="h-0.5 bg-gradient-to-r from-transparent via-primary-color to-transparent opacity-50" 
+           style={{ background: `linear-gradient(90deg, transparent, var(--primary-color), transparent)` }} />
+      
+      <div className="flex justify-around items-center py-2 px-2">
+        {navItems.map((item) => {
+          const IconComponent = item.icon;
+          const isActive = activeTab === item.id;
+          
+          return (
+            <button
+              key={item.id}
+              onClick={() => setActiveTab(item.id)}
+              className={`flex flex-col items-center justify-center px-2 py-2 rounded-lg transition-all duration-200 min-w-[60px] active:scale-95 ${
+                isActive 
+                  ? 'text-primary-color bg-gray-50 dark:bg-gray-700' 
+                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+              }`}
+              style={isActive ? { color: 'var(--primary-color)' } : {}}
+            >
+              <div className="relative">
+                <IconComponent className={`w-5 h-5 transition-all duration-200 ${isActive ? 'scale-110' : ''}`} />
+                {item.badge && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center font-medium shadow-sm">
+                    {item.badge}
+                  </span>
+                )}
+              </div>
+              <span className={`text-xs mt-1 transition-all duration-200 ${isActive ? 'font-medium' : 'font-normal'}`}>
+                {item.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      
+      {/* Bottom safe area for newer phones */}
+      <div className="h-safe-bottom bg-white dark:bg-gray-800" />
+    </div>
+  );
+}

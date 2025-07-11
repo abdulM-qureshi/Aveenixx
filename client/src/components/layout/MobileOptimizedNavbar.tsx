@@ -3,6 +3,7 @@ import { ShoppingCart, Bell, User, Search, Clock, TrendingUp, X } from "lucide-r
 import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
 import LoginModal from "../auth/LoginModal";
+import MobileBottomNav from "./MobileBottomNav";
 import { useAuth } from "../providers/AuthProvider";
 
 export default function MobileOptimizedNavbar() {
@@ -218,6 +219,9 @@ export default function MobileOptimizedNavbar() {
         isOpen={isLoginOpen} 
         onClose={() => setIsLoginOpen(false)} 
       />
+      
+      {/* Mobile Bottom Navigation */}
+      <MobileBottomNav />
     </>
   );
 }
