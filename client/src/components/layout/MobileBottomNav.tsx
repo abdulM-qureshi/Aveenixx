@@ -1,15 +1,28 @@
 import { Home, Search, Heart, User, ShoppingBag, Grid3X3 } from "lucide-react";
 import { useState } from "react";
+import LoginModal from "../auth/LoginModal";
+import { useAuth } from "../providers/AuthProvider";
 
 export default function MobileBottomNav() {
   const [activeTab, setActiveTab] = useState('home');
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const { user, isLoggedIn } = useAuth();
+
+  const handleAccountClick = () => {
+    if (isLoggedIn) {
+      setActiveTab('account');
+      // Navigate to account page - could be implemented with routing
+    } else {
+      setIsLoginOpen(true);
+    }
+  };
 
   const navItems = [
-    { id: 'home', icon: Home, label: 'Home', href: '/' },
-    { id: 'categories', icon: Grid3X3, label: 'Categories', href: '/categories' },
-    { id: 'search', icon: Search, label: 'Search', href: '/search' },
-    { id: 'wishlist', icon: Heart, label: 'Wishlist', href: '/wishlist', badge: 5 },
-    { id: 'account', icon: User, label: 'Account', href: '/account' }
+    { id: 'home', icon: Home, label: 'Home', href: '/', onClick: () => setActiveTab('home') },
+    { id: 'categories', icon: Grid3X3, label: 'Categories', href: '/categories', onClick: () => setActiveTab('categories') },
+    { id: 'search', icon: Search, label: 'Search', href: '/search', onClick: () => setActiveTab('search') },
+    { id: 'wishlist', icon: Heart, label: 'Wishlist', href: '/wishlist', badge: 5, onClick: () => setActiveTab('wishlist') },
+    { id: 'account', icon: User, label: isLoggedIn ? 'Account' : 'Login', href: '/account', onClick: handleAccountClick }
   ];
 
   return (
@@ -26,7 +39,7 @@ export default function MobileBottomNav() {
           return (
             <button
               key={item.id}
-              onClick={() => setActiveTab(item.id)}
+              onClick={item.onClick}
               className={`flex flex-col items-center justify-center px-2 py-2 rounded-lg transition-all duration-200 min-w-[60px] active:scale-95 ${
                 isActive 
                   ? 'text-primary-color bg-gray-50 dark:bg-gray-700' 
@@ -52,6 +65,12 @@ export default function MobileBottomNav() {
       
       {/* Bottom safe area for newer phones */}
       <div className="h-safe-bottom bg-white dark:bg-gray-800" />
+      
+      {/* Login Modal */}
+      <LoginModal 
+        isOpen={isLoginOpen} 
+        onClose={() => setIsLoginOpen(false)} 
+      />
     </div>
   );
 }
