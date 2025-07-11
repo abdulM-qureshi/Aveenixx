@@ -49,9 +49,11 @@ export default function DesktopColorPicker() {
   useEffect(() => {
     if (isOpen && buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
+      // Position dropdown at bottom of top navigation bar (around 64px from top)
+      const navBarHeight = 64; // Approximate height of the top navigation bar
       setDropdownPosition({
-        top: rect.bottom + 4, // Remove window.scrollY to keep it fixed relative to viewport
-        left: rect.right - 288 // Remove window.scrollX and use viewport-relative positioning
+        top: navBarHeight + 4, // Fixed position below the top navigation bar
+        left: rect.right - 288 // Align to the right of the button
       });
     }
   }, [isOpen]);
