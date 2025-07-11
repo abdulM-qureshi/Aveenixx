@@ -103,11 +103,11 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   return (
     <div 
-      className="fixed top-20 left-0 right-0 bottom-0 z-[35]"
+      className="fixed top-0 left-0 right-0 bottom-0 z-[60]"
       onClick={handleBackdropClick}
     >
-      {/* Backdrop that doesn't cover footer */}
-      <div className="fixed top-20 left-0 right-0 bottom-20 bg-black bg-opacity-50 backdrop-blur-sm" />
+      {/* Backdrop that covers everything except footer */}
+      <div className="fixed top-0 left-0 right-0 bottom-20 bg-black bg-opacity-60 backdrop-blur-sm" />
       
       {/* Modal content */}
       <div className="fixed top-20 left-0 right-0 bottom-20 flex flex-col bg-white dark:bg-gray-800" onClick={(e) => e.stopPropagation()}>
@@ -125,7 +125,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               <input
                 ref={searchInputRef}
                 type="text"
-                placeholder="Search for products, brands, categories..."
+                placeholder="Search products..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSearch(searchQuery)}
