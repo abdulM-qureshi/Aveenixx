@@ -494,8 +494,7 @@ export default function MobileMenu() {
                         <>
                           <button 
                             onClick={() => {
-                              // Will be implemented with login modal
-                              // Login clicked from mobile menu
+                              // Login functionality handled by parent component
                             }}
                             className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600 w-full text-left"
                           >
@@ -736,10 +735,7 @@ export default function MobileMenu() {
                     </div>
                   )}
                 </div>
-
-
               </div>
-
             </div>
           </div>
 

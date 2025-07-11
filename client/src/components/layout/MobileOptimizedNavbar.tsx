@@ -78,8 +78,6 @@ export default function MobileOptimizedNavbar() {
     };
   }, []);
 
-
-
   return (
     <>
       <div className="fixed top-0 left-0 right-0 z-50 bg-gray-100 dark:bg-gray-800 px-4 py-4">
