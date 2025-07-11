@@ -2,12 +2,14 @@ import { Home, Search, Heart, User, ShoppingBag, Grid3X3 } from "lucide-react";
 import { useState } from "react";
 import LoginModal from "../auth/LoginModal";
 import WishlistModal from "../wishlist/WishlistModal";
+import SearchModal from "../search/SearchModal";
 import { useAuth } from "../providers/AuthProvider";
 
 export default function MobileBottomNav() {
   const [activeTab, setActiveTab] = useState('home');
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { user, isLoggedIn } = useAuth();
 
   const handleAccountClick = () => {
@@ -29,6 +31,7 @@ export default function MobileBottomNav() {
     // Close any open modals
     setIsLoginOpen(false);
     setIsWishlistOpen(false);
+    setIsSearchOpen(false);
     // Scroll to top of page
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -41,12 +44,7 @@ export default function MobileBottomNav() {
 
   const handleSearchClick = () => {
     setActiveTab('search');
-    // Could open search modal or navigate to search page
-    // For now, just set active state and scroll to search bar
-    const searchElement = document.querySelector('input[placeholder*="Search"]');
-    if (searchElement) {
-      searchElement.focus();
-    }
+    setIsSearchOpen(true);
   };
 
   const navItems = [
@@ -108,6 +106,12 @@ export default function MobileBottomNav() {
       <WishlistModal 
         isOpen={isWishlistOpen} 
         onClose={() => setIsWishlistOpen(false)} 
+      />
+      
+      {/* Search Modal */}
+      <SearchModal 
+        isOpen={isSearchOpen} 
+        onClose={() => setIsSearchOpen(false)} 
       />
     </div>
   );
