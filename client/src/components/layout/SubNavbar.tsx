@@ -1,5 +1,6 @@
 import { useTheme } from "../providers/ThemeProvider";
 import { Smartphone, Laptop, Gamepad2, Headphones, Camera, Tablet, Watch, Home, ShirtIcon as Shirt, Gift, Moon, Sun } from "lucide-react";
+import DesktopColorPicker from "../ui/DesktopColorPicker";
 
 export default function SubNavbar() {
   const { theme, setTheme } = useTheme();
@@ -52,6 +53,7 @@ export default function SubNavbar() {
           <span className="text-sm">Gifts</span>
         </a>
         <div className="ml-auto flex space-x-3 md:space-x-4 flex-shrink-0">
+          <DesktopColorPicker />
           <button 
             onClick={toggleDarkMode}
             className="hidden md:flex items-center hover:text-white transition-all duration-300 px-2 py-1.5 transform hover:scale-105"
