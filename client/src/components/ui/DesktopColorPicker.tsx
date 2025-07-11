@@ -51,7 +51,7 @@ export default function DesktopColorPicker() {
       const rect = buttonRef.current.getBoundingClientRect();
       setDropdownPosition({
         top: rect.bottom + window.scrollY + 8,
-        left: rect.right - 320 + window.scrollX // 320px = w-80 dropdown width
+        left: rect.right - 288 + window.scrollX // 288px = w-72 dropdown width
       });
     }
   }, [isOpen]);
@@ -85,13 +85,13 @@ export default function DesktopColorPicker() {
 
       {isOpen && (
         <div 
-          className="fixed w-80 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 z-[9999]"
+          className="fixed w-72 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 z-[9999]"
           style={{
             top: `${dropdownPosition.top}px`,
             left: `${dropdownPosition.left}px`
           }}
         >
-          <div className="p-6">
+          <div className="p-4">
             {/* Header */}
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center">
@@ -104,18 +104,10 @@ export default function DesktopColorPicker() {
               </div>
             </div>
 
-            {/* Choose Theme Color */}
-            <div className="mb-6">
-              <div className="flex items-center mb-4">
-                <Palette className="w-4 h-4 mr-2 text-gray-600 dark:text-gray-400" />
-                <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Choose Theme Color</h3>
-              </div>
-            </div>
-
             {/* Popular Colors */}
-            <div className="mb-6">
-              <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-4 uppercase tracking-wide">Popular</h4>
-              <div className="grid grid-cols-3 gap-4">
+            <div className="mb-4">
+              <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-3 uppercase tracking-wide">Popular</h4>
+              <div className="grid grid-cols-3 gap-3">
                 {popularColors.map((option) => (
                   <button
                     key={option.value}
@@ -140,8 +132,8 @@ export default function DesktopColorPicker() {
 
             {/* Extended Colors */}
             <div>
-              <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-4 uppercase tracking-wide">Extended Palette</h4>
-              <div className="grid grid-cols-3 gap-4">
+              <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-3 uppercase tracking-wide">Extended Palette</h4>
+              <div className="grid grid-cols-3 gap-3">
                 {extendedColors.map((option) => (
                   <button
                     key={option.value}
