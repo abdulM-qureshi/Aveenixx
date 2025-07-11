@@ -68,17 +68,22 @@ export default function SidebarCategories() {
       </div>
 
       {/* Best Sellers */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="font-bold text-lg text-gray-900 dark:text-white border-b-2 pb-3 flex items-center" style={{ borderColor: 'var(--primary-color)' }}>
-            <Crown className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-            Best Sellers
-          </h3>
-          <div className="flex items-center text-xs text-gray-500">
-            <TrendingUp className="w-3 h-3 mr-1" style={{ color: 'var(--primary-color)' }} />
-            Trending
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden mb-6">
+        {/* Gradient Banner Header */}
+        <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-t-lg p-4 text-white">
+          <div className="flex items-center justify-between mb-2">
+            <h3 className="font-bold text-lg flex items-center">
+              🏆 Best Sellers
+            </h3>
+            <div className="bg-white/20 px-3 py-1 rounded-full text-xs font-medium">
+              Popular
+            </div>
           </div>
+          <p className="text-sm opacity-90">Top-rated customer favorites!</p>
         </div>
+        
+        {/* Product Content */}
+        <div className="p-4">
         <div className="space-y-3">
           {bestSellerProducts.slice(0, 5).map((product, index) => (
             <div key={product.id} className="group relative flex items-start space-x-3 p-3 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-all duration-200 hover:shadow-md border border-transparent hover:border-gray-200 dark:hover:border-gray-600">
@@ -174,6 +179,7 @@ export default function SidebarCategories() {
                   }}>
             View All Best Sellers →
           </button>
+        </div>
         </div>
       </div>
 
