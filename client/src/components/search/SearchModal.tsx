@@ -103,10 +103,10 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   return (
     <div 
-      className="fixed inset-0 z-[100] bg-black bg-opacity-50 backdrop-blur-sm"
+      className="fixed top-0 left-0 right-0 bottom-20 z-[60] bg-black bg-opacity-50 backdrop-blur-sm"
       onClick={handleBackdropClick}
     >
-      <div className="fixed inset-0 flex flex-col" onClick={(e) => e.stopPropagation()}>
+      <div className="fixed top-0 left-0 right-0 bottom-20 flex flex-col" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className="bg-white dark:bg-gray-800 p-4 shadow-lg">
           <div className="flex items-center space-x-3">
