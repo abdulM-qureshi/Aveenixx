@@ -4,25 +4,25 @@ import { useTheme } from '@/components/providers/ThemeProvider';
 
 const colorOptions = [
   // Popular Colors
-  { value: 'yellow', name: 'Yellow', color: 'hsl(43, 96%, 56%)' },
-  { value: 'blue', name: 'Blue', color: 'hsl(217, 91%, 60%)' },
-  { value: 'green', name: 'Green', color: 'hsl(160, 84%, 39%)' },
-  { value: 'purple', name: 'Purple', color: 'hsl(262, 83%, 58%)' },
-  { value: 'red', name: 'Red', color: 'hsl(0, 84%, 60%)' },
-  { value: 'orange', name: 'Orange', color: 'hsl(21, 90%, 48%)' },
+  { value: 'yellow', name: 'Yellow', color: '#F59E0B' },
+  { value: 'blue', name: 'Blue', color: '#3B82F6' },
+  { value: 'green', name: 'Green', color: '#10B981' },
+  { value: 'purple', name: 'Purple', color: '#8B5CF6' },
+  { value: 'red', name: 'Red', color: '#EF4444' },
+  { value: 'orange', name: 'Orange', color: '#F97316' },
   // Extended Colors
-  { value: 'teal', name: 'Teal', color: 'hsl(173, 58%, 39%)' },
-  { value: 'indigo', name: 'Indigo', color: 'hsl(231, 48%, 48%)' },
-  { value: 'pink', name: 'Pink', color: 'hsl(328, 85%, 70%)' },
-  { value: 'lime', name: 'Lime', color: 'hsl(84, 81%, 44%)' },
-  { value: 'cyan', name: 'Cyan', color: 'hsl(188, 78%, 41%)' },
-  { value: 'amber', name: 'Amber', color: 'hsl(43, 96%, 56%)' },
-  { value: 'emerald', name: 'Emerald', color: 'hsl(160, 84%, 39%)' },
-  { value: 'violet', name: 'Violet', color: 'hsl(258, 90%, 66%)' },
-  { value: 'rose', name: 'Rose', color: 'hsl(330, 81%, 60%)' },
-  { value: 'sky', name: 'Sky', color: 'hsl(200, 98%, 39%)' },
-  { value: 'fuchsia', name: 'Fuchsia', color: 'hsl(292, 84%, 61%)' },
-  { value: 'slate', name: 'Slate', color: 'hsl(215, 16%, 47%)' }
+  { value: 'teal', name: 'Teal', color: '#14B8A6' },
+  { value: 'indigo', name: 'Indigo', color: '#6366F1' },
+  { value: 'pink', name: 'Pink', color: '#EC4899' },
+  { value: 'lime', name: 'Lime', color: '#84CC16' },
+  { value: 'cyan', name: 'Cyan', color: '#06B6D4' },
+  { value: 'amber', name: 'Amber', color: '#F59E0B' },
+  { value: 'emerald', name: 'Emerald', color: '#10B981' },
+  { value: 'violet', name: 'Violet', color: '#8B5CF6' },
+  { value: 'rose', name: 'Rose', color: '#F43F5E' },
+  { value: 'sky', name: 'Sky', color: '#0EA5E9' },
+  { value: 'fuchsia', name: 'Fuchsia', color: '#D946EF' },
+  { value: 'slate', name: 'Slate', color: '#64748B' }
 ];
 
 const popularColors = colorOptions.slice(0, 6);
@@ -32,6 +32,8 @@ export default function DesktopColorPicker() {
   const [isOpen, setIsOpen] = useState(false);
   const { colorTheme, setColorTheme } = useTheme();
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 });
   
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -43,6 +45,16 @@ export default function DesktopColorPicker() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    if (isOpen && buttonRef.current) {
+      const rect = buttonRef.current.getBoundingClientRect();
+      setDropdownPosition({
+        top: rect.bottom + window.scrollY + 8,
+        left: rect.right - 320 + window.scrollX // 320px = w-80 dropdown width
+      });
+    }
+  }, [isOpen]);
 
   const getCurrentColor = () => {
     return colorOptions.find(c => c.value === colorTheme) || colorOptions[0];
@@ -58,6 +70,7 @@ export default function DesktopColorPicker() {
   return (
     <div className="relative" ref={dropdownRef}>
       <button
+        ref={buttonRef}
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center space-x-2 px-3 py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
       >
@@ -71,7 +84,13 @@ export default function DesktopColorPicker() {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 z-50">
+        <div 
+          className="fixed w-80 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 z-[9999]"
+          style={{
+            top: `${dropdownPosition.top}px`,
+            left: `${dropdownPosition.left}px`
+          }}
+        >
           <div className="p-6">
             {/* Header */}
             <div className="flex items-center justify-between mb-4">
@@ -109,7 +128,7 @@ export default function DesktopColorPicker() {
                       className="w-10 h-10 rounded-lg shadow-lg group-hover:scale-110 transition-transform duration-200 flex items-center justify-center"
                       style={{ backgroundColor: option.color }}
                     >
-                      <Palette className="w-5 h-5 text-white" />
+                      <Palette className="w-5 h-5 text-white opacity-90" />
                     </div>
                     <span className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
                       {option.name}
@@ -135,7 +154,7 @@ export default function DesktopColorPicker() {
                       className="w-10 h-10 rounded-lg shadow-lg group-hover:scale-110 transition-transform duration-200 flex items-center justify-center"
                       style={{ backgroundColor: option.color }}
                     >
-                      <Palette className="w-5 h-5 text-white" />
+                      <Palette className="w-5 h-5 text-white opacity-90" />
                     </div>
                     <span className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
                       {option.name}
