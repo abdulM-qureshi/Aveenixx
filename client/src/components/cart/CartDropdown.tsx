@@ -194,7 +194,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
         )}
 
         {/* Cart Items */}
-        <div className="flex-1 p-2 sm:p-4 space-y-2 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 280px)' }}>
+        <div className="flex-1 p-2 sm:p-4 space-y-3 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 280px)' }}>
           {cartItems.length === 0 ? (
             <div className="text-center py-8">
               <p className="text-gray-500 dark:text-gray-400">Your cart is empty</p>
@@ -203,7 +203,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
             cartItems.map((item, index) => (
               <div 
                 key={item.id} 
-                className="bg-gray-50 dark:bg-gray-700 rounded-lg p-2.5 transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-600 hover:shadow-md group border border-transparent hover:border-gray-200 dark:hover:border-gray-600"
+                className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3 transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-600 hover:shadow-md group border border-transparent hover:border-gray-200 dark:hover:border-gray-600"
                 style={{ animationDelay: `${index * 50}ms` }}
               >
                 <div className="flex items-start space-x-3">
@@ -269,9 +269,9 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
 
         {/* Footer */}
         {cartItems.length > 0 && (
-          <div className="border-t dark:border-gray-700 p-3 space-y-3 bg-gray-50 dark:bg-gray-800">
+          <div className="border-t dark:border-gray-700 p-4 space-y-4 bg-gray-50 dark:bg-gray-800">
             {/* Quick Summary */}
-            <div className="bg-white dark:bg-gray-700 rounded-lg p-3 space-y-2">
+            <div className="bg-white dark:bg-gray-700 rounded-lg p-4 space-y-3">
               <div className="flex justify-between items-center text-sm">
                 <span className="text-gray-600 dark:text-gray-400">Items ({cartItems.reduce((sum, item) => sum + item.quantity, 0)}):</span>
                 <span className="font-medium text-gray-900 dark:text-white">
@@ -293,7 +293,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
             </div>
 
             {/* Enhanced Action Buttons */}
-            <div className="space-y-2">
+            <div className="space-y-3">
               <button 
                 className="w-full py-3 text-white rounded-lg font-semibold transition-all text-sm hover-color-bg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-lg"
                 style={{ backgroundColor: 'var(--primary-color)' }}
