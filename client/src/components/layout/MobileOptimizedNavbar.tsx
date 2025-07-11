@@ -9,7 +9,7 @@ export default function MobileOptimizedNavbar() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [notificationCount] = useState(3);
-  const [cartTotal] = useState("500.00");
+
   const [cartItemCount] = useState(20);
   const { user, isLoggedIn } = useAuth();
   
