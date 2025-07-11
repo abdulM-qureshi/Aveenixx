@@ -46,7 +46,6 @@ export default function WeatherWidget() {
         icon: data.icon
       };
     } catch (error) {
-      console.error('Error getting weather:', error);
       return {
         location: 'Your Location',
         temperature: null,

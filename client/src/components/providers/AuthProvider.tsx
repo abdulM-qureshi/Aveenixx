@@ -41,7 +41,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       try {
         setUser(JSON.parse(storedUser));
       } catch (error) {
-        console.error('Error parsing stored user:', error);
         localStorage.removeItem('auth_user');
       }
     }

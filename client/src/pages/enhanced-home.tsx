@@ -6,9 +6,7 @@ import Footer from "@/components/layout/Footer";
 import SidebarCategories from "@/components/home/SidebarCategories";
 import ProductGrid from "@/components/home/ProductGrid";
 import ProductCard from "@/components/home/ProductCard";
-
 import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
-import CountdownTimer from "@/components/home/CountdownTimer";
 import CategoryHighlightTiles from "@/components/home/CategoryHighlightTiles";
 import AdvertisingTiles from "@/components/home/AdvertisingTiles";
 import TrustBadges from "@/components/home/TrustBadges";

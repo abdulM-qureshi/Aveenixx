@@ -42,45 +42,10 @@ body {
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
 }
 
-
-
-/* Dark mode and theme transition animations - exclude background-color for color swatches */
-*:not(.color-swatch-override) {
+/* Dark mode and theme transition animations */
+* {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, 
              fill 0.3s ease, stroke 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
-}
-
-/* Override global transitions for color swatches */
-.color-swatch-override {
-  transition: transform 0.2s ease !important;
-  background-image: none !important;
-}
-
-/* Force background colors to display */
-.color-swatch-override[style*="background-color"] {
-  background-image: none !important;
-  background-size: auto !important;
-  background-repeat: no-repeat !important;
-}
-
-/* Force color picker swatches to display colors */
-.color-picker-swatch {
-  background-image: none !important;
-  background-size: auto !important;
-  background-repeat: no-repeat !important;
-  transition: transform 0.2s ease !important;
-}
-
-/* Force ALL elements with inline background-color styles to display properly */
-[style*="background-color"] {
-  background-image: none !important;
-}
-
-/* Override any CSS that might be hiding background colors */
-.w-10.h-10[style*="background-color"] {
-  background-image: none !important;
-  background-size: auto !important;
-  background-repeat: no-repeat !important;
 }
 
 /* Prevent horizontal overflow on all elements */

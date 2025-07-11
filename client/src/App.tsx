@@ -6,16 +6,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import EnhancedHome from "@/pages/enhanced-home";
-import TestMobileMain from "@/pages/test-mobile-main";
-import ColorTest from "@/pages/color-test";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={EnhancedHome} />
-      <Route path="/test-mobile-main" component={TestMobileMain} />
-      <Route path="/color-test" component={ColorTest} />
       <Route component={NotFound} />
     </Switch>
   );
