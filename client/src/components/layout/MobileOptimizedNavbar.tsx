@@ -10,6 +10,7 @@ export default function MobileOptimizedNavbar() {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [notificationCount] = useState(3);
   const [cartTotal] = useState("500.00");
+  const [cartItemCount] = useState(20);
   const { user, isLoggedIn } = useAuth();
   
   // Search functionality
@@ -112,12 +113,17 @@ export default function MobileOptimizedNavbar() {
               <User className="w-6 h-6 text-gray-600 dark:text-gray-300" />
             </div>
 
-            {/* Cart Icon */}
+            {/* Cart Icon with item count */}
             <div className="relative">
               <ShoppingCart 
                 className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors"
                 onClick={() => setIsCartOpen(true)}
               />
+              {cartItemCount > 0 && (
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                  {cartItemCount}
+                </span>
+              )}
             </div>
           </div>
         </div>
