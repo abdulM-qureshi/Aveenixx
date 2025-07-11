@@ -259,7 +259,7 @@ export default function MobileMenu() {
 
             {/* Menu Content */}
             <div className="flex-1 overflow-y-auto">
-              <div className="p-4 space-y-4 pb-6">
+              <div className="pt-6 px-4 pb-6 space-y-6">
               {/* Categories Section */}
               <div>
                 <button
@@ -301,10 +301,8 @@ export default function MobileMenu() {
                 )}
               </div>
 
-
-
               {/* Continuous Content Section */}
-              <div className="border-t dark:border-gray-700 pt-4 space-y-6">
+              <div className="border-t dark:border-gray-700 pt-6 space-y-6">
 
 
                 {/* Best Sellers */}
