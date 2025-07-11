@@ -24,10 +24,35 @@ export default function MobileBottomNav() {
     setIsWishlistOpen(true);
   };
 
+  const handleHomeClick = () => {
+    setActiveTab('home');
+    // Close any open modals
+    setIsLoginOpen(false);
+    setIsWishlistOpen(false);
+    // Scroll to top of page
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleCategoriesClick = () => {
+    setActiveTab('categories');
+    // Could open categories modal or navigate to categories page
+    // For now, just set active state
+  };
+
+  const handleSearchClick = () => {
+    setActiveTab('search');
+    // Could open search modal or navigate to search page
+    // For now, just set active state and scroll to search bar
+    const searchElement = document.querySelector('input[placeholder*="Search"]');
+    if (searchElement) {
+      searchElement.focus();
+    }
+  };
+
   const navItems = [
-    { id: 'home', icon: Home, label: 'Home', href: '/', onClick: () => setActiveTab('home') },
-    { id: 'categories', icon: Grid3X3, label: 'Categories', href: '/categories', onClick: () => setActiveTab('categories') },
-    { id: 'search', icon: Search, label: 'Search', href: '/search', onClick: () => setActiveTab('search') },
+    { id: 'home', icon: Home, label: 'Home', href: '/', onClick: handleHomeClick },
+    { id: 'categories', icon: Grid3X3, label: 'Categories', href: '/categories', onClick: handleCategoriesClick },
+    { id: 'search', icon: Search, label: 'Search', href: '/search', onClick: handleSearchClick },
     { id: 'wishlist', icon: Heart, label: 'Wishlist', href: '/wishlist', badge: 5, onClick: handleWishlistClick },
     { id: 'account', icon: User, label: isLoggedIn ? 'Account' : 'Login', href: '/account', onClick: handleAccountClick }
   ];
