@@ -92,11 +92,21 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     }
   }, [isOpen]);
 
+  // Handle click outside to close modal
+  const handleBackdropClick = (e: React.MouseEvent) => {
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
+  };
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black bg-opacity-50 backdrop-blur-sm">
-      <div className="fixed inset-0 flex flex-col">
+    <div 
+      className="fixed inset-0 z-[100] bg-black bg-opacity-50 backdrop-blur-sm"
+      onClick={handleBackdropClick}
+    >
+      <div className="fixed inset-0 flex flex-col" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className="bg-white dark:bg-gray-800 p-4 shadow-lg">
           <div className="flex items-center space-x-3">
@@ -115,8 +125,8 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   placeholder="Search for products, brands, categories..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-primary-color"
-                  style={{ focusRingColor: 'var(--primary-color)' }}
+                  className="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none focus:ring-2"
+                  style={{ '--tw-ring-color': 'var(--primary-color)' } as any}
                 />
                 <Search className="absolute right-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
               </div>
