@@ -53,7 +53,7 @@ export default function DesktopColorPicker() {
       const totalNavHeight = 180; // Account for utility bar + main nav bar + padding
       setDropdownPosition({
         top: totalNavHeight, // Fixed position at bottom of the yellow navigation bar
-        left: rect.right - 288 // Align to the right of the button
+        left: rect.right - 256 // Align to the right of the button (256px = w-64)
       });
     }
   }, [isOpen]);
@@ -87,13 +87,13 @@ export default function DesktopColorPicker() {
 
       {isOpen && (
         <div 
-          className="fixed w-72 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 z-[9999]"
+          className="fixed w-64 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 z-[9999]"
           style={{
             top: `${dropdownPosition.top}px`,
             left: `${dropdownPosition.left}px`
           }}
         >
-          <div className="p-4">
+          <div className="p-3">
             {/* Header */}
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center">
@@ -107,22 +107,22 @@ export default function DesktopColorPicker() {
             </div>
 
             {/* Popular Colors */}
-            <div className="mb-4">
-              <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-3 uppercase tracking-wide">Popular</h4>
-              <div className="grid grid-cols-3 gap-3">
+            <div className="mb-3">
+              <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2 uppercase tracking-wide">Popular</h4>
+              <div className="grid grid-cols-3 gap-2">
                 {popularColors.map((option) => (
                   <button
                     key={option.value}
                     onClick={() => handleColorChange(option.value)}
-                    className={`group flex flex-col items-center space-y-2 p-4 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
+                    className={`group flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
                       colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
                     }`}
                   >
                     <div 
-                      className="w-10 h-10 rounded-lg shadow-lg group-hover:scale-110 transition-transform duration-200 flex items-center justify-center"
+                      className="w-8 h-8 rounded-md shadow-md group-hover:scale-110 transition-transform duration-200 flex items-center justify-center"
                       style={{ backgroundColor: option.color }}
                     >
-                      <Palette className="w-5 h-5 text-white opacity-90" />
+                      <Palette className="w-4 h-4 text-white opacity-90" />
                     </div>
                     <span className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
                       {option.name}
@@ -134,21 +134,21 @@ export default function DesktopColorPicker() {
 
             {/* Extended Colors */}
             <div>
-              <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-3 uppercase tracking-wide">Extended Palette</h4>
-              <div className="grid grid-cols-3 gap-3">
+              <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2 uppercase tracking-wide">Extended Palette</h4>
+              <div className="grid grid-cols-3 gap-2">
                 {extendedColors.map((option) => (
                   <button
                     key={option.value}
                     onClick={() => handleColorChange(option.value)}
-                    className={`group flex flex-col items-center space-y-2 p-4 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
+                    className={`group flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
                       colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
                     }`}
                   >
                     <div 
-                      className="w-10 h-10 rounded-lg shadow-lg group-hover:scale-110 transition-transform duration-200 flex items-center justify-center"
+                      className="w-8 h-8 rounded-md shadow-md group-hover:scale-110 transition-transform duration-200 flex items-center justify-center"
                       style={{ backgroundColor: option.color }}
                     >
-                      <Palette className="w-5 h-5 text-white opacity-90" />
+                      <Palette className="w-4 h-4 text-white opacity-90" />
                     </div>
                     <span className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
                       {option.name}
