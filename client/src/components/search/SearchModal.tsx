@@ -111,8 +111,8 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       
       {/* Modal content */}
       <div className="fixed top-0 left-0 right-0 bottom-20 flex flex-col bg-white dark:bg-gray-800" onClick={(e) => e.stopPropagation()}>
-        {/* Header */}
-        <div className="bg-white dark:bg-gray-800 p-4 shadow-lg">
+        {/* Search Header */}
+        <div className="bg-white dark:bg-gray-800 p-4 shadow-lg border-b border-gray-200 dark:border-gray-600">
           <div className="flex items-center space-x-3">
             <button
               onClick={onClose}
