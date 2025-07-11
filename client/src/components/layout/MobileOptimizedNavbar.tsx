@@ -1,76 +1,43 @@
-import { useState, useRef, useEffect } from "react";
-import { ShoppingCart, Bell, User, Search, Clock, TrendingUp, X } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ShoppingCart, Bell, GitCompare, X } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
-import LoginModal from "../auth/LoginModal";
 import MobileBottomNav from "./MobileBottomNav";
 import { useAuth } from "../providers/AuthProvider";
 
 export default function MobileOptimizedNavbar() {
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [isNotificationOpen, setIsNotificationOpen] = useState(false);
+  const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [notificationCount] = useState(3);
-
+  const [compareCount] = useState(2);
   const [cartItemCount] = useState(20);
   const { user, isLoggedIn } = useAuth();
   
-  // Search functionality
-  const [searchQuery, setSearchQuery] = useState('');
-  const [isSearchFocused, setIsSearchFocused] = useState(false);
-  const [recentSearches, setRecentSearches] = useState<string[]>(() => {
-    const saved = localStorage.getItem('recentSearches');
-    return saved ? JSON.parse(saved) : ['iPhone 15', 'Samsung Galaxy', 'MacBook Pro'];
-  });
-  const searchRef = useRef<HTMLDivElement>(null);
-  
-  // Mock trending searches
-  const trendingSearches = [
-    'iPhone 15 Pro Max',
-    'Samsung Galaxy S24',
-    'MacBook Pro M3',
-    'AirPods Pro',
-    'Apple Watch Ultra',
-    'Gaming Laptop'
+  // Mock notifications
+  const notifications = [
+    { id: 1, title: "Order Shipped", message: "Your iPhone 15 Pro Max has shipped!", time: "2 min ago", type: "order" },
+    { id: 2, title: "Flash Sale", message: "50% off Samsung Galaxy S24 - Limited time!", time: "1 hour ago", type: "sale" },
+    { id: 3, title: "Back in Stock", message: "MacBook Pro M3 is available again", time: "3 hours ago", type: "stock" }
   ];
   
-  const handleSearch = (query: string) => {
-    if (query.trim()) {
-      const updatedSearches = [query, ...recentSearches.filter(s => s !== query)].slice(0, 5);
-      setRecentSearches(updatedSearches);
-      localStorage.setItem('recentSearches', JSON.stringify(updatedSearches));
-    }
-    setSearchQuery('');
-    setIsSearchFocused(false);
-  };
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    handleSearch(searchQuery);
-  };
-
-  const selectSuggestion = (suggestion: string) => {
-    setSearchQuery(suggestion);
-    handleSearch(suggestion);
-  };
-
-  const clearRecentSearches = () => {
-    setRecentSearches([]);
-    localStorage.removeItem('recentSearches');
-  };
-
-  const filteredTrending = trendingSearches.filter(item => 
-    item.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  const filteredRecent = recentSearches.filter(item => 
-    item.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  // Close search dropdown when clicking outside
+  // Mock compare products
+  const compareProducts = [
+    { id: 1, name: "iPhone 15 Pro Max", price: "$1,199", image: "/api/placeholder/60/60" },
+    { id: 2, name: "Samsung Galaxy S24", price: "$899", image: "/api/placeholder/60/60" }
+  ];
+  
+  // Close dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
-        setIsSearchFocused(false);
+      if (!event.target) return;
+      
+      const target = event.target as HTMLElement;
+      if (!target.closest('.notification-dropdown') && !target.closest('.notification-trigger')) {
+        setIsNotificationOpen(false);
+      }
+      if (!target.closest('.compare-dropdown') && !target.closest('.compare-trigger')) {
+        setIsCompareOpen(false);
       }
     };
 
@@ -97,11 +64,14 @@ export default function MobileOptimizedNavbar() {
             </div>
           </div>
 
-          {/* Mobile-optimized right side with cart value */}
-          <div className="flex items-center space-x-4">
-            {/* Notification icon */}
+          {/* Optimized right side - Key actions only */}
+          <div className="flex items-center space-x-3">
+            {/* Notification icon with dropdown */}
             <div className="relative">
-              <Bell className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
+              <Bell 
+                className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors notification-trigger" 
+                onClick={() => setIsNotificationOpen(!isNotificationOpen)}
+              />
               {notificationCount > 0 && (
                 <span className="absolute -top-3 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
                   {notificationCount}
@@ -109,9 +79,17 @@ export default function MobileOptimizedNavbar() {
               )}
             </div>
 
-            {/* User icon */}
-            <div className="flex items-center cursor-pointer" onClick={() => setIsLoginOpen(true)}>
-              <User className="w-6 h-6 text-gray-600 dark:text-gray-300" />
+            {/* Compare Products icon */}
+            <div className="relative">
+              <GitCompare 
+                className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors compare-trigger" 
+                onClick={() => setIsCompareOpen(!isCompareOpen)}
+              />
+              {compareCount > 0 && (
+                <span className="absolute -top-3 -right-2 bg-blue-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                  {compareCount}
+                </span>
+              )}
             </div>
 
             {/* Cart Icon with item count */}
@@ -129,95 +107,85 @@ export default function MobileOptimizedNavbar() {
         </div>
       </div>
 
-      {/* Mobile Search Bar - Fixed below header */}
-      <div className="fixed top-[76px] left-0 right-0 z-40 bg-white dark:bg-gray-800 px-4 py-4 border-b border-gray-200 dark:border-gray-600 shadow-sm">
-        <div className="relative" ref={searchRef}>
-          <form onSubmit={handleSearchSubmit} className="flex rounded-full p-1" style={{ backgroundColor: 'var(--primary-color)' }}>
-            <input
-              type="text"
-              placeholder="Search for Products"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onFocus={() => setIsSearchFocused(true)}
-              className="flex-1 px-4 py-2 bg-white dark:bg-gray-700 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none"
-            />
-            <button type="submit" className="p-2 rounded-full transition-colors hover:bg-white/20">
-              <Search className="w-5 h-5 text-white hover:text-white/80 transition-colors" />
-            </button>
-          </form>
-          
-          {/* Search Dropdown */}
-          {isSearchFocused && (
-            <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg shadow-lg z-[100] max-h-64 overflow-y-auto">
-              {/* Recent Searches */}
-              {recentSearches.length > 0 && (
-                <div className="p-3 border-b border-gray-200 dark:border-gray-600">
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-sm font-medium text-gray-900 dark:text-white flex items-center">
-                      <Clock className="w-4 h-4 mr-2 text-gray-500" />
-                      Recent
-                    </h3>
-                    <button
-                      onClick={clearRecentSearches}
-                      className="text-xs text-gray-500 hover:text-red-500 transition-colors flex items-center"
-                    >
-                      <X className="w-3 h-3 mr-1" />
-                      Clear
-                    </button>
+      {/* Notification Dropdown */}
+      {isNotificationOpen && (
+        <div className="fixed top-[76px] right-4 z-[100] w-80 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg shadow-lg notification-dropdown">
+          <div className="p-4 border-b border-gray-200 dark:border-gray-600">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Notifications</h3>
+              <button
+                onClick={() => setIsNotificationOpen(false)}
+                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+          <div className="max-h-96 overflow-y-auto">
+            {notifications.map((notification) => (
+              <div key={notification.id} className="p-4 border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                <div className="flex items-start space-x-3">
+                  <div className={`w-2 h-2 rounded-full mt-2 ${
+                    notification.type === 'order' ? 'bg-green-500' :
+                    notification.type === 'sale' ? 'bg-red-500' : 'bg-blue-500'
+                  }`} />
+                  <div className="flex-1">
+                    <h4 className="text-sm font-medium text-gray-900 dark:text-white">{notification.title}</h4>
+                    <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{notification.message}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">{notification.time}</p>
                   </div>
-                  <div className="space-y-1">
-                    {filteredRecent.map((search, index) => (
-                      <button
-                        key={index}
-                        onClick={() => selectSuggestion(search)}
-                        className="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
-                      >
-                        {search}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              
-              {/* Trending Searches */}
-              <div className="p-3">
-                <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-2 flex items-center">
-                  <TrendingUp className="w-4 h-4 mr-2 text-gray-500" />
-                  Trending
-                </h3>
-                <div className="space-y-1">
-                  {filteredTrending.map((search, index) => (
-                    <button
-                      key={index}
-                      onClick={() => selectSuggestion(search)}
-                      className="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
-                    >
-                      {search}
-                    </button>
-                  ))}
                 </div>
               </div>
-              
-              {/* No Results */}
-              {searchQuery && filteredTrending.length === 0 && filteredRecent.length === 0 && (
-                <div className="p-4 text-center text-gray-500 dark:text-gray-400 text-sm">
-                  No suggestions found for "{searchQuery}"
-                </div>
-              )}
-            </div>
-          )}
+            ))}
+          </div>
+          <div className="p-3 border-t border-gray-200 dark:border-gray-600">
+            <button className="w-full text-center text-sm text-primary-color hover:underline" style={{ color: 'var(--primary-color)' }}>
+              View All Notifications
+            </button>
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Compare Products Dropdown */}
+      {isCompareOpen && (
+        <div className="fixed top-[76px] right-4 z-[100] w-80 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg shadow-lg compare-dropdown">
+          <div className="p-4 border-b border-gray-200 dark:border-gray-600">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Compare Products</h3>
+              <button
+                onClick={() => setIsCompareOpen(false)}
+                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+          <div className="p-4 space-y-3">
+            {compareProducts.map((product) => (
+              <div key={product.id} className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                <img src={product.image} alt={product.name} className="w-12 h-12 object-cover rounded" />
+                <div className="flex-1">
+                  <h4 className="text-sm font-medium text-gray-900 dark:text-white truncate">{product.name}</h4>
+                  <p className="text-sm text-primary-color font-semibold" style={{ color: 'var(--primary-color)' }}>{product.price}</p>
+                </div>
+                <button className="text-gray-400 hover:text-red-500 transition-colors">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+          <div className="p-3 border-t border-gray-200 dark:border-gray-600">
+            <button className="w-full py-2 text-white rounded-lg font-medium transition-colors" style={{ backgroundColor: 'var(--primary-color)' }}>
+              Compare Now
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Mobile-optimized Cart Dropdown */}
       <CartDropdown 
         isOpen={isCartOpen} 
         onClose={() => setIsCartOpen(false)} 
-      />
-      
-      <LoginModal 
-        isOpen={isLoginOpen} 
-        onClose={() => setIsLoginOpen(false)} 
       />
       
       {/* Mobile Bottom Navigation */}
