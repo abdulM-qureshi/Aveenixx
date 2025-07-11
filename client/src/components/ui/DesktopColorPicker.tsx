@@ -78,10 +78,6 @@ export default function DesktopColorPicker() {
       >
         <Palette className="w-4 h-4" />
         <span className="hidden md:inline">Color</span>
-        <div 
-          className="w-4 h-4 rounded-full border-2 border-white shadow-sm"
-          style={{ backgroundColor: currentColor.color }}
-        />
         <ChevronDown className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
