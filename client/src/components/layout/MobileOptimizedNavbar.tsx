@@ -113,17 +113,21 @@ export default function MobileOptimizedNavbar() {
               <User className="w-6 h-6 text-gray-600 dark:text-gray-300" />
             </div>
 
-            {/* Cart Icon with item count */}
-            <div className="relative">
-              <ShoppingCart 
-                className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors"
-                onClick={() => setIsCartOpen(true)}
-              />
-              {cartItemCount > 0 && (
-                <span className="absolute -top-3 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
-                  {cartItemCount}
-                </span>
-              )}
+            {/* Cart Icon with item count and value */}
+            <div className="flex items-center cursor-pointer" onClick={() => setIsCartOpen(true)}>
+              <div className="relative">
+                <ShoppingCart 
+                  className="w-6 h-6 text-gray-600 dark:text-gray-300 hover:text-primary-color transition-colors"
+                />
+                {cartItemCount > 0 && (
+                  <span className="absolute -top-3 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                    {cartItemCount}
+                  </span>
+                )}
+              </div>
+              <span className="ml-1 text-xs font-semibold text-gray-900 dark:text-white hover:text-primary-color transition-colors">
+                ${cartTotal}
+              </span>
             </div>
           </div>
         </div>
