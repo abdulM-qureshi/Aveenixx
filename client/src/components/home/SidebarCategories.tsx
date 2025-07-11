@@ -80,31 +80,35 @@ export default function SidebarCategories() {
           </div>
         </div>
         <div className="space-y-3">
-          {bestSellerProducts.map((product, index) => (
-            <div key={product.id} className="group relative flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-all duration-200 hover:shadow-md">
+          {bestSellerProducts.slice(0, 5).map((product, index) => (
+            <div key={product.id} className="group relative flex items-start space-x-3 p-3 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-all duration-200 hover:shadow-md border border-transparent hover:border-gray-200 dark:hover:border-gray-600">
               {/* Product Image */}
-              <div className="relative">
+              <div className="relative flex-shrink-0">
                 <img 
                   src={product.imageUrl} 
                   alt={product.name} 
-                  className="w-12 h-12 object-cover rounded-lg group-hover:scale-105 transition-transform duration-200" 
+                  className="w-16 h-16 object-cover rounded-lg group-hover:scale-105 transition-transform duration-200" 
                 />
                 {/* Best Seller Badge */}
-                <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
-                  <Flame className="w-2 h-2 text-white" />
+                <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
+                  <Flame className="w-2.5 h-2.5 text-white" />
+                </div>
+                {/* Rank Badge */}
+                <div className="absolute -top-1 -left-1 w-5 h-5 bg-yellow-500 rounded-full flex items-center justify-center">
+                  <span className="text-xs font-bold text-white">#{index + 1}</span>
                 </div>
               </div>
               
               {/* Product Details */}
               <div className="flex-1 min-w-0">
-                <h4 className="text-sm font-medium text-gray-900 dark:text-white truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                <h4 className="text-sm font-medium text-gray-900 dark:text-white truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-tight">
                   {product.name}
                 </h4>
                 <div className="flex items-center mt-1">
                   {renderStars(product.rating || "0")}
                   <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
                 </div>
-                <div className="flex items-center justify-between mt-1">
+                <div className="flex items-center justify-between mt-2">
                   <div className="flex items-center space-x-2">
                     <p className="text-sm font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
                     {product.originalPrice && (
@@ -119,10 +123,24 @@ export default function SidebarCategories() {
                 </div>
                 
                 {/* Stock Status */}
-                <div className="flex items-center mt-1 text-xs">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-1"></div>
-                  <span className="text-gray-500">In Stock</span>
-                  <span className="ml-auto text-orange-600 font-medium">Only {Math.floor(Math.random() * 5) + 1} left!</span>
+                <div className="flex items-center justify-between mt-2 text-xs">
+                  <div className="flex items-center">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mr-1"></div>
+                    <span className="text-gray-500">In Stock</span>
+                  </div>
+                  <span className="text-orange-600 font-medium">Only {Math.floor(Math.random() * 5) + 1} left!</span>
+                </div>
+                
+                {/* Sales Badge */}
+                <div className="flex items-center justify-between mt-2">
+                  <div className="flex items-center text-xs">
+                    <TrendingUp className="w-3 h-3 mr-1 text-green-500" />
+                    <span className="text-green-600 font-medium">{Math.floor(Math.random() * 100) + 50} sold today</span>
+                  </div>
+                  <div className="flex items-center text-xs">
+                    <Star className="w-3 h-3 mr-1 text-yellow-500" />
+                    <span className="text-gray-500">Best Seller</span>
+                  </div>
                 </div>
               </div>
               
