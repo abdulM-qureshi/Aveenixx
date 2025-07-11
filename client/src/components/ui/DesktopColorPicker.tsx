@@ -50,9 +50,9 @@ export default function DesktopColorPicker() {
     if (isOpen && buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
       // Position dropdown at bottom of yellow navigation bar
-      const totalNavHeight = 120; // Account for utility bar + main nav bar
+      const totalNavHeight = 180; // Account for utility bar + main nav bar + padding
       setDropdownPosition({
-        top: totalNavHeight + 4, // Fixed position below the yellow navigation bar
+        top: totalNavHeight, // Fixed position at bottom of the yellow navigation bar
         left: rect.right - 288 // Align to the right of the button
       });
     }
