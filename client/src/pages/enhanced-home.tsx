@@ -55,8 +55,10 @@ export default function EnhancedHome() {
               {/* Enhanced Hero Section */}
               <HeroBannerCarousel />
               
-              {/* Advertising Tiles */}
-              <AdvertisingTiles />
+              {/* Advertising Tiles - Reduced spacing to align with sidebar */}
+              <div className="-mt-2">
+                <AdvertisingTiles />
+              </div>
               
               {/* Trust Badges */}
               <TrustBadges />
