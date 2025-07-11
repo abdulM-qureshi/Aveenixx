@@ -45,51 +45,39 @@ export default function EnhancedHome() {
       )}
       
       <div className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
-        {/* Main Content - Add padding top for fixed header */}
+        {/* Main Content */}
         <div className={`mx-auto px-4 py-6 md:py-8 max-w-full md:max-w-1500 ${isActualMobile ? 'pt-[164px]' : ''}`}>
           <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
             <SidebarCategories />
-            <div className="flex-1 space-y-8 w-full lg:w-auto">
-              {/* Enhanced Hero Section */}
+            <main className="flex-1 space-y-8 w-full lg:w-auto">
               <HeroBannerCarousel />
               
-              {/* Advertising Tiles - Reduced spacing to align with sidebar */}
               <div className="-mt-12">
                 <AdvertisingTiles />
               </div>
               
-              {/* Trust Badges */}
               <TrustBadges />
-              
-              {/* Category Tiles */}
               <CategoryHighlightTiles />
               
-              {/* Recently Added Section */}
-              <div>
+              <section>
                 <div className="flex justify-between items-center mb-6">
                   <div className="relative">
-                    <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3 leading-tight">Recently Added</h2>
+                    <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3">Recently Added</h2>
                     <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
                   </div>
                   <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
                 </div>
-
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
                   {recentProducts.slice(0, isMobile ? 4 : 6).map((product) => (
                     <ProductCard key={product.id} product={product} />
                   ))}
                 </div>
-              </div>
+              </section>
 
-              {/* Daily Deals Section */}
               <DailyDealsSection />
-              
-              {/* Smartphones Section */}
               <SmartphonesSection />
-              
-              {/* Product Grid */}
               <ProductGrid />
-            </div>
+            </main>
           </div>
         </div>
       </div>

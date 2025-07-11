@@ -4,35 +4,38 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Desktop Optimization: Smooth scrolling */
+/* Layout and scrolling optimizations */
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
 }
 
-/* Prevent horizontal scrolling on mobile */
 body {
   overflow-x: hidden;
   max-width: 100vw;
 }
 
-/* Desktop Optimization: Hardware acceleration for animations */
+/* Animation and hover effects */
 .hw-accel {
   transform: translateZ(0);
   will-change: transform;
 }
 
-/* Desktop Optimization: Improved button hover effects */
-.btn-hover {
+.btn-hover,
+.btn-enhanced {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.btn-hover:hover {
+.btn-hover:hover,
+.btn-enhanced:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
-/* Desktop Optimization: Improved card hover effects */
+.btn-enhanced:active {
+  transform: translateY(0);
+}
+
 .card-hover {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -104,8 +107,9 @@ body {
   --aveenix-dark: hsl(220, 13%, 18%);
 }
 
-/* Utility class for dynamic hover colors */
-.hover-color-text:hover {
+/* Theme color utility classes */
+.hover-color-text:hover,
+.hover-theme-color:hover {
   color: var(--hover-color) !important;
   transform: translateY(-1px);
 }
@@ -119,7 +123,12 @@ body {
   border-color: var(--hover-color) !important;
 }
 
-/* Fix mobile touch behavior to prevent buttons from staying active */
+.theme-color {
+  color: var(--hover-color) !important;
+  transition: var(--theme-transition);
+}
+
+/* Mobile touch behavior optimization */
 @media (hover: none) and (pointer: coarse) {
   .hover-color-text:hover {
     transform: none;
@@ -135,17 +144,6 @@ body {
   }
 }
 
-/* New utility class for theme color hover - to replace Tailwind arbitrary values */
-.hover-theme-color:hover {
-  color: var(--hover-color) !important;
-}
-
-/* Utility class for direct theme color (not just on hover) */
-.theme-color {
-  color: var(--hover-color) !important;
-  transition: var(--theme-transition);
-}
-
 /* Smooth theme color transitions for all elements */
 [style*="--primary-color"], 
 [style*="--hover-color"] {
@@ -157,19 +155,7 @@ body {
   transition: var(--theme-transition);
 }
 
-/* Enhanced button animations */
-.btn-enhanced {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.btn-enhanced:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-}
-
-.btn-enhanced:active {
-  transform: translateY(0);
-}
+/* Enhanced button animations - consolidated above */
 
 /* Color Theme Variations */
 .theme-yellow {

@@ -1,94 +1,49 @@
-import { mockProducts, recentProducts, recentlyViewedProducts, featuredProducts } from "@/lib/products";
+import { mockProducts, recentProducts, recentlyViewedProducts } from "@/lib/products";
 import ProductCard from "./ProductCard";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Heart, Eye, Scale } from "lucide-react";
+
+// Reusable section header component
+const SectionHeader = ({ title, viewAllLink = "#" }: { title: string; viewAllLink?: string }) => (
+  <div className="flex justify-between items-center mb-6">
+    <div className="relative">
+      <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3">{title}</h2>
+      <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+    </div>
+    <a href={viewAllLink} className="hover-color-text text-sm font-medium">View All →</a>
+  </div>
+);
+
+// Reusable product grid component
+const ProductSection = ({ 
+  title, 
+  products, 
+  isMobile, 
+  itemCount = 6 
+}: { 
+  title: string; 
+  products: any[]; 
+  isMobile: boolean; 
+  itemCount?: number; 
+}) => (
+  <section>
+    <SectionHeader title={title} />
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
+      {products.slice(0, isMobile ? 4 : itemCount).map((product) => (
+        <ProductCard key={product.id} product={product} />
+      ))}
+    </div>
+  </section>
+);
 
 export default function ProductGrid() {
   const isMobile = useIsMobile();
-  
-  const getIconForCategory = (category: string) => {
-    const icons: { [key: string]: string } = {
-      "Tablets": "fas fa-tablet-alt",
-      "Cameras": "fas fa-camera",
-      "Gaming": "fas fa-gamepad",
-      "TVs": "fas fa-tv",
-      "Monitors": "fas fa-desktop",
-      "Networking": "fas fa-router",
-    };
-    return icons[category] || "fas fa-box";
-  };
 
   return (
     <div className="space-y-8">
-      {/* Laptops Section */}
-      <div>
-        <div className="flex justify-between items-center mb-6">
-          <div className="relative">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3 leading-tight">Laptops</h2>
-            <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-          </div>
-          <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
-          {recentProducts.slice(0, isMobile ? 4 : 6).map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </div>
-
-      {/* Clothing Section */}
-      <div>
-        <div className="flex justify-between items-center mb-6">
-          <div className="relative">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3 leading-tight">Clothing</h2>
-            <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-          </div>
-          <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
-          {mockProducts.slice(0, isMobile ? 4 : 6).map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </div>
-
-      {/* Recommended Section */}
-      <div>
-        <div className="flex justify-between items-center mb-6">
-          <div className="relative">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3 leading-tight">Recommended</h2>
-            <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-          </div>
-          <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
-          {mockProducts.slice(0, isMobile ? 4 : 6).map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </div>
-
-      {/* Recently Viewed Section */}
-      <div>
-        <div className="flex justify-between items-center mb-6">
-          <div className="relative">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3 leading-tight">Recently Viewed</h2>
-            <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-          </div>
-          <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
-        </div>
-        
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
-          {recentlyViewedProducts.slice(0, isMobile ? 6 : 6).map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </div>
-
-
+      <ProductSection title="Laptops" products={recentProducts} isMobile={isMobile} />
+      <ProductSection title="Clothing" products={mockProducts} isMobile={isMobile} />
+      <ProductSection title="Recommended" products={mockProducts} isMobile={isMobile} />
+      <ProductSection title="Recently Viewed" products={recentlyViewedProducts} isMobile={isMobile} />
     </div>
   );
 }
