@@ -50,8 +50,8 @@ export default function DesktopColorPicker() {
     if (isOpen && buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
       setDropdownPosition({
-        top: rect.bottom + window.scrollY + 8,
-        left: rect.right - 288 + window.scrollX // 288px = w-72 dropdown width
+        top: rect.bottom + 4, // Remove window.scrollY to keep it fixed relative to viewport
+        left: rect.right - 288 // Remove window.scrollX and use viewport-relative positioning
       });
     }
   }, [isOpen]);
