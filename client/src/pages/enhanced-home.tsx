@@ -56,7 +56,7 @@ export default function EnhancedHome() {
               <HeroBannerCarousel />
               
               {/* Advertising Tiles - Reduced spacing to align with sidebar */}
-              <div className="-mt-8">
+              <div className="-mt-10">
                 <AdvertisingTiles />
               </div>
               
