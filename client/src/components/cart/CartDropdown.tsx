@@ -15,6 +15,8 @@ interface CartDropdownProps {
 }
 
 export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
+  const [isAnimating, setIsAnimating] = useState(false);
+  
   // Mock cart items - in a real app, this would come from state management
   const [cartItems, setCartItems] = useState<CartItem[]>([
     {
@@ -103,11 +105,13 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
     }
   ]);
 
-  // Add body scroll lock effects
+  // Add body scroll lock effects and animation timing
   useEffect(() => {
     if (isOpen) {
       document.body.classList.add('menu-open');
+      setTimeout(() => setIsAnimating(true), 10);
     } else {
+      setIsAnimating(false);
       document.body.classList.remove('menu-open');
     }
     
@@ -140,13 +144,13 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
     <>
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black bg-opacity-60 z-[110]"
+        className={`fixed inset-0 bg-black bg-opacity-60 z-[110] transition-opacity duration-300 ${isAnimating ? 'opacity-100' : 'opacity-0'}`}
         onClick={onClose}
         style={{ touchAction: 'none' }}
       />
       
       {/* Cart Dropdown */}
-      <div className="fixed top-0 right-0 h-full w-full max-w-md sm:w-80 bg-white dark:bg-gray-800 shadow-2xl z-[120] transform transition-transform duration-300 ease-out translate-x-0 flex flex-col"
+      <div className={`fixed top-0 right-0 h-full w-full max-w-md sm:w-80 bg-white dark:bg-gray-800 shadow-2xl z-[120] transform transition-transform duration-300 ease-out flex flex-col ${isAnimating ? 'translate-x-0' : 'translate-x-full'}`}
         style={{ touchAction: 'pan-y' }}>
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
