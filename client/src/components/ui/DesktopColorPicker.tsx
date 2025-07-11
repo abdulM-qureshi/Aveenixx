@@ -74,7 +74,7 @@ export default function DesktopColorPicker() {
       <button
         ref={buttonRef}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center space-x-2 px-3 py-2 text-sm text-gray-800 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white transition-colors"
+        className="flex items-center space-x-2 px-3 py-2 text-sm text-gray-800 dark:text-gray-200 hover:text-white dark:hover:text-white transition-colors"
       >
         <Palette className="w-4 h-4" />
         <span className="hidden md:inline">Color</span>
