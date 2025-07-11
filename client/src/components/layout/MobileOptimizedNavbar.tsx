@@ -97,7 +97,7 @@ export default function MobileOptimizedNavbar() {
           </div>
 
           {/* Mobile-optimized right side with cart value */}
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-4">
             {/* Notification icon */}
             <div className="relative">
               <Bell className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors" />
