@@ -112,18 +112,12 @@ export default function MobileOptimizedNavbar() {
               <User className="w-6 h-6 text-gray-600 dark:text-gray-300" />
             </div>
 
-            {/* Cart Icon with value display */}
-            <div className="relative flex items-center">
+            {/* Cart Icon */}
+            <div className="relative">
               <ShoppingCart 
                 className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors"
                 onClick={() => setIsCartOpen(true)}
               />
-              <span 
-                className="ml-1.5 text-sm font-semibold text-gray-900 dark:text-white cursor-pointer hover:text-primary-color transition-colors"
-                onClick={() => setIsCartOpen(true)}
-              >
-                ${cartTotal}
-              </span>
             </div>
           </div>
         </div>
