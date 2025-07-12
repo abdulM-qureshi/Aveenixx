@@ -119,7 +119,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
       <div className={`fixed top-0 right-0 h-full w-full max-w-md sm:w-80 bg-white dark:bg-gray-800 shadow-2xl z-[120] transform transition-transform duration-300 ease-out flex flex-col ${isAnimating ? 'translate-x-0' : 'translate-x-full'}`}
         style={{ touchAction: 'pan-y' }}>
         {/* Header */}
-        <div className="flex items-center justify-between p-3 border-b dark:border-gray-700 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
+        <div className="flex items-center justify-between px-4 py-4 border-b dark:border-gray-700 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
           <div className="flex items-center">
             <span className="bg-red-500 text-white px-2.5 py-1.5 rounded mr-2.5 text-xl font-bold">A</span>
             <div className="flex flex-col">
