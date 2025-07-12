@@ -122,6 +122,13 @@ Preferred communication style: Simple, everyday language.
 - Font Awesome CSS import should be moved above Tailwind imports in `client/src/index.css`
 - Currently causing a build warning but not affecting functionality
 
+### Category/Shop Page Implementation
+- **Shop Page Route**: /category/:category with dynamic category filtering
+- **Available Categories**: electronics, furniture, kitchen, home, sports, books, clothing, beauty, toys, health
+- **Shop Page Functionality**: Product listing, filtering, sorting, and search within categories
+- **E-commerce Terminology**: CategoryPage also called "shop page" in standard e-commerce
+- **Current Limitation**: No default "All Categories" page - requires specific category in URL
+
 ## Recent Changes
 
 ### July 09, 2025 - Samsung S23 Mobile Menu Optimization & Layout Fixes

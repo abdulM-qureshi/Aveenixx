@@ -13,8 +13,8 @@ import CheckoutPage from "@/pages/CheckoutPage";
 import CheckoutSuccessPage from "@/pages/CheckoutSuccessPage";
 import ThankYouPage from "@/pages/ThankYouPage";
 import SearchPage from "@/pages/SearchPage";
-import CategoryPage from "@/pages/CategoryPage";
-import TestUnifiedLayout from "@/pages/TestUnifiedLayout";
+import CategoriesPage from "@/pages/CategoriesPage";
+import ShopPage from "@/pages/ShopPage";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -27,8 +27,8 @@ function Router() {
       <Route path="/checkout/success" component={CheckoutSuccessPage} />
       <Route path="/thank-you" component={ThankYouPage} />
       <Route path="/search" component={SearchPage} />
-      <Route path="/category/:category" component={CategoryPage} />
-      <Route path="/test-unified" component={TestUnifiedLayout} />
+      <Route path="/categories/:category" component={CategoriesPage} />
+      <Route path="/shop" component={ShopPage} />
       <Route component={NotFound} />
     </Switch>
   );
