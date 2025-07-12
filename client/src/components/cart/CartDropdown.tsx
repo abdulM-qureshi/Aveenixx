@@ -45,6 +45,20 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
       price: 1199.99,
       quantity: 1,
       image: 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&h=400&fit=crop&crop=center'
+    },
+    {
+      id: '5',
+      name: 'MacBook Pro 16"',
+      price: 2499.99,
+      quantity: 1,
+      image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop&crop=center'
+    },
+    {
+      id: '6',
+      name: 'AirPods Pro 2',
+      price: 249.99,
+      quantity: 2,
+      image: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400&h=400&fit=crop&crop=center'
     }
   ]);
 
