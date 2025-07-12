@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag, Shield, FileText, Lock, Scale, Map, ScrollText, Heart, UserCircle, Bell, LogOut, Clock, TrendingUp, ShoppingCart, MessageCircle, Headphones } from "lucide-react";
 import { useTheme } from "../providers/ThemeProvider";
 import { useAuth } from "../providers/AuthProvider";
+import { useLocalization } from "../providers/LocalizationProvider";
 import { mockCategories, featuredProducts, bestSellerProducts, hotProducts, flashSaleProducts } from "@/lib/products";
 import { legalPolicies } from "@/lib/policies";
 import StoreLocatorModal from "../services/StoreLocatorModal";
@@ -10,6 +11,7 @@ import CustomerSupportModal from "../services/CustomerSupportModal";
 export default function MobileMenu() {
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
   const { user, isLoggedIn, logout } = useAuth();
+  const { selectedCountry, selectedLanguage, selectedCurrency, setSelectedCountry, setSelectedLanguage, setSelectedCurrency, countries, languages, currencies } = useLocalization();
   const [isOpen, setIsOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
@@ -20,11 +22,6 @@ export default function MobileMenu() {
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const searchRef = useRef<HTMLDivElement>(null);
   
-  // Language/Currency/Country state
-  const [selectedCountry, setSelectedCountry] = useState({ code: 'US', name: 'United States', flag: '🇺🇸' });
-  const [selectedLanguage, setSelectedLanguage] = useState({ code: 'en', name: 'English', flag: '🇺🇸' });
-  const [selectedCurrency, setSelectedCurrency] = useState({ code: 'USD', name: 'US Dollar', symbol: '$' });
-  
   // Services modals state
   const [isStoreLocatorOpen, setIsStoreLocatorOpen] = useState(false);
   const [isCustomerSupportOpen, setIsCustomerSupportOpen] = useState(false);
@@ -34,39 +31,7 @@ export default function MobileMenu() {
     setIsOpen(!isOpen);
   };
   
-  // Language/Currency/Country data
-  const countries = [
-    { code: 'US', name: 'United States', flag: '🇺🇸' },
-    { code: 'CA', name: 'Canada', flag: '🇨🇦' },
-    { code: 'GB', name: 'United Kingdom', flag: '🇬🇧' },
-    { code: 'DE', name: 'Germany', flag: '🇩🇪' },
-    { code: 'FR', name: 'France', flag: '🇫🇷' },
-    { code: 'JP', name: 'Japan', flag: '🇯🇵' },
-    { code: 'AU', name: 'Australia', flag: '🇦🇺' },
-    { code: 'IN', name: 'India', flag: '🇮🇳' }
-  ];
-  
-  const languages = [
-    { code: 'en', name: 'English', flag: '🇺🇸' },
-    { code: 'es', name: 'Español', flag: '🇪🇸' },
-    { code: 'fr', name: 'Français', flag: '🇫🇷' },
-    { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
-    { code: 'ja', name: '日本語', flag: '🇯🇵' },
-    { code: 'zh', name: '中文', flag: '🇨🇳' },
-    { code: 'pt', name: 'Português', flag: '🇵🇹' },
-    { code: 'it', name: 'Italiano', flag: '🇮🇹' }
-  ];
-  
-  const currencies = [
-    { code: 'USD', name: 'US Dollar', symbol: '$' },
-    { code: 'EUR', name: 'Euro', symbol: '€' },
-    { code: 'GBP', name: 'British Pound', symbol: '£' },
-    { code: 'CAD', name: 'Canadian Dollar', symbol: 'C$' },
-    { code: 'JPY', name: 'Japanese Yen', symbol: '¥' },
-    { code: 'AUD', name: 'Australian Dollar', symbol: 'A$' },
-    { code: 'CHF', name: 'Swiss Franc', symbol: 'CHF' },
-    { code: 'INR', name: 'Indian Rupee', symbol: '₹' }
-  ];
+
 
   // Trending searches data
   const trendingSearches = [

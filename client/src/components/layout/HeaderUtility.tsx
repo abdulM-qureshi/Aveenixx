@@ -1,131 +1,18 @@
 import { useState, useEffect, useRef } from "react";
 import { Store, MapPin, Package, ShoppingBag, User, ChevronDown } from "lucide-react";
 import { useAuth } from '../providers/AuthProvider';
+import { useLocalization } from '../providers/LocalizationProvider';
 import WeatherWidget from '../ui/WeatherWidget';
 import LoginModal from '../auth/LoginModal';
 
-const countries = [
-  { code: 'US', name: 'United States', flag: '🇺🇸' },
-  { code: 'CA', name: 'Canada', flag: '🇨🇦' },
-  { code: 'GB', name: 'United Kingdom', flag: '🇬🇧' },
-  { code: 'DE', name: 'Germany', flag: '🇩🇪' },
-  { code: 'FR', name: 'France', flag: '🇫🇷' },
-  { code: 'AU', name: 'Australia', flag: '🇦🇺' },
-  { code: 'JP', name: 'Japan', flag: '🇯🇵' },
-  { code: 'KR', name: 'South Korea', flag: '🇰🇷' },
-  { code: 'IN', name: 'India', flag: '🇮🇳' },
-  { code: 'BR', name: 'Brazil', flag: '🇧🇷' },
-  { code: 'MX', name: 'Mexico', flag: '🇲🇽' },
-  { code: 'IT', name: 'Italy', flag: '🇮🇹' },
-  { code: 'ES', name: 'Spain', flag: '🇪🇸' },
-  { code: 'NL', name: 'Netherlands', flag: '🇳🇱' },
-  { code: 'SE', name: 'Sweden', flag: '🇸🇪' },
-];
 
-const languages = [
-  { code: 'en', name: 'English', nativeName: 'English' },
-  { code: 'es', name: 'Spanish', nativeName: 'Español' },
-  { code: 'fr', name: 'French', nativeName: 'Français' },
-  { code: 'de', name: 'German', nativeName: 'Deutsch' },
-  { code: 'it', name: 'Italian', nativeName: 'Italiano' },
-  { code: 'pt', name: 'Portuguese', nativeName: 'Português' },
-  { code: 'ru', name: 'Russian', nativeName: 'Русский' },
-  { code: 'ja', name: 'Japanese', nativeName: '日本語' },
-  { code: 'ko', name: 'Korean', nativeName: '한국어' },
-  { code: 'zh', name: 'Chinese', nativeName: '中文' },
-  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी' },
-  { code: 'ar', name: 'Arabic', nativeName: 'العربية' },
-  { code: 'th', name: 'Thai', nativeName: 'ไทย' },
-  { code: 'vi', name: 'Vietnamese', nativeName: 'Tiếng Việt' },
-  { code: 'tr', name: 'Turkish', nativeName: 'Türkçe' },
-];
-
-const currencies = [
-  { code: 'USD', name: 'US Dollar', symbol: '$' },
-  { code: 'EUR', name: 'Euro', symbol: '€' },
-  { code: 'GBP', name: 'British Pound', symbol: '£' },
-  { code: 'JPY', name: 'Japanese Yen', symbol: '¥' },
-  { code: 'CAD', name: 'Canadian Dollar', symbol: 'C$' },
-  { code: 'AUD', name: 'Australian Dollar', symbol: 'A$' },
-  { code: 'CHF', name: 'Swiss Franc', symbol: 'Fr' },
-  { code: 'CNY', name: 'Chinese Yuan', symbol: '¥' },
-  { code: 'KRW', name: 'South Korean Won', symbol: '₩' },
-  { code: 'INR', name: 'Indian Rupee', symbol: '₹' },
-  { code: 'BRL', name: 'Brazilian Real', symbol: 'R$' },
-  { code: 'MXN', name: 'Mexican Peso', symbol: '$' },
-  { code: 'SEK', name: 'Swedish Krona', symbol: 'kr' },
-  { code: 'NOK', name: 'Norwegian Krone', symbol: 'kr' },
-  { code: 'DKK', name: 'Danish Krone', symbol: 'kr' },
-];
 
 export default function HeaderUtility() {
   const { user, isLoggedIn } = useAuth();
-  const [selectedCountry, setSelectedCountry] = useState(countries[0]);
-  const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
-  const [selectedCurrency, setSelectedCurrency] = useState(currencies[0]);
+  const { selectedCountry, selectedLanguage, selectedCurrency, setSelectedCountry, setSelectedLanguage, setSelectedCurrency, countries, languages, currencies } = useLocalization();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  // Auto-detect user preferences when they login
-  useEffect(() => {
-    const loadUserPreferences = async () => {
-      if (isLoggedIn && user) {
-        // Check if user has saved preferences
-        const savedPrefs = localStorage.getItem(`user_prefs_${user.id}`);
-        
-        if (savedPrefs) {
-          try {
-            const parsed = JSON.parse(savedPrefs);
-            const country = countries.find(c => c.code === parsed.country) || countries[0];
-            const language = languages.find(l => l.code === parsed.language) || languages[0];
-            const currency = currencies.find(c => c.code === parsed.currency) || currencies[0];
-            
-            setSelectedCountry(country);
-            setSelectedLanguage(language);
-            setSelectedCurrency(currency);
-          } catch (error) {
-            // Error loading saved preferences
-            autoDetectPreferences();
-          }
-        } else {
-          // Auto-detect for new users
-          autoDetectPreferences();
-        }
-      } else {
-        // Guest user - use auto-detection
-        autoDetectPreferences();
-      }
-    };
-
-    const autoDetectPreferences = () => {
-      // Detect browser language
-      const browserLang = navigator.language.split('-')[0];
-      const userLanguage = languages.find(l => l.code === browserLang) || languages[0];
-      
-      // Default to US country and USD currency for simplicity
-      const defaultCountry = countries[0]; // US
-      const defaultCurrency = currencies[0]; // USD
-      
-      setSelectedCountry(defaultCountry);
-      setSelectedLanguage(userLanguage);
-      setSelectedCurrency(defaultCurrency);
-    };
-
-    loadUserPreferences();
-  }, [isLoggedIn, user]);
-
-  // Save preferences when user makes changes
-  useEffect(() => {
-    if (isLoggedIn && user) {
-      const prefs = {
-        country: selectedCountry.code,
-        language: selectedLanguage.code,
-        currency: selectedCurrency.code
-      };
-      localStorage.setItem(`user_prefs_${user.id}`, JSON.stringify(prefs));
-    }
-  }, [selectedCountry, selectedLanguage, selectedCurrency, isLoggedIn, user]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -143,17 +30,17 @@ export default function HeaderUtility() {
     setOpenDropdown(openDropdown === dropdown ? null : dropdown);
   };
 
-  const selectCountry = (country: typeof countries[0]) => {
+  const selectCountry = (country: any) => {
     setSelectedCountry(country);
     setOpenDropdown(null);
   };
 
-  const selectLanguage = (language: typeof languages[0]) => {
+  const selectLanguage = (language: any) => {
     setSelectedLanguage(language);
     setOpenDropdown(null);
   };
 
-  const selectCurrency = (currency: typeof currencies[0]) => {
+  const selectCurrency = (currency: any) => {
     setSelectedCurrency(currency);
     setOpenDropdown(null);
   };
