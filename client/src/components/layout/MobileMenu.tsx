@@ -79,7 +79,7 @@ export default function MobileMenu() {
           <div className={`fixed left-0 top-0 h-full w-full bg-white dark:bg-gray-800 shadow-xl flex flex-col z-[100] transform transition-transform duration-300 ease-out ${isAnimating ? 'translate-x-0' : '-translate-x-full'}`}
             style={{ touchAction: 'pan-y' }}>
             {/* Header */}
-            <div className="flex items-center justify-between p-2.5 border-b dark:border-gray-700 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
+            <div className="flex items-center justify-between px-4 py-4 border-b dark:border-gray-700 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
               <div className="flex items-center">
                 <span className="bg-red-500 text-white px-2 py-1 rounded mr-2 font-bold text-xl">A</span>
                 <div className="flex flex-col">
