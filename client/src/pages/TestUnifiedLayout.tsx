@@ -3,9 +3,12 @@ import HeaderUtility from "@/components/layout/HeaderUtility";
 import MainNavbar from "@/components/layout/MainNavbar";
 import SubNavbar from "@/components/layout/SubNavbar";
 import Footer from "@/components/layout/Footer";
+import SidebarCategories from "@/components/home/SidebarCategories";
+import ProductCard from "@/components/home/ProductCard";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useState, useEffect } from "react";
 import { CheckCircle, XCircle } from "lucide-react";
+import { recentProducts } from "@/lib/products";
 
 // Test Layout Component that mimics enhanced-home structure
 function UnifiedLayoutTemplate({ children }: { children: React.ReactNode }) {

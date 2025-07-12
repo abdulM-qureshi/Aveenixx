@@ -1,12 +1,48 @@
-import EcommerceHeader from "./EcommerceHeader";
-import EcommerceFooter from "./EcommerceFooter";
+import MobileOptimizedNavbar from "@/components/layout/MobileOptimizedNavbar";
+import HeaderUtility from "@/components/layout/HeaderUtility";
+import MainNavbar from "@/components/layout/MainNavbar";
+import SubNavbar from "@/components/layout/SubNavbar";
+import Footer from "@/components/layout/Footer";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { useState, useEffect } from "react";
 
 export default function MainEcommerceLayout({ children }: { children: React.ReactNode }) {
+  const isMobile = useIsMobile();
+  const [isActualMobile, setIsActualMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsActualMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
-      <EcommerceHeader />
-      <main className="flex-1">{children}</main>
-      <EcommerceFooter />
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      {/* Mobile or Desktop Navigation */}
+      {isActualMobile ? (
+        <MobileOptimizedNavbar />
+      ) : (
+        <>
+          <HeaderUtility />
+          <div className="sticky top-0 z-40 bg-white dark:bg-gray-900">
+            <MainNavbar />
+            <SubNavbar />
+          </div>
+        </>
+      )}
+      
+      <div className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
+        {/* Main Content Area */}
+        <div className={`mx-auto px-3 md:px-4 py-3 md:py-6 max-w-full md:max-w-7xl ${isActualMobile ? 'pt-[86px] pb-20' : ''}`}>
+          {children}
+        </div>
+      </div>
+      
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }
