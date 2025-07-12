@@ -39,7 +39,7 @@ export default function ProductGrid() {
   const isMobile = useIsMobile();
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4 md:space-y-8">
       <ProductSection title="Laptops" products={recentProducts} isMobile={isMobile} />
       <ProductSection title="Clothing" products={mockProducts} isMobile={isMobile} />
       <ProductSection title="Recommended" products={mockProducts} isMobile={isMobile} />
