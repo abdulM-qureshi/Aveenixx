@@ -388,13 +388,17 @@ export default function MobileMenu() {
                         </div>
                         <button
                           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                            theme === "dark" ? "hover-color-bg" : "bg-gray-300"
+                          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors border-2 ${
+                            theme === "dark" 
+                              ? "hover-color-bg border-gray-400 shadow-inner" 
+                              : "bg-gray-300 border-gray-400 shadow-sm"
                           }`}
                         >
                           <span
-                            className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                              theme === "dark" ? "translate-x-6" : "translate-x-1"
+                            className={`inline-block h-3 w-3 transform rounded-full transition-transform shadow-md ${
+                              theme === "dark" 
+                                ? "translate-x-6 bg-white" 
+                                : "translate-x-1 bg-gray-700"
                             }`}
                           />
                         </button>
