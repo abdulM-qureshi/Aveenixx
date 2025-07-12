@@ -12,6 +12,7 @@ import CartPage from "@/pages/CartPage";
 import CheckoutPage from "@/pages/CheckoutPage";
 import CheckoutSuccessPage from "@/pages/CheckoutSuccessPage";
 import ThankYouPage from "@/pages/ThankYouPage";
+import TestUnifiedLayout from "@/pages/TestUnifiedLayout";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/checkout" component={CheckoutPage} />
       <Route path="/checkout/success" component={CheckoutSuccessPage} />
       <Route path="/thank-you" component={ThankYouPage} />
+      <Route path="/test-unified" component={TestUnifiedLayout} />
       <Route component={NotFound} />
     </Switch>
   );
