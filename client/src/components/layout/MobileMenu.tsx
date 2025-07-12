@@ -563,34 +563,6 @@ export default function MobileMenu() {
                         <Store className="w-4 h-4 mr-3 theme-color" />
                         <span className="flex-1">Sellers</span>
                       </a>
-                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
-                        <Package className="w-4 h-4 mr-3 theme-color" />
-                        <span className="flex-1">Track Order</span>
-                      </a>
-                    </div>
-                  )}
-                </div>
-
-                {/* Services Section */}
-                <div>
-                  <button
-                    onClick={() => toggleSection('services')}
-                    onTouchEnd={(e) => e.currentTarget.blur()}
-                    className={`flex items-center justify-between w-full text-left font-semibold mb-3 transition-all duration-200 focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg ${
-                      isExpanded('services') ? '' : 'bg-gray-600 dark:bg-gray-700'
-                    }`}
-                    style={isExpanded('services') ? { backgroundColor: 'var(--primary-color)' } : {}}
-                  >
-                    <span>Services</span>
-                    {isExpanded('services') ? (
-                      <ChevronDown className="w-5 h-5 text-white" />
-                    ) : (
-                      <ChevronRight className="w-5 h-5 text-white" />
-                    )}
-                  </button>
-                  
-                  {isExpanded('services') && (
-                    <div className="space-y-2 ml-4">
                       <button 
                         onClick={() => {
                           setIsStoreLocatorOpen(true);
@@ -601,6 +573,10 @@ export default function MobileMenu() {
                         <MapPin className="w-4 h-4 mr-3 theme-color" />
                         <span className="flex-1">Store Locator</span>
                       </button>
+                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
+                        <Package className="w-4 h-4 mr-3 theme-color" />
+                        <span className="flex-1">Track Order</span>
+                      </a>
                       <button 
                         onClick={() => {
                           setIsCustomerSupportOpen(true);
@@ -611,20 +587,6 @@ export default function MobileMenu() {
                         <Headphones className="w-4 h-4 mr-3 theme-color" />
                         <span className="flex-1">Customer Support</span>
                       </button>
-                      <button 
-                        onClick={() => {
-                          setIsCustomerSupportOpen(true);
-                          setIsOpen(false);
-                        }}
-                        className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600 w-full text-left"
-                      >
-                        <MessageCircle className="w-4 h-4 mr-3 theme-color" />
-                        <span className="flex-1">Live Chat</span>
-                      </button>
-                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
-                        <Package className="w-4 h-4 mr-3 theme-color" />
-                        <span className="flex-1">Returns & Exchanges</span>
-                      </a>
                     </div>
                   )}
                 </div>
