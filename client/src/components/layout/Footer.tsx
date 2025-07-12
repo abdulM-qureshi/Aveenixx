@@ -73,7 +73,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white">
       {/* Newsletter Section */}
-      <div className="text-gray-900 dark:text-white pt-1 pb-3 md:py-3" style={{ backgroundColor: 'var(--primary-color)' }}>
+      <div className="text-gray-900 dark:text-white pb-3 md:py-3" style={{ backgroundColor: 'var(--primary-color)' }}>
         <div className="mx-auto px-4 max-w-full md:max-w-1500">
           {/* Mobile Layout */}
           <div className="block md:hidden">
