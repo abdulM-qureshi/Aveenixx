@@ -233,7 +233,7 @@ export default function MobileMenu() {
 
 
 
-                {/* Legal & Policies */}
+                {/* Legal */}
                 <div>
                   <button
                     onClick={() => toggleSection('legal')}
@@ -243,7 +243,7 @@ export default function MobileMenu() {
                     }`}
                     style={isExpanded('legal') ? { backgroundColor: 'var(--primary-color)' } : {}}
                   >
-                    <span>Legal & Policies</span>
+                    <span>Legal</span>
                     {isExpanded('legal') ? (
                       <ChevronDown className="w-4 h-4 text-white" />
                     ) : (
