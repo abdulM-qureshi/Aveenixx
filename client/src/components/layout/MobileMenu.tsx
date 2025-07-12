@@ -66,7 +66,7 @@ export default function MobileMenu() {
       </button>
 
       {/* Mobile Menu Overlay */}
-      {false && (
+      {isOpen && (
         <div className="fixed inset-0 z-[100] lg:hidden">
           {/* Backdrop */}
           <div 
