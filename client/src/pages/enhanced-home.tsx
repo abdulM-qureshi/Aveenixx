@@ -46,13 +46,13 @@ export default function EnhancedHome() {
       
       <div className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
         {/* Main Content */}
-        <div className={`mx-auto px-3 md:px-4 py-4 md:py-6 max-w-full md:max-w-1500 ${isActualMobile ? 'pt-[76px] pb-20' : ''}`}>
+        <div className={`mx-auto px-3 md:px-4 py-3 md:py-6 max-w-full md:max-w-1500 ${isActualMobile ? 'pt-[78px] pb-20' : ''}`}>
           <div className="flex flex-col lg:flex-row gap-4 md:gap-6 lg:gap-8">
             <SidebarCategories />
-            <main className="flex-1 space-y-6 md:space-y-8 w-full lg:w-auto">
+            <main className="flex-1 space-y-4 md:space-y-8 w-full lg:w-auto">
               <HeroBannerCarousel />
               
-              <div className="-mt-8 md:-mt-12">
+              <div className="-mt-1 md:-mt-12">
                 <AdvertisingTiles />
               </div>
               
