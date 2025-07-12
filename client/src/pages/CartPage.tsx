@@ -117,7 +117,10 @@ export default function CartPage() {
                 </div>
               </div>
             </div>
-            <button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white py-3 rounded font-semibold">
+            <button 
+              onClick={() => navigate("/checkout")}
+              className="w-full bg-yellow-500 hover:bg-yellow-600 text-white py-3 rounded font-semibold"
+            >
               Proceed to Checkout
             </button>
             <button 
