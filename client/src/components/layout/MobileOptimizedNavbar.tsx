@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ShoppingCart, Bell, GitCompare, X, Heart, Mic, ScanLine, Zap, Clock, Trash2, Search } from "lucide-react";
+import { ShoppingCart, Bell, GitCompare, X, Heart } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
 import WishlistModal from "../wishlist/WishlistModal";
@@ -11,16 +11,6 @@ export default function MobileOptimizedNavbar() {
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isVoiceSearchActive, setIsVoiceSearchActive] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [searchHistory, setSearchHistory] = useState([
-    'iPhone 15 Pro Max',
-    'Samsung Galaxy S24',
-    'MacBook Pro M3',
-    'AirPods Pro 2',
-    'iPad Air 5th Gen'
-  ]);
   const [notificationCount] = useState(3);
   const [compareCount] = useState(2);
   const [cartItemCount] = useState(20);
@@ -51,9 +41,6 @@ export default function MobileOptimizedNavbar() {
       }
       if (!target.closest('.compare-dropdown') && !target.closest('.compare-trigger')) {
         setIsCompareOpen(false);
-      }
-      if (!target.closest('.search-dropdown') && !target.closest('.search-input')) {
-        setIsSearchOpen(false);
       }
     };
 
@@ -134,128 +121,7 @@ export default function MobileOptimizedNavbar() {
           </div>
         </div>
 
-        {/* Enhanced Search Bar with Voice & Barcode */}
-        <div className="mt-3 relative">
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Search products, brands, categories..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onFocus={() => setIsSearchOpen(true)}
-              className="w-full pl-10 pr-20 py-2.5 text-sm bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent search-input"
-            />
-            <Search className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
-            
-            {/* Quick Action Buttons */}
-            <div className="absolute right-2 top-1.5 flex space-x-1">
-              {/* Voice Search */}
-              <button
-                onClick={() => setIsVoiceSearchActive(!isVoiceSearchActive)}
-                className={`p-1.5 rounded-full transition-all ${
-                  isVoiceSearchActive 
-                    ? 'bg-red-500 text-white animate-pulse' 
-                    : 'bg-gray-100 dark:bg-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-500'
-                }`}
-                title="Voice Search"
-              >
-                <Mic className="w-4 h-4" />
-              </button>
-              
-              {/* Barcode Scanner */}
-              <button
-                onClick={() => alert('Barcode scanner would open camera for product scanning')}
-                className="p-1.5 rounded-full bg-gray-100 dark:bg-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-500 transition-colors"
-                title="Scan Barcode"
-              >
-                <ScanLine className="w-4 h-4" />
-              </button>
-              
-              {/* Quick Actions */}
-              <button
-                onClick={() => alert('Quick actions: Swipe gestures and shortcuts')}
-                className="p-1.5 rounded-full bg-gray-100 dark:bg-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-500 transition-colors"
-                title="Quick Actions"
-              >
-                <Zap className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
 
-          {/* Enhanced Search History Dropdown */}
-          {isSearchOpen && (
-            <div className="absolute top-full left-0 right-0 z-[200] mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg shadow-lg max-h-80 overflow-y-auto search-dropdown">
-              {/* Voice Search Status */}
-              {isVoiceSearchActive && (
-                <div className="p-3 border-b border-gray-200 dark:border-gray-600 bg-red-50 dark:bg-red-900/20">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
-                    <span className="text-sm text-red-600 dark:text-red-400">Listening... Speak now</span>
-                  </div>
-                </div>
-              )}
-
-              {/* Recent Searches */}
-              <div className="p-3 border-b border-gray-200 dark:border-gray-600">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center space-x-2">
-                    <Clock className="w-4 h-4 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-900 dark:text-white">Recent Searches</span>
-                  </div>
-                  <button
-                    onClick={() => setSearchHistory([])}
-                    className="text-xs text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-                  >
-                    Clear All
-                  </button>
-                </div>
-                <div className="space-y-1">
-                  {searchHistory.map((item, index) => (
-                    <div key={index} className="flex items-center justify-between group">
-                      <button
-                        onClick={() => {
-                          setSearchQuery(item);
-                          setIsSearchOpen(false);
-                        }}
-                        className="flex-1 text-left text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors py-1"
-                      >
-                        {item}
-                      </button>
-                      <button
-                        onClick={() => setSearchHistory(prev => prev.filter((_, i) => i !== index))}
-                        className="opacity-0 group-hover:opacity-100 p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-all"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Trending Searches */}
-              <div className="p-3">
-                <div className="flex items-center space-x-2 mb-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm font-medium text-gray-900 dark:text-white">Trending Now</span>
-                </div>
-                <div className="space-y-1">
-                  {['iPhone 15 Pro Max 256GB', 'Samsung Galaxy S24 Ultra', 'MacBook Pro M3 14"', 'AirPods Pro 2nd Gen', 'iPad Air 11" M2'].map((item, index) => (
-                    <button
-                      key={index}
-                      onClick={() => {
-                        setSearchQuery(item);
-                        setIsSearchOpen(false);
-                      }}
-                      className="block w-full text-left text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors py-1"
-                    >
-                      {item}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
       </div>
 
       {/* Notification Dropdown */}

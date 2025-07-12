@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { X, Search, Clock, TrendingUp, Filter, Mic, Camera } from "lucide-react";
+import { X, Search, Clock, TrendingUp, Filter, Mic, Camera, ScanLine, Zap, Trash2 } from "lucide-react";
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -13,6 +13,8 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     return saved ? JSON.parse(saved) : ['iPhone 15', 'Samsung Galaxy', 'MacBook Pro', 'AirPods Pro'];
   });
   const [showFilters, setShowFilters] = useState(false);
+  const [isVoiceSearchActive, setIsVoiceSearchActive] = useState(false);
+  const [showSuggestions, setShowSuggestions] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   // Mock trending searches
@@ -109,34 +111,72 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       {/* Modal content that fills exact space between header and footer */}
       <div className="fixed top-20 left-0 right-0 bottom-20 flex flex-col bg-white dark:bg-gray-800 border-t-2 border-b-2 border-white dark:border-gray-800" onClick={(e) => e.stopPropagation()}>
         {/* Search Header */}
-        <div className="bg-white dark:bg-gray-800 p-4 shadow-lg border-b border-gray-200 dark:border-gray-600 sticky top-0 z-10">
+        <div className="bg-white dark:bg-gray-800 p-4 shadow-sm border-b border-gray-200 dark:border-gray-600 sticky top-0 z-10">
           <div className="flex items-center space-x-3">
             <button
               onClick={onClose}
               className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors p-1"
             >
-              <X className="w-6 h-6" />
+              <X className="w-5 h-5" />
             </button>
             
             <div className="flex-1 relative">
               <input
                 ref={searchInputRef}
                 type="text"
-                placeholder="Search products..."
+                placeholder="Search products, brands, categories..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setShowSuggestions(true);
+                }}
+                onFocus={() => setShowSuggestions(true)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSearch(searchQuery)}
-                className="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                className="w-full pl-10 pr-24 py-2.5 bg-gray-100 dark:bg-gray-700 rounded-lg text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:bg-white dark:focus:bg-gray-600 border border-transparent focus:border-yellow-400"
               />
-              <Search className="absolute right-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+              
+              {/* Advanced Search Action Buttons - Cleaner Layout */}
+              <div className="absolute right-2 top-1/2 transform -translate-y-1/2 flex space-x-0.5">
+                {/* Voice Search */}
+                <button
+                  onClick={() => setIsVoiceSearchActive(!isVoiceSearchActive)}
+                  className={`p-1.5 rounded-md transition-all ${
+                    isVoiceSearchActive 
+                      ? 'bg-red-500 text-white animate-pulse' 
+                      : 'bg-white dark:bg-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-500 border border-gray-200 dark:border-gray-500'
+                  }`}
+                  title="Voice Search"
+                >
+                  <Mic className="w-3.5 h-3.5" />
+                </button>
+                
+                {/* Barcode Scanner */}
+                <button
+                  onClick={() => alert('Barcode scanner would open camera for product scanning')}
+                  className="p-1.5 rounded-md bg-white dark:bg-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-500 border border-gray-200 dark:border-gray-500 transition-colors"
+                  title="Scan Barcode"
+                >
+                  <ScanLine className="w-3.5 h-3.5" />
+                </button>
+                
+                {/* Quick Actions */}
+                <button
+                  onClick={() => alert('Quick actions: Swipe gestures and shortcuts')}
+                  className="p-1.5 rounded-md bg-white dark:bg-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-500 border border-gray-200 dark:border-gray-500 transition-colors"
+                  title="Quick Actions"
+                >
+                  <Zap className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
             
             <button
               type="button"
               onClick={() => setShowFilters(!showFilters)}
-              className="p-2 bg-gray-100 dark:bg-gray-700 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+              className="p-2 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
             >
-              <Filter className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+              <Filter className="w-4 h-4 text-gray-600 dark:text-gray-400" />
             </button>
           </div>
         </div>
@@ -148,11 +188,21 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               {['Electronics', 'Clothing', 'Books', 'Home', 'Sports', 'Beauty'].map((category) => (
                 <button
                   key={category}
-                  className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full hover:bg-primary-color hover:text-white transition-colors"
+                  className="px-3 py-1.5 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-yellow-400 hover:text-white transition-colors border border-gray-200 dark:border-gray-600"
                 >
                   {category}
                 </button>
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* Voice Search Status */}
+        {isVoiceSearchActive && (
+          <div className="bg-red-50 dark:bg-red-900/20 border-b border-red-200 dark:border-red-800 p-3">
+            <div className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+              <span className="text-sm text-red-600 dark:text-red-400 font-medium">🎤 Listening... Speak now</span>
             </div>
           </div>
         )}
