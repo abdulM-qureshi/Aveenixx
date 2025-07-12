@@ -3,6 +3,7 @@ import { useState } from "react";
 import LoginModal from "../auth/LoginModal";
 import WishlistModal from "../wishlist/WishlistModal";
 import SearchModal from "../search/SearchModal";
+import CategoriesModal from "../categories/CategoriesModal";
 import { useAuth } from "../providers/AuthProvider";
 
 export default function MobileBottomNav() {
@@ -10,6 +11,7 @@ export default function MobileBottomNav() {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
   const { user, isLoggedIn } = useAuth();
 
   const handleAccountClick = () => {
@@ -32,14 +34,14 @@ export default function MobileBottomNav() {
     setIsLoginOpen(false);
     setIsWishlistOpen(false);
     setIsSearchOpen(false);
+    setIsCategoriesOpen(false);
     // Scroll to top of page
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleCategoriesClick = () => {
     setActiveTab('categories');
-    // Could open categories modal or navigate to categories page
-    // For now, just set active state
+    setIsCategoriesOpen(true);
   };
 
   const handleSearchClick = () => {
@@ -112,6 +114,12 @@ export default function MobileBottomNav() {
       <SearchModal 
         isOpen={isSearchOpen} 
         onClose={() => setIsSearchOpen(false)} 
+      />
+      
+      {/* Categories Modal */}
+      <CategoriesModal 
+        isOpen={isCategoriesOpen} 
+        onClose={() => setIsCategoriesOpen(false)} 
       />
     </div>
   );
