@@ -148,7 +148,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
         )}
 
         {/* Cart Items */}
-        <div className="flex-1 p-3 space-y-3 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 160px)' }}>
+        <div className="flex-1 p-3 space-y-2 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 160px)' }}>
           {cartItems.length === 0 ? (
             <div className="text-center py-8">
               <p className="text-gray-500 dark:text-gray-400">Your cart is empty</p>
@@ -157,19 +157,19 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
             cartItems.map((item) => (
               <div 
                 key={item.id} 
-                className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
+                className="bg-gray-50 dark:bg-gray-700 rounded-lg p-2.5 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
               >
                 <div className="flex items-start space-x-3">
                   <img 
                     src={item.image} 
                     alt={item.name}
-                    className="w-14 h-14 object-cover rounded-md bg-gray-200 dark:bg-gray-600 flex-shrink-0"
+                    className="w-16 h-16 object-cover rounded-md bg-gray-200 dark:bg-gray-600 flex-shrink-0"
                   />
                   <div className="flex-1 min-w-0">
                     <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-1 line-clamp-2">
                       {item.name}
                     </h3>
-                    <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center justify-between mb-1.5">
                       <p className="text-sm font-semibold theme-color">
                         ${item.price.toFixed(2)}
                       </p>
@@ -179,7 +179,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
                     </div>
                     
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-2">
+                      <div className="flex items-center space-x-1.5">
                         <button
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
                           className="p-1 rounded-full bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
@@ -187,7 +187,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="text-sm font-medium min-w-[2rem] text-center bg-white dark:bg-gray-800 px-2 py-1 rounded border border-gray-200 dark:border-gray-600">
+                        <span className="text-sm font-medium min-w-[2rem] text-center bg-white dark:bg-gray-800 px-2 py-0.5 rounded border border-gray-200 dark:border-gray-600">
                           {item.quantity}
                         </span>
                         <button
@@ -224,8 +224,8 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
         {/* Cart Summary */}
         {cartItems.length > 0 && (
           <div className="border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex-shrink-0">
-            <div className="p-3 space-y-3">
-              <div className="space-y-2 text-sm">
+            <div className="p-3 space-y-2.5">
+              <div className="space-y-1.5 text-sm">
                 <div className="flex justify-between items-center">
                   <span className="text-gray-600 dark:text-gray-400">Subtotal ({cartItems.reduce((sum, item) => sum + item.quantity, 0)} items):</span>
                   <span className="font-medium text-gray-900 dark:text-white">${subtotal.toFixed(2)}</span>
@@ -234,7 +234,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
                   <span className="text-gray-600 dark:text-gray-400">Shipping:</span>
                   <span className="font-medium text-gray-900 dark:text-white">Calculated at checkout</span>
                 </div>
-                <div className="border-t border-gray-200 dark:border-gray-600 pt-2">
+                <div className="border-t border-gray-200 dark:border-gray-600 pt-1.5">
                   <div className="flex justify-between items-center">
                     <span className="text-base font-semibold text-gray-900 dark:text-white">Total:</span>
                     <span className="text-lg font-bold theme-color">${subtotal.toFixed(2)}</span>
