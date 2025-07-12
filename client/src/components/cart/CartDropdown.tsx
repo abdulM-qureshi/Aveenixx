@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Trash2, Plus, Minus, ShoppingCart, Heart, Eye, Tag, Calculator, CreditCard, Smartphone } from 'lucide-react';
+import { X, Trash2, Plus, Minus, ShoppingCart, Heart } from 'lucide-react';
 
 interface CartItem {
   id: string;
@@ -16,16 +16,6 @@ interface CartDropdownProps {
 
 export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
   const [isAnimating, setIsAnimating] = useState(false);
-  const [promoCode, setPromoCode] = useState('');
-  const [promoApplied, setPromoApplied] = useState(false);
-  const [discount, setDiscount] = useState(0);
-  const [shippingCost, setShippingCost] = useState(0);
-  const [selectedShipping, setSelectedShipping] = useState('standard');
-  const [recentlyViewed] = useState([
-    { id: 'rv1', name: 'Apple AirPods Max', price: 549.99, image: '/api/placeholder/60/60' },
-    { id: 'rv2', name: 'Samsung 4K Monitor', price: 299.99, image: '/api/placeholder/60/60' },
-    { id: 'rv3', name: 'Mechanical Keyboard', price: 129.99, image: '/api/placeholder/60/60' }
-  ]);
   
   // Mock cart items - in a real app, this would come from state management
   const [cartItems, setCartItems] = useState<CartItem[]>([
@@ -155,32 +145,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
     }
   };
 
-  const applyPromoCode = () => {
-    const validCodes = {
-      'SAVE20': 20,
-      'FIRST10': 10,
-      'WELCOME15': 15
-    };
-    
-    if (validCodes[promoCode as keyof typeof validCodes]) {
-      setDiscount(validCodes[promoCode as keyof typeof validCodes]);
-      setPromoApplied(true);
-    }
-  };
-
-  const calculateShipping = (method: string) => {
-    const shippingRates = {
-      'standard': 0,
-      'express': 9.99,
-      'overnight': 19.99
-    };
-    setSelectedShipping(method);
-    setShippingCost(shippingRates[method as keyof typeof shippingRates] || 0);
-  };
-
   const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const discountAmount = (subtotal * discount) / 100;
-  const total = subtotal - discountAmount + shippingCost;
 
   if (!isOpen) return null;
 
@@ -214,7 +179,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
                 </span>
               )}
             </div>
-            <span className="text-sm font-semibold text-gray-900 dark:text-white">${total.toFixed(2)}</span>
+            <span className="text-sm font-semibold text-gray-900 dark:text-white">${subtotal.toFixed(2)}</span>
             <button 
               onClick={onClose}
               className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
@@ -225,14 +190,14 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
         </div>
 
         {/* Enhanced Free Shipping Banner */}
-        {cartItems.length > 0 && total < 50 && (
+        {cartItems.length > 0 && subtotal < 50 && (
           <div className="mx-3 mt-3 p-3 bg-gradient-to-r from-green-500 via-emerald-500 to-blue-500 rounded-lg text-white text-sm shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 cursor-pointer">
             <div className="flex items-center justify-between">
-              <span className="font-medium">Add ${(50 - total).toFixed(2)} more for FREE shipping!</span>
+              <span className="font-medium">Add ${(50 - subtotal).toFixed(2)} more for FREE shipping!</span>
               <div className="w-16 bg-white/20 rounded-full h-2 overflow-hidden">
                 <div 
                   className="bg-white h-2 rounded-full transition-all duration-500 shadow-sm"
-                  style={{ width: `${Math.min((total / 50) * 100, 100)}%` }}
+                  style={{ width: `${Math.min((subtotal / 50) * 100, 100)}%` }}
                 />
               </div>
             </div>
@@ -240,7 +205,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
         )}
 
         {/* Cart Items - Priority Section */}
-        <div className="flex-1 p-2 sm:p-4 space-y-3 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 160px)' }}>
+        <div className="flex-1 p-2 sm:p-4 space-y-3 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 140px)' }}>
           {cartItems.length === 0 ? (
             <div className="text-center py-8">
               <p className="text-gray-500 dark:text-gray-400">Your cart is empty</p>
@@ -322,96 +287,34 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
           )}
         </div>
 
-        {/* Compact Footer with Essential Features */}
+        {/* Clean Cart Summary */}
         {cartItems.length > 0 && (
           <div className="border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex-shrink-0">
             
-            {/* Compact Features Row */}
-            <div className="p-2 border-b border-gray-200 dark:border-gray-600">
-              <div className="flex items-center justify-between space-x-2">
-                {/* Quick Promo Code */}
-                <div className="flex space-x-1">
-                  <input
-                    type="text"
-                    value={promoCode}
-                    onChange={(e) => setPromoCode(e.target.value)}
-                    placeholder="Promo code"
-                    className="w-20 px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 dark:bg-gray-800 dark:text-white"
-                  />
-                  <button
-                    onClick={applyPromoCode}
-                    disabled={!promoCode || promoApplied}
-                    className="px-2 py-1 bg-blue-600 text-white rounded text-xs font-medium hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
-                  >
-                    Apply
-                  </button>
-                </div>
-                
-                {/* Quick Shipping Selection */}
-                <select
-                  value={selectedShipping}
-                  onChange={(e) => calculateShipping(e.target.value)}
-                  className="px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 dark:bg-gray-800 dark:text-white"
-                >
-                  <option value="standard">Standard (FREE)</option>
-                  <option value="express">Express ($9.99)</option>
-                  <option value="overnight">Overnight ($19.99)</option>
-                </select>
-                
-                {/* Express Payment Buttons */}
-                <div className="flex space-x-1">
-                  <button className="flex items-center space-x-1 px-2 py-1 bg-black text-white rounded text-xs hover:bg-gray-800 transition-colors">
-                    <CreditCard className="w-3 h-3" />
-                    <span>Pay</span>
-                  </button>
-                  <button className="flex items-center space-x-1 px-2 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700 transition-colors">
-                    <CreditCard className="w-3 h-3" />
-                    <span>GPay</span>
-                  </button>
-                </div>
-              </div>
-              
-              {promoApplied && (
-                <p className="text-xs text-green-600 dark:text-green-400 mt-1">
-                  Promo code applied! You save {discount}%
-                </p>
-              )}
-            </div>
-
-            {/* Compact Summary */}
-            <div className="p-2 border-b border-gray-200 dark:border-gray-600">
-              <div className="space-y-1 text-sm">
+            {/* Basic Summary */}
+            <div className="p-3 border-b border-gray-200 dark:border-gray-600">
+              <div className="space-y-2 text-sm">
                 <div className="flex justify-between items-center">
                   <span className="text-gray-600 dark:text-gray-400">Subtotal ({cartItems.reduce((sum, item) => sum + item.quantity, 0)} items):</span>
                   <span className="font-medium text-gray-900 dark:text-white">${subtotal.toFixed(2)}</span>
                 </div>
-                {promoApplied && (
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-600 dark:text-gray-400">Discount ({discount}%):</span>
-                    <span className="font-medium text-green-600 dark:text-green-400">-${discountAmount.toFixed(2)}</span>
-                  </div>
-                )}
                 <div className="flex justify-between items-center">
                   <span className="text-gray-600 dark:text-gray-400">Shipping:</span>
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {shippingCost === 0 ? 'FREE' : `$${shippingCost.toFixed(2)}`}
-                  </span>
+                  <span className="font-medium text-gray-900 dark:text-white">Calculated at checkout</span>
                 </div>
-                <div className="border-t border-gray-200 dark:border-gray-600 pt-1">
+                <div className="border-t border-gray-200 dark:border-gray-600 pt-2">
                   <div className="flex justify-between items-center">
                     <span className="text-base font-semibold text-gray-900 dark:text-white">Total:</span>
-                    <span className="text-lg font-bold theme-color">${total.toFixed(2)}</span>
+                    <span className="text-lg font-bold theme-color">${subtotal.toFixed(2)}</span>
                   </div>
                 </div>
               </div>
             </div>
 
-
-
             {/* Action Buttons */}
-            <div className="p-2 space-y-2">
+            <div className="p-3 space-y-2">
               <button 
-                className="w-full py-2 text-white rounded-lg font-semibold transition-all text-sm hover-color-bg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-lg"
+                className="w-full py-3 text-white rounded-lg font-semibold transition-all text-sm hover-color-bg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-lg"
                 style={{ backgroundColor: 'var(--primary-color)' }}
               >
                 Proceed to Checkout
@@ -419,13 +322,13 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
               <div className="flex space-x-2">
                 <button 
                   onClick={onClose}
-                  className="flex-1 py-1 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all duration-200 border border-gray-300 dark:border-gray-600 rounded hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700"
+                  className="flex-1 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all duration-200 border border-gray-300 dark:border-gray-600 rounded hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700"
                 >
                   View Cart
                 </button>
                 <button 
                   onClick={onClose}
-                  className="flex-1 py-1 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all duration-200 border border-gray-300 dark:border-gray-600 rounded hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700"
+                  className="flex-1 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all duration-200 border border-gray-300 dark:border-gray-600 rounded hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700"
                 >
                   Continue Shopping
                 </button>
