@@ -1,5 +1,5 @@
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
-import ProductDetails from "@/components/product/ProductDetails";
+import ProductDetails from "@/components/ProductDetails";
 
 export default function ProductDetailPage() {
   return (

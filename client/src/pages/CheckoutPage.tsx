@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useAuth } from "../components/providers/AuthProvider";
 import { useLocation } from "wouter";
+import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 
-export default function CheckoutPage() {
+function CheckoutContent() {
   const [step, setStep] = useState(1);
   const { user } = useAuth();
   const [, navigate] = useLocation();
@@ -69,5 +70,13 @@ export default function CheckoutPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <MainEcommerceLayout>
+      <CheckoutContent />
+    </MainEcommerceLayout>
   );
 }

@@ -1,26 +1,29 @@
 import { useState } from "react";
-import { useAuth } from "../components/providers/AuthProvider";
 import { useLocation } from "wouter";
+import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 
-const sampleCart = [
+const mockCart = [
   {
     id: "1",
     name: "Apple Watch Series 9",
     price: 399.99,
     quantity: 1,
-    image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=500&h=500&fit=crop"
+    image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=500&h=500&fit=crop",
+    type: "internal"
   },
   {
     id: "2",
     name: "Sony WH-1000XM4 Wireless Headphones",
     price: 149.99,
     quantity: 2,
-    image: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&h=500&fit=crop"
+    image: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&h=500&fit=crop",
+    type: "affiliate",
+    externalUrl: "https://example.com"
   }
 ];
 
-export default function CartPage() {
-  const [cart, setCart] = useState(sampleCart);
+function CartContent() {
+  const [cart, setCart] = useState(mockCart);
   const [, navigate] = useLocation();
 
   const updateQuantity = (id: string, delta: number) => {
@@ -35,6 +38,7 @@ export default function CartPage() {
     setCart(cart.filter(item => item.id !== id));
   };
 
+  const hasMixedTypes = new Set(cart.map(item => item.type)).size > 1;
   const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
   const shipping = subtotal > 50 ? 0 : 9.99;
   const total = subtotal + shipping;
@@ -56,7 +60,7 @@ export default function CartPage() {
 
   return (
     <div className="max-w-5xl mx-auto p-4">
-      <h2 className="text-2xl font-bold mb-6">Shopping Cart ({cart.length} items)</h2>
+      <h2 className="text-2xl font-bold mb-4">Shopping Cart ({cart.length} items)</h2>
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2">
@@ -66,27 +70,40 @@ export default function CartPage() {
               <div className="flex-1">
                 <h4 className="font-semibold">{item.name}</h4>
                 <p className="text-gray-600 dark:text-gray-400">${item.price.toFixed(2)}</p>
-                <div className="flex items-center mt-2 gap-2">
-                  <button 
-                    onClick={() => updateQuantity(item.id, -1)} 
-                    className="px-3 py-1 border rounded hover:bg-gray-100 dark:hover:bg-gray-700"
+                <p className="text-xs text-gray-500 mt-1">{item.type === "affiliate" ? "Affiliate Product" : "In-House Product"}</p>
+                
+                {item.type === "affiliate" && item.externalUrl ? (
+                  <a 
+                    href={item.externalUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:text-blue-800 underline text-sm mt-2 inline-block"
                   >
-                    -
-                  </button>
-                  <span className="px-4 py-1 border rounded bg-gray-50 dark:bg-gray-800">{item.quantity}</span>
-                  <button 
-                    onClick={() => updateQuantity(item.id, 1)} 
-                    className="px-3 py-1 border rounded hover:bg-gray-100 dark:hover:bg-gray-700"
-                  >
-                    +
-                  </button>
-                  <button 
-                    onClick={() => removeItem(item.id)}
-                    className="ml-4 text-red-500 hover:text-red-700 text-sm"
-                  >
-                    Remove
-                  </button>
-                </div>
+                    Buy on Partner Site
+                  </a>
+                ) : (
+                  <div className="flex items-center mt-2 gap-2">
+                    <button 
+                      onClick={() => updateQuantity(item.id, -1)} 
+                      className="px-3 py-1 border rounded hover:bg-gray-100 dark:hover:bg-gray-700"
+                    >
+                      -
+                    </button>
+                    <span className="px-4 py-1 border rounded bg-gray-50 dark:bg-gray-800">{item.quantity}</span>
+                    <button 
+                      onClick={() => updateQuantity(item.id, 1)} 
+                      className="px-3 py-1 border rounded hover:bg-gray-100 dark:hover:bg-gray-700"
+                    >
+                      +
+                    </button>
+                    <button 
+                      onClick={() => removeItem(item.id)}
+                      className="ml-4 text-red-500 hover:text-red-700 text-sm"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                )}
               </div>
               <div className="font-semibold">${(item.price * item.quantity).toFixed(2)}</div>
             </div>
@@ -117,9 +134,23 @@ export default function CartPage() {
                 </div>
               </div>
             </div>
+
+            {hasMixedTypes && (
+              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-4">
+                <p className="text-yellow-800 text-sm">
+                  ⚠️ Please purchase affiliate and internal products separately.
+                </p>
+              </div>
+            )}
+
             <button 
               onClick={() => navigate("/checkout")}
-              className="w-full bg-yellow-500 hover:bg-yellow-600 text-white py-3 rounded font-semibold"
+              disabled={hasMixedTypes}
+              className={`w-full py-3 rounded font-semibold ${
+                hasMixedTypes
+                  ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                  : "bg-yellow-500 hover:bg-yellow-600 text-white"
+              }`}
             >
               Proceed to Checkout
             </button>
@@ -133,5 +164,13 @@ export default function CartPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function CartPage() {
+  return (
+    <MainEcommerceLayout>
+      <CartContent />
+    </MainEcommerceLayout>
   );
 }

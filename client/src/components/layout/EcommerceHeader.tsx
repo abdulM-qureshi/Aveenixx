@@ -1,13 +1,23 @@
-import { Link } from "wouter";
-
 export default function EcommerceHeader() {
   return (
-    <header className="p-4 bg-white shadow-md text-black sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <h1 className="text-xl font-bold">Aveenix</h1>
-        <nav>
-          <Link href="/" className="mx-2">Home</Link>
-          <Link href="/cart" className="mx-2">Cart</Link>
+    <header className="bg-yellow-500 text-black shadow">
+      <div className="max-w-7xl mx-auto px-4 py-2 flex justify-between items-center">
+        <div className="font-bold text-xl">AVEENIX Express</div>
+        <div className="space-x-4 text-sm">
+          <a href="/compare">Compare</a>
+          <a href="/wishlist">Wishlist</a>
+          <a href="/notifications">Notifications</a>
+          <a href="/login">Login</a>
+          <a href="/cart">Cart</a>
+        </div>
+      </div>
+      <div className="bg-yellow-600 px-4 py-2">
+        <nav className="max-w-7xl mx-auto flex gap-4 text-sm">
+          <a href="/category/phones">Phones</a>
+          <a href="/category/laptops">Laptops</a>
+          <a href="/category/watches">Watches</a>
+          <a href="/category/home">Home & Garden</a>
+          <a href="/category/fashion">Fashion</a>
         </nav>
       </div>
     </header>
