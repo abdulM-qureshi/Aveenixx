@@ -233,110 +233,6 @@ export default function MobileMenu() {
 
 
 
-                {/* Legal */}
-                <div>
-                  <button
-                    onClick={() => toggleSection('legal')}
-                    onTouchEnd={(e) => e.currentTarget.blur()}
-                    className={`flex items-center justify-between w-full text-left font-semibold mb-1.5 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
-                      isExpanded('legal') ? '' : 'bg-gray-600 dark:bg-gray-700'
-                    }`}
-                    style={isExpanded('legal') ? { backgroundColor: 'var(--primary-color)' } : {}}
-                  >
-                    <span>Legal</span>
-                    {isExpanded('legal') ? (
-                      <ChevronDown className="w-4 h-4 text-white" />
-                    ) : (
-                      <ChevronRight className="w-4 h-4 text-white" />
-                    )}
-                  </button>
-                  
-                  {isExpanded('legal') && (
-                    <div className="space-y-1 ml-1.5 pb-4">
-                      {legalPolicies.map((policy) => {
-                        const IconComponent = policy.icon;
-                        return (
-                          <a 
-                            key={policy.id}
-                            href={policy.href} 
-                            className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200 w-full text-left"
-                          >
-                            <IconComponent className="w-4 h-4 mr-2 theme-color" />
-                            <span className="flex-1 text-sm">{policy.name}</span>
-                          </a>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-
-                {/* Account Section */}
-                <div>
-                  <button
-                    onClick={() => toggleSection('account')}
-                    onTouchEnd={(e) => e.currentTarget.blur()}
-                    className={`flex items-center justify-between w-full text-left font-semibold mb-1.5 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
-                      isExpanded('account') ? '' : 'bg-gray-600 dark:bg-gray-700'
-                    }`}
-                    style={isExpanded('account') ? { backgroundColor: 'var(--primary-color)' } : {}}
-                  >
-                    <span>Account</span>
-                    {isExpanded('account') ? (
-                      <ChevronDown className="w-4 h-4 text-white" />
-                    ) : (
-                      <ChevronRight className="w-4 h-4 text-white" />
-                    )}
-                  </button>
-                  
-                  {isExpanded('account') && (
-                    <div className="space-y-1 ml-1.5">
-                      {isLoggedIn && (
-                        <>
-                          <div className="flex items-center text-gray-600 dark:text-gray-300 py-1.5 px-2 rounded-lg bg-gray-100 dark:bg-gray-700">
-                            {user?.avatar ? (
-                              <img 
-                                src={user.avatar} 
-                                alt={user.name}
-                                className="w-4 h-4 mr-2 rounded-full"
-                              />
-                            ) : (
-                              <UserCircle className="w-4 h-4 mr-2 theme-color" />
-                            )}
-                            <span className="flex-1 font-medium text-sm">Welcome, {user?.name}!</span>
-                          </div>
-                          <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200">
-                            <User className="w-4 h-4 mr-2 theme-color" />
-                            <span className="flex-1 text-sm">My Account</span>
-                          </a>
-                          <button 
-                            onClick={logout}
-                            className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200 w-full text-left"
-                          >
-                            <LogOut className="w-4 h-4 mr-2 theme-color" />
-                            <span className="flex-1 text-sm">Logout</span>
-                          </button>
-                        </>
-                      )}
-                      {[
-                        { icon: Store, label: "Sellers", action: () => {} },
-                        { icon: MapPin, label: "Store Locator", action: () => { setIsStoreLocatorOpen(true); setIsOpen(false); } },
-                        { icon: Package, label: "Track Order", action: () => {} },
-                        { icon: ShoppingBag, label: "Shop", action: () => {} },
-                        { icon: Headphones, label: "Customer Support", action: () => { setIsCustomerSupportOpen(true); setIsOpen(false); } }
-                      ].map((item, index) => (
-                        <button 
-                          key={index}
-                          onClick={item.action}
-                          className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200 w-full text-left"
-                        >
-                          <item.icon className="w-4 h-4 mr-2 theme-color" />
-                          <span className="flex-1 text-sm">{item.label}</span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
                 {/* Settings Section */}
                 <div>
                   <button
@@ -454,7 +350,7 @@ export default function MobileMenu() {
                             <span className="text-gray-600 dark:text-gray-300">Currency</span>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <span className="text-sm font-medium">{selectedCurrency.symbol}</span>
+                            <span className="text-sm font-bold">{selectedCurrency.symbol}</span>
                             <span className="text-sm text-gray-500">{selectedCurrency.code}</span>
                             <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isExpanded('currencySelector') ? 'rotate-180' : ''}`} />
                           </div>
@@ -603,6 +499,112 @@ export default function MobileMenu() {
                     </div>
                   )}
                 </div>
+
+                {/* Legal */}
+                <div>
+                  <button
+                    onClick={() => toggleSection('legal')}
+                    onTouchEnd={(e) => e.currentTarget.blur()}
+                    className={`flex items-center justify-between w-full text-left font-semibold mb-1.5 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
+                      isExpanded('legal') ? '' : 'bg-gray-600 dark:bg-gray-700'
+                    }`}
+                    style={isExpanded('legal') ? { backgroundColor: 'var(--primary-color)' } : {}}
+                  >
+                    <span>Legal</span>
+                    {isExpanded('legal') ? (
+                      <ChevronDown className="w-4 h-4 text-white" />
+                    ) : (
+                      <ChevronRight className="w-4 h-4 text-white" />
+                    )}
+                  </button>
+                  
+                  {isExpanded('legal') && (
+                    <div className="space-y-1 ml-1.5 pb-4">
+                      {legalPolicies.map((policy) => {
+                        const IconComponent = policy.icon;
+                        return (
+                          <a 
+                            key={policy.id}
+                            href={policy.href} 
+                            className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200 w-full text-left"
+                          >
+                            <IconComponent className="w-4 h-4 mr-2 theme-color" />
+                            <span className="flex-1 text-sm">{policy.name}</span>
+                          </a>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                {/* Account Section */}
+                <div>
+                  <button
+                    onClick={() => toggleSection('account')}
+                    onTouchEnd={(e) => e.currentTarget.blur()}
+                    className={`flex items-center justify-between w-full text-left font-semibold mb-1.5 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
+                      isExpanded('account') ? '' : 'bg-gray-600 dark:bg-gray-700'
+                    }`}
+                    style={isExpanded('account') ? { backgroundColor: 'var(--primary-color)' } : {}}
+                  >
+                    <span>Account</span>
+                    {isExpanded('account') ? (
+                      <ChevronDown className="w-4 h-4 text-white" />
+                    ) : (
+                      <ChevronRight className="w-4 h-4 text-white" />
+                    )}
+                  </button>
+                  
+                  {isExpanded('account') && (
+                    <div className="space-y-1 ml-1.5">
+                      {isLoggedIn && (
+                        <>
+                          <div className="flex items-center text-gray-600 dark:text-gray-300 py-1.5 px-2 rounded-lg bg-gray-100 dark:bg-gray-700">
+                            {user?.avatar ? (
+                              <img 
+                                src={user.avatar} 
+                                alt={user.name}
+                                className="w-4 h-4 mr-2 rounded-full"
+                              />
+                            ) : (
+                              <UserCircle className="w-4 h-4 mr-2 theme-color" />
+                            )}
+                            <span className="flex-1 font-medium text-sm">Welcome, {user?.name}!</span>
+                          </div>
+                          <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200">
+                            <User className="w-4 h-4 mr-2 theme-color" />
+                            <span className="flex-1 text-sm">My Account</span>
+                          </a>
+                          <button 
+                            onClick={logout}
+                            className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200 w-full text-left"
+                          >
+                            <LogOut className="w-4 h-4 mr-2 theme-color" />
+                            <span className="flex-1 text-sm">Logout</span>
+                          </button>
+                        </>
+                      )}
+                      {[
+                        { icon: Store, label: "Sellers", action: () => {} },
+                        { icon: MapPin, label: "Store Locator", action: () => { setIsStoreLocatorOpen(true); setIsOpen(false); } },
+                        { icon: Package, label: "Track Order", action: () => {} },
+                        { icon: ShoppingBag, label: "Shop", action: () => {} },
+                        { icon: Headphones, label: "Customer Support", action: () => { setIsCustomerSupportOpen(true); setIsOpen(false); } }
+                      ].map((item, index) => (
+                        <button 
+                          key={index}
+                          onClick={item.action}
+                          className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200 w-full text-left"
+                        >
+                          <item.icon className="w-4 h-4 mr-2 theme-color" />
+                          <span className="flex-1 text-sm">{item.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+
 
               </div>
             </div>
