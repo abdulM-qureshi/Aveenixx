@@ -231,6 +231,43 @@ export default function MobileMenu() {
                     </div>
                   </div>
 
+                {/* Legal & Policies */}
+                <div>
+                  <button
+                    onClick={() => toggleSection('legal')}
+                    onTouchEnd={(e) => e.currentTarget.blur()}
+                    className={`flex items-center justify-between w-full text-left font-semibold mb-1.5 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
+                      isExpanded('legal') ? '' : 'bg-gray-600 dark:bg-gray-700'
+                    }`}
+                    style={isExpanded('legal') ? { backgroundColor: 'var(--primary-color)' } : {}}
+                  >
+                    <span>Legal & Policies</span>
+                    {isExpanded('legal') ? (
+                      <ChevronDown className="w-4 h-4 text-white" />
+                    ) : (
+                      <ChevronRight className="w-4 h-4 text-white" />
+                    )}
+                  </button>
+                  
+                  {isExpanded('legal') && (
+                    <div className="space-y-1 ml-1.5 pb-4">
+                      {legalPolicies.map((policy) => {
+                        const IconComponent = policy.icon;
+                        return (
+                          <a 
+                            key={policy.id}
+                            href={policy.href} 
+                            className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200 w-full text-left"
+                          >
+                            <IconComponent className="w-4 h-4 mr-2 theme-color" />
+                            <span className="flex-1 text-sm">{policy.name}</span>
+                          </a>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
                 {/* Account Section */}
                 <div>
                   <button
@@ -561,43 +598,6 @@ export default function MobileMenu() {
                           </div>
                         )}
                       </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Legal & Policies */}
-                <div>
-                  <button
-                    onClick={() => toggleSection('legal')}
-                    onTouchEnd={(e) => e.currentTarget.blur()}
-                    className={`flex items-center justify-between w-full text-left font-semibold mb-1.5 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
-                      isExpanded('legal') ? '' : 'bg-gray-600 dark:bg-gray-700'
-                    }`}
-                    style={isExpanded('legal') ? { backgroundColor: 'var(--primary-color)' } : {}}
-                  >
-                    <span>Legal & Policies</span>
-                    {isExpanded('legal') ? (
-                      <ChevronDown className="w-4 h-4 text-white" />
-                    ) : (
-                      <ChevronRight className="w-4 h-4 text-white" />
-                    )}
-                  </button>
-                  
-                  {isExpanded('legal') && (
-                    <div className="space-y-1 ml-1.5 pb-4">
-                      {legalPolicies.map((policy) => {
-                        const IconComponent = policy.icon;
-                        return (
-                          <a 
-                            key={policy.id}
-                            href={policy.href} 
-                            className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200 w-full text-left"
-                          >
-                            <IconComponent className="w-4 h-4 mr-2 theme-color" />
-                            <span className="flex-1 text-sm">{policy.name}</span>
-                          </a>
-                        );
-                      })}
                     </div>
                   )}
                 </div>
