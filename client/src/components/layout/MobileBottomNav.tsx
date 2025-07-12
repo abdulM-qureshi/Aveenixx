@@ -1,7 +1,7 @@
-import { Home, Search, Heart, User, ShoppingBag, Grid3X3 } from "lucide-react";
+import { Home, Search, Package, User, ShoppingBag, Grid3X3 } from "lucide-react";
 import { useState } from "react";
 import LoginModal from "../auth/LoginModal";
-import WishlistModal from "../wishlist/WishlistModal";
+import OrdersModal from "../orders/OrdersModal";
 import SearchModal from "../search/SearchModal";
 import CategoriesModal from "../categories/CategoriesModal";
 import { useAuth } from "../providers/AuthProvider";
@@ -9,7 +9,7 @@ import { useAuth } from "../providers/AuthProvider";
 export default function MobileBottomNav() {
   const [activeTab, setActiveTab] = useState('home');
   const [isLoginOpen, setIsLoginOpen] = useState(false);
-  const [isWishlistOpen, setIsWishlistOpen] = useState(false);
+  const [isOrdersOpen, setIsOrdersOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
   const { user, isLoggedIn } = useAuth();
@@ -23,16 +23,16 @@ export default function MobileBottomNav() {
     }
   };
 
-  const handleWishlistClick = () => {
-    setActiveTab('wishlist');
-    setIsWishlistOpen(true);
+  const handleOrdersClick = () => {
+    setActiveTab('orders');
+    setIsOrdersOpen(true);
   };
 
   const handleHomeClick = () => {
     setActiveTab('home');
     // Close any open modals
     setIsLoginOpen(false);
-    setIsWishlistOpen(false);
+    setIsOrdersOpen(false);
     setIsSearchOpen(false);
     setIsCategoriesOpen(false);
     // Scroll to top of page
@@ -53,7 +53,7 @@ export default function MobileBottomNav() {
     { id: 'home', icon: Home, label: 'Home', href: '/', onClick: handleHomeClick },
     { id: 'categories', icon: Grid3X3, label: 'Categories', href: '/categories', onClick: handleCategoriesClick },
     { id: 'search', icon: Search, label: 'Search', href: '/search', onClick: handleSearchClick },
-    { id: 'wishlist', icon: Heart, label: 'Wishlist', href: '/wishlist', badge: 5, onClick: handleWishlistClick },
+    { id: 'orders', icon: Package, label: 'Orders', href: '/orders', badge: 2, onClick: handleOrdersClick },
     { id: 'account', icon: User, label: isLoggedIn ? 'Account' : 'Login', href: '/account', onClick: handleAccountClick }
   ];
 
@@ -104,10 +104,10 @@ export default function MobileBottomNav() {
         onClose={() => setIsLoginOpen(false)} 
       />
       
-      {/* Wishlist Modal */}
-      <WishlistModal 
-        isOpen={isWishlistOpen} 
-        onClose={() => setIsWishlistOpen(false)} 
+      {/* Orders Modal */}
+      <OrdersModal 
+        isOpen={isOrdersOpen} 
+        onClose={() => setIsOrdersOpen(false)} 
       />
       
       {/* Search Modal */}

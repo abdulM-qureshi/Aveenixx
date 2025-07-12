@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { ShoppingCart, Bell, GitCompare, X } from "lucide-react";
+import { ShoppingCart, Bell, GitCompare, X, Heart } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
+import WishlistModal from "../wishlist/WishlistModal";
 import MobileBottomNav from "./MobileBottomNav";
 import { useAuth } from "../providers/AuthProvider";
 
@@ -9,9 +10,11 @@ export default function MobileOptimizedNavbar() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
+  const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [notificationCount] = useState(3);
   const [compareCount] = useState(2);
   const [cartItemCount] = useState(20);
+  const [wishlistCount] = useState(5);
   const { user, isLoggedIn } = useAuth();
   
   // Mock notifications
@@ -88,6 +91,18 @@ export default function MobileOptimizedNavbar() {
               {compareCount > 0 && (
                 <span className="absolute -top-3 -right-2 bg-blue-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
                   {compareCount}
+                </span>
+              )}
+            </div>
+
+            {/* Wishlist Icon with item count */}
+            <div className="relative cursor-pointer" onClick={() => setIsWishlistOpen(true)}>
+              <Heart 
+                className="w-6 h-6 text-gray-600 dark:text-gray-300 hover:text-primary-color transition-colors"
+              />
+              {wishlistCount > 0 && (
+                <span className="absolute -top-3 -right-1 bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                  {wishlistCount}
                 </span>
               )}
             </div>
@@ -186,6 +201,12 @@ export default function MobileOptimizedNavbar() {
       <CartDropdown 
         isOpen={isCartOpen} 
         onClose={() => setIsCartOpen(false)} 
+      />
+      
+      {/* Wishlist Modal */}
+      <WishlistModal 
+        isOpen={isWishlistOpen} 
+        onClose={() => setIsWishlistOpen(false)} 
       />
       
       {/* Mobile Bottom Navigation */}
