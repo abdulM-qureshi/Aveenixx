@@ -1,0 +1,500 @@
+// E-commerce API routes for Aveenix Platform
+
+import type { Express } from "express";
+import { z } from "zod";
+import { storage } from "./storage";
+import { 
+  insertOrderSchema, 
+  insertOrderItemSchema, 
+  insertReviewSchema, 
+  insertAddressSchema,
+  insertCartSchema,
+  insertWishlistSchema,
+  type OrderWithItems,
+  type ProductWithReviews,
+  type ReviewWithUser
+} from "@/shared/schema";
+import { 
+  hasPermission, 
+  canViewOrder, 
+  canEditProduct, 
+  Permission, 
+  UserRole 
+} from "@/shared/permissions";
+import { 
+  generateOrderNumber, 
+  calculateOrderTotal, 
+  formatCurrency,
+  validatePromoCode 
+} from "@/shared/utils";
+
+// Authentication middleware
+const requireAuth = (req: any, res: any, next: any) => {
+  if (!req.user) {
+    return res.status(401).json({ error: "Authentication required" });
+  }
+  next();
+};
+
+// Permission middleware
+const requirePermission = (permission: Permission) => {
+  return (req: any, res: any, next: any) => {
+    if (!req.user || !hasPermission(req.user.role, permission)) {
+      return res.status(403).json({ error: "Insufficient permissions" });
+    }
+    next();
+  };
+};
+
+export function registerEcommerceRoutes(app: Express) {
+  
+  // PRODUCT ROUTES
+  
+  // Get all products with filtering and pagination
+  app.get("/api/products", async (req, res) => {
+    try {
+      const { 
+        category, 
+        search, 
+        minPrice, 
+        maxPrice, 
+        isNew, 
+        isBestseller, 
+        isOnSale,
+        page = 1, 
+        limit = 20,
+        sortBy = 'name',
+        sortOrder = 'asc'
+      } = req.query;
+
+      const filters = {
+        category: category as string,
+        search: search as string,
+        minPrice: minPrice ? parseFloat(minPrice as string) : undefined,
+        maxPrice: maxPrice ? parseFloat(maxPrice as string) : undefined,
+        isNew: isNew === 'true',
+        isBestseller: isBestseller === 'true',
+        isOnSale: isOnSale === 'true',
+      };
+
+      const products = await storage.getProducts(
+        filters,
+        parseInt(page as string),
+        parseInt(limit as string),
+        sortBy as string,
+        sortOrder as string
+      );
+
+      res.json(products);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch products" });
+    }
+  });
+
+  // Get single product with reviews
+  app.get("/api/products/:id", async (req, res) => {
+    try {
+      const productId = parseInt(req.params.id);
+      const product = await storage.getProductWithReviews(productId);
+      
+      if (!product) {
+        return res.status(404).json({ error: "Product not found" });
+      }
+      
+      res.json(product);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch product" });
+    }
+  });
+
+  // Create new product (admin/manager only)
+  app.post("/api/products", requireAuth, requirePermission(Permission.CREATE_PRODUCTS), async (req, res) => {
+    try {
+      const productData = insertProductSchema.parse(req.body);
+      const product = await storage.createProduct(productData);
+      res.status(201).json(product);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid product data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to create product" });
+    }
+  });
+
+  // Update product (admin/manager only)
+  app.put("/api/products/:id", requireAuth, requirePermission(Permission.UPDATE_PRODUCTS), async (req, res) => {
+    try {
+      const productId = parseInt(req.params.id);
+      const productData = insertProductSchema.partial().parse(req.body);
+      
+      const product = await storage.updateProduct(productId, productData);
+      if (!product) {
+        return res.status(404).json({ error: "Product not found" });
+      }
+      
+      res.json(product);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid product data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to update product" });
+    }
+  });
+
+  // ORDER ROUTES
+
+  // Get user's orders
+  app.get("/api/orders", requireAuth, async (req, res) => {
+    try {
+      const userId = req.user.id;
+      const orders = await storage.getUserOrders(userId);
+      res.json(orders);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch orders" });
+    }
+  });
+
+  // Get all orders (admin/manager only)
+  app.get("/api/orders/all", requireAuth, requirePermission(Permission.VIEW_ALL_ORDERS), async (req, res) => {
+    try {
+      const { page = 1, limit = 20, status } = req.query;
+      const orders = await storage.getAllOrders(
+        parseInt(page as string),
+        parseInt(limit as string),
+        status as string
+      );
+      res.json(orders);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch orders" });
+    }
+  });
+
+  // Get single order
+  app.get("/api/orders/:id", requireAuth, async (req, res) => {
+    try {
+      const orderId = parseInt(req.params.id);
+      const order = await storage.getOrderWithItems(orderId);
+      
+      if (!order) {
+        return res.status(404).json({ error: "Order not found" });
+      }
+      
+      // Check if user can view this order
+      if (!canViewOrder(req.user.role, orderId.toString(), req.user.id.toString())) {
+        return res.status(403).json({ error: "Access denied" });
+      }
+      
+      res.json(order);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch order" });
+    }
+  });
+
+  // Create new order
+  app.post("/api/orders", requireAuth, async (req, res) => {
+    try {
+      const orderData = insertOrderSchema.parse({
+        ...req.body,
+        userId: req.user.id,
+        orderNumber: generateOrderNumber()
+      });
+      
+      const order = await storage.createOrder(orderData);
+      res.status(201).json(order);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid order data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to create order" });
+    }
+  });
+
+  // Update order status (admin/manager only)
+  app.put("/api/orders/:id/status", requireAuth, requirePermission(Permission.UPDATE_ORDER_STATUS), async (req, res) => {
+    try {
+      const orderId = parseInt(req.params.id);
+      const { status, trackingNumber } = req.body;
+      
+      const order = await storage.updateOrderStatus(orderId, status, trackingNumber);
+      if (!order) {
+        return res.status(404).json({ error: "Order not found" });
+      }
+      
+      res.json(order);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update order status" });
+    }
+  });
+
+  // REVIEW ROUTES
+
+  // Get product reviews
+  app.get("/api/products/:id/reviews", async (req, res) => {
+    try {
+      const productId = parseInt(req.params.id);
+      const { page = 1, limit = 10 } = req.query;
+      
+      const reviews = await storage.getProductReviews(
+        productId,
+        parseInt(page as string),
+        parseInt(limit as string)
+      );
+      
+      res.json(reviews);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch reviews" });
+    }
+  });
+
+  // Create product review
+  app.post("/api/products/:id/reviews", requireAuth, async (req, res) => {
+    try {
+      const productId = parseInt(req.params.id);
+      const reviewData = insertReviewSchema.parse({
+        ...req.body,
+        productId,
+        userId: req.user.id
+      });
+      
+      const review = await storage.createReview(reviewData);
+      res.status(201).json(review);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid review data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to create review" });
+    }
+  });
+
+  // Update review
+  app.put("/api/reviews/:id", requireAuth, async (req, res) => {
+    try {
+      const reviewId = parseInt(req.params.id);
+      const reviewData = insertReviewSchema.partial().parse(req.body);
+      
+      const review = await storage.updateReview(reviewId, reviewData, req.user.id);
+      if (!review) {
+        return res.status(404).json({ error: "Review not found or access denied" });
+      }
+      
+      res.json(review);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid review data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to update review" });
+    }
+  });
+
+  // CART ROUTES
+
+  // Get user's cart
+  app.get("/api/cart", requireAuth, async (req, res) => {
+    try {
+      const userId = req.user.id;
+      const cart = await storage.getUserCart(userId);
+      res.json(cart);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch cart" });
+    }
+  });
+
+  // Add item to cart
+  app.post("/api/cart", requireAuth, async (req, res) => {
+    try {
+      const cartData = insertCartSchema.parse({
+        ...req.body,
+        userId: req.user.id
+      });
+      
+      const cartItem = await storage.addToCart(cartData);
+      res.status(201).json(cartItem);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid cart data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to add item to cart" });
+    }
+  });
+
+  // Update cart item quantity
+  app.put("/api/cart/:id", requireAuth, async (req, res) => {
+    try {
+      const cartItemId = parseInt(req.params.id);
+      const { quantity } = req.body;
+      
+      const cartItem = await storage.updateCartItem(cartItemId, quantity, req.user.id);
+      if (!cartItem) {
+        return res.status(404).json({ error: "Cart item not found" });
+      }
+      
+      res.json(cartItem);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update cart item" });
+    }
+  });
+
+  // Remove item from cart
+  app.delete("/api/cart/:id", requireAuth, async (req, res) => {
+    try {
+      const cartItemId = parseInt(req.params.id);
+      const success = await storage.removeFromCart(cartItemId, req.user.id);
+      
+      if (!success) {
+        return res.status(404).json({ error: "Cart item not found" });
+      }
+      
+      res.json({ message: "Item removed from cart" });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to remove item from cart" });
+    }
+  });
+
+  // WISHLIST ROUTES
+
+  // Get user's wishlist
+  app.get("/api/wishlist", requireAuth, async (req, res) => {
+    try {
+      const userId = req.user.id;
+      const wishlist = await storage.getUserWishlist(userId);
+      res.json(wishlist);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch wishlist" });
+    }
+  });
+
+  // Add item to wishlist
+  app.post("/api/wishlist", requireAuth, async (req, res) => {
+    try {
+      const wishlistData = insertWishlistSchema.parse({
+        ...req.body,
+        userId: req.user.id
+      });
+      
+      const wishlistItem = await storage.addToWishlist(wishlistData);
+      res.status(201).json(wishlistItem);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid wishlist data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to add item to wishlist" });
+    }
+  });
+
+  // Remove item from wishlist
+  app.delete("/api/wishlist/:id", requireAuth, async (req, res) => {
+    try {
+      const wishlistItemId = parseInt(req.params.id);
+      const success = await storage.removeFromWishlist(wishlistItemId, req.user.id);
+      
+      if (!success) {
+        return res.status(404).json({ error: "Wishlist item not found" });
+      }
+      
+      res.json({ message: "Item removed from wishlist" });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to remove item from wishlist" });
+    }
+  });
+
+  // PROMO CODE ROUTES
+
+  // Validate promo code
+  app.post("/api/promo-codes/validate", async (req, res) => {
+    try {
+      const { code, orderTotal } = req.body;
+      
+      if (!validatePromoCode(code)) {
+        return res.status(400).json({ error: "Invalid promo code format" });
+      }
+      
+      const promoCode = await storage.validatePromoCode(code, orderTotal);
+      if (!promoCode) {
+        return res.status(404).json({ error: "Promo code not found or expired" });
+      }
+      
+      res.json(promoCode);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to validate promo code" });
+    }
+  });
+
+  // CATEGORY ROUTES
+
+  // Get all categories
+  app.get("/api/categories", async (req, res) => {
+    try {
+      const categories = await storage.getCategories();
+      res.json(categories);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch categories" });
+    }
+  });
+
+  // ADDRESS ROUTES
+
+  // Get user's addresses
+  app.get("/api/addresses", requireAuth, async (req, res) => {
+    try {
+      const userId = req.user.id;
+      const addresses = await storage.getUserAddresses(userId);
+      res.json(addresses);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch addresses" });
+    }
+  });
+
+  // Add new address
+  app.post("/api/addresses", requireAuth, async (req, res) => {
+    try {
+      const addressData = insertAddressSchema.parse({
+        ...req.body,
+        userId: req.user.id
+      });
+      
+      const address = await storage.createAddress(addressData);
+      res.status(201).json(address);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid address data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to create address" });
+    }
+  });
+
+  // Update address
+  app.put("/api/addresses/:id", requireAuth, async (req, res) => {
+    try {
+      const addressId = parseInt(req.params.id);
+      const addressData = insertAddressSchema.partial().parse(req.body);
+      
+      const address = await storage.updateAddress(addressId, addressData, req.user.id);
+      if (!address) {
+        return res.status(404).json({ error: "Address not found" });
+      }
+      
+      res.json(address);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid address data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to update address" });
+    }
+  });
+
+  // Delete address
+  app.delete("/api/addresses/:id", requireAuth, async (req, res) => {
+    try {
+      const addressId = parseInt(req.params.id);
+      const success = await storage.deleteAddress(addressId, req.user.id);
+      
+      if (!success) {
+        return res.status(404).json({ error: "Address not found" });
+      }
+      
+      res.json({ message: "Address deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to delete address" });
+    }
+  });
+}
