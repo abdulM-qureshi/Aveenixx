@@ -605,13 +605,6 @@ export default function MobileMenu() {
             </div>
           </div>
 
-            {/* Footer Section - Fixed at bottom */}
-            <div className="flex-shrink-0 p-3 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
-              <div className="text-center text-xs text-gray-500 dark:text-gray-400">
-                <p>© 2025 AVEENIX. All rights reserved.</p>
-              </div>
-            </div>
-
           </div>
         </div>
       )}
