@@ -584,7 +584,7 @@ export default function MobileMenu() {
                   </button>
                   
                   {isExpanded('legal') && (
-                    <div className="space-y-1 ml-1.5">
+                    <div className="space-y-1 ml-1.5 pb-4">
                       {legalPolicies.map((policy) => {
                         const IconComponent = policy.icon;
                         return (
