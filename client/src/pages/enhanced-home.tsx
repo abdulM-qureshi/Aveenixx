@@ -52,7 +52,7 @@ export default function EnhancedHome() {
             <main className="flex-1 space-y-4 md:space-y-8 w-full lg:w-auto">
               <HeroBannerCarousel />
               
-              <div className="-mt-1 md:-mt-12">
+              <div className="-mt-6 md:-mt-12">
                 <AdvertisingTiles />
               </div>
               
