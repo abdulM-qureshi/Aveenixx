@@ -563,30 +563,10 @@ export default function MobileMenu() {
                         <Store className="w-4 h-4 mr-3 theme-color" />
                         <span className="flex-1">Sellers</span>
                       </a>
-                      <button 
-                        onClick={() => {
-                          setIsStoreLocatorOpen(true);
-                          setIsOpen(false);
-                        }}
-                        className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600 w-full"
-                      >
-                        <MapPin className="w-4 h-4 mr-3 theme-color" />
-                        <span className="flex-1">Store Locator</span>
-                      </button>
                       <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
                         <Package className="w-4 h-4 mr-3 theme-color" />
                         <span className="flex-1">Track Order</span>
                       </a>
-                      <button 
-                        onClick={() => {
-                          setIsCustomerSupportOpen(true);
-                          setIsOpen(false);
-                        }}
-                        className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600 w-full"
-                      >
-                        <Headphones className="w-4 h-4 mr-3 theme-color" />
-                        <span className="flex-1">Customer Support</span>
-                      </button>
                     </div>
                   )}
                 </div>
@@ -616,7 +596,7 @@ export default function MobileMenu() {
                           setIsStoreLocatorOpen(true);
                           setIsOpen(false);
                         }}
-                        className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600 w-full"
+                        className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600 w-full text-left"
                       >
                         <MapPin className="w-4 h-4 mr-3 theme-color" />
                         <span className="flex-1">Store Locator</span>
@@ -626,7 +606,7 @@ export default function MobileMenu() {
                           setIsCustomerSupportOpen(true);
                           setIsOpen(false);
                         }}
-                        className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600 w-full"
+                        className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600 w-full text-left"
                       >
                         <Headphones className="w-4 h-4 mr-3 theme-color" />
                         <span className="flex-1">Customer Support</span>
@@ -636,7 +616,7 @@ export default function MobileMenu() {
                           setIsCustomerSupportOpen(true);
                           setIsOpen(false);
                         }}
-                        className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600 w-full"
+                        className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600 w-full text-left"
                       >
                         <MessageCircle className="w-4 h-4 mr-3 theme-color" />
                         <span className="flex-1">Live Chat</span>
