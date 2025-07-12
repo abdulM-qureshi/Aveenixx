@@ -210,7 +210,7 @@ export default function Footer() {
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>About Us</a></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Blogs</a></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Community</a></li>
-                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Contact Us</a></li>
+                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Customer Support</a></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Help Center</a></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Track your Order</a></li>
                   </ul>
@@ -303,7 +303,7 @@ export default function Footer() {
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">About Us</span></a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Blogs</span></a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Community</span></a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Contact Us</span></a></li>
+                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Customer Support</span></a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Help Center</span></a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Track your Order</span></a></li>
               </ul>
