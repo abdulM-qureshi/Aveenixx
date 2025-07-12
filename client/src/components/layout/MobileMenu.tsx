@@ -97,13 +97,13 @@ export default function MobileMenu() {
 
             {/* Menu Content */}
             <div className="flex-1 overflow-y-auto">
-              <div className="p-3 space-y-3 pb-20">
+              <div className="p-2.5 space-y-2.5 pb-16">
                 {/* Product Sections */}
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {/* Best Sellers */}
                   <div>
-                    <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-2.5 text-white mb-1.5">
-                      <div className="flex items-center justify-between mb-1">
+                    <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-2 text-white mb-1">
+                      <div className="flex items-center justify-between mb-0.5">
                         <h4 className="font-bold text-sm">🏆 Best Sellers</h4>
                         <div className="bg-white/20 px-1.5 py-0.5 rounded text-xs font-medium">Popular</div>
                       </div>
@@ -133,8 +133,8 @@ export default function MobileMenu() {
 
                   {/* Featured Products */}
                   <div>
-                    <div className="bg-gradient-to-r from-green-600 to-blue-600 rounded-lg p-2.5 text-white mb-1.5">
-                      <div className="flex items-center justify-between mb-1">
+                    <div className="bg-gradient-to-r from-green-600 to-blue-600 rounded-lg p-2 text-white mb-1">
+                      <div className="flex items-center justify-between mb-0.5">
                         <h4 className="font-bold text-sm">⭐ Featured Products</h4>
                         <div className="bg-white/20 px-1.5 py-0.5 rounded text-xs font-medium">Curated</div>
                       </div>
@@ -164,8 +164,8 @@ export default function MobileMenu() {
 
                   {/* Hot Products */}
                   <div>
-                    <div className="bg-gradient-to-r from-orange-600 to-red-600 rounded-lg p-2.5 text-white mb-1.5">
-                      <div className="flex items-center justify-between mb-1">
+                    <div className="bg-gradient-to-r from-orange-600 to-red-600 rounded-lg p-2 text-white mb-1">
+                      <div className="flex items-center justify-between mb-0.5">
                         <h4 className="font-bold text-sm">🔥 Hot Products</h4>
                         <div className="bg-white/20 px-1.5 py-0.5 rounded text-xs font-medium animate-pulse">Trending</div>
                       </div>
@@ -195,8 +195,8 @@ export default function MobileMenu() {
 
                   {/* Flash Sale */}
                   <div>
-                    <div className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg p-2.5 text-white mb-1.5">
-                      <div className="flex items-center justify-between mb-1">
+                    <div className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg p-2 text-white mb-1">
+                      <div className="flex items-center justify-between mb-0.5">
                         <h4 className="font-bold text-sm">⚡ Flash Sale</h4>
                         <div className="bg-white/20 px-1.5 py-0.5 rounded text-xs font-mono">
                           23:45:12
@@ -231,14 +231,12 @@ export default function MobileMenu() {
                     </div>
                   </div>
 
-
-
                 {/* Settings Section */}
                 <div>
                   <button
                     onClick={() => toggleSection('settings')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
-                    className={`flex items-center justify-between w-full text-left font-semibold mb-1.5 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
+                    className={`flex items-center justify-between w-full text-left font-semibold mb-1 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
                       isExpanded('settings') ? '' : 'bg-gray-600 dark:bg-gray-700'
                     }`}
                     style={isExpanded('settings') ? { backgroundColor: 'var(--primary-color)' } : {}}
@@ -509,7 +507,7 @@ export default function MobileMenu() {
                   <button
                     onClick={() => toggleSection('legal')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
-                    className={`flex items-center justify-between w-full text-left font-semibold mb-1.5 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
+                    className={`flex items-center justify-between w-full text-left font-semibold mb-1 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
                       isExpanded('legal') ? '' : 'bg-gray-600 dark:bg-gray-700'
                     }`}
                     style={isExpanded('legal') ? { backgroundColor: 'var(--primary-color)' } : {}}
@@ -546,7 +544,7 @@ export default function MobileMenu() {
                   <button
                     onClick={() => toggleSection('account')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
-                    className={`flex items-center justify-between w-full text-left font-semibold mb-1.5 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
+                    className={`flex items-center justify-between w-full text-left font-semibold mb-1 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
                       isExpanded('account') ? '' : 'bg-gray-600 dark:bg-gray-700'
                     }`}
                     style={isExpanded('account') ? { backgroundColor: 'var(--primary-color)' } : {}}
