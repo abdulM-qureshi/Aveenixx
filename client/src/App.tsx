@@ -10,6 +10,7 @@ import EnhancedHome from "@/pages/enhanced-home";
 import ProductDetailPage from "@/pages/ProductDetailPage";
 import CartPage from "@/pages/CartPage";
 import CheckoutPage from "@/pages/CheckoutPage";
+import ThankYouPage from "@/pages/ThankYouPage";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -19,6 +20,7 @@ function Router() {
       <Route path="/product/:id" component={ProductDetailPage} />
       <Route path="/cart" component={CartPage} />
       <Route path="/checkout" component={CheckoutPage} />
+      <Route path="/thank-you" component={ThankYouPage} />
       <Route component={NotFound} />
     </Switch>
   );
