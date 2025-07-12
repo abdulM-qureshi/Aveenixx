@@ -82,8 +82,8 @@ export default function EnhancedHome() {
         </div>
       </div>
       
-      {/* Footer */}
-      <Footer />
+      {/* Footer - Temporarily hidden */}
+      {/* <Footer /> */}
     </div>
   );
 }
