@@ -106,8 +106,13 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       className="fixed inset-0 z-[100]"
       onClick={handleBackdropClick}
     >
+      {/* Backdrop that covers header borders/shadows */}
+      <div className="fixed top-0 left-0 right-0 h-20 bg-white dark:bg-gray-800 z-[101]" />
+      {/* Backdrop that covers footer borders/shadows */}
+      <div className="fixed bottom-0 left-0 right-0 h-20 bg-white dark:bg-gray-800 z-[101]" />
+      
       {/* Modal content that fills exact space between header and footer */}
-      <div className="fixed top-20 left-0 right-0 h-[calc(100vh-10rem)] flex flex-col bg-white dark:bg-gray-800" onClick={(e) => e.stopPropagation()}>
+      <div className="fixed top-20 left-0 right-0 h-[calc(100vh-10rem)] flex flex-col bg-white dark:bg-gray-800 z-[102]" onClick={(e) => e.stopPropagation()}>
         {/* Search Header */}
         <div className="bg-white dark:bg-gray-800 p-4 shadow-lg border-b border-gray-200 dark:border-gray-600 sticky top-0 z-10">
           <div className="flex items-center space-x-3">
