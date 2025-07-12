@@ -13,20 +13,20 @@ import {
   type OrderWithItems,
   type ProductWithReviews,
   type ReviewWithUser
-} from "@/shared/schema";
+} from "../shared/schema";
 import { 
   hasPermission, 
   canViewOrder, 
   canEditProduct, 
   Permission, 
   UserRole 
-} from "@/shared/permissions";
+} from "../shared/permissions";
 import { 
   generateOrderNumber, 
   calculateOrderTotal, 
   formatCurrency,
   validatePromoCode 
-} from "@/shared/utils";
+} from "../shared/utils";
 
 // Authentication middleware
 const requireAuth = (req: any, res: any, next: any) => {

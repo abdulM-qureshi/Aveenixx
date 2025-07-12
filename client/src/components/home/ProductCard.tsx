@@ -2,6 +2,7 @@ import { Product } from "@shared/schema";
 import { Heart, Eye, Scale } from "lucide-react";
 import { useState } from "react";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
+import { Link } from "wouter";
 
 interface ProductCardProps {
   product: Product;
@@ -32,12 +33,13 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div 
-      ref={elementRef}
-      className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group transform hover:-translate-y-1 hover:scale-[1.02] cursor-pointer hw-accel"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
+    <Link href={`/product/${product.id}`} className="block">
+      <div 
+        ref={elementRef}
+        className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group transform hover:-translate-y-1 hover:scale-[1.02] cursor-pointer hw-accel"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
       <div className="relative">
         {/* Loading placeholder */}
         {!imageLoaded && !imageError && (
@@ -123,6 +125,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           Add to Cart
         </button>
       </div>
-    </div>
+      </div>
+    </Link>
   );
 }
