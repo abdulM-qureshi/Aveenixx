@@ -97,7 +97,7 @@ export default function MobileMenu() {
 
             {/* Menu Content */}
             <div className="flex-1 overflow-y-auto">
-              <div className="p-3 space-y-3 pb-6">
+              <div className="p-3 space-y-3 pb-20">
                 {/* Product Sections */}
                 <div className="space-y-3">
                   {/* Best Sellers */}
