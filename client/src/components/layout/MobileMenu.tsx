@@ -100,62 +100,136 @@ export default function MobileMenu() {
               <div className="p-4 space-y-4">
                 {/* Product Sections */}
                 <div className="space-y-4">
-                  {/* Product Sections - Reduced to 3 items each for better mobile UX */}
-                  {[
-                    { 
-                      title: "🏆 Best Sellers", 
-                      products: bestSellerProducts.slice(0, 3), 
-                      gradient: "from-blue-600 to-purple-600",
-                      badge: "Popular",
-                      description: "Top-rated customer favorites!"
-                    },
-                    { 
-                      title: "⭐ Featured Products", 
-                      products: featuredProducts.slice(0, 3), 
-                      gradient: "from-green-600 to-blue-600",
-                      badge: "Curated",
-                      description: "Hand-picked by our experts!"
-                    },
-                    { 
-                      title: "🔥 Hot Products", 
-                      products: hotProducts.slice(0, 3), 
-                      gradient: "from-orange-600 to-red-600",
-                      badge: "Trending",
-                      description: "Most popular items right now!"
-                    }
-                  ].map((section, sectionIndex) => (
-                    <div key={sectionIndex}>
-                      <div className={`bg-gradient-to-r ${section.gradient} rounded-lg p-3 text-white mb-2`}>
-                        <div className="flex items-center justify-between mb-1">
-                          <h4 className="font-bold text-base">{section.title}</h4>
-                          <div className="bg-white/20 px-2 py-1 rounded text-xs font-medium">
-                            {section.badge}
-                          </div>
-                        </div>
-                        <p className="text-xs opacity-90">{section.description}</p>
+                  {/* Best Sellers */}
+                  <div>
+                    <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-3 text-white mb-2">
+                      <div className="flex items-center justify-between mb-1">
+                        <h4 className="font-bold text-base">🏆 Best Sellers</h4>
+                        <div className="bg-white/20 px-2 py-1 rounded text-xs font-medium">Popular</div>
                       </div>
-                      <div className="space-y-1">
-                        {section.products.map((product, index) => (
-                          <a key={product.id} href="#" className="flex items-center space-x-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
-                            <img 
-                              src={product.imageUrl} 
-                              alt={product.name}
-                              className="w-8 h-8 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
-                            />
-                            <div className="flex-1 min-w-0">
-                              <h5 className="text-xs font-medium text-gray-900 dark:text-white truncate">
-                                {product.name}
-                              </h5>
+                      <p className="text-xs opacity-90">Top-rated customer favorites!</p>
+                    </div>
+                    <div className="space-y-1">
+                      {bestSellerProducts.slice(0, 5).map((product, index) => (
+                        <a key={product.id} href="#" className="flex items-center space-x-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                          <img 
+                            src={product.imageUrl} 
+                            alt={product.name}
+                            className="w-8 h-8 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <h5 className="text-xs font-medium text-gray-900 dark:text-white truncate">
+                              {product.name}
+                            </h5>
+                            <p className="text-xs font-semibold theme-color">
+                              ${product.price}
+                            </p>
+                          </div>
+                          <span className="text-xs font-medium theme-color">#{index + 1}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Featured Products */}
+                  <div>
+                    <div className="bg-gradient-to-r from-green-600 to-blue-600 rounded-lg p-3 text-white mb-2">
+                      <div className="flex items-center justify-between mb-1">
+                        <h4 className="font-bold text-base">⭐ Featured Products</h4>
+                        <div className="bg-white/20 px-2 py-1 rounded text-xs font-medium">Curated</div>
+                      </div>
+                      <p className="text-xs opacity-90">Hand-picked by our experts!</p>
+                    </div>
+                    <div className="space-y-1">
+                      {featuredProducts.slice(0, 5).map((product) => (
+                        <a key={product.id} href="#" className="flex items-center space-x-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                          <img 
+                            src={product.imageUrl} 
+                            alt={product.name}
+                            className="w-8 h-8 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <h5 className="text-xs font-medium text-gray-900 dark:text-white truncate">
+                              {product.name}
+                            </h5>
+                            <p className="text-xs font-semibold theme-color">
+                              ${product.price}
+                            </p>
+                          </div>
+                          <span className="text-xs font-medium bg-green-100 text-green-800 px-2 py-0.5 rounded">NEW</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Hot Products */}
+                  <div>
+                    <div className="bg-gradient-to-r from-orange-600 to-red-600 rounded-lg p-3 text-white mb-2">
+                      <div className="flex items-center justify-between mb-1">
+                        <h4 className="font-bold text-base">🔥 Hot Products</h4>
+                        <div className="bg-white/20 px-2 py-1 rounded text-xs font-medium animate-pulse">Trending</div>
+                      </div>
+                      <p className="text-xs opacity-90">Most popular items right now!</p>
+                    </div>
+                    <div className="space-y-1">
+                      {hotProducts.slice(0, 5).map((product) => (
+                        <a key={product.id} href="#" className="flex items-center space-x-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                          <img 
+                            src={product.imageUrl} 
+                            alt={product.name}
+                            className="w-8 h-8 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <h5 className="text-xs font-medium text-gray-900 dark:text-white truncate">
+                              {product.name}
+                            </h5>
+                            <p className="text-xs font-semibold theme-color">
+                              ${product.price}
+                            </p>
+                          </div>
+                          <span className="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-medium">HOT</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Flash Sale */}
+                  <div>
+                    <div className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg p-3 text-white mb-2">
+                      <div className="flex items-center justify-between mb-1">
+                        <h4 className="font-bold text-base">⚡ Flash Sale</h4>
+                        <div className="bg-white/20 px-2 py-1 rounded text-xs font-mono">
+                          23:45:12
+                        </div>
+                      </div>
+                      <p className="text-xs opacity-90">Limited time offers - Don't miss out!</p>
+                    </div>
+                    <div className="space-y-1">
+                      {flashSaleProducts.slice(0, 5).map((product) => (
+                        <a key={product.id} href="#" className="flex items-center space-x-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                          <img 
+                            src={product.imageUrl} 
+                            alt={product.name}
+                            className="w-8 h-8 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <h5 className="text-xs font-medium text-gray-900 dark:text-white truncate">
+                              {product.name}
+                            </h5>
+                            <div className="flex items-center space-x-1">
                               <p className="text-xs font-semibold theme-color">
                                 ${product.price}
                               </p>
+                              <span className="text-xs text-gray-500 line-through">
+                                ${(parseFloat(product.price) * 1.5).toFixed(2)}
+                              </span>
                             </div>
-                            <span className="text-xs font-medium theme-color">#{index + 1}</span>
-                          </a>
-                        ))}
-                      </div>
+                          </div>
+                          <span className="text-xs bg-red-100 text-red-800 px-2 py-0.5 rounded font-medium">-33%</span>
+                        </a>
+                      ))}
                     </div>
-                  ))}
+                  </div>
 
                 {/* Account Section */}
                 <div>
@@ -496,31 +570,31 @@ export default function MobileMenu() {
                   <button
                     onClick={() => toggleSection('legal')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
-                    className={`flex items-center justify-between w-full text-left font-semibold mb-3 transition-all duration-200 focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg ${
+                    className={`flex items-center justify-between w-full text-left font-semibold mb-2 transition-colors focus:outline-none active:scale-95 px-3 py-2 rounded-lg text-white hover-color-bg ${
                       isExpanded('legal') ? '' : 'bg-gray-600 dark:bg-gray-700'
                     }`}
                     style={isExpanded('legal') ? { backgroundColor: 'var(--primary-color)' } : {}}
                   >
                     <span>Legal & Policies</span>
                     {isExpanded('legal') ? (
-                      <ChevronDown className="w-5 h-5 text-white" />
+                      <ChevronDown className="w-4 h-4 text-white" />
                     ) : (
-                      <ChevronRight className="w-5 h-5 text-white" />
+                      <ChevronRight className="w-4 h-4 text-white" />
                     )}
                   </button>
                   
                   {isExpanded('legal') && (
-                    <div className="space-y-2 ml-4">
+                    <div className="space-y-1 ml-2">
                       {legalPolicies.map((policy) => {
                         const IconComponent = policy.icon;
                         return (
                           <a 
                             key={policy.id}
                             href={policy.href} 
-                            className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600"
+                            className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200 w-full text-left"
                           >
-                            <IconComponent className="w-4 h-4 mr-3 theme-color" />
-                            <span className="flex-1">{policy.name}</span>
+                            <IconComponent className="w-4 h-4 mr-2 theme-color" />
+                            <span className="flex-1 text-sm">{policy.name}</span>
                           </a>
                         );
                       })}
