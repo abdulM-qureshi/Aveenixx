@@ -73,11 +73,11 @@ export default function AdvertisingTiles() {
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8">
       {tiles.map((tile, index) => (
         <div
           key={index}
-          className={`group ${tile.bgColor} rounded-lg p-3 relative overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 cursor-pointer h-28 text-white`}
+          className={`group ${tile.bgColor} rounded-lg p-2.5 md:p-3 relative overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 cursor-pointer h-24 md:h-28 text-white`}
         >
           {/* Limited Time Badge */}
           <div className="absolute top-1 right-1 bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full animate-pulse">
@@ -86,12 +86,12 @@ export default function AdvertisingTiles() {
           
           <div className="flex items-center justify-between h-full">
             <div className="flex-1">
-              <h3 className="font-bold text-xs mb-1 leading-tight text-white group-hover:text-yellow-200 transition-colors duration-200">{tile.title}</h3>
+              <h3 className="font-bold text-xs mb-0.5 leading-tight text-white group-hover:text-yellow-200 transition-colors duration-200">{tile.title}</h3>
               <p className="text-sm font-bold leading-tight text-white/90">{tile.subtitle}</p>
-              <p className="text-xs font-semibold text-orange-200 mb-1">{tile.discount}</p>
+              <p className="text-xs font-semibold text-orange-200 mb-0.5">{tile.discount}</p>
               
               {/* Countdown Timer */}
-              <div className="text-xs text-white/90 mb-1">
+              <div className="text-xs text-white/90 mb-0.5">
                 <span className="font-medium">Ends in: </span>
                 <span className="font-mono bg-black/20 px-1 rounded text-xs">
                   {formatTime(countdown.hours)}:{formatTime(countdown.minutes)}:{formatTime(countdown.seconds)}
@@ -103,7 +103,7 @@ export default function AdvertisingTiles() {
               </button>
             </div>
             
-            <div className="opacity-60 group-hover:opacity-80 transition-opacity ml-4">
+            <div className="opacity-60 group-hover:opacity-80 transition-opacity ml-2 md:ml-4">
               {tile.icon}
             </div>
           </div>
