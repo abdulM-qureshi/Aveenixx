@@ -79,9 +79,9 @@ export default function MobileMenu() {
           <div className={`fixed left-0 top-0 h-full w-full bg-white dark:bg-gray-800 shadow-xl flex flex-col z-[100] transform transition-transform duration-300 ease-out ${isAnimating ? 'translate-x-0' : '-translate-x-full'}`}
             style={{ touchAction: 'pan-y' }}>
             {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
+            <div className="flex items-center justify-between p-3 border-b dark:border-gray-700 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
               <div className="flex items-center">
-                <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 font-bold text-xl">A</span>
+                <span className="bg-red-500 text-white px-2.5 py-1.5 rounded mr-2.5 font-bold text-xl">A</span>
                 <div className="flex flex-col">
                   <span className="text-2xl font-bold text-gray-900 dark:text-white leading-tight">AVEENIX</span>
                   <span className="text-xs text-gray-500 dark:text-gray-400 -mt-1 self-end">Express</span>
@@ -91,31 +91,31 @@ export default function MobileMenu() {
                 onClick={closeMenu}
                 className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
               >
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Menu Content */}
             <div className="flex-1 overflow-y-auto">
-              <div className="p-4 space-y-4 pb-8">
+              <div className="p-3 space-y-3 pb-6">
                 {/* Product Sections */}
-                <div className="space-y-4">
+                <div className="space-y-3">
                   {/* Best Sellers */}
                   <div>
-                    <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-3 text-white mb-2">
+                    <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-2.5 text-white mb-1.5">
                       <div className="flex items-center justify-between mb-1">
-                        <h4 className="font-bold text-base">🏆 Best Sellers</h4>
-                        <div className="bg-white/20 px-2 py-1 rounded text-xs font-medium">Popular</div>
+                        <h4 className="font-bold text-sm">🏆 Best Sellers</h4>
+                        <div className="bg-white/20 px-1.5 py-0.5 rounded text-xs font-medium">Popular</div>
                       </div>
                       <p className="text-xs opacity-90">Top-rated customer favorites!</p>
                     </div>
                     <div className="space-y-1">
                       {bestSellerProducts.slice(0, 5).map((product, index) => (
-                        <a key={product.id} href="#" className="flex items-center space-x-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                        <a key={product.id} href="#" className="flex items-center space-x-2.5 p-1.5 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
                           <img 
                             src={product.imageUrl} 
                             alt={product.name}
-                            className="w-8 h-8 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
+                            className="w-7 h-7 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
                           />
                           <div className="flex-1 min-w-0">
                             <h5 className="text-xs font-medium text-gray-900 dark:text-white truncate">
@@ -133,20 +133,20 @@ export default function MobileMenu() {
 
                   {/* Featured Products */}
                   <div>
-                    <div className="bg-gradient-to-r from-green-600 to-blue-600 rounded-lg p-3 text-white mb-2">
+                    <div className="bg-gradient-to-r from-green-600 to-blue-600 rounded-lg p-2.5 text-white mb-1.5">
                       <div className="flex items-center justify-between mb-1">
-                        <h4 className="font-bold text-base">⭐ Featured Products</h4>
-                        <div className="bg-white/20 px-2 py-1 rounded text-xs font-medium">Curated</div>
+                        <h4 className="font-bold text-sm">⭐ Featured Products</h4>
+                        <div className="bg-white/20 px-1.5 py-0.5 rounded text-xs font-medium">Curated</div>
                       </div>
                       <p className="text-xs opacity-90">Hand-picked by our experts!</p>
                     </div>
                     <div className="space-y-1">
                       {featuredProducts.slice(0, 5).map((product) => (
-                        <a key={product.id} href="#" className="flex items-center space-x-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                        <a key={product.id} href="#" className="flex items-center space-x-2.5 p-1.5 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
                           <img 
                             src={product.imageUrl} 
                             alt={product.name}
-                            className="w-8 h-8 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
+                            className="w-7 h-7 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
                           />
                           <div className="flex-1 min-w-0">
                             <h5 className="text-xs font-medium text-gray-900 dark:text-white truncate">
@@ -156,7 +156,7 @@ export default function MobileMenu() {
                               ${product.price}
                             </p>
                           </div>
-                          <span className="text-xs font-medium bg-green-100 text-green-800 px-2 py-0.5 rounded">NEW</span>
+                          <span className="text-xs font-medium bg-green-100 text-green-800 px-1.5 py-0.5 rounded">NEW</span>
                         </a>
                       ))}
                     </div>
@@ -164,20 +164,20 @@ export default function MobileMenu() {
 
                   {/* Hot Products */}
                   <div>
-                    <div className="bg-gradient-to-r from-orange-600 to-red-600 rounded-lg p-3 text-white mb-2">
+                    <div className="bg-gradient-to-r from-orange-600 to-red-600 rounded-lg p-2.5 text-white mb-1.5">
                       <div className="flex items-center justify-between mb-1">
-                        <h4 className="font-bold text-base">🔥 Hot Products</h4>
-                        <div className="bg-white/20 px-2 py-1 rounded text-xs font-medium animate-pulse">Trending</div>
+                        <h4 className="font-bold text-sm">🔥 Hot Products</h4>
+                        <div className="bg-white/20 px-1.5 py-0.5 rounded text-xs font-medium animate-pulse">Trending</div>
                       </div>
                       <p className="text-xs opacity-90">Most popular items right now!</p>
                     </div>
                     <div className="space-y-1">
                       {hotProducts.slice(0, 5).map((product) => (
-                        <a key={product.id} href="#" className="flex items-center space-x-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                        <a key={product.id} href="#" className="flex items-center space-x-2.5 p-1.5 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
                           <img 
                             src={product.imageUrl} 
                             alt={product.name}
-                            className="w-8 h-8 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
+                            className="w-7 h-7 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
                           />
                           <div className="flex-1 min-w-0">
                             <h5 className="text-xs font-medium text-gray-900 dark:text-white truncate">
@@ -187,7 +187,7 @@ export default function MobileMenu() {
                               ${product.price}
                             </p>
                           </div>
-                          <span className="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-medium">HOT</span>
+                          <span className="text-xs bg-orange-100 text-orange-800 px-1.5 py-0.5 rounded font-medium">HOT</span>
                         </a>
                       ))}
                     </div>
@@ -195,10 +195,10 @@ export default function MobileMenu() {
 
                   {/* Flash Sale */}
                   <div>
-                    <div className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg p-3 text-white mb-2">
+                    <div className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg p-2.5 text-white mb-1.5">
                       <div className="flex items-center justify-between mb-1">
-                        <h4 className="font-bold text-base">⚡ Flash Sale</h4>
-                        <div className="bg-white/20 px-2 py-1 rounded text-xs font-mono">
+                        <h4 className="font-bold text-sm">⚡ Flash Sale</h4>
+                        <div className="bg-white/20 px-1.5 py-0.5 rounded text-xs font-mono">
                           23:45:12
                         </div>
                       </div>
@@ -206,11 +206,11 @@ export default function MobileMenu() {
                     </div>
                     <div className="space-y-1">
                       {flashSaleProducts.slice(0, 5).map((product) => (
-                        <a key={product.id} href="#" className="flex items-center space-x-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                        <a key={product.id} href="#" className="flex items-center space-x-2.5 p-1.5 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
                           <img 
                             src={product.imageUrl} 
                             alt={product.name}
-                            className="w-8 h-8 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
+                            className="w-7 h-7 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
                           />
                           <div className="flex-1 min-w-0">
                             <h5 className="text-xs font-medium text-gray-900 dark:text-white truncate">
@@ -225,7 +225,7 @@ export default function MobileMenu() {
                               </span>
                             </div>
                           </div>
-                          <span className="text-xs bg-red-100 text-red-800 px-2 py-0.5 rounded font-medium">-33%</span>
+                          <span className="text-xs bg-red-100 text-red-800 px-1.5 py-0.5 rounded font-medium">-33%</span>
                         </a>
                       ))}
                     </div>
@@ -236,7 +236,7 @@ export default function MobileMenu() {
                   <button
                     onClick={() => toggleSection('account')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
-                    className={`flex items-center justify-between w-full text-left font-semibold mb-2 transition-colors focus:outline-none active:scale-95 px-3 py-2 rounded-lg text-white hover-color-bg ${
+                    className={`flex items-center justify-between w-full text-left font-semibold mb-1.5 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
                       isExpanded('account') ? '' : 'bg-gray-600 dark:bg-gray-700'
                     }`}
                     style={isExpanded('account') ? { backgroundColor: 'var(--primary-color)' } : {}}
@@ -250,7 +250,7 @@ export default function MobileMenu() {
                   </button>
                   
                   {isExpanded('account') && (
-                    <div className="space-y-1 ml-2">
+                    <div className="space-y-1 ml-1.5">
                       {isLoggedIn && (
                         <>
                           <div className="flex items-center text-gray-600 dark:text-gray-300 py-1.5 px-2 rounded-lg bg-gray-100 dark:bg-gray-700">
@@ -303,7 +303,7 @@ export default function MobileMenu() {
                   <button
                     onClick={() => toggleSection('settings')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
-                    className={`flex items-center justify-between w-full text-left font-semibold mb-2 transition-colors focus:outline-none active:scale-95 px-3 py-2 rounded-lg text-white hover-color-bg ${
+                    className={`flex items-center justify-between w-full text-left font-semibold mb-1.5 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
                       isExpanded('settings') ? '' : 'bg-gray-600 dark:bg-gray-700'
                     }`}
                     style={isExpanded('settings') ? { backgroundColor: 'var(--primary-color)' } : {}}
@@ -317,15 +317,15 @@ export default function MobileMenu() {
                   </button>
                   
                   {isExpanded('settings') && (
-                    <div className="space-y-2 ml-4">
+                    <div className="space-y-1.5 ml-3">
                       {/* Country Selector */}
-                      <div className="py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
+                      <div className="py-1.5 px-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
                         <button 
                           onClick={() => toggleSection('countrySelector')}
                           className="flex items-center justify-between w-full"
                         >
                           <div className="flex items-center">
-                            <Globe className="w-4 h-4 mr-3 theme-color" />
+                            <Globe className="w-4 h-4 mr-2.5 theme-color" />
                             <span className="text-gray-600 dark:text-gray-300">Country</span>
                           </div>
                           <div className="flex items-center space-x-2">
@@ -336,7 +336,7 @@ export default function MobileMenu() {
                         </button>
                         
                         {isExpanded('countrySelector') && (
-                          <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-600 max-h-40 overflow-y-auto">
+                          <div className="mt-2.5 pt-2.5 border-t border-gray-200 dark:border-gray-600 max-h-40 overflow-y-auto">
                             <div className="space-y-1">
                               {countries.map((country) => (
                                 <button
@@ -345,11 +345,11 @@ export default function MobileMenu() {
                                     setSelectedCountry(country);
                                     toggleSection('countrySelector');
                                   }}
-                                  className={`w-full flex items-center justify-between p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
+                                  className={`w-full flex items-center justify-between p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
                                     selectedCountry.code === country.code ? 'bg-gray-100 dark:bg-gray-700' : ''
                                   }`}
                                 >
-                                  <div className="flex items-center space-x-3">
+                                  <div className="flex items-center space-x-2.5">
                                     <span className="text-lg">{country.flag}</span>
                                     <span className="text-sm text-gray-700 dark:text-gray-300">{country.name}</span>
                                   </div>
@@ -362,13 +362,13 @@ export default function MobileMenu() {
                       </div>
                       
                       {/* Language Selector */}
-                      <div className="py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
+                      <div className="py-1.5 px-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
                         <button 
                           onClick={() => toggleSection('languageSelector')}
                           className="flex items-center justify-between w-full"
                         >
                           <div className="flex items-center">
-                            <Languages className="w-4 h-4 mr-3 theme-color" />
+                            <Languages className="w-4 h-4 mr-2.5 theme-color" />
                             <span className="text-gray-600 dark:text-gray-300">Language</span>
                           </div>
                           <div className="flex items-center space-x-2">
@@ -379,7 +379,7 @@ export default function MobileMenu() {
                         </button>
                         
                         {isExpanded('languageSelector') && (
-                          <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-600 max-h-40 overflow-y-auto">
+                          <div className="mt-2.5 pt-2.5 border-t border-gray-200 dark:border-gray-600 max-h-40 overflow-y-auto">
                             <div className="space-y-1">
                               {languages.map((language) => (
                                 <button
@@ -388,11 +388,11 @@ export default function MobileMenu() {
                                     setSelectedLanguage(language);
                                     toggleSection('languageSelector');
                                   }}
-                                  className={`w-full flex items-center justify-between p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
+                                  className={`w-full flex items-center justify-between p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
                                     selectedLanguage.code === language.code ? 'bg-gray-100 dark:bg-gray-700' : ''
                                   }`}
                                 >
-                                  <div className="flex items-center space-x-3">
+                                  <div className="flex items-center space-x-2.5">
                                     <span className="text-lg">{language.flag}</span>
                                     <span className="text-sm text-gray-700 dark:text-gray-300">{language.name}</span>
                                   </div>
@@ -405,13 +405,13 @@ export default function MobileMenu() {
                       </div>
                       
                       {/* Currency Selector */}
-                      <div className="py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
+                      <div className="py-1.5 px-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
                         <button 
                           onClick={() => toggleSection('currencySelector')}
                           className="flex items-center justify-between w-full"
                         >
                           <div className="flex items-center">
-                            <DollarSign className="w-4 h-4 mr-3 theme-color" />
+                            <DollarSign className="w-4 h-4 mr-2.5 theme-color" />
                             <span className="text-gray-600 dark:text-gray-300">Currency</span>
                           </div>
                           <div className="flex items-center space-x-2">
@@ -422,7 +422,7 @@ export default function MobileMenu() {
                         </button>
                         
                         {isExpanded('currencySelector') && (
-                          <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-600 max-h-40 overflow-y-auto">
+                          <div className="mt-2.5 pt-2.5 border-t border-gray-200 dark:border-gray-600 max-h-40 overflow-y-auto">
                             <div className="space-y-1">
                               {currencies.map((currency) => (
                                 <button
@@ -431,11 +431,11 @@ export default function MobileMenu() {
                                     setSelectedCurrency(currency);
                                     toggleSection('currencySelector');
                                   }}
-                                  className={`w-full flex items-center justify-between p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
+                                  className={`w-full flex items-center justify-between p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
                                     selectedCurrency.code === currency.code ? 'bg-gray-100 dark:bg-gray-700' : ''
                                   }`}
                                 >
-                                  <div className="flex items-center space-x-3">
+                                  <div className="flex items-center space-x-2.5">
                                     <span className="text-lg font-bold">{currency.symbol}</span>
                                     <span className="text-sm text-gray-700 dark:text-gray-300">{currency.name}</span>
                                   </div>
@@ -446,9 +446,9 @@ export default function MobileMenu() {
                           </div>
                         )}
                       </div>
-                      <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
+                      <div className="flex items-center justify-between py-1.5 px-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
                         <div className="flex items-center">
-                          <Moon className="w-4 h-4 mr-3 theme-color" />
+                          <Moon className="w-4 h-4 mr-2.5 theme-color" />
                           <span className="text-gray-600 dark:text-gray-300">Dark Mode</span>
                         </div>
                         <button
@@ -464,13 +464,13 @@ export default function MobileMenu() {
                           />
                         </button>
                       </div>
-                      <div className="py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
+                      <div className="py-1.5 px-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
                         <button 
                           onClick={() => toggleSection('colorPicker')}
                           className="flex items-center justify-between w-full"
                         >
                           <div className="flex items-center">
-                            <Palette className="w-4 h-4 mr-3 theme-color" />
+                            <Palette className="w-4 h-4 mr-2.5 theme-color" />
                             <span className="text-gray-600 dark:text-gray-300">Color Theme</span>
                           </div>
                           <div className="flex items-center space-x-2">
@@ -570,7 +570,7 @@ export default function MobileMenu() {
                   <button
                     onClick={() => toggleSection('legal')}
                     onTouchEnd={(e) => e.currentTarget.blur()}
-                    className={`flex items-center justify-between w-full text-left font-semibold mb-2 transition-colors focus:outline-none active:scale-95 px-3 py-2 rounded-lg text-white hover-color-bg ${
+                    className={`flex items-center justify-between w-full text-left font-semibold mb-1.5 transition-colors focus:outline-none active:scale-95 px-2.5 py-1.5 rounded-lg text-white hover-color-bg ${
                       isExpanded('legal') ? '' : 'bg-gray-600 dark:bg-gray-700'
                     }`}
                     style={isExpanded('legal') ? { backgroundColor: 'var(--primary-color)' } : {}}
@@ -584,7 +584,7 @@ export default function MobileMenu() {
                   </button>
                   
                   {isExpanded('legal') && (
-                    <div className="space-y-1 ml-2">
+                    <div className="space-y-1 ml-1.5">
                       {legalPolicies.map((policy) => {
                         const IconComponent = policy.icon;
                         return (
@@ -606,7 +606,7 @@ export default function MobileMenu() {
           </div>
 
             {/* Footer Section - Fixed at bottom */}
-            <div className="flex-shrink-0 p-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+            <div className="flex-shrink-0 p-3 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
               <div className="text-center text-xs text-gray-500 dark:text-gray-400">
                 <p>© 2025 AVEENIX. All rights reserved.</p>
               </div>
