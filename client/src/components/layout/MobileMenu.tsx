@@ -16,6 +16,45 @@ export default function MobileMenu() {
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const searchRef = useRef<HTMLDivElement>(null);
+  
+  // Language/Currency/Country state
+  const [selectedCountry, setSelectedCountry] = useState({ code: 'US', name: 'United States', flag: '🇺🇸' });
+  const [selectedLanguage, setSelectedLanguage] = useState({ code: 'en', name: 'English', flag: '🇺🇸' });
+  const [selectedCurrency, setSelectedCurrency] = useState({ code: 'USD', name: 'US Dollar', symbol: '$' });
+  
+  // Language/Currency/Country data
+  const countries = [
+    { code: 'US', name: 'United States', flag: '🇺🇸' },
+    { code: 'CA', name: 'Canada', flag: '🇨🇦' },
+    { code: 'GB', name: 'United Kingdom', flag: '🇬🇧' },
+    { code: 'DE', name: 'Germany', flag: '🇩🇪' },
+    { code: 'FR', name: 'France', flag: '🇫🇷' },
+    { code: 'JP', name: 'Japan', flag: '🇯🇵' },
+    { code: 'AU', name: 'Australia', flag: '🇦🇺' },
+    { code: 'IN', name: 'India', flag: '🇮🇳' }
+  ];
+  
+  const languages = [
+    { code: 'en', name: 'English', flag: '🇺🇸' },
+    { code: 'es', name: 'Español', flag: '🇪🇸' },
+    { code: 'fr', name: 'Français', flag: '🇫🇷' },
+    { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
+    { code: 'ja', name: '日本語', flag: '🇯🇵' },
+    { code: 'zh', name: '中文', flag: '🇨🇳' },
+    { code: 'pt', name: 'Português', flag: '🇵🇹' },
+    { code: 'it', name: 'Italiano', flag: '🇮🇹' }
+  ];
+  
+  const currencies = [
+    { code: 'USD', name: 'US Dollar', symbol: '$' },
+    { code: 'EUR', name: 'Euro', symbol: '€' },
+    { code: 'GBP', name: 'British Pound', symbol: '£' },
+    { code: 'CAD', name: 'Canadian Dollar', symbol: 'C$' },
+    { code: 'JPY', name: 'Japanese Yen', symbol: '¥' },
+    { code: 'AUD', name: 'Australian Dollar', symbol: 'A$' },
+    { code: 'CHF', name: 'Swiss Franc', symbol: 'CHF' },
+    { code: 'INR', name: 'Indian Rupee', symbol: '₹' }
+  ];
 
   // Trending searches data
   const trendingSearches = [
@@ -545,26 +584,133 @@ export default function MobileMenu() {
                   
                   {isExpanded('settings') && (
                     <div className="space-y-2 ml-4">
-                      <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
-                        <div className="flex items-center">
-                          <Globe className="w-4 h-4 mr-3 theme-color" />
-                          <span className="text-gray-600 dark:text-gray-300">Country</span>
-                        </div>
-                        <span className="text-sm text-gray-500">US</span>
+                      {/* Country Selector */}
+                      <div className="py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
+                        <button 
+                          onClick={() => toggleSection('countrySelector')}
+                          className="flex items-center justify-between w-full"
+                        >
+                          <div className="flex items-center">
+                            <Globe className="w-4 h-4 mr-3 theme-color" />
+                            <span className="text-gray-600 dark:text-gray-300">Country</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <span className="text-sm">{selectedCountry.flag}</span>
+                            <span className="text-sm text-gray-500">{selectedCountry.code}</span>
+                            <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isExpanded('countrySelector') ? 'rotate-180' : ''}`} />
+                          </div>
+                        </button>
+                        
+                        {isExpanded('countrySelector') && (
+                          <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-600 max-h-40 overflow-y-auto">
+                            <div className="space-y-1">
+                              {countries.map((country) => (
+                                <button
+                                  key={country.code}
+                                  onClick={() => {
+                                    setSelectedCountry(country);
+                                    toggleSection('countrySelector');
+                                  }}
+                                  className={`w-full flex items-center justify-between p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
+                                    selectedCountry.code === country.code ? 'bg-gray-100 dark:bg-gray-700' : ''
+                                  }`}
+                                >
+                                  <div className="flex items-center space-x-3">
+                                    <span className="text-lg">{country.flag}</span>
+                                    <span className="text-sm text-gray-700 dark:text-gray-300">{country.name}</span>
+                                  </div>
+                                  <span className="text-xs text-gray-500">{country.code}</span>
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
-                      <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
-                        <div className="flex items-center">
-                          <Languages className="w-4 h-4 mr-3 theme-color" />
-                          <span className="text-gray-600 dark:text-gray-300">Language</span>
-                        </div>
-                        <span className="text-sm text-gray-500">English</span>
+                      
+                      {/* Language Selector */}
+                      <div className="py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
+                        <button 
+                          onClick={() => toggleSection('languageSelector')}
+                          className="flex items-center justify-between w-full"
+                        >
+                          <div className="flex items-center">
+                            <Languages className="w-4 h-4 mr-3 theme-color" />
+                            <span className="text-gray-600 dark:text-gray-300">Language</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <span className="text-sm">{selectedLanguage.flag}</span>
+                            <span className="text-sm text-gray-500">{selectedLanguage.name}</span>
+                            <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isExpanded('languageSelector') ? 'rotate-180' : ''}`} />
+                          </div>
+                        </button>
+                        
+                        {isExpanded('languageSelector') && (
+                          <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-600 max-h-40 overflow-y-auto">
+                            <div className="space-y-1">
+                              {languages.map((language) => (
+                                <button
+                                  key={language.code}
+                                  onClick={() => {
+                                    setSelectedLanguage(language);
+                                    toggleSection('languageSelector');
+                                  }}
+                                  className={`w-full flex items-center justify-between p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
+                                    selectedLanguage.code === language.code ? 'bg-gray-100 dark:bg-gray-700' : ''
+                                  }`}
+                                >
+                                  <div className="flex items-center space-x-3">
+                                    <span className="text-lg">{language.flag}</span>
+                                    <span className="text-sm text-gray-700 dark:text-gray-300">{language.name}</span>
+                                  </div>
+                                  <span className="text-xs text-gray-500">{language.code}</span>
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
-                      <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
-                        <div className="flex items-center">
-                          <DollarSign className="w-4 h-4 mr-3 theme-color" />
-                          <span className="text-gray-600 dark:text-gray-300">Currency</span>
-                        </div>
-                        <span className="text-sm text-gray-500">USD</span>
+                      
+                      {/* Currency Selector */}
+                      <div className="py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
+                        <button 
+                          onClick={() => toggleSection('currencySelector')}
+                          className="flex items-center justify-between w-full"
+                        >
+                          <div className="flex items-center">
+                            <DollarSign className="w-4 h-4 mr-3 theme-color" />
+                            <span className="text-gray-600 dark:text-gray-300">Currency</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <span className="text-sm font-medium">{selectedCurrency.symbol}</span>
+                            <span className="text-sm text-gray-500">{selectedCurrency.code}</span>
+                            <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isExpanded('currencySelector') ? 'rotate-180' : ''}`} />
+                          </div>
+                        </button>
+                        
+                        {isExpanded('currencySelector') && (
+                          <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-600 max-h-40 overflow-y-auto">
+                            <div className="space-y-1">
+                              {currencies.map((currency) => (
+                                <button
+                                  key={currency.code}
+                                  onClick={() => {
+                                    setSelectedCurrency(currency);
+                                    toggleSection('currencySelector');
+                                  }}
+                                  className={`w-full flex items-center justify-between p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
+                                    selectedCurrency.code === currency.code ? 'bg-gray-100 dark:bg-gray-700' : ''
+                                  }`}
+                                >
+                                  <div className="flex items-center space-x-3">
+                                    <span className="text-lg font-bold">{currency.symbol}</span>
+                                    <span className="text-sm text-gray-700 dark:text-gray-300">{currency.name}</span>
+                                  </div>
+                                  <span className="text-xs text-gray-500">{currency.code}</span>
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
                       <div className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
                         <div className="flex items-center">
