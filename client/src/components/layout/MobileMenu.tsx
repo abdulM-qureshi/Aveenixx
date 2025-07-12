@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from "react";
-import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag, Shield, FileText, Lock, Scale, Map, ScrollText, Heart, UserCircle, Bell, LogOut, Clock, TrendingUp, ShoppingCart, MessageCircle, Headphones } from "lucide-react";
+import { X, Menu, ChevronDown, ChevronRight, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, ShoppingBag, UserCircle, LogOut, Headphones } from "lucide-react";
 import { useTheme } from "../providers/ThemeProvider";
 import { useAuth } from "../providers/AuthProvider";
 import { useLocalization } from "../providers/LocalizationProvider";
-import { mockCategories, featuredProducts, bestSellerProducts, hotProducts, flashSaleProducts } from "@/lib/products";
+import { featuredProducts, bestSellerProducts, hotProducts, flashSaleProducts } from "@/lib/products";
 import { legalPolicies } from "@/lib/policies";
 import StoreLocatorModal from "../services/StoreLocatorModal";
 import CustomerSupportModal from "../services/CustomerSupportModal";
@@ -17,10 +17,7 @@ export default function MobileMenu() {
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
   const [notificationCount] = useState(3);
   const [cartTotal] = useState("500.00");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [isSearchFocused, setIsSearchFocused] = useState(false);
-  const [recentSearches, setRecentSearches] = useState<string[]>([]);
-  const searchRef = useRef<HTMLDivElement>(null);
+
   
   // Services modals state
   const [isStoreLocatorOpen, setIsStoreLocatorOpen] = useState(false);
@@ -33,17 +30,7 @@ export default function MobileMenu() {
   
 
 
-  // Trending searches data
-  const trendingSearches = [
-    "iPhone 15 Pro",
-    "Samsung Galaxy S24",
-    "MacBook Air M3",
-    "AirPods Pro 2",
-    "PlayStation 5",
-    "Nintendo Switch",
-    "iPad Pro",
-    "Apple Watch Series 9"
-  ];
+
 
   const toggleSection = (section: string) => {
     setExpandedSections(prev => 
@@ -78,80 +65,9 @@ export default function MobileMenu() {
     };
   }, [isOpen]);
 
-  // Load recent searches from localStorage
-  useEffect(() => {
-    const saved = localStorage.getItem('recentSearches');
-    if (saved) {
-      setRecentSearches(JSON.parse(saved));
-    }
-  }, []);
 
-  // Close search dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
-        setIsSearchFocused(false);
-      }
-    };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
 
-  const handleSearch = (query: string) => {
-    if (query.trim()) {
-      // Add to recent searches
-      const updatedRecent = [query, ...recentSearches.filter(s => s !== query)].slice(0, 5);
-      setRecentSearches(updatedRecent);
-      localStorage.setItem('recentSearches', JSON.stringify(updatedRecent));
-      
-      // Perform search
-      // Perform search functionality
-      setSearchQuery(query);
-      setIsSearchFocused(false);
-      setIsOpen(false); // Close mobile menu
-    }
-  };
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    handleSearch(searchQuery);
-  };
-
-  const selectSuggestion = (suggestion: string) => {
-    setSearchQuery(suggestion);
-    handleSearch(suggestion);
-  };
-
-  const clearRecentSearches = () => {
-    setRecentSearches([]);
-    localStorage.removeItem('recentSearches');
-  };
-
-  const filteredTrending = trendingSearches.filter(item => 
-    item.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  const filteredRecent = recentSearches.filter(item => 
-    item.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  // Map category names to Lucide icons
-  const getCategoryIcon = (categoryName: string) => {
-    const iconMap: { [key: string]: any } = {
-      "Athletic Shoes": Zap,
-      "Leather Shoes": Shirt,
-      "Boots": Mountain,
-      "Loafers": User,
-      "High Heels": Crown,
-      "Sneakers": Flame,
-      "Sandals": Waves,
-      "Backpacks": Briefcase,
-      "Belts": Circle,
-      "Handbags": ShoppingBag,
-    };
-    return iconMap[categoryName] || ShoppingBag;
-  };
 
   return (
     <>
@@ -193,132 +109,13 @@ export default function MobileMenu() {
               </button>
             </div>
 
-            {/* Sticky Search Bar */}
-            <div className="sticky top-0 z-10 bg-white dark:bg-gray-800 px-4 py-3 border-b border-gray-200 dark:border-gray-600 shadow-sm">
-              <div className="relative" ref={searchRef}>
-                <form onSubmit={handleSearchSubmit} className="flex rounded-full p-1" style={{ backgroundColor: 'var(--primary-color)' }}>
-                  <input
-                    type="text"
-                    placeholder="Search for Products"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    onFocus={() => setIsSearchFocused(true)}
-                    className="flex-1 px-4 py-2 bg-white dark:bg-gray-700 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none"
-                  />
-                  <button type="submit" className="p-2 rounded-full transition-colors hover:bg-white/20">
-                    <Search className="w-5 h-5 text-white hover:text-white/80 transition-colors" />
-                  </button>
-                </form>
-                
-                {/* Search Dropdown */}
-                {isSearchFocused && (
-                  <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg shadow-lg z-[100] max-h-64 overflow-y-auto">
-                    {/* Recent Searches */}
-                    {recentSearches.length > 0 && (
-                      <div className="p-3 border-b border-gray-200 dark:border-gray-600">
-                        <div className="flex items-center justify-between mb-2">
-                          <h3 className="text-sm font-medium text-gray-900 dark:text-white flex items-center">
-                            <Clock className="w-4 h-4 mr-2 text-gray-500" />
-                            Recent
-                          </h3>
-                          <button
-                            onClick={clearRecentSearches}
-                            className="text-xs text-gray-500 hover:text-red-500 transition-colors flex items-center"
-                          >
-                            <X className="w-3 h-3 mr-1" />
-                            Clear
-                          </button>
-                        </div>
-                        <div className="space-y-1">
-                          {filteredRecent.map((search, index) => (
-                            <button
-                              key={index}
-                              onClick={() => selectSuggestion(search)}
-                              className="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
-                            >
-                              {search}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    
-                    {/* Trending Searches */}
-                    <div className="p-3">
-                      <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-2 flex items-center">
-                        <TrendingUp className="w-4 h-4 mr-2 text-gray-500" />
-                        Trending
-                      </h3>
-                      <div className="space-y-1">
-                        {filteredTrending.map((search, index) => (
-                          <button
-                            key={index}
-                            onClick={() => selectSuggestion(search)}
-                            className="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
-                          >
-                            {search}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    {/* No Results */}
-                    {searchQuery && filteredTrending.length === 0 && filteredRecent.length === 0 && (
-                      <div className="p-4 text-center text-gray-500 dark:text-gray-400 text-sm">
-                        No suggestions found for "{searchQuery}"
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
+
 
             {/* Menu Content */}
             <div className="flex-1 overflow-y-auto">
               <div className="pt-6 px-4 pb-6 space-y-6">
-              {/* Categories Section */}
-              <div>
-                <button
-                  onClick={() => toggleSection('categories')}
-                  onTouchEnd={(e) => e.currentTarget.blur()}
-                  className={`flex items-center justify-between w-full text-left font-semibold mb-3 transition-colors focus:outline-none active:scale-95 px-4 py-3 rounded-lg text-white hover-color-bg ${
-                    isExpanded('categories') ? '' : 'bg-gray-600 dark:bg-gray-700'
-                  }`}
-                  style={isExpanded('categories') ? { backgroundColor: 'var(--primary-color)' } : {}}
-                >
-                  <span>Categories</span>
-                  {isExpanded('categories') ? (
-                    <ChevronDown className="w-5 h-5 text-white" />
-                  ) : (
-                    <ChevronRight className="w-5 h-5 text-white" />
-                  )}
-                </button>
-                
-                {isExpanded('categories') && (
-                  <div className="space-y-2 ml-4">
-                    {mockCategories.map((category) => (
-                      <a
-                        key={category.id}
-                        href="#"
-                        className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600"
-                        onClick={() => setIsOpen(false)}
-                      >
-                        {(() => {
-                          const IconComponent = getCategoryIcon(category.name);
-                          return <IconComponent className="w-4 h-4 mr-3 theme-color" />;
-                        })()}
-                        <span className="flex-1">{category.name}</span>
-                        {category.isHot && (
-                          <span className="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded">Hot</span>
-                        )}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Continuous Content Section */}
-              <div className="border-t dark:border-gray-700 pt-6 space-y-6">
+              {/* Product Sections */}
+              <div className="space-y-6">
 
 
                 {/* Best Sellers */}
