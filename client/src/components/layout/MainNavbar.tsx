@@ -157,51 +157,53 @@ export default function MainNavbar() {
           </div>
           <div className="hidden md:flex flex-grow mx-4 max-w-2xl relative" ref={searchRef}>
             <form onSubmit={handleSearchSubmit} className="flex rounded-full p-1 w-full" style={{ backgroundColor: 'var(--primary-color)' }}>
-              <input
-                type="text"
-                placeholder="Search for Products"
-                value={searchQuery}
-                onChange={handleSearchChange}
-                onKeyDown={handleKeyDown}
-                onFocus={() => setIsSearchFocused(true)}
-                className="flex-1 px-4 py-3 bg-white dark:bg-gray-700 rounded-full text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none"
-              />
-              
-              {/* Advanced Search Action Buttons */}
-              <div className="flex space-x-1 px-2">
-                {/* Voice Search */}
-                <button
-                  type="button"
-                  onClick={() => setIsVoiceSearchActive(!isVoiceSearchActive)}
-                  className={`p-2 rounded-full transition-all ${
-                    isVoiceSearchActive 
-                      ? 'bg-red-500 text-white animate-pulse' 
-                      : 'bg-white/20 text-white hover:bg-white/30'
-                  }`}
-                  title="Voice Search"
-                >
-                  <Mic className="w-4 h-4" />
-                </button>
+              <div className="flex-1 relative bg-white dark:bg-gray-700 rounded-full">
+                <input
+                  type="text"
+                  placeholder="Search for Products"
+                  value={searchQuery}
+                  onChange={handleSearchChange}
+                  onKeyDown={handleKeyDown}
+                  onFocus={() => setIsSearchFocused(true)}
+                  className="w-full pl-4 pr-32 py-3 bg-transparent text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none rounded-full"
+                />
                 
-                {/* Barcode Scanner */}
-                <button
-                  type="button"
-                  onClick={() => alert('Barcode scanner would open camera for product scanning')}
-                  className="p-2 rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors"
-                  title="Scan Barcode"
-                >
-                  <ScanLine className="w-4 h-4" />
-                </button>
-                
-                {/* Quick Actions */}
-                <button
-                  type="button"
-                  onClick={() => alert('Quick actions: Advanced search filters and shortcuts')}
-                  className="p-2 rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors"
-                  title="Quick Actions"
-                >
-                  <Zap className="w-4 h-4" />
-                </button>
+                {/* Advanced Search Action Buttons - Inside white area */}
+                <div className="absolute right-2 top-1/2 transform -translate-y-1/2 flex space-x-1">
+                  {/* Voice Search */}
+                  <button
+                    type="button"
+                    onClick={() => setIsVoiceSearchActive(!isVoiceSearchActive)}
+                    className={`p-1.5 rounded-full transition-all ${
+                      isVoiceSearchActive 
+                        ? 'bg-red-500 text-white animate-pulse' 
+                        : 'bg-gray-100 dark:bg-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-500'
+                    }`}
+                    title="Voice Search"
+                  >
+                    <Mic className="w-3.5 h-3.5" />
+                  </button>
+                  
+                  {/* Barcode Scanner */}
+                  <button
+                    type="button"
+                    onClick={() => alert('Barcode scanner would open camera for product scanning')}
+                    className="p-1.5 rounded-full bg-gray-100 dark:bg-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-500 transition-colors"
+                    title="Scan Barcode"
+                  >
+                    <ScanLine className="w-3.5 h-3.5" />
+                  </button>
+                  
+                  {/* Quick Actions */}
+                  <button
+                    type="button"
+                    onClick={() => alert('Quick actions: Advanced search filters and shortcuts')}
+                    className="p-1.5 rounded-full bg-gray-100 dark:bg-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-500 transition-colors"
+                    title="Quick Actions"
+                  >
+                    <Zap className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
               
               <button type="submit" className="px-5 py-3 rounded-full transition-colors flex items-center justify-center hover:bg-white/20">
