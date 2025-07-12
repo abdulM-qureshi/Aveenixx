@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { ShoppingCart, Bell, GitCompare, X, Heart } from "lucide-react";
+import { useLocation } from "wouter";
 import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
 import WishlistModal from "../wishlist/WishlistModal";
@@ -16,6 +17,7 @@ export default function MobileOptimizedNavbar() {
   const [cartItemCount] = useState(20);
   const [wishlistCount] = useState(5);
   const { user, isLoggedIn } = useAuth();
+  const [, setLocation] = useLocation();
   
   // Mock notifications
   const notifications = [
@@ -107,8 +109,8 @@ export default function MobileOptimizedNavbar() {
               )}
             </div>
 
-            {/* Cart Icon with item count */}
-            <div className="relative cursor-pointer" onClick={() => setIsCartOpen(true)}>
+            {/* Cart Icon with item count - Click to go to cart page */}
+            <div className="relative cursor-pointer" onClick={() => setLocation('/cart')}>
               <ShoppingCart 
                 className="w-6 h-6 text-gray-600 dark:text-gray-300 hover:text-primary-color transition-colors"
               />
