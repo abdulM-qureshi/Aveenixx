@@ -109,7 +109,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       onClick={handleBackdropClick}
     >
       {/* Modal content that fills exact space between header and footer */}
-      <div className="fixed top-20 left-0 right-0 bottom-20 flex flex-col bg-white dark:bg-gray-800 border-t-2 border-b-2 border-white dark:border-gray-800" onClick={(e) => e.stopPropagation()}>
+      <div className="fixed top-16 left-0 right-0 bottom-16 flex flex-col bg-white dark:bg-gray-800 border-t-2 border-b-2 border-white dark:border-gray-800" onClick={(e) => e.stopPropagation()}>
         {/* Search Header */}
         <div className="bg-white dark:bg-gray-800 p-4 shadow-sm border-b border-gray-200 dark:border-gray-600 sticky top-0 z-10">
           <div className="flex items-center space-x-3">
