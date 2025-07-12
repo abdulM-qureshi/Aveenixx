@@ -103,7 +103,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   return (
     <div 
-      className="fixed inset-0 z-[50]"
+      className="fixed inset-0 z-[100]"
       onClick={handleBackdropClick}
     >
       {/* Modal content that fills entire space between header and footer */}
