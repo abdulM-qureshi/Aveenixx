@@ -23,28 +23,28 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
       name: 'Wireless Bluetooth Headphones',
       price: 79.99,
       quantity: 1,
-      image: '/api/placeholder/60/60'
+      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&crop=center'
     },
     {
       id: '2',
       name: 'Smart Watch Series 7',
       price: 199.99,
       quantity: 2,
-      image: '/api/placeholder/60/60'
+      image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop&crop=center'
     },
     {
       id: '3',
       name: 'Gaming Mouse Pro',
       price: 89.99,
       quantity: 1,
-      image: '/api/placeholder/60/60'
+      image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?w=400&h=400&fit=crop&crop=center'
     },
     {
       id: '4',
       name: 'iPhone 15 Pro Max',
       price: 1199.99,
       quantity: 1,
-      image: '/api/placeholder/60/60'
+      image: 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&h=400&fit=crop&crop=center'
     }
   ]);
 
