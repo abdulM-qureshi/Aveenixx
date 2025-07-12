@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ChevronDown, ChevronUp, FileText, Shield, Lock, Store, Map, ScrollText, CheckCircle, Loader2 } from 'lucide-react';
+import { ChevronDown, ChevronUp, ChevronRight, FileText, Shield, Lock, Store, Map, ScrollText, CheckCircle, Loader2 } from 'lucide-react';
 import { useTheme } from '@/components/providers/ThemeProvider';
 import { legalPolicies } from '@/lib/policies';
 
@@ -196,13 +196,13 @@ export default function Footer() {
             <div>
               <button
                 onClick={() => toggleSection('company')}
-                className={`w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
+                className={`w-full flex items-center justify-between px-2.5 py-1.5 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
                   openSections.company ? '' : 'bg-gray-600 dark:bg-gray-700'
                 }`}
                 style={openSections.company ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
               >
                 <span>Company</span>
-                {openSections.company ? <ChevronUp size={20} className="text-white" /> : <ChevronDown size={20} className="text-white" />}
+                {openSections.company ? <ChevronDown size={16} className="text-white" /> : <ChevronRight size={16} className="text-white" />}
               </button>
               {openSections.company && (
                 <div className="bg-gray-50 dark:bg-gray-700 p-4">
@@ -222,13 +222,13 @@ export default function Footer() {
             <div>
               <button
                 onClick={() => toggleSection('services')}
-                className={`w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
+                className={`w-full flex items-center justify-between px-2.5 py-1.5 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
                   openSections.services ? '' : 'bg-gray-600 dark:bg-gray-700'
                 }`}
                 style={openSections.services ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
               >
                 <span>Services</span>
-                {openSections.services ? <ChevronUp size={20} className="text-white" /> : <ChevronDown size={20} className="text-white" />}
+                {openSections.services ? <ChevronDown size={16} className="text-white" /> : <ChevronRight size={16} className="text-white" />}
               </button>
               {openSections.services && (
                 <div className="bg-gray-50 dark:bg-gray-700 p-4">
@@ -246,13 +246,13 @@ export default function Footer() {
             <div>
               <button
                 onClick={() => toggleSection('customers')}
-                className={`w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
+                className={`w-full flex items-center justify-between px-2.5 py-1.5 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
                   openSections.customers ? '' : 'bg-gray-600 dark:bg-gray-700'
                 }`}
                 style={openSections.customers ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
               >
                 <span>Customers</span>
-                {openSections.customers ? <ChevronUp size={20} className="text-white" /> : <ChevronDown size={20} className="text-white" />}
+                {openSections.customers ? <ChevronDown size={16} className="text-white" /> : <ChevronRight size={16} className="text-white" />}
               </button>
               {openSections.customers && (
                 <div className="bg-gray-50 dark:bg-gray-700 p-4">
@@ -272,13 +272,13 @@ export default function Footer() {
             <div>
               <button
                 onClick={() => toggleSection('support')}
-                className={`w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
+                className={`w-full flex items-center justify-between px-2.5 py-1.5 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
                   openSections.support ? '' : 'bg-gray-600 dark:bg-gray-700'
                 }`}
                 style={openSections.support ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
               >
                 <span>Support</span>
-                {openSections.support ? <ChevronUp size={20} className="text-white" /> : <ChevronDown size={20} className="text-white" />}
+                {openSections.support ? <ChevronDown size={16} className="text-white" /> : <ChevronRight size={16} className="text-white" />}
               </button>
               {openSections.support && (
                 <div className="bg-gray-50 dark:bg-gray-700 p-4">
