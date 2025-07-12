@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Trash2, Plus, Minus, ShoppingCart } from 'lucide-react';
+import { X, Trash2, Plus, Minus, ShoppingCart, Heart, Eye, Tag, Calculator, CreditCard, Smartphone } from 'lucide-react';
 
 interface CartItem {
   id: string;
@@ -16,6 +16,16 @@ interface CartDropdownProps {
 
 export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
   const [isAnimating, setIsAnimating] = useState(false);
+  const [promoCode, setPromoCode] = useState('');
+  const [promoApplied, setPromoApplied] = useState(false);
+  const [discount, setDiscount] = useState(0);
+  const [shippingCost, setShippingCost] = useState(0);
+  const [selectedShipping, setSelectedShipping] = useState('standard');
+  const [recentlyViewed] = useState([
+    { id: 'rv1', name: 'Apple AirPods Max', price: 549.99, image: '/api/placeholder/60/60' },
+    { id: 'rv2', name: 'Samsung 4K Monitor', price: 299.99, image: '/api/placeholder/60/60' },
+    { id: 'rv3', name: 'Mechanical Keyboard', price: 129.99, image: '/api/placeholder/60/60' }
+  ]);
   
   // Mock cart items - in a real app, this would come from state management
   const [cartItems, setCartItems] = useState<CartItem[]>([
@@ -136,7 +146,41 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
     );
   };
 
-  const total = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const moveToWishlist = (id: string) => {
+    const item = cartItems.find(item => item.id === id);
+    if (item) {
+      // In a real app, this would save to wishlist
+      console.log('Moving to wishlist:', item);
+      removeItem(id);
+    }
+  };
+
+  const applyPromoCode = () => {
+    const validCodes = {
+      'SAVE20': 20,
+      'FIRST10': 10,
+      'WELCOME15': 15
+    };
+    
+    if (validCodes[promoCode as keyof typeof validCodes]) {
+      setDiscount(validCodes[promoCode as keyof typeof validCodes]);
+      setPromoApplied(true);
+    }
+  };
+
+  const calculateShipping = (method: string) => {
+    const shippingRates = {
+      'standard': 0,
+      'express': 9.99,
+      'overnight': 19.99
+    };
+    setSelectedShipping(method);
+    setShippingCost(shippingRates[method as keyof typeof shippingRates] || 0);
+  };
+
+  const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const discountAmount = (subtotal * discount) / 100;
+  const total = subtotal - discountAmount + shippingCost;
 
   if (!isOpen) return null;
 
@@ -251,13 +295,22 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
                           <Plus className="w-3 h-3 transition-colors" />
                         </button>
                       </div>
-                      <button
-                        onClick={() => removeItem(item.id)}
-                        className="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded transition-all duration-200 hover:scale-110 active:scale-95 opacity-70 group-hover:opacity-100"
-                        title="Remove item"
-                      >
-                        <Trash2 className="w-4 h-4 transition-transform duration-200 hover:rotate-12" />
-                      </button>
+                      <div className="flex items-center space-x-1">
+                        <button
+                          onClick={() => moveToWishlist(item.id)}
+                          className="p-1.5 text-pink-500 hover:bg-pink-50 dark:hover:bg-pink-900/20 rounded transition-all duration-200 hover:scale-110 active:scale-95 opacity-70 group-hover:opacity-100"
+                          title="Save for later"
+                        >
+                          <Heart className="w-4 h-4 transition-transform duration-200 hover:scale-110" />
+                        </button>
+                        <button
+                          onClick={() => removeItem(item.id)}
+                          className="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded transition-all duration-200 hover:scale-110 active:scale-95 opacity-70 group-hover:opacity-100"
+                          title="Remove item"
+                        >
+                          <Trash2 className="w-4 h-4 transition-transform duration-200 hover:rotate-12" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -269,27 +322,123 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
           )}
         </div>
 
-        {/* Footer */}
+        {/* Enhanced Footer with Multiple Features */}
         {cartItems.length > 0 && (
           <div className="border-t dark:border-gray-700 p-4 space-y-4 bg-gray-50 dark:bg-gray-800">
-            {/* Quick Summary */}
-            <div className="bg-white dark:bg-gray-700 rounded-lg p-4 space-y-3">
-              <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-600 dark:text-gray-400">Items ({cartItems.reduce((sum, item) => sum + item.quantity, 0)}):</span>
-                <span className="font-medium text-gray-900 dark:text-white">
-                  ${total.toFixed(2)}
-                </span>
+            
+            {/* Recently Viewed Section */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-2 flex items-center">
+                <Eye className="w-4 h-4 mr-1" />
+                Recently Viewed
+              </h3>
+              <div className="flex space-x-2 overflow-x-auto">
+                {recentlyViewed.map(item => (
+                  <div key={item.id} className="flex-shrink-0 w-16 bg-white dark:bg-gray-700 rounded-lg p-2 hover:shadow-md transition-shadow cursor-pointer">
+                    <img src={item.image} alt={item.name} className="w-full h-12 object-cover rounded mb-1" />
+                    <p className="text-xs text-gray-600 dark:text-gray-400 truncate">${item.price}</p>
+                  </div>
+                ))}
               </div>
+            </div>
+
+            {/* Promo Code Section */}
+            <div className="bg-white dark:bg-gray-700 rounded-lg p-3">
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-2 flex items-center">
+                <Tag className="w-4 h-4 mr-1" />
+                Promo Code
+              </h3>
+              <div className="flex space-x-2">
+                <input
+                  type="text"
+                  value={promoCode}
+                  onChange={(e) => setPromoCode(e.target.value)}
+                  placeholder="Enter promo code"
+                  className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:text-white"
+                />
+                <button
+                  onClick={applyPromoCode}
+                  disabled={!promoCode || promoApplied}
+                  className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+                >
+                  Apply
+                </button>
+              </div>
+              {promoApplied && (
+                <p className="text-xs text-green-600 dark:text-green-400 mt-1">
+                  Promo code applied! You save {discount}%
+                </p>
+              )}
+            </div>
+
+            {/* Shipping Calculator */}
+            <div className="bg-white dark:bg-gray-700 rounded-lg p-3">
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-2 flex items-center">
+                <Calculator className="w-4 h-4 mr-1" />
+                Shipping Options
+              </h3>
+              <div className="space-y-2">
+                {['standard', 'express', 'overnight'].map(method => (
+                  <label key={method} className="flex items-center space-x-2 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="shipping"
+                      value={method}
+                      checked={selectedShipping === method}
+                      onChange={() => calculateShipping(method)}
+                      className="w-4 h-4 text-blue-600"
+                    />
+                    <span className="text-sm text-gray-700 dark:text-gray-300 capitalize flex-1">
+                      {method} shipping
+                    </span>
+                    <span className="text-sm font-medium text-gray-900 dark:text-white">
+                      {method === 'standard' ? 'FREE' : method === 'express' ? '$9.99' : '$19.99'}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* Express Payment Options */}
+            <div className="bg-white dark:bg-gray-700 rounded-lg p-3">
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-2 flex items-center">
+                <Smartphone className="w-4 h-4 mr-1" />
+                Express Checkout
+              </h3>
+              <div className="grid grid-cols-2 gap-2">
+                <button className="flex items-center justify-center space-x-2 px-3 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors">
+                  <CreditCard className="w-4 h-4" />
+                  <span className="text-sm font-medium">Apple Pay</span>
+                </button>
+                <button className="flex items-center justify-center space-x-2 px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                  <CreditCard className="w-4 h-4" />
+                  <span className="text-sm font-medium">Google Pay</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Updated Summary */}
+            <div className="bg-white dark:bg-gray-700 rounded-lg p-3 space-y-2">
+              <div className="flex justify-between items-center text-sm">
+                <span className="text-gray-600 dark:text-gray-400">Subtotal ({cartItems.reduce((sum, item) => sum + item.quantity, 0)} items):</span>
+                <span className="font-medium text-gray-900 dark:text-white">${subtotal.toFixed(2)}</span>
+              </div>
+              {promoApplied && (
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-gray-600 dark:text-gray-400">Discount ({discount}%):</span>
+                  <span className="font-medium text-green-600 dark:text-green-400">-${discountAmount.toFixed(2)}</span>
+                </div>
+              )}
               <div className="flex justify-between items-center text-sm">
                 <span className="text-gray-600 dark:text-gray-400">Shipping:</span>
-                <span className="font-medium text-green-600 dark:text-green-400">FREE</span>
+                <span className="font-medium text-gray-900 dark:text-white">
+                  {shippingCost === 0 ? 'FREE' : `$${shippingCost.toFixed(2)}`}
+                </span>
               </div>
               <div className="border-t border-gray-200 dark:border-gray-600 pt-2">
                 <div className="flex justify-between items-center">
                   <span className="text-base font-semibold text-gray-900 dark:text-white">Total:</span>
-                  <span className="text-lg font-bold theme-color">
-                    ${total.toFixed(2)}
-                  </span>
+                  <span className="text-lg font-bold theme-color">${total.toFixed(2)}</span>
                 </div>
               </div>
             </div>
