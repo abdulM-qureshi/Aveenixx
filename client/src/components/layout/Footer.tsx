@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ChevronDown, ChevronUp, FileText, Shield, Lock, Store, Map, ScrollText, CheckCircle, Loader2 } from 'lucide-react';
 import { useTheme } from '@/components/providers/ThemeProvider';
+import { legalPolicies } from '@/lib/policies';
 
 export default function Footer() {
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
@@ -427,18 +428,19 @@ export default function Footer() {
         <div className="mx-auto px-4 max-w-full md:max-w-1500">
           <div className="flex flex-col md:flex-row justify-between items-center text-sm">
             <div className="hidden md:flex space-x-6 mb-1 md:mb-0">
-              <a href="#" className="text-gray-600 dark:text-gray-400 hover-theme-color transition-colors flex items-center">
-                <FileText className="w-4 h-4 mr-1" />
-                Cookie Policy
-              </a>
-              <a href="#" className="text-gray-600 dark:text-gray-400 hover-theme-color transition-colors flex items-center">
-                <Shield className="w-4 h-4 mr-1" />
-                Privacy Policy
-              </a>
-              <a href="#" className="text-gray-600 dark:text-gray-400 hover-theme-color transition-colors flex items-center">
-                <Lock className="w-4 h-4 mr-1" />
-                Security Policy
-              </a>
+              {legalPolicies.slice(0, 3).map((policy) => {
+                const IconComponent = policy.icon;
+                return (
+                  <a 
+                    key={policy.id}
+                    href={policy.href} 
+                    className="text-gray-600 dark:text-gray-400 hover-theme-color transition-colors flex items-center"
+                  >
+                    <IconComponent className="w-4 h-4 mr-1" />
+                    {policy.name}
+                  </a>
+                );
+              })}
             </div>
             
             <div className="text-center w-full md:w-auto">
@@ -448,18 +450,19 @@ export default function Footer() {
             </div>
             
             <div className="hidden md:flex space-x-6 mt-4 md:mt-0">
-              <a href="#" className="text-gray-600 dark:text-gray-400 hover-theme-color transition-colors flex items-center">
-                <Store className="w-4 h-4 mr-1" />
-                Seller Policy
-              </a>
-              <a href="#" className="text-gray-600 dark:text-gray-400 hover-theme-color transition-colors flex items-center">
-                <Map className="w-4 h-4 mr-1" />
-                Site Map
-              </a>
-              <a href="#" className="text-gray-600 dark:text-gray-400 hover-theme-color transition-colors flex items-center">
-                <ScrollText className="w-4 h-4 mr-1" />
-                Terms of Service
-              </a>
+              {legalPolicies.slice(3, 6).map((policy) => {
+                const IconComponent = policy.icon;
+                return (
+                  <a 
+                    key={policy.id}
+                    href={policy.href} 
+                    className="text-gray-600 dark:text-gray-400 hover-theme-color transition-colors flex items-center"
+                  >
+                    <IconComponent className="w-4 h-4 mr-1" />
+                    {policy.name}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

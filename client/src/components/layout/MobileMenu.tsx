@@ -3,6 +3,7 @@ import { X, Menu, ChevronDown, ChevronRight, Search, Globe, Languages, DollarSig
 import { useTheme } from "../providers/ThemeProvider";
 import { useAuth } from "../providers/AuthProvider";
 import { mockCategories, featuredProducts, bestSellerProducts, hotProducts, flashSaleProducts } from "@/lib/products";
+import { legalPolicies } from "@/lib/policies";
 import StoreLocatorModal from "../services/StoreLocatorModal";
 import CustomerSupportModal from "../services/CustomerSupportModal";
 
@@ -878,30 +879,19 @@ export default function MobileMenu() {
                   
                   {isExpanded('legal') && (
                     <div className="space-y-2 ml-4">
-                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
-                        <FileText className="w-4 h-4 mr-3 theme-color" />
-                        <span className="flex-1">Cookie Policy</span>
-                      </a>
-                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
-                        <Shield className="w-4 h-4 mr-3 theme-color" />
-                        <span className="flex-1">Privacy Policy</span>
-                      </a>
-                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
-                        <Lock className="w-4 h-4 mr-3 theme-color" />
-                        <span className="flex-1">Security Policy</span>
-                      </a>
-                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
-                        <Store className="w-4 h-4 mr-3 theme-color" />
-                        <span className="flex-1">Seller Policy</span>
-                      </a>
-                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
-                        <Map className="w-4 h-4 mr-3 theme-color" />
-                        <span className="flex-1">Site Map</span>
-                      </a>
-                      <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600">
-                        <ScrollText className="w-4 h-4 mr-3 theme-color" />
-                        <span className="flex-1">Terms of Service</span>
-                      </a>
+                      {legalPolicies.map((policy) => {
+                        const IconComponent = policy.icon;
+                        return (
+                          <a 
+                            key={policy.id}
+                            href={policy.href} 
+                            className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-2 px-3 rounded-lg transition-all duration-200 active:bg-gray-200 dark:active:bg-gray-600"
+                          >
+                            <IconComponent className="w-4 h-4 mr-3 theme-color" />
+                            <span className="flex-1">{policy.name}</span>
+                          </a>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
