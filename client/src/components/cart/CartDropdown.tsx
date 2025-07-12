@@ -239,8 +239,8 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
           </div>
         )}
 
-        {/* Cart Items */}
-        <div className="flex-1 p-2 sm:p-4 space-y-3 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 280px)' }}>
+        {/* Cart Items - Priority Section */}
+        <div className="flex-1 p-2 sm:p-4 space-y-3 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 200px)' }}>
           {cartItems.length === 0 ? (
             <div className="text-center py-8">
               <p className="text-gray-500 dark:text-gray-400">Your cart is empty</p>
@@ -322,48 +322,57 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
           )}
         </div>
 
-        {/* Enhanced Footer with Multiple Features */}
+        {/* Compact Footer with Essential Features */}
         {cartItems.length > 0 && (
-          <div className="border-t dark:border-gray-700 p-4 space-y-4 bg-gray-50 dark:bg-gray-800">
+          <div className="border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex-shrink-0">
             
-            {/* Recently Viewed Section */}
-            <div>
-              <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-2 flex items-center">
-                <Eye className="w-4 h-4 mr-1" />
-                Recently Viewed
-              </h3>
-              <div className="flex space-x-2 overflow-x-auto">
-                {recentlyViewed.map(item => (
-                  <div key={item.id} className="flex-shrink-0 w-16 bg-white dark:bg-gray-700 rounded-lg p-2 hover:shadow-md transition-shadow cursor-pointer">
-                    <img src={item.image} alt={item.name} className="w-full h-12 object-cover rounded mb-1" />
-                    <p className="text-xs text-gray-600 dark:text-gray-400 truncate">${item.price}</p>
+            {/* Collapsible Advanced Features */}
+            <div className="p-3 border-b border-gray-200 dark:border-gray-600">
+              <div className="flex items-center justify-between">
+                <div className="flex space-x-4">
+                  {/* Quick Promo Code */}
+                  <div className="flex space-x-2">
+                    <input
+                      type="text"
+                      value={promoCode}
+                      onChange={(e) => setPromoCode(e.target.value)}
+                      placeholder="Promo code"
+                      className="w-24 px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 dark:bg-gray-800 dark:text-white"
+                    />
+                    <button
+                      onClick={applyPromoCode}
+                      disabled={!promoCode || promoApplied}
+                      className="px-3 py-1 bg-blue-600 text-white rounded text-xs font-medium hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+                    >
+                      Apply
+                    </button>
                   </div>
-                ))}
+                  
+                  {/* Quick Shipping Selection */}
+                  <select
+                    value={selectedShipping}
+                    onChange={(e) => calculateShipping(e.target.value)}
+                    className="px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 dark:bg-gray-800 dark:text-white"
+                  >
+                    <option value="standard">Standard (FREE)</option>
+                    <option value="express">Express ($9.99)</option>
+                    <option value="overnight">Overnight ($19.99)</option>
+                  </select>
+                </div>
+                
+                {/* Express Payment Buttons */}
+                <div className="flex space-x-2">
+                  <button className="flex items-center space-x-1 px-2 py-1 bg-black text-white rounded text-xs hover:bg-gray-800 transition-colors">
+                    <CreditCard className="w-3 h-3" />
+                    <span>Pay</span>
+                  </button>
+                  <button className="flex items-center space-x-1 px-2 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700 transition-colors">
+                    <CreditCard className="w-3 h-3" />
+                    <span>GPay</span>
+                  </button>
+                </div>
               </div>
-            </div>
-
-            {/* Promo Code Section */}
-            <div className="bg-white dark:bg-gray-700 rounded-lg p-3">
-              <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-2 flex items-center">
-                <Tag className="w-4 h-4 mr-1" />
-                Promo Code
-              </h3>
-              <div className="flex space-x-2">
-                <input
-                  type="text"
-                  value={promoCode}
-                  onChange={(e) => setPromoCode(e.target.value)}
-                  placeholder="Enter promo code"
-                  className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:text-white"
-                />
-                <button
-                  onClick={applyPromoCode}
-                  disabled={!promoCode || promoApplied}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
-                >
-                  Apply
-                </button>
-              </div>
+              
               {promoApplied && (
                 <p className="text-xs text-green-600 dark:text-green-400 mt-1">
                   Promo code applied! You save {discount}%
@@ -371,82 +380,54 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
               )}
             </div>
 
-            {/* Shipping Calculator */}
-            <div className="bg-white dark:bg-gray-700 rounded-lg p-3">
-              <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-2 flex items-center">
-                <Calculator className="w-4 h-4 mr-1" />
-                Shipping Options
+            {/* Compact Summary */}
+            <div className="p-3 border-b border-gray-200 dark:border-gray-600">
+              <div className="space-y-1 text-sm">
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600 dark:text-gray-400">Subtotal ({cartItems.reduce((sum, item) => sum + item.quantity, 0)} items):</span>
+                  <span className="font-medium text-gray-900 dark:text-white">${subtotal.toFixed(2)}</span>
+                </div>
+                {promoApplied && (
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-600 dark:text-gray-400">Discount ({discount}%):</span>
+                    <span className="font-medium text-green-600 dark:text-green-400">-${discountAmount.toFixed(2)}</span>
+                  </div>
+                )}
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600 dark:text-gray-400">Shipping:</span>
+                  <span className="font-medium text-gray-900 dark:text-white">
+                    {shippingCost === 0 ? 'FREE' : `$${shippingCost.toFixed(2)}`}
+                  </span>
+                </div>
+                <div className="border-t border-gray-200 dark:border-gray-600 pt-1">
+                  <div className="flex justify-between items-center">
+                    <span className="text-base font-semibold text-gray-900 dark:text-white">Total:</span>
+                    <span className="text-lg font-bold theme-color">${total.toFixed(2)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Recently Viewed - Compact */}
+            <div className="p-3 border-b border-gray-200 dark:border-gray-600">
+              <h3 className="text-xs font-semibold text-gray-900 dark:text-white mb-2 flex items-center">
+                <Eye className="w-3 h-3 mr-1" />
+                Recently Viewed
               </h3>
-              <div className="space-y-2">
-                {['standard', 'express', 'overnight'].map(method => (
-                  <label key={method} className="flex items-center space-x-2 cursor-pointer">
-                    <input
-                      type="radio"
-                      name="shipping"
-                      value={method}
-                      checked={selectedShipping === method}
-                      onChange={() => calculateShipping(method)}
-                      className="w-4 h-4 text-blue-600"
-                    />
-                    <span className="text-sm text-gray-700 dark:text-gray-300 capitalize flex-1">
-                      {method} shipping
-                    </span>
-                    <span className="text-sm font-medium text-gray-900 dark:text-white">
-                      {method === 'standard' ? 'FREE' : method === 'express' ? '$9.99' : '$19.99'}
-                    </span>
-                  </label>
+              <div className="flex space-x-2 overflow-x-auto">
+                {recentlyViewed.slice(0, 3).map(item => (
+                  <div key={item.id} className="flex-shrink-0 w-12 bg-white dark:bg-gray-700 rounded p-1 hover:shadow-md transition-shadow cursor-pointer">
+                    <img src={item.image} alt={item.name} className="w-full h-8 object-cover rounded mb-1" />
+                    <p className="text-xs text-gray-600 dark:text-gray-400 truncate">${item.price}</p>
+                  </div>
                 ))}
               </div>
             </div>
 
-            {/* Express Payment Options */}
-            <div className="bg-white dark:bg-gray-700 rounded-lg p-3">
-              <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-2 flex items-center">
-                <Smartphone className="w-4 h-4 mr-1" />
-                Express Checkout
-              </h3>
-              <div className="grid grid-cols-2 gap-2">
-                <button className="flex items-center justify-center space-x-2 px-3 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors">
-                  <CreditCard className="w-4 h-4" />
-                  <span className="text-sm font-medium">Apple Pay</span>
-                </button>
-                <button className="flex items-center justify-center space-x-2 px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
-                  <CreditCard className="w-4 h-4" />
-                  <span className="text-sm font-medium">Google Pay</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Updated Summary */}
-            <div className="bg-white dark:bg-gray-700 rounded-lg p-3 space-y-2">
-              <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-600 dark:text-gray-400">Subtotal ({cartItems.reduce((sum, item) => sum + item.quantity, 0)} items):</span>
-                <span className="font-medium text-gray-900 dark:text-white">${subtotal.toFixed(2)}</span>
-              </div>
-              {promoApplied && (
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-gray-600 dark:text-gray-400">Discount ({discount}%):</span>
-                  <span className="font-medium text-green-600 dark:text-green-400">-${discountAmount.toFixed(2)}</span>
-                </div>
-              )}
-              <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-600 dark:text-gray-400">Shipping:</span>
-                <span className="font-medium text-gray-900 dark:text-white">
-                  {shippingCost === 0 ? 'FREE' : `$${shippingCost.toFixed(2)}`}
-                </span>
-              </div>
-              <div className="border-t border-gray-200 dark:border-gray-600 pt-2">
-                <div className="flex justify-between items-center">
-                  <span className="text-base font-semibold text-gray-900 dark:text-white">Total:</span>
-                  <span className="text-lg font-bold theme-color">${total.toFixed(2)}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Enhanced Action Buttons */}
-            <div className="space-y-3">
+            {/* Action Buttons */}
+            <div className="p-3 space-y-2">
               <button 
-                className="w-full py-3 text-white rounded-lg font-semibold transition-all text-sm hover-color-bg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-lg"
+                className="w-full py-2 text-white rounded-lg font-semibold transition-all text-sm hover-color-bg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-lg"
                 style={{ backgroundColor: 'var(--primary-color)' }}
               >
                 Proceed to Checkout
@@ -454,13 +435,13 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
               <div className="flex space-x-2">
                 <button 
                   onClick={onClose}
-                  className="flex-1 py-2 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all duration-200 border border-gray-300 dark:border-gray-600 rounded-lg hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700 transform hover:scale-105 active:scale-95"
+                  className="flex-1 py-1 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all duration-200 border border-gray-300 dark:border-gray-600 rounded hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700"
                 >
                   View Cart
                 </button>
                 <button 
                   onClick={onClose}
-                  className="flex-1 py-2 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all duration-200 border border-gray-300 dark:border-gray-600 rounded-lg hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700 transform hover:scale-105 active:scale-95"
+                  className="flex-1 py-1 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all duration-200 border border-gray-300 dark:border-gray-600 rounded hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700"
                 >
                   Continue Shopping
                 </button>
