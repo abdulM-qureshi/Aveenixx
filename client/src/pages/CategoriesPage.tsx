@@ -672,9 +672,19 @@ export default function CategoriesPage() {
     setSelectedRating(null);
   };
 
-  const ProductCard = ({ product }: { product: Product }) => (
-    <Link href={`/product/${product.id}`}>
-      <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden cursor-pointer">
+  const ProductCard = ({ product }: { product: Product }) => {
+    const handleCardClick = (e: React.MouseEvent) => {
+      // Only navigate if clicked area is not a button
+      if (!(e.target as HTMLElement).closest('button')) {
+        setLocation(`/product/${product.id}`);
+      }
+    };
+
+    return (
+      <Card 
+        className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden cursor-pointer"
+        onClick={handleCardClick}
+      >
         <CardContent className="p-0">
           <div className="relative overflow-hidden">
             <img
@@ -725,7 +735,7 @@ export default function CategoriesPage() {
                   variant="secondary" 
                   className="w-8 h-8 p-0"
                   onClick={(e) => {
-                    e.preventDefault();
+                    e.stopPropagation();
                     // Handle wishlist
                   }}
                 >
@@ -736,7 +746,7 @@ export default function CategoriesPage() {
                   variant="secondary" 
                   className={`w-8 h-8 p-0 ${comparisonProducts.find(p => p.id === product.id) ? 'bg-blue-500 text-white' : ''}`}
                   onClick={(e) => {
-                    e.preventDefault();
+                    e.stopPropagation();
                     toggleComparison(product);
                   }}
                 >
@@ -747,7 +757,7 @@ export default function CategoriesPage() {
                   variant="secondary" 
                   className="w-8 h-8 p-0"
                   onClick={(e) => {
-                    e.preventDefault();
+                    e.stopPropagation();
                     // Handle quick view
                   }}
                 >
@@ -820,7 +830,7 @@ export default function CategoriesPage() {
               className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-medium"
               disabled={!product.inStock}
               onClick={(e) => {
-                e.preventDefault();
+                e.stopPropagation();
                 // Handle add to cart
               }}
             >
@@ -830,8 +840,8 @@ export default function CategoriesPage() {
           </div>
         </CardContent>
       </Card>
-    </Link>
-  );
+    );
+  };
 
   return (
     <MainEcommerceLayout>
