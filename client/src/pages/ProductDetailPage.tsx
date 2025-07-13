@@ -1,6 +1,6 @@
 import { useParams, useLocation, Link } from "wouter";
 import { useState, useEffect } from "react";
-import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2 } from "lucide-react";
+import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -180,6 +180,7 @@ const relatedProducts = [
 
 export default function ProductDetailPage() {
   const { id } = useParams();
+  const [, setLocation] = useLocation();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState("");
@@ -187,6 +188,7 @@ export default function ProductDetailPage() {
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [activeTab, setActiveTab] = useState("description");
   const [isAddingToCart, setIsAddingToCart] = useState(false);
+  const [isBuyingNow, setIsBuyingNow] = useState(false);
   const [showImageModal, setShowImageModal] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
@@ -203,6 +205,15 @@ export default function ProductDetailPage() {
     await new Promise(resolve => setTimeout(resolve, 1000));
     setIsAddingToCart(false);
     // Here you would add the item to cart
+  };
+
+  const handleBuyNow = async () => {
+    setIsBuyingNow(true);
+    // Simulate adding to cart first
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    setIsBuyingNow(false);
+    // Add item to cart and immediately redirect to checkout
+    setLocation("/checkout");
   };
 
   const handleQuantityChange = (change: number) => {
@@ -498,9 +509,20 @@ export default function ProductDetailPage() {
                 <Button
                   variant="outline"
                   className="w-full"
-                  disabled={!mockProduct.inStock}
+                  onClick={handleBuyNow}
+                  disabled={!mockProduct.inStock || isBuyingNow}
                 >
-                  Buy Now
+                  {isBuyingNow ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Processing...
+                    </>
+                  ) : (
+                    <>
+                      <CreditCard className="w-4 h-4 mr-2" />
+                      Buy Now - ${(mockProduct.price * quantity).toFixed(2)}
+                    </>
+                  )}
                 </Button>
               </div>
 
