@@ -1,0 +1,1 @@
+// Hook to manage wishlist logic

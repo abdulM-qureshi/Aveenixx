@@ -31,6 +31,9 @@ import Register from "@/pages/Register";
 // User Account Pages
 import Addresses from "@/pages/Addresses";
 import Wishlist from "@/pages/Wishlist";
+import AccountDashboard from "@/pages/AccountDashboard";
+import OrderHistory from "@/pages/OrderHistory";
+import ProfileSettings from "@/pages/ProfileSettings";
 
 // Module Pages
 import AdminDashboard from "@/modules/admin/pages/index";
@@ -71,6 +74,9 @@ function Router() {
       <Route path="/register" component={Register} />
       
       {/* User Account Routes */}
+      <Route path="/account" component={AccountDashboard} />
+      <Route path="/orders" component={OrderHistory} />
+      <Route path="/settings" component={ProfileSettings} />
       <Route path="/addresses" component={Addresses} />
       <Route path="/wishlist" component={Wishlist} />
       
