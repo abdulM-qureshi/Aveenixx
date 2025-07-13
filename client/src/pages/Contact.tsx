@@ -25,6 +25,7 @@ import { Label } from '@/components/ui/label';
 import { contactMethods, offices, businessHours, faqItems } from '@/lib/customerSupport';
 import HeaderUtility from '@/components/layout/HeaderUtility';
 import MainNavbar from '@/components/layout/MainNavbar';
+import SubNavbar from '@/components/layout/SubNavbar';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -80,6 +81,7 @@ export default function Contact() {
       {/* Header */}
       <HeaderUtility />
       <MainNavbar />
+      <SubNavbar />
       
       {/* Enhanced Hero Section */}
       <div className="relative bg-gradient-to-br from-blue-600 via-purple-600 to-blue-800 overflow-hidden">
