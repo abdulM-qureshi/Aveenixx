@@ -6,7 +6,12 @@ import CartDropdown from "../cart/CartDropdown";
 import LoginModal from "../auth/LoginModal";
 import { useAuth } from "../providers/AuthProvider";
 
-export default function MainNavbar() {
+interface MainNavbarProps {
+  showSearch?: boolean;
+  showEcommerceActions?: boolean;
+}
+
+export default function MainNavbar({ showSearch = true, showEcommerceActions = true }: MainNavbarProps) {
   const [cartTotal] = useState("0.00");
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
@@ -156,7 +161,8 @@ export default function MainNavbar() {
               </div>
             </Link>
           </div>
-          <div className="hidden md:flex flex-grow mx-4 max-w-2xl relative" ref={searchRef}>
+          {showSearch && (
+            <div className="hidden md:flex flex-grow mx-4 max-w-2xl relative" ref={searchRef}>
             <form onSubmit={handleSearchSubmit} className="flex rounded-full p-1 w-full" style={{ backgroundColor: 'var(--primary-color)' }}>
               <div className="flex-1 relative bg-white dark:bg-gray-700 rounded-full">
                 <input
@@ -313,7 +319,9 @@ export default function MainNavbar() {
               </div>
             )}
           </div>
-          <div className="flex space-x-4 md:space-x-6 items-center text-gray-900 dark:text-white">
+          )}
+          {showEcommerceActions && (
+            <div className="flex space-x-4 md:space-x-6 items-center text-gray-900 dark:text-white">
             <a href="#" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-medium">
               <Scale className="w-4 h-4 mr-2" />
               <span>Compare</span>
@@ -356,6 +364,7 @@ export default function MainNavbar() {
               <span className="ml-1 text-sm font-semibold hidden lg:inline">${cartTotal}</span>
             </button>
           </div>
+          )}
         </div>
       </div>
 

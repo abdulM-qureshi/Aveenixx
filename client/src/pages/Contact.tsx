@@ -23,9 +23,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { contactMethods, offices, businessHours, faqItems } from '@/lib/customerSupport';
-import HeaderUtility from '@/components/layout/HeaderUtility';
-import MainNavbar from '@/components/layout/MainNavbar';
-import SubNavbar from '@/components/layout/SubNavbar';
+import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -77,11 +75,11 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Header */}
-      <HeaderUtility />
-      <MainNavbar />
-      <SubNavbar />
+    <MainEcommerceLayout 
+      showSearch={false} 
+      showEcommerceActions={false} 
+      showProductCategories={false}
+    >
       
       {/* Enhanced Hero Section */}
       <div className="relative bg-gradient-to-br from-blue-600 via-purple-600 to-blue-800 overflow-hidden">
@@ -514,6 +512,6 @@ export default function Contact() {
           </Button>
         </div>
       </div>
-    </div>
+    </MainEcommerceLayout>
   );
 }
