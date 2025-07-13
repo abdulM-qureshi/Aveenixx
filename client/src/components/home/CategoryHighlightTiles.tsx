@@ -32,9 +32,10 @@ export default function CategoryHighlightTiles() {
     <div>
       <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-6 lg:grid-cols-8 gap-2 md:gap-3">
         {featuredCategories.map((category) => (
-          <div 
+          <a 
             key={category.id}
-            className="bg-white dark:bg-gray-800 rounded-lg p-2 md:p-3 text-center hover:shadow-md transition-all duration-300 cursor-pointer group transform hover:-translate-y-1"
+            href={`/category/${category.name.toLowerCase().replace(/\s+/g, '-')}`}
+            className="bg-white dark:bg-gray-800 rounded-lg p-2 md:p-3 text-center hover:shadow-md transition-all duration-300 cursor-pointer group transform hover:-translate-y-1 block"
           >
             <div className="relative">
               <div className="w-12 h-12 mx-auto mb-2 flex items-center justify-center">
@@ -52,7 +53,7 @@ export default function CategoryHighlightTiles() {
             <h3 className="font-medium text-xs text-gray-900 dark:text-white group-hover:text-[var(--hover-color)] transition-colors">
               {category.name}
             </h3>
-          </div>
+          </a>
         ))}
       </div>
     </div>
