@@ -1,41 +1,40 @@
-import { useState, useEffect } from 'react';
-import { ChevronDown, ChevronUp, Search, HelpCircle, MessageSquare, Package, RefreshCw, Tool, User, Info, Settings } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronDown, ChevronUp, Search, HelpCircle, MessageSquare } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { useLocation } from 'wouter';
-import { faqData, faqCategories, getFAQsByCategory } from '@/lib/faqData';
-import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
-const iconMap = {
-  HelpCircle,
-  Package,
-  RefreshCw,
-  Tool,
-  User,
-  Info,
-  Settings
-};
+interface FAQItem {
+  id: string;
+  question: string;
+  answer: string;
+  category: string;
+}
 
 export default function FAQ() {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
   const [openItems, setOpenItems] = useState<Set<string>>(new Set());
-  const [location] = useLocation();
 
-  // Parse URL parameters to set initial category
-  useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const category = urlParams.get('category');
-    if (category && faqCategories.find(cat => cat.id === category)) {
-      setActiveCategory(category);
+  const faqData: FAQItem[] = [
+    {
+      id: '1',
+      question: 'What is Aveenix and how does it work?',
+      answer: 'Aveenix is a comprehensive unified SaaS and e-commerce platform that combines multiple business tools into one integrated ecosystem.',
+      category: 'general'
     }
-  }, [location]);
+  ];
 
-  const filteredFAQs = getFAQsByCategory(activeCategory).filter(faq => {
+  const categories = [
+    { id: 'all', name: 'All Questions' },
+    { id: 'general', name: 'General' }
+  ];
+
+  const filteredFAQs = faqData.filter(faq => {
     const matchesSearch = faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          faq.answer.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchesSearch;
+    const matchesCategory = activeCategory === 'all' || faq.category === activeCategory;
+    return matchesSearch && matchesCategory;
   });
 
   const toggleItem = (id: string) => {

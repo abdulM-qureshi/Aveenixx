@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   Mail, 
   Phone, 
@@ -16,13 +16,15 @@ import {
   Shield,
   Search,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  HelpCircle
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { contactMethods, offices, businessHours, faqItems } from '@/lib/customerSupport';
+import { contactMethods, offices, businessHours } from '@/lib/customerSupport';
+import { faqData, faqCategories, getFAQsByCategory } from '@/lib/faqData';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
 export default function Contact() {
@@ -37,11 +39,20 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeTab, setActiveTab] = useState('contact');
   const [searchTerm, setSearchTerm] = useState('');
-  const [expandedFAQ, setExpandedFAQ] = useState<number | null>(null);
+  const [expandedFAQ, setExpandedFAQ] = useState<string | null>(null);
+  const [activeFAQCategory, setActiveFAQCategory] = useState('all');
   const [hoveredOffice, setHoveredOffice] = useState<string | null>(null);
 
-  // Filter FAQs based on search
-  const filteredFAQs = faqItems.filter(faq =>
+  // Handle #faq fragment in URL
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash === '#faq') {
+      setActiveTab('faq');
+    }
+  }, []);
+
+  // Filter FAQs based on search and category
+  const filteredFAQs = getFAQsByCategory(activeFAQCategory).filter(faq =>
     faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
     faq.answer.toLowerCase().includes(searchTerm.toLowerCase())
   );
@@ -445,11 +456,16 @@ export default function Contact() {
         {activeTab === 'faq' && (
           <div className="space-y-8">
             <div className="text-center mb-8">
+              <div className="flex items-center justify-center mb-6">
+                <div className="p-4 bg-blue-100 dark:bg-blue-900/30 rounded-full">
+                  <HelpCircle className="w-10 h-10 text-blue-600 dark:text-blue-400" />
+                </div>
+              </div>
               <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
                 Frequently Asked Questions
               </h2>
               <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                Find answers to common questions about our services, policies, and support.
+                Find answers to common questions about Aveenix. Can't find what you're looking for? Contact our support team.
               </p>
             </div>
 
@@ -459,7 +475,7 @@ export default function Contact() {
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <Input
                   type="text"
-                  placeholder="Search FAQ..."
+                  placeholder="Search frequently asked questions..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-10 h-12 text-lg"
@@ -467,29 +483,52 @@ export default function Contact() {
               </div>
             </div>
 
+            {/* FAQ Categories */}
+            <div className="max-w-5xl mx-auto mb-8">
+              <div className="flex flex-wrap gap-2 justify-center">
+                {faqCategories.map((category) => (
+                  <Button
+                    key={category.id}
+                    variant={activeFAQCategory === category.id ? "default" : "outline"}
+                    onClick={() => setActiveFAQCategory(category.id)}
+                    className="mb-2"
+                  >
+                    {category.name}
+                  </Button>
+                ))}
+              </div>
+            </div>
+
             {/* FAQ Items */}
             <div className="max-w-4xl mx-auto space-y-4">
-              {filteredFAQs.map((faq, index) => (
-                <Card key={index} className="border-2 hover:border-blue-300 transition-colors">
+              {filteredFAQs.map((faq) => (
+                <Card key={faq.id} className="border-2 hover:border-blue-300 transition-colors">
                   <CardContent className="p-0">
                     <button
-                      onClick={() => setExpandedFAQ(expandedFAQ === index ? null : index)}
+                      onClick={() => setExpandedFAQ(expandedFAQ === faq.id ? null : faq.id)}
                       className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                     >
                       <span className="text-lg font-medium text-gray-900 dark:text-white pr-4">
                         {faq.question}
                       </span>
-                      {expandedFAQ === index ? (
+                      {expandedFAQ === faq.id ? (
                         <ChevronUp className="w-5 h-5 text-gray-400 flex-shrink-0" />
                       ) : (
                         <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />
                       )}
                     </button>
-                    {expandedFAQ === index && (
+                    {expandedFAQ === faq.id && (
                       <div className="px-6 pb-6 border-t border-gray-200 dark:border-gray-700">
                         <p className="text-gray-600 dark:text-gray-400 mt-4">
                           {faq.answer}
                         </p>
+                        {faq.helpful && (
+                          <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-600">
+                            <p className="text-sm text-gray-500 dark:text-gray-400">
+                              {faq.helpful} people found this helpful
+                            </p>
+                          </div>
+                        )}
                       </div>
                     )}
                   </CardContent>
@@ -502,6 +541,34 @@ export default function Contact() {
                 <p className="text-gray-500 dark:text-gray-400">No FAQs found matching your search.</p>
               </div>
             )}
+
+            {/* Contact Support CTA */}
+            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-8 text-center max-w-2xl mx-auto">
+              <MessageSquare className="w-12 h-12 mx-auto text-blue-600 dark:text-blue-400 mb-4" />
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                Still have questions?
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400 mb-6">
+                Our support team is here to help. Contact us for personalized assistance with your specific needs.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button 
+                  onClick={() => setActiveTab('contact')}
+                  className="bg-blue-600 hover:bg-blue-700 text-white"
+                >
+                  <MessageSquare className="w-4 h-4 mr-2" />
+                  Contact Support
+                </Button>
+                <Button 
+                  onClick={() => setActiveTab('form')}
+                  variant="outline"
+                  className="border-blue-600 text-blue-600 hover:bg-blue-50"
+                >
+                  <Send className="w-4 h-4 mr-2" />
+                  Email Us Directly
+                </Button>
+              </div>
+            </div>
           </div>
         )}
 

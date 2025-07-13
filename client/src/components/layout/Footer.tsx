@@ -212,7 +212,7 @@ export default function Footer() {
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Blogs</a></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Community</a></li>
                     <li><Link href="/contact" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Contact</Link></li>
-                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Help Center</a></li>
+                    <li><a href="/contact#faq" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Help Center</a></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Track your Order</a></li>
                   </ul>
                 </div>
@@ -265,7 +265,7 @@ export default function Footer() {
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Track your Order</a></li>
                     <li><Link href="/contact" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Contact</Link></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Returns/Exchange</a></li>
-                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>FAQs</a></li>
+                    <li><a href="/contact#faq" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>FAQs</a></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Product Support</a></li>
                   </ul>
                 </div>
@@ -287,8 +287,8 @@ export default function Footer() {
               {openSections.support && (
                 <div className="bg-gray-50 dark:bg-gray-700 p-4">
                   <ul className="space-y-3">
-                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Help Center</a></li>
-                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Contact Support</a></li>
+                    <li><a href="/contact#faq" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Help Center</a></li>
+                    <li><Link href="/contact" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Contact Support</Link></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Live Chat</a></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Email Support</a></li>
                   </ul>
@@ -308,7 +308,7 @@ export default function Footer() {
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Blogs</span></a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Community</span></a></li>
                 <li><Link href="/contact" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Contact</span></Link></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Help Center</span></a></li>
+                <li><a href="/contact#faq" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Help Center</span></a></li>
               </ul>
             </div>
 
@@ -333,7 +333,7 @@ export default function Footer() {
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">My Account</span></a></li>
                 <li><Link href="/contact" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Contact</span></Link></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Returns/Exchange</span></a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">FAQs</span></a></li>
+                <li><a href="/contact#faq" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">FAQs</span></a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Product Support</span></a></li>
               </ul>
             </div>
@@ -345,7 +345,7 @@ export default function Footer() {
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">My Account</span></a></li>
                 <li><Link href="/contact" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Contact</span></Link></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Returns/Exchange</span></a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">FAQs</span></a></li>
+                <li><a href="/contact#faq" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">FAQs</span></a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Product Support</span></a></li>
               </ul>
             </div>

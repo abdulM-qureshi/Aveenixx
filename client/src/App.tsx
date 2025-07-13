@@ -41,7 +41,6 @@ import ProfileSettings from "@/pages/ProfileSettings";
 // Legal & Information Pages
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
-import FAQ from "@/pages/FAQ";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfService from "@/pages/TermsOfService";
 import ReturnsPolicy from "@/pages/ReturnsPolicy";
@@ -106,7 +105,6 @@ function Router() {
       {/* Legal & Information Routes */}
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
-      <Route path="/faq" component={FAQ} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms-of-service" component={TermsOfService} />
       <Route path="/returns" component={ReturnsPolicy} />
