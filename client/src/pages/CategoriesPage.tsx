@@ -595,7 +595,7 @@ export default function CategoriesPage() {
     
     // Simulate API delay
     setTimeout(() => {
-      const startIndex = (currentPage - 1) * PRODUCTS_PER_PAGE;
+      const startIndex = displayedProducts.length;
       const endIndex = startIndex + PRODUCTS_PER_PAGE;
       const newProducts = sortedProducts.slice(startIndex, endIndex);
       
@@ -603,12 +603,13 @@ export default function CategoriesPage() {
         setHasMore(false);
       } else {
         setDisplayedProducts(prev => [...prev, ...newProducts]);
-        setCurrentPage(prev => prev + 1);
+        // Check if there are more products to load
+        setHasMore(endIndex < sortedProducts.length);
       }
       
       setIsLoading(false);
     }, 500);
-  }, [isLoading, hasMore, currentPage, sortedProducts]);
+  }, [isLoading, hasMore, displayedProducts.length, sortedProducts]);
 
   // Reset displayed products when filters change
   useEffect(() => {
@@ -625,6 +626,8 @@ export default function CategoriesPage() {
 
   // Intersection Observer for infinite scroll
   useEffect(() => {
+    if (!hasMore || isLoading) return;
+
     if (observerRef.current) {
       observerRef.current.disconnect();
     }
@@ -647,7 +650,7 @@ export default function CategoriesPage() {
         observerRef.current.disconnect();
       }
     };
-  }, [loadMoreProducts, hasMore, isLoading]);
+  }, [hasMore, isLoading]);
 
   // Comparison functionality
   const toggleComparison = (product: Product) => {
@@ -1218,6 +1221,7 @@ export default function CategoriesPage() {
                           variant="outline" 
                           onClick={loadMoreProducts}
                           className="px-6 py-3"
+                          disabled={isLoading}
                         >
                           Load More Products
                         </Button>
