@@ -1,13 +1,6 @@
-import { useTheme } from "../providers/ThemeProvider";
-import { Smartphone, Laptop, Gamepad2, Headphones, Camera, Tablet, Watch, Home, ShirtIcon as Shirt, Gift, Moon, Sun, ShoppingBag } from "lucide-react";
-import DesktopColorPicker from "../ui/DesktopColorPicker";
+import { Smartphone, Laptop, Gamepad2, Headphones, Camera, Tablet, Watch, Home, ShirtIcon as Shirt, Gift, ShoppingBag } from "lucide-react";
 
 export default function SubNavbar() {
-  const { theme, setTheme } = useTheme();
-
-  const toggleDarkMode = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
-  };
 
   return (
     <div className="hidden md:block px-2 md:px-4 py-3" style={{ backgroundColor: 'var(--primary-color)' }}>
@@ -56,26 +49,7 @@ export default function SubNavbar() {
           <Gift className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Gifts</span>
         </a>
-        <div className="ml-auto flex space-x-3 md:space-x-4 flex-shrink-0">
-          <DesktopColorPicker />
-          <button 
-            onClick={toggleDarkMode}
-            className="hidden md:flex items-center hover:text-white transition-all duration-300 px-2 py-1.5 transform hover:scale-105"
-            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-          >
-            {theme === "dark" ? (
-              <>
-                <Sun className="w-4 h-4 mr-1.5" /> 
-                <span className="text-sm">Light</span>
-              </>
-            ) : (
-              <>
-                <Moon className="w-4 h-4 mr-1.5" /> 
-                <span className="text-sm">Dark</span>
-              </>
-            )}
-          </button>
-        </div>
+
       </div>
     </div>
   );

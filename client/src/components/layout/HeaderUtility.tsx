@@ -1,15 +1,18 @@
 import { useState, useEffect, useRef } from "react";
-import { Store, MapPin, Package, User, ChevronDown } from "lucide-react";
+import { Store, MapPin, Package, User, ChevronDown, Moon, Sun, Palette } from "lucide-react";
 import { useAuth } from '../providers/AuthProvider';
 import { useLocalization } from '../providers/LocalizationProvider';
+import { useTheme } from '../providers/ThemeProvider';
 import WeatherWidget from '../ui/WeatherWidget';
 import LoginModal from '../auth/LoginModal';
+import DesktopColorPicker from '../ui/DesktopColorPicker';
 
 
 
 export default function HeaderUtility() {
   const { user, isLoggedIn } = useAuth();
   const { selectedCountry, selectedLanguage, selectedCurrency, setSelectedCountry, setSelectedLanguage, setSelectedCurrency, countries, languages, currencies } = useLocalization();
+  const { theme, setTheme } = useTheme();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -43,6 +46,10 @@ export default function HeaderUtility() {
   const selectCurrency = (currency: any) => {
     setSelectedCurrency(currency);
     setOpenDropdown(null);
+  };
+
+  const toggleDarkMode = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
   };
 
   return (
@@ -159,6 +166,28 @@ export default function HeaderUtility() {
             <User className="w-3 h-3 mr-1" />
             <span className="hidden sm:inline text-xs">My Account</span>
           </button>
+          
+          <span className="text-gray-400 hidden sm:inline text-xs">|</span>
+          <div className="flex items-center space-x-1">
+            <DesktopColorPicker />
+            <button 
+              onClick={toggleDarkMode}
+              className="flex items-center hover-color-text transition-colors px-2"
+              title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            >
+              {theme === "dark" ? (
+                <>
+                  <Sun className="w-3 h-3 mr-1" />
+                  <span className="hidden sm:inline text-xs">Light</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="w-3 h-3 mr-1" />
+                  <span className="hidden sm:inline text-xs">Dark</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
       
