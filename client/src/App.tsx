@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { LocalizationProvider } from "@/components/providers/LocalizationProvider";
+
+// E-commerce Pages
 import EnhancedHome from "@/pages/enhanced-home";
 import ProductDetailPage from "@/pages/ProductDetailPage";
 import CartPage from "@/pages/CartPage";
@@ -17,11 +19,33 @@ import SearchPage from "@/pages/SearchPage";
 import CategoriesPage from "@/pages/CategoriesPage";
 import CategoryPage from "@/pages/CategoryPage";
 import ShopPage from "@/pages/ShopPage";
-import NotFound from "@/pages/not-found";
+
+// Platform Pages
+import UniversalDashboard from "@/pages/UniversalDashboard";
+import NotFound from "@/pages/NotFound";
+
+// Module Pages
+import AdminDashboard from "@/modules/admin/pages/index";
+import JarvisDashboard from "@/modules/jarvis/pages/index";
+import WorkshopDashboard from "@/modules/workshop/pages/index";
+import CustomerDashboard from "@/modules/portal/pages/index";
+import DirectoryDashboard from "@/modules/directory/pages/index";
+import AutoblogDashboard from "@/modules/autoblog/pages/index";
+
+// Module Layouts
+import BaseLayout from "@/shared/layouts/BaseLayout";
+import AdminHeader from "@/modules/admin/components/AdminHeader";
+import AdminSidebar from "@/modules/admin/components/AdminSidebar";
+import JarvisHeader from "@/modules/jarvis/components/JarvisHeader";
+import WorkshopHeader from "@/modules/workshop/components/WorkshopHeader";
 
 function Router() {
   return (
     <Switch>
+      {/* Platform Dashboard */}
+      <Route path="/dashboard" component={UniversalDashboard} />
+      
+      {/* E-commerce Routes */}
       <Route path="/" component={EnhancedHome} />
       <Route path="/product/:id" component={ProductDetailPage} />
       <Route path="/cart" component={CartPage} />
@@ -33,6 +57,69 @@ function Router() {
       <Route path="/categories/:category" component={CategoriesPage} />
       <Route path="/category/:category" component={CategoryPage} />
       <Route path="/shop" component={ShopPage} />
+      
+      {/* Admin Module */}
+      <Route path="/admin">
+        {() => (
+          <BaseLayout 
+            header={<AdminHeader />}
+            sidebar={<AdminSidebar />}
+          >
+            <AdminDashboard />
+          </BaseLayout>
+        )}
+      </Route>
+      
+      {/* Jarvis Business Suite */}
+      <Route path="/jarvis">
+        {() => (
+          <BaseLayout 
+            header={<JarvisHeader />}
+          >
+            <JarvisDashboard />
+          </BaseLayout>
+        )}
+      </Route>
+      
+      {/* Workshop Module */}
+      <Route path="/workshop">
+        {() => (
+          <BaseLayout 
+            header={<WorkshopHeader />}
+          >
+            <WorkshopDashboard />
+          </BaseLayout>
+        )}
+      </Route>
+      
+      {/* Customer Portal */}
+      <Route path="/portal">
+        {() => (
+          <BaseLayout>
+            <CustomerDashboard />
+          </BaseLayout>
+        )}
+      </Route>
+      
+      {/* Business Directory */}
+      <Route path="/directory">
+        {() => (
+          <BaseLayout>
+            <DirectoryDashboard />
+          </BaseLayout>
+        )}
+      </Route>
+      
+      {/* Autoblog System */}
+      <Route path="/autoblog">
+        {() => (
+          <BaseLayout>
+            <AutoblogDashboard />
+          </BaseLayout>
+        )}
+      </Route>
+      
+      {/* 404 Not Found */}
       <Route component={NotFound} />
     </Switch>
   );
