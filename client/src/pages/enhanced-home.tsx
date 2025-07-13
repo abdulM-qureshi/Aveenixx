@@ -65,7 +65,7 @@ export default function EnhancedHome() {
                     <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3">Recently Added</h2>
                     <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
                   </div>
-                  <a href="#" className="hover-color-text text-sm font-medium">View All →</a>
+                  <a href="/categories/all" className="hover-color-text text-sm font-medium">View All →</a>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
                   {recentProducts.slice(0, isMobile ? 4 : 6).map((product) => (

@@ -125,7 +125,7 @@ export default function DailyDealsSection() {
               Ends In: {timeLeft.hours}:{timeLeft.minutes.toString().padStart(2, '0')}:{timeLeft.seconds.toString().padStart(2, '0')}
             </span>
           </div>
-          <a href="#" className="hover-color-text text-sm font-medium">
+          <a href="/categories/electronics" className="hover-color-text text-sm font-medium">
             View All →
           </a>
         </div>

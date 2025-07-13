@@ -46,7 +46,7 @@ export default function SidebarCategories() {
             All Categories
           </h3>
           <a 
-            href="/category/all" 
+            href="/categories/all" 
             className="text-xs px-3 py-1 rounded-full border-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
             style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
           >
@@ -57,7 +57,7 @@ export default function SidebarCategories() {
           {mockCategories.slice(0, 10).map((category) => (
             <li key={category.id}>
               <a 
-                href={`/category/${category.name.toLowerCase().replace(/\s+/g, '-')}`}
+                href={`/categories/${category.name.toLowerCase().replace(/\s+/g, '-')}`}
                 className={`flex items-center text-xs sm:text-sm text-gray-700 dark:text-gray-300 hover-color-text hover:underline transition-colors py-1 font-medium ${
                   category.isHot ? 'bg-red-100 dark:bg-red-900 px-2 rounded' : ''
                 }`}
