@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
-import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
+
 
 interface Product {
   id: string;
@@ -194,48 +194,45 @@ export default function ProductDetailPage() {
 
   if (isLoading) {
     return (
-      <MainEcommerceLayout>
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
-          <div className="text-center">
-            <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-yellow-500" />
-            <p className="text-gray-600 dark:text-gray-400">Loading product details...</p>
-          </div>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+        <div className="text-center">
+          <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-yellow-500" />
+          <p className="text-gray-600 dark:text-gray-400">Loading product details...</p>
         </div>
-      </MainEcommerceLayout>
+      </div>
     );
   }
 
   return (
-    <MainEcommerceLayout>
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-        {/* Breadcrumb */}
-        <div className="bg-white dark:bg-gray-800 border-b">
-          <div className="max-w-[1500px] mx-auto px-4 py-3">
-            <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
-              <Link href="/" className="hover:text-yellow-500 flex items-center">
-                <Home className="w-4 h-4 mr-1" />
-                Home
-              </Link>
-              <ChevronRight className="w-4 h-4" />
-              <Link href="/shop" className="hover:text-yellow-500">
-                Shop
-              </Link>
-              <ChevronRight className="w-4 h-4" />
-              <Link href={`/categories/${mockProduct.category.toLowerCase()}`} className="hover:text-yellow-500">
-                {mockProduct.category}
-              </Link>
-              <ChevronRight className="w-4 h-4" />
-              <span className="text-gray-900 dark:text-white font-medium">
-                {mockProduct.name}
-              </span>
-            </nav>
-          </div>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      {/* Breadcrumb */}
+      <div className="bg-white dark:bg-gray-800 border-b">
+        <div className="max-w-[1500px] mx-auto px-4 py-3">
+          <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
+            <Link href="/" className="hover:text-yellow-500 flex items-center">
+              <Home className="w-4 h-4 mr-1" />
+              Home
+            </Link>
+            <ChevronRight className="w-4 h-4" />
+            <Link href="/shop" className="hover:text-yellow-500">
+              Shop
+            </Link>
+            <ChevronRight className="w-4 h-4" />
+            <Link href={`/categories/${mockProduct.category.toLowerCase()}`} className="hover:text-yellow-500">
+              {mockProduct.category}
+            </Link>
+            <ChevronRight className="w-4 h-4" />
+            <span className="text-gray-900 dark:text-white font-medium">
+              {mockProduct.name}
+            </span>
+          </nav>
         </div>
+      </div>
 
-        <div className="max-w-[1500px] mx-auto px-4 py-8">
-          {/* Product Details Section */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div className="max-w-[1500px] mx-auto px-4 py-8">
+        {/* Product Details Section */}
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
               {/* Product Images */}
               <div className="space-y-4">
                 {/* Main Image */}
@@ -706,44 +703,43 @@ export default function ProductDetailPage() {
                 </Link>
               ))}
             </div>
-          </div>
         </div>
+      </div>
 
-        {/* Image Modal */}
-        {showImageModal && (
-          <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
-            <div className="relative max-w-4xl max-h-[90vh] w-full">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="absolute top-4 right-4 text-white hover:bg-white/20 z-10"
-                onClick={() => setShowImageModal(false)}
-              >
-                <X className="w-6 h-6" />
-              </Button>
-              
-              <img
-                src={mockProduct.images[currentImageIndex]}
-                alt={mockProduct.name}
-                className="w-full h-auto max-h-full object-contain"
-                style={{ transform: `scale(${zoomLevel})` }}
-              />
-              
-              <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
-                {mockProduct.images.map((_, index) => (
-                  <button
-                    key={index}
-                    className={`w-3 h-3 rounded-full ${
-                      index === currentImageIndex ? 'bg-white' : 'bg-white/50'
-                    }`}
-                    onClick={() => setCurrentImageIndex(index)}
-                  />
-                ))}
-              </div>
+      {/* Image Modal */}
+      {showImageModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
+          <div className="relative max-w-4xl max-h-[90vh] w-full">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="absolute top-4 right-4 text-white hover:bg-white/20 z-10"
+              onClick={() => setShowImageModal(false)}
+            >
+              <X className="w-6 h-6" />
+            </Button>
+            
+            <img
+              src={mockProduct.images[currentImageIndex]}
+              alt={mockProduct.name}
+              className="w-full h-auto max-h-full object-contain"
+              style={{ transform: `scale(${zoomLevel})` }}
+            />
+            
+            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+              {mockProduct.images.map((_, index) => (
+                <button
+                  key={index}
+                  className={`w-3 h-3 rounded-full ${
+                    index === currentImageIndex ? 'bg-white' : 'bg-white/50'
+                  }`}
+                  onClick={() => setCurrentImageIndex(index)}
+                />
+              ))}
             </div>
           </div>
-        )}
-      </div>
-    </MainEcommerceLayout>
+        </div>
+      )}
+    </div>
   );
 }

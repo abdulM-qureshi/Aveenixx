@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
-import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
+
 
 const mockCart = [
   {
@@ -514,9 +514,5 @@ function CartContent() {
 }
 
 export default function CartPage() {
-  return (
-    <MainEcommerceLayout>
-      <CartContent />
-    </MainEcommerceLayout>
-  );
+  return <CartContent />;
 }

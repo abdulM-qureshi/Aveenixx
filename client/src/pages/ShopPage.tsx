@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Link } from "wouter";
-import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
+
 
 interface Product {
   id: string;
@@ -466,8 +466,7 @@ export default function ShopPage() {
   );
 
   return (
-    <MainEcommerceLayout>
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Header */}
         <div className="bg-white dark:bg-gray-800 shadow-sm">
           <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-6">
@@ -636,6 +635,6 @@ export default function ShopPage() {
           )}
         </div>
       </div>
-    </MainEcommerceLayout>
+    </div>
   );
 }
