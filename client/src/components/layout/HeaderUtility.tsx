@@ -4,6 +4,7 @@ import { useAuth } from '../providers/AuthProvider';
 import { useLocalization } from '../providers/LocalizationProvider';
 import { useTheme } from '../providers/ThemeProvider';
 import WeatherWidget from '../ui/WeatherWidget';
+import { useLocation } from 'wouter';
 import LoginModal from '../auth/LoginModal';
 import DesktopColorPicker from '../ui/DesktopColorPicker';
 
@@ -16,6 +17,7 @@ export default function HeaderUtility() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const [, setLocation] = useLocation();
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -153,7 +155,7 @@ export default function HeaderUtility() {
           
           <span className="text-gray-400 hidden sm:inline text-xs mx-1">|</span>
           <button 
-            onClick={() => {/* Contact functionality */}}
+            onClick={() => setLocation('/contact')}
             className="flex items-center hover-color-text transition-colors px-2 py-1"
             title="Contact Customer Support"
           >
