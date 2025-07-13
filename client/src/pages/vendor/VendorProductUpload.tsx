@@ -3,57 +3,46 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Upload, Package, DollarSign, Tag, Image, FileText } from 'lucide-react';
 
 export default function VendorProductUpload() {
-  const [product, setProduct] = useState({
-    name: '',
-    description: '',
-    price: '',
-    category: '',
-    image: '',
-    stock: '',
-    sku: ''
+  const [form, setForm] = useState({
+    name: "",
+    sku: "",
+    price: "",
+    stock: "",
+    category: "",
+    image: "",
+    description: "",
   });
+  const [message, setMessage] = useState("");
 
-  const [isUploading, setIsUploading] = useState(false);
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setProduct({ ...product, [e.target.name]: e.target.value });
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSelectChange = (value: string) => {
-    setProduct({ ...product, category: value });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsUploading(true);
-    
-    try {
-      console.log('Uploading Product:', product);
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      // Reset form
-      setProduct({
-        name: '',
-        description: '',
-        price: '',
-        category: '',
-        image: '',
-        stock: '',
-        sku: ''
-      });
-      
-      alert('Product uploaded successfully!');
-    } catch (error) {
-      console.error('Error uploading product:', error);
-      alert('Failed to upload product. Please try again.');
-    } finally {
-      setIsUploading(false);
+    if (!form.name || !form.price || !form.category) {
+      setMessage("Please fill out all required fields.");
+      return;
     }
+    setMessage("Product submitted successfully!");
+    console.log("Product Data:", form);
+    
+    // Reset form after successful submission
+    setTimeout(() => {
+      setForm({
+        name: "",
+        sku: "",
+        price: "",
+        stock: "",
+        category: "",
+        image: "",
+        description: "",
+      });
+      setMessage("");
+    }, 2000);
   };
 
   return (
@@ -86,8 +75,8 @@ export default function VendorProductUpload() {
                 <Input
                   id="name"
                   name="name"
-                  value={product.name}
-                  onChange={handleInputChange}
+                  value={form.name}
+                  onChange={handleChange}
                   placeholder="Enter product name"
                   required
                 />
@@ -101,10 +90,9 @@ export default function VendorProductUpload() {
                 <Input
                   id="sku"
                   name="sku"
-                  value={product.sku}
-                  onChange={handleInputChange}
+                  value={form.sku}
+                  onChange={handleChange}
                   placeholder="Enter SKU"
-                  required
                 />
               </div>
 
@@ -118,8 +106,8 @@ export default function VendorProductUpload() {
                   name="price"
                   type="number"
                   step="0.01"
-                  value={product.price}
-                  onChange={handleInputChange}
+                  value={form.price}
+                  onChange={handleChange}
                   placeholder="0.00"
                   required
                 />
@@ -134,30 +122,32 @@ export default function VendorProductUpload() {
                   id="stock"
                   name="stock"
                   type="number"
-                  value={product.stock}
-                  onChange={handleInputChange}
+                  value={form.stock}
+                  onChange={handleChange}
                   placeholder="Enter stock quantity"
-                  required
                 />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="category">Category</Label>
-                <Select value={product.category} onValueChange={handleSelectChange}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select category" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="electronics">Electronics</SelectItem>
-                    <SelectItem value="clothing">Clothing</SelectItem>
-                    <SelectItem value="books">Books</SelectItem>
-                    <SelectItem value="home">Home & Garden</SelectItem>
-                    <SelectItem value="sports">Sports & Outdoors</SelectItem>
-                    <SelectItem value="beauty">Beauty & Personal Care</SelectItem>
-                    <SelectItem value="toys">Toys & Games</SelectItem>
-                    <SelectItem value="automotive">Automotive</SelectItem>
-                  </SelectContent>
-                </Select>
+                <select
+                  id="category"
+                  name="category"
+                  value={form.category}
+                  onChange={handleChange}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  required
+                >
+                  <option value="">Select Category</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Clothing">Clothing</option>
+                  <option value="Books">Books</option>
+                  <option value="Home">Home</option>
+                  <option value="Beauty">Beauty</option>
+                  <option value="Sports">Sports</option>
+                  <option value="Toys">Toys</option>
+                  <option value="Automotive">Automotive</option>
+                </select>
               </div>
 
               <div className="space-y-2">
@@ -169,10 +159,9 @@ export default function VendorProductUpload() {
                   id="image"
                   name="image"
                   type="url"
-                  value={product.image}
-                  onChange={handleInputChange}
+                  value={form.image}
+                  onChange={handleChange}
                   placeholder="Enter image URL"
-                  required
                 />
               </div>
             </div>
@@ -182,12 +171,11 @@ export default function VendorProductUpload() {
               <textarea
                 id="description"
                 name="description"
-                value={product.description}
-                onChange={(e) => setProduct({ ...product, description: e.target.value })}
+                value={form.description}
+                onChange={handleChange}
                 placeholder="Enter product description"
                 rows={4}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-                required
               />
             </div>
 
@@ -195,33 +183,37 @@ export default function VendorProductUpload() {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => setProduct({
-                  name: '',
-                  description: '',
-                  price: '',
-                  category: '',
-                  image: '',
-                  stock: '',
-                  sku: ''
-                })}
+                onClick={() => {
+                  setForm({
+                    name: "",
+                    sku: "",
+                    price: "",
+                    stock: "",
+                    category: "",
+                    image: "",
+                    description: "",
+                  });
+                  setMessage("");
+                }}
               >
                 Clear Form
               </Button>
-              <Button type="submit" disabled={isUploading}>
-                {isUploading ? (
-                  <>
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                    Uploading...
-                  </>
-                ) : (
-                  <>
-                    <Upload className="w-4 h-4 mr-2" />
-                    Upload Product
-                  </>
-                )}
+              <Button type="submit">
+                <Upload className="w-4 h-4 mr-2" />
+                Submit Product
               </Button>
             </div>
           </form>
+          
+          {message && (
+            <div className={`mt-4 p-3 rounded-md ${
+              message.includes("successfully") 
+                ? "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300" 
+                : "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300"
+            }`}>
+              {message}
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>
