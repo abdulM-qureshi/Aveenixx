@@ -1,0 +1,1 @@
+export default function VendorSidebar() { return <nav>Sidebar Navigation</nav>; }

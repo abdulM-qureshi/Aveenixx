@@ -1,0 +1,1 @@
+export default function VendorLayout({ children }) { return <div><h1>Vendor Dashboard</h1>{children}</div>; }

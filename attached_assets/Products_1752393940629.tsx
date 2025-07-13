@@ -1,0 +1,1 @@
+export default function Products() { return <div>Vendor Product Management</div>; }

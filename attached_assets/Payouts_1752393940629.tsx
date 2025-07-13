@@ -1,0 +1,1 @@
+export default function Payouts() { return <div>Vendor Payouts</div>; }
