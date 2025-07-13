@@ -37,6 +37,11 @@ export class MemStorage implements IStorage {
     const user: User = { 
       ...insertUser, 
       id,
+      role: insertUser.role || "customer",
+      firstName: insertUser.firstName || null,
+      lastName: insertUser.lastName || null,
+      phone: insertUser.phone || null,
+      isActive: insertUser.isActive || true,
       createdAt: new Date(),
       updatedAt: new Date()
     };
@@ -54,7 +59,7 @@ export class MemStorage implements IStorage {
         id: "1",
         name: "Sony WH-1000XM4 Wireless Headphones",
         description: "Industry-leading noise canceling with Dual Noise Sensor technology",
-        price: "349.99",
+        price: 349.99,
         imageUrl: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&h=500&fit=crop",
         category: "Electronics",
         brand: "Sony",
@@ -79,10 +84,10 @@ export class MemStorage implements IStorage {
         isOnSale: false
       },
       {
-        id: 3,
+        id: "3",
         name: "Samsung Galaxy S23 Ultra",
         description: "The ultimate Android smartphone with S Pen and 200MP camera",
-        price: 1199.99,
+        price: "1199.99",
         imageUrl: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500&h=500&fit=crop",
         category: "Smartphones",
         brand: "Samsung",
