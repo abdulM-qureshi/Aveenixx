@@ -1,0 +1,1 @@
+export { default as WorkshopRoutes } from './routes/WorkshopRoutes';

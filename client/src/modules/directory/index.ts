@@ -1,0 +1,1 @@
+export { default as DirectoryRoutes } from './routes/DirectoryRoutes';

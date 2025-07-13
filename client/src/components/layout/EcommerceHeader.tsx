@@ -1,25 +1,14 @@
+import React from 'react';
+import HeaderUtility from '@/components/layout/HeaderUtility';
+import MainNavbar from '@/components/layout/MainNavbar';
+import SubNavbar from '@/components/layout/SubNavbar';
+
 export default function EcommerceHeader() {
   return (
-    <header className="bg-yellow-500 text-black shadow">
-      <div className="max-w-7xl mx-auto px-4 py-2 flex justify-between items-center">
-        <div className="font-bold text-xl">AVEENIX Express</div>
-        <div className="space-x-4 text-sm">
-          <a href="/compare">Compare</a>
-          <a href="/wishlist">Wishlist</a>
-          <a href="/notifications">Notifications</a>
-          <a href="/login">Login</a>
-          <a href="/cart">Cart</a>
-        </div>
-      </div>
-      <div className="bg-yellow-600 px-4 py-2">
-        <nav className="max-w-7xl mx-auto flex gap-4 text-sm">
-          <a href="/category/phones">Phones</a>
-          <a href="/category/laptops">Laptops</a>
-          <a href="/category/watches">Watches</a>
-          <a href="/category/home">Home & Garden</a>
-          <a href="/category/fashion">Fashion</a>
-        </nav>
-      </div>
+    <header className="sticky top-0 z-50">
+      <HeaderUtility />
+      <MainNavbar />
+      <SubNavbar />
     </header>
   );
 }

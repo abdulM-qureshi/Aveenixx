@@ -1,0 +1,54 @@
+We are building the full Aveenix platform — not just an e-commerce site.
+
+Please read this carefully and confirm that you understand the full scope.
+
+🔧 Platform Overview:
+Aveenix is a unified SaaS + E-Commerce platform that includes:
+
+1. 🌐 E-Commerce Module (already started)
+   - Homepage, PDP, Cart, Checkout
+   - Affiliate + Dropshipping Products
+   - Multivendor, CMS Banners, Stripe/PayPal
+
+2. 🧠 Business SaaS Apps (Jarvis)
+   - CRM, Invoicing, POS, HR, Calendar, Analytics, Email Marketing, Reminders, etc.
+   - Each app is modular, like Odoo
+   - Some apps share components (e.g. Contacts used in CRM + Invoicing)
+
+3. 💡 Jarvis AI Assistant
+   - In-app AI to help users automate tasks, write emails, generate blogs, suggest deals, etc.
+
+4. 📰 Autoblog System
+   - Smart blog posts with affiliate links
+   - AI-generated, SEO-friendly, niche-based (tech, crypto, health, etc.)
+
+5. 🧭 Business Directory
+   - Claimable business listings
+   - Commission sharing, affiliate tracking, leads
+
+6. 🛠️ Industry-Specific Apps
+   - Automotive Workshop (already started)
+   - Property, Services, Jobs Portal (future)
+
+7. 👤 Universal Client Portal
+   - Customers can log in and view service history, orders, reminders, etc.
+
+8. 🛡️ SuperAdmin Panel
+   - Role-based access control
+   - Billing, usage quotas, email settings, audit logs, etc.
+
+🎯 Platform Principles:
+- Modular Architecture (each feature is its own module)
+- Central Dashboard with role-based view switching (Admin, Vendor, Buyer, SuperAdmin)
+- Shared Layouts: Ecommerce uses its own header/footer, Workshop uses its own, etc.
+- Single login for all modules (SSO)
+- Project is built on React + Tailwind + Express + PostgreSQL + Drizzle ORM
+- Hosted on Replit, deployed to Railway/GitHub
+
+❓Questions for you (Replit):
+1. What’s your recommended folder + routing structure to support this multi-app setup?
+2. Should we create a universal dashboard now with placeholders for all apps and role views?
+3. How can we avoid repeating layouts (e.g. Ecommerce header/footer)?
+4. What’s your suggestion for syncing ChatGPT instructions with Replit implementation?
+
+Please confirm that you understand this full plan and let us know your suggested best approach before we proceed. 
