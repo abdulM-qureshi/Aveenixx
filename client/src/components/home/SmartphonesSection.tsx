@@ -155,7 +155,7 @@ export default function SmartphonesSection() {
               Audio Speakers
             </button>
           </div>
-          <a href="#" className="hover-color-text text-sm font-medium whitespace-nowrap">
+          <a href="/categories/electronics" className="hover-color-text text-sm font-medium whitespace-nowrap">
             View All →
           </a>
         </div>

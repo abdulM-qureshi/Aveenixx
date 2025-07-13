@@ -18,15 +18,17 @@ const ProductSection = ({
   title, 
   products, 
   isMobile, 
-  itemCount = 6 
+  itemCount = 6,
+  viewAllLink = "#"
 }: { 
   title: string; 
   products: any[]; 
   isMobile: boolean; 
   itemCount?: number; 
+  viewAllLink?: string;
 }) => (
   <section>
-    <SectionHeader title={title} />
+    <SectionHeader title={title} viewAllLink={viewAllLink} />
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
       {products.slice(0, isMobile ? 4 : itemCount).map((product) => (
         <ProductCard key={product.id} product={product} />
@@ -40,10 +42,10 @@ export default function ProductGrid() {
 
   return (
     <div className="space-y-4 md:space-y-8">
-      <ProductSection title="Laptops" products={recentProducts} isMobile={isMobile} />
-      <ProductSection title="Clothing" products={mockProducts} isMobile={isMobile} />
-      <ProductSection title="Recommended" products={mockProducts} isMobile={isMobile} />
-      <ProductSection title="Recently Viewed" products={recentlyViewedProducts} isMobile={isMobile} />
+      <ProductSection title="Laptops" products={recentProducts} isMobile={isMobile} viewAllLink="/categories/electronics" />
+      <ProductSection title="Clothing" products={mockProducts} isMobile={isMobile} viewAllLink="/categories/clothing" />
+      <ProductSection title="Recommended" products={mockProducts} isMobile={isMobile} viewAllLink="/categories/all" />
+      <ProductSection title="Recently Viewed" products={recentlyViewedProducts} isMobile={isMobile} viewAllLink="/categories/all" />
     </div>
   );
 }
