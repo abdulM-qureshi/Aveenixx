@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { registerEcommerceRoutes } from "./ecommerce-routes";
 import { registerCheckoutRoutes } from "./checkout-routes";
 import { createPaymentIntent, retrievePaymentIntent, confirmPaymentIntent, createRefund, listPaymentIntents } from "./stripe";
+import vendorRoutes from "./routes/vendorRoutes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Location API endpoint
@@ -234,6 +235,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Register e-commerce routes (includes authenticated order endpoint)
   registerEcommerceRoutes(app);
+
+  // Register vendor routes
+  app.use('/api/vendor', vendorRoutes);
 
   const httpServer = createServer(app);
 

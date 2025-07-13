@@ -1,0 +1,1 @@
+// Vendor model with schema definition

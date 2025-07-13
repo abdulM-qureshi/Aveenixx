@@ -1,0 +1,1 @@
+// Vendor registration page component

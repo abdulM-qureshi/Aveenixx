@@ -59,6 +59,10 @@ import AdminHome from "@/pages/admin/AdminHome";
 // Jarvis Business Suite Pages
 import JarvisDashboard from "@/pages/jarvis/JarvisDashboard";
 
+// Vendor Pages
+import VendorDashboard from "@/pages/VendorDashboard";
+import RegisterVendor from "@/pages/RegisterVendor";
+
 // Module Pages - Placeholder imports for future implementation
 // import WorkshopDashboard from "@/modules/workshop/pages/index";
 // import CustomerDashboard from "@/modules/portal/pages/index";
@@ -118,6 +122,10 @@ function Router() {
       
       {/* Jarvis Business Suite Routes */}
       <Route path="/jarvis" component={JarvisDashboard} />
+      
+      {/* Vendor Routes */}
+      <Route path="/vendor/register" component={RegisterVendor} />
+      <Route path="/vendor" component={VendorDashboard} />
       
       {/* Admin Module */}
       <Route path="/admin">

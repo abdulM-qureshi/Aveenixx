@@ -1,0 +1,1 @@
+// Middleware to verify vendor session
