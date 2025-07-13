@@ -11,13 +11,15 @@ interface MainEcommerceLayoutProps {
   showSearch?: boolean;
   showEcommerceActions?: boolean;
   showProductCategories?: boolean;
+  subtitle?: string;
 }
 
 export default function MainEcommerceLayout({ 
   children, 
   showSearch = true, 
   showEcommerceActions = true, 
-  showProductCategories = true 
+  showProductCategories = true,
+  subtitle = "Express"
 }: MainEcommerceLayoutProps) {
   const isMobile = useIsMobile();
   const [isActualMobile, setIsActualMobile] = useState(false);
@@ -40,7 +42,7 @@ export default function MainEcommerceLayout({
         <>
           <HeaderUtility />
           <div className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
-            <MainNavbar showSearch={showSearch} showEcommerceActions={showEcommerceActions} />
+            <MainNavbar showSearch={showSearch} showEcommerceActions={showEcommerceActions} subtitle={subtitle} />
             <SubNavbar showProductCategories={showProductCategories} />
           </div>
         </>

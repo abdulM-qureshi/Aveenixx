@@ -79,6 +79,7 @@ export default function Contact() {
       showSearch={false} 
       showEcommerceActions={false} 
       showProductCategories={false}
+      subtitle="Contact"
     >
       
       {/* Enhanced Hero Section */}

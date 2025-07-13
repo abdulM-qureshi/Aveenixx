@@ -9,9 +9,10 @@ import { useAuth } from "../providers/AuthProvider";
 interface MainNavbarProps {
   showSearch?: boolean;
   showEcommerceActions?: boolean;
+  subtitle?: string;
 }
 
-export default function MainNavbar({ showSearch = true, showEcommerceActions = true }: MainNavbarProps) {
+export default function MainNavbar({ showSearch = true, showEcommerceActions = true, subtitle = "Express" }: MainNavbarProps) {
   const [cartTotal] = useState("0.00");
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
@@ -157,7 +158,7 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
               <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 text-xl lg:text-2xl font-bold">A</span>
               <div className="flex flex-col">
                 <span className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white leading-tight">AVEENIX</span>
-                <span className="text-xs lg:text-sm text-gray-500 dark:text-gray-400 -mt-1 self-end">Express</span>
+                <span className="text-xs lg:text-sm text-gray-500 dark:text-gray-400 -mt-1 self-end">{subtitle}</span>
               </div>
             </Link>
           </div>
