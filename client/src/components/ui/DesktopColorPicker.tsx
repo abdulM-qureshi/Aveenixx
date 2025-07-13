@@ -74,11 +74,11 @@ export default function DesktopColorPicker() {
       <button
         ref={buttonRef}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center space-x-2 px-3 py-2 text-sm text-gray-800 dark:text-gray-200 hover:text-white dark:hover:text-white transition-colors"
+        className="flex items-center hover-color-text transition-colors px-2 py-1"
       >
-        <Palette className="w-4 h-4" />
-        <span className="hidden md:inline">Color</span>
-        <ChevronDown className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+        <Palette className="w-3 h-3 mr-1" />
+        <span className="hidden sm:inline text-xs">Color</span>
+        <ChevronDown className={`w-3 h-3 ml-1 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {isOpen && (

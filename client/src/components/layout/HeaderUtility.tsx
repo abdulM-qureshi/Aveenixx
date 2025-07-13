@@ -142,20 +142,20 @@ export default function HeaderUtility() {
         <div className="hidden md:flex items-center">
           <WeatherWidget />
         </div>
-        <div className="flex items-center space-x-1 text-gray-600 dark:text-gray-300 text-xs font-normal">
+        <div className="flex items-center space-x-2 text-gray-600 dark:text-gray-300 text-xs font-normal">
           <button 
             onClick={() => isLoggedIn ? {} : setIsLoginOpen(true)}
-            className="flex items-center hover-color-text transition-colors px-2"
+            className="flex items-center hover-color-text transition-colors px-2 py-1"
           >
             <User className="w-3 h-3 mr-1" />
             <span className="hidden sm:inline text-xs">My Account</span>
           </button>
           
-          <span className="text-gray-400 hidden sm:inline text-xs">|</span>
+          <span className="text-gray-400 hidden sm:inline text-xs mx-1">|</span>
           <DesktopColorPicker />
           <button 
             onClick={toggleDarkMode}
-            className="flex items-center hover-color-text transition-colors px-2"
+            className="flex items-center hover-color-text transition-colors px-2 py-1"
             title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
             {theme === "dark" ? (
