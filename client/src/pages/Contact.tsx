@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { contactMethods, offices, businessHours } from '@/lib/customerSupport';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -24,58 +25,6 @@ export default function Contact() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const contactMethods = [
-    {
-      icon: <Mail className="w-6 h-6" />,
-      title: "Email Support",
-      description: "Get help via email",
-      contact: "support@aveenix.com",
-      response: "Within 24 hours"
-    },
-    {
-      icon: <Phone className="w-6 h-6" />,
-      title: "Phone Support",
-      description: "Speak with our team",
-      contact: "+1 (555) 123-4567",
-      response: "Mon-Fri 9AM-6PM EST"
-    },
-    {
-      icon: <MessageSquare className="w-6 h-6" />,
-      title: "Live Chat",
-      description: "Chat with support",
-      contact: "Available on our platform",
-      response: "Real-time assistance"
-    },
-    {
-      icon: <Headphones className="w-6 h-6" />,
-      title: "Technical Support",
-      description: "For platform issues",
-      contact: "tech@aveenix.com",
-      response: "Within 12 hours"
-    }
-  ];
-
-  const offices = [
-    {
-      city: "New York",
-      address: "123 Business Ave, Suite 500\nNew York, NY 10001",
-      phone: "+1 (555) 123-4567",
-      email: "ny@aveenix.com"
-    },
-    {
-      city: "San Francisco",
-      address: "456 Tech Street, Floor 12\nSan Francisco, CA 94105",
-      phone: "+1 (555) 987-6543",
-      email: "sf@aveenix.com"
-    },
-    {
-      city: "London",
-      address: "789 Commerce Road\nLondon, UK EC1A 1BB",
-      phone: "+44 20 7123 4567",
-      email: "london@aveenix.com"
-    }
-  ];
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -128,14 +77,16 @@ export default function Contact() {
             Get in Touch
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {contactMethods.map((method, index) => (
-              <Card key={index} className="text-center hover:shadow-lg transition-shadow">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-4">
-                    <div className="text-blue-600">
-                      {method.icon}
+            {contactMethods.map((method, index) => {
+              const IconComponent = method.icon;
+              return (
+                <Card key={index} className="text-center hover:shadow-lg transition-shadow">
+                  <CardContent className="p-6">
+                    <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-4">
+                      <div className="text-blue-600">
+                        <IconComponent className="w-6 h-6" />
+                      </div>
                     </div>
-                  </div>
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                     {method.title}
                   </h3>
@@ -150,7 +101,8 @@ export default function Contact() {
                   </p>
                 </CardContent>
               </Card>
-            ))}
+            );
+            })}
           </div>
         </div>
 
@@ -293,20 +245,20 @@ export default function Contact() {
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-600 dark:text-gray-400">Monday - Friday</span>
-                    <span className="font-medium text-gray-900 dark:text-white">9:00 AM - 6:00 PM EST</span>
+                    <span className="font-medium text-gray-900 dark:text-white">{businessHours.weekdays}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600 dark:text-gray-400">Saturday</span>
-                    <span className="font-medium text-gray-900 dark:text-white">10:00 AM - 4:00 PM EST</span>
+                    <span className="font-medium text-gray-900 dark:text-white">{businessHours.saturday}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600 dark:text-gray-400">Sunday</span>
-                    <span className="font-medium text-gray-900 dark:text-white">Closed</span>
+                    <span className="font-medium text-gray-900 dark:text-white">{businessHours.sunday}</span>
                   </div>
                   <div className="border-t border-gray-200 dark:border-gray-700 pt-3 mt-4">
                     <div className="flex items-center text-blue-600">
                       <Globe className="w-4 h-4 mr-2" />
-                      <span className="text-sm font-medium">24/7 Online Support Available</span>
+                      <span className="text-sm font-medium">{businessHours.onlineSupport}</span>
                     </div>
                   </div>
                 </div>

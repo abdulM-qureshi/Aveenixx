@@ -1,41 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { X, MessageCircle, Phone, Mail, FileText, Clock, User, Send, Paperclip, Search, Star, ThumbsUp, ChevronRight } from "lucide-react";
+import { supportCategories, faqItems, contactMethods, businessHours } from '@/lib/customerSupport';
 
 interface CustomerSupportModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const supportCategories = [
-  {
-    id: 'orders',
-    name: 'Orders & Shipping',
-    icon: <FileText className="w-5 h-5" />,
-    description: 'Track orders, shipping issues, delivery questions',
-    articles: 12
-  },
-  {
-    id: 'returns',
-    name: 'Returns & Refunds',
-    icon: <Star className="w-5 h-5" />,
-    description: 'Return policy, refund status, exchange process',
-    articles: 8
-  },
-  {
-    id: 'products',
-    name: 'Product Support',
-    icon: <Phone className="w-5 h-5" />,
-    description: 'Technical support, warranties, product guides',
-    articles: 15
-  },
-  {
-    id: 'account',
-    name: 'Account & Billing',
-    icon: <User className="w-5 h-5" />,
-    description: 'Account settings, payment methods, billing',
-    articles: 10
-  }
-];
+
 
 const quickActions = [
   {
@@ -49,9 +21,9 @@ const quickActions = [
   {
     id: 'call',
     name: 'Phone Support',
-    description: 'Call us at 1-800-AVEENIX',
+    description: `Call us at ${contactMethods.find(m => m.title === 'Phone Support')?.contact}`,
     icon: <Phone className="w-5 h-5" />,
-    status: '24/7 Available',
+    status: contactMethods.find(m => m.title === 'Phone Support')?.response || '24/7 Available',
     color: 'bg-blue-100 text-blue-800 dark:bg-blue-800 dark:text-blue-100'
   },
   {
@@ -59,37 +31,12 @@ const quickActions = [
     name: 'Email Support',
     description: 'Send us an email',
     icon: <Mail className="w-5 h-5" />,
-    status: 'Response in 24h',
+    status: contactMethods.find(m => m.title === 'Email Support')?.response || 'Response in 24h',
     color: 'bg-purple-100 text-purple-800 dark:bg-purple-800 dark:text-purple-100'
   }
 ];
 
-const faqItems = [
-  {
-    id: 1,
-    question: 'How can I track my order?',
-    answer: 'You can track your order using the tracking number sent to your email or through the Orders section in your account.',
-    helpful: 156
-  },
-  {
-    id: 2,
-    question: 'What is your return policy?',
-    answer: 'We offer a 30-day return policy for most items. Items must be in original condition with all packaging.',
-    helpful: 89
-  },
-  {
-    id: 3,
-    question: 'How long does shipping take?',
-    answer: 'Standard shipping takes 3-5 business days. Express shipping is available for next-day delivery.',
-    helpful: 124
-  },
-  {
-    id: 4,
-    question: 'Do you offer international shipping?',
-    answer: 'Yes, we ship to over 50 countries worldwide. International shipping times vary by location.',
-    helpful: 67
-  }
-];
+
 
 export default function CustomerSupportModal({ isOpen, onClose }: CustomerSupportModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
@@ -196,15 +143,17 @@ export default function CustomerSupportModal({ isOpen, onClose }: CustomerSuppor
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">Browse by Category</h3>
                 <div className="grid grid-cols-1 gap-3">
-                  {supportCategories.map((category) => (
-                    <button
-                      key={category.id}
-                      onClick={() => setSelectedCategory(category.id)}
-                      className="flex items-center space-x-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors text-left"
-                    >
-                      <div className="flex-shrink-0 theme-color">
-                        {category.icon}
-                      </div>
+                  {supportCategories.map((category) => {
+                    const IconComponent = category.icon;
+                    return (
+                      <button
+                        key={category.id}
+                        onClick={() => setSelectedCategory(category.id)}
+                        className="flex items-center space-x-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors text-left"
+                      >
+                        <div className="flex-shrink-0 theme-color">
+                          <IconComponent className="w-5 h-5" />
+                        </div>
                       <div className="flex-1">
                         <h4 className="font-medium text-gray-900 dark:text-white">{category.name}</h4>
                         <p className="text-sm text-gray-600 dark:text-gray-400">{category.description}</p>
@@ -214,7 +163,8 @@ export default function CustomerSupportModal({ isOpen, onClose }: CustomerSuppor
                         <ChevronRight className="w-4 h-4 text-gray-400" />
                       </div>
                     </button>
-                  ))}
+                  );
+                  })}
                 </div>
               </div>
 
@@ -312,11 +262,11 @@ export default function CustomerSupportModal({ isOpen, onClose }: CustomerSuppor
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-1">
                 <Clock className="w-4 h-4 text-gray-400" />
-                <span className="text-sm text-gray-600 dark:text-gray-400">Support Hours: 24/7</span>
+                <span className="text-sm text-gray-600 dark:text-gray-400">{businessHours.onlineSupport}</span>
               </div>
               <div className="flex items-center space-x-1">
                 <Phone className="w-4 h-4 text-gray-400" />
-                <span className="text-sm text-gray-600 dark:text-gray-400">1-800-AVEENIX</span>
+                <span className="text-sm text-gray-600 dark:text-gray-400">{contactMethods.find(m => m.title === 'Phone Support')?.contact}</span>
               </div>
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400">
