@@ -160,7 +160,7 @@ export default function Contact() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-32">
         {/* Contact Methods Tab */}
         {activeTab === 'contact' && (
           <div className="space-y-12">
