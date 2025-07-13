@@ -50,6 +50,9 @@ import Deals from "@/pages/Deals";
 import GiftCards from "@/pages/GiftCards";
 import Compare from "@/pages/Compare";
 
+// Admin Pages
+import AdminHome from "@/pages/admin/AdminHome";
+
 // Module Pages
 import AdminDashboard from "@/modules/admin/pages/index";
 import JarvisDashboard from "@/modules/jarvis/pages/index";
@@ -109,6 +112,9 @@ function Router() {
       <Route path="/deals" component={Deals} />
       <Route path="/gift-cards" component={GiftCards} />
       <Route path="/compare" component={Compare} />
+      
+      {/* Admin Routes */}
+      <Route path="/admin" component={AdminHome} />
       
       {/* Admin Module */}
       <Route path="/admin">
