@@ -87,25 +87,25 @@ export default function Contact() {
         <div className="absolute inset-0 bg-black opacity-10"></div>
         <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20"></div>
         
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           <div className="text-center">
             <div className="flex items-center justify-center mb-6">
-              <div className="p-3 bg-white/20 rounded-full backdrop-blur-sm">
-                <MessageSquare className="w-8 h-8 text-white" />
+              <div className="p-4 bg-white/20 rounded-full backdrop-blur-sm border border-white/30">
+                <MessageSquare className="w-10 h-10 text-white" />
               </div>
             </div>
             
-            <h1 className="text-5xl font-bold text-white mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
               We're Here to Help
             </h1>
-            <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed">
               Get instant support from our expert team. We're available 24/7 to assist you with any questions or concerns.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 onClick={() => setActiveTab('contact')}
-                className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-3 text-lg font-medium"
+                className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 text-lg font-medium shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
               >
                 <MessageSquare className="w-5 h-5 mr-2" />
                 Start Live Chat
@@ -113,7 +113,7 @@ export default function Contact() {
               <Button 
                 variant="outline"
                 onClick={() => setActiveTab('form')}
-                className="border-white text-white hover:bg-white/10 px-8 py-3 text-lg font-medium"
+                className="border-2 border-white text-white hover:bg-white/10 px-8 py-4 text-lg font-medium backdrop-blur-sm"
               >
                 <Send className="w-5 h-5 mr-2" />
                 Send Message
@@ -122,15 +122,17 @@ export default function Contact() {
           </div>
         </div>
         
-        {/* Decorative Elements */}
-        <div className="absolute top-0 left-0 w-32 h-32 bg-white/5 rounded-full -translate-x-16 -translate-y-16"></div>
-        <div className="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full translate-x-24 translate-y-24"></div>
+        {/* Enhanced Decorative Elements */}
+        <div className="absolute top-0 left-0 w-32 h-32 bg-white/5 rounded-full -translate-x-16 -translate-y-16 animate-pulse"></div>
+        <div className="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full translate-x-24 translate-y-24 animate-pulse"></div>
+        <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/5 rounded-full animate-bounce opacity-50"></div>
+        <div className="absolute bottom-1/3 right-1/4 w-20 h-20 bg-white/5 rounded-full animate-bounce opacity-30"></div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-10">
+      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-10 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex space-x-8">
+          <div className="flex space-x-8 overflow-x-auto">
             {[
               { id: 'contact', label: 'Contact Methods', icon: Phone },
               { id: 'form', label: 'Send Message', icon: Send },
@@ -142,10 +144,10 @@ export default function Contact() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center space-x-2 py-4 px-2 border-b-2 text-sm font-medium transition-colors ${
+                  className={`flex items-center space-x-2 py-4 px-3 border-b-2 text-sm font-medium transition-all duration-200 whitespace-nowrap ${
                     activeTab === tab.id
-                      ? 'border-blue-500 text-blue-600 dark:text-blue-400'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300'
+                      ? 'border-blue-500 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
                   }`}
                 >
                   <IconComponent className="w-4 h-4" />
@@ -164,32 +166,37 @@ export default function Contact() {
           <div className="space-y-12">
             {/* Contact Methods Grid */}
             <div>
-              <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">
-                Choose Your Preferred Contact Method
-              </h2>
+              <div className="text-center mb-12">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                  Choose Your Preferred Contact Method
+                </h2>
+                <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                  We offer multiple ways to connect with our support team. Select the method that works best for you.
+                </p>
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {contactMethods.map((method, index) => {
                   const IconComponent = method.icon;
                   return (
-                    <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer border-2 hover:border-blue-500">
+                    <Card key={index} className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border-2 hover:border-blue-500 bg-white dark:bg-gray-800">
                       <CardContent className="p-6 text-center">
-                        <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
                           <IconComponent className="w-8 h-8 text-white" />
                         </div>
                         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                           {method.title}
                         </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
                           {method.description}
                         </p>
-                        <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-3 mb-4">
+                        <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-3 mb-4 border border-blue-100 dark:border-blue-800">
                           <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
                             {method.contact}
                           </p>
                         </div>
-                        <div className="flex items-center justify-center">
+                        <div className="flex items-center justify-center bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
                           <Clock className="w-4 h-4 text-gray-400 mr-2" />
-                          <span className="text-xs text-gray-500">
+                          <span className="text-xs text-gray-500 dark:text-gray-400">
                             {method.response}
                           </span>
                         </div>
@@ -201,35 +208,43 @@ export default function Contact() {
             </div>
 
             {/* Quick Stats */}
-            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl p-8">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mx-auto mb-3">
-                    <Users className="w-6 h-6 text-white" />
+            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl p-8 border border-blue-100 dark:border-blue-800">
+              <div className="text-center mb-8">
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                  Why Choose Our Support
+                </h3>
+                <p className="text-gray-600 dark:text-gray-400">
+                  We're committed to providing exceptional customer service
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="text-center group">
+                  <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
+                    <Users className="w-8 h-8 text-white" />
                   </div>
-                  <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">50K+</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Happy Customers</div>
+                  <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">50K+</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">Happy Customers</div>
                 </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mx-auto mb-3">
-                    <Zap className="w-6 h-6 text-white" />
+                <div className="text-center group">
+                  <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
+                    <Zap className="w-8 h-8 text-white" />
                   </div>
-                  <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">2 min</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Avg Response Time</div>
+                  <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">2 min</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">Avg Response Time</div>
                 </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mx-auto mb-3">
-                    <Award className="w-6 h-6 text-white" />
+                <div className="text-center group">
+                  <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
+                    <Award className="w-8 h-8 text-white" />
                   </div>
-                  <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">99%</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Satisfaction Rate</div>
+                  <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">99%</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">Satisfaction Rate</div>
                 </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center mx-auto mb-3">
-                    <Shield className="w-6 h-6 text-white" />
+                <div className="text-center group">
+                  <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
+                    <Shield className="w-8 h-8 text-white" />
                   </div>
-                  <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">24/7</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Support Available</div>
+                  <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">24/7</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">Support Available</div>
                 </div>
               </div>
             </div>
@@ -239,13 +254,15 @@ export default function Contact() {
         {/* Contact Form Tab */}
         {activeTab === 'form' && (
           <div className="max-w-4xl mx-auto">
-            <Card className="shadow-xl border-2">
-              <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20">
-                <CardTitle className="flex items-center text-2xl">
-                  <Send className="w-6 h-6 mr-3" />
+            <Card className="shadow-2xl border-2 bg-white dark:bg-gray-800">
+              <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 border-b border-gray-200 dark:border-gray-700">
+                <CardTitle className="flex items-center text-2xl md:text-3xl">
+                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mr-4">
+                    <Send className="w-6 h-6 text-white" />
+                  </div>
                   Send us a Message
                 </CardTitle>
-                <p className="text-gray-600 dark:text-gray-400 mt-2">
+                <p className="text-gray-600 dark:text-gray-400 mt-2 text-lg">
                   Fill out the form below and we'll get back to you within 24 hours
                 </p>
               </CardHeader>
