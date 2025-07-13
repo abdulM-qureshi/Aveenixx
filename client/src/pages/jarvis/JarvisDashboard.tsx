@@ -22,6 +22,7 @@ import {
   BarChart3
 } from 'lucide-react';
 import { getJarvisInsights, type JarvisInsights } from '@/lib/api/jarvis';
+import JarvisChat from '@/components/JarvisChat';
 
 export default function JarvisDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -474,38 +475,73 @@ export default function JarvisDashboard() {
 
           {/* AI Assistant Tab */}
           <TabsContent value="ai-assistant" className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <Card>
-                <CardHeader>
-                  <CardTitle>AI Recommendations</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    {insights.orderSuggestions.map((suggestion, index) => (
-                      <div key={index} className="flex items-start space-x-3 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                        <Bot className="w-5 h-5 text-blue-600 mt-0.5" />
-                        <p className="text-sm">{suggestion}</p>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {/* AI Chat Interface */}
+              <div className="lg:col-span-2">
+                <JarvisChat />
+              </div>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>Product Insights</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    {insights.productSuggestions.map((suggestion, index) => (
-                      <div key={index} className="flex items-start space-x-3 p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                        <Package className="w-5 h-5 text-green-600 mt-0.5" />
-                        <p className="text-sm">{suggestion}</p>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+              {/* AI Insights Sidebar */}
+              <div className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Quick Insights</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {insights.orderSuggestions.map((suggestion, index) => (
+                        <div key={index} className="flex items-start space-x-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                          <Bot className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                          <p className="text-sm">{suggestion}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Product Insights</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {insights.productSuggestions.map((suggestion, index) => (
+                        <div key={index} className="flex items-start space-x-3 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                          <Package className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
+                          <p className="text-sm">{suggestion}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Quick Action Buttons */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Quick Actions</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-2">
+                      <Button variant="outline" className="w-full justify-start text-sm">
+                        <BarChart3 className="w-4 h-4 mr-2" />
+                        Generate Sales Report
+                      </Button>
+                      <Button variant="outline" className="w-full justify-start text-sm">
+                        <Users className="w-4 h-4 mr-2" />
+                        Analyze Customer Trends
+                      </Button>
+                      <Button variant="outline" className="w-full justify-start text-sm">
+                        <Package className="w-4 h-4 mr-2" />
+                        Inventory Optimization
+                      </Button>
+                      <Button variant="outline" className="w-full justify-start text-sm">
+                        <TrendingUp className="w-4 h-4 mr-2" />
+                        Revenue Forecasting
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </TabsContent>
         </Tabs>
