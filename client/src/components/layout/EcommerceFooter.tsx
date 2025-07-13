@@ -1,6 +1,6 @@
 import React from 'react';
-import EcommerceFooter from '@/components/layout/EcommerceFooter';
+import Footer from '@/components/layout/Footer';
 
-export default function EcommerceFooterWrapper() {
-  return <EcommerceFooter />;
+export default function EcommerceFooter() {
+  return <Footer />;
 }
