@@ -53,20 +53,14 @@ import Compare from "@/pages/Compare";
 // Admin Pages
 import AdminHome from "@/pages/admin/AdminHome";
 
-// Module Pages
-import AdminDashboard from "@/modules/admin/pages/index";
-import JarvisDashboard from "@/modules/jarvis/pages/index";
-import WorkshopDashboard from "@/modules/workshop/pages/index";
-import CustomerDashboard from "@/modules/portal/pages/index";
-import DirectoryDashboard from "@/modules/directory/pages/index";
-import AutoblogDashboard from "@/modules/autoblog/pages/index";
+// Jarvis Business Suite Pages
+import JarvisDashboard from "@/pages/jarvis/JarvisDashboard";
 
-// Module Layouts
-import BaseLayout from "@/shared/layouts/BaseLayout";
-import AdminHeader from "@/modules/admin/components/AdminHeader";
-import AdminSidebar from "@/modules/admin/components/AdminSidebar";
-import JarvisHeader from "@/modules/jarvis/components/JarvisHeader";
-import WorkshopHeader from "@/modules/workshop/components/WorkshopHeader";
+// Module Pages - Placeholder imports for future implementation
+// import WorkshopDashboard from "@/modules/workshop/pages/index";
+// import CustomerDashboard from "@/modules/portal/pages/index";
+// import DirectoryDashboard from "@/modules/directory/pages/index";
+// import AutoblogDashboard from "@/modules/autoblog/pages/index";
 
 function Router() {
   return (
@@ -115,6 +109,9 @@ function Router() {
       
       {/* Admin Routes */}
       <Route path="/admin" component={AdminHome} />
+      
+      {/* Jarvis Business Suite Routes */}
+      <Route path="/jarvis" component={JarvisDashboard} />
       
       {/* Admin Module */}
       <Route path="/admin">
