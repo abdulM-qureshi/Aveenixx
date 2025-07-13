@@ -1,7 +1,7 @@
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { useState, useEffect } from "react";
-import { ChevronDown, Grid, List, Filter, SortAsc, Search, Star, Heart, ShoppingCart, Eye, TrendingUp, Clock, CheckCircle, XCircle } from "lucide-react";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { ChevronDown, Grid, List, Filter, SortAsc, Search, Star, Heart, ShoppingCart, Eye, TrendingUp, Clock, CheckCircle, XCircle, Home, ChevronRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -504,6 +504,19 @@ export default function CategoriesPage() {
   const [showOnlyNew, setShowOnlyNew] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedRating, setSelectedRating] = useState<number | null>(null);
+  
+  // Lazy loading and infinite scroll states
+  const [displayedProducts, setDisplayedProducts] = useState<Product[]>([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [isLoading, setIsLoading] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
+  const observerRef = useRef<IntersectionObserver | null>(null);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const PRODUCTS_PER_PAGE = 12;
+
+  // Comparison feature states
+  const [comparisonProducts, setComparisonProducts] = useState<Product[]>([]);
+  const [showComparison, setShowComparison] = useState(false);
 
   const currentCategory = categories.find(cat => cat.id === categoryParam);
   const categoryName = currentCategory?.name || "All Categories";
@@ -575,6 +588,81 @@ export default function CategoriesPage() {
     }
   });
 
+  // Lazy loading function
+  const loadMoreProducts = useCallback(() => {
+    if (isLoading || !hasMore) return;
+
+    setIsLoading(true);
+    
+    // Simulate API delay
+    setTimeout(() => {
+      const startIndex = (currentPage - 1) * PRODUCTS_PER_PAGE;
+      const endIndex = startIndex + PRODUCTS_PER_PAGE;
+      const newProducts = sortedProducts.slice(startIndex, endIndex);
+      
+      if (newProducts.length === 0) {
+        setHasMore(false);
+      } else {
+        setDisplayedProducts(prev => [...prev, ...newProducts]);
+        setCurrentPage(prev => prev + 1);
+      }
+      
+      setIsLoading(false);
+    }, 500);
+  }, [isLoading, hasMore, currentPage, sortedProducts]);
+
+  // Reset displayed products when filters change
+  useEffect(() => {
+    setDisplayedProducts([]);
+    setCurrentPage(1);
+    setHasMore(true);
+    
+    // Load initial products
+    const initialProducts = sortedProducts.slice(0, PRODUCTS_PER_PAGE);
+    setDisplayedProducts(initialProducts);
+    setCurrentPage(2);
+    setHasMore(sortedProducts.length > PRODUCTS_PER_PAGE);
+  }, [sortedProducts]);
+
+  // Intersection Observer for infinite scroll
+  useEffect(() => {
+    if (observerRef.current) {
+      observerRef.current.disconnect();
+    }
+
+    observerRef.current = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasMore && !isLoading) {
+          loadMoreProducts();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (loadMoreRef.current) {
+      observerRef.current.observe(loadMoreRef.current);
+    }
+
+    return () => {
+      if (observerRef.current) {
+        observerRef.current.disconnect();
+      }
+    };
+  }, [loadMoreProducts, hasMore, isLoading]);
+
+  // Comparison functionality
+  const toggleComparison = (product: Product) => {
+    setComparisonProducts(prev => {
+      const exists = prev.find(p => p.id === product.id);
+      if (exists) {
+        return prev.filter(p => p.id !== product.id);
+      } else if (prev.length < 4) {
+        return [...prev, product];
+      }
+      return prev;
+    });
+  };
+
   const clearAllFilters = () => {
     setSelectedBrands([]);
     setPriceRange([0, 1000]);
@@ -634,6 +722,14 @@ export default function CategoriesPage() {
             <div className="flex flex-col space-y-1">
               <Button size="sm" variant="secondary" className="w-8 h-8 p-0">
                 <Heart className="w-4 h-4" />
+              </Button>
+              <Button 
+                size="sm" 
+                variant="secondary" 
+                className={`w-8 h-8 p-0 ${comparisonProducts.find(p => p.id === product.id) ? 'bg-blue-500 text-white' : ''}`}
+                onClick={() => toggleComparison(product)}
+              >
+                <TrendingUp className="w-4 h-4" />
               </Button>
               <Button size="sm" variant="secondary" className="w-8 h-8 p-0">
                 <Eye className="w-4 h-4" />
@@ -718,6 +814,26 @@ export default function CategoriesPage() {
   return (
     <MainEcommerceLayout>
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        {/* Breadcrumb Navigation */}
+        <div className="bg-white dark:bg-gray-800 border-b">
+          <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-3">
+            <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
+              <Link href="/" className="hover:text-yellow-500 flex items-center">
+                <Home className="w-4 h-4 mr-1" />
+                Home
+              </Link>
+              <ChevronRight className="w-4 h-4" />
+              <Link href="/shop" className="hover:text-yellow-500">
+                Shop
+              </Link>
+              <ChevronRight className="w-4 h-4" />
+              <span className="text-gray-900 dark:text-white font-medium">
+                {categoryName}
+              </span>
+            </nav>
+          </div>
+        </div>
+
         {/* Header */}
         <div className="bg-white dark:bg-gray-800 border-b shadow-sm">
           <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-6">
@@ -728,7 +844,7 @@ export default function CategoriesPage() {
                   {categoryName}
                 </h1>
                 <p className="text-gray-600 dark:text-gray-400 mt-1">
-                  {sortedProducts.length} of {currentCategory?.count || 0} products
+                  {displayedProducts.length} of {sortedProducts.length} products displayed
                 </p>
               </div>
               
@@ -810,6 +926,60 @@ export default function CategoriesPage() {
                   </Badge>
                 </Button>
               ))}
+            </div>
+
+            {/* Quick Filter Chips */}
+            <div className="flex flex-wrap gap-2 mb-4">
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center mr-2">
+                Quick Filters:
+              </span>
+              <Button
+                variant={showOnlyInStock ? "default" : "outline"}
+                size="sm"
+                onClick={() => setShowOnlyInStock(!showOnlyInStock)}
+                className="text-xs"
+              >
+                <CheckCircle className="w-3 h-3 mr-1" />
+                In Stock
+              </Button>
+              <Button
+                variant={showOnlyOnSale ? "default" : "outline"}
+                size="sm"
+                onClick={() => setShowOnlyOnSale(!showOnlyOnSale)}
+                className="text-xs"
+              >
+                <Badge className="w-3 h-3 mr-1" />
+                On Sale
+              </Button>
+              <Button
+                variant={showOnlyNew ? "default" : "outline"}
+                size="sm"
+                onClick={() => setShowOnlyNew(!showOnlyNew)}
+                className="text-xs"
+              >
+                <Clock className="w-3 h-3 mr-1" />
+                New
+              </Button>
+              <Button
+                variant={selectedRating === 4 ? "default" : "outline"}
+                size="sm"
+                onClick={() => setSelectedRating(selectedRating === 4 ? null : 4)}
+                className="text-xs"
+              >
+                <Star className="w-3 h-3 mr-1" />
+                4+ Stars
+              </Button>
+              {(showOnlyInStock || showOnlyOnSale || showOnlyNew || selectedRating || selectedBrands.length > 0) && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={clearAllFilters}
+                  className="text-red-600 hover:text-red-700 text-xs"
+                >
+                  <XCircle className="w-3 h-3 mr-1" />
+                  Clear All
+                </Button>
+              )}
             </div>
           </div>
         </div>
@@ -976,7 +1146,7 @@ export default function CategoriesPage() {
             
             {/* Products Grid */}
             <div className="flex-1">
-              {sortedProducts.length === 0 ? (
+              {displayedProducts.length === 0 ? (
                 <div className="text-center py-12">
                   <div className="text-gray-400 mb-4">
                     <Search className="h-16 w-16 mx-auto" />
@@ -998,37 +1168,28 @@ export default function CategoriesPage() {
                       ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
                       : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
                   }`}>
-                    {sortedProducts.map(product => (
+                    {displayedProducts.map(product => (
                       <ProductCard key={product.id} product={product} />
                     ))}
                   </div>
                   
-                  {/* Enhanced Pagination */}
-                  {sortedProducts.length > 12 && (
-                    <div className="flex justify-center mt-12">
-                      <div className="flex items-center space-x-2">
-                        <Button variant="outline" size="sm" disabled>
-                          <ChevronDown className="w-4 h-4 mr-1 rotate-90" />
-                          Previous
+                  {/* Infinite Scroll Loading */}
+                  {hasMore && (
+                    <div ref={loadMoreRef} className="flex justify-center mt-8">
+                      {isLoading ? (
+                        <div className="flex items-center space-x-2">
+                          <Loader2 className="w-5 h-5 animate-spin" />
+                          <span className="text-gray-600 dark:text-gray-400">Loading more products...</span>
+                        </div>
+                      ) : (
+                        <Button 
+                          variant="outline" 
+                          onClick={loadMoreProducts}
+                          className="px-6 py-3"
+                        >
+                          Load More Products
                         </Button>
-                        <Button variant="default" size="sm">
-                          1
-                        </Button>
-                        <Button variant="outline" size="sm">
-                          2
-                        </Button>
-                        <Button variant="outline" size="sm">
-                          3
-                        </Button>
-                        <span className="text-sm text-gray-500">...</span>
-                        <Button variant="outline" size="sm">
-                          10
-                        </Button>
-                        <Button variant="outline" size="sm">
-                          Next
-                          <ChevronDown className="w-4 h-4 ml-1 -rotate-90" />
-                        </Button>
-                      </div>
+                      )}
                     </div>
                   )}
                 </>
@@ -1036,6 +1197,143 @@ export default function CategoriesPage() {
             </div>
           </div>
         </div>
+
+        {/* Comparison Bar */}
+        {comparisonProducts.length > 0 && (
+          <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t shadow-lg z-50">
+            <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  <div className="flex items-center space-x-2">
+                    <TrendingUp className="w-5 h-5 text-blue-500" />
+                    <span className="font-medium text-gray-900 dark:text-white">
+                      Compare ({comparisonProducts.length}/4)
+                    </span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    {comparisonProducts.map((product) => (
+                      <div key={product.id} className="relative">
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          className="w-12 h-12 object-cover rounded-lg"
+                        />
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="absolute -top-2 -right-2 w-5 h-5 p-0 bg-red-500 text-white hover:bg-red-600 rounded-full"
+                          onClick={() => toggleComparison(product)}
+                        >
+                          ×
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setComparisonProducts([])}
+                  >
+                    Clear All
+                  </Button>
+                  <Button
+                    size="sm"
+                    onClick={() => setShowComparison(true)}
+                    disabled={comparisonProducts.length < 2}
+                  >
+                    Compare Now
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Comparison Modal */}
+        {showComparison && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+              <div className="p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                    Product Comparison
+                  </h2>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setShowComparison(false)}
+                  >
+                    ×
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  {comparisonProducts.map((product) => (
+                    <div key={product.id} className="border rounded-lg p-4">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full h-48 object-cover rounded-lg mb-4"
+                      />
+                      <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
+                        {product.name}
+                      </h3>
+                      
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600 dark:text-gray-400">Price:</span>
+                          <span className="font-medium">${product.price}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600 dark:text-gray-400">Rating:</span>
+                          <div className="flex items-center">
+                            <Star className="w-4 h-4 fill-yellow-400 text-yellow-400 mr-1" />
+                            <span>{product.rating}</span>
+                          </div>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600 dark:text-gray-400">Reviews:</span>
+                          <span>{product.reviews}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600 dark:text-gray-400">Brand:</span>
+                          <span>{product.brand}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600 dark:text-gray-400">Stock:</span>
+                          <span className={product.inStock ? "text-green-600" : "text-red-600"}>
+                            {product.inStock ? "In Stock" : "Out of Stock"}
+                          </span>
+                        </div>
+                        
+                        {/* Specifications */}
+                        {product.specifications && (
+                          <div className="mt-4 pt-2 border-t">
+                            <h4 className="font-medium mb-2">Specifications:</h4>
+                            <div className="space-y-1">
+                              {Object.entries(product.specifications).map(([key, value]) => (
+                                <div key={key} className="flex justify-between text-xs">
+                                  <span className="text-gray-600 dark:text-gray-400">{key}:</span>
+                                  <span className="font-medium">{value}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                      
+                      <Button className="w-full mt-4 bg-yellow-500 hover:bg-yellow-600 text-black">
+                        Add to Cart
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </MainEcommerceLayout>
   );
