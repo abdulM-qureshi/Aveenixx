@@ -1,7 +1,23 @@
-import { bestSellerProducts, featuredProducts, hotProducts, flashSaleProducts } from "@/lib/products";
-import { TrendingUp, ShoppingCart, Eye, Star, Award, Sparkles, Flame } from "lucide-react";
+import { mockCategories, bestSellerProducts, featuredProducts, hotProducts, flashSaleProducts } from "@/lib/products";
+import { Menu, Zap, ShirtIcon as Shirt, Mountain, User, Crown, Flame, Waves, Briefcase, Circle, ShoppingBag, TrendingUp, ShoppingCart, Eye, Star, Award, Sparkles } from "lucide-react";
 
 export default function SidebarCategories() {
+  // Map category names to Lucide icons
+  const getCategoryIcon = (categoryName: string) => {
+    const iconMap: { [key: string]: any } = {
+      "Athletic Shoes": Zap,
+      "Leather Shoes": Shirt,
+      "Boots": Mountain,
+      "Loafers": User,
+      "High Heels": Crown,
+      "Sneakers": Flame,
+      "Sandals": Waves,
+      "Backpacks": Briefcase,
+      "Belts": Circle,
+      "Handbags": ShoppingBag,
+    };
+    return iconMap[categoryName] || ShoppingBag;
+  };
 
   const renderStars = (rating: string) => {
     const ratingNum = parseFloat(rating);
@@ -23,6 +39,42 @@ export default function SidebarCategories() {
 
   return (
     <div className="w-full lg:w-64 mb-6 lg:mb-0 lg:block hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
+        <div className="flex items-center justify-between mb-4 border-b-2 pb-3" style={{ borderColor: 'var(--primary-color)' }}>
+          <h3 className="font-bold text-base text-gray-900 dark:text-white flex items-center leading-tight">
+            <Menu className="w-5 h-5 mr-2" />
+            All Categories
+          </h3>
+          <a 
+            href="/categories/all" 
+            className="text-xs px-3 py-1 rounded-full border-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+            style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+          >
+            View All
+          </a>
+        </div>
+        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2 lg:gap-0 lg:space-y-2">
+          {mockCategories.slice(0, 10).map((category) => (
+            <li key={category.id}>
+              <a 
+                href={`/categories/${category.name.toLowerCase().replace(/\s+/g, '-')}`}
+                className={`flex items-center text-xs sm:text-sm text-gray-700 dark:text-gray-300 hover-color-text hover:underline transition-colors py-1 font-medium ${
+                  category.isHot ? 'bg-red-100 dark:bg-red-900 px-2 rounded' : ''
+                }`}
+              >
+                {(() => {
+                  const IconComponent = getCategoryIcon(category.name);
+                  return <IconComponent className="w-4 h-4 mr-2" />;
+                })()}
+                {category.name}
+                {category.isHot && (
+                  <span className="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded">Hot</span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {/* Best Sellers */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden mb-6">
