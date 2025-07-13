@@ -12,7 +12,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
+import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 
 interface Product {
   id: string;
@@ -847,72 +847,73 @@ export default function CategoriesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-800">
-      {/* Breadcrumb Navigation */}
-      <div className="bg-white dark:bg-gray-800 border-b">
-        <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-3">
-          <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
-            <Link href="/" className="hover:text-yellow-500 flex items-center">
-              <Home className="w-4 h-4 mr-1" />
-              Home
-            </Link>
-            <ChevronRight className="w-4 h-4" />
-            <Link href="/shop" className="hover:text-yellow-500">
-              Shop
-            </Link>
-            <ChevronRight className="w-4 h-4" />
-            <span className="text-gray-900 dark:text-white font-medium">
-              {categoryName}
-            </span>
-          </nav>
-        </div>
-      </div>
-
-      {/* Header */}
-      <div className="bg-white dark:bg-gray-800 border-b shadow-sm">
-        <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-6">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white flex items-center">
-                <span className="text-2xl mr-2">{currentCategory?.icon}</span>
+    <MainEcommerceLayout>
+      <div className="min-h-screen bg-white dark:bg-gray-800">
+        {/* Breadcrumb Navigation */}
+        <div className="bg-white dark:bg-gray-800 border-b">
+          <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-3">
+            <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
+              <Link href="/" className="hover:text-yellow-500 flex items-center">
+                <Home className="w-4 h-4 mr-1" />
+                Home
+              </Link>
+              <ChevronRight className="w-4 h-4" />
+              <Link href="/shop" className="hover:text-yellow-500">
+                Shop
+              </Link>
+              <ChevronRight className="w-4 h-4" />
+              <span className="text-gray-900 dark:text-white font-medium">
                 {categoryName}
-              </h1>
-              <p className="text-gray-600 dark:text-gray-400 mt-1">
-                {displayedProducts.length} of {sortedProducts.length} products displayed
-              </p>
-            </div>
-            
-            <div className="flex items-center space-x-4">
-              {/* Search */}
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <Input
-                  placeholder="Search products..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 w-64"
-                />
+              </span>
+            </nav>
+          </div>
+        </div>
+
+        {/* Header */}
+        <div className="bg-white dark:bg-gray-800 border-b shadow-sm">
+          <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-6">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h1 className="text-3xl font-bold text-gray-900 dark:text-white flex items-center">
+                  <span className="text-2xl mr-2">{currentCategory?.icon}</span>
+                  {categoryName}
+                </h1>
+                <p className="text-gray-600 dark:text-gray-400 mt-1">
+                  {displayedProducts.length} of {sortedProducts.length} products displayed
+                </p>
               </div>
               
-              {/* Sort */}
-              <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-56">
-                  <SelectValue placeholder="Sort by" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="featured">Featured</SelectItem>
-                  <SelectItem value="popular">Most Popular</SelectItem>
-                  <SelectItem value="newest">Newest First</SelectItem>
-                  <SelectItem value="price-low">Price: Low to High</SelectItem>
-                  <SelectItem value="price-high">Price: High to Low</SelectItem>
-                  <SelectItem value="rating">Highest Rated</SelectItem>
-                  <SelectItem value="reviews">Most Reviews</SelectItem>
-                  <SelectItem value="name">Name A-Z</SelectItem>
-                </SelectContent>
-              </Select>
-              
-              {/* View Mode */}
-              <div className="flex border rounded-lg">
+              <div className="flex items-center space-x-4">
+                {/* Search */}
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                  <Input
+                    placeholder="Search products..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-10 w-64"
+                  />
+                </div>
+                
+                {/* Sort */}
+                <Select value={sortBy} onValueChange={setSortBy}>
+                  <SelectTrigger className="w-56">
+                    <SelectValue placeholder="Sort by" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="featured">Featured</SelectItem>
+                    <SelectItem value="popular">Most Popular</SelectItem>
+                    <SelectItem value="newest">Newest First</SelectItem>
+                    <SelectItem value="price-low">Price: Low to High</SelectItem>
+                    <SelectItem value="price-high">Price: High to Low</SelectItem>
+                    <SelectItem value="rating">Highest Rated</SelectItem>
+                    <SelectItem value="reviews">Most Reviews</SelectItem>
+                    <SelectItem value="name">Name A-Z</SelectItem>
+                  </SelectContent>
+                </Select>
+                
+                {/* View Mode */}
+                <div className="flex border rounded-lg">
                   <Button
                     variant={viewMode === "grid" ? "default" : "ghost"}
                     size="sm"
@@ -1017,27 +1018,26 @@ export default function CategoriesPage() {
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Enhanced Filters Sidebar */}
-          <div className={`lg:w-80 ${showFilters ? 'block' : 'hidden lg:block'}`}>
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 sticky top-6">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold flex items-center">
-                  <Filter className="w-5 h-5 mr-2" />
-                  Filters
-                </h3>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={clearAllFilters}
-                  className="text-xs"
-                >
-                  Clear All
-                </Button>
-              </div>
+        <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-8">
+          <div className="flex flex-col lg:flex-row gap-8">
+            {/* Enhanced Filters Sidebar */}
+            <div className={`lg:w-80 ${showFilters ? 'block' : 'hidden lg:block'}`}>
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 sticky top-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-lg font-semibold flex items-center">
+                    <Filter className="w-5 h-5 mr-2" />
+                    Filters
+                  </h3>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={clearAllFilters}
+                    className="text-xs"
+                  >
+                    Clear All
+                  </Button>
+                </div>
 
                 <Tabs defaultValue="main" className="w-full">
                   <TabsList className="grid w-full grid-cols-2">
@@ -1371,6 +1371,6 @@ export default function CategoriesPage() {
           </div>
         )}
       </div>
-    </div>
+    </MainEcommerceLayout>
   );
 }

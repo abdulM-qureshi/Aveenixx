@@ -3,7 +3,7 @@ import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
 // Enums for better type safety
-export const userRoleEnum = pgEnum("user_role", ["customer", "admin", "manager", "support", "vendor", "superadmin"]);
+export const userRoleEnum = pgEnum("user_role", ["customer", "admin", "manager", "support", "vendor"]);
 export const orderStatusEnum = pgEnum("order_status", ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"]);
 export const paymentStatusEnum = pgEnum("payment_status", ["pending", "paid", "failed", "refunded"]);
 

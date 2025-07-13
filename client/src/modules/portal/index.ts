@@ -1,1 +1,0 @@
-export { default as PortalRoutes } from './routes/PortalRoutes';

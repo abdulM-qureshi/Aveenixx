@@ -25,7 +25,7 @@ import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-
+import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 
 // Mock data for demonstration
 const mockCartItems = [
@@ -710,5 +710,9 @@ function CheckoutContent() {
 }
 
 export default function CheckoutPage() {
-  return <CheckoutContent />;
+  return (
+    <MainEcommerceLayout>
+      <CheckoutContent />
+    </MainEcommerceLayout>
+  );
 }
