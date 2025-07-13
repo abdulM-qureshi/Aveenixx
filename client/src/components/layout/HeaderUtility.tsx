@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { User, ChevronDown, Moon, Sun, Palette } from "lucide-react";
+import { User, ChevronDown, Moon, Sun, Palette, Phone, Bell } from "lucide-react";
 import { useAuth } from '../providers/AuthProvider';
 import { useLocalization } from '../providers/LocalizationProvider';
 import { useTheme } from '../providers/ThemeProvider';
@@ -149,6 +149,29 @@ export default function HeaderUtility() {
           >
             <User className="w-3 h-3 mr-1" />
             <span className="hidden sm:inline text-xs">My Account</span>
+          </button>
+          
+          <span className="text-gray-400 hidden sm:inline text-xs mx-1">|</span>
+          <button 
+            onClick={() => {/* Contact functionality */}}
+            className="flex items-center hover-color-text transition-colors px-2 py-1"
+            title="Contact Customer Support"
+          >
+            <Phone className="w-3 h-3 mr-1" />
+            <span className="hidden sm:inline text-xs">Contact</span>
+          </button>
+          
+          <span className="text-gray-400 hidden sm:inline text-xs mx-1">|</span>
+          <button 
+            onClick={() => {/* Notifications functionality */}}
+            className="flex items-center hover-color-text transition-colors px-2 py-1 relative"
+            title="Platform Notifications"
+          >
+            <Bell className="w-3 h-3 mr-1" />
+            <span className="hidden sm:inline text-xs">Notifications</span>
+            <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
+              2
+            </span>
           </button>
           
           <span className="text-gray-400 hidden sm:inline text-xs mx-1">|</span>
