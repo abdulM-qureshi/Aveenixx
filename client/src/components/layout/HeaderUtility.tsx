@@ -168,26 +168,24 @@ export default function HeaderUtility() {
           </button>
           
           <span className="text-gray-400 hidden sm:inline text-xs">|</span>
-          <div className="flex items-center space-x-1">
-            <DesktopColorPicker />
-            <button 
-              onClick={toggleDarkMode}
-              className="flex items-center hover-color-text transition-colors px-2"
-              title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            >
-              {theme === "dark" ? (
-                <>
-                  <Sun className="w-3 h-3 mr-1" />
-                  <span className="hidden sm:inline text-xs">Light</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="w-3 h-3 mr-1" />
-                  <span className="hidden sm:inline text-xs">Dark</span>
-                </>
-              )}
-            </button>
-          </div>
+          <DesktopColorPicker />
+          <button 
+            onClick={toggleDarkMode}
+            className="flex items-center hover-color-text transition-colors px-2"
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          >
+            {theme === "dark" ? (
+              <>
+                <Sun className="w-3 h-3 mr-1" />
+                <span className="hidden sm:inline text-xs">Light</span>
+              </>
+            ) : (
+              <>
+                <Moon className="w-3 h-3 mr-1" />
+                <span className="hidden sm:inline text-xs">Dark</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
       
