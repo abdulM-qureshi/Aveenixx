@@ -7,7 +7,11 @@ export default function EcommerceFooter() {
         <div>
           <h4 className="font-semibold mb-2">Company</h4>
           <ul>
-            <li>About Us</li>
+            <li>
+              <Link href="/about">
+                <a className="hover:text-gray-300 transition-colors">About Us</a>
+              </Link>
+            </li>
             <li>Blogs</li>
             <li>Community</li>
           </ul>
