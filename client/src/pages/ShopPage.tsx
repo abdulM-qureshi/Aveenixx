@@ -470,7 +470,7 @@ export default function ShopPage() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Header */}
         <div className="bg-white dark:bg-gray-800 shadow-sm">
-          <div className="max-w-full md:max-w-7xl mx-auto px-4 py-6">
+          <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-6">
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Shop All Products</h1>
@@ -575,7 +575,7 @@ export default function ShopPage() {
         </div>
 
         {/* Results */}
-        <div className="max-w-full md:max-w-7xl mx-auto px-4 py-6">
+        <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center space-x-4">
               <span className="text-sm text-gray-600 dark:text-gray-400">

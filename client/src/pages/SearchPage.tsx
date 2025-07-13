@@ -289,7 +289,7 @@ export default function SearchPage() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Header */}
       <div className="bg-white dark:bg-gray-800 border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
           {/* Search Bar */}
           <form onSubmit={handleSearch} className="mb-4">
             <div className="relative max-w-2xl mx-auto">
@@ -375,7 +375,7 @@ export default function SearchPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Filters Sidebar */}
           <div className={`lg:w-64 ${showFilters ? 'block' : 'hidden lg:block'}`}>
@@ -505,7 +505,7 @@ export default function SearchPage() {
             ) : (
               <div className={`grid gap-6 ${
                 viewMode === "grid" 
-                  ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                  ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
                   : "grid-cols-1"
               }`}>
                 {sortedProducts.map(product => (
