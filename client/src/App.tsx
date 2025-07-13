@@ -47,6 +47,7 @@ import ShippingInfo from "@/pages/ShippingInfo";
 // Shopping & Discovery Pages
 import Brands from "@/pages/Brands";
 import Deals from "@/pages/Deals";
+import GiftCards from "@/pages/GiftCards";
 
 // Module Pages
 import AdminDashboard from "@/modules/admin/pages/index";
@@ -105,6 +106,7 @@ function Router() {
       {/* Shopping & Discovery Routes */}
       <Route path="/brands" component={Brands} />
       <Route path="/deals" component={Deals} />
+      <Route path="/gift-cards" component={GiftCards} />
       
       {/* Admin Module */}
       <Route path="/admin">
