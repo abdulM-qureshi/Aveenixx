@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { ShoppingCart, Scale, Search, Bell, User, Clock, TrendingUp, X, Mic, ScanLine, Zap, Trash2 } from "lucide-react";
+import { Link } from "wouter";
 import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
 import LoginModal from "../auth/LoginModal";
@@ -147,13 +148,13 @@ export default function MainNavbar() {
         <div className="mx-auto flex justify-between items-center max-w-full md:max-w-1500">
           <div className="flex items-center">
             <MobileMenu />
-            <div className="flex items-center ml-2 lg:ml-0">
+            <Link href="/" className="flex items-center ml-2 lg:ml-0 hover:opacity-80 transition-opacity cursor-pointer">
               <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 text-xl lg:text-2xl font-bold">A</span>
               <div className="flex flex-col">
                 <span className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white leading-tight">AVEENIX</span>
                 <span className="text-xs lg:text-sm text-gray-500 dark:text-gray-400 -mt-1 self-end">Express</span>
               </div>
-            </div>
+            </Link>
           </div>
           <div className="hidden md:flex flex-grow mx-4 max-w-2xl relative" ref={searchRef}>
             <form onSubmit={handleSearchSubmit} className="flex rounded-full p-1 w-full" style={{ backgroundColor: 'var(--primary-color)' }}>
