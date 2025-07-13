@@ -1,74 +1,675 @@
 import { useState } from "react";
-import { useAuth } from "../components/providers/AuthProvider";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
+import { 
+  User, 
+  MapPin, 
+  CreditCard, 
+  Eye, 
+  ShoppingCart, 
+  Check, 
+  ChevronRight, 
+  Home, 
+  Lock, 
+  Truck, 
+  Calendar,
+  AlertCircle,
+  CheckCircle,
+  Plus,
+  Edit
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { useToast } from "@/hooks/use-toast";
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 
-function CheckoutContent() {
-  const [step, setStep] = useState(1);
-  const { user } = useAuth();
-  const [, navigate] = useLocation();
+// Mock data for demonstration
+const mockCartItems = [
+  {
+    id: "1",
+    name: "Apple Watch Series 9",
+    price: 399.99,
+    quantity: 1,
+    image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=500&h=500&fit=crop",
+    brand: "Apple",
+    color: "Midnight",
+    size: "45mm"
+  },
+  {
+    id: "2",
+    name: "Sony WH-1000XM4 Wireless Headphones",
+    price: 149.99,
+    quantity: 2,
+    image: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&h=500&fit=crop",
+    brand: "Sony",
+    color: "Black"
+  }
+];
 
-  const goToNextStep = () => setStep((prev) => prev + 1);
+const shippingOptions = [
+  { id: "standard", name: "Standard Shipping", price: 9.99, time: "5-7 business days", description: "Free on orders over $50" },
+  { id: "express", name: "Express Shipping", price: 19.99, time: "2-3 business days", description: "Faster delivery" },
+  { id: "overnight", name: "Overnight Shipping", price: 29.99, time: "1 business day", description: "Next day delivery" }
+];
+
+const paymentMethods = [
+  { id: "card", name: "Credit/Debit Card", icon: CreditCard, description: "Visa, Mastercard, American Express" },
+  { id: "paypal", name: "PayPal", icon: "💳", description: "Pay with your PayPal account" },
+  { id: "apple", name: "Apple Pay", icon: "🍎", description: "Touch ID or Face ID" },
+  { id: "google", name: "Google Pay", icon: "🌐", description: "Pay with Google" }
+];
+
+function CheckoutContent() {
+  const [, navigate] = useLocation();
+  const [currentStep, setCurrentStep] = useState(1);
+  const [isGuest, setIsGuest] = useState(true);
+  const [selectedShipping, setSelectedShipping] = useState("standard");
+  const [selectedPayment, setSelectedPayment] = useState("card");
+  const [isProcessing, setIsProcessing] = useState(false);
+  const { toast } = useToast();
+
+  // Form states
+  const [loginForm, setLoginForm] = useState({ email: "", password: "" });
+  const [guestForm, setGuestForm] = useState({ email: "", firstName: "", lastName: "" });
+  const [shippingForm, setShippingForm] = useState({
+    firstName: "",
+    lastName: "",
+    address: "",
+    apartment: "",
+    city: "",
+    state: "",
+    zipCode: "",
+    country: "United States",
+    phone: ""
+  });
+  const [paymentForm, setPaymentForm] = useState({
+    cardNumber: "",
+    expiryDate: "",
+    cvv: "",
+    nameOnCard: "",
+    billingAddress: "same"
+  });
+
+  const subtotal = mockCartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const selectedShippingOption = shippingOptions.find(opt => opt.id === selectedShipping);
+  const shippingCost = subtotal > 50 && selectedShipping === "standard" ? 0 : selectedShippingOption?.price || 0;
+  const tax = subtotal * 0.08;
+  const total = subtotal + shippingCost + tax;
+
+  const handleStepComplete = (step: number) => {
+    if (step < 4) {
+      setCurrentStep(step + 1);
+    }
+  };
+
+  const handlePlaceOrder = async () => {
+    setIsProcessing(true);
+    
+    // Simulate API call
+    setTimeout(() => {
+      setIsProcessing(false);
+      toast({
+        title: "Order placed successfully!",
+        description: "You will receive a confirmation email shortly.",
+      });
+      navigate("/order-confirmation");
+    }, 2000);
+  };
+
+  const steps = [
+    { id: 1, title: "Account", icon: User, completed: currentStep > 1 },
+    { id: 2, title: "Shipping", icon: MapPin, completed: currentStep > 2 },
+    { id: 3, title: "Payment", icon: CreditCard, completed: currentStep > 3 },
+    { id: 4, title: "Review", icon: Eye, completed: false }
+  ];
 
   return (
-    <div className="max-w-4xl mx-auto p-4">
-      <h2 className="text-2xl font-bold mb-4">Checkout</h2>
+    <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-6">
+      {/* Breadcrumb */}
+      <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 mb-6">
+        <Link href="/" className="hover:text-yellow-500 flex items-center">
+          <Home className="w-4 h-4 mr-1" />
+          Home
+        </Link>
+        <ChevronRight className="w-4 h-4" />
+        <Link href="/cart" className="hover:text-yellow-500">Cart</Link>
+        <ChevronRight className="w-4 h-4" />
+        <span className="text-gray-900 dark:text-white font-medium">Checkout</span>
+      </nav>
 
-      {step === 1 && (
-        <div className="border p-4 rounded mb-4">
-          <h3 className="text-lg font-semibold mb-2">1. Shipping Address</h3>
-          <form className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <input 
-              type="text" 
-              placeholder="Full Name" 
-              className="border p-2 rounded" 
-              defaultValue={user?.name || ""}
-            />
-            <input 
-              type="text" 
-              placeholder="Email Address" 
-              className="border p-2 rounded" 
-              defaultValue={user?.email || ""}
-            />
-            <input type="text" placeholder="Street Address" className="border p-2 rounded col-span-2" />
-            <input type="text" placeholder="City" className="border p-2 rounded" />
-            <input type="text" placeholder="Postal Code" className="border p-2 rounded" />
-            <input type="text" placeholder="Country" className="border p-2 rounded col-span-2" />
-            <button
-              type="button"
-              onClick={goToNextStep}
-              className="col-span-2 bg-yellow-500 hover:bg-yellow-600 text-white py-2 rounded"
-            >
-              Continue to Payment
-            </button>
-          </form>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-8">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Checkout</h1>
+        <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
+          <Lock className="w-4 h-4 mr-1" />
+          Secure Checkout
         </div>
-      )}
+      </div>
 
-      {step === 2 && (
-        <div className="border p-4 rounded mb-4">
-          <h3 className="text-lg font-semibold mb-2">2. Payment Method</h3>
-          <p className="mb-2">For demo purposes, payment is simulated.</p>
-          <button
-            onClick={goToNextStep}
-            className="bg-yellow-500 hover:bg-yellow-600 text-white py-2 px-6 rounded"
-          >
-            Confirm Payment
-          </button>
+      {/* Progress Steps */}
+      <div className="mb-8">
+        <div className="flex items-center justify-between">
+          {steps.map((step, index) => (
+            <div key={step.id} className="flex items-center">
+              <div className={`flex items-center justify-center w-10 h-10 rounded-full border-2 ${
+                currentStep === step.id
+                  ? "border-yellow-500 bg-yellow-500 text-white"
+                  : step.completed
+                  ? "border-green-500 bg-green-500 text-white"
+                  : "border-gray-300 bg-white text-gray-400"
+              }`}>
+                {step.completed ? (
+                  <Check className="w-5 h-5" />
+                ) : (
+                  <step.icon className="w-5 h-5" />
+                )}
+              </div>
+              <span className={`ml-2 text-sm font-medium ${
+                currentStep === step.id
+                  ? "text-yellow-600"
+                  : step.completed
+                  ? "text-green-600"
+                  : "text-gray-400"
+              }`}>
+                {step.title}
+              </span>
+              {index < steps.length - 1 && (
+                <div className={`w-12 h-0.5 ml-4 ${
+                  step.completed ? "bg-green-500" : "bg-gray-300"
+                }`} />
+              )}
+            </div>
+          ))}
         </div>
-      )}
+      </div>
 
-      {step === 3 && (
-        <div className="border p-4 rounded text-green-700 font-semibold">
-          ✅ Order placed successfully! Thank you for your purchase.
-          <button
-            onClick={() => navigate("/")}
-            className="block mt-4 bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded"
-          >
-            Return to Home
-          </button>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* Main Content */}
+        <div className="lg:col-span-2 space-y-6">
+          {/* Step 1: Account */}
+          {currentStep === 1 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <User className="w-5 h-5 mr-2" />
+                  Account Information
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* Guest vs Registered Toggle */}
+                <div className="flex space-x-4">
+                  <Button
+                    variant={isGuest ? "default" : "outline"}
+                    onClick={() => setIsGuest(true)}
+                    className="flex-1"
+                  >
+                    Checkout as Guest
+                  </Button>
+                  <Button
+                    variant={!isGuest ? "default" : "outline"}
+                    onClick={() => setIsGuest(false)}
+                    className="flex-1"
+                  >
+                    Sign In
+                  </Button>
+                </div>
+
+                {isGuest ? (
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Email Address</label>
+                      <Input
+                        type="email"
+                        placeholder="Enter your email"
+                        value={guestForm.email}
+                        onChange={(e) => setGuestForm({...guestForm, email: e.target.value})}
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium mb-2">First Name</label>
+                        <Input
+                          placeholder="First name"
+                          value={guestForm.firstName}
+                          onChange={(e) => setGuestForm({...guestForm, firstName: e.target.value})}
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Last Name</label>
+                        <Input
+                          placeholder="Last name"
+                          value={guestForm.lastName}
+                          onChange={(e) => setGuestForm({...guestForm, lastName: e.target.value})}
+                        />
+                      </div>
+                    </div>
+                    <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                      <p className="text-sm text-blue-800 dark:text-blue-300">
+                        💡 Create an account to save your information and track orders easily.
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Email Address</label>
+                      <Input
+                        type="email"
+                        placeholder="Enter your email"
+                        value={loginForm.email}
+                        onChange={(e) => setLoginForm({...loginForm, email: e.target.value})}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Password</label>
+                      <Input
+                        type="password"
+                        placeholder="Enter your password"
+                        value={loginForm.password}
+                        onChange={(e) => setLoginForm({...loginForm, password: e.target.value})}
+                      />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <label className="flex items-center">
+                        <input type="checkbox" className="mr-2" />
+                        Remember me
+                      </label>
+                      <Link href="/forgot-password" className="text-sm text-yellow-600 hover:text-yellow-700">
+                        Forgot password?
+                      </Link>
+                    </div>
+                  </div>
+                )}
+
+                <Button
+                  onClick={() => handleStepComplete(1)}
+                  className="w-full bg-yellow-500 hover:bg-yellow-600 text-black"
+                >
+                  Continue to Shipping
+                </Button>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Step 2: Shipping */}
+          {currentStep === 2 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <MapPin className="w-5 h-5 mr-2" />
+                  Shipping Information
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-2">First Name</label>
+                    <Input
+                      placeholder="First name"
+                      value={shippingForm.firstName}
+                      onChange={(e) => setShippingForm({...shippingForm, firstName: e.target.value})}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Last Name</label>
+                    <Input
+                      placeholder="Last name"
+                      value={shippingForm.lastName}
+                      onChange={(e) => setShippingForm({...shippingForm, lastName: e.target.value})}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">Address</label>
+                  <Input
+                    placeholder="Street address"
+                    value={shippingForm.address}
+                    onChange={(e) => setShippingForm({...shippingForm, address: e.target.value})}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">Apartment, suite, etc. (optional)</label>
+                  <Input
+                    placeholder="Apartment, suite, etc."
+                    value={shippingForm.apartment}
+                    onChange={(e) => setShippingForm({...shippingForm, apartment: e.target.value})}
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-2">City</label>
+                    <Input
+                      placeholder="City"
+                      value={shippingForm.city}
+                      onChange={(e) => setShippingForm({...shippingForm, city: e.target.value})}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">State</label>
+                    <Input
+                      placeholder="State"
+                      value={shippingForm.state}
+                      onChange={(e) => setShippingForm({...shippingForm, state: e.target.value})}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-2">ZIP Code</label>
+                    <Input
+                      placeholder="ZIP code"
+                      value={shippingForm.zipCode}
+                      onChange={(e) => setShippingForm({...shippingForm, zipCode: e.target.value})}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Phone Number</label>
+                    <Input
+                      placeholder="Phone number"
+                      value={shippingForm.phone}
+                      onChange={(e) => setShippingForm({...shippingForm, phone: e.target.value})}
+                    />
+                  </div>
+                </div>
+
+                {/* Shipping Options */}
+                <div className="space-y-3">
+                  <h3 className="text-lg font-semibold">Shipping Method</h3>
+                  {shippingOptions.map(option => (
+                    <div key={option.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
+                      <div className="flex items-center gap-3">
+                        <input
+                          type="radio"
+                          id={option.id}
+                          name="shipping"
+                          value={option.id}
+                          checked={selectedShipping === option.id}
+                          onChange={(e) => setSelectedShipping(e.target.value)}
+                          className="w-4 h-4 text-yellow-600"
+                        />
+                        <label htmlFor={option.id} className="flex-1 cursor-pointer">
+                          <div className="font-medium">{option.name}</div>
+                          <div className="text-sm text-gray-600 dark:text-gray-400">{option.time}</div>
+                          <div className="text-xs text-gray-500">{option.description}</div>
+                        </label>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-medium">
+                          {(subtotal > 50 && option.id === "standard") ? 'FREE' : `$${option.price.toFixed(2)}`}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex gap-4">
+                  <Button
+                    variant="outline"
+                    onClick={() => setCurrentStep(1)}
+                    className="flex-1"
+                  >
+                    Back
+                  </Button>
+                  <Button
+                    onClick={() => handleStepComplete(2)}
+                    className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-black"
+                  >
+                    Continue to Payment
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Step 3: Payment */}
+          {currentStep === 3 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <CreditCard className="w-5 h-5 mr-2" />
+                  Payment Information
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* Payment Methods */}
+                <div className="space-y-3">
+                  <h3 className="text-lg font-semibold">Payment Method</h3>
+                  {paymentMethods.map(method => (
+                    <div key={method.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
+                      <div className="flex items-center gap-3">
+                        <input
+                          type="radio"
+                          id={method.id}
+                          name="payment"
+                          value={method.id}
+                          checked={selectedPayment === method.id}
+                          onChange={(e) => setSelectedPayment(e.target.value)}
+                          className="w-4 h-4 text-yellow-600"
+                        />
+                        <label htmlFor={method.id} className="flex-1 cursor-pointer">
+                          <div className="font-medium flex items-center">
+                            {typeof method.icon === 'string' ? (
+                              <span className="text-lg mr-2">{method.icon}</span>
+                            ) : (
+                              <method.icon className="w-5 h-5 mr-2" />
+                            )}
+                            {method.name}
+                          </div>
+                          <div className="text-sm text-gray-600 dark:text-gray-400">{method.description}</div>
+                        </label>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Credit Card Form */}
+                {selectedPayment === 'card' && (
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Card Number</label>
+                      <Input
+                        placeholder="1234 5678 9012 3456"
+                        value={paymentForm.cardNumber}
+                        onChange={(e) => setPaymentForm({...paymentForm, cardNumber: e.target.value})}
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Expiry Date</label>
+                        <Input
+                          placeholder="MM/YY"
+                          value={paymentForm.expiryDate}
+                          onChange={(e) => setPaymentForm({...paymentForm, expiryDate: e.target.value})}
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium mb-2">CVV</label>
+                        <Input
+                          placeholder="123"
+                          value={paymentForm.cvv}
+                          onChange={(e) => setPaymentForm({...paymentForm, cvv: e.target.value})}
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Name on Card</label>
+                      <Input
+                        placeholder="Full name as shown on card"
+                        value={paymentForm.nameOnCard}
+                        onChange={(e) => setPaymentForm({...paymentForm, nameOnCard: e.target.value})}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex gap-4">
+                  <Button
+                    variant="outline"
+                    onClick={() => setCurrentStep(2)}
+                    className="flex-1"
+                  >
+                    Back
+                  </Button>
+                  <Button
+                    onClick={() => handleStepComplete(3)}
+                    className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-black"
+                  >
+                    Review Order
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Step 4: Review */}
+          {currentStep === 4 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <Eye className="w-5 h-5 mr-2" />
+                  Review Your Order
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* Order Summary */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold">Order Items</h3>
+                  {mockCartItems.map(item => (
+                    <div key={item.id} className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                      <img src={item.image} alt={item.name} className="w-16 h-16 object-cover rounded" />
+                      <div className="flex-1">
+                        <h4 className="font-semibold">{item.name}</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">{item.brand}</p>
+                        <div className="flex gap-4 text-sm text-gray-600 dark:text-gray-400">
+                          {item.color && <span>Color: {item.color}</span>}
+                          {item.size && <span>Size: {item.size}</span>}
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-medium">${item.price.toFixed(2)} × {item.quantity}</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                          ${(item.price * item.quantity).toFixed(2)}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Shipping & Payment Info */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <h3 className="text-lg font-semibold mb-3">Shipping Address</h3>
+                    <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                      <p className="font-medium">{shippingForm.firstName} {shippingForm.lastName}</p>
+                      <p>{shippingForm.address}</p>
+                      {shippingForm.apartment && <p>{shippingForm.apartment}</p>}
+                      <p>{shippingForm.city}, {shippingForm.state} {shippingForm.zipCode}</p>
+                      <p>{shippingForm.phone}</p>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold mb-3">Payment Method</h3>
+                    <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                      <p className="font-medium">{paymentMethods.find(m => m.id === selectedPayment)?.name}</p>
+                      {selectedPayment === 'card' && (
+                        <p>**** **** **** {paymentForm.cardNumber.slice(-4)}</p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <Button
+                    variant="outline"
+                    onClick={() => setCurrentStep(3)}
+                    className="flex-1"
+                  >
+                    Back
+                  </Button>
+                  <Button
+                    onClick={handlePlaceOrder}
+                    disabled={isProcessing}
+                    className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-black"
+                  >
+                    {isProcessing ? (
+                      <>
+                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                        Processing...
+                      </>
+                    ) : (
+                      <>
+                        <CheckCircle className="w-4 h-4 mr-2" />
+                        Place Order
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
         </div>
-      )}
+
+        {/* Order Summary Sidebar */}
+        <div className="lg:col-span-1">
+          <div className="sticky top-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>Order Summary</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  <div className="flex justify-between">
+                    <span>Subtotal ({mockCartItems.length} items):</span>
+                    <span>${subtotal.toFixed(2)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Shipping:</span>
+                    <span>{shippingCost === 0 ? 'FREE' : `$${shippingCost.toFixed(2)}`}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Tax:</span>
+                    <span>${tax.toFixed(2)}</span>
+                  </div>
+                  <Separator />
+                  <div className="flex justify-between font-bold text-lg">
+                    <span>Total:</span>
+                    <span>${total.toFixed(2)}</span>
+                  </div>
+                </div>
+
+                {subtotal > 50 && selectedShipping === "standard" && (
+                  <div className="mt-4 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                    <p className="text-sm text-green-800 dark:text-green-300 flex items-center">
+                      <CheckCircle className="w-4 h-4 mr-1" />
+                      You qualify for free shipping!
+                    </p>
+                  </div>
+                )}
+
+                <div className="mt-6 space-y-2">
+                  <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
+                    <Truck className="w-4 h-4 mr-2" />
+                    Estimated delivery: 
+                    <span className="ml-1 font-medium">
+                      {selectedShippingOption?.time}
+                    </span>
+                  </div>
+                  <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
+                    <Calendar className="w-4 h-4 mr-2" />
+                    Order by 2 PM for same day processing
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

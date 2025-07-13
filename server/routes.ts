@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { registerEcommerceRoutes } from "./ecommerce-routes";
+import { registerCheckoutRoutes } from "./checkout-routes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Location API endpoint
@@ -160,6 +161,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Register e-commerce routes
   registerEcommerceRoutes(app);
+  
+  // Register checkout routes
+  registerCheckoutRoutes(app);
 
   const httpServer = createServer(app);
 
