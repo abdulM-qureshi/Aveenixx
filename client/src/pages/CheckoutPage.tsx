@@ -225,7 +225,7 @@ function CheckoutContent() {
         <div className="lg:col-span-2 space-y-6">
           {/* Step 1: Account */}
           {currentStep === 1 && (
-            <Card>
+            <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <User className="w-5 h-5 mr-2" />
@@ -330,7 +330,7 @@ function CheckoutContent() {
 
           {/* Step 2: Shipping */}
           {currentStep === 2 && (
-            <Card>
+            <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <MapPin className="w-5 h-5 mr-2" />
@@ -464,7 +464,7 @@ function CheckoutContent() {
 
           {/* Step 3: Payment */}
           {currentStep === 3 && (
-            <Card>
+            <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <CreditCard className="w-5 h-5 mr-2" />
@@ -564,7 +564,7 @@ function CheckoutContent() {
 
           {/* Step 4: Review */}
           {currentStep === 4 && (
-            <Card>
+            <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Eye className="w-5 h-5 mr-2" />
@@ -653,7 +653,7 @@ function CheckoutContent() {
         {/* Order Summary Sidebar */}
         <div className="lg:col-span-1">
           <div className="sticky top-4">
-            <Card>
+            <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
               <CardHeader>
                 <CardTitle>Order Summary</CardTitle>
               </CardHeader>

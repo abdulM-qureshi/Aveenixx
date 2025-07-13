@@ -205,7 +205,7 @@ function CartContent() {
         {/* Cart Items */}
         <div className="lg:col-span-2 space-y-4">
           {cart.map(item => (
-            <Card key={item.id} className="overflow-hidden">
+            <Card key={item.id} className="overflow-hidden bg-white dark:bg-gray-800 rounded-lg shadow-sm">
               <CardContent className="p-6">
                 <div className="flex items-start gap-4">
                   <Link href={`/product/${item.id}`} className="flex-shrink-0">
@@ -316,7 +316,7 @@ function CartContent() {
 
           {/* Saved for Later */}
           {savedItems.length > 0 && (
-            <Card>
+            <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Heart className="w-5 h-5 mr-2" />
@@ -351,7 +351,7 @@ function CartContent() {
         <div className="lg:col-span-1">
           <div className="sticky top-4 space-y-6">
             {/* Promo Code */}
-            <Card>
+            <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Tag className="w-5 h-5 mr-2" />
@@ -391,7 +391,7 @@ function CartContent() {
             </Card>
 
             {/* Shipping Calculator */}
-            <Card>
+            <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center justify-between">
                   <div className="flex items-center">
@@ -444,7 +444,7 @@ function CartContent() {
             </Card>
 
             {/* Order Summary */}
-            <Card>
+            <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
               <CardHeader>
                 <CardTitle>Order Summary</CardTitle>
               </CardHeader>

@@ -96,7 +96,7 @@ function OrderConfirmationContent({ orderId }: { orderId: string }) {
 
         {/* Order Overview */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-          <Card>
+          <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="w-5 h-5" />
@@ -127,7 +127,7 @@ function OrderConfirmationContent({ orderId }: { orderId: string }) {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Truck className="w-5 h-5" />
@@ -154,7 +154,7 @@ function OrderConfirmationContent({ orderId }: { orderId: string }) {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <CreditCard className="w-5 h-5" />
@@ -183,7 +183,7 @@ function OrderConfirmationContent({ orderId }: { orderId: string }) {
         </div>
 
         {/* Order Timeline */}
-        <Card className="mb-8">
+        <Card className="mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Clock className="w-5 h-5" />
@@ -229,7 +229,7 @@ function OrderConfirmationContent({ orderId }: { orderId: string }) {
         </Card>
 
         {/* Order Items */}
-        <Card className="mb-8">
+        <Card className="mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <ShoppingBag className="w-5 h-5" />
@@ -262,7 +262,7 @@ function OrderConfirmationContent({ orderId }: { orderId: string }) {
         </Card>
 
         {/* Shipping Address */}
-        <Card className="mb-8">
+        <Card className="mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <MapPin className="w-5 h-5" />
@@ -282,7 +282,7 @@ function OrderConfirmationContent({ orderId }: { orderId: string }) {
         </Card>
 
         {/* Order Summary */}
-        <Card className="mb-8">
+        <Card className="mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
           <CardHeader>
             <CardTitle>Order Summary</CardTitle>
           </CardHeader>
@@ -338,7 +338,7 @@ function OrderConfirmationContent({ orderId }: { orderId: string }) {
         </div>
 
         {/* Next Steps */}
-        <Card className="mt-8">
+        <Card className="mt-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <AlertCircle className="w-5 h-5" />
