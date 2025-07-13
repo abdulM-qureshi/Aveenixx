@@ -12,6 +12,7 @@ interface PaymentDetails {
   created: number;
   customerEmail?: string;
   orderId?: string;
+  paymentMethod?: string;
 }
 
 export default function Success() {
@@ -24,20 +25,24 @@ export default function Success() {
     const paymentIntentId = urlParams.get('payment_intent');
     const paymentIntentClientSecret = urlParams.get('payment_intent_client_secret');
     const redirectStatus = urlParams.get('redirect_status');
+    const paymentMethod = urlParams.get('payment') || 'stripe';
+    const amount = urlParams.get('amount') || '29.99';
 
     if (paymentIntentId && redirectStatus === 'succeeded') {
       // Fetch payment details from backend
       fetchPaymentDetails(paymentIntentId);
     } else {
       // Simulate payment details for demo
+      const baseAmount = parseFloat(amount) * 100; // Convert to cents
       setPaymentDetails({
-        paymentIntentId: 'pi_demo_123456789',
-        amount: 2999, // $29.99
+        paymentIntentId: paymentMethod === 'paypal' ? `paypal_${Date.now()}` : 'pi_demo_123456789',
+        amount: baseAmount,
         currency: 'usd',
         status: 'succeeded',
         created: Date.now(),
         customerEmail: 'customer@example.com',
-        orderId: 'ORDER-2025-001'
+        orderId: `ORDER-${Date.now()}`,
+        paymentMethod: paymentMethod
       });
       setIsLoading(false);
     }
@@ -115,7 +120,7 @@ export default function Success() {
             Payment Successful!
           </h1>
           <p className="text-gray-600 dark:text-gray-400">
-            Thank you for your purchase. Your payment has been processed successfully.
+            Thank you for your purchase. Your {paymentDetails?.paymentMethod === 'paypal' ? 'PayPal' : 'Stripe'} payment has been processed successfully.
           </p>
         </div>
 

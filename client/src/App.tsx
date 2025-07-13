@@ -15,6 +15,7 @@ import CheckoutPage from "@/pages/CheckoutPage";
 import CheckoutSuccessPage from "@/pages/CheckoutSuccessPage";
 import Success from "@/pages/Success";
 import StripeCheckout from "@/pages/StripeCheckout";
+import PayPalCheckout from "@/pages/PayPalCheckout";
 import OrderConfirmationPage from "@/pages/OrderConfirmationPage";
 import ThankYouPage from "@/pages/ThankYouPage";
 import SearchPage from "@/pages/SearchPage";
@@ -77,6 +78,7 @@ function Router() {
       <Route path="/checkout" component={CheckoutPage} />
       <Route path="/checkout/success" component={CheckoutSuccessPage} />
       <Route path="/stripe-checkout" component={StripeCheckout} />
+      <Route path="/paypal-checkout" component={PayPalCheckout} />
       <Route path="/success" component={Success} />
       <Route path="/order/confirmation/:orderId" component={OrderConfirmationPage} />
       <Route path="/thank-you" component={ThankYouPage} />

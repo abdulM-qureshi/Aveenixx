@@ -178,6 +178,18 @@ export default function StripeCheckout() {
                     <strong>Secure Payment:</strong> Your payment information is encrypted and processed securely by Stripe.
                   </p>
                 </div>
+
+                <div className="text-center">
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Or pay with{' '}
+                    <button
+                      onClick={() => navigate('/paypal-checkout')}
+                      className="text-blue-600 dark:text-blue-400 hover:underline"
+                    >
+                      PayPal
+                    </button>
+                  </p>
+                </div>
               </CardContent>
             </Card>
           </div>
