@@ -1,4 +1,4 @@
-import { useParams, useLocation } from "wouter";
+import { useParams, useLocation, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { ChevronDown, Grid, List, Filter, SortAsc, Search, Star, Heart, ShoppingCart, Eye, TrendingUp, Clock, CheckCircle, XCircle, Home, ChevronRight, Loader2 } from "lucide-react";
@@ -10,7 +10,6 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { Link } from "wouter";
 import { Slider } from "@/components/ui/slider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
@@ -674,141 +673,164 @@ export default function CategoriesPage() {
   };
 
   const ProductCard = ({ product }: { product: Product }) => (
-    <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
-      <CardContent className="p-0">
-        <div className="relative overflow-hidden">
-          <img
-            src={product.image}
-            alt={product.name}
-            className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
-          />
-          
-          {/* Badges */}
-          <div className="absolute top-2 left-2 space-y-1">
-            {product.badge && (
-              <Badge className={`text-xs font-medium ${
-                product.badge === "Best Seller" ? "bg-yellow-500 text-black" :
-                product.badge === "Sale" ? "bg-red-500 text-white" :
-                product.badge === "New" ? "bg-green-500 text-white" :
-                "bg-blue-500 text-white"
-              }`}>
-                {product.badge}
-              </Badge>
-            )}
-            {product.discount && (
-              <Badge className="bg-red-500 text-white text-xs">
-                -{product.discount}%
-              </Badge>
-            )}
-          </div>
-
-          {/* Stock Status */}
-          <div className="absolute top-2 right-2">
-            {product.inStock ? (
-              <Badge variant="secondary" className="bg-green-100 text-green-800 text-xs">
-                <CheckCircle className="w-3 h-3 mr-1" />
-                In Stock ({product.stockCount})
-              </Badge>
-            ) : (
-              <Badge variant="secondary" className="bg-red-100 text-red-800 text-xs">
-                <XCircle className="w-3 h-3 mr-1" />
-                Out of Stock
-              </Badge>
-            )}
-          </div>
-
-          {/* Quick Actions */}
-          <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <div className="flex flex-col space-y-1">
-              <Button size="sm" variant="secondary" className="w-8 h-8 p-0">
-                <Heart className="w-4 h-4" />
-              </Button>
-              <Button 
-                size="sm" 
-                variant="secondary" 
-                className={`w-8 h-8 p-0 ${comparisonProducts.find(p => p.id === product.id) ? 'bg-blue-500 text-white' : ''}`}
-                onClick={() => toggleComparison(product)}
-              >
-                <TrendingUp className="w-4 h-4" />
-              </Button>
-              <Button size="sm" variant="secondary" className="w-8 h-8 p-0">
-                <Eye className="w-4 h-4" />
-              </Button>
-            </div>
-          </div>
-        </div>
-        
-        <div className="p-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-gray-500 font-medium">{product.brand}</span>
-            <div className="flex items-center space-x-1">
-              {product.isPopular && (
-                <TrendingUp className="w-3 h-3 text-orange-500" />
+    <Link href={`/product/${product.id}`}>
+      <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden cursor-pointer">
+        <CardContent className="p-0">
+          <div className="relative overflow-hidden">
+            <img
+              src={product.image}
+              alt={product.name}
+              className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            
+            {/* Badges */}
+            <div className="absolute top-2 left-2 space-y-1">
+              {product.badge && (
+                <Badge className={`text-xs font-medium ${
+                  product.badge === "Best Seller" ? "bg-yellow-500 text-black" :
+                  product.badge === "Sale" ? "bg-red-500 text-white" :
+                  product.badge === "New" ? "bg-green-500 text-white" :
+                  "bg-blue-500 text-white"
+                }`}>
+                  {product.badge}
+                </Badge>
               )}
-              {product.isNew && (
-                <Clock className="w-3 h-3 text-green-500" />
+              {product.discount && (
+                <Badge className="bg-red-500 text-white text-xs">
+                  -{product.discount}%
+                </Badge>
               )}
             </div>
+
+            {/* Stock Status */}
+            <div className="absolute top-2 right-2">
+              {product.inStock ? (
+                <Badge variant="secondary" className="bg-green-100 text-green-800 text-xs">
+                  <CheckCircle className="w-3 h-3 mr-1" />
+                  In Stock ({product.stockCount})
+                </Badge>
+              ) : (
+                <Badge variant="secondary" className="bg-red-100 text-red-800 text-xs">
+                  <XCircle className="w-3 h-3 mr-1" />
+                  Out of Stock
+                </Badge>
+              )}
+            </div>
+
+            {/* Quick Actions */}
+            <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div className="flex flex-col space-y-1">
+                <Button 
+                  size="sm" 
+                  variant="secondary" 
+                  className="w-8 h-8 p-0"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    // Handle wishlist
+                  }}
+                >
+                  <Heart className="w-4 h-4" />
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="secondary" 
+                  className={`w-8 h-8 p-0 ${comparisonProducts.find(p => p.id === product.id) ? 'bg-blue-500 text-white' : ''}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    toggleComparison(product);
+                  }}
+                >
+                  <TrendingUp className="w-4 h-4" />
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="secondary" 
+                  className="w-8 h-8 p-0"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    // Handle quick view
+                  }}
+                >
+                  <Eye className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
           </div>
           
-          <Link href={`/product/${product.id}`} className="block hover:text-yellow-600 transition-colors">
-            <h3 className="font-semibold text-gray-900 dark:text-white mb-2 line-clamp-2 text-sm">
+          <div className="p-4">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs text-gray-500 font-medium">{product.brand}</span>
+              <div className="flex items-center space-x-1">
+                {product.isPopular && (
+                  <TrendingUp className="w-3 h-3 text-orange-500" />
+                )}
+                {product.isNew && (
+                  <Clock className="w-3 h-3 text-green-500" />
+                )}
+              </div>
+            </div>
+            
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-2 line-clamp-2 text-sm hover:text-yellow-600 transition-colors">
               {product.name}
             </h3>
-          </Link>
-          
-          {/* Rating */}
-          <div className="flex items-center mb-2">
-            <div className="flex items-center mr-2">
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className={`w-3 h-3 ${
-                    i < Math.floor(product.rating) 
-                      ? "text-yellow-400 fill-current" 
-                      : "text-gray-300"
-                  }`}
-                />
-              ))}
-            </div>
-            <span className="text-xs text-gray-500">
-              {product.rating} ({product.reviews})
-            </span>
-          </div>
-          
-          {/* Price */}
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center space-x-2">
-              <span className="text-lg font-bold text-gray-900 dark:text-white">
-                ${product.price.toFixed(2)}
+            
+            {/* Rating */}
+            <div className="flex items-center mb-2">
+              <div className="flex items-center mr-2">
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className={`w-3 h-3 ${
+                      i < Math.floor(product.rating) 
+                        ? "text-yellow-400 fill-current" 
+                        : "text-gray-300"
+                    }`}
+                  />
+                ))}
+              </div>
+              <span className="text-xs text-gray-500">
+                {product.rating} ({product.reviews})
               </span>
-              {product.originalPrice && (
-                <span className="text-sm text-gray-500 line-through">
-                  ${product.originalPrice.toFixed(2)}
-                </span>
-              )}
             </div>
+            
+            {/* Price */}
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center space-x-2">
+                <span className="text-lg font-bold text-gray-900 dark:text-white">
+                  ${product.price.toFixed(2)}
+                </span>
+                {product.originalPrice && (
+                  <span className="text-sm text-gray-500 line-through">
+                    ${product.originalPrice.toFixed(2)}
+                  </span>
+                )}
+              </div>
+            </div>
+            
+            {/* Description */}
+            {product.description && (
+              <p className="text-xs text-gray-600 dark:text-gray-400 mb-3 line-clamp-2">
+                {product.description}
+              </p>
+            )}
+            
+            {/* Add to Cart Button */}
+            <Button 
+              size="sm" 
+              className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-medium"
+              disabled={!product.inStock}
+              onClick={(e) => {
+                e.preventDefault();
+                // Handle add to cart
+              }}
+            >
+              <ShoppingCart className="w-4 h-4 mr-2" />
+              {product.inStock ? "Add to Cart" : "Out of Stock"}
+            </Button>
           </div>
-          
-          {/* Description */}
-          {product.description && (
-            <p className="text-xs text-gray-600 dark:text-gray-400 mb-3 line-clamp-2">
-              {product.description}
-            </p>
-          )}
-          
-          {/* Add to Cart Button */}
-          <Button 
-            size="sm" 
-            className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-medium"
-            disabled={!product.inStock}
-          >
-            <ShoppingCart className="w-4 h-4 mr-2" />
-            {product.inStock ? "Add to Cart" : "Out of Stock"}
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+    </Link>
   );
 
   return (
