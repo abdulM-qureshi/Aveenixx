@@ -8,7 +8,8 @@ import {
   BarChart3,
   Users,
   FileText,
-  Upload
+  Upload,
+  Grid3X3
 } from "lucide-react";
 
 const sidebarItems = [
@@ -26,6 +27,11 @@ const sidebarItems = [
     label: "Upload Product",
     href: "/vendor/upload",
     icon: Upload
+  },
+  {
+    label: "Product Gallery",
+    href: "/vendor/products/listing",
+    icon: Grid3X3
   },
   {
     label: "Orders",

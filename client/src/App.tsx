@@ -62,6 +62,7 @@ import JarvisDashboard from "@/pages/jarvis/JarvisDashboard";
 // Vendor Pages
 import VendorDashboard from "@/pages/VendorDashboard";
 import RegisterVendor from "@/pages/RegisterVendor";
+import VendorProductListing from "@/pages/vendor/ProductListing";
 
 // Module Pages - Placeholder imports for future implementation
 // import WorkshopDashboard from "@/modules/workshop/pages/index";
@@ -125,6 +126,7 @@ function Router() {
       
       {/* Vendor Routes */}
       <Route path="/vendor/register" component={RegisterVendor} />
+      <Route path="/vendor/products/listing" component={VendorProductListing} />
       <Route path="/vendor" component={VendorDashboard} />
       
       {/* Admin Module */}
