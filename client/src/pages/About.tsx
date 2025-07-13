@@ -173,17 +173,16 @@ export default function About() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-16">
         {/* About Tab */}
         {activeTab === 'about' && (
-          <div className="space-y-8">
-            {/* Mission Overview */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
+                <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
                   Our Platform
                 </h2>
-                <p className="text-gray-600 dark:text-gray-400 mb-4">
+                <p className="text-gray-600 dark:text-gray-400 mb-3">
                   At Aveenix, we believe that every business deserves access to powerful, integrated tools that can scale with their growth. Our mission is to democratize enterprise-level technology by providing a unified platform that combines e-commerce, business management, and AI-powered automation.
                 </p>
                 <p className="text-gray-600 dark:text-gray-400">
@@ -199,18 +198,17 @@ export default function About() {
               </div>
             </div>
 
-            {/* Stats Section */}
-            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-6">
-              <h3 className="text-2xl font-bold text-center text-gray-900 dark:text-white mb-6">
+            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-5">
+              <h3 className="text-2xl font-bold text-center text-gray-900 dark:text-white mb-5">
                 Our Impact
               </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
                 {stats.map((stat, index) => (
                   <div key={index} className="text-center group">
-                    <div className={`w-16 h-16 bg-gradient-to-br from-${stat.color}-500 to-${stat.color}-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg`}>
+                    <div className={`w-16 h-16 bg-gradient-to-br from-${stat.color}-500 to-${stat.color}-600 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform shadow-lg`}>
                       <stat.icon className="w-8 h-8 text-white" />
                     </div>
-                    <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">{stat.number}</div>
+                    <div className="text-3xl font-bold text-gray-900 dark:text-white mb-1">{stat.number}</div>
                     <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">{stat.label}</div>
                   </div>
                 ))}
@@ -221,14 +219,12 @@ export default function About() {
 
         {/* Mission Tab */}
         {activeTab === 'mission' && (
-          <div className="space-y-6">
-            <div className="text-center mb-6">
-              <div className="flex items-center justify-center mb-4">
-                <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full">
-                  <Target className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-                </div>
+          <div className="space-y-5">
+            <div className="text-center mb-5">
+              <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full w-fit mx-auto mb-3">
+                <Target className="w-8 h-8 text-blue-600 dark:text-blue-400" />
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
                 Our Mission
               </h2>
               <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -236,12 +232,12 @@ export default function About() {
               </p>
             </div>
 
-            <div className="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-sm p-8">
+            <div className="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
               <div className="prose prose-lg max-w-none text-gray-600 dark:text-gray-400">
-                <p className="text-lg mb-6">
+                <p className="text-lg mb-4">
                   At Aveenix, we believe that every business deserves access to powerful, integrated tools that can scale with their growth. Our mission is to democratize enterprise-level technology by providing a unified platform that combines e-commerce, business management, and AI-powered automation.
                 </p>
-                <p className="text-lg mb-6">
+                <p className="text-lg mb-4">
                   We're building the future of digital commerce, where businesses can focus on what they do best while our platform handles the complexity of modern online operations.
                 </p>
                 <p className="text-lg">
@@ -254,14 +250,12 @@ export default function About() {
 
         {/* Team Tab */}
         {activeTab === 'team' && (
-          <div className="space-y-6">
-            <div className="text-center mb-6">
-              <div className="flex items-center justify-center mb-4">
-                <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full">
-                  <Users className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-                </div>
+          <div className="space-y-5">
+            <div className="text-center mb-5">
+              <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full w-fit mx-auto mb-3">
+                <Users className="w-8 h-8 text-blue-600 dark:text-blue-400" />
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
                 Our Leadership Team
               </h2>
               <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -269,25 +263,25 @@ export default function About() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {team.map((member, index) => (
                 <Card key={index} className="hover:shadow-xl transition-all duration-300 group">
-                  <CardContent className="p-6 text-center">
+                  <CardContent className="p-5 text-center">
                     <img
                       src={member.image}
                       alt={member.name}
-                      className="w-24 h-24 rounded-full mx-auto mb-4 object-cover group-hover:scale-105 transition-transform"
+                      className="w-24 h-24 rounded-full mx-auto mb-3 object-cover group-hover:scale-105 transition-transform"
                     />
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">
                       {member.name}
                     </h3>
-                    <p className="text-blue-600 font-medium mb-3">
+                    <p className="text-blue-600 font-medium mb-2">
                       {member.role}
                     </p>
-                    <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                    <p className="text-gray-600 dark:text-gray-400 text-sm mb-3">
                       {member.description}
                     </p>
-                    <div className="flex justify-center gap-3">
+                    <div className="flex justify-center gap-2">
                       <Button size="sm" variant="outline">
                         <Mail className="w-4 h-4 mr-1" />
                         Email
@@ -306,14 +300,12 @@ export default function About() {
 
         {/* Values Tab */}
         {activeTab === 'values' && (
-          <div className="space-y-6">
-            <div className="text-center mb-6">
-              <div className="flex items-center justify-center mb-4">
-                <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full">
-                  <Heart className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-                </div>
+          <div className="space-y-5">
+            <div className="text-center mb-5">
+              <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full w-fit mx-auto mb-3">
+                <Heart className="w-8 h-8 text-blue-600 dark:text-blue-400" />
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
                 Our Values
               </h2>
               <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -321,16 +313,16 @@ export default function About() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {values.map((value, index) => (
                 <Card key={index} className="hover:shadow-xl transition-all duration-300 group">
-                  <CardContent className="p-6">
-                    <div className="flex items-start space-x-4">
+                  <CardContent className="p-5">
+                    <div className="flex items-start space-x-3">
                       <div className={`w-16 h-16 bg-gradient-to-br from-${value.color}-500 to-${value.color}-600 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform shadow-lg`}>
                         <value.icon className="w-8 h-8 text-white" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">
                           {value.title}
                         </h3>
                         <p className="text-gray-600 dark:text-gray-400">
@@ -347,14 +339,12 @@ export default function About() {
 
         {/* Story Tab */}
         {activeTab === 'story' && (
-          <div className="space-y-6">
-            <div className="text-center mb-6">
-              <div className="flex items-center justify-center mb-4">
-                <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full">
-                  <Calendar className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-                </div>
+          <div className="space-y-5">
+            <div className="text-center mb-5">
+              <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full w-fit mx-auto mb-3">
+                <Calendar className="w-8 h-8 text-blue-600 dark:text-blue-400" />
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
                 Our Story
               </h2>
               <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -362,12 +352,12 @@ export default function About() {
               </p>
             </div>
 
-            <div className="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-sm p-8">
+            <div className="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
               <div className="prose prose-lg max-w-none text-gray-600 dark:text-gray-400">
-                <p className="text-lg mb-6">
+                <p className="text-lg mb-4">
                   Founded in 2024, Aveenix emerged from a simple observation: businesses were struggling with fragmented tools and complex integrations that hindered their growth. Our founders, experienced in both e-commerce and enterprise software, recognized the need for a unified platform that could serve businesses of all sizes.
                 </p>
-                <p className="text-lg mb-6">
+                <p className="text-lg mb-4">
                   What started as a vision to simplify digital commerce has evolved into a comprehensive ecosystem that includes e-commerce capabilities, business management tools, AI-powered automation, and industry-specific solutions. Today, Aveenix serves thousands of businesses across multiple industries and continents.
                 </p>
                 <p className="text-lg">
@@ -376,19 +366,18 @@ export default function About() {
               </div>
             </div>
 
-            {/* Timeline */}
             <div className="max-w-4xl mx-auto">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-5 text-center">
                 Our Journey
               </h3>
-              <div className="space-y-6">
+              <div className="space-y-4">
                 {milestones.map((milestone, index) => (
-                  <div key={index} className="flex items-start space-x-4">
+                  <div key={index} className="flex items-start space-x-3">
                     <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold">
                       {milestone.year}
                     </div>
                     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4 flex-1">
-                      <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                      <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
                         {milestone.title}
                       </h4>
                       <p className="text-gray-600 dark:text-gray-400">
