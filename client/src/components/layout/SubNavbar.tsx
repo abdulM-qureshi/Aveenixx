@@ -1,5 +1,5 @@
 import { useTheme } from "../providers/ThemeProvider";
-import { Smartphone, Laptop, Gamepad2, Headphones, Camera, Tablet, Watch, Home, ShirtIcon as Shirt, Gift, Moon, Sun } from "lucide-react";
+import { Smartphone, Laptop, Gamepad2, Headphones, Camera, Tablet, Watch, Home, ShirtIcon as Shirt, Gift, Moon, Sun, ShoppingBag } from "lucide-react";
 import DesktopColorPicker from "../ui/DesktopColorPicker";
 
 export default function SubNavbar() {
@@ -47,6 +47,10 @@ export default function SubNavbar() {
         <a href="#" className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-2 py-1.5 transform hover:scale-105">
           <Shirt className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Fashion</span>
+        </a>
+        <a href="/shop" className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-2 py-1.5 transform hover:scale-105">
+          <ShoppingBag className="w-4 h-4 mr-1.5" /> 
+          <span className="text-sm">Shop</span>
         </a>
         <a href="#" className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-2 py-1.5 transform hover:scale-105">
           <Gift className="w-4 h-4 mr-1.5" /> 

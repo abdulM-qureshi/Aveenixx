@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Store, MapPin, Package, ShoppingBag, User, ChevronDown } from "lucide-react";
+import { Store, MapPin, Package, User, ChevronDown } from "lucide-react";
 import { useAuth } from '../providers/AuthProvider';
 import { useLocalization } from '../providers/LocalizationProvider';
 import WeatherWidget from '../ui/WeatherWidget';
@@ -150,11 +150,7 @@ export default function HeaderUtility() {
             <Package className="w-3 h-3 mr-1" />
             <span className="hidden sm:inline text-xs">Track Order</span>
           </a>
-          <span className="text-gray-400 hidden sm:inline text-xs">|</span>
-          <a href="/shop" className="flex items-center hover-color-text transition-colors px-2 hidden sm:flex">
-            <ShoppingBag className="w-3 h-3 mr-1" />
-            <span className="text-xs">Shop</span>
-          </a>
+
           <span className="text-gray-400 hidden sm:inline text-xs">|</span>
           <button 
             onClick={() => isLoggedIn ? {} : setIsLoginOpen(true)}
