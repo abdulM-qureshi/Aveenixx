@@ -1,5 +1,5 @@
 import { bestSellerProducts, featuredProducts, hotProducts, flashSaleProducts } from "@/lib/products";
-import { TrendingUp, ShoppingCart, Eye, Star, Award, Sparkles } from "lucide-react";
+import { TrendingUp, ShoppingCart, Eye, Star, Award, Sparkles, Flame } from "lucide-react";
 
 export default function SidebarCategories() {
 
