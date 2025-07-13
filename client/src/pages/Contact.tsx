@@ -7,13 +7,22 @@ import {
   MessageSquare, 
   Headphones,
   Send,
-  Globe
+  Globe,
+  CheckCircle,
+  ArrowRight,
+  Users,
+  Award,
+  Zap,
+  Shield,
+  Search,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { contactMethods, offices, businessHours } from '@/lib/customerSupport';
+import { contactMethods, offices, businessHours, faqItems } from '@/lib/customerSupport';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -25,6 +34,16 @@ export default function Contact() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [activeTab, setActiveTab] = useState('contact');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [expandedFAQ, setExpandedFAQ] = useState<number | null>(null);
+  const [hoveredOffice, setHoveredOffice] = useState<string | null>(null);
+
+  // Filter FAQs based on search
+  const filteredFAQs = faqItems.filter(faq =>
+    faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    faq.answer.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -56,236 +75,435 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Hero Section */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      {/* Enhanced Hero Section */}
+      <div className="relative bg-gradient-to-br from-blue-600 via-purple-600 to-blue-800 overflow-hidden">
+        <div className="absolute inset-0 bg-black opacity-10"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20"></div>
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Contact Us
+            <div className="flex items-center justify-center mb-6">
+              <div className="p-3 bg-white/20 rounded-full backdrop-blur-sm">
+                <MessageSquare className="w-8 h-8 text-white" />
+              </div>
+            </div>
+            
+            <h1 className="text-5xl font-bold text-white mb-6">
+              We're Here to Help
             </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Reach out to our support team for any assistance. We're here to help you succeed with the Aveenix platform.
+            <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
+              Get instant support from our expert team. We're available 24/7 to assist you with any questions or concerns.
             </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                onClick={() => setActiveTab('contact')}
+                className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-3 text-lg font-medium"
+              >
+                <MessageSquare className="w-5 h-5 mr-2" />
+                Start Live Chat
+              </Button>
+              <Button 
+                variant="outline"
+                onClick={() => setActiveTab('form')}
+                className="border-white text-white hover:bg-white/10 px-8 py-3 text-lg font-medium"
+              >
+                <Send className="w-5 h-5 mr-2" />
+                Send Message
+              </Button>
+            </div>
+          </div>
+        </div>
+        
+        {/* Decorative Elements */}
+        <div className="absolute top-0 left-0 w-32 h-32 bg-white/5 rounded-full -translate-x-16 -translate-y-16"></div>
+        <div className="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full translate-x-24 translate-y-24"></div>
+      </div>
+
+      {/* Navigation Tabs */}
+      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex space-x-8">
+            {[
+              { id: 'contact', label: 'Contact Methods', icon: Phone },
+              { id: 'form', label: 'Send Message', icon: Send },
+              { id: 'offices', label: 'Our Offices', icon: MapPin },
+              { id: 'faq', label: 'FAQ', icon: MessageSquare }
+            ].map((tab) => {
+              const IconComponent = tab.icon;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex items-center space-x-2 py-4 px-2 border-b-2 text-sm font-medium transition-colors ${
+                    activeTab === tab.id
+                      ? 'border-blue-500 text-blue-600 dark:text-blue-400'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300'
+                  }`}
+                >
+                  <IconComponent className="w-4 h-4" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Contact Methods */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">
-            Get in Touch
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {contactMethods.map((method, index) => {
-              const IconComponent = method.icon;
-              return (
-                <Card key={index} className="text-center hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-4">
-                      <div className="text-blue-600">
-                        <IconComponent className="w-6 h-6" />
-                      </div>
-                    </div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                    {method.title}
-                  </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
-                    {method.description}
-                  </p>
-                  <p className="text-sm font-medium text-blue-600 mb-1">
-                    {method.contact}
-                  </p>
-                  <p className="text-xs text-gray-500 dark:text-gray-500">
-                    {method.response}
-                  </p>
-                </CardContent>
-              </Card>
-            );
-            })}
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Contact Methods Tab */}
+        {activeTab === 'contact' && (
+          <div className="space-y-12">
+            {/* Contact Methods Grid */}
+            <div>
+              <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">
+                Choose Your Preferred Contact Method
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {contactMethods.map((method, index) => {
+                  const IconComponent = method.icon;
+                  return (
+                    <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer border-2 hover:border-blue-500">
+                      <CardContent className="p-6 text-center">
+                        <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                          <IconComponent className="w-8 h-8 text-white" />
+                        </div>
+                        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                          {method.title}
+                        </h3>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                          {method.description}
+                        </p>
+                        <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-3 mb-4">
+                          <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
+                            {method.contact}
+                          </p>
+                        </div>
+                        <div className="flex items-center justify-center">
+                          <Clock className="w-4 h-4 text-gray-400 mr-2" />
+                          <span className="text-xs text-gray-500">
+                            {method.response}
+                          </span>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Quick Stats */}
+            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl p-8">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mx-auto mb-3">
+                    <Users className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">50K+</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Happy Customers</div>
+                </div>
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mx-auto mb-3">
+                    <Zap className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">2 min</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Avg Response Time</div>
+                </div>
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mx-auto mb-3">
+                    <Award className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">99%</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Satisfaction Rate</div>
+                </div>
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center mx-auto mb-3">
+                    <Shield className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">24/7</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Support Available</div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center">
-                <Send className="w-5 h-5 mr-2" />
-                Send us a Message
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="name">Full Name</Label>
-                    <Input
-                      id="name"
-                      name="name"
-                      type="text"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="email">Email Address</Label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <Label htmlFor="category">Category</Label>
-                  <select
-                    id="category"
-                    name="category"
-                    value={formData.category}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
-                  >
-                    <option value="general">General Inquiry</option>
-                    <option value="technical">Technical Support</option>
-                    <option value="billing">Billing & Payments</option>
-                    <option value="partnership">Partnership</option>
-                    <option value="feedback">Feedback & Suggestions</option>
-                  </select>
-                </div>
-
-                <div>
-                  <Label htmlFor="subject">Subject</Label>
-                  <Input
-                    id="subject"
-                    name="subject"
-                    type="text"
-                    value={formData.subject}
-                    onChange={handleInputChange}
-                    required
-                  />
-                </div>
-
-                <div>
-                  <Label htmlFor="message">Message</Label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    rows={6}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
-                    placeholder="Please describe your inquiry in detail..."
-                    required
-                  />
-                </div>
-
-                <Button 
-                  type="submit" 
-                  className="w-full"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? 'Sending...' : 'Send Message'}
-                  <Send className="w-4 h-4 ml-2" />
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
-
-          {/* Office Locations */}
-          <div>
-            <Card className="mb-6">
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <MapPin className="w-5 h-5 mr-2" />
-                  Our Offices
+        {/* Contact Form Tab */}
+        {activeTab === 'form' && (
+          <div className="max-w-4xl mx-auto">
+            <Card className="shadow-xl border-2">
+              <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20">
+                <CardTitle className="flex items-center text-2xl">
+                  <Send className="w-6 h-6 mr-3" />
+                  Send us a Message
                 </CardTitle>
+                <p className="text-gray-600 dark:text-gray-400 mt-2">
+                  Fill out the form below and we'll get back to you within 24 hours
+                </p>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-6">
-                  {offices.map((office, index) => (
-                    <div key={index} className="border-b border-gray-200 dark:border-gray-700 last:border-b-0 pb-6 last:pb-0">
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                        {office.city}
-                      </h3>
-                      <div className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                        <div className="flex items-start">
-                          <MapPin className="w-4 h-4 mr-2 mt-0.5 flex-shrink-0" />
-                          <span className="whitespace-pre-line">{office.address}</span>
-                        </div>
-                        <div className="flex items-center">
-                          <Phone className="w-4 h-4 mr-2 flex-shrink-0" />
-                          <span>{office.phone}</span>
-                        </div>
-                        <div className="flex items-center">
-                          <Mail className="w-4 h-4 mr-2 flex-shrink-0" />
-                          <span>{office.email}</span>
-                        </div>
-                      </div>
+              <CardContent className="p-8">
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <Label htmlFor="name" className="text-base font-medium">Full Name</Label>
+                      <Input
+                        id="name"
+                        name="name"
+                        type="text"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        required
+                        className="mt-2 h-12"
+                        placeholder="Enter your full name"
+                      />
                     </div>
-                  ))}
-                </div>
+                    <div>
+                      <Label htmlFor="email" className="text-base font-medium">Email Address</Label>
+                      <Input
+                        id="email"
+                        name="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        required
+                        className="mt-2 h-12"
+                        placeholder="Enter your email address"
+                      />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="category" className="text-base font-medium">Category</Label>
+                    <select
+                      id="category"
+                      name="category"
+                      value={formData.category}
+                      onChange={handleInputChange}
+                      className="mt-2 block w-full h-12 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    >
+                      <option value="general">General Inquiry</option>
+                      <option value="support">Technical Support</option>
+                      <option value="billing">Billing Question</option>
+                      <option value="partnership">Partnership</option>
+                      <option value="feedback">Feedback</option>
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="subject" className="text-base font-medium">Subject</Label>
+                    <Input
+                      id="subject"
+                      name="subject"
+                      type="text"
+                      value={formData.subject}
+                      onChange={handleInputChange}
+                      required
+                      className="mt-2 h-12"
+                      placeholder="Brief description of your inquiry"
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="message" className="text-base font-medium">Message</Label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={8}
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      required
+                      className="mt-2 block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none"
+                      placeholder="Please describe your inquiry in detail..."
+                    />
+                  </div>
+                  
+                  <Button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full h-12 text-lg font-medium bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-3"></div>
+                        Sending Message...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-5 h-5 mr-3" />
+                        Send Message
+                      </>
+                    )}
+                  </Button>
+                </form>
               </CardContent>
             </Card>
+          </div>
+        )}
+
+        {/* Offices Tab */}
+        {activeTab === 'offices' && (
+          <div className="space-y-8">
+            <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">
+              Our Global Office Locations
+            </h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {offices.map((office, index) => (
+                <Card 
+                  key={index} 
+                  className={`group hover:shadow-xl transition-all duration-300 cursor-pointer border-2 ${
+                    hoveredOffice === office.city ? 'border-blue-500 scale-105' : 'hover:border-blue-300'
+                  }`}
+                  onMouseEnter={() => setHoveredOffice(office.city)}
+                  onMouseLeave={() => setHoveredOffice(null)}
+                >
+                  <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20">
+                    <CardTitle className="flex items-center text-xl">
+                      <MapPin className="w-6 h-6 mr-3 text-blue-600" />
+                      {office.city}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-6 space-y-4">
+                    <div className="flex items-start">
+                      <MapPin className="w-5 h-5 mr-3 mt-0.5 text-gray-400 flex-shrink-0" />
+                      <div>
+                        <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Address</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 whitespace-pre-line">{office.address}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center">
+                      <Phone className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
+                      <div>
+                        <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Phone</p>
+                        <p className="text-sm text-blue-600 dark:text-blue-400">{office.phone}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center">
+                      <Mail className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
+                      <div>
+                        <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Email</p>
+                        <p className="text-sm text-blue-600 dark:text-blue-400">{office.email}</p>
+                      </div>
+                    </div>
+                    <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+                      <Button className="w-full" variant="outline">
+                        <MapPin className="w-4 h-4 mr-2" />
+                        View on Map
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
 
             {/* Business Hours */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <Clock className="w-5 h-5 mr-2" />
+            <Card className="max-w-2xl mx-auto">
+              <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20">
+                <CardTitle className="flex items-center text-2xl">
+                  <Clock className="w-6 h-6 mr-3" />
                   Business Hours
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-3 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Monday - Friday</span>
-                    <span className="font-medium text-gray-900 dark:text-white">{businessHours.weekdays}</span>
+              <CardContent className="p-6">
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
+                    <span className="text-gray-600 dark:text-gray-400 font-medium">Monday - Friday</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">{businessHours.weekdays}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Saturday</span>
-                    <span className="font-medium text-gray-900 dark:text-white">{businessHours.saturday}</span>
+                  <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
+                    <span className="text-gray-600 dark:text-gray-400 font-medium">Saturday</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">{businessHours.saturday}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Sunday</span>
-                    <span className="font-medium text-gray-900 dark:text-white">{businessHours.sunday}</span>
+                  <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
+                    <span className="text-gray-600 dark:text-gray-400 font-medium">Sunday</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">{businessHours.sunday}</span>
                   </div>
-                  <div className="border-t border-gray-200 dark:border-gray-700 pt-3 mt-4">
-                    <div className="flex items-center text-blue-600">
-                      <Globe className="w-4 h-4 mr-2" />
-                      <span className="text-sm font-medium">{businessHours.onlineSupport}</span>
+                  <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 mt-6">
+                    <div className="flex items-center text-blue-600 dark:text-blue-400">
+                      <Globe className="w-5 h-5 mr-3" />
+                      <span className="font-medium">{businessHours.onlineSupport}</span>
                     </div>
                   </div>
                 </div>
               </CardContent>
             </Card>
           </div>
-        </div>
+        )}
 
-        {/* FAQ Section */}
-        <div className="mt-16 pt-16 border-t border-gray-200 dark:border-gray-700">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-gray-600 dark:text-gray-400">
-              Can't find what you're looking for? Check our detailed FAQ page for more information.
-            </p>
+        {/* FAQ Tab */}
+        {activeTab === 'faq' && (
+          <div className="space-y-8">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                Frequently Asked Questions
+              </h2>
+              <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                Find answers to common questions about our services, policies, and support.
+              </p>
+            </div>
+
+            {/* FAQ Search */}
+            <div className="max-w-2xl mx-auto mb-8">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <Input
+                  type="text"
+                  placeholder="Search FAQ..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-10 h-12 text-lg"
+                />
+              </div>
+            </div>
+
+            {/* FAQ Items */}
+            <div className="max-w-4xl mx-auto space-y-4">
+              {filteredFAQs.map((faq, index) => (
+                <Card key={index} className="border-2 hover:border-blue-300 transition-colors">
+                  <CardContent className="p-0">
+                    <button
+                      onClick={() => setExpandedFAQ(expandedFAQ === index ? null : index)}
+                      className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                    >
+                      <span className="text-lg font-medium text-gray-900 dark:text-white pr-4">
+                        {faq.question}
+                      </span>
+                      {expandedFAQ === index ? (
+                        <ChevronUp className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                      ) : (
+                        <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                      )}
+                    </button>
+                    {expandedFAQ === index && (
+                      <div className="px-6 pb-6 border-t border-gray-200 dark:border-gray-700">
+                        <p className="text-gray-600 dark:text-gray-400 mt-4 leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {filteredFAQs.length === 0 && (
+              <div className="text-center py-12">
+                <p className="text-gray-500 dark:text-gray-400">No FAQs found matching your search.</p>
+              </div>
+            )}
           </div>
-          <div className="text-center">
-            <a
-              href="/faq"
-              className="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-            >
-              Visit FAQ Page
-              <Send className="w-4 h-4 ml-2" />
-            </a>
-          </div>
+        )}
+
+        {/* Live Chat Widget */}
+        <div className="fixed bottom-6 right-6 z-50">
+          <Button 
+            className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg px-6 py-3 rounded-full"
+            onClick={() => setActiveTab('contact')}
+          >
+            <MessageSquare className="w-5 h-5 mr-2" />
+            Live Chat
+          </Button>
         </div>
       </div>
     </div>
