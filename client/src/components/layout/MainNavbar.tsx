@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { ShoppingCart, Scale, Search, Bell, User, Clock, TrendingUp, X, Mic, ScanLine, Zap, Trash2 } from "lucide-react";
+import { ShoppingCart, Scale, Search, User, Clock, TrendingUp, X, Mic, ScanLine, Zap, Trash2 } from "lucide-react";
 import { Link } from "wouter";
 import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
@@ -10,7 +10,7 @@ export default function MainNavbar() {
   const [cartTotal] = useState("0.00");
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
-  const [notificationCount] = useState(3); // Example notification count
+
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
@@ -322,19 +322,7 @@ export default function MainNavbar() {
               <i className="far fa-heart mr-2 text-sm"></i>
               <span>Wishlist</span>
             </a>
-            <button 
-              onClick={() => {}}
-              className="relative transition-colors flex items-center hover-color-text text-sm font-medium"
-            >
-              <Bell className="w-4 h-4 mr-2" />
-              <span className="hidden md:block">Notifications</span>
-              {/* Notification badge */}
-              {notificationCount > 0 && (
-                <span className="absolute -top-2 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
-                  {notificationCount}
-                </span>
-              )}
-            </button>
+
             <button 
               onClick={() => isLoggedIn ? {} : setIsLoginOpen(true)}
               className="transition-colors flex items-center hover-color-text text-sm font-medium"
