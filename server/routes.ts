@@ -159,11 +159,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Register e-commerce routes
-  registerEcommerceRoutes(app);
-  
-  // Register checkout routes
+  // Register checkout routes first (includes public order endpoint)
   registerCheckoutRoutes(app);
+  
+  // Register e-commerce routes (includes authenticated order endpoint)
+  registerEcommerceRoutes(app);
 
   const httpServer = createServer(app);
 
