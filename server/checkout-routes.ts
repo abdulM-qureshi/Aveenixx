@@ -44,6 +44,53 @@ const promoCodeSchema = z.object({
 });
 
 export function registerCheckoutRoutes(app: Express) {
+  // Create order
+  app.post("/api/orders", async (req, res) => {
+    try {
+      const orderData = req.body;
+      
+      // Generate order number
+      const orderNumber = `AVX-${new Date().getFullYear()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
+      
+      // Calculate totals from the provided pricing data
+      const { pricing } = orderData;
+      
+      // Create order object
+      const order = {
+        id: orderNumber,
+        orderNumber,
+        status: 'confirmed',
+        paymentStatus: 'paid',
+        items: orderData.items,
+        shippingAddress: orderData.shippingAddress,
+        shippingMethod: orderData.shippingMethod,
+        paymentMethod: orderData.paymentMethod,
+        subtotal: pricing.subtotal,
+        shippingCost: pricing.shippingCost,
+        tax: pricing.tax,
+        total: pricing.total,
+        createdAt: new Date().toISOString(),
+        estimatedDelivery: getEstimatedDelivery(orderData.shippingMethod),
+        guestInfo: orderData.guest || null
+      };
+      
+      // In a real app, this would save to database
+      // For now, we'll just return the order data
+      
+      res.json({
+        success: true,
+        orderId: orderNumber,
+        order
+      });
+    } catch (error) {
+      console.error('Order creation error:', error);
+      res.status(400).json({ 
+        success: false, 
+        message: "Failed to create order" 
+      });
+    }
+  });
+
   // Apply promo code
   app.post("/api/checkout/promo-code", async (req, res) => {
     try {

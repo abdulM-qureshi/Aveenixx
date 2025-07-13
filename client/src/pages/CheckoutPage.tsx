@@ -23,6 +23,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 
 // Mock data for demonstration
@@ -104,18 +106,51 @@ function CheckoutContent() {
     }
   };
 
-  const handlePlaceOrder = async () => {
-    setIsProcessing(true);
-    
-    // Simulate API call
-    setTimeout(() => {
+  const placeOrderMutation = useMutation({
+    mutationFn: async (orderData: any) => {
+      return await apiRequest("POST", "/api/orders", orderData);
+    },
+    onSuccess: (data) => {
       setIsProcessing(false);
       toast({
         title: "Order placed successfully!",
         description: "You will receive a confirmation email shortly.",
       });
-      navigate("/order-confirmation");
-    }, 2000);
+      // Redirect to order confirmation page with order ID
+      navigate(`/order/confirmation/${data.orderId}`);
+    },
+    onError: (error) => {
+      setIsProcessing(false);
+      toast({
+        title: "Order failed",
+        description: "There was an error processing your order. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handlePlaceOrder = async () => {
+    setIsProcessing(true);
+    
+    // Prepare order data
+    const orderData = {
+      items: mockCartItems,
+      shippingAddress: shippingForm,
+      paymentMethod: {
+        type: selectedPayment,
+        ...paymentForm
+      },
+      shippingMethod: selectedShipping,
+      pricing: {
+        subtotal,
+        shippingCost,
+        tax,
+        total
+      },
+      ...(isGuest ? { guest: guestForm } : {})
+    };
+
+    placeOrderMutation.mutate(orderData);
   };
 
   const steps = [

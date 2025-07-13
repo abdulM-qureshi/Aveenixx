@@ -26,7 +26,7 @@ function Router() {
       <Route path="/cart" component={CartPage} />
       <Route path="/checkout" component={CheckoutPage} />
       <Route path="/checkout/success" component={CheckoutSuccessPage} />
-      <Route path="/order-confirmation" component={OrderConfirmationPage} />
+      <Route path="/order/confirmation/:orderId" component={OrderConfirmationPage} />
       <Route path="/thank-you" component={ThankYouPage} />
       <Route path="/search" component={SearchPage} />
       <Route path="/categories/:category" component={CategoriesPage} />
