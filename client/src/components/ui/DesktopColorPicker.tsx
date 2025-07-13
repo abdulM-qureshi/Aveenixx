@@ -49,10 +49,9 @@ export default function DesktopColorPicker() {
   useEffect(() => {
     if (isOpen && buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
-      // Position dropdown at bottom of yellow navigation bar
-      const totalNavHeight = 180; // Account for utility bar + main nav bar + padding
+      // Position dropdown directly below the Color button
       setDropdownPosition({
-        top: totalNavHeight, // Fixed position at bottom of the yellow navigation bar
+        top: rect.bottom + 8, // 8px below the button
         left: rect.right - 256 // Align to the right of the button (256px = w-64)
       });
     }
