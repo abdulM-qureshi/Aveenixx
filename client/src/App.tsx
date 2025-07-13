@@ -15,6 +15,7 @@ import OrderConfirmationPage from "@/pages/OrderConfirmationPage";
 import ThankYouPage from "@/pages/ThankYouPage";
 import SearchPage from "@/pages/SearchPage";
 import CategoriesPage from "@/pages/CategoriesPage";
+import CategoryPage from "@/pages/CategoryPage";
 import ShopPage from "@/pages/ShopPage";
 import NotFound from "@/pages/not-found";
 
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/thank-you" component={ThankYouPage} />
       <Route path="/search" component={SearchPage} />
       <Route path="/categories/:category" component={CategoriesPage} />
+      <Route path="/category/:category" component={CategoryPage} />
       <Route path="/shop" component={ShopPage} />
       <Route component={NotFound} />
     </Switch>
