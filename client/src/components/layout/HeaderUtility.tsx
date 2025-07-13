@@ -151,7 +151,7 @@ export default function HeaderUtility() {
             <span className="hidden sm:inline text-xs">Track Order</span>
           </a>
           <span className="text-gray-400 hidden sm:inline text-xs">|</span>
-          <a href="#" className="flex items-center hover-color-text transition-colors px-2 hidden sm:flex">
+          <a href="/shop" className="flex items-center hover-color-text transition-colors px-2 hidden sm:flex">
             <ShoppingBag className="w-3 h-3 mr-1" />
             <span className="text-xs">Shop</span>
           </a>
