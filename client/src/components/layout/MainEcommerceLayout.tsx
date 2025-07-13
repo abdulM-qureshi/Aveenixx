@@ -27,15 +27,15 @@ export default function MainEcommerceLayout({ children }: { children: React.Reac
       ) : (
         <>
           <HeaderUtility />
-          <div className="sticky top-0 z-40 bg-white dark:bg-gray-900">
+          <div className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
             <MainNavbar />
             <SubNavbar />
           </div>
         </>
       )}
       
-      <div className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
-        {/* Main Content Area */}
+      {/* Main Content Area with consistent background */}
+      <div className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
         <div className={`mx-auto px-3 md:px-4 py-3 md:py-6 max-w-full md:max-w-[1500px] ${isActualMobile ? 'pt-[86px] pb-20' : ''}`}>
           {children}
         </div>

@@ -7,12 +7,12 @@ export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
-  getProduct(id: number): Promise<Product | undefined>;
+  getProduct(id: string): Promise<Product | undefined>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<number, User>;
-  private products: Map<number, Product>;
+  private products: Map<string, Product>;
   currentId: number;
 
   constructor() {
@@ -34,40 +34,45 @@ export class MemStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = this.currentId++;
-    const user: User = { ...insertUser, id };
+    const user: User = { 
+      ...insertUser, 
+      id,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    };
     this.users.set(id, user);
     return user;
   }
 
-  async getProduct(id: number): Promise<Product | undefined> {
+  async getProduct(id: string): Promise<Product | undefined> {
     return this.products.get(id);
   }
 
   private initializeProducts(): void {
     const mockProducts: Product[] = [
       {
-        id: 1,
+        id: "1",
         name: "Sony WH-1000XM4 Wireless Headphones",
         description: "Industry-leading noise canceling with Dual Noise Sensor technology",
-        price: 349.99,
+        price: "349.99",
         imageUrl: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&h=500&fit=crop",
         category: "Electronics",
         brand: "Sony",
-        rating: 4.5,
+        rating: "4.5",
         reviewCount: 1234,
         isNew: false,
         isBestseller: true,
         isOnSale: false
       },
       {
-        id: 2,
+        id: "2",
         name: "Apple MacBook Air M2",
         description: "Supercharged by M2 chip with 8-core CPU and 8-core GPU",
-        price: 1199.99,
+        price: "1199.99",
         imageUrl: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&h=500&fit=crop",
         category: "Computers",
         brand: "Apple",
-        rating: 4.8,
+        rating: "4.8",
         reviewCount: 2156,
         isNew: true,
         isBestseller: false,
