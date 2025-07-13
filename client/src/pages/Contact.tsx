@@ -171,7 +171,7 @@ export default function Contact() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
         {/* Contact Methods Tab */}
         {activeTab === 'contact' && (
           <div className="space-y-10">
@@ -454,14 +454,14 @@ export default function Contact() {
 
         {/* FAQ Tab */}
         {activeTab === 'faq' && (
-          <div className="space-y-8">
-            <div className="text-center mb-8">
-              <div className="flex items-center justify-center mb-6">
-                <div className="p-4 bg-blue-100 dark:bg-blue-900/30 rounded-full">
-                  <HelpCircle className="w-10 h-10 text-blue-600 dark:text-blue-400" />
+          <div className="space-y-6">
+            <div className="text-center mb-6">
+              <div className="flex items-center justify-center mb-4">
+                <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full">
+                  <HelpCircle className="w-8 h-8 text-blue-600 dark:text-blue-400" />
                 </div>
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
                 Frequently Asked Questions
               </h2>
               <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -470,7 +470,7 @@ export default function Contact() {
             </div>
 
             {/* FAQ Search */}
-            <div className="max-w-2xl mx-auto mb-6">
+            <div className="max-w-2xl mx-auto mb-5">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <Input
@@ -478,13 +478,13 @@ export default function Contact() {
                   placeholder="Search frequently asked questions..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 h-12 text-lg"
+                  className="pl-10 h-11"
                 />
               </div>
             </div>
 
             {/* FAQ Categories */}
-            <div className="max-w-5xl mx-auto mb-8">
+            <div className="max-w-5xl mx-auto mb-6">
               <div className="flex flex-wrap gap-2 justify-center">
                 {faqCategories.map((category) => (
                   <Button
@@ -500,13 +500,13 @@ export default function Contact() {
             </div>
 
             {/* FAQ Items */}
-            <div className="max-w-4xl mx-auto space-y-4">
+            <div className="max-w-4xl mx-auto space-y-3">
               {filteredFAQs.map((faq) => (
-                <Card key={faq.id} className="border-2 hover:border-blue-300 transition-colors">
+                <Card key={faq.id} className="hover:border-blue-300 transition-colors">
                   <CardContent className="p-0">
                     <button
                       onClick={() => setExpandedFAQ(expandedFAQ === faq.id ? null : faq.id)}
-                      className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                      className="w-full p-5 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                     >
                       <span className="text-lg font-medium text-gray-900 dark:text-white pr-4">
                         {faq.question}
@@ -518,12 +518,12 @@ export default function Contact() {
                       )}
                     </button>
                     {expandedFAQ === faq.id && (
-                      <div className="px-6 pb-6 border-t border-gray-200 dark:border-gray-700">
-                        <p className="text-gray-600 dark:text-gray-400 mt-4">
+                      <div className="px-5 pb-5 border-t border-gray-200 dark:border-gray-700">
+                        <p className="text-gray-600 dark:text-gray-400 mt-3">
                           {faq.answer}
                         </p>
                         {faq.helpful && (
-                          <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-600">
+                          <div className="mt-3 pt-3 border-t border-gray-100 dark:border-gray-600">
                             <p className="text-sm text-gray-500 dark:text-gray-400">
                               {faq.helpful} people found this helpful
                             </p>
@@ -537,21 +537,21 @@ export default function Contact() {
             </div>
 
             {filteredFAQs.length === 0 && (
-              <div className="text-center py-8">
+              <div className="text-center py-6">
                 <p className="text-gray-500 dark:text-gray-400">No FAQs found matching your search.</p>
               </div>
             )}
 
             {/* Contact Support CTA */}
-            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-8 text-center max-w-2xl mx-auto">
-              <MessageSquare className="w-12 h-12 mx-auto text-blue-600 dark:text-blue-400 mb-4" />
+            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-6 text-center max-w-2xl mx-auto">
+              <MessageSquare className="w-10 h-10 mx-auto text-blue-600 dark:text-blue-400 mb-3" />
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                 Still have questions?
               </h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-6">
+              <p className="text-gray-600 dark:text-gray-400 mb-5">
                 Our support team is here to help. Contact us for personalized assistance with your specific needs.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Button 
                   onClick={() => setActiveTab('contact')}
                   className="bg-blue-600 hover:bg-blue-700 text-white"
