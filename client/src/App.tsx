@@ -24,6 +24,14 @@ import ShopPage from "@/pages/ShopPage";
 import UniversalDashboard from "@/pages/UniversalDashboard";
 import NotFound from "@/pages/NotFound";
 
+// Authentication Pages
+import Login from "@/pages/Login";
+import Register from "@/pages/Register";
+
+// User Account Pages
+import Addresses from "@/pages/Addresses";
+import Wishlist from "@/pages/Wishlist";
+
 // Module Pages
 import AdminDashboard from "@/modules/admin/pages/index";
 import JarvisDashboard from "@/modules/jarvis/pages/index";
@@ -57,6 +65,14 @@ function Router() {
       <Route path="/categories/:category" component={CategoriesPage} />
       <Route path="/category/:category" component={CategoryPage} />
       <Route path="/shop" component={ShopPage} />
+      
+      {/* Authentication Routes */}
+      <Route path="/login" component={Login} />
+      <Route path="/register" component={Register} />
+      
+      {/* User Account Routes */}
+      <Route path="/addresses" component={Addresses} />
+      <Route path="/wishlist" component={Wishlist} />
       
       {/* Admin Module */}
       <Route path="/admin">
