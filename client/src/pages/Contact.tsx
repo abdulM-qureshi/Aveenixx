@@ -82,12 +82,12 @@ export default function Contact() {
       subtitle="Contact"
     >
       
-      {/* Enhanced Hero Section */}
+      {/* Hero Section */}
       <div className="relative bg-gradient-to-br from-blue-600 via-purple-600 to-blue-800 overflow-hidden">
-        <div className="absolute inset-0 bg-black opacity-10"></div>
+        <div className="absolute inset-0 bg-black/10"></div>
         <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20"></div>
         
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="text-center">
             <div className="flex items-center justify-center mb-6">
               <div className="p-4 bg-white/20 rounded-full backdrop-blur-sm border border-white/30">
@@ -95,10 +95,10 @@ export default function Contact() {
               </div>
             </div>
             
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
               We're Here to Help
             </h1>
-            <p className="text-lg md:text-xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-lg md:text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
               Get instant support from our expert team. We're available 24/7 to assist you with any questions or concerns.
             </p>
             
@@ -122,7 +122,7 @@ export default function Contact() {
           </div>
         </div>
         
-        {/* Enhanced Decorative Elements */}
+        {/* Decorative Elements */}
         <div className="absolute top-0 left-0 w-32 h-32 bg-white/5 rounded-full -translate-x-16 -translate-y-16 animate-pulse"></div>
         <div className="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full translate-x-24 translate-y-24 animate-pulse"></div>
         <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/5 rounded-full animate-bounce opacity-50"></div>
@@ -160,13 +160,13 @@ export default function Contact() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-32">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24">
         {/* Contact Methods Tab */}
         {activeTab === 'contact' && (
-          <div className="space-y-12">
+          <div className="space-y-10">
             {/* Contact Methods Grid */}
             <div>
-              <div className="text-center mb-12">
+              <div className="text-center mb-10">
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
                   Choose Your Preferred Contact Method
                 </h2>
@@ -186,7 +186,7 @@ export default function Contact() {
                         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                           {method.title}
                         </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
                           {method.description}
                         </p>
                         <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-3 mb-4 border border-blue-100 dark:border-blue-800">
@@ -207,7 +207,7 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Quick Stats */}
+            {/* Stats Section */}
             <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl p-8 border border-blue-100 dark:border-blue-800">
               <div className="text-center mb-8">
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
@@ -218,34 +218,20 @@ export default function Contact() {
                 </p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div className="text-center group">
-                  <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
-                    <Users className="w-8 h-8 text-white" />
+                {[
+                  { icon: Users, value: "50K+", label: "Happy Customers", color: "blue" },
+                  { icon: Zap, value: "2 min", label: "Avg Response Time", color: "green" },
+                  { icon: Award, value: "99%", label: "Satisfaction Rate", color: "purple" },
+                  { icon: Shield, value: "24/7", label: "Support Available", color: "orange" }
+                ].map((stat, index) => (
+                  <div key={index} className="text-center group">
+                    <div className={`w-16 h-16 bg-gradient-to-br from-${stat.color}-500 to-${stat.color}-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg`}>
+                      <stat.icon className="w-8 h-8 text-white" />
+                    </div>
+                    <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">{stat.value}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">{stat.label}</div>
                   </div>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">50K+</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">Happy Customers</div>
-                </div>
-                <div className="text-center group">
-                  <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
-                    <Zap className="w-8 h-8 text-white" />
-                  </div>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">2 min</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">Avg Response Time</div>
-                </div>
-                <div className="text-center group">
-                  <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
-                    <Award className="w-8 h-8 text-white" />
-                  </div>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">99%</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">Satisfaction Rate</div>
-                </div>
-                <div className="text-center group">
-                  <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
-                    <Shield className="w-8 h-8 text-white" />
-                  </div>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">24/7</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">Support Available</div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
@@ -266,7 +252,7 @@ export default function Contact() {
                   Fill out the form below and we'll get back to you within 24 hours
                 </p>
               </CardHeader>
-              <CardContent className="p-8">
+              <CardContent className="p-6">
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
@@ -458,7 +444,7 @@ export default function Contact() {
         {/* FAQ Tab */}
         {activeTab === 'faq' && (
           <div className="space-y-8">
-            <div className="text-center mb-12">
+            <div className="text-center mb-8">
               <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
                 Frequently Asked Questions
               </h2>
@@ -468,7 +454,7 @@ export default function Contact() {
             </div>
 
             {/* FAQ Search */}
-            <div className="max-w-2xl mx-auto mb-8">
+            <div className="max-w-2xl mx-auto mb-6">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <Input
@@ -501,7 +487,7 @@ export default function Contact() {
                     </button>
                     {expandedFAQ === index && (
                       <div className="px-6 pb-6 border-t border-gray-200 dark:border-gray-700">
-                        <p className="text-gray-600 dark:text-gray-400 mt-4 leading-relaxed">
+                        <p className="text-gray-600 dark:text-gray-400 mt-4">
                           {faq.answer}
                         </p>
                       </div>
@@ -512,7 +498,7 @@ export default function Contact() {
             </div>
 
             {filteredFAQs.length === 0 && (
-              <div className="text-center py-12">
+              <div className="text-center py-8">
                 <p className="text-gray-500 dark:text-gray-400">No FAQs found matching your search.</p>
               </div>
             )}
