@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { registerEcommerceRoutes } from "./ecommerce-routes";
 import { registerCheckoutRoutes } from "./checkout-routes";
+import { createPaymentIntent, retrievePaymentIntent, confirmPaymentIntent, createRefund, listPaymentIntents } from "./stripe";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Location API endpoint
@@ -156,6 +157,75 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error fetching product:', error);
       res.status(500).json({ error: 'Failed to fetch product' });
+    }
+  });
+
+  // Stripe Payment Routes
+  app.post('/api/create-payment-intent', async (req, res) => {
+    try {
+      const { amount, currency = 'usd', customerEmail, orderId, metadata } = req.body;
+      
+      if (!amount || amount <= 0) {
+        return res.status(400).json({ error: 'Valid amount is required' });
+      }
+
+      const result = await createPaymentIntent({
+        amount: Math.round(amount * 100), // Convert to cents
+        currency,
+        customerEmail,
+        orderId,
+        metadata
+      });
+
+      res.json(result);
+    } catch (error) {
+      console.error('Error creating payment intent:', error);
+      res.status(500).json({ error: 'Failed to create payment intent' });
+    }
+  });
+
+  app.get('/api/payment-intent/:id', async (req, res) => {
+    try {
+      const { id } = req.params;
+      const paymentIntent = await retrievePaymentIntent(id);
+      res.json(paymentIntent);
+    } catch (error) {
+      console.error('Error retrieving payment intent:', error);
+      res.status(500).json({ error: 'Failed to retrieve payment intent' });
+    }
+  });
+
+  app.post('/api/confirm-payment/:id', async (req, res) => {
+    try {
+      const { id } = req.params;
+      const result = await confirmPaymentIntent(id);
+      res.json(result);
+    } catch (error) {
+      console.error('Error confirming payment:', error);
+      res.status(500).json({ error: 'Failed to confirm payment' });
+    }
+  });
+
+  app.post('/api/refund-payment/:id', async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { amount } = req.body;
+      const result = await createRefund(id, amount);
+      res.json(result);
+    } catch (error) {
+      console.error('Error creating refund:', error);
+      res.status(500).json({ error: 'Failed to create refund' });
+    }
+  });
+
+  app.get('/api/payment-intents', async (req, res) => {
+    try {
+      const { limit = 10 } = req.query;
+      const paymentIntents = await listPaymentIntents(Number(limit));
+      res.json(paymentIntents);
+    } catch (error) {
+      console.error('Error listing payment intents:', error);
+      res.status(500).json({ error: 'Failed to list payment intents' });
     }
   });
 

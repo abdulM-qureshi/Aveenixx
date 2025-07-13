@@ -13,6 +13,8 @@ import ProductDetailPage from "@/pages/ProductDetailPage";
 import CartPage from "@/pages/CartPage";
 import CheckoutPage from "@/pages/CheckoutPage";
 import CheckoutSuccessPage from "@/pages/CheckoutSuccessPage";
+import Success from "@/pages/Success";
+import StripeCheckout from "@/pages/StripeCheckout";
 import OrderConfirmationPage from "@/pages/OrderConfirmationPage";
 import ThankYouPage from "@/pages/ThankYouPage";
 import SearchPage from "@/pages/SearchPage";
@@ -74,6 +76,8 @@ function Router() {
       <Route path="/cart" component={CartPage} />
       <Route path="/checkout" component={CheckoutPage} />
       <Route path="/checkout/success" component={CheckoutSuccessPage} />
+      <Route path="/stripe-checkout" component={StripeCheckout} />
+      <Route path="/success" component={Success} />
       <Route path="/order/confirmation/:orderId" component={OrderConfirmationPage} />
       <Route path="/thank-you" component={ThankYouPage} />
       <Route path="/search" component={SearchPage} />
