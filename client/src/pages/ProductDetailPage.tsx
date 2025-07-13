@@ -212,8 +212,8 @@ export default function ProductDetailPage() {
     // Simulate adding to cart first
     await new Promise(resolve => setTimeout(resolve, 1000));
     setIsBuyingNow(false);
-    // Add item to cart and immediately redirect to checkout
-    setLocation("/checkout");
+    // Add item to cart and redirect to cart page for review
+    setLocation("/cart");
   };
 
   const handleQuantityChange = (change: number) => {
