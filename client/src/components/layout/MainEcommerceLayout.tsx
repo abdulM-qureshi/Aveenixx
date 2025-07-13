@@ -36,7 +36,7 @@ export default function MainEcommerceLayout({ children }: { children: React.Reac
       
       <div className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
         {/* Main Content Area */}
-        <div className={`mx-auto px-3 md:px-4 py-3 md:py-6 max-w-full md:max-w-7xl ${isActualMobile ? 'pt-[86px] pb-20' : ''}`}>
+        <div className={`mx-auto px-3 md:px-4 py-3 md:py-6 max-w-full md:max-w-[1500px] ${isActualMobile ? 'pt-[86px] pb-20' : ''}`}>
           {children}
         </div>
       </div>
