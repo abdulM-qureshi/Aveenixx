@@ -6,6 +6,7 @@ import VendorOverview from "@/pages/vendor/Overview";
 import VendorProducts from "@/pages/vendor/Products";
 import VendorOrders from "@/pages/vendor/Orders";
 import VendorSettings from "@/pages/vendor/Settings";
+import VendorProductUpload from "@/pages/vendor/VendorProductUpload";
 
 export default function VendorDashboard() {
   return (
@@ -15,6 +16,7 @@ export default function VendorDashboard() {
         <Switch>
           <Route path="/vendor" component={VendorOverview} />
           <Route path="/vendor/products" component={VendorProducts} />
+          <Route path="/vendor/upload" component={VendorProductUpload} />
           <Route path="/vendor/orders" component={VendorOrders} />
           <Route path="/vendor/settings" component={VendorSettings} />
           <Route path="/vendor/analytics">

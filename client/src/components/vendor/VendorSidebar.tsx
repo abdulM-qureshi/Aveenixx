@@ -7,7 +7,8 @@ import {
   Settings,
   BarChart3,
   Users,
-  FileText
+  FileText,
+  Upload
 } from "lucide-react";
 
 const sidebarItems = [
@@ -20,6 +21,11 @@ const sidebarItems = [
     label: "Products",
     href: "/vendor/products",
     icon: Package
+  },
+  {
+    label: "Upload Product",
+    href: "/vendor/upload",
+    icon: Upload
   },
   {
     label: "Orders",
@@ -82,14 +88,14 @@ export default function VendorSidebar() {
             return (
               <li key={item.href}>
                 <Link href={item.href}>
-                  <a className={`flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  <div className={`flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                     isActive
                       ? "bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-l-4 border-blue-500"
                       : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
                   }`}>
                     <Icon className="w-5 h-5" />
                     <span>{item.label}</span>
-                  </a>
+                  </div>
                 </Link>
               </li>
             );
