@@ -44,6 +44,10 @@ import TermsOfService from "@/pages/TermsOfService";
 import ReturnsPolicy from "@/pages/ReturnsPolicy";
 import ShippingInfo from "@/pages/ShippingInfo";
 
+// Shopping & Discovery Pages
+import Brands from "@/pages/Brands";
+import Deals from "@/pages/Deals";
+
 // Module Pages
 import AdminDashboard from "@/modules/admin/pages/index";
 import JarvisDashboard from "@/modules/jarvis/pages/index";
@@ -97,6 +101,10 @@ function Router() {
       <Route path="/terms-of-service" component={TermsOfService} />
       <Route path="/returns" component={ReturnsPolicy} />
       <Route path="/shipping-info" component={ShippingInfo} />
+      
+      {/* Shopping & Discovery Routes */}
+      <Route path="/brands" component={Brands} />
+      <Route path="/deals" component={Deals} />
       
       {/* Admin Module */}
       <Route path="/admin">

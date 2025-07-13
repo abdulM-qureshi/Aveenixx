@@ -1,0 +1,1 @@
+<h1>Shop by Brand</h1><p>Browse products by your favorite brands.</p>

@@ -1,0 +1,1 @@
+<h1>Deals of the Day</h1><p>See today’s top offers and limited-time promotions.</p>
