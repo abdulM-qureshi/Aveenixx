@@ -35,6 +35,15 @@ import AccountDashboard from "@/pages/AccountDashboard";
 import OrderHistory from "@/pages/OrderHistory";
 import ProfileSettings from "@/pages/ProfileSettings";
 
+// Legal & Information Pages
+import About from "@/pages/About";
+import Contact from "@/pages/Contact";
+import FAQ from "@/pages/FAQ";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
+import ReturnsPolicy from "@/pages/ReturnsPolicy";
+import ShippingInfo from "@/pages/ShippingInfo";
+
 // Module Pages
 import AdminDashboard from "@/modules/admin/pages/index";
 import JarvisDashboard from "@/modules/jarvis/pages/index";
@@ -79,6 +88,15 @@ function Router() {
       <Route path="/settings" component={ProfileSettings} />
       <Route path="/addresses" component={Addresses} />
       <Route path="/wishlist" component={Wishlist} />
+      
+      {/* Legal & Information Routes */}
+      <Route path="/about" component={About} />
+      <Route path="/contact" component={Contact} />
+      <Route path="/faq" component={FAQ} />
+      <Route path="/privacy-policy" component={PrivacyPolicy} />
+      <Route path="/terms-of-service" component={TermsOfService} />
+      <Route path="/returns" component={ReturnsPolicy} />
+      <Route path="/shipping-info" component={ShippingInfo} />
       
       {/* Admin Module */}
       <Route path="/admin">

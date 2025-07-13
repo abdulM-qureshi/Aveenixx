@@ -1,0 +1,1 @@
+<h1>Terms of Service</h1><p>Read the terms and conditions for using Aveenix.</p>

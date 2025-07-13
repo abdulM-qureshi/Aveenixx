@@ -1,0 +1,1 @@
+<h1>Returns Policy</h1><p>Learn about our returns and refund process.</p>

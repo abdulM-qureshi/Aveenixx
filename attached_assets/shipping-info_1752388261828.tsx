@@ -1,0 +1,1 @@
+<h1>Shipping Info</h1><p>Shipping details, timelines, and more.</p>

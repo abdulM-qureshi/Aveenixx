@@ -1,0 +1,1 @@
+<h1>About Aveenix</h1><p>Learn more about our story, mission, and values.</p>
