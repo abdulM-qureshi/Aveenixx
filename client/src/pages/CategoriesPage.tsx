@@ -835,7 +835,7 @@ export default function CategoriesPage() {
 
   return (
     <MainEcommerceLayout>
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <div className="min-h-screen bg-white dark:bg-gray-800">
         {/* Breadcrumb Navigation */}
         <div className="bg-white dark:bg-gray-800 border-b">
           <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-3">
