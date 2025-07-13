@@ -1,3 +1,5 @@
+import { Link } from 'wouter';
+
 export default function EcommerceFooter() {
   return (
     <footer className="bg-gray-900 text-white py-8 mt-10">
@@ -15,7 +17,11 @@ export default function EcommerceFooter() {
           <ul>
             <li>My Account</li>
             <li>Returns/Exchange</li>
-            <li>Customer Support</li>
+            <li>
+              <Link href="/contact">
+                <a className="hover:text-gray-300 transition-colors">Contact</a>
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
