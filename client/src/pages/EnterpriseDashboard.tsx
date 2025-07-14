@@ -757,20 +757,24 @@ export default function EnterpriseDashboard() {
     const ColorOption = ({ option }: { option: { name: string; value: string; color: string } }) => (
       <button
         onClick={() => setColorTheme(option.value as any)}
-        className={`group relative p-4 rounded-xl border-2 transition-all hover:shadow-lg ${
+        className={`group relative p-3 rounded-lg border-2 transition-all hover:shadow-sm ${
           colorTheme === option.value
-            ? 'border-blue-500 shadow-md bg-blue-50 dark:bg-blue-900/20'
+            ? 'border-blue-500 shadow-sm'
             : 'border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500'
         }`}
         title={option.name}
       >
-        <div className={`w-10 h-10 rounded-full ${option.color} mx-auto mb-2 transition-transform group-hover:scale-110 shadow-sm`} />
-        <div className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
-          {option.name}
+        <div className="flex flex-col items-center space-y-2">
+          <div className={`w-8 h-8 rounded-full ${option.color} flex items-center justify-center shadow-sm`}>
+            <Palette className="w-4 h-4 text-white" />
+          </div>
+          <div className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
+            {option.name}
+          </div>
         </div>
         {colorTheme === option.value && (
-          <div className="absolute -top-2 -right-2 w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center shadow-lg">
-            <CheckCircle className="w-4 h-4 text-white" />
+          <div className="absolute -top-1 -right-1 w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center">
+            <CheckCircle className="w-3 h-3 text-white" />
           </div>
         )}
       </button>
