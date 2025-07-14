@@ -25,6 +25,7 @@ import ShopPage from "@/pages/ShopPage";
 
 // Platform Pages
 import UniversalDashboard from "@/pages/UniversalDashboard";
+import EnterpriseDashboard from "@/pages/EnterpriseDashboard";
 import NotFound from "@/pages/NotFound";
 
 // Authentication Pages
@@ -76,6 +77,7 @@ function Router() {
     <Switch>
       {/* Platform Dashboard */}
       <Route path="/dashboard" component={UniversalDashboard} />
+      <Route path="/enterprise-dashboard" component={EnterpriseDashboard} />
       
       {/* E-commerce Routes */}
       <Route path="/" component={EnhancedHome} />
