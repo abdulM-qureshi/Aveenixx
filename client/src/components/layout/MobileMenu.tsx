@@ -573,10 +573,13 @@ export default function MobileMenu() {
                             )}
                             <span className="flex-1 font-medium text-sm">Welcome, {user?.name}!</span>
                           </div>
-                          <a href="#" className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200">
+                          <button 
+                            onClick={() => setLocation('/account')}
+                            className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200 w-full text-left"
+                          >
                             <User className="w-4 h-4 mr-2 theme-color" />
                             <span className="flex-1 text-sm">My Account</span>
-                          </a>
+                          </button>
                           <button 
                             onClick={logout}
                             className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200 w-full text-left"

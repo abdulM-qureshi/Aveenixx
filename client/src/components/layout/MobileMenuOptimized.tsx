@@ -252,7 +252,7 @@ export default function MobileMenu() {
                             )}
                             <span className="flex-1 font-medium text-sm">Welcome, {user?.name}!</span>
                           </div>
-                          <button className={BUTTON_CLASSES}><User className="w-4 h-4 mr-2 theme-color" /><span className="flex-1 text-sm">My Account</span></button>
+                          <button onClick={() => setLocation('/account')} className={BUTTON_CLASSES}><User className="w-4 h-4 mr-2 theme-color" /><span className="flex-1 text-sm">My Account</span></button>
                           <button onClick={logout} className={BUTTON_CLASSES}><LogOut className="w-4 h-4 mr-2 theme-color" /><span className="flex-1 text-sm">Logout</span></button>
                         </>
                       )}
