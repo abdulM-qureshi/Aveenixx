@@ -3131,8 +3131,8 @@ export default function EnterpriseDashboard() {
             <div className="w-8 h-8 bg-gray-300 rounded-full flex-shrink-0" />
             {!sidebarCollapsed && (
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-gray-900 dark:text-white truncate">John Doe</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{userRole}</p>
+                <p className="text-sm font-medium text-gray-900 dark:text-white truncate">Michael Prasad</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">aveenixz@gmail.com</p>
               </div>
             )}
           </div>
