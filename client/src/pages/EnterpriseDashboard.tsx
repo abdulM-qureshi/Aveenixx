@@ -1129,7 +1129,178 @@ export default function EnterpriseDashboard() {
   const renderAutoblog = () => <div className="p-8 text-center text-gray-500">Automated blog content</div>;
   const renderSEO = () => <div className="p-8 text-center text-gray-500">SEO tools and analytics</div>;
   const renderContentLibrary = () => <div className="p-8 text-center text-gray-500">Content management library</div>;
-  const renderProfile = () => <div className="p-8 text-center text-gray-500">User profile settings</div>;
+  const renderProfile = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">My Profile</h2>
+        <Button variant="outline" className="flex items-center">
+          <Eye className="w-4 h-4 mr-1" />
+          Preview Public Profile
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Profile Picture & Basic Info */}
+        <Card className="lg:col-span-1">
+          <CardContent className="p-6">
+            <div className="text-center space-y-4">
+              <div className="relative inline-block">
+                <div className="w-24 h-24 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center">
+                  <User className="w-12 h-12 text-gray-400" />
+                </div>
+                <Button 
+                  size="sm" 
+                  className="absolute bottom-0 right-0 rounded-full w-8 h-8 p-0"
+                  style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+                >
+                  <Eye className="w-4 h-4" />
+                </Button>
+              </div>
+              
+              <div>
+                <h3 className="font-semibold text-gray-900 dark:text-white">John Doe</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Customer since Jan 2024</p>
+                <Badge className="mt-2" style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}>
+                  Premium Member
+                </Badge>
+              </div>
+              
+              <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                <p>📧 john.doe@example.com</p>
+                <p>📱 +1 (555) 123-4567</p>
+                <p>📍 New York, NY</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Profile Form */}
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle>Personal Information</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  First Name
+                </label>
+                <input 
+                  type="text" 
+                  value="John"
+                  className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg" 
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  Last Name
+                </label>
+                <input 
+                  type="text" 
+                  value="Doe"
+                  className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg" 
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  Email Address
+                </label>
+                <input 
+                  type="email" 
+                  value="john.doe@example.com"
+                  className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg" 
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  Phone Number
+                </label>
+                <input 
+                  type="tel" 
+                  value="+1 (555) 123-4567"
+                  className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg" 
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  Date of Birth
+                </label>
+                <input 
+                  type="date" 
+                  value="1990-01-15"
+                  className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg" 
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  Gender
+                </label>
+                <select className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg">
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Non-binary</option>
+                  <option>Prefer not to say</option>
+                </select>
+              </div>
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                Bio
+              </label>
+              <textarea 
+                rows={3}
+                placeholder="Tell us about yourself..."
+                className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg"
+              />
+            </div>
+            
+            <div className="flex space-x-2">
+              <Button style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
+                <CheckCircle className="w-4 h-4 mr-1" />
+                Save Changes
+              </Button>
+              <Button variant="outline">
+                Cancel
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Account Stats */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Account Statistics</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-gray-900 dark:text-white">23</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Total Orders</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-gray-900 dark:text-white">$2,847.99</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Total Spent</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-gray-900 dark:text-white">156</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Items Purchased</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-gray-900 dark:text-white">4.8</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Avg. Rating Given</div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
   const renderAddresses = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -1360,8 +1531,468 @@ export default function EnterpriseDashboard() {
     </div>
   );
   const renderPaymentMethods = () => <div className="p-8 text-center text-gray-500">Payment method management</div>;
-  const renderNotifications = () => <div className="p-8 text-center text-gray-500">Notification center</div>;
-  const renderSecurity = () => <div className="p-8 text-center text-gray-500">Security settings</div>;
+  const renderNotifications = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Notification Settings</h2>
+        <Button variant="outline" className="flex items-center">
+          <CheckCircle className="w-4 h-4 mr-1" />
+          Save All Changes
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Email Notifications */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <Bell className="w-5 h-5 mr-2" />
+              Email Notifications
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {[
+              { id: 'order-updates', label: 'Order Updates', desc: 'Shipping, delivery, and order status changes', enabled: true },
+              { id: 'promotions', label: 'Promotions & Deals', desc: 'Special offers and sales notifications', enabled: true },
+              { id: 'new-products', label: 'New Products', desc: 'Notifications about new arrivals', enabled: false },
+              { id: 'price-drops', label: 'Price Drops', desc: 'When items in your wishlist go on sale', enabled: true },
+              { id: 'restock', label: 'Restock Alerts', desc: 'When out-of-stock items become available', enabled: true },
+              { id: 'reviews', label: 'Review Reminders', desc: 'Reminders to review your purchases', enabled: false },
+              { id: 'newsletters', label: 'Newsletter', desc: 'Weekly newsletter with tips and updates', enabled: true }
+            ].map((notification) => (
+              <div key={notification.id} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div className="flex-1">
+                  <p className="font-medium text-gray-900 dark:text-white">{notification.label}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">{notification.desc}</p>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input 
+                    type="checkbox" 
+                    defaultChecked={notification.enabled}
+                    className="w-4 h-4 rounded border-gray-300 focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
+        {/* SMS Notifications */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <MessageSquare className="w-5 h-5 mr-2" />
+              SMS Notifications
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {[
+              { id: 'sms-orders', label: 'Order Updates', desc: 'Critical order status changes only', enabled: true },
+              { id: 'sms-delivery', label: 'Delivery Notifications', desc: 'When your package is out for delivery', enabled: true },
+              { id: 'sms-security', label: 'Security Alerts', desc: 'Account security and login notifications', enabled: true },
+              { id: 'sms-promotions', label: 'Flash Sales', desc: 'Time-sensitive deals and promotions', enabled: false }
+            ].map((notification) => (
+              <div key={notification.id} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div className="flex-1">
+                  <p className="font-medium text-gray-900 dark:text-white">{notification.label}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">{notification.desc}</p>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input 
+                    type="checkbox" 
+                    defaultChecked={notification.enabled}
+                    className="w-4 h-4 rounded border-gray-300 focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Push Notifications */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Globe className="w-5 h-5 mr-2" />
+            Push Notifications
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              { id: 'push-orders', label: 'Order Updates', desc: 'Real-time order status changes', enabled: true },
+              { id: 'push-chat', label: 'Customer Support', desc: 'Messages from support team', enabled: true },
+              { id: 'push-wishlist', label: 'Wishlist Updates', desc: 'Price changes and stock alerts', enabled: false },
+              { id: 'push-recommendations', label: 'Product Recommendations', desc: 'Personalized product suggestions', enabled: false }
+            ].map((notification) => (
+              <div key={notification.id} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div className="flex-1">
+                  <p className="font-medium text-gray-900 dark:text-white">{notification.label}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">{notification.desc}</p>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input 
+                    type="checkbox" 
+                    defaultChecked={notification.enabled}
+                    className="w-4 h-4 rounded border-gray-300 focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Notification History */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Clock className="w-5 h-5 mr-2" />
+            Recent Notifications
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {[
+              { 
+                id: 1, 
+                type: 'order', 
+                title: 'Order #ORD-2024-001 has been delivered', 
+                desc: 'Your package was delivered to 123 Main Street', 
+                time: '2 hours ago',
+                read: false
+              },
+              { 
+                id: 2, 
+                type: 'promotion', 
+                title: 'Flash Sale: 50% off Electronics', 
+                desc: 'Limited time offer on selected electronics items', 
+                time: '4 hours ago',
+                read: true
+              },
+              { 
+                id: 3, 
+                type: 'restock', 
+                title: 'Item back in stock: Wireless Headphones', 
+                desc: 'An item from your wishlist is now available', 
+                time: '1 day ago',
+                read: true
+              },
+              { 
+                id: 4, 
+                type: 'security', 
+                title: 'New login detected', 
+                desc: 'Someone signed in to your account from New York', 
+                time: '2 days ago',
+                read: true
+              }
+            ].map((notification) => (
+              <div key={notification.id} className={`flex items-start space-x-3 p-3 rounded-lg ${
+                !notification.read ? 'bg-blue-50 dark:bg-blue-900/20' : 'bg-gray-50 dark:bg-gray-800'
+              }`}>
+                <div className={`w-2 h-2 mt-2 rounded-full ${
+                  !notification.read ? 'bg-blue-500' : 'bg-gray-300'
+                }`} />
+                <div className="flex-1">
+                  <p className="font-medium text-gray-900 dark:text-white">{notification.title}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">{notification.desc}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">{notification.time}</p>
+                </div>
+                <Button variant="ghost" size="sm">
+                  <X className="w-4 h-4" />
+                </Button>
+              </div>
+            ))}
+          </div>
+          
+          <div className="mt-4 text-center">
+            <Button variant="outline" size="sm">
+              View All Notifications
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+  const renderSecurity = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Security Settings</h2>
+        <div className="flex items-center space-x-2">
+          <Badge className="bg-green-100 text-green-800 dark:bg-green-800/20 dark:text-green-400">
+            <Shield className="w-3 h-3 mr-1" />
+            Secure
+          </Badge>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Password & Authentication */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <Shield className="w-5 h-5 mr-2" />
+              Password & Authentication
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div>
+                  <p className="font-medium text-gray-900 dark:text-white">Password</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Last changed 30 days ago</p>
+                </div>
+                <Button variant="outline" size="sm">
+                  Change Password
+                </Button>
+              </div>
+              
+              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div>
+                  <p className="font-medium text-gray-900 dark:text-white">Two-Factor Authentication</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Add an extra layer of security</p>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Badge className="bg-green-100 text-green-800 dark:bg-green-800/20 dark:text-green-400">
+                    Enabled
+                  </Badge>
+                  <Button variant="outline" size="sm">
+                    Configure
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div>
+                  <p className="font-medium text-gray-900 dark:text-white">Backup Codes</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Recovery codes for account access</p>
+                </div>
+                <Button variant="outline" size="sm">
+                  View Codes
+                </Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Account Security */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <User className="w-5 h-5 mr-2" />
+              Account Security
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div>
+                  <p className="font-medium text-gray-900 dark:text-white">Email Verification</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">john.doe@example.com</p>
+                </div>
+                <Badge className="bg-green-100 text-green-800 dark:bg-green-800/20 dark:text-green-400">
+                  Verified
+                </Badge>
+              </div>
+              
+              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div>
+                  <p className="font-medium text-gray-900 dark:text-white">Phone Verification</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">+1 (555) 123-4567</p>
+                </div>
+                <Badge className="bg-green-100 text-green-800 dark:bg-green-800/20 dark:text-green-400">
+                  Verified
+                </Badge>
+              </div>
+              
+              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div>
+                  <p className="font-medium text-gray-900 dark:text-white">Account Recovery</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Recovery email configured</p>
+                </div>
+                <Button variant="outline" size="sm">
+                  Update
+                </Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Login Activity */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Activity className="w-5 h-5 mr-2" />
+            Recent Login Activity
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {[
+              { 
+                id: 1, 
+                device: 'Chrome on Windows', 
+                location: 'New York, NY', 
+                time: '2 hours ago', 
+                current: true,
+                ip: '192.168.1.100'
+              },
+              { 
+                id: 2, 
+                device: 'iPhone Safari', 
+                location: 'New York, NY', 
+                time: '1 day ago', 
+                current: false,
+                ip: '192.168.1.101'
+              },
+              { 
+                id: 3, 
+                device: 'Chrome on MacOS', 
+                location: 'Brooklyn, NY', 
+                time: '3 days ago', 
+                current: false,
+                ip: '192.168.1.102'
+              },
+              { 
+                id: 4, 
+                device: 'Firefox on Windows', 
+                location: 'Manhattan, NY', 
+                time: '1 week ago', 
+                current: false,
+                ip: '192.168.1.103'
+              }
+            ].map((session) => (
+              <div key={session.id} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div className="flex items-center space-x-3">
+                  <div className={`w-2 h-2 rounded-full ${
+                    session.current ? 'bg-green-500' : 'bg-gray-300'
+                  }`} />
+                  <div>
+                    <p className="font-medium text-gray-900 dark:text-white">
+                      {session.device}
+                      {session.current && <span className="ml-2 text-xs text-green-600">(Current)</span>}
+                    </p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                      {session.location} • {session.time}
+                    </p>
+                    <p className="text-xs text-gray-500 dark:text-gray-500">
+                      IP: {session.ip}
+                    </p>
+                  </div>
+                </div>
+                {!session.current && (
+                  <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
+                    <XCircle className="w-4 h-4 mr-1" />
+                    Revoke
+                  </Button>
+                )}
+              </div>
+            ))}
+          </div>
+          
+          <div className="mt-4 text-center">
+            <Button variant="outline" size="sm">
+              View All Sessions
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Privacy Settings */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Eye className="w-5 h-5 mr-2" />
+            Privacy Settings
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {[
+              { 
+                id: 'profile-visibility', 
+                label: 'Profile Visibility', 
+                desc: 'Control who can see your profile information', 
+                value: 'Private',
+                enabled: false
+              },
+              { 
+                id: 'order-history', 
+                label: 'Order History Privacy', 
+                desc: 'Keep your purchase history private', 
+                value: 'Private',
+                enabled: true
+              },
+              { 
+                id: 'activity-tracking', 
+                label: 'Activity Tracking', 
+                desc: 'Allow tracking for personalized recommendations', 
+                value: 'Enabled',
+                enabled: true
+              },
+              { 
+                id: 'data-sharing', 
+                label: 'Data Sharing', 
+                desc: 'Share anonymous data to improve services', 
+                value: 'Disabled',
+                enabled: false
+              }
+            ].map((setting) => (
+              <div key={setting.id} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div className="flex-1">
+                  <p className="font-medium text-gray-900 dark:text-white">{setting.label}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">{setting.desc}</p>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <span className="text-sm text-gray-600 dark:text-gray-400">{setting.value}</span>
+                  <input 
+                    type="checkbox" 
+                    defaultChecked={setting.enabled}
+                    className="w-4 h-4 rounded border-gray-300 focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Account Actions */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center text-red-600">
+            <AlertCircle className="w-5 h-5 mr-2" />
+            Account Actions
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between p-3 bg-red-50 dark:bg-red-900/20 rounded-lg">
+              <div>
+                <p className="font-medium text-red-900 dark:text-red-400">Download Account Data</p>
+                <p className="text-sm text-red-700 dark:text-red-500">Export all your personal data</p>
+              </div>
+              <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
+                Download
+              </Button>
+            </div>
+            
+            <div className="flex items-center justify-between p-3 bg-red-50 dark:bg-red-900/20 rounded-lg">
+              <div>
+                <p className="font-medium text-red-900 dark:text-red-400">Delete Account</p>
+                <p className="text-sm text-red-700 dark:text-red-500">Permanently delete your account and all data</p>
+              </div>
+              <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
+                Delete Account
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
   const renderSystemAdmin = () => <div className="p-8 text-center text-gray-500">System administration</div>;
   const renderDatabase = () => <div className="p-8 text-center text-gray-500">Database management</div>;
   const renderUserManagement = () => <div className="p-8 text-center text-gray-500">User management system</div>;
