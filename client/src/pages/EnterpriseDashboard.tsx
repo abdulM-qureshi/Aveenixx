@@ -230,7 +230,7 @@ export default function EnterpriseDashboard() {
         case 'vendor':
           return ['main', 'ecommerce', 'jarvis', 'directory', 'content', 'account', 'settings'].includes(section.id);
         case 'customer':
-          return ['main', 'ecommerce', 'jarvis', 'workshop', 'directory', 'account', 'settings'].includes(section.id);
+          return ['main', 'ecommerce', 'account', 'settings'].includes(section.id);
         case 'workshop':
           return ['main', 'ecommerce', 'jarvis', 'workshop', 'account', 'settings'].includes(section.id);
         default:
