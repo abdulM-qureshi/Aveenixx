@@ -71,7 +71,8 @@ import {
   Lock,
   ChevronUp,
   Grid3x3,
-  MoreHorizontal
+  MoreHorizontal,
+  Upload
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
