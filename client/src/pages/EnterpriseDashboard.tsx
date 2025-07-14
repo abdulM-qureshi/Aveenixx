@@ -191,10 +191,10 @@ export default function EnterpriseDashboard() {
         label: 'Business Directory',
         icon: Building,
         items: [
-          { icon: Building, label: 'Listings', key: 'listings', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Building, label: 'Listings', key: 'listings', roles: ['superadmin', 'admin', 'vendor', 'business'] },
           { icon: MapPin, label: 'Local Businesses', key: 'local-business', roles: ['all'] },
-          { icon: Star, label: 'Claims', key: 'claims', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: TrendingUp, label: 'Commission Tracking', key: 'commission', roles: ['superadmin', 'admin', 'vendor'] }
+          { icon: Star, label: 'Claims', key: 'claims', roles: ['superadmin', 'admin', 'vendor', 'business'] },
+          { icon: TrendingUp, label: 'Commission Tracking', key: 'commission', roles: ['superadmin', 'admin', 'vendor', 'business'] }
         ]
       },
       {
@@ -277,7 +277,7 @@ export default function EnterpriseDashboard() {
         case 'customer':
           return ['main', 'ecommerce', 'account', 'settings'].includes(section.id);
         case 'business':
-          return ['main', 'ecommerce', 'jarvis', 'workshop', 'account', 'settings'].includes(section.id);
+          return ['main', 'ecommerce', 'jarvis', 'workshop', 'directory', 'account', 'settings'].includes(section.id);
         default:
           return true;
       }
