@@ -454,7 +454,7 @@ export default function Footer() {
             </div>
             
             <div className="hidden md:flex space-x-6 mt-4 md:mt-0">
-              {legalPolicies.slice(3, 8).map((policy) => {
+              {legalPolicies.slice(3, 6).map((policy) => {
                 const IconComponent = policy.icon;
                 return (
                   <Link 
