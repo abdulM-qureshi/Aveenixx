@@ -271,7 +271,7 @@ export default function EnterpriseDashboard() {
         case 'superadmin':
           return true; // SuperAdmin sees all sections
         case 'admin':
-          return !['workshop'].includes(section.id); // Admin doesn't see workshop-specific sections
+          return true; // Admin sees all sections except superadmin-only features
         case 'vendor':
           return ['main', 'ecommerce', 'jarvis', 'directory', 'account', 'settings'].includes(section.id);
         case 'customer':
