@@ -764,9 +764,9 @@ export default function EnterpriseDashboard() {
         }`}
         title={option.name}
       >
-        <div className="flex flex-col items-center space-y-1.5">
-          <div className={`w-10 h-10 rounded-full ${option.color} flex items-center justify-center shadow-sm`}>
-            <Palette className="w-5 h-5 text-white" />
+        <div className="flex flex-col items-center space-y-2">
+          <div className={`w-8 h-8 rounded-full ${option.color} flex items-center justify-center shadow-sm`}>
+            <Palette className="w-4 h-4 text-white" />
           </div>
           <div className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
             {option.name}
@@ -835,7 +835,7 @@ export default function EnterpriseDashboard() {
                   <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 uppercase tracking-wide">
                     Popular
                   </h3>
-                  <div className="grid grid-cols-4 gap-3">
+                  <div className="grid grid-cols-3 gap-3">
                     {popularColors.map((option) => (
                       <ColorOption key={option.value} option={option} />
                     ))}
@@ -847,7 +847,7 @@ export default function EnterpriseDashboard() {
                   <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 uppercase tracking-wide">
                     Extended Palette
                   </h3>
-                  <div className="grid grid-cols-4 gap-3">
+                  <div className="grid grid-cols-3 gap-3">
                     {extendedColors.map((option) => (
                       <ColorOption key={option.value} option={option} />
                     ))}
