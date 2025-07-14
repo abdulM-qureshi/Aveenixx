@@ -170,8 +170,6 @@ export default function EnterpriseDashboard() {
           { icon: User, label: 'Profile', key: 'profile', roles: ['all'] },
           { icon: MapPin, label: 'Addresses', key: 'addresses', roles: ['superadmin', 'admin', 'customer'] },
           { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: Bell, label: 'Notifications', key: 'notifications', roles: ['all'] },
-          { icon: Shield, label: 'Security', key: 'security', roles: ['all'] },
           { icon: HelpCircle, label: 'Help & Support', key: 'help-support', roles: ['all'] },
           { icon: Monitor, label: 'Session Management', key: 'session-management', roles: ['all'] }
         ]
@@ -255,7 +253,8 @@ export default function EnterpriseDashboard() {
         items: [
           { icon: Settings, label: 'General Settings', key: 'general-settings', roles: ['all'] },
           { icon: Globe, label: 'Language & Region', key: 'language', roles: ['all'] },
-          { icon: Bell, label: 'Notifications', key: 'notification-settings', roles: ['all'] }
+          { icon: Bell, label: 'Notifications', key: 'notifications', roles: ['all'] },
+          { icon: Shield, label: 'Security', key: 'security', roles: ['all'] }
         ]
       },
       {
