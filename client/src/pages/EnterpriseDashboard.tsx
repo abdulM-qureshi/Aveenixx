@@ -71,7 +71,7 @@ export default function EnterpriseDashboard() {
         icon: LayoutDashboard,
         items: [
           { icon: LayoutDashboard, label: 'Overview', key: 'overview', roles: ['all'] },
-          { icon: BarChart3, label: 'Analytics', key: 'analytics', roles: ['all'] },
+          { icon: BarChart3, label: 'Analytics', key: 'analytics', roles: ['superadmin', 'admin', 'vendor', 'workshop'] },
           { icon: TrendingUp, label: 'Performance', key: 'performance', roles: ['superadmin', 'admin', 'vendor', 'workshop'] }
         ]
       },
@@ -172,12 +172,35 @@ export default function EnterpriseDashboard() {
     ];
 
     // Filter sections and items based on user role
-    return sections.map(section => ({
+    return sections.filter(section => {
+      const filteredItems = section.items.filter(item => 
+        item.roles.includes('all') || item.roles.includes(userRole)
+      );
+      
+      // Only show section if user has access to at least one item
+      if (filteredItems.length === 0) return false;
+      
+      // Additional section-level filtering based on user role
+      switch (userRole) {
+        case 'superadmin':
+          return true; // SuperAdmin sees all sections
+        case 'admin':
+          return !['workshop'].includes(section.id); // Admin doesn't see workshop-specific sections
+        case 'vendor':
+          return ['main', 'ecommerce', 'jarvis', 'directory', 'content', 'account', 'settings'].includes(section.id);
+        case 'customer':
+          return ['main', 'ecommerce', 'jarvis', 'workshop', 'directory', 'account', 'settings'].includes(section.id);
+        case 'workshop':
+          return ['main', 'ecommerce', 'jarvis', 'workshop', 'account', 'settings'].includes(section.id);
+        default:
+          return true;
+      }
+    }).map(section => ({
       ...section,
       items: section.items.filter(item => 
         item.roles.includes('all') || item.roles.includes(userRole)
       )
-    })).filter(section => section.items.length > 0);
+    }));
   };
 
   const navigationSections = getNavigationSections();
