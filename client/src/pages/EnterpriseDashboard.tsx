@@ -757,24 +757,24 @@ export default function EnterpriseDashboard() {
     const ColorOption = ({ option }: { option: { name: string; value: string; color: string } }) => (
       <button
         onClick={() => setColorTheme(option.value as any)}
-        className={`group relative p-3 rounded-lg border-2 transition-all hover:shadow-sm ${
+        className={`group relative p-2 rounded-lg border-2 transition-all hover:shadow-sm ${
           colorTheme === option.value
             ? 'border-blue-500 shadow-sm'
             : 'border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500'
         }`}
         title={option.name}
       >
-        <div className="flex flex-col items-center space-y-2">
-          <div className={`w-8 h-8 rounded-full ${option.color} flex items-center justify-center shadow-sm`}>
-            <Palette className="w-4 h-4 text-white" />
+        <div className="flex flex-col items-center space-y-1">
+          <div className={`w-6 h-6 rounded-full ${option.color} flex items-center justify-center shadow-sm`}>
+            <Palette className="w-3 h-3 text-white" />
           </div>
           <div className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
             {option.name}
           </div>
         </div>
         {colorTheme === option.value && (
-          <div className="absolute -top-1 -right-1 w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center">
-            <CheckCircle className="w-3 h-3 text-white" />
+          <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full flex items-center justify-center">
+            <CheckCircle className="w-2 h-2 text-white" />
           </div>
         )}
       </button>
@@ -832,10 +832,10 @@ export default function EnterpriseDashboard() {
                 
                 {/* Popular Colors */}
                 <div>
-                  <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3 uppercase tracking-wide">
+                  <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 uppercase tracking-wide">
                     Popular
                   </h3>
-                  <div className="grid grid-cols-3 gap-4">
+                  <div className="grid grid-cols-6 gap-2">
                     {popularColors.map((option) => (
                       <ColorOption key={option.value} option={option} />
                     ))}
@@ -844,10 +844,10 @@ export default function EnterpriseDashboard() {
 
                 {/* Extended Palette */}
                 <div>
-                  <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3 uppercase tracking-wide">
+                  <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 uppercase tracking-wide">
                     Extended Palette
                   </h3>
-                  <div className="grid grid-cols-3 gap-4">
+                  <div className="grid grid-cols-6 gap-2">
                     {extendedColors.map((option) => (
                       <ColorOption key={option.value} option={option} />
                     ))}
