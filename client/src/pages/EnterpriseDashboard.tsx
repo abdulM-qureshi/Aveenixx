@@ -791,7 +791,7 @@ export default function EnterpriseDashboard() {
                   <div className="flex items-center">
                     <section.icon className="w-4 h-4 mr-2" />
                     {!sidebarCollapsed && (
-                      <span className="text-xs font-medium">{section.label}</span>
+                      <span className="text-sm font-medium">{section.label}</span>
                     )}
                   </div>
                   {!sidebarCollapsed && (
@@ -810,7 +810,7 @@ export default function EnterpriseDashboard() {
                         variant={activeTab === item.key ? "default" : "ghost"}
                         size="sm"
                         onClick={() => setActiveTab(item.key)}
-                        className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-xs`}
+                        className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
                       >
                         <item.icon className="w-3 h-3 mr-2" />
                         {!sidebarCollapsed && item.label}
