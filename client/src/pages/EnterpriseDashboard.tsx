@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useLocation } from 'wouter';
 import { 
   LayoutDashboard, 
@@ -37,7 +37,17 @@ import {
   Clock,
   CheckCircle,
   AlertCircle,
-  XCircle
+  XCircle,
+  Grid3X3,
+  List,
+  PieChart,
+  LineChart,
+  Eye,
+  Maximize2,
+  Menu,
+  X,
+  ChevronLeft,
+  ChevronDown
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -45,659 +55,799 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
 
-// Role definitions
-type UserRole = 'customer' | 'vendor' | 'admin' | 'superadmin' | 'workshop' | 'manager' | 'support';
-
-interface DashboardConfig {
-  title: string;
-  subtitle: string;
-  primaryColor: string;
-  sections: DashboardSection[];
-  quickActions: QuickAction[];
-  widgets: Widget[];
-}
-
-interface DashboardSection {
-  id: string;
-  title: string;
-  icon: any;
-  content: 'stats' | 'chart' | 'table' | 'grid' | 'list' | 'form';
-  data: any[];
-  permissions?: UserRole[];
-}
-
-interface QuickAction {
-  id: string;
-  title: string;
-  icon: any;
-  action: string;
-  color: string;
-  count?: number;
-  roles: UserRole[];
-}
-
-interface Widget {
-  id: string;
-  title: string;
-  type: 'metric' | 'chart' | 'list' | 'progress' | 'activity';
-  data: any;
-  size: 'small' | 'medium' | 'large';
-  roles: UserRole[];
-}
-
 export default function EnterpriseDashboard() {
   const [, setLocation] = useLocation();
-  const [currentRole, setCurrentRole] = useState<UserRole>('customer');
   const [activeTab, setActiveTab] = useState('overview');
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [userRole, setUserRole] = useState<'superadmin' | 'admin' | 'vendor' | 'customer' | 'workshop'>('admin');
+  const [expandedSections, setExpandedSections] = useState<string[]>(['main']);
 
-  // Enterprise dashboard configuration based on role
-  const getDashboardConfig = (role: UserRole): DashboardConfig => {
-    switch (role) {
-      case 'customer':
-        return {
-          title: 'Customer Portal',
-          subtitle: 'Manage your orders, preferences, and account',
-          primaryColor: 'blue',
-          sections: [
-            {
-              id: 'account-overview',
-              title: 'Account Overview',
-              icon: User,
-              content: 'stats',
-              data: [
-                { label: 'Total Orders', value: 24, change: '+12%', trend: 'up' },
-                { label: 'Total Spent', value: '$1,247.89', change: '+8%', trend: 'up' },
-                { label: 'Wishlist Items', value: 12, change: '+3', trend: 'up' },
-                { label: 'Reward Points', value: 480, change: '+50', trend: 'up' }
-              ]
-            },
-            {
-              id: 'recent-orders',
-              title: 'Recent Orders',
-              icon: Package,
-              content: 'table',
-              data: [
-                { id: 'ORD-001', date: '2024-01-15', total: 89.99, status: 'delivered', items: 2 },
-                { id: 'ORD-002', date: '2024-01-12', total: 156.50, status: 'shipped', items: 1 },
-                { id: 'ORD-003', date: '2024-01-10', total: 34.99, status: 'processing', items: 3 }
-              ]
-            }
-          ],
-          quickActions: [
-            { id: 'orders', title: 'View Orders', icon: Package, action: '/orders', color: 'blue', count: 3, roles: ['customer'] },
-            { id: 'wishlist', title: 'Wishlist', icon: Heart, action: '/wishlist', color: 'red', count: 12, roles: ['customer'] },
-            { id: 'addresses', title: 'Addresses', icon: MapPin, action: '/addresses', color: 'green', count: 2, roles: ['customer'] },
-            { id: 'settings', title: 'Settings', icon: Settings, action: '/settings', color: 'gray', roles: ['customer'] }
-          ],
-          widgets: [
-            {
-              id: 'order-status',
-              title: 'Order Status',
-              type: 'progress',
-              data: { completed: 75, pending: 25 },
-              size: 'medium',
-              roles: ['customer']
-            },
-            {
-              id: 'recent-activity',
-              title: 'Recent Activity',
-              type: 'activity',
-              data: [
-                { action: 'Order shipped', time: '2 hours ago', icon: Package },
-                { action: 'Payment processed', time: '1 day ago', icon: CreditCard },
-                { action: 'Item added to wishlist', time: '3 days ago', icon: Heart }
-              ],
-              size: 'large',
-              roles: ['customer']
-            }
-          ]
-        };
+  // Comprehensive navigation structure for AVEENIX platform
+  const getNavigationSections = () => {
+    const sections = [
+      {
+        id: 'main',
+        label: 'Main Dashboard',
+        icon: LayoutDashboard,
+        items: [
+          { icon: LayoutDashboard, label: 'Overview', key: 'overview', roles: ['all'] },
+          { icon: BarChart3, label: 'Analytics', key: 'analytics', roles: ['all'] },
+          { icon: TrendingUp, label: 'Performance', key: 'performance', roles: ['superadmin', 'admin', 'vendor', 'workshop'] }
+        ]
+      },
+      {
+        id: 'ecommerce',
+        label: 'E-Commerce',
+        icon: ShoppingCart,
+        items: [
+          { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'vendor', 'customer'] },
+          { icon: Package, label: 'Products', key: 'products', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Users, label: 'Customers', key: 'customers', roles: ['superadmin', 'admin', 'workshop'] },
+          { icon: Heart, label: 'Wishlist', key: 'wishlist', roles: ['customer'] },
+          { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
+          { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'vendor', 'customer'] }
+        ]
+      },
+      {
+        id: 'jarvis',
+        label: 'Jarvis Suite',
+        icon: Bot,
+        items: [
+          { icon: Bot, label: 'AI Assistant', key: 'ai-assistant', roles: ['all'] },
+          { icon: Users, label: 'CRM', key: 'crm', roles: ['superadmin', 'admin', 'vendor', 'workshop'] },
+          { icon: FileText, label: 'Invoicing', key: 'invoicing', roles: ['superadmin', 'admin', 'vendor', 'workshop'] },
+          { icon: Calendar, label: 'Calendar', key: 'calendar', roles: ['all'] },
+          { icon: MessageSquare, label: 'Email Marketing', key: 'email-marketing', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Target, label: 'POS System', key: 'pos', roles: ['superadmin', 'admin', 'vendor'] }
+        ]
+      },
+      {
+        id: 'workshop',
+        label: 'Workshop Management',
+        icon: Wrench,
+        items: [
+          { icon: Wrench, label: 'Services', key: 'services', roles: ['superadmin', 'admin', 'workshop'] },
+          { icon: Calendar, label: 'Appointments', key: 'appointments', roles: ['superadmin', 'admin', 'workshop', 'customer'] },
+          { icon: FileText, label: 'Service Records', key: 'service-records', roles: ['superadmin', 'admin', 'workshop', 'customer'] },
+          { icon: DollarSign, label: 'Billing', key: 'billing', roles: ['superadmin', 'admin', 'workshop'] }
+        ]
+      },
+      {
+        id: 'directory',
+        label: 'Business Directory',
+        icon: Building,
+        items: [
+          { icon: Building, label: 'Listings', key: 'listings', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: MapPin, label: 'Local Businesses', key: 'local-business', roles: ['all'] },
+          { icon: Star, label: 'Claims', key: 'claims', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: TrendingUp, label: 'Commission Tracking', key: 'commission', roles: ['superadmin', 'admin', 'vendor'] }
+        ]
+      },
+      {
+        id: 'content',
+        label: 'Content Management',
+        icon: FileText,
+        items: [
+          { icon: FileText, label: 'Autoblog', key: 'autoblog', roles: ['superadmin', 'admin'] },
+          { icon: Globe, label: 'SEO Tools', key: 'seo', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: MessageSquare, label: 'Content Library', key: 'content-library', roles: ['superadmin', 'admin', 'vendor'] }
+        ]
+      },
+      {
+        id: 'account',
+        label: 'Account & Profile',
+        icon: User,
+        items: [
+          { icon: User, label: 'Profile', key: 'profile', roles: ['all'] },
+          { icon: MapPin, label: 'Addresses', key: 'addresses', roles: ['customer'] },
+          { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['customer'] },
+          { icon: Bell, label: 'Notifications', key: 'notifications', roles: ['all'] },
+          { icon: Shield, label: 'Security', key: 'security', roles: ['all'] }
+        ]
+      },
+      {
+        id: 'admin',
+        label: 'System Administration',
+        icon: Shield,
+        items: [
+          { icon: Shield, label: 'System Admin', key: 'system-admin', roles: ['superadmin'] },
+          { icon: Database, label: 'Database', key: 'database', roles: ['superadmin'] },
+          { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] },
+          { icon: Building, label: 'Module Management', key: 'module-management', roles: ['superadmin'] },
+          { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
+          { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] }
+        ]
+      },
+      {
+        id: 'settings',
+        label: 'Settings',
+        icon: Settings,
+        items: [
+          { icon: Settings, label: 'General Settings', key: 'general-settings', roles: ['all'] },
+          { icon: Globe, label: 'Language & Region', key: 'language', roles: ['all'] },
+          { icon: Bell, label: 'Notifications', key: 'notification-settings', roles: ['all'] },
+          { icon: Shield, label: 'Privacy', key: 'privacy', roles: ['all'] }
+        ]
+      }
+    ];
 
-      case 'vendor':
-        return {
-          title: 'Vendor Dashboard',
-          subtitle: 'Manage your products, orders, and business analytics',
-          primaryColor: 'purple',
-          sections: [
-            {
-              id: 'business-metrics',
-              title: 'Business Metrics',
-              icon: BarChart3,
-              content: 'stats',
-              data: [
-                { label: 'Monthly Revenue', value: '$12,450', change: '+18%', trend: 'up' },
-                { label: 'Total Products', value: 156, change: '+8', trend: 'up' },
-                { label: 'Active Orders', value: 23, change: '+5', trend: 'up' },
-                { label: 'Customer Rating', value: '4.8/5', change: '+0.2', trend: 'up' }
-              ]
-            },
-            {
-              id: 'product-performance',
-              title: 'Top Products',
-              icon: Package,
-              content: 'table',
-              data: [
-                { name: 'Wireless Headphones', sales: 142, revenue: '$2,840', status: 'trending' },
-                { name: 'Smart Watch', sales: 89, revenue: '$1,780', status: 'stable' },
-                { name: 'Phone Case', sales: 67, revenue: '$670', status: 'declining' }
-              ]
-            }
-          ],
-          quickActions: [
-            { id: 'products', title: 'Manage Products', icon: Package, action: '/vendor/products', color: 'purple', count: 156, roles: ['vendor'] },
-            { id: 'orders', title: 'Process Orders', icon: ShoppingCart, action: '/vendor/orders', color: 'blue', count: 23, roles: ['vendor'] },
-            { id: 'analytics', title: 'Analytics', icon: BarChart3, action: '/vendor/analytics', color: 'green', roles: ['vendor'] },
-            { id: 'settings', title: 'Store Settings', icon: Settings, action: '/vendor/settings', color: 'gray', roles: ['vendor'] }
-          ],
-          widgets: [
-            {
-              id: 'sales-chart',
-              title: 'Sales Trend',
-              type: 'chart',
-              data: { trend: 'up', percentage: 18 },
-              size: 'large',
-              roles: ['vendor']
-            },
-            {
-              id: 'inventory-alerts',
-              title: 'Inventory Alerts',
-              type: 'list',
-              data: [
-                { item: 'Wireless Mouse', stock: 5, status: 'low' },
-                { item: 'Keyboard', stock: 2, status: 'critical' },
-                { item: 'Monitor', stock: 15, status: 'good' }
-              ],
-              size: 'medium',
-              roles: ['vendor']
-            }
-          ]
-        };
-
-      case 'admin':
-        return {
-          title: 'Admin Dashboard',
-          subtitle: 'Platform administration and user management',
-          primaryColor: 'indigo',
-          sections: [
-            {
-              id: 'platform-stats',
-              title: 'Platform Statistics',
-              icon: BarChart3,
-              content: 'stats',
-              data: [
-                { label: 'Total Users', value: '15,847', change: '+12.5%', trend: 'up' },
-                { label: 'Active Vendors', value: '2,341', change: '+8.2%', trend: 'up' },
-                { label: 'Monthly Revenue', value: '$234,567', change: '+15.3%', trend: 'up' },
-                { label: 'Support Tickets', value: '89', change: '-23%', trend: 'down' }
-              ]
-            },
-            {
-              id: 'user-management',
-              title: 'Recent User Activity',
-              icon: Users,
-              content: 'table',
-              data: [
-                { user: 'John Doe', action: 'Account created', time: '2 min ago', status: 'active' },
-                { user: 'Jane Smith', action: 'Product uploaded', time: '15 min ago', status: 'active' },
-                { user: 'Mike Johnson', action: 'Order placed', time: '1 hour ago', status: 'active' }
-              ]
-            }
-          ],
-          quickActions: [
-            { id: 'users', title: 'User Management', icon: Users, action: '/admin/users', color: 'indigo', count: 15847, roles: ['admin', 'superadmin'] },
-            { id: 'analytics', title: 'Analytics', icon: BarChart3, action: '/admin/analytics', color: 'green', roles: ['admin', 'superadmin'] },
-            { id: 'billing', title: 'Billing', icon: CreditCard, action: '/admin/billing', color: 'blue', roles: ['admin', 'superadmin'] },
-            { id: 'settings', title: 'System Settings', icon: Settings, action: '/admin/settings', color: 'gray', roles: ['admin', 'superadmin'] }
-          ],
-          widgets: [
-            {
-              id: 'system-health',
-              title: 'System Health',
-              type: 'progress',
-              data: { cpu: 45, memory: 62, disk: 78, network: 23 },
-              size: 'large',
-              roles: ['admin', 'superadmin']
-            },
-            {
-              id: 'security-alerts',
-              title: 'Security Alerts',
-              type: 'activity',
-              data: [
-                { action: 'Failed login attempts', time: '5 min ago', icon: AlertCircle, severity: 'warning' },
-                { action: 'Database backup completed', time: '1 hour ago', icon: CheckCircle, severity: 'success' },
-                { action: 'System update available', time: '2 hours ago', icon: Bell, severity: 'info' }
-              ],
-              size: 'medium',
-              roles: ['admin', 'superadmin']
-            }
-          ]
-        };
-
-      case 'superadmin':
-        return {
-          title: 'SuperAdmin Dashboard',
-          subtitle: 'Complete platform control and system management',
-          primaryColor: 'red',
-          sections: [
-            {
-              id: 'enterprise-metrics',
-              title: 'Enterprise Metrics',
-              icon: BarChart3,
-              content: 'stats',
-              data: [
-                { label: 'Platform Revenue', value: '$2.4M', change: '+22%', trend: 'up' },
-                { label: 'Global Users', value: '125K', change: '+18%', trend: 'up' },
-                { label: 'System Uptime', value: '99.9%', change: '+0.1%', trend: 'up' },
-                { label: 'Data Storage', value: '15.2TB', change: '+2.1TB', trend: 'up' }
-              ]
-            },
-            {
-              id: 'module-status',
-              title: 'Module Status',
-              icon: Settings,
-              content: 'grid',
-              data: [
-                { module: 'E-Commerce', status: 'active', uptime: '99.9%', users: 45000 },
-                { module: 'Jarvis AI', status: 'beta', uptime: '98.5%', users: 1200 },
-                { module: 'Workshop', status: 'maintenance', uptime: '95.2%', users: 800 },
-                { module: 'Directory', status: 'development', uptime: '0%', users: 0 }
-              ]
-            }
-          ],
-          quickActions: [
-            { id: 'modules', title: 'Module Management', icon: Settings, action: '/superadmin/modules', color: 'red', roles: ['superadmin'] },
-            { id: 'database', title: 'Database', icon: Database, action: '/superadmin/database', color: 'blue', roles: ['superadmin'] },
-            { id: 'monitoring', title: 'Monitoring', icon: Activity, action: '/superadmin/monitoring', color: 'green', roles: ['superadmin'] },
-            { id: 'logs', title: 'Audit Logs', icon: FileText, action: '/superadmin/logs', color: 'yellow', roles: ['superadmin'] }
-          ],
-          widgets: [
-            {
-              id: 'global-performance',
-              title: 'Global Performance',
-              type: 'chart',
-              data: { regions: ['US', 'EU', 'ASIA'], performance: [95, 98, 92] },
-              size: 'large',
-              roles: ['superadmin']
-            },
-            {
-              id: 'critical-alerts',
-              title: 'Critical Alerts',
-              type: 'list',
-              data: [
-                { alert: 'High CPU usage in EU region', severity: 'critical', time: '5 min ago' },
-                { alert: 'Database connection pool exhausted', severity: 'warning', time: '30 min ago' },
-                { alert: 'SSL certificate expiring soon', severity: 'info', time: '2 hours ago' }
-              ],
-              size: 'medium',
-              roles: ['superadmin']
-            }
-          ]
-        };
-
-      case 'workshop':
-        return {
-          title: 'Workshop Dashboard',
-          subtitle: 'Vehicle management and service tracking',
-          primaryColor: 'orange',
-          sections: [
-            {
-              id: 'workshop-metrics',
-              title: 'Workshop Metrics',
-              icon: Wrench,
-              content: 'stats',
-              data: [
-                { label: 'Active Jobs', value: 12, change: '+3', trend: 'up' },
-                { label: 'Completed Today', value: 8, change: '+2', trend: 'up' },
-                { label: 'Revenue Today', value: '$2,450', change: '+15%', trend: 'up' },
-                { label: 'Customer Rating', value: '4.9/5', change: '+0.1', trend: 'up' }
-              ]
-            },
-            {
-              id: 'appointments',
-              title: 'Today\'s Appointments',
-              icon: Calendar,
-              content: 'table',
-              data: [
-                { time: '09:00', customer: 'John Smith', service: 'Oil Change', vehicle: 'Toyota Camry 2020', status: 'in-progress' },
-                { time: '10:30', customer: 'Sarah Johnson', service: 'Brake Repair', vehicle: 'Honda Civic 2019', status: 'waiting' },
-                { time: '14:00', customer: 'Mike Brown', service: 'Engine Diagnostic', vehicle: 'Ford F-150 2021', status: 'scheduled' }
-              ]
-            }
-          ],
-          quickActions: [
-            { id: 'appointments', title: 'Appointments', icon: Calendar, action: '/workshop/appointments', color: 'orange', count: 12, roles: ['workshop'] },
-            { id: 'inventory', title: 'Parts Inventory', icon: Package, action: '/workshop/inventory', color: 'blue', roles: ['workshop'] },
-            { id: 'customers', title: 'Customers', icon: Users, action: '/workshop/customers', color: 'green', roles: ['workshop'] },
-            { id: 'reports', title: 'Reports', icon: FileText, action: '/workshop/reports', color: 'purple', roles: ['workshop'] }
-          ],
-          widgets: [
-            {
-              id: 'bay-status',
-              title: 'Service Bay Status',
-              type: 'progress',
-              data: { occupied: 8, total: 12 },
-              size: 'medium',
-              roles: ['workshop']
-            },
-            {
-              id: 'parts-alerts',
-              title: 'Parts Inventory',
-              type: 'list',
-              data: [
-                { part: 'Brake Pads', stock: 2, status: 'low' },
-                { part: 'Oil Filter', stock: 25, status: 'good' },
-                { part: 'Air Filter', stock: 0, status: 'out' }
-              ],
-              size: 'medium',
-              roles: ['workshop']
-            }
-          ]
-        };
-
-      default:
-        return {
-          title: 'Enterprise Dashboard',
-          subtitle: 'Welcome to your unified workspace',
-          primaryColor: 'gray',
-          sections: [],
-          quickActions: [],
-          widgets: []
-        };
-    }
+    // Filter sections and items based on user role
+    return sections.map(section => ({
+      ...section,
+      items: section.items.filter(item => 
+        item.roles.includes('all') || item.roles.includes(userRole)
+      )
+    })).filter(section => section.items.length > 0);
   };
 
-  const config = getDashboardConfig(currentRole);
-  
-  const getColorClasses = (color: string) => {
-    const colors = {
-      blue: 'bg-blue-500 text-white hover:bg-blue-600',
-      purple: 'bg-purple-500 text-white hover:bg-purple-600',
-      indigo: 'bg-indigo-500 text-white hover:bg-indigo-600',
-      red: 'bg-red-500 text-white hover:bg-red-600',
-      orange: 'bg-orange-500 text-white hover:bg-orange-600',
-      green: 'bg-green-500 text-white hover:bg-green-600',
-      yellow: 'bg-yellow-500 text-white hover:bg-yellow-600',
-      gray: 'bg-gray-500 text-white hover:bg-gray-600'
-    };
-    return colors[color] || colors.gray;
-  };
+  const navigationSections = getNavigationSections();
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'active':
-      case 'delivered':
-      case 'completed':
-      case 'good':
-      case 'success':
-        return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300';
-      case 'pending':
-      case 'processing':
-      case 'shipped':
-      case 'beta':
-      case 'warning':
-        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300';
-      case 'cancelled':
-      case 'failed':
-      case 'maintenance':
-      case 'critical':
-      case 'out':
-        return 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300';
-      case 'low':
-      case 'info':
-        return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300';
-      default:
-        return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300';
-    }
-  };
-
-  const renderStatsSection = (section: DashboardSection) => (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {section.data.map((stat, index) => (
-        <Card key={index}>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                  {stat.label}
-                </p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                  {stat.value}
-                </p>
-              </div>
-              <div className={`flex items-center ${stat.trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
-                {stat.trend === 'up' ? <ArrowUp className="w-4 h-4" /> : <ArrowDown className="w-4 h-4" />}
-                <span className="text-sm ml-1">{stat.change}</span>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      ))}
-    </div>
-  );
-
-  const renderTableSection = (section: DashboardSection) => (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center">
-          <section.icon className="w-5 h-5 mr-2" />
-          {section.title}
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-4">
-          {section.data.map((item, index) => (
-            <div key={index} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
-              <div className="flex-1">
-                {Object.entries(item).map(([key, value]) => (
-                  key !== 'status' && (
-                    <span key={key} className="block text-sm">
-                      <span className="font-medium">{key}:</span> {value}
-                    </span>
-                  )
-                ))}
-              </div>
-              {item.status && (
-                <Badge className={getStatusColor(item.status)}>
-                  {item.status}
-                </Badge>
-              )}
-            </div>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
-  );
-
-  const renderWidget = (widget: Widget) => {
-    const sizeClasses = {
-      small: 'col-span-1',
-      medium: 'col-span-2',
-      large: 'col-span-3'
-    };
-
-    return (
-      <Card key={widget.id} className={sizeClasses[widget.size]}>
-        <CardHeader>
-          <CardTitle>{widget.title}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {widget.type === 'progress' && (
-            <div className="space-y-2">
-              {Object.entries(widget.data).map(([key, value]) => (
-                <div key={key}>
-                  <div className="flex justify-between text-sm">
-                    <span className="capitalize">{key}</span>
-                    <span>{value}%</span>
-                  </div>
-                  <Progress value={value} className="mt-1" />
-                </div>
-              ))}
-            </div>
-          )}
-          {widget.type === 'activity' && (
-            <div className="space-y-3">
-              {widget.data.map((item, index) => (
-                <div key={index} className="flex items-center space-x-3">
-                  <div className={`w-2 h-2 rounded-full ${
-                    item.severity === 'critical' ? 'bg-red-500' :
-                    item.severity === 'warning' ? 'bg-yellow-500' :
-                    item.severity === 'success' ? 'bg-green-500' : 'bg-blue-500'
-                  }`} />
-                  <div className="flex-1">
-                    <p className="text-sm font-medium">{item.action}</p>
-                    <p className="text-xs text-gray-500">{item.time}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-          {widget.type === 'list' && (
-            <div className="space-y-2">
-              {widget.data.map((item, index) => (
-                <div key={index} className="flex items-center justify-between">
-                  <span className="text-sm">{item.item || item.part || item.alert}</span>
-                  <Badge className={getStatusColor(item.status || item.severity)}>
-                    {item.status || item.severity}
-                  </Badge>
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+  const toggleSection = (sectionId: string) => {
+    setExpandedSections(prev => 
+      prev.includes(sectionId) 
+        ? prev.filter(id => id !== sectionId)
+        : [...prev, sectionId]
     );
   };
 
-  return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Header */}
-      <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-4">
-              <div className="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold">
-                A
+  // Role-based dashboard data
+  const getDashboardData = () => {
+    switch (userRole) {
+      case 'superadmin':
+        return {
+          stats: [
+            { title: 'Total Users', value: '12,345', change: '+8%', icon: Users, color: 'blue' },
+            { title: 'Active Modules', value: '8', change: '+2', icon: Building, color: 'green' },
+            { title: 'System Uptime', value: '99.9%', change: '+0.1%', icon: Activity, color: 'purple' },
+            { title: 'Database Size', value: '2.4 GB', change: '+15%', icon: Database, color: 'orange' }
+          ],
+          recentActivity: [
+            { action: 'New module deployed', time: '5 minutes ago', user: 'System', status: 'success' },
+            { action: 'Database backup completed', time: '1 hour ago', user: 'System', status: 'success' },
+            { action: 'User admin-001 created', time: '2 hours ago', user: 'SuperAdmin', status: 'info' }
+          ]
+        };
+      case 'admin':
+        return {
+          stats: [
+            { title: 'Total Revenue', value: '$12,450', change: '+18%', icon: DollarSign, color: 'green' },
+            { title: 'Active Users', value: '2,341', change: '+12%', icon: Users, color: 'blue' },
+            { title: 'Orders', value: '89', change: '+5%', icon: ShoppingCart, color: 'purple' },
+            { title: 'Conversion', value: '3.2%', change: '+0.8%', icon: TrendingUp, color: 'orange' }
+          ],
+          recentActivity: [
+            { action: 'New order received', time: '2 minutes ago', user: 'John Doe', status: 'success' },
+            { action: 'Product updated', time: '15 minutes ago', user: 'Jane Smith', status: 'info' },
+            { action: 'Payment processed', time: '1 hour ago', user: 'Mike Johnson', status: 'success' }
+          ]
+        };
+      case 'vendor':
+        return {
+          stats: [
+            { title: 'My Revenue', value: '$3,240', change: '+22%', icon: DollarSign, color: 'green' },
+            { title: 'Products Sold', value: '156', change: '+8%', icon: Package, color: 'blue' },
+            { title: 'Pending Orders', value: '12', change: '+3', icon: ShoppingCart, color: 'orange' },
+            { title: 'Store Rating', value: '4.8', change: '+0.2', icon: Star, color: 'purple' }
+          ],
+          recentActivity: [
+            { action: 'Product "Wireless Headphones" sold', time: '5 minutes ago', user: 'Customer', status: 'success' },
+            { action: 'Inventory updated', time: '30 minutes ago', user: 'You', status: 'info' },
+            { action: 'New review received', time: '1 hour ago', user: 'Sarah Wilson', status: 'success' }
+          ]
+        };
+      case 'customer':
+        return {
+          stats: [
+            { title: 'Orders This Month', value: '8', change: '+2', icon: ShoppingCart, color: 'blue' },
+            { title: 'Total Spent', value: '$1,234', change: '+15%', icon: DollarSign, color: 'green' },
+            { title: 'Wishlist Items', value: '24', change: '+6', icon: Heart, color: 'purple' },
+            { title: 'Loyalty Points', value: '1,850', change: '+150', icon: Star, color: 'orange' }
+          ],
+          recentActivity: [
+            { action: 'Order #ORD-123 shipped', time: '1 hour ago', user: 'AVEENIX', status: 'success' },
+            { action: 'Added item to wishlist', time: '3 hours ago', user: 'You', status: 'info' },
+            { action: 'Payment successful', time: '1 day ago', user: 'You', status: 'success' }
+          ]
+        };
+      case 'workshop':
+        return {
+          stats: [
+            { title: 'Appointments Today', value: '12', change: '+3', icon: Calendar, color: 'blue' },
+            { title: 'Revenue This Week', value: '$2,850', change: '+12%', icon: DollarSign, color: 'green' },
+            { title: 'Active Customers', value: '89', change: '+5', icon: Users, color: 'purple' },
+            { title: 'Service Rating', value: '4.9', change: '+0.1', icon: Star, color: 'orange' }
+          ],
+          recentActivity: [
+            { action: 'Appointment completed', time: '30 minutes ago', user: 'John Smith', status: 'success' },
+            { action: 'New booking received', time: '1 hour ago', user: 'Sarah Johnson', status: 'info' },
+            { action: 'Invoice sent', time: '2 hours ago', user: 'Mike Wilson', status: 'success' }
+          ]
+        };
+      default:
+        return { stats: [], recentActivity: [] };
+    }
+  };
+
+  const dashboardData = getDashboardData();
+
+  const renderOverview = () => (
+    <div className="space-y-6">
+      {/* Stats Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {dashboardData.stats.map((stat, index) => (
+          <Card key={index} className="hover:shadow-lg transition-shadow">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{stat.title}</p>
+                  <p className="text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</p>
+                </div>
+                <div className={`w-12 h-12 rounded-lg bg-${stat.color}-100 flex items-center justify-center`}>
+                  <stat.icon className={`w-6 h-6 text-${stat.color}-600`} />
+                </div>
               </div>
+              <div className="mt-4 flex items-center">
+                <ArrowUp className="w-4 h-4 text-green-600 mr-1" />
+                <span className="text-sm text-green-600">{stat.change}</span>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* Chart Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <BarChart3 className="w-5 h-5 mr-2" />
+              Performance Chart
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="h-64 bg-gradient-to-r from-blue-100 to-purple-100 rounded-lg flex items-center justify-center">
+              <LineChart className="w-16 h-16 text-blue-600" />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <PieChart className="w-5 h-5 mr-2" />
+              Distribution
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="h-64 bg-gradient-to-r from-green-100 to-teal-100 rounded-lg flex items-center justify-center">
+              <PieChart className="w-16 h-16 text-green-600" />
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Recent Activity */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Activity className="w-5 h-5 mr-2" />
+            Recent Activity
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {dashboardData.recentActivity.map((activity, index) => (
+              <div key={index} className="flex items-center space-x-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div className={`w-2 h-2 rounded-full ${activity.status === 'success' ? 'bg-green-500' : 'bg-blue-500'}`} />
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-gray-900 dark:text-white">{activity.action}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">{activity.user} • {activity.time}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderAnalytics = () => (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Analytics Dashboard</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-blue-600">68%</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Growth Rate</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-green-600">$24K</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Monthly Revenue</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-purple-600">1.2K</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">New Users</div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderManagement = () => (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Management Tools</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Button variant="outline" className="h-20 flex flex-col items-center">
+              <Users className="w-6 h-6 mb-2" />
+              User Management
+            </Button>
+            <Button variant="outline" className="h-20 flex flex-col items-center">
+              <Package className="w-6 h-6 mb-2" />
+              Product Management
+            </Button>
+            <Button variant="outline" className="h-20 flex flex-col items-center">
+              <ShoppingCart className="w-6 h-6 mb-2" />
+              Order Management
+            </Button>
+            <Button variant="outline" className="h-20 flex flex-col items-center">
+              <Settings className="w-6 h-6 mb-2" />
+              System Settings
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderSettings = () => (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Settings</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-xl font-bold text-gray-900 dark:text-white">
-                  {config.title}
-                </h1>
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                  {config.subtitle}
-                </p>
+                <h3 className="text-sm font-medium text-gray-900 dark:text-white">Notifications</h3>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Manage your notification preferences</p>
+              </div>
+              <Button variant="outline" size="sm">Configure</Button>
+            </div>
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-sm font-medium text-gray-900 dark:text-white">Security</h3>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Update password and security settings</p>
+              </div>
+              <Button variant="outline" size="sm">Configure</Button>
+            </div>
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-sm font-medium text-gray-900 dark:text-white">Preferences</h3>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Customize your dashboard experience</p>
+              </div>
+              <Button variant="outline" size="sm">Configure</Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'overview': return renderOverview();
+      case 'analytics': return renderAnalytics();
+      case 'performance': return renderPerformance();
+      case 'orders': return renderOrders();
+      case 'products': return renderProducts();
+      case 'customers': return renderCustomers();
+      case 'wishlist': return renderWishlist();
+      case 'reviews': return renderReviews();
+      case 'payments': return renderPayments();
+      case 'ai-assistant': return renderAIAssistant();
+      case 'crm': return renderCRM();
+      case 'invoicing': return renderInvoicing();
+      case 'calendar': return renderCalendar();
+      case 'email-marketing': return renderEmailMarketing();
+      case 'pos': return renderPOS();
+      case 'services': return renderServices();
+      case 'appointments': return renderAppointments();
+      case 'service-records': return renderServiceRecords();
+      case 'billing': return renderBilling();
+      case 'listings': return renderListings();
+      case 'local-business': return renderLocalBusiness();
+      case 'claims': return renderClaims();
+      case 'commission': return renderCommission();
+      case 'autoblog': return renderAutoblog();
+      case 'seo': return renderSEO();
+      case 'content-library': return renderContentLibrary();
+      case 'profile': return renderProfile();
+      case 'addresses': return renderAddresses();
+      case 'payment-methods': return renderPaymentMethods();
+      case 'notifications': return renderNotifications();
+      case 'security': return renderSecurity();
+      case 'system-admin': return renderSystemAdmin();
+      case 'database': return renderDatabase();
+      case 'user-management': return renderUserManagement();
+      case 'module-management': return renderModuleManagement();
+      case 'system-logs': return renderSystemLogs();
+      case 'platform-settings': return renderPlatformSettings();
+      case 'general-settings': return renderGeneralSettings();
+      case 'language': return renderLanguage();
+      case 'notification-settings': return renderNotificationSettings();
+      case 'privacy': return renderPrivacy();
+      default: return renderOverview();
+    }
+  };
+
+  // Enhanced render functions for key sections
+  const renderPerformance = () => (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <TrendingUp className="w-5 h-5 mr-2" />
+            Performance Metrics
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-green-600">↑15%</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Revenue Growth</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-blue-600">92%</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Customer Satisfaction</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-purple-600">4.2x</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">ROI Improvement</div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderOrders = () => (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <ShoppingCart className="w-5 h-5 mr-2" />
+            Recent Orders
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {[
+              { id: 'ORD-001', customer: 'John Doe', amount: '$89.99', status: 'Processing', date: '2024-01-15' },
+              { id: 'ORD-002', customer: 'Jane Smith', amount: '$156.50', status: 'Shipped', date: '2024-01-14' },
+              { id: 'ORD-003', customer: 'Mike Johnson', amount: '$34.99', status: 'Delivered', date: '2024-01-13' }
+            ].map((order, index) => (
+              <div key={index} className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div>
+                  <p className="font-medium text-gray-900 dark:text-white">{order.id}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">{order.customer} • {order.date}</p>
+                </div>
+                <div className="text-right">
+                  <p className="font-semibold text-gray-900 dark:text-white">{order.amount}</p>
+                  <Badge variant="outline" className="text-xs">{order.status}</Badge>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderProducts = () => (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Package className="w-5 h-5 mr-2" />
+            Product Management
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { name: 'Wireless Headphones', price: '$89.99', stock: 45, sales: 156 },
+              { name: 'Smart Watch', price: '$299.99', stock: 23, sales: 89 },
+              { name: 'Bluetooth Speaker', price: '$59.99', stock: 67, sales: 234 }
+            ].map((product, index) => (
+              <div key={index} className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <h3 className="font-medium text-gray-900 dark:text-white">{product.name}</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{product.price}</p>
+                <div className="flex justify-between text-xs">
+                  <span>Stock: {product.stock}</span>
+                  <span>Sales: {product.sales}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderAIAssistant = () => (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Bot className="w-5 h-5 mr-2" />
+            Jarvis AI Assistant
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+              <p className="text-sm text-blue-800 dark:text-blue-200">
+                👋 Hello! I'm Jarvis, your AI business assistant. I can help you with analytics, customer insights, inventory management, and more.
+              </p>
+            </div>
+            <div className="flex space-x-2">
+              <Button variant="outline" size="sm">📊 Sales Analysis</Button>
+              <Button variant="outline" size="sm">👥 Customer Insights</Button>
+              <Button variant="outline" size="sm">📦 Inventory Check</Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderCRM = () => (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Users className="w-5 h-5 mr-2" />
+            Customer Relationship Management
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h3 className="font-medium text-gray-900 dark:text-white mb-3">Recent Leads</h3>
+              <div className="space-y-2">
+                {['John Smith - Hot Lead', 'Sarah Johnson - Follow Up', 'Mike Wilson - Qualified'].map((lead, index) => (
+                  <div key={index} className="p-2 bg-gray-50 dark:bg-gray-800 rounded text-sm">
+                    {lead}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 className="font-medium text-gray-900 dark:text-white mb-3">Pipeline Status</h3>
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span>Prospects</span>
+                  <span className="font-medium">45</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span>Qualified</span>
+                  <span className="font-medium">23</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span>Closed</span>
+                  <span className="font-medium">12</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  // Placeholder render functions for other sections
+  const renderCustomers = () => <div className="p-8 text-center text-gray-500">Customer management interface</div>;
+  const renderWishlist = () => <div className="p-8 text-center text-gray-500">Wishlist management</div>;
+  const renderReviews = () => <div className="p-8 text-center text-gray-500">Reviews and ratings</div>;
+  const renderPayments = () => <div className="p-8 text-center text-gray-500">Payment processing</div>;
+  const renderInvoicing = () => <div className="p-8 text-center text-gray-500">Invoicing system</div>;
+  const renderCalendar = () => <div className="p-8 text-center text-gray-500">Calendar and scheduling</div>;
+  const renderEmailMarketing = () => <div className="p-8 text-center text-gray-500">Email marketing campaigns</div>;
+  const renderPOS = () => <div className="p-8 text-center text-gray-500">Point of Sale system</div>;
+  const renderServices = () => <div className="p-8 text-center text-gray-500">Service management</div>;
+  const renderAppointments = () => <div className="p-8 text-center text-gray-500">Appointment scheduling</div>;
+  const renderServiceRecords = () => <div className="p-8 text-center text-gray-500">Service history records</div>;
+  const renderBilling = () => <div className="p-8 text-center text-gray-500">Billing and invoicing</div>;
+  const renderListings = () => <div className="p-8 text-center text-gray-500">Business directory listings</div>;
+  const renderLocalBusiness = () => <div className="p-8 text-center text-gray-500">Local business directory</div>;
+  const renderClaims = () => <div className="p-8 text-center text-gray-500">Business claim management</div>;
+  const renderCommission = () => <div className="p-8 text-center text-gray-500">Commission tracking</div>;
+  const renderAutoblog = () => <div className="p-8 text-center text-gray-500">Automated blog content</div>;
+  const renderSEO = () => <div className="p-8 text-center text-gray-500">SEO tools and analytics</div>;
+  const renderContentLibrary = () => <div className="p-8 text-center text-gray-500">Content management library</div>;
+  const renderProfile = () => <div className="p-8 text-center text-gray-500">User profile settings</div>;
+  const renderAddresses = () => <div className="p-8 text-center text-gray-500">Address management</div>;
+  const renderPaymentMethods = () => <div className="p-8 text-center text-gray-500">Payment method management</div>;
+  const renderNotifications = () => <div className="p-8 text-center text-gray-500">Notification center</div>;
+  const renderSecurity = () => <div className="p-8 text-center text-gray-500">Security settings</div>;
+  const renderSystemAdmin = () => <div className="p-8 text-center text-gray-500">System administration</div>;
+  const renderDatabase = () => <div className="p-8 text-center text-gray-500">Database management</div>;
+  const renderUserManagement = () => <div className="p-8 text-center text-gray-500">User management system</div>;
+  const renderModuleManagement = () => <div className="p-8 text-center text-gray-500">Module management</div>;
+  const renderSystemLogs = () => <div className="p-8 text-center text-gray-500">System logs and monitoring</div>;
+  const renderPlatformSettings = () => <div className="p-8 text-center text-gray-500">Platform configuration</div>;
+  const renderGeneralSettings = () => <div className="p-8 text-center text-gray-500">General settings</div>;
+  const renderLanguage = () => <div className="p-8 text-center text-gray-500">Language and region settings</div>;
+  const renderNotificationSettings = () => <div className="p-8 text-center text-gray-500">Notification preferences</div>;
+  const renderPrivacy = () => <div className="p-8 text-center text-gray-500">Privacy settings</div>;
+
+  return (
+    <div className="flex h-screen bg-gray-100 dark:bg-gray-900">
+      {/* Sidebar */}
+      <div className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-white dark:bg-gray-800 shadow-lg transition-all duration-300 flex flex-col`}>
+        {/* Sidebar Header */}
+        <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+          <div className="flex items-center justify-between">
+            {!sidebarCollapsed && (
+              <div className="flex items-center">
+                <div className="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold">
+                  A
+                </div>
+                <span className="ml-2 text-lg font-semibold text-gray-900 dark:text-white">AVEENIX</span>
+              </div>
+            )}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+              className="p-2"
+            >
+              {sidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+            </Button>
+          </div>
+        </div>
+
+        {/* Role Selector */}
+        <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+          <div className="space-y-2">
+            {!sidebarCollapsed && (
+              <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Role</p>
+            )}
+            <div className="flex flex-col space-y-1">
+              {['superadmin', 'admin', 'vendor', 'customer', 'workshop'].map((role) => (
+                <Button
+                  key={role}
+                  variant={userRole === role ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => setUserRole(role as any)}
+                  className={`${sidebarCollapsed ? 'px-2' : 'justify-start'} text-xs`}
+                >
+                  {sidebarCollapsed ? role.charAt(0).toUpperCase() : role.charAt(0).toUpperCase() + role.slice(1)}
+                </Button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Navigation */}
+        <nav className="flex-1 p-4 overflow-y-auto">
+          <div className="space-y-1">
+            {!sidebarCollapsed && (
+              <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-4">Navigation</p>
+            )}
+            {navigationSections.map((section) => (
+              <div key={section.id} className="space-y-1">
+                {/* Section Header */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => toggleSection(section.id)}
+                  className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-between'} text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700`}
+                >
+                  <div className="flex items-center">
+                    <section.icon className="w-4 h-4 mr-2" />
+                    {!sidebarCollapsed && (
+                      <span className="text-xs font-medium">{section.label}</span>
+                    )}
+                  </div>
+                  {!sidebarCollapsed && (
+                    <ChevronDown className={`w-3 h-3 transition-transform ${
+                      expandedSections.includes(section.id) ? 'transform rotate-180' : ''
+                    }`} />
+                  )}
+                </Button>
+
+                {/* Section Items */}
+                {(sidebarCollapsed || expandedSections.includes(section.id)) && (
+                  <div className={`space-y-1 ${!sidebarCollapsed ? 'ml-4' : ''}`}>
+                    {section.items.map((item) => (
+                      <Button
+                        key={item.key}
+                        variant={activeTab === item.key ? "default" : "ghost"}
+                        size="sm"
+                        onClick={() => setActiveTab(item.key)}
+                        className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-xs`}
+                      >
+                        <item.icon className="w-3 h-3 mr-2" />
+                        {!sidebarCollapsed && item.label}
+                      </Button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </nav>
+
+        {/* Sidebar Footer */}
+        <div className="p-4 border-t border-gray-200 dark:border-gray-700">
+          <div className="flex items-center space-x-3">
+            <div className="w-8 h-8 bg-gray-300 rounded-full flex-shrink-0" />
+            {!sidebarCollapsed && (
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-gray-900 dark:text-white truncate">John Doe</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{userRole}</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {/* Top Header */}
+        <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+          <div className="flex items-center justify-between h-16 px-6">
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-2 text-sm">
+                <Home className="w-4 h-4 text-gray-500" />
+                <ChevronRight className="w-4 h-4 text-gray-500" />
+                <span className="text-gray-900 dark:text-white capitalize">{activeTab}</span>
               </div>
             </div>
             
             <div className="flex items-center space-x-4">
-              <select 
-                value={currentRole}
-                onChange={(e) => setCurrentRole(e.target.value as UserRole)}
-                className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+              <div className="relative">
+                <Bell className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+                <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full text-xs flex items-center justify-center text-white">3</span>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setLocation('/dashboard-styles')}
               >
-                <option value="customer">Customer</option>
-                <option value="vendor">Vendor</option>
-                <option value="admin">Admin</option>
-                <option value="superadmin">SuperAdmin</option>
-                <option value="workshop">Workshop</option>
-              </select>
-              <Button variant="outline" size="sm">
-                <Bell className="w-4 h-4" />
+                <Eye className="w-4 h-4 mr-2" />
+                View Styles
               </Button>
             </div>
           </div>
-        </div>
-      </header>
+        </header>
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
-            <TabsTrigger value="management">Management</TabsTrigger>
-            <TabsTrigger value="settings">Settings</TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="overview" className="space-y-8">
-            {/* Quick Actions */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {config.quickActions.map((action) => (
-                <Button
-                  key={action.id}
-                  variant="outline"
-                  className="h-20 flex flex-col items-center justify-center space-y-2"
-                  onClick={() => setLocation(action.action)}
-                >
-                  <action.icon className="w-6 h-6" />
-                  <span className="text-sm">{action.title}</span>
-                  {action.count && (
-                    <Badge variant="secondary" className="text-xs">
-                      {action.count}
-                    </Badge>
-                  )}
-                </Button>
-              ))}
+        {/* Main Content Area */}
+        <main className="flex-1 overflow-auto p-6">
+          <div className="max-w-7xl mx-auto">
+            <div className="mb-6">
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                {userRole.charAt(0).toUpperCase() + userRole.slice(1)} Dashboard
+              </h1>
+              <p className="text-gray-600 dark:text-gray-400">
+                Welcome back! Here's your {activeTab} overview.
+              </p>
             </div>
 
-            {/* Main Sections */}
-            <div className="space-y-8">
-              {config.sections.map((section) => (
-                <div key={section.id}>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                    {section.title}
-                  </h3>
-                  {section.content === 'stats' && renderStatsSection(section)}
-                  {section.content === 'table' && renderTableSection(section)}
-                </div>
-              ))}
-            </div>
-
-            {/* Widgets */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {config.widgets.map((widget) => renderWidget(widget))}
-            </div>
-          </TabsContent>
-
-          <TabsContent value="analytics">
-            <Card>
-              <CardHeader>
-                <CardTitle>Analytics & Reports</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 dark:text-gray-400">
-                  Role-specific analytics and reporting tools would be displayed here.
-                </p>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="management">
-            <Card>
-              <CardHeader>
-                <CardTitle>Management Tools</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 dark:text-gray-400">
-                  Role-specific management interfaces would be displayed here.
-                </p>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="settings">
-            <Card>
-              <CardHeader>
-                <CardTitle>Settings & Configuration</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 dark:text-gray-400">
-                  Role-specific settings and configuration options would be displayed here.
-                </p>
-              </CardContent>
-            </Card>
-          </TabsContent>
-        </Tabs>
-      </main>
+            {renderContent()}
+          </div>
+        </main>
+      </div>
     </div>
   );
 }
