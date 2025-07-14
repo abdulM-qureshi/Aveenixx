@@ -1,4 +1,4 @@
-import { FileText, Shield, Lock, Store, Map, ScrollText } from "lucide-react";
+import { FileText, Shield, Lock, Store, Map, ScrollText, RotateCcw, Truck } from "lucide-react";
 
 export interface PolicyItem {
   id: string;
@@ -20,7 +20,7 @@ export const legalPolicies: PolicyItem[] = [
     id: 'privacy-policy',
     name: 'Privacy Policy',
     icon: Shield,
-    href: '/legal/privacy-policy',
+    href: '/privacy-policy',
     description: 'Understand how we protect and use your personal information'
   },
   {
@@ -48,8 +48,22 @@ export const legalPolicies: PolicyItem[] = [
     id: 'terms-of-service',
     name: 'Terms of Service',
     icon: ScrollText,
-    href: '/legal/terms-of-service',
+    href: '/terms-of-service',
     description: 'Terms and conditions for using our platform'
+  },
+  {
+    id: 'returns-policy',
+    name: 'Returns Policy',
+    icon: RotateCcw,
+    href: '/returns',
+    description: 'Learn about our return and refund policies'
+  },
+  {
+    id: 'shipping-policy',
+    name: 'Shipping Policy',
+    icon: Truck,
+    href: '/shipping-info',
+    description: 'Information about shipping options and delivery'
   }
 ];
 
