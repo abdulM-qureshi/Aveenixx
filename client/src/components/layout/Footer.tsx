@@ -435,14 +435,14 @@ export default function Footer() {
               {legalPolicies.slice(0, 3).map((policy) => {
                 const IconComponent = policy.icon;
                 return (
-                  <a 
+                  <Link 
                     key={policy.id}
                     href={policy.href} 
                     className="text-gray-600 dark:text-gray-400 hover-theme-color transition-colors flex items-center"
                   >
                     <IconComponent className="w-4 h-4 mr-1" />
                     {policy.name}
-                  </a>
+                  </Link>
                 );
               })}
             </div>
@@ -457,14 +457,14 @@ export default function Footer() {
               {legalPolicies.slice(3, 6).map((policy) => {
                 const IconComponent = policy.icon;
                 return (
-                  <a 
+                  <Link 
                     key={policy.id}
                     href={policy.href} 
                     className="text-gray-600 dark:text-gray-400 hover-theme-color transition-colors flex items-center"
                   >
                     <IconComponent className="w-4 h-4 mr-1" />
                     {policy.name}
-                  </a>
+                  </Link>
                 );
               })}
             </div>
