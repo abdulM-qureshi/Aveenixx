@@ -72,7 +72,8 @@ import {
   ChevronUp,
   Grid3x3,
   MoreHorizontal,
-  Upload
+  Upload,
+  Store
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -86,7 +87,7 @@ export default function EnterpriseDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [userRole, setUserRole] = useState<'superadmin' | 'admin' | 'vendor' | 'customer' | 'business'>('admin');
-  const [expandedSections, setExpandedSections] = useState<string[]>(['main', 'ecommerce']);
+  const [expandedSections, setExpandedSections] = useState<string[]>(['main', 'ecommerce', 'vendor']);
   const [showColorPicker, setShowColorPicker] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showHeaderDropdown, setShowHeaderDropdown] = useState(false);
@@ -179,14 +180,23 @@ export default function EnterpriseDashboard() {
         label: 'E-Commerce',
         icon: ShoppingCart,
         items: [
-          { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'vendor', 'customer'] },
-          { icon: Package, label: 'Products', key: 'products', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Upload, label: 'Upload Product', key: 'upload-product', roles: ['vendor'] },
-          { icon: Grid3X3, label: 'Product Gallery', key: 'product-gallery', roles: ['vendor'] },
-          { icon: Users, label: 'Customers', key: 'customers', roles: ['superadmin', 'admin', 'business', 'vendor'] },
+          { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'customer'] },
           { icon: Heart, label: 'Wishlist', key: 'wishlist', roles: ['customer'] },
           { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
-          { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'vendor', 'customer'] },
+          { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'customer'] }
+        ]
+      },
+      {
+        id: 'vendor',
+        label: 'Vendor',
+        icon: Store,
+        items: [
+          { icon: ShoppingCart, label: 'Orders', key: 'vendor-orders', roles: ['vendor'] },
+          { icon: Package, label: 'Products', key: 'products', roles: ['vendor'] },
+          { icon: Upload, label: 'Upload Product', key: 'upload-product', roles: ['vendor'] },
+          { icon: Grid3X3, label: 'Product Gallery', key: 'product-gallery', roles: ['vendor'] },
+          { icon: Users, label: 'Customers', key: 'customers', roles: ['vendor'] },
+          { icon: BarChart3, label: 'Analytics', key: 'vendor-analytics', roles: ['vendor'] },
           { icon: DollarSign, label: 'Payouts', key: 'payouts', roles: ['vendor'] },
           { icon: FileText, label: 'Reports', key: 'reports', roles: ['vendor'] }
         ]
@@ -278,7 +288,7 @@ export default function EnterpriseDashboard() {
         case 'admin':
           return true; // Admin sees all sections except superadmin-only features
         case 'vendor':
-          return ['main', 'ecommerce', 'directory', 'account', 'settings'].includes(section.id);
+          return ['main', 'vendor', 'directory', 'account', 'settings'].includes(section.id);
         case 'customer':
           return ['main', 'ecommerce', 'account', 'settings'].includes(section.id);
         case 'business':
@@ -3292,9 +3302,9 @@ export default function EnterpriseDashboard() {
                             setLocation('/vendor/upload');
                           } else if (item.key === 'product-gallery') {
                             setLocation('/vendor/products/listing');
-                          } else if (item.key === 'orders' && userRole === 'vendor') {
+                          } else if (item.key === 'vendor-orders') {
                             setLocation('/vendor/orders');
-                          } else if (item.key === 'analytics' && userRole === 'vendor') {
+                          } else if (item.key === 'vendor-analytics') {
                             setLocation('/vendor/analytics');
                           } else if (item.key === 'customers' && userRole === 'vendor') {
                             setLocation('/vendor/customers');
