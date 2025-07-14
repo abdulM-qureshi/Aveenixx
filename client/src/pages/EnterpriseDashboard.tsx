@@ -155,8 +155,8 @@ export default function EnterpriseDashboard() {
         label: 'Overview',
         icon: LayoutDashboard,
         items: [
-          { icon: BarChart3, label: 'Analytics', key: 'analytics', roles: ['superadmin', 'admin', 'vendor', 'business'] },
-          { icon: TrendingUp, label: 'Performance', key: 'performance', roles: ['superadmin', 'admin', 'vendor', 'business'] }
+          { icon: BarChart3, label: 'Analytics', key: 'analytics', roles: ['superadmin', 'admin', 'vendor', 'business', 'consumer'] },
+          { icon: TrendingUp, label: 'Performance', key: 'performance', roles: ['superadmin', 'admin', 'vendor', 'business', 'consumer'] }
         ]
       },
       {
@@ -477,31 +477,92 @@ export default function EnterpriseDashboard() {
     </div>
   );
 
-  const renderAnalytics = () => (
-    <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>Analytics Dashboard</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-blue-600">68%</div>
-              <div className="text-sm text-gray-600 dark:text-gray-400">Growth Rate</div>
+  const renderAnalytics = () => {
+    const getAnalyticsContent = () => {
+      switch (userRole) {
+        case 'consumer':
+          return (
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Personal Shopping Analytics</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-blue-600">$2,450</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Total Spent</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-green-600">24</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Orders Placed</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-purple-600">$102</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Average Order</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardHeader>
+                  <CardTitle>Shopping Insights</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                      <h4 className="font-semibold text-blue-900 dark:text-blue-300">Favorite Category</h4>
+                      <p className="text-blue-700 dark:text-blue-400">Electronics (40%)</p>
+                    </div>
+                    <div className="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg">
+                      <h4 className="font-semibold text-green-900 dark:text-green-300">Savings</h4>
+                      <p className="text-green-700 dark:text-green-400">$324 saved this year</p>
+                    </div>
+                    <div className="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg">
+                      <h4 className="font-semibold text-purple-900 dark:text-purple-300">Loyalty Points</h4>
+                      <p className="text-purple-700 dark:text-purple-400">2,450 points earned</p>
+                    </div>
+                    <div className="bg-orange-50 dark:bg-orange-900/20 p-4 rounded-lg">
+                      <h4 className="font-semibold text-orange-900 dark:text-orange-300">Wishlist Items</h4>
+                      <p className="text-orange-700 dark:text-orange-400">12 items saved</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-green-600">$24K</div>
-              <div className="text-sm text-gray-600 dark:text-gray-400">Monthly Revenue</div>
+          );
+        default:
+          return (
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Analytics Dashboard</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-blue-600">68%</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Growth Rate</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-green-600">$24K</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Monthly Revenue</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-purple-600">1.2K</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">New Users</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-purple-600">1.2K</div>
-              <div className="text-sm text-gray-600 dark:text-gray-400">New Users</div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
+          );
+      }
+    };
+    
+    return getAnalyticsContent();
+  };
 
   const renderManagement = () => (
     <div className="space-y-6">
@@ -618,34 +679,117 @@ export default function EnterpriseDashboard() {
   };
 
   // Enhanced render functions for key sections
-  const renderPerformance = () => (
-    <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center">
-            <TrendingUp className="w-5 h-5 mr-2" />
-            Performance Metrics
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-green-600">↑15%</div>
-              <div className="text-sm text-gray-600 dark:text-gray-400">Revenue Growth</div>
+  const renderPerformance = () => {
+    const getPerformanceContent = () => {
+      switch (userRole) {
+        case 'consumer':
+          return (
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <TrendingUp className="w-5 h-5 mr-2" />
+                    Personal Performance
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-green-600">↑25%</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Savings Rate</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-blue-600">4.8★</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Review Score</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-purple-600">92%</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Satisfaction</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardHeader>
+                  <CardTitle>Shopping Performance</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600 dark:text-gray-400">Fast Checkout</span>
+                        <span className="text-sm font-medium">95%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                        <div className="bg-green-500 h-2 rounded-full" style={{ width: '95%' }}></div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600 dark:text-gray-400">Review Activity</span>
+                        <span className="text-sm font-medium">78%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                        <div className="bg-blue-500 h-2 rounded-full" style={{ width: '78%' }}></div>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600 dark:text-gray-400">Return Rate</span>
+                        <span className="text-sm font-medium">5%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                        <div className="bg-yellow-500 h-2 rounded-full" style={{ width: '5%' }}></div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600 dark:text-gray-400">Loyalty Score</span>
+                        <span className="text-sm font-medium">88%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                        <div className="bg-purple-500 h-2 rounded-full" style={{ width: '88%' }}></div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-blue-600">92%</div>
-              <div className="text-sm text-gray-600 dark:text-gray-400">Customer Satisfaction</div>
+          );
+        default:
+          return (
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <TrendingUp className="w-5 h-5 mr-2" />
+                    Performance Metrics
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-green-600">↑15%</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Revenue Growth</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-blue-600">92%</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Customer Satisfaction</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-purple-600">4.2x</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">ROI Improvement</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-purple-600">4.2x</div>
-              <div className="text-sm text-gray-600 dark:text-gray-400">ROI Improvement</div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
+          );
+      }
+    };
+    
+    return getPerformanceContent();
+  };
 
   const renderOrders = () => (
     <div className="space-y-6">
