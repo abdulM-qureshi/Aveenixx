@@ -84,7 +84,7 @@ export default function EnterpriseDashboard() {
   const [, setLocation] = useLocation();
   const [activeTab, setActiveTab] = useState('overview');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [userRole, setUserRole] = useState<'superadmin' | 'admin' | 'vendor' | 'customer' | 'workshop'>('admin');
+  const [userRole, setUserRole] = useState<'superadmin' | 'admin' | 'vendor' | 'consumer' | 'business'>('admin');
   const [expandedSections, setExpandedSections] = useState<string[]>(['main']);
   const [showColorPicker, setShowColorPicker] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
@@ -155,8 +155,8 @@ export default function EnterpriseDashboard() {
         label: 'Overview',
         icon: LayoutDashboard,
         items: [
-          { icon: BarChart3, label: 'Analytics', key: 'analytics', roles: ['superadmin', 'admin', 'vendor', 'workshop'] },
-          { icon: TrendingUp, label: 'Performance', key: 'performance', roles: ['superadmin', 'admin', 'vendor', 'workshop'] }
+          { icon: BarChart3, label: 'Analytics', key: 'analytics', roles: ['superadmin', 'admin', 'vendor', 'business'] },
+          { icon: TrendingUp, label: 'Performance', key: 'performance', roles: ['superadmin', 'admin', 'vendor', 'business'] }
         ]
       },
       {
@@ -165,8 +165,8 @@ export default function EnterpriseDashboard() {
         icon: User,
         items: [
           { icon: User, label: 'Profile', key: 'profile', roles: ['all'] },
-          { icon: MapPin, label: 'Addresses', key: 'addresses', roles: ['customer'] },
-          { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['customer'] },
+          { icon: MapPin, label: 'Addresses', key: 'addresses', roles: ['consumer'] },
+          { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['consumer'] },
           { icon: Bell, label: 'Notifications', key: 'notifications', roles: ['all'] },
           { icon: Shield, label: 'Security', key: 'security', roles: ['all'] },
           { icon: HelpCircle, label: 'Help & Support', key: 'help-support', roles: ['all'] },
@@ -178,12 +178,12 @@ export default function EnterpriseDashboard() {
         label: 'E-Commerce',
         icon: ShoppingCart,
         items: [
-          { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'vendor', 'customer'] },
+          { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'vendor', 'consumer'] },
           { icon: Package, label: 'Products', key: 'products', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Users, label: 'Customers', key: 'customers', roles: ['superadmin', 'admin', 'workshop'] },
-          { icon: Heart, label: 'Wishlist', key: 'wishlist', roles: ['customer'] },
+          { icon: Users, label: 'Customers', key: 'customers', roles: ['superadmin', 'admin', 'business'] },
+          { icon: Heart, label: 'Wishlist', key: 'wishlist', roles: ['consumer'] },
           { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
-          { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'vendor', 'customer'] }
+          { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'vendor', 'consumer'] }
         ]
       },
       {
@@ -213,8 +213,8 @@ export default function EnterpriseDashboard() {
         icon: Bot,
         items: [
           { icon: Bot, label: 'AI Assistant', key: 'ai-assistant', roles: ['all'] },
-          { icon: Users, label: 'CRM', key: 'crm', roles: ['superadmin', 'admin', 'vendor', 'workshop'] },
-          { icon: FileText, label: 'Invoicing', key: 'invoicing', roles: ['superadmin', 'admin', 'vendor', 'workshop'] },
+          { icon: Users, label: 'CRM', key: 'crm', roles: ['superadmin', 'admin', 'vendor', 'business'] },
+          { icon: FileText, label: 'Invoicing', key: 'invoicing', roles: ['superadmin', 'admin', 'vendor', 'business'] },
           { icon: Calendar, label: 'Calendar', key: 'calendar', roles: ['all'] },
           { icon: MessageSquare, label: 'Email Marketing', key: 'email-marketing', roles: ['superadmin', 'admin', 'vendor'] },
           { icon: Target, label: 'POS System', key: 'pos', roles: ['superadmin', 'admin', 'vendor'] }
@@ -225,11 +225,11 @@ export default function EnterpriseDashboard() {
         label: 'Custom Apps',
         icon: Wrench,
         items: [
-          { icon: Wrench, label: 'Workshop', key: 'workshop', roles: ['superadmin', 'admin', 'workshop'] },
-          { icon: Wrench, label: 'Services', key: 'services', roles: ['superadmin', 'admin', 'workshop'] },
-          { icon: Calendar, label: 'Appointments', key: 'appointments', roles: ['superadmin', 'admin', 'workshop', 'customer'] },
-          { icon: FileText, label: 'Service Records', key: 'service-records', roles: ['superadmin', 'admin', 'workshop', 'customer'] },
-          { icon: DollarSign, label: 'Billing', key: 'billing', roles: ['superadmin', 'admin', 'workshop'] }
+          { icon: Wrench, label: 'Workshop', key: 'workshop', roles: ['superadmin', 'admin', 'business'] },
+          { icon: Wrench, label: 'Services', key: 'services', roles: ['superadmin', 'admin', 'business'] },
+          { icon: Calendar, label: 'Appointments', key: 'appointments', roles: ['superadmin', 'admin', 'business', 'consumer'] },
+          { icon: FileText, label: 'Service Records', key: 'service-records', roles: ['superadmin', 'admin', 'business', 'consumer'] },
+          { icon: DollarSign, label: 'Billing', key: 'billing', roles: ['superadmin', 'admin', 'business'] }
         ]
       },
       {
@@ -274,9 +274,9 @@ export default function EnterpriseDashboard() {
           return !['workshop'].includes(section.id); // Admin doesn't see workshop-specific sections
         case 'vendor':
           return ['main', 'ecommerce', 'jarvis', 'directory', 'content', 'account', 'settings'].includes(section.id);
-        case 'customer':
+        case 'consumer':
           return ['main', 'ecommerce', 'account', 'settings'].includes(section.id);
-        case 'workshop':
+        case 'business':
           return ['main', 'ecommerce', 'jarvis', 'workshop', 'account', 'settings'].includes(section.id);
         default:
           return true;
@@ -307,10 +307,10 @@ export default function EnterpriseDashboard() {
         return 'Full administrative access to e-commerce operations, user management, and business analytics.';
       case 'vendor':
         return 'Manage your store, products, orders, and track your sales performance and payouts.';
-      case 'customer':
+      case 'consumer':
         return 'Track your orders, manage your account, wishlist, and explore personalized recommendations.';
-      case 'workshop':
-        return 'Manage your services, appointments, customer records, and workshop operations.';
+      case 'business':
+        return 'Manage your business operations, services, appointments, customer records, and use our SaaS tools.';
       default:
         return 'Welcome back! Here\'s your dashboard overview.';
     }
@@ -3089,7 +3089,7 @@ export default function EnterpriseDashboard() {
                 userRole === 'superadmin' ? 'bg-red-500' :
                 userRole === 'admin' ? 'bg-blue-500' :
                 userRole === 'vendor' ? 'bg-green-500' :
-                userRole === 'customer' ? 'bg-purple-500' :
+                userRole === 'consumer' ? 'bg-purple-500' :
                 'bg-orange-500'
               }`} />
               <span className="text-sm font-medium text-gray-900 dark:text-white capitalize">
@@ -3188,8 +3188,8 @@ export default function EnterpriseDashboard() {
                   { role: 'superadmin', label: 'SuperAdmin', color: 'bg-red-500' },
                   { role: 'admin', label: 'Admin', color: 'bg-blue-500' },
                   { role: 'vendor', label: 'Vendor', color: 'bg-green-500' },
-                  { role: 'customer', label: 'Customer', color: 'bg-purple-500' },
-                  { role: 'workshop', label: 'Workshop', color: 'bg-orange-500' }
+                  { role: 'consumer', label: 'Consumer', color: 'bg-purple-500' },
+                  { role: 'business', label: 'Business', color: 'bg-orange-500' }
                 ].map((roleInfo) => (
                   <Button
                     key={roleInfo.role}
