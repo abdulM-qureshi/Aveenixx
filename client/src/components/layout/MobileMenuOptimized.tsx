@@ -372,7 +372,7 @@ export default function MobileMenu() {
                       {legalPolicies.map((policy, index) => (
                         <a key={index} href={policy.href} className={BUTTON_CLASSES}>
                           <policy.icon className="w-4 h-4 mr-2 theme-color" />
-                          <span className="flex-1 text-sm">{policy.title}</span>
+                          <span className="flex-1 text-sm">{policy.name}</span>
                         </a>
                       ))}
                     </div>
