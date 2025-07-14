@@ -204,7 +204,7 @@ export default function EnterpriseDashboard() {
       },
       {
         id: 'directory',
-        label: 'Business Directory',
+        label: 'Network',
         icon: Building,
         items: [
           { icon: Building, label: 'Listings', key: 'listings', roles: ['superadmin', 'admin', 'vendor', 'business'] },
@@ -215,7 +215,7 @@ export default function EnterpriseDashboard() {
       },
       {
         id: 'content',
-        label: 'Content Management',
+        label: 'Auto Blogs',
         icon: FileText,
         items: [
           { icon: FileText, label: 'Autoblog', key: 'autoblog', roles: ['superadmin', 'admin'] },

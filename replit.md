@@ -38,7 +38,7 @@ Aveenix is a comprehensive unified SaaS + E-Commerce platform ecosystem built wi
 - **Capabilities**: Universal customer dashboard across all modules
 - **Route**: `/portal` - unified customer experience
 
-### 6. Business Directory (Coming Soon)
+### 6. Network (Coming Soon)
 - **Status**: Architecture implemented, awaiting directory features
 - **Features**: Claimable business listings, commission tracking
 - **Capabilities**: Directory management with affiliate integration

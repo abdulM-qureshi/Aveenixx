@@ -174,7 +174,7 @@ function Router() {
         )}
       </Route>
       
-      {/* Business Directory */}
+      {/* Network */}
       <Route path="/directory">
         {() => (
           <BaseLayout>
