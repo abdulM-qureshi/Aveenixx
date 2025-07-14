@@ -12,6 +12,12 @@ import {
 } from 'lucide-react';
 import { useLocation } from 'wouter';
 
+// Import different dashboard components
+import { AdminDashboard } from '@/components/AdminDashboard';
+import AccountDashboard from '@/pages/AccountDashboard';
+import VendorDashboard from '@/pages/VendorDashboard';
+import JarvisDashboard from '@/pages/jarvis/JarvisDashboard';
+
 type UserRole = 'superadmin' | 'admin' | 'vendor' | 'customer' | 'workshop';
 
 interface DashboardModule {
@@ -26,7 +32,49 @@ interface DashboardModule {
 
 export default function UniversalDashboard() {
   const [, setLocation] = useLocation();
-  const [currentRole, setCurrentRole] = useState<UserRole>('superadmin'); // Demo role switching
+  const [currentRole, setCurrentRole] = useState<UserRole>('customer'); // Demo role switching
+
+  // Role-based dashboard content
+  const getDashboardContent = (role: UserRole) => {
+    switch (role) {
+      case 'customer':
+        return {
+          title: 'Customer Account',
+          subtitle: 'Manage your orders, wishlist, and account settings',
+          content: 'account'
+        };
+      case 'vendor':
+        return {
+          title: 'Vendor Dashboard',
+          subtitle: 'Manage your products, orders, and business analytics',
+          content: 'vendor'
+        };
+      case 'admin':
+        return {
+          title: 'Admin Dashboard',
+          subtitle: 'Platform administration and user management',
+          content: 'admin'
+        };
+      case 'superadmin':
+        return {
+          title: 'SuperAdmin Dashboard',
+          subtitle: 'Complete platform control and system management',
+          content: 'superadmin'
+        };
+      case 'workshop':
+        return {
+          title: 'Workshop Dashboard',
+          subtitle: 'Vehicle management and service tracking',
+          content: 'workshop'
+        };
+      default:
+        return {
+          title: 'Dashboard',
+          subtitle: 'Welcome to your dashboard',
+          content: 'modules'
+        };
+    }
+  };
 
   const modules: DashboardModule[] = [
     {
@@ -157,53 +205,74 @@ export default function UniversalDashboard() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-            Welcome to your dashboard
+            {getDashboardContent(currentRole).title}
           </h2>
           <p className="text-gray-600 dark:text-gray-400">
-            Access all your business tools and services from one unified platform
+            {getDashboardContent(currentRole).subtitle}
           </p>
         </div>
 
-        {/* Module Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {availableModules.map((module) => (
-            <div
-              key={module.id}
-              className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow cursor-pointer"
-              onClick={() => module.status === 'active' && setLocation(module.route)}
-            >
-              <div className="p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center text-white">
-                    <module.icon className="w-6 h-6" />
-                  </div>
-                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(module.status)}`}>
-                    {getStatusText(module.status)}
-                  </span>
-                </div>
-                
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                  {module.name}
-                </h3>
-                
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                  {module.description}
-                </p>
-                
-                <button 
-                  className={`w-full py-2 px-4 rounded-lg text-sm font-medium transition-colors ${
-                    module.status === 'active'
-                      ? 'bg-blue-600 text-white hover:bg-blue-700'
-                      : 'bg-gray-100 text-gray-500 cursor-not-allowed dark:bg-gray-700 dark:text-gray-400'
-                  }`}
-                  disabled={module.status !== 'active'}
+        {/* Role-specific Content */}
+        {getDashboardContent(currentRole).content === 'account' && <AccountDashboard />}
+        {getDashboardContent(currentRole).content === 'vendor' && <VendorDashboard />}
+        {getDashboardContent(currentRole).content === 'admin' && <AdminDashboard />}
+        {getDashboardContent(currentRole).content === 'superadmin' && <AdminDashboard />}
+        {getDashboardContent(currentRole).content === 'workshop' && (
+          <div className="text-center py-12">
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+              Workshop Management
+            </h3>
+            <p className="text-gray-600 dark:text-gray-400">
+              Workshop features coming soon...
+            </p>
+          </div>
+        )}
+        {getDashboardContent(currentRole).content === 'modules' && (
+          <div>
+            {/* Module Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {availableModules.map((module) => (
+                <div
+                  key={module.id}
+                  className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow cursor-pointer"
+                  onClick={() => module.status === 'active' && setLocation(module.route)}
                 >
-                  {module.status === 'active' ? 'Open Module' : 'Coming Soon'}
-                </button>
-              </div>
+                  <div className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center text-white">
+                        <module.icon className="w-6 h-6" />
+                      </div>
+                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(module.status)}`}>
+                        {getStatusText(module.status)}
+                      </span>
+                    </div>
+                    
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                      {module.name}
+                    </h3>
+                    
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                      {module.description}
+                    </p>
+                    
+                    <button 
+                      className={`w-full py-2 px-4 rounded-lg text-sm font-medium transition-colors ${
+                        module.status === 'active'
+                          ? 'bg-blue-600 text-white hover:bg-blue-700'
+                          : 'bg-gray-100 text-gray-500 cursor-not-allowed dark:bg-gray-700 dark:text-gray-400'
+                      }`}
+                      disabled={module.status !== 'active'}
+                    >
+                      {module.status === 'active' ? 'Open Module' : 'Coming Soon'}
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        )}
+
+
 
         {/* Platform Stats */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
