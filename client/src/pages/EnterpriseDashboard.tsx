@@ -135,9 +135,10 @@ export default function EnterpriseDashboard() {
       },
       {
         id: 'workshop',
-        label: 'Workshop Management',
+        label: 'Custom Apps',
         icon: Wrench,
         items: [
+          { icon: Wrench, label: 'Workshop', key: 'workshop', roles: ['superadmin', 'admin', 'workshop'] },
           { icon: Wrench, label: 'Services', key: 'services', roles: ['superadmin', 'admin', 'workshop'] },
           { icon: Calendar, label: 'Appointments', key: 'appointments', roles: ['superadmin', 'admin', 'workshop', 'customer'] },
           { icon: FileText, label: 'Service Records', key: 'service-records', roles: ['superadmin', 'admin', 'workshop', 'customer'] },
