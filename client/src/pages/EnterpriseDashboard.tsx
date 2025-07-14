@@ -67,10 +67,9 @@ export default function EnterpriseDashboard() {
     const sections = [
       {
         id: 'main',
-        label: 'Main Dashboard',
+        label: 'Overview',
         icon: LayoutDashboard,
         items: [
-          { icon: LayoutDashboard, label: 'Overview', key: 'overview', roles: ['all'] },
           { icon: BarChart3, label: 'Analytics', key: 'analytics', roles: ['superadmin', 'admin', 'vendor', 'workshop'] },
           { icon: TrendingUp, label: 'Performance', key: 'performance', roles: ['superadmin', 'admin', 'vendor', 'workshop'] }
         ]
