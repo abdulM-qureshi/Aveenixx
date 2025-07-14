@@ -68,6 +68,31 @@ export default function EnterpriseDashboard() {
   const [showColorPicker, setShowColorPicker] = useState(false);
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
 
+  // Color theme options
+  const popularColors = [
+    { name: 'Yellow', value: 'yellow', color: 'bg-yellow-500' },
+    { name: 'Blue', value: 'blue', color: 'bg-blue-500' },
+    { name: 'Green', value: 'emerald', color: 'bg-emerald-500' },
+    { name: 'Purple', value: 'purple', color: 'bg-purple-500' },
+    { name: 'Red', value: 'red', color: 'bg-red-500' },
+    { name: 'Orange', value: 'orange', color: 'bg-orange-500' }
+  ];
+
+  const extendedColors = [
+    { name: 'Teal', value: 'teal', color: 'bg-teal-500' },
+    { name: 'Indigo', value: 'indigo', color: 'bg-indigo-500' },
+    { name: 'Pink', value: 'pink', color: 'bg-pink-500' },
+    { name: 'Lime', value: 'lime', color: 'bg-lime-500' },
+    { name: 'Cyan', value: 'cyan', color: 'bg-cyan-500' },
+    { name: 'Amber', value: 'amber', color: 'bg-amber-500' },
+    { name: 'Emerald', value: 'emerald', color: 'bg-emerald-500' },
+    { name: 'Violet', value: 'violet', color: 'bg-violet-500' },
+    { name: 'Rose', value: 'rose', color: 'bg-rose-500' },
+    { name: 'Sky', value: 'sky', color: 'bg-sky-500' },
+    { name: 'Fuchsia', value: 'fuchsia', color: 'bg-fuchsia-500' },
+    { name: 'Slate', value: 'slate', color: 'bg-slate-500' }
+  ];
+
   // Close color picker with Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -742,32 +767,6 @@ export default function EnterpriseDashboard() {
   const renderSystemLogs = () => <div className="p-8 text-center text-gray-500">System logs and monitoring</div>;
   const renderPlatformSettings = () => <div className="p-8 text-center text-gray-500">Platform configuration</div>;
   const renderGeneralSettings = () => {
-    const popularColors = [
-      { name: 'Yellow', value: 'yellow', color: 'bg-yellow-500' },
-      { name: 'Blue', value: 'blue', color: 'bg-blue-500' },
-      { name: 'Green', value: 'emerald', color: 'bg-emerald-500' },
-      { name: 'Purple', value: 'purple', color: 'bg-purple-500' },
-      { name: 'Red', value: 'red', color: 'bg-red-500' },
-      { name: 'Orange', value: 'orange', color: 'bg-orange-500' }
-    ];
-
-    const extendedColors = [
-      { name: 'Teal', value: 'teal', color: 'bg-teal-500' },
-      { name: 'Indigo', value: 'indigo', color: 'bg-indigo-500' },
-      { name: 'Pink', value: 'pink', color: 'bg-pink-500' },
-      { name: 'Lime', value: 'lime', color: 'bg-lime-500' },
-      { name: 'Cyan', value: 'cyan', color: 'bg-cyan-500' },
-      { name: 'Amber', value: 'amber', color: 'bg-amber-500' },
-      { name: 'Emerald', value: 'emerald', color: 'bg-emerald-500' },
-      { name: 'Violet', value: 'violet', color: 'bg-violet-500' },
-      { name: 'Rose', value: 'rose', color: 'bg-rose-500' },
-      { name: 'Sky', value: 'sky', color: 'bg-sky-500' },
-      { name: 'Fuchsia', value: 'fuchsia', color: 'bg-fuchsia-500' },
-      { name: 'Slate', value: 'slate', color: 'bg-slate-500' }
-    ];
-
-
-
     return (
       <div className="p-8 space-y-8">
         <div>
@@ -844,8 +843,14 @@ export default function EnterpriseDashboard() {
 
         {/* Color Picker Popup */}
         {showColorPicker && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
+          <div 
+            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+            onClick={() => setShowColorPicker(false)}
+          >
+            <div 
+              className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                   <Palette className="w-5 h-5" />
