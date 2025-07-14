@@ -825,7 +825,7 @@ export default function EnterpriseDashboard() {
         </nav>
 
         {/* Sidebar Footer */}
-        <div className="px-4 py-3 border-t border-gray-200 dark:border-gray-700">
+        <div className="px-4 py-2 border-t border-gray-200 dark:border-gray-700">
           <div className="flex items-center space-x-3">
             <div className="w-8 h-8 bg-gray-300 rounded-full flex-shrink-0" />
             {!sidebarCollapsed && (
