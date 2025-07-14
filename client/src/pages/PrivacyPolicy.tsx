@@ -1,270 +1,360 @@
-import { Shield, Eye, Lock, UserCheck, Globe, Mail } from 'lucide-react';
+import { useState } from 'react';
+import { 
+  Shield, 
+  Eye, 
+  Lock, 
+  Database, 
+  Share2,
+  Settings,
+  AlertTriangle,
+  CheckCircle,
+  Clock,
+  Mail,
+  Phone,
+  Globe
+} from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
 export default function PrivacyPolicy() {
-  const lastUpdated = "January 13, 2025";
+  const [activeTab, setActiveTab] = useState('privacy');
 
-  const sections = [
-    {
-      id: "information-collection",
-      title: "Information We Collect",
-      icon: <Eye className="w-5 h-5" />,
-      content: [
-        {
-          subtitle: "Personal Information",
-          text: "We collect information you provide directly to us, such as when you create an account, make a purchase, subscribe to our newsletter, or contact us for support. This may include your name, email address, phone number, billing address, shipping address, and payment information."
-        },
-        {
-          subtitle: "Automatically Collected Information",
-          text: "We automatically collect certain information when you use our platform, including your IP address, browser type, operating system, referring URLs, pages viewed, time spent on pages, and other usage data through cookies and similar technologies."
-        },
-        {
-          subtitle: "Business Information",
-          text: "For business accounts, we may collect additional information such as business name, tax ID, business address, and other information necessary to provide our services and comply with applicable laws."
-        }
-      ]
-    },
-    {
-      id: "how-we-use",
-      title: "How We Use Your Information",
-      icon: <UserCheck className="w-5 h-5" />,
-      content: [
-        {
-          subtitle: "Service Provision",
-          text: "We use your information to provide, maintain, and improve our services, process transactions, send you transaction-related communications, and provide customer support."
-        },
-        {
-          subtitle: "Communication",
-          text: "We may use your contact information to send you updates about our services, promotional materials, and other information that may be of interest to you. You can opt out of marketing communications at any time."
-        },
-        {
-          subtitle: "Analytics and Improvement",
-          text: "We analyze usage patterns and feedback to improve our platform, develop new features, and enhance user experience."
-        },
-        {
-          subtitle: "Legal Compliance",
-          text: "We may use your information to comply with applicable laws, regulations, legal processes, or enforceable governmental requests."
-        }
-      ]
-    },
-    {
-      id: "information-sharing",
-      title: "Information Sharing and Disclosure",
-      icon: <Globe className="w-5 h-5" />,
-      content: [
-        {
-          subtitle: "Service Providers",
-          text: "We may share your information with third-party service providers who perform services on our behalf, such as payment processing, data analysis, email delivery, hosting services, and customer service."
-        },
-        {
-          subtitle: "Business Partners",
-          text: "With your consent, we may share information with business partners to provide you with products or services you request or to support your business operations."
-        },
-        {
-          subtitle: "Legal Requirements",
-          text: "We may disclose your information if required by law, court order, or government request, or if we believe disclosure is necessary to protect our rights, property, or safety, or that of others."
-        },
-        {
-          subtitle: "Business Transfers",
-          text: "In the event of a merger, acquisition, or sale of assets, your information may be transferred to the acquiring entity, subject to the same privacy protections."
-        }
-      ]
-    },
-    {
-      id: "data-security",
-      title: "Data Security",
-      icon: <Lock className="w-5 h-5" />,
-      content: [
-        {
-          subtitle: "Security Measures",
-          text: "We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction."
-        },
-        {
-          subtitle: "Encryption",
-          text: "We use industry-standard encryption to protect sensitive information during transmission and storage, including SSL/TLS encryption for data in transit and AES encryption for data at rest."
-        },
-        {
-          subtitle: "Access Controls",
-          text: "We limit access to personal information to employees, contractors, and agents who need to know that information to operate, develop, or improve our services."
-        },
-        {
-          subtitle: "Regular Audits",
-          text: "We regularly review and audit our security practices and update our security measures as needed to maintain the highest level of protection."
-        }
-      ]
-    }
+  const tabs = [
+    { id: 'privacy', label: 'Privacy Policy', icon: Shield },
+    { id: 'collection', label: 'Data Collection', icon: Database },
+    { id: 'usage', label: 'Data Usage', icon: Eye },
+    { id: 'sharing', label: 'Data Sharing', icon: Share2 },
+    { id: 'rights', label: 'Your Rights', icon: Settings }
   ];
 
+  const lastUpdated = "January 1, 2024";
+
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Hero Section */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="text-center">
-            <Shield className="w-16 h-16 mx-auto text-blue-600 mb-6" />
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+    <MainEcommerceLayout subtitle="Privacy Policy">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        {/* Hero Section */}
+        <div className="relative bg-gradient-to-r from-blue-500 to-purple-600 py-20">
+          <div className="absolute inset-0 bg-black/20"></div>
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-6">
+              <Shield className="w-8 h-8 text-white" />
+            </div>
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
               Privacy Policy
             </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-4">
-              Learn how we collect, use, and protect your personal information when you use the Aveenix platform.
+            <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+              Your privacy is important to us. Learn how we collect, use, and protect your data.
             </p>
-            <p className="text-sm text-gray-500 dark:text-gray-500">
-              Last updated: {lastUpdated}
-            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button size="lg" className="bg-white text-gray-900 hover:bg-gray-100">
+                <Mail className="w-5 h-5 mr-2" />
+                Contact Privacy Team
+              </Button>
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-gray-900">
+                <Settings className="w-5 h-5 mr-2" />
+                Privacy Settings
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Introduction */}
-        <Card className="mb-8">
-          <CardContent className="p-8">
-            <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
-              At Aveenix, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our platform and services.
-            </p>
-            <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-              By using our services, you agree to the collection and use of information in accordance with this policy. We encourage you to read this policy carefully and contact us if you have any questions.
-            </p>
-          </CardContent>
-        </Card>
+        {/* Main Content */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24">
+          {/* Tab Navigation */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm mb-6">
+            <div className="border-b border-gray-200 dark:border-gray-700">
+              <div className="flex overflow-x-auto scrollbar-hide">
+                {tabs.map((tab) => {
+                  const Icon = tab.icon;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`flex items-center px-6 py-4 text-sm font-medium border-b-2 whitespace-nowrap transition-colors ${
+                        activeTab === tab.id
+                          ? 'border-blue-500 text-blue-600 dark:text-blue-400'
+                          : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
+                      }`}
+                    >
+                      <Icon className="w-5 h-5 mr-2" />
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
 
-        {/* Main Sections */}
-        <div className="space-y-8">
-          {sections.map((section) => (
-            <Card key={section.id}>
+          {/* Content Sections */}
+          <div className="space-y-6">
+            {/* Last Updated */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
+              <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
+                <Clock className="w-4 h-4 mr-2" />
+                Last updated: {lastUpdated}
+              </div>
+            </div>
+
+            {activeTab === 'privacy' && (
+              <div className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <Shield className="w-5 h-5 mr-2 text-blue-500" />
+                      Privacy Policy Overview
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Our Commitment to Privacy</h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        At AVEENIX, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our services.
+                      </p>
+                    </section>
+
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Information We Collect</h3>
+                      <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                        <li className="flex items-start">
+                          <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                          Personal information you provide (name, email, phone number)
+                        </li>
+                        <li className="flex items-start">
+                          <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                          Usage data and analytics
+                        </li>
+                        <li className="flex items-start">
+                          <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                          Device and browser information
+                        </li>
+                        <li className="flex items-start">
+                          <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                          Location data (with your consent)
+                        </li>
+                      </ul>
+                    </section>
+
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">How We Use Your Information</h3>
+                      <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                        <li className="flex items-start">
+                          <CheckCircle className="w-4 h-4 mr-2 text-blue-500 mt-0.5" />
+                          To provide and improve our services
+                        </li>
+                        <li className="flex items-start">
+                          <CheckCircle className="w-4 h-4 mr-2 text-blue-500 mt-0.5" />
+                          To personalize your experience
+                        </li>
+                        <li className="flex items-start">
+                          <CheckCircle className="w-4 h-4 mr-2 text-blue-500 mt-0.5" />
+                          To communicate with you about our services
+                        </li>
+                        <li className="flex items-start">
+                          <CheckCircle className="w-4 h-4 mr-2 text-blue-500 mt-0.5" />
+                          To comply with legal obligations
+                        </li>
+                      </ul>
+                    </section>
+
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Data Protection Measures</h3>
+                      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                        <p className="text-blue-800 dark:text-blue-200">
+                          We implement industry-standard security measures including encryption, secure servers, and regular security audits to protect your personal information.
+                        </p>
+                      </div>
+                    </section>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            {activeTab === 'collection' && (
+              <div className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <Database className="w-5 h-5 mr-2 text-green-500" />
+                      Data Collection
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Personal Information</h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        We collect personal information you voluntarily provide when creating an account, making purchases, or contacting us.
+                      </p>
+                    </section>
+
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Automatically Collected Information</h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        We automatically collect certain information about your device and how you interact with our services, including IP address, browser type, and usage patterns.
+                      </p>
+                    </section>
+
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Cookies and Tracking</h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        We use cookies and similar tracking technologies to enhance your experience and analyze site usage. You can control cookie preferences through your browser settings.
+                      </p>
+                    </section>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            {activeTab === 'usage' && (
+              <div className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <Eye className="w-5 h-5 mr-2 text-purple-500" />
+                      Data Usage
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Service Provision</h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        We use your data to provide, maintain, and improve our services, including processing transactions and providing customer support.
+                      </p>
+                    </section>
+
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Personalization</h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        Your data helps us personalize your experience, recommend relevant products, and customize content to your preferences.
+                      </p>
+                    </section>
+
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Analytics and Improvements</h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        We analyze usage patterns to understand how our services are used and to make improvements to functionality and user experience.
+                      </p>
+                    </section>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            {activeTab === 'sharing' && (
+              <div className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <Share2 className="w-5 h-5 mr-2 text-orange-500" />
+                      Data Sharing
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Service Providers</h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        We may share your data with trusted third-party service providers who assist in delivering our services, such as payment processors and hosting providers.
+                      </p>
+                    </section>
+
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Legal Requirements</h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        We may disclose your information if required by law, court order, or governmental request, or to protect our rights and safety.
+                      </p>
+                    </section>
+
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Business Transfers</h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        In the event of a merger, acquisition, or sale of assets, your personal information may be transferred to the new entity.
+                      </p>
+                    </section>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            {activeTab === 'rights' && (
+              <div className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <Settings className="w-5 h-5 mr-2 text-red-500" />
+                      Your Privacy Rights
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Access and Portability</h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        You have the right to access your personal data and request a copy of your information in a portable format.
+                      </p>
+                    </section>
+
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Correction and Deletion</h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        You can request corrections to inaccurate information or deletion of your personal data, subject to legal requirements.
+                      </p>
+                    </section>
+
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Marketing Preferences</h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        You can opt out of marketing communications at any time by clicking unsubscribe links or updating your preferences.
+                      </p>
+                    </section>
+
+                    <section>
+                      <h3 className="text-lg font-semibold mb-3">Data Processing Objection</h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        You have the right to object to certain types of data processing, including direct marketing and automated decision-making.
+                      </p>
+                    </section>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            {/* Contact Information */}
+            <Card>
               <CardHeader>
-                <CardTitle className="flex items-center text-xl">
-                  <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-3">
-                    <div className="text-blue-600">
-                      {section.icon}
-                    </div>
-                  </div>
-                  {section.title}
+                <CardTitle className="flex items-center">
+                  <Mail className="w-5 h-5 mr-2 text-blue-500" />
+                  Privacy Contact Information
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="space-y-6">
-                  {section.content.map((item, index) => (
-                    <div key={index}>
-                      <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
-                        {item.subtitle}
-                      </h4>
-                      <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                        {item.text}
-                      </p>
-                    </div>
-                  ))}
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-semibold mb-2">Privacy Officer</h4>
+                    <p className="text-gray-600 dark:text-gray-300 mb-2">
+                      <Mail className="w-4 h-4 inline mr-2" />
+                      privacy@aveenix.com
+                    </p>
+                    <p className="text-gray-600 dark:text-gray-300">
+                      <Phone className="w-4 h-4 inline mr-2" />
+                      +1 (555) 123-4567
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">International Privacy</h4>
+                    <p className="text-gray-600 dark:text-gray-300 mb-2">
+                      <Globe className="w-4 h-4 inline mr-2" />
+                      GDPR Compliance Officer
+                    </p>
+                    <p className="text-gray-600 dark:text-gray-300">
+                      <Mail className="w-4 h-4 inline mr-2" />
+                      gdpr@aveenix.com
+                    </p>
+                  </div>
                 </div>
               </CardContent>
             </Card>
-          ))}
-        </div>
-
-        {/* Additional Sections */}
-        <div className="space-y-8 mt-8">
-          {/* Your Rights */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center text-xl">
-                <div className="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-3">
-                  <UserCheck className="w-5 h-5 text-green-600" />
-                </div>
-                Your Rights and Choices
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Access and Update</h4>
-                  <p className="text-gray-600 dark:text-gray-400">You can access and update your account information at any time through your account settings.</p>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Data Portability</h4>
-                  <p className="text-gray-600 dark:text-gray-400">You have the right to request a copy of your personal data in a portable format.</p>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Deletion</h4>
-                  <p className="text-gray-600 dark:text-gray-400">You can request deletion of your account and personal data, subject to certain legal and business requirements.</p>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Marketing Communications</h4>
-                  <p className="text-gray-600 dark:text-gray-400">You can opt out of marketing communications at any time by clicking the unsubscribe link in our emails or updating your preferences in your account settings.</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Cookies and Tracking */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Cookies and Tracking Technologies</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-                We use cookies and similar tracking technologies to collect and use personal information about you. Cookies are small data files that are placed on your device when you visit our website.
-              </p>
-              <div className="space-y-3">
-                <div>
-                  <strong className="text-gray-900 dark:text-white">Essential Cookies:</strong>
-                  <span className="text-gray-600 dark:text-gray-400 ml-2">Required for the platform to function properly.</span>
-                </div>
-                <div>
-                  <strong className="text-gray-900 dark:text-white">Analytics Cookies:</strong>
-                  <span className="text-gray-600 dark:text-gray-400 ml-2">Help us understand how you use our platform to improve user experience.</span>
-                </div>
-                <div>
-                  <strong className="text-gray-900 dark:text-white">Marketing Cookies:</strong>
-                  <span className="text-gray-600 dark:text-gray-400 ml-2">Used to deliver relevant advertisements and track campaign effectiveness.</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* International Transfers */}
-          <Card>
-            <CardHeader>
-              <CardTitle>International Data Transfers</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                Your information may be transferred to and processed in countries other than your own. We ensure that such transfers comply with applicable data protection laws and that your information receives adequate protection through appropriate safeguards such as standard contractual clauses or adequacy decisions.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Changes to Policy */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Changes to This Privacy Policy</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                We may update this Privacy Policy from time to time to reflect changes in our practices or applicable laws. We will notify you of any material changes by posting the new Privacy Policy on this page and updating the "Last updated" date. We encourage you to review this Privacy Policy periodically for any changes.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Contact Information */}
-          <Card className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900 dark:to-purple-900 border-blue-200 dark:border-blue-700">
-            <CardContent className="p-8">
-              <div className="flex items-center mb-4">
-                <Mail className="w-6 h-6 text-blue-600 mr-3" />
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
-                  Contact Us About Privacy
-                </h3>
-              </div>
-              <p className="text-gray-600 dark:text-gray-400 mb-4">
-                If you have any questions about this Privacy Policy or our data practices, please contact us:
-              </p>
-              <div className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                <div><strong>Email:</strong> privacy@aveenix.com</div>
-                <div><strong>Address:</strong> Aveenix Privacy Office, 123 Business Ave, Suite 500, New York, NY 10001</div>
-                <div><strong>Phone:</strong> +1 (555) 123-4567</div>
-              </div>
-            </CardContent>
-          </Card>
+          </div>
         </div>
       </div>
-    </div>
+    </MainEcommerceLayout>
   );
 }
