@@ -122,7 +122,7 @@ export default function EnterpriseDashboard() {
       },
       {
         id: 'jarvis',
-        label: 'Jarvis Suite Business Apps',
+        label: 'Business Apps',
         icon: Bot,
         items: [
           { icon: Bot, label: 'AI Assistant', key: 'ai-assistant', roles: ['all'] },
