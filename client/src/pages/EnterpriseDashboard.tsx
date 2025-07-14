@@ -190,6 +190,23 @@ export default function EnterpriseDashboard() {
     );
   };
 
+  const getRoleWelcomeMessage = () => {
+    switch (userRole) {
+      case 'superadmin':
+        return 'System-wide control and monitoring. Manage all platform modules, users, and system configurations.';
+      case 'admin':
+        return 'Full administrative access to e-commerce operations, user management, and business analytics.';
+      case 'vendor':
+        return 'Manage your store, products, orders, and track your sales performance and payouts.';
+      case 'customer':
+        return 'Track your orders, manage your account, wishlist, and explore personalized recommendations.';
+      case 'workshop':
+        return 'Manage your services, appointments, customer records, and workshop operations.';
+      default:
+        return 'Welcome back! Here\'s your dashboard overview.';
+    }
+  };
+
   // Role-based dashboard data
   const getDashboardData = () => {
     switch (userRole) {
@@ -716,27 +733,23 @@ export default function EnterpriseDashboard() {
           </div>
         </div>
 
-        {/* Role Selector */}
-        <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-          <div className="space-y-2">
-            {!sidebarCollapsed && (
-              <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Role</p>
-            )}
-            <div className="flex flex-col space-y-1">
-              {['superadmin', 'admin', 'vendor', 'customer', 'workshop'].map((role) => (
-                <Button
-                  key={role}
-                  variant={userRole === role ? "default" : "ghost"}
-                  size="sm"
-                  onClick={() => setUserRole(role as any)}
-                  className={`${sidebarCollapsed ? 'px-2' : 'justify-start'} text-xs`}
-                >
-                  {sidebarCollapsed ? role.charAt(0).toUpperCase() : role.charAt(0).toUpperCase() + role.slice(1)}
-                </Button>
-              ))}
+        {/* Current Role Display */}
+        {!sidebarCollapsed && (
+          <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+            <div className="flex items-center space-x-2">
+              <div className={`w-3 h-3 rounded-full ${
+                userRole === 'superadmin' ? 'bg-red-500' :
+                userRole === 'admin' ? 'bg-blue-500' :
+                userRole === 'vendor' ? 'bg-green-500' :
+                userRole === 'customer' ? 'bg-purple-500' :
+                'bg-orange-500'
+              }`} />
+              <span className="text-sm font-medium text-gray-900 dark:text-white capitalize">
+                {userRole} Dashboard
+              </span>
             </div>
           </div>
-        </div>
+        )}
 
         {/* Navigation */}
         <nav className="flex-1 p-4 overflow-y-auto">
@@ -820,6 +833,29 @@ export default function EnterpriseDashboard() {
                 <Bell className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                 <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full text-xs flex items-center justify-center text-white">3</span>
               </div>
+              
+              {/* Role Switching Buttons */}
+              <div className="flex items-center space-x-1 bg-gray-100 dark:bg-gray-800 p-1 rounded-lg">
+                {[
+                  { role: 'superadmin', label: 'SuperAdmin', color: 'bg-red-500' },
+                  { role: 'admin', label: 'Admin', color: 'bg-blue-500' },
+                  { role: 'vendor', label: 'Vendor', color: 'bg-green-500' },
+                  { role: 'customer', label: 'Customer', color: 'bg-purple-500' },
+                  { role: 'workshop', label: 'Workshop', color: 'bg-orange-500' }
+                ].map((roleInfo) => (
+                  <Button
+                    key={roleInfo.role}
+                    variant={userRole === roleInfo.role ? "default" : "ghost"}
+                    size="sm"
+                    onClick={() => setUserRole(roleInfo.role as any)}
+                    className="text-xs px-2 py-1 h-7"
+                  >
+                    <div className={`w-2 h-2 rounded-full ${roleInfo.color} mr-1`} />
+                    {roleInfo.label}
+                  </Button>
+                ))}
+              </div>
+
               <Button
                 variant="outline"
                 size="sm"
@@ -840,7 +876,7 @@ export default function EnterpriseDashboard() {
                 {userRole.charAt(0).toUpperCase() + userRole.slice(1)} Dashboard
               </h1>
               <p className="text-gray-600 dark:text-gray-400">
-                Welcome back! Here's your {activeTab} overview.
+                {getRoleWelcomeMessage()}
               </p>
             </div>
 
