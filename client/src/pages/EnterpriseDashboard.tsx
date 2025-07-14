@@ -3110,6 +3110,15 @@ export default function EnterpriseDashboard() {
                 <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{userRole}</p>
               </div>
             )}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setLocation('/')}
+              className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20 p-2"
+              title="Logout"
+            >
+              <LogOut className="w-4 h-4" />
+            </Button>
           </div>
         </div>
       </div>
@@ -3162,6 +3171,16 @@ export default function EnterpriseDashboard() {
               >
                 <Eye className="w-4 h-4 mr-2" />
                 View Styles
+              </Button>
+              
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setLocation('/')}
+                className="text-red-600 hover:text-red-700 border-red-200 hover:border-red-300 hover:bg-red-50 dark:hover:bg-red-900/20"
+              >
+                <LogOut className="w-4 h-4 mr-2" />
+                Logout
               </Button>
             </div>
           </div>
