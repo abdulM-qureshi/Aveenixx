@@ -47,13 +47,17 @@ import {
   Menu,
   X,
   ChevronLeft,
-  ChevronDown
+  ChevronDown,
+  Moon,
+  Sun,
+  Palette
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
+import { useTheme } from '@/components/providers/ThemeProvider';
 
 export default function EnterpriseDashboard() {
   const [, setLocation] = useLocation();
@@ -61,6 +65,7 @@ export default function EnterpriseDashboard() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [userRole, setUserRole] = useState<'superadmin' | 'admin' | 'vendor' | 'customer' | 'workshop'>('admin');
   const [expandedSections, setExpandedSections] = useState<string[]>(['main']);
+  const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
 
   // Comprehensive navigation structure for AVEENIX platform
   const getNavigationSections = () => {
@@ -724,7 +729,107 @@ export default function EnterpriseDashboard() {
   const renderModuleManagement = () => <div className="p-8 text-center text-gray-500">Module management</div>;
   const renderSystemLogs = () => <div className="p-8 text-center text-gray-500">System logs and monitoring</div>;
   const renderPlatformSettings = () => <div className="p-8 text-center text-gray-500">Platform configuration</div>;
-  const renderGeneralSettings = () => <div className="p-8 text-center text-gray-500">General settings</div>;
+  const renderGeneralSettings = () => {
+    const colorOptions = [
+      { name: 'Yellow', value: 'yellow', color: 'bg-yellow-500' },
+      { name: 'Blue', value: 'blue', color: 'bg-blue-500' },
+      { name: 'Purple', value: 'purple', color: 'bg-purple-500' },
+      { name: 'Red', value: 'red', color: 'bg-red-500' },
+      { name: 'Orange', value: 'orange', color: 'bg-orange-500' },
+      { name: 'Teal', value: 'teal', color: 'bg-teal-500' },
+      { name: 'Indigo', value: 'indigo', color: 'bg-indigo-500' },
+      { name: 'Pink', value: 'pink', color: 'bg-pink-500' },
+      { name: 'Lime', value: 'lime', color: 'bg-lime-500' },
+      { name: 'Cyan', value: 'cyan', color: 'bg-cyan-500' },
+      { name: 'Amber', value: 'amber', color: 'bg-amber-500' },
+      { name: 'Emerald', value: 'emerald', color: 'bg-emerald-500' },
+      { name: 'Violet', value: 'violet', color: 'bg-violet-500' },
+      { name: 'Rose', value: 'rose', color: 'bg-rose-500' },
+      { name: 'Sky', value: 'sky', color: 'bg-sky-500' },
+      { name: 'Fuchsia', value: 'fuchsia', color: 'bg-fuchsia-500' },
+      { name: 'Slate', value: 'slate', color: 'bg-slate-500' }
+    ];
+
+    return (
+      <div className="p-8 space-y-8">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">General Settings</h2>
+          
+          {/* Dark Mode Toggle */}
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                {theme === 'dark' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+                Dark Mode
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Toggle between light and dark theme
+                  </p>
+                </div>
+                <button
+                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                    theme === "dark" 
+                      ? "bg-yellow-500 hover:bg-yellow-600" 
+                      : "bg-gray-300 hover:bg-gray-400"
+                  }`}
+                >
+                  <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                    theme === "dark" ? "translate-x-6" : "translate-x-1"
+                  }`} />
+                </button>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Color Theme Selector */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Palette className="w-5 h-5" />
+                Color Theme
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  Choose your preferred color theme for the platform
+                </p>
+                <div className="grid grid-cols-6 gap-3">
+                  {colorOptions.map((option) => (
+                    <button
+                      key={option.value}
+                      onClick={() => setColorTheme(option.value as any)}
+                      className={`group relative p-3 rounded-lg border-2 transition-all ${
+                        colorTheme === option.value
+                          ? 'border-gray-900 dark:border-white shadow-md'
+                          : 'border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500'
+                      }`}
+                      title={option.name}
+                    >
+                      <div className={`w-8 h-8 rounded-full ${option.color} mx-auto transition-transform group-hover:scale-110`} />
+                      <div className="text-xs text-gray-600 dark:text-gray-400 mt-1 text-center">
+                        {option.name}
+                      </div>
+                      {colorTheme === option.value && (
+                        <div className="absolute -top-1 -right-1 w-4 h-4 bg-gray-900 dark:bg-white rounded-full flex items-center justify-center">
+                          <CheckCircle className="w-3 h-3 text-white dark:text-gray-900" />
+                        </div>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  };
   const renderLanguage = () => <div className="p-8 text-center text-gray-500">Language and region settings</div>;
   const renderNotificationSettings = () => <div className="p-8 text-center text-gray-500">Notification preferences</div>;
   const renderPrivacy = () => <div className="p-8 text-center text-gray-500">Privacy settings</div>;
