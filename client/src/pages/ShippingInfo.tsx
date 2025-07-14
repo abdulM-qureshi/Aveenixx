@@ -31,7 +31,12 @@ export default function ShippingInfo() {
   const lastUpdated = "January 1, 2024";
 
   return (
-    <MainEcommerceLayout subtitle="Shipping Policy">
+    <MainEcommerceLayout 
+      subtitle="Shipping Policy"
+      showSearch={false}
+      showEcommerceActions={false}
+      showProductCategories={false}
+    >
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Hero Section */}
         <div className="relative bg-gradient-to-r from-orange-500 to-red-600 py-20">

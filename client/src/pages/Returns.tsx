@@ -31,7 +31,12 @@ export default function Returns() {
   const lastUpdated = "January 1, 2024";
 
   return (
-    <MainEcommerceLayout subtitle="Returns Policy">
+    <MainEcommerceLayout 
+      subtitle="Returns Policy"
+      showSearch={false}
+      showEcommerceActions={false}
+      showProductCategories={false}
+    >
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Hero Section */}
         <div className="relative bg-gradient-to-r from-green-500 to-teal-600 py-20">

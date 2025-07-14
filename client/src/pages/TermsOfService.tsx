@@ -30,7 +30,12 @@ export default function TermsOfService() {
   const lastUpdated = "January 1, 2024";
 
   return (
-    <MainEcommerceLayout subtitle="Legal Policy">
+    <MainEcommerceLayout 
+      subtitle="Legal Policy"
+      showSearch={false}
+      showEcommerceActions={false}
+      showProductCategories={false}
+    >
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Hero Section */}
         <div className="relative bg-gradient-to-r from-yellow-400 to-orange-500 py-20">

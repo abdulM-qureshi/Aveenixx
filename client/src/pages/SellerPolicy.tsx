@@ -32,7 +32,12 @@ export default function SellerPolicy() {
   const lastUpdated = "January 1, 2024";
 
   return (
-    <MainEcommerceLayout subtitle="Seller Policy">
+    <MainEcommerceLayout 
+      subtitle="Seller Policy"
+      showSearch={false}
+      showEcommerceActions={false}
+      showProductCategories={false}
+    >
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Hero Section */}
         <div className="relative bg-gradient-to-r from-purple-500 to-indigo-600 py-20">

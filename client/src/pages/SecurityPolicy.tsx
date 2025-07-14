@@ -32,7 +32,12 @@ export default function SecurityPolicy() {
   const lastUpdated = "January 1, 2024";
 
   return (
-    <MainEcommerceLayout subtitle="Security Policy">
+    <MainEcommerceLayout 
+      subtitle="Security Policy"
+      showSearch={false}
+      showEcommerceActions={false}
+      showProductCategories={false}
+    >
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Hero Section */}
         <div className="relative bg-gradient-to-r from-red-500 to-pink-600 py-20">

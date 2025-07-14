@@ -31,7 +31,12 @@ export default function PrivacyPolicy() {
   const lastUpdated = "January 1, 2024";
 
   return (
-    <MainEcommerceLayout subtitle="Privacy Policy">
+    <MainEcommerceLayout 
+      subtitle="Privacy Policy"
+      showSearch={false}
+      showEcommerceActions={false}
+      showProductCategories={false}
+    >
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Hero Section */}
         <div className="relative bg-gradient-to-r from-blue-500 to-purple-600 py-20">
