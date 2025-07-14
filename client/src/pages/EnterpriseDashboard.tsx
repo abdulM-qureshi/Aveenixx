@@ -50,7 +50,11 @@ import {
   ChevronDown,
   Moon,
   Sun,
-  Palette
+  Palette,
+  Truck,
+  RefreshCw,
+  ArrowLeft,
+  MessageCircle
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -602,34 +606,163 @@ export default function EnterpriseDashboard() {
 
   const renderOrders = () => (
     <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center">
-            <ShoppingCart className="w-5 h-5 mr-2" />
-            Recent Orders
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {[
-              { id: 'ORD-001', customer: 'John Doe', amount: '$89.99', status: 'Processing', date: '2024-01-15' },
-              { id: 'ORD-002', customer: 'Jane Smith', amount: '$156.50', status: 'Shipped', date: '2024-01-14' },
-              { id: 'ORD-003', customer: 'Mike Johnson', amount: '$34.99', status: 'Delivered', date: '2024-01-13' }
-            ].map((order, index) => (
-              <div key={index} className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                <div>
-                  <p className="font-medium text-gray-900 dark:text-white">{order.id}</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">{order.customer} • {order.date}</p>
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">My Orders</h2>
+        <div className="flex items-center space-x-2">
+          <select className="px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm">
+            <option>All Orders</option>
+            <option>Delivered</option>
+            <option>Shipped</option>
+            <option>Processing</option>
+            <option>Cancelled</option>
+          </select>
+          <select className="px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm">
+            <option>Last 30 days</option>
+            <option>Last 3 months</option>
+            <option>Last 6 months</option>
+            <option>Last year</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        {[
+          { 
+            id: '#ORD-2024-001', 
+            date: '2024-01-15', 
+            items: 2, 
+            total: '$299.99', 
+            status: 'Delivered',
+            statusColor: 'bg-green-100 text-green-800 dark:bg-green-800/20 dark:text-green-400',
+            trackingNumber: 'TRK123456789',
+            deliveredDate: '2024-01-18',
+            products: [
+              { name: 'Wireless Headphones', price: '$199.99', qty: 1, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&h=100&fit=crop' },
+              { name: 'Phone Case', price: '$29.99', qty: 1, image: 'https://images.unsplash.com/photo-1556656793-08538906a9f8?w=100&h=100&fit=crop' }
+            ]
+          },
+          { 
+            id: '#ORD-2024-002', 
+            date: '2024-01-12', 
+            items: 1, 
+            total: '$149.50', 
+            status: 'Shipped',
+            statusColor: 'bg-blue-100 text-blue-800 dark:bg-blue-800/20 dark:text-blue-400',
+            trackingNumber: 'TRK987654321',
+            estimatedDelivery: '2024-01-20',
+            products: [
+              { name: 'Smart Watch', price: '$149.50', qty: 1, image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&h=100&fit=crop' }
+            ]
+          },
+          { 
+            id: '#ORD-2024-003', 
+            date: '2024-01-10', 
+            items: 3, 
+            total: '$189.97', 
+            status: 'Processing',
+            statusColor: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-800/20 dark:text-yellow-400',
+            estimatedShipping: '2024-01-22',
+            products: [
+              { name: 'Bluetooth Speaker', price: '$79.99', qty: 1, image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=100&h=100&fit=crop' },
+              { name: 'USB Cable', price: '$19.99', qty: 2, image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=100&h=100&fit=crop' }
+            ]
+          }
+        ].map((order, index) => (
+          <Card key={index} className="overflow-hidden">
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  <div>
+                    <p className="font-semibold text-gray-900 dark:text-white">{order.id}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Ordered on {order.date}</p>
+                  </div>
                 </div>
                 <div className="text-right">
-                  <p className="font-semibold text-gray-900 dark:text-white">{order.amount}</p>
-                  <Badge variant="outline" className="text-xs">{order.status}</Badge>
+                  <p className="font-semibold text-gray-900 dark:text-white">{order.total}</p>
+                  <Badge className={`text-xs ${order.statusColor}`}>{order.status}</Badge>
                 </div>
               </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+            </CardHeader>
+            
+            <CardContent className="space-y-4">
+              {/* Order Status Timeline */}
+              <div className="flex items-center space-x-2 text-sm">
+                {order.status === 'Delivered' && (
+                  <p className="text-green-600 dark:text-green-400">
+                    <Package className="w-4 h-4 inline mr-1" />
+                    Delivered on {order.deliveredDate}
+                  </p>
+                )}
+                {order.status === 'Shipped' && (
+                  <p className="text-blue-600 dark:text-blue-400">
+                    <Truck className="w-4 h-4 inline mr-1" />
+                    Estimated delivery: {order.estimatedDelivery}
+                  </p>
+                )}
+                {order.status === 'Processing' && (
+                  <p className="text-yellow-600 dark:text-yellow-400">
+                    <Clock className="w-4 h-4 inline mr-1" />
+                    Estimated shipping: {order.estimatedShipping}
+                  </p>
+                )}
+              </div>
+
+              {/* Products */}
+              <div className="space-y-2">
+                {order.products.map((product, idx) => (
+                  <div key={idx} className="flex items-center space-x-3 p-2 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                    <img 
+                      src={product.image} 
+                      alt={product.name}
+                      className="w-12 h-12 object-cover rounded-lg"
+                    />
+                    <div className="flex-1">
+                      <p className="font-medium text-gray-900 dark:text-white">{product.name}</p>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">Qty: {product.qty}</p>
+                    </div>
+                    <p className="font-semibold text-gray-900 dark:text-white">{product.price}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap gap-2 pt-2">
+                {order.trackingNumber && (
+                  <Button variant="outline" size="sm" className="flex items-center">
+                    <MapPin className="w-4 h-4 mr-1" />
+                    Track Package
+                  </Button>
+                )}
+                <Button variant="outline" size="sm" className="flex items-center">
+                  <FileText className="w-4 h-4 mr-1" />
+                  View Invoice
+                </Button>
+                <Button variant="outline" size="sm" className="flex items-center">
+                  <RefreshCw className="w-4 h-4 mr-1" />
+                  Reorder
+                </Button>
+                {order.status === 'Delivered' && (
+                  <Button variant="outline" size="sm" className="flex items-center">
+                    <ArrowLeft className="w-4 h-4 mr-1" />
+                    Return Items
+                  </Button>
+                )}
+                <Button variant="outline" size="sm" className="flex items-center">
+                  <MessageCircle className="w-4 h-4 mr-1" />
+                  Get Help
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* Load More */}
+      <div className="text-center">
+        <Button variant="outline" className="w-full">
+          Load More Orders
+        </Button>
+      </div>
     </div>
   );
 
@@ -737,7 +870,248 @@ export default function EnterpriseDashboard() {
 
   // Placeholder render functions for other sections
   const renderCustomers = () => <div className="p-8 text-center text-gray-500">Customer management interface</div>;
-  const renderWishlist = () => <div className="p-8 text-center text-gray-500">Wishlist management</div>;
+  const renderWishlist = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">My Wishlist</h2>
+        <div className="flex items-center space-x-2">
+          <select className="px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm">
+            <option>All Items</option>
+            <option>In Stock</option>
+            <option>Out of Stock</option>
+            <option>On Sale</option>
+          </select>
+          <Button variant="outline" size="sm">
+            <Grid3X3 className="w-4 h-4 mr-1" />
+            Grid View
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {[
+          {
+            id: 1,
+            name: 'Wireless Noise-Cancelling Headphones',
+            price: '$199.99',
+            originalPrice: '$249.99',
+            discount: '20% OFF',
+            image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop',
+            rating: 4.5,
+            reviews: 1234,
+            inStock: true,
+            addedDate: '2024-01-10'
+          },
+          {
+            id: 2,
+            name: 'Smart Watch Series 8',
+            price: '$299.99',
+            originalPrice: '$399.99',
+            discount: '25% OFF',
+            image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop',
+            rating: 4.8,
+            reviews: 856,
+            inStock: true,
+            addedDate: '2024-01-08'
+          },
+          {
+            id: 3,
+            name: 'Bluetooth Speaker Pro',
+            price: '$79.99',
+            originalPrice: '$99.99',
+            discount: '20% OFF',
+            image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300&h=300&fit=crop',
+            rating: 4.3,
+            reviews: 567,
+            inStock: false,
+            addedDate: '2024-01-05'
+          },
+          {
+            id: 4,
+            name: 'Gaming Mechanical Keyboard',
+            price: '$129.99',
+            originalPrice: '$159.99',
+            discount: '19% OFF',
+            image: 'https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=300&h=300&fit=crop',
+            rating: 4.6,
+            reviews: 423,
+            inStock: true,
+            addedDate: '2024-01-03'
+          },
+          {
+            id: 5,
+            name: 'Wireless Charging Pad',
+            price: '$39.99',
+            originalPrice: '$49.99',
+            discount: '20% OFF',
+            image: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=300&h=300&fit=crop',
+            rating: 4.2,
+            reviews: 789,
+            inStock: true,
+            addedDate: '2024-01-01'
+          },
+          {
+            id: 6,
+            name: 'USB-C Hub Multi-Port',
+            price: '$49.99',
+            originalPrice: '$69.99',
+            discount: '29% OFF',
+            image: 'https://images.unsplash.com/photo-1625842268584-8f3296236761?w=300&h=300&fit=crop',
+            rating: 4.4,
+            reviews: 234,
+            inStock: true,
+            addedDate: '2023-12-28'
+          }
+        ].map((item) => (
+          <Card key={item.id} className="overflow-hidden hover:shadow-lg transition-shadow">
+            <div className="relative">
+              <img 
+                src={item.image} 
+                alt={item.name}
+                className="w-full h-48 object-cover"
+              />
+              <div className="absolute top-2 right-2 flex flex-col space-y-1">
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  className="w-8 h-8 p-0 bg-white/80 hover:bg-white"
+                >
+                  <X className="w-4 h-4 text-gray-600" />
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  className="w-8 h-8 p-0 bg-white/80 hover:bg-white"
+                >
+                  <Eye className="w-4 h-4 text-gray-600" />
+                </Button>
+              </div>
+              {item.discount && (
+                <div className="absolute top-2 left-2">
+                  <Badge className="bg-red-500 text-white">
+                    {item.discount}
+                  </Badge>
+                </div>
+              )}
+              {!item.inStock && (
+                <div className="absolute inset-0 bg-gray-900/50 flex items-center justify-center">
+                  <Badge variant="secondary" className="text-gray-800">
+                    Out of Stock
+                  </Badge>
+                </div>
+              )}
+            </div>
+            
+            <CardContent className="p-4">
+              <div className="space-y-2">
+                <h3 className="font-semibold text-gray-900 dark:text-white line-clamp-2">
+                  {item.name}
+                </h3>
+                
+                <div className="flex items-center space-x-2">
+                  <div className="flex items-center">
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        className={`w-4 h-4 ${
+                          i < Math.floor(item.rating) 
+                            ? 'text-yellow-400 fill-current' 
+                            : 'text-gray-300'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                    {item.rating} ({item.reviews})
+                  </span>
+                </div>
+                
+                <div className="flex items-center space-x-2">
+                  <span className="font-bold text-lg text-gray-900 dark:text-white">
+                    {item.price}
+                  </span>
+                  {item.originalPrice && (
+                    <span className="text-sm text-gray-500 line-through">
+                      {item.originalPrice}
+                    </span>
+                  )}
+                </div>
+                
+                <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
+                  <span>Added {item.addedDate}</span>
+                  <div className="flex items-center">
+                    <Heart className="w-4 h-4 mr-1" />
+                    <span>Saved</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="mt-4 space-y-2">
+                <div className="flex space-x-2">
+                  <Button 
+                    className="flex-1" 
+                    disabled={!item.inStock}
+                    style={{
+                      backgroundColor: item.inStock ? 'var(--primary-color)' : '',
+                      borderColor: item.inStock ? 'var(--primary-color)' : '',
+                      opacity: item.inStock ? 1 : 0.5
+                    }}
+                  >
+                    <ShoppingCart className="w-4 h-4 mr-1" />
+                    {item.inStock ? 'Add to Cart' : 'Out of Stock'}
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    disabled={!item.inStock}
+                    className="px-3"
+                  >
+                    <Eye className="w-4 h-4" />
+                  </Button>
+                </div>
+                
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="w-full"
+                  disabled={!item.inStock}
+                >
+                  <RefreshCw className="w-4 h-4 mr-1" />
+                  Quick Buy
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* Wishlist Summary */}
+      <Card>
+        <CardContent className="p-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                Total Items: <span className="font-semibold">6</span>
+              </p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                Total Value: <span className="font-semibold">$799.94</span>
+              </p>
+            </div>
+            <div className="flex space-x-2">
+              <Button variant="outline" size="sm">
+                <ShoppingCart className="w-4 h-4 mr-1" />
+                Add All to Cart
+              </Button>
+              <Button variant="outline" size="sm">
+                <X className="w-4 h-4 mr-1" />
+                Clear Wishlist
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
   const renderReviews = () => <div className="p-8 text-center text-gray-500">Reviews and ratings</div>;
   const renderPayments = () => <div className="p-8 text-center text-gray-500">Payment processing</div>;
   const renderInvoicing = () => <div className="p-8 text-center text-gray-500">Invoicing system</div>;
@@ -756,7 +1130,235 @@ export default function EnterpriseDashboard() {
   const renderSEO = () => <div className="p-8 text-center text-gray-500">SEO tools and analytics</div>;
   const renderContentLibrary = () => <div className="p-8 text-center text-gray-500">Content management library</div>;
   const renderProfile = () => <div className="p-8 text-center text-gray-500">User profile settings</div>;
-  const renderAddresses = () => <div className="p-8 text-center text-gray-500">Address management</div>;
+  const renderAddresses = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">My Addresses</h2>
+        <Button style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
+          <MapPin className="w-4 h-4 mr-1" />
+          Add New Address
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {[
+          {
+            id: 1,
+            type: 'Home',
+            name: 'John Doe',
+            address: '123 Main Street',
+            city: 'New York',
+            state: 'NY',
+            zip: '10001',
+            country: 'United States',
+            phone: '+1 (555) 123-4567',
+            isDefault: true
+          },
+          {
+            id: 2,
+            type: 'Work',
+            name: 'John Doe',
+            address: '456 Business Ave, Suite 200',
+            city: 'New York',
+            state: 'NY',
+            zip: '10002',
+            country: 'United States',
+            phone: '+1 (555) 987-6543',
+            isDefault: false
+          },
+          {
+            id: 3,
+            type: 'Other',
+            name: 'Jane Doe',
+            address: '789 Family Street',
+            city: 'Brooklyn',
+            state: 'NY',
+            zip: '11201',
+            country: 'United States',
+            phone: '+1 (555) 456-7890',
+            isDefault: false
+          }
+        ].map((address) => (
+          <Card key={address.id} className="relative">
+            {address.isDefault && (
+              <div className="absolute top-3 right-3">
+                <Badge style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}>
+                  Default
+                </Badge>
+              </div>
+            )}
+            
+            <CardContent className="p-4">
+              <div className="space-y-3">
+                <div className="flex items-center space-x-2">
+                  <MapPin className="w-5 h-5 text-gray-500" />
+                  <span className="font-semibold text-gray-900 dark:text-white">
+                    {address.type}
+                  </span>
+                </div>
+                
+                <div className="space-y-1 text-sm">
+                  <p className="font-medium text-gray-900 dark:text-white">
+                    {address.name}
+                  </p>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    {address.address}
+                  </p>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    {address.city}, {address.state} {address.zip}
+                  </p>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    {address.country}
+                  </p>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    {address.phone}
+                  </p>
+                </div>
+              </div>
+              
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Button variant="outline" size="sm" className="flex items-center">
+                  <Eye className="w-4 h-4 mr-1" />
+                  Edit
+                </Button>
+                {!address.isDefault && (
+                  <Button variant="outline" size="sm" className="flex items-center">
+                    <CheckCircle className="w-4 h-4 mr-1" />
+                    Set as Default
+                  </Button>
+                )}
+                <Button variant="outline" size="sm" className="flex items-center text-red-600 hover:text-red-700">
+                  <X className="w-4 h-4 mr-1" />
+                  Delete
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* Add New Address Form */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Add New Address</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                Address Type
+              </label>
+              <select className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg">
+                <option>Home</option>
+                <option>Work</option>
+                <option>Other</option>
+              </select>
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                Full Name
+              </label>
+              <input 
+                type="text" 
+                className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg" 
+                placeholder="Enter full name"
+              />
+            </div>
+            
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                Street Address
+              </label>
+              <input 
+                type="text" 
+                className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg" 
+                placeholder="Enter street address"
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                City
+              </label>
+              <input 
+                type="text" 
+                className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg" 
+                placeholder="Enter city"
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                State/Province
+              </label>
+              <input 
+                type="text" 
+                className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg" 
+                placeholder="Enter state/province"
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                ZIP/Postal Code
+              </label>
+              <input 
+                type="text" 
+                className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg" 
+                placeholder="Enter ZIP code"
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                Country
+              </label>
+              <select className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg">
+                <option>United States</option>
+                <option>Canada</option>
+                <option>United Kingdom</option>
+                <option>Australia</option>
+                <option>Germany</option>
+                <option>France</option>
+                <option>Other</option>
+              </select>
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                Phone Number
+              </label>
+              <input 
+                type="tel" 
+                className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg" 
+                placeholder="Enter phone number"
+              />
+            </div>
+            
+            <div>
+              <label className="flex items-center space-x-2">
+                <input type="checkbox" className="rounded" />
+                <span className="text-sm text-gray-700 dark:text-gray-300">
+                  Set as default address
+                </span>
+              </label>
+            </div>
+          </div>
+          
+          <div className="mt-6 flex space-x-2">
+            <Button style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
+              <CheckCircle className="w-4 h-4 mr-1" />
+              Save Address
+            </Button>
+            <Button variant="outline">
+              Cancel
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
   const renderPaymentMethods = () => <div className="p-8 text-center text-gray-500">Payment method management</div>;
   const renderNotifications = () => <div className="p-8 text-center text-gray-500">Notification center</div>;
   const renderSecurity = () => <div className="p-8 text-center text-gray-500">Security settings</div>;
