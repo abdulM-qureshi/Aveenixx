@@ -93,117 +93,77 @@ export default function Contact() {
       subtitle="Contact"
     >
       
-      {/* Enhanced Desktop Hero Section */}
+      {/* Hero Section */}
       <div className="relative bg-gradient-to-br from-blue-600 via-purple-600 to-blue-800 overflow-hidden">
         <div className="absolute inset-0 bg-black/10"></div>
         <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20"></div>
         
-        {/* Decorative Elements for Desktop */}
-        <div className="absolute top-20 left-10 w-32 h-32 bg-white/5 rounded-full blur-xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-20 w-24 h-24 bg-white/5 rounded-full blur-lg animate-pulse"></div>
-        <div className="absolute top-32 right-32 w-16 h-16 bg-white/10 rounded-full animate-bounce opacity-50"></div>
-        
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Left Column - Content */}
-            <div className="text-center lg:text-left">
-              <div className="flex items-center justify-center lg:justify-start mb-6">
-                <div className="p-4 bg-white/20 rounded-full backdrop-blur-sm border border-white/30 animate-pulse">
-                  <MessageSquare className="w-10 h-10 text-white" />
-                </div>
-              </div>
-              
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                We're Here to Help
-              </h1>
-              <p className="text-lg md:text-xl text-blue-100 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                Get instant support from our expert team. We're available 24/7 to assist you with any questions or concerns.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <div className="text-center lg:text-left">
-                  <p className="text-blue-100 font-medium mb-2">Choose your preferred contact method below</p>
-                  <div className="flex items-center justify-center lg:justify-start space-x-4">
-                    <div className="flex items-center space-x-2 text-blue-100">
-                      <CheckCircle className="w-5 h-5" />
-                      <span className="text-sm">Instant Response</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-blue-100">
-                      <Shield className="w-5 h-5" />
-                      <span className="text-sm">Secure & Private</span>
-                    </div>
-                  </div>
-                </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div className="text-center">
+            <div className="flex items-center justify-center mb-6">
+              <div className="p-4 bg-white/20 rounded-full backdrop-blur-sm border border-white/30">
+                <MessageSquare className="w-10 h-10 text-white" />
               </div>
             </div>
             
-            {/* Right Column - Enhanced Quick Stats for Desktop */}
-            <div className="hidden lg:block">
-              <div className="grid grid-cols-2 gap-6">
-                <div className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/15 transition-all transform hover:scale-105">
-                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Clock className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="text-3xl font-bold text-white mb-1">24/7</div>
-                  <div className="text-sm text-blue-100">Support Available</div>
-                </div>
-                
-                <div className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/15 transition-all transform hover:scale-105">
-                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Users className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="text-3xl font-bold text-white mb-1">98%</div>
-                  <div className="text-sm text-blue-100">Satisfaction Rate</div>
-                </div>
-                
-                <div className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/15 transition-all transform hover:scale-105">
-                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Zap className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="text-3xl font-bold text-white mb-1">&lt;2min</div>
-                  <div className="text-sm text-blue-100">Avg Response</div>
-                </div>
-                
-                <div className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/15 transition-all transform hover:scale-105">
-                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Award className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="text-3xl font-bold text-white mb-1">Award</div>
-                  <div className="text-sm text-blue-100">Winning Support</div>
-                </div>
-              </div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+              We're Here to Help
+            </h1>
+            <p className="text-lg md:text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
+              Get instant support from our expert team. We're available 24/7 to assist you with any questions or concerns.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                onClick={() => setActiveTab('contact')}
+                className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 text-lg font-medium shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
+              >
+                <MessageSquare className="w-5 h-5 mr-2" />
+                Start Live Chat
+              </Button>
+              <Button 
+                variant="outline"
+                onClick={() => setActiveTab('form')}
+                className="border-2 border-white text-white hover:bg-white/10 px-8 py-4 text-lg font-medium backdrop-blur-sm"
+              >
+                <Send className="w-5 h-5 mr-2" />
+                Send Message
+              </Button>
             </div>
           </div>
         </div>
+        
+        {/* Decorative Elements */}
+        <div className="absolute top-0 left-0 w-32 h-32 bg-white/5 rounded-full -translate-x-16 -translate-y-16 animate-pulse"></div>
+        <div className="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full translate-x-24 translate-y-24 animate-pulse"></div>
+        <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/5 rounded-full animate-bounce opacity-50"></div>
+        <div className="absolute bottom-1/3 right-1/4 w-20 h-20 bg-white/5 rounded-full animate-bounce opacity-30"></div>
       </div>
 
-      {/* Enhanced Navigation Buttons in Header Area */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-lg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex flex-wrap justify-center gap-3">
+      {/* Navigation Tabs */}
+      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-20 shadow-lg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex space-x-4 overflow-x-auto">
             {[
-              { id: 'contact', label: 'Contact Methods', icon: Phone, color: 'blue' },
-              { id: 'form', label: 'Send Message', icon: Send, color: 'green' },
-              { id: 'offices', label: 'Our Offices', icon: MapPin, color: 'purple' },
-              { id: 'faq', label: 'FAQ', icon: HelpCircle, color: 'orange' }
-            ].map((button) => {
-              const IconComponent = button.icon;
-              const isActive = activeTab === button.id;
+              { id: 'contact', label: 'Contact Methods', icon: Phone },
+              { id: 'form', label: 'Send Message', icon: Send },
+              { id: 'offices', label: 'Our Offices', icon: MapPin },
+              { id: 'faq', label: 'FAQ', icon: MessageSquare }
+            ].map((tab) => {
+              const IconComponent = tab.icon;
               return (
-                <Button
-                  key={button.id}
-                  onClick={() => setActiveTab(button.id)}
-                  variant={isActive ? "default" : "outline"}
-                  className={`flex items-center space-x-2 px-6 py-3 font-medium transition-all duration-200 transform hover:scale-105 shadow-md hover:shadow-lg ${
-                    isActive
-                      ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white border-0 shadow-lg'
-                      : 'border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 bg-white dark:bg-gray-800'
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex items-center space-x-2 py-4 px-4 border-b-3 text-sm font-semibold transition-all duration-200 whitespace-nowrap rounded-t-lg ${
+                    activeTab === tab.id
+                      ? 'border-blue-500 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 shadow-sm'
+                      : 'border-transparent text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/50'
                   }`}
                 >
-                  <IconComponent className={`w-5 h-5 ${isActive ? 'text-white' : 'text-gray-500 group-hover:text-blue-600'} transition-colors`} />
-                  <span className="hidden sm:inline">{button.label}</span>
-                  <span className="sm:hidden">{button.label.split(' ')[0]}</span>
-                </Button>
+                  <IconComponent className="w-5 h-5" />
+                  <span>{tab.label}</span>
+                </button>
               );
             })}
           </div>
@@ -211,382 +171,416 @@ export default function Contact() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24">
-        <div className="space-y-10">
-
-          {/* Contact Methods Tab - Enhanced for Desktop */}
-          {activeTab === 'contact' && (
-            <div className="space-y-8">
-              {/* Contact Methods Grid */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+        {/* Contact Methods Tab */}
+        {activeTab === 'contact' && (
+          <div className="space-y-10">
+            {/* Contact Methods Grid */}
+            <div>
+              <div className="text-center mb-10">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                  Choose Your Preferred Contact Method
+                </h2>
+                <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                  We offer multiple ways to connect with our support team. Select the method that works best for you.
+                </p>
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {contactMethods.map((method, index) => {
-                  const Icon = method.icon;
+                  const IconComponent = method.icon;
                   return (
-                    <Card key={index} className="hover:shadow-xl transition-all duration-300 border-l-4 border-l-blue-500 transform hover:scale-105 hover:-translate-y-2">
-                      <CardContent className="p-6">
-                        <div className="flex items-start space-x-4">
-                          <div className="p-3 bg-gradient-to-br from-blue-50 to-blue-100 dark:bg-blue-900/20 rounded-lg group-hover:scale-110 transition-transform">
-                            <Icon className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-                          </div>
-                          <div className="flex-1">
-                            <h3 className="font-semibold text-gray-900 dark:text-white mb-2">{method.title}</h3>
-                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">{method.description}</p>
-                            <div className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-3">{method.info}</div>
-                            <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-lg transition-all">
-                              {method.action}
-                            </Button>
-                          </div>
+                    <Card key={index} className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border-2 hover:border-blue-500 bg-white dark:bg-gray-800">
+                      <CardContent className="p-6 text-center">
+                        <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
+                          <IconComponent className="w-8 h-8 text-white" />
+                        </div>
+                        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                          {method.title}
+                        </h3>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                          {method.description}
+                        </p>
+                        <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-3 mb-4 border border-blue-100 dark:border-blue-800">
+                          <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
+                            {method.contact}
+                          </p>
+                        </div>
+                        <div className="flex items-center justify-center bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
+                          <Clock className="w-4 h-4 text-gray-400 mr-2" />
+                          <span className="text-xs text-gray-500 dark:text-gray-400">
+                            {method.response}
+                          </span>
                         </div>
                       </CardContent>
                     </Card>
                   );
                 })}
               </div>
-
-              {/* Enhanced Support Statistics for Desktop */}
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <Card className="text-center p-6 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 transform hover:scale-105 transition-all">
-                  <div className="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-200 dark:bg-blue-800 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
-                    <Clock className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-                  </div>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">24/7</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Available Support</div>
-                </Card>
-                <Card className="text-center p-6 bg-gradient-to-br from-green-50 to-teal-50 dark:from-green-900/20 dark:to-teal-900/20 transform hover:scale-105 transition-all">
-                  <div className="w-16 h-16 bg-gradient-to-br from-green-100 to-green-200 dark:bg-green-800 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
-                    <Users className="w-8 h-8 text-green-600 dark:text-green-400" />
-                  </div>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">98%</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Satisfaction Rate</div>
-                </Card>
-                <Card className="text-center p-6 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 transform hover:scale-105 transition-all">
-                  <div className="w-16 h-16 bg-gradient-to-br from-purple-100 to-purple-200 dark:bg-purple-800 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
-                    <Zap className="w-8 h-8 text-purple-600 dark:text-purple-400" />
-                  </div>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">&lt;2min</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Avg Response</div>
-                </Card>
-                <Card className="text-center p-6 bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 transform hover:scale-105 transition-all">
-                  <div className="w-16 h-16 bg-gradient-to-br from-orange-100 to-orange-200 dark:bg-orange-800 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
-                    <Award className="w-8 h-8 text-orange-600 dark:text-orange-400" />
-                  </div>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Award</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Winning Support</div>
-                </Card>
-              </div>
             </div>
-          )}
 
-          {/* Contact Form Tab - Enhanced for Desktop */}
-          {activeTab === 'form' && (
-            <div className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {/* Contact Form */}
-                <Card className="shadow-xl hover:shadow-2xl transition-all">
-                  <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20">
-                    <CardTitle className="flex items-center text-xl">
-                      <div className="p-2 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg mr-3">
-                        <Send className="w-5 h-5 text-white" />
-                      </div>
-                      Send us a message
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-6">
-                    <form onSubmit={handleSubmit} className="space-y-4">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                          <Label htmlFor="name">Full Name</Label>
-                          <Input
-                            id="name"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleInputChange}
-                            required
-                            className="focus:ring-2 focus:ring-blue-500"
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="email">Email Address</Label>
-                          <Input
-                            id="email"
-                            name="email"
-                            type="email"
-                            value={formData.email}
-                            onChange={handleInputChange}
-                            required
-                            className="focus:ring-2 focus:ring-blue-500"
-                          />
-                        </div>
-                      </div>
-                      
-                      <div>
-                        <Label htmlFor="category">Category</Label>
-                        <select
-                          id="category"
-                          name="category"
-                          value={formData.category}
-                          onChange={handleInputChange}
-                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        >
-                          <option value="general">General Inquiry</option>
-                          <option value="support">Technical Support</option>
-                          <option value="billing">Billing Question</option>
-                          <option value="feedback">Feedback</option>
-                          <option value="other">Other</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <Label htmlFor="subject">Subject</Label>
-                        <Input
-                          id="subject"
-                          name="subject"
-                          value={formData.subject}
-                          onChange={handleInputChange}
-                          required
-                          className="focus:ring-2 focus:ring-blue-500"
-                        />
-                      </div>
-
-                      <div>
-                        <Label htmlFor="message">Message</Label>
-                        <textarea
-                          id="message"
-                          name="message"
-                          value={formData.message}
-                          onChange={handleInputChange}
-                          rows={4}
-                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                          required
-                        />
-                      </div>
-
-                      <Button 
-                        type="submit" 
-                        className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all transform hover:scale-105" 
-                        disabled={isSubmitting}
-                      >
-                        {isSubmitting ? 'Sending...' : 'Send Message'}
-                      </Button>
-                    </form>
-                  </CardContent>
-                </Card>
-
-                {/* Quick Contact Info - Enhanced */}
-                <div className="space-y-6">
-                  <Card className="shadow-xl">
-                    <CardHeader>
-                      <CardTitle className="flex items-center">
-                        <Clock className="w-5 h-5 mr-2 text-blue-600" />
-                        Business Hours
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="space-y-3">
-                        {businessHours.map((schedule, index) => (
-                          <div key={index} className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                            <span className="font-medium text-gray-900 dark:text-white">{schedule.day}</span>
-                            <span className="text-gray-600 dark:text-gray-400">{schedule.hours}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  <Card className="shadow-xl">
-                    <CardHeader>
-                      <CardTitle className="flex items-center">
-                        <Headphones className="w-5 h-5 mr-2 text-blue-600" />
-                        Direct Contact
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="space-y-4">
-                        <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-                          <div className="p-2 bg-blue-100 dark:bg-blue-800 rounded-lg">
-                            <Phone className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                          </div>
-                          <div>
-                            <p className="font-medium text-gray-900 dark:text-white">Phone</p>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">+1 (555) 123-4567</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-                          <div className="p-2 bg-blue-100 dark:bg-blue-800 rounded-lg">
-                            <Mail className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                          </div>
-                          <div>
-                            <p className="font-medium text-gray-900 dark:text-white">Email</p>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">support@aveenix.com</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-                          <div className="p-2 bg-blue-100 dark:bg-blue-800 rounded-lg">
-                            <Globe className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                          </div>
-                          <div>
-                            <p className="font-medium text-gray-900 dark:text-white">Live Chat</p>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">Available 24/7</p>
-                          </div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
+            {/* Stats Section */}
+            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl p-8 border border-blue-100 dark:border-blue-800">
+              <div className="text-center mb-8">
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                  Why Choose Our Support
+                </h3>
+                <p className="text-gray-600 dark:text-gray-400">
+                  We're committed to providing exceptional customer service
+                </p>
               </div>
-            </div>
-          )}
-
-          {/* Offices Tab - Enhanced for Desktop */}
-          {activeTab === 'offices' && (
-            <div className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {offices.map((office) => (
-                  <Card 
-                    key={office.id} 
-                    className={`hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:scale-105 hover:-translate-y-2 ${
-                      hoveredOffice === office.id ? 'ring-2 ring-blue-500 shadow-xl' : ''
-                    }`}
-                    onMouseEnter={() => setHoveredOffice(office.id)}
-                    onMouseLeave={() => setHoveredOffice(null)}
-                  >
-                    <CardContent className="p-6">
-                      <h3 className="font-semibold text-gray-900 dark:text-white mb-4 text-lg">{office.name}</h3>
-                      <div className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
-                        <div className="flex items-start p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                          <MapPin className="w-4 h-4 mr-2 mt-0.5 text-blue-600" />
-                          <span>{office.address}</span>
-                        </div>
-                        <div className="flex items-center p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                          <Phone className="w-4 h-4 mr-2 text-blue-600" />
-                          <span>{office.phone}</span>
-                        </div>
-                        <div className="flex items-center p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                          <Mail className="w-4 h-4 mr-2 text-blue-600" />
-                          <span>{office.email}</span>
-                        </div>
-                        <div className="flex items-center p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                          <Clock className="w-4 h-4 mr-2 text-blue-600" />
-                          <span>{office.hours}</span>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {[
+                  { icon: Users, value: "50K+", label: "Happy Customers", color: "blue" },
+                  { icon: Zap, value: "2 min", label: "Avg Response Time", color: "green" },
+                  { icon: Award, value: "99%", label: "Satisfaction Rate", color: "purple" },
+                  { icon: Shield, value: "24/7", label: "Support Available", color: "orange" }
+                ].map((stat, index) => (
+                  <div key={index} className="text-center group">
+                    <div className={`w-16 h-16 bg-gradient-to-br from-${stat.color}-500 to-${stat.color}-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg`}>
+                      <stat.icon className="w-8 h-8 text-white" />
+                    </div>
+                    <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">{stat.value}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">{stat.label}</div>
+                  </div>
                 ))}
               </div>
             </div>
-          )}
+          </div>
+        )}
 
-          {/* FAQ Tab - Enhanced for Desktop */}
-          {activeTab === 'faq' && (
-            <div className="space-y-6">
-              {/* Enhanced FAQ Categories and Search */}
-              <div className="flex flex-col lg:flex-row gap-4 bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
-                <div className="flex flex-wrap gap-2">
-                  {faqCategories.map((category) => (
-                    <button
-                      key={category.id}
-                      onClick={() => setActiveFAQCategory(category.id)}
-                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all transform hover:scale-105 ${
-                        activeFAQCategory === category.id
-                          ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
-                          : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
-                      }`}
+        {/* Contact Form Tab */}
+        {activeTab === 'form' && (
+          <div className="max-w-4xl mx-auto">
+            <Card className="shadow-2xl border-2 bg-white dark:bg-gray-800">
+              <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 border-b border-gray-200 dark:border-gray-700">
+                <CardTitle className="flex items-center text-2xl md:text-3xl">
+                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mr-4">
+                    <Send className="w-6 h-6 text-white" />
+                  </div>
+                  Send us a Message
+                </CardTitle>
+                <p className="text-gray-600 dark:text-gray-400 mt-2 text-lg">
+                  Fill out the form below and we'll get back to you within 24 hours
+                </p>
+              </CardHeader>
+              <CardContent className="p-6">
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <Label htmlFor="name" className="text-base font-medium">Full Name</Label>
+                      <Input
+                        id="name"
+                        name="name"
+                        type="text"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        required
+                        className="mt-2 h-12"
+                        placeholder="Enter your full name"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="email" className="text-base font-medium">Email Address</Label>
+                      <Input
+                        id="email"
+                        name="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        required
+                        className="mt-2 h-12"
+                        placeholder="Enter your email address"
+                      />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="category" className="text-base font-medium">Category</Label>
+                    <select
+                      id="category"
+                      name="category"
+                      value={formData.category}
+                      onChange={handleInputChange}
+                      className="mt-2 block w-full h-12 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     >
-                      {category.name}
-                    </button>
-                  ))}
-                </div>
-                <div className="flex-1 max-w-md">
-                  <div className="relative">
-                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                      <option value="general">General Inquiry</option>
+                      <option value="support">Technical Support</option>
+                      <option value="billing">Billing Question</option>
+                      <option value="partnership">Partnership</option>
+                      <option value="feedback">Feedback</option>
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="subject" className="text-base font-medium">Subject</Label>
                     <Input
-                      placeholder="Search FAQs..."
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10 focus:ring-2 focus:ring-blue-500"
+                      id="subject"
+                      name="subject"
+                      type="text"
+                      value={formData.subject}
+                      onChange={handleInputChange}
+                      required
+                      className="mt-2 h-12"
+                      placeholder="Brief description of your inquiry"
                     />
                   </div>
-                </div>
-              </div>
-
-              {/* Enhanced FAQ Items */}
-              <div className="space-y-4">
-                {filteredFAQs.map((faq) => (
-                  <Card key={faq.id} className="overflow-hidden shadow-lg hover:shadow-xl transition-all">
-                    <button
-                      onClick={() => setExpandedFAQ(expandedFAQ === faq.id ? null : faq.id)}
-                      className="w-full p-6 text-left hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
-                    >
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-semibold text-gray-900 dark:text-white text-lg">{faq.question}</h3>
-                        <div className={`transform transition-transform ${expandedFAQ === faq.id ? 'rotate-180' : ''}`}>
-                          <ChevronDown className="w-5 h-5 text-gray-500" />
-                        </div>
-                      </div>
-                    </button>
-                    {expandedFAQ === faq.id && (
-                      <div className="px-6 pb-6 bg-gray-50 dark:bg-gray-800/50">
-                        <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{faq.answer}</p>
-                      </div>
+                  
+                  <div>
+                    <Label htmlFor="message" className="text-base font-medium">Message</Label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={8}
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      required
+                      className="mt-2 block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none"
+                      placeholder="Please describe your inquiry in detail..."
+                    />
+                  </div>
+                  
+                  <Button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full h-12 text-lg font-medium bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-3"></div>
+                        Sending Message...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-5 h-5 mr-3" />
+                        Send Message
+                      </>
                     )}
-                  </Card>
-                ))}
-              </div>
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+        )}
 
-              {filteredFAQs.length === 0 && (
-                <Card className="shadow-lg">
-                  <CardContent className="p-8 text-center">
-                    <HelpCircle className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                    <p className="text-gray-600 dark:text-gray-400">No FAQs found matching your search.</p>
+        {/* Offices Tab */}
+        {activeTab === 'offices' && (
+          <div className="space-y-8">
+            <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">
+              Our Global Office Locations
+            </h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {offices.map((office, index) => (
+                <Card 
+                  key={index} 
+                  className={`group hover:shadow-xl transition-all duration-300 cursor-pointer border-2 ${
+                    hoveredOffice === office.city ? 'border-blue-500 scale-105' : 'hover:border-blue-300'
+                  }`}
+                  onMouseEnter={() => setHoveredOffice(office.city)}
+                  onMouseLeave={() => setHoveredOffice(null)}
+                >
+                  <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20">
+                    <CardTitle className="flex items-center text-xl">
+                      <MapPin className="w-6 h-6 mr-3 text-blue-600" />
+                      {office.city}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-6 space-y-4">
+                    <div className="flex items-start">
+                      <MapPin className="w-5 h-5 mr-3 mt-0.5 text-gray-400 flex-shrink-0" />
+                      <div>
+                        <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Address</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 whitespace-pre-line">{office.address}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center">
+                      <Phone className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
+                      <div>
+                        <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Phone</p>
+                        <p className="text-sm text-blue-600 dark:text-blue-400">{office.phone}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center">
+                      <Mail className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
+                      <div>
+                        <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Email</p>
+                        <p className="text-sm text-blue-600 dark:text-blue-400">{office.email}</p>
+                      </div>
+                    </div>
+                    <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+                      <Button className="w-full" variant="outline">
+                        <MapPin className="w-4 h-4 mr-2" />
+                        View on Map
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
-              )}
+              ))}
             </div>
-          )}
 
-          {/* Enhanced Customer Support Department Card */}
-          <Card className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 border-blue-200 dark:border-blue-800 shadow-xl">
-            <CardHeader>
-              <CardTitle className="flex items-center text-blue-800 dark:text-blue-200 text-xl">
-                <div className="p-2 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg mr-3">
-                  <Headphones className="w-5 h-5 text-white" />
+            {/* Business Hours */}
+            <Card className="max-w-2xl mx-auto">
+              <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20">
+                <CardTitle className="flex items-center text-2xl">
+                  <Clock className="w-6 h-6 mr-3" />
+                  Business Hours
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
+                    <span className="text-gray-600 dark:text-gray-400 font-medium">Monday - Friday</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">{businessHours.weekdays}</span>
+                  </div>
+                  <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
+                    <span className="text-gray-600 dark:text-gray-400 font-medium">Saturday</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">{businessHours.saturday}</span>
+                  </div>
+                  <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
+                    <span className="text-gray-600 dark:text-gray-400 font-medium">Sunday</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">{businessHours.sunday}</span>
+                  </div>
+                  <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 mt-6">
+                    <div className="flex items-center text-blue-600 dark:text-blue-400">
+                      <Globe className="w-5 h-5 mr-3" />
+                      <span className="font-medium">{businessHours.onlineSupport}</span>
+                    </div>
+                  </div>
                 </div>
-                Customer Support Department
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="flex items-center space-x-3 p-4 bg-white/50 dark:bg-gray-800/50 rounded-lg hover:bg-white/70 dark:hover:bg-gray-700/50 transition-colors">
-                  <div className="p-2 bg-blue-100 dark:bg-blue-800 rounded-lg">
-                    <Phone className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-blue-800 dark:text-blue-200">Phone</p>
-                    <p className="text-sm text-blue-600 dark:text-blue-400">+1 (555) 123-4567</p>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-3 p-4 bg-white/50 dark:bg-gray-800/50 rounded-lg hover:bg-white/70 dark:hover:bg-gray-700/50 transition-colors">
-                  <div className="p-2 bg-blue-100 dark:bg-blue-800 rounded-lg">
-                    <Mail className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-blue-800 dark:text-blue-200">Email</p>
-                    <p className="text-sm text-blue-600 dark:text-blue-400">support@aveenix.com</p>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-3 p-4 bg-white/50 dark:bg-gray-800/50 rounded-lg hover:bg-white/70 dark:hover:bg-gray-700/50 transition-colors">
-                  <div className="p-2 bg-blue-100 dark:bg-blue-800 rounded-lg">
-                    <Clock className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-blue-800 dark:text-blue-200">Hours</p>
-                    <p className="text-sm text-blue-600 dark:text-blue-400">24/7 Support</p>
-                  </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* FAQ Tab */}
+        {activeTab === 'faq' && (
+          <div className="space-y-6">
+            <div className="text-center mb-6">
+              <div className="flex items-center justify-center mb-4">
+                <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full">
+                  <HelpCircle className="w-8 h-8 text-blue-600 dark:text-blue-400" />
                 </div>
               </div>
-            </CardContent>
-          </Card>
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
+                Frequently Asked Questions
+              </h2>
+              <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                Find answers to common questions about Aveenix. Can't find what you're looking for? Contact our support team.
+              </p>
+            </div>
+
+            {/* FAQ Search */}
+            <div className="max-w-2xl mx-auto mb-5">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <Input
+                  type="text"
+                  placeholder="Search frequently asked questions..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-10 h-11"
+                />
+              </div>
+            </div>
+
+            {/* FAQ Categories */}
+            <div className="max-w-5xl mx-auto mb-6">
+              <div className="flex flex-wrap gap-2 justify-center">
+                {faqCategories.map((category) => (
+                  <Button
+                    key={category.id}
+                    variant={activeFAQCategory === category.id ? "default" : "outline"}
+                    onClick={() => setActiveFAQCategory(category.id)}
+                    className="mb-2"
+                  >
+                    {category.name}
+                  </Button>
+                ))}
+              </div>
+            </div>
+
+            {/* FAQ Items */}
+            <div className="max-w-4xl mx-auto space-y-3">
+              {filteredFAQs.map((faq) => (
+                <Card key={faq.id} className="hover:border-blue-300 transition-colors">
+                  <CardContent className="p-0">
+                    <button
+                      onClick={() => setExpandedFAQ(expandedFAQ === faq.id ? null : faq.id)}
+                      className="w-full p-5 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                    >
+                      <span className="text-lg font-medium text-gray-900 dark:text-white pr-4">
+                        {faq.question}
+                      </span>
+                      {expandedFAQ === faq.id ? (
+                        <ChevronUp className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                      ) : (
+                        <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                      )}
+                    </button>
+                    {expandedFAQ === faq.id && (
+                      <div className="px-5 pb-5 border-t border-gray-200 dark:border-gray-700">
+                        <p className="text-gray-600 dark:text-gray-400 mt-3">
+                          {faq.answer}
+                        </p>
+                        {faq.helpful && (
+                          <div className="mt-3 pt-3 border-t border-gray-100 dark:border-gray-600">
+                            <p className="text-sm text-gray-500 dark:text-gray-400">
+                              {faq.helpful} people found this helpful
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {filteredFAQs.length === 0 && (
+              <div className="text-center py-6">
+                <p className="text-gray-500 dark:text-gray-400">No FAQs found matching your search.</p>
+              </div>
+            )}
+
+            {/* Contact Support CTA */}
+            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-6 text-center max-w-2xl mx-auto">
+              <MessageSquare className="w-10 h-10 mx-auto text-blue-600 dark:text-blue-400 mb-3" />
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                Still have questions?
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400 mb-5">
+                Our support team is here to help. Contact us for personalized assistance with your specific needs.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Button 
+                  onClick={() => setActiveTab('contact')}
+                  className="bg-blue-600 hover:bg-blue-700 text-white"
+                >
+                  <MessageSquare className="w-4 h-4 mr-2" />
+                  Contact Support
+                </Button>
+                <Button 
+                  onClick={() => setActiveTab('form')}
+                  variant="outline"
+                  className="border-blue-600 text-blue-600 hover:bg-blue-50"
+                >
+                  <Send className="w-4 h-4 mr-2" />
+                  Email Us Directly
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Live Chat Widget */}
+        <div className="fixed bottom-6 right-6 z-50">
+          <Button 
+            className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg px-6 py-3 rounded-full"
+            onClick={() => setActiveTab('contact')}
+          >
+            <MessageSquare className="w-5 h-5 mr-2" />
+            Live Chat
+          </Button>
         </div>
       </div>
     </MainEcommerceLayout>
