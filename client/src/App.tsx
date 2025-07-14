@@ -99,6 +99,7 @@ function Router() {
       
       {/* User Account Routes */}
       <Route path="/account" component={AccountDashboard} />
+      <Route path="/account-dashboard" component={AccountDashboard} />
       <Route path="/orders" component={OrderHistory} />
       <Route path="/settings" component={ProfileSettings} />
       <Route path="/addresses" component={Addresses} />
