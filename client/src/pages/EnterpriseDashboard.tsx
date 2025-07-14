@@ -668,6 +668,30 @@ export default function EnterpriseDashboard() {
         </div>
       </div>
 
+      {/* Orders Summary */}
+      <Card>
+        <CardContent className="p-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-gray-900 dark:text-white">12</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Total Orders</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-green-600">8</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Delivered</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-blue-600">2</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">In Transit</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-yellow-600">2</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Processing</div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       <div className="space-y-4">
         {[
           { 
