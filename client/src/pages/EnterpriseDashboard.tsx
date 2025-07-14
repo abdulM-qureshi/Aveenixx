@@ -86,7 +86,7 @@ export default function EnterpriseDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [userRole, setUserRole] = useState<'superadmin' | 'admin' | 'vendor' | 'customer' | 'business'>('admin');
-  const [expandedSections, setExpandedSections] = useState<string[]>(['main']);
+  const [expandedSections, setExpandedSections] = useState<string[]>(['main', 'ecommerce']);
   const [showColorPicker, setShowColorPicker] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showHeaderDropdown, setShowHeaderDropdown] = useState(false);
@@ -183,7 +183,7 @@ export default function EnterpriseDashboard() {
           { icon: Package, label: 'Products', key: 'products', roles: ['superadmin', 'admin', 'vendor'] },
           { icon: Upload, label: 'Upload Product', key: 'upload-product', roles: ['vendor'] },
           { icon: Grid3X3, label: 'Product Gallery', key: 'product-gallery', roles: ['vendor'] },
-          { icon: Users, label: 'Customers', key: 'customers', roles: ['superadmin', 'admin', 'business'] },
+          { icon: Users, label: 'Customers', key: 'customers', roles: ['superadmin', 'admin', 'business', 'vendor'] },
           { icon: Heart, label: 'Wishlist', key: 'wishlist', roles: ['customer'] },
           { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
           { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'vendor', 'customer'] },
@@ -3296,6 +3296,8 @@ export default function EnterpriseDashboard() {
                             setLocation('/vendor/orders');
                           } else if (item.key === 'analytics' && userRole === 'vendor') {
                             setLocation('/vendor/analytics');
+                          } else if (item.key === 'customers' && userRole === 'vendor') {
+                            setLocation('/vendor/customers');
                           } else if (item.key === 'payouts') {
                             setLocation('/vendor/payouts');
                           } else if (item.key === 'reports') {
