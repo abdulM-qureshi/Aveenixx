@@ -5,6 +5,7 @@ import OrdersModal from "../orders/OrdersModal";
 import SearchModal from "../search/SearchModal";
 import CategoriesModal from "../categories/CategoriesModal";
 import { useAuth } from "../providers/AuthProvider";
+import { useLocation } from "wouter";
 
 export default function MobileBottomNav() {
   const [activeTab, setActiveTab] = useState('home');
@@ -13,11 +14,12 @@ export default function MobileBottomNav() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
   const { user, isLoggedIn } = useAuth();
+  const [, setLocation] = useLocation();
 
   const handleAccountClick = () => {
     if (isLoggedIn) {
       setActiveTab('account');
-      // Navigate to account page - could be implemented with routing
+      setLocation('/dashboard');
     } else {
       setIsLoginOpen(true);
     }
