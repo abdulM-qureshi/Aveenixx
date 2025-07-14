@@ -75,6 +75,18 @@ export default function EnterpriseDashboard() {
         ]
       },
       {
+        id: 'account',
+        label: 'My Account',
+        icon: User,
+        items: [
+          { icon: User, label: 'Profile', key: 'profile', roles: ['all'] },
+          { icon: MapPin, label: 'Addresses', key: 'addresses', roles: ['customer'] },
+          { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['customer'] },
+          { icon: Bell, label: 'Notifications', key: 'notifications', roles: ['all'] },
+          { icon: Shield, label: 'Security', key: 'security', roles: ['all'] }
+        ]
+      },
+      {
         id: 'ecommerce',
         label: 'E-Commerce',
         icon: ShoppingCart,
@@ -85,30 +97,6 @@ export default function EnterpriseDashboard() {
           { icon: Heart, label: 'Wishlist', key: 'wishlist', roles: ['customer'] },
           { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
           { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'vendor', 'customer'] }
-        ]
-      },
-      {
-        id: 'jarvis',
-        label: 'Jarvis Suite',
-        icon: Bot,
-        items: [
-          { icon: Bot, label: 'AI Assistant', key: 'ai-assistant', roles: ['all'] },
-          { icon: Users, label: 'CRM', key: 'crm', roles: ['superadmin', 'admin', 'vendor', 'workshop'] },
-          { icon: FileText, label: 'Invoicing', key: 'invoicing', roles: ['superadmin', 'admin', 'vendor', 'workshop'] },
-          { icon: Calendar, label: 'Calendar', key: 'calendar', roles: ['all'] },
-          { icon: MessageSquare, label: 'Email Marketing', key: 'email-marketing', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Target, label: 'POS System', key: 'pos', roles: ['superadmin', 'admin', 'vendor'] }
-        ]
-      },
-      {
-        id: 'workshop',
-        label: 'Workshop Management',
-        icon: Wrench,
-        items: [
-          { icon: Wrench, label: 'Services', key: 'services', roles: ['superadmin', 'admin', 'workshop'] },
-          { icon: Calendar, label: 'Appointments', key: 'appointments', roles: ['superadmin', 'admin', 'workshop', 'customer'] },
-          { icon: FileText, label: 'Service Records', key: 'service-records', roles: ['superadmin', 'admin', 'workshop', 'customer'] },
-          { icon: DollarSign, label: 'Billing', key: 'billing', roles: ['superadmin', 'admin', 'workshop'] }
         ]
       },
       {
@@ -133,15 +121,27 @@ export default function EnterpriseDashboard() {
         ]
       },
       {
-        id: 'account',
-        label: 'Account & Profile',
-        icon: User,
+        id: 'jarvis',
+        label: 'Jarvis Suite Business Apps',
+        icon: Bot,
         items: [
-          { icon: User, label: 'Profile', key: 'profile', roles: ['all'] },
-          { icon: MapPin, label: 'Addresses', key: 'addresses', roles: ['customer'] },
-          { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['customer'] },
-          { icon: Bell, label: 'Notifications', key: 'notifications', roles: ['all'] },
-          { icon: Shield, label: 'Security', key: 'security', roles: ['all'] }
+          { icon: Bot, label: 'AI Assistant', key: 'ai-assistant', roles: ['all'] },
+          { icon: Users, label: 'CRM', key: 'crm', roles: ['superadmin', 'admin', 'vendor', 'workshop'] },
+          { icon: FileText, label: 'Invoicing', key: 'invoicing', roles: ['superadmin', 'admin', 'vendor', 'workshop'] },
+          { icon: Calendar, label: 'Calendar', key: 'calendar', roles: ['all'] },
+          { icon: MessageSquare, label: 'Email Marketing', key: 'email-marketing', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Target, label: 'POS System', key: 'pos', roles: ['superadmin', 'admin', 'vendor'] }
+        ]
+      },
+      {
+        id: 'workshop',
+        label: 'Workshop Management',
+        icon: Wrench,
+        items: [
+          { icon: Wrench, label: 'Services', key: 'services', roles: ['superadmin', 'admin', 'workshop'] },
+          { icon: Calendar, label: 'Appointments', key: 'appointments', roles: ['superadmin', 'admin', 'workshop', 'customer'] },
+          { icon: FileText, label: 'Service Records', key: 'service-records', roles: ['superadmin', 'admin', 'workshop', 'customer'] },
+          { icon: DollarSign, label: 'Billing', key: 'billing', roles: ['superadmin', 'admin', 'workshop'] }
         ]
       },
       {
