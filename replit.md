@@ -277,6 +277,7 @@ Preferred communication style: Simple, everyday language.
 - ✓ **Business Directory Access**: Added Business Directory access for Business role including Listings, Claims, and Commission Tracking
 - ✓ **Vendor Role Permissions**: Removed Content Management access from Vendor role (SEO Tools, Content Library, Email Marketing, POS System)
 - ✓ **Admin Role Permissions**: Added Custom Apps (Workshop) access for Admin role - can now see all platform modules
+- ✓ **Vendor Role Streamlined**: Removed Business Apps (Jarvis) access from Vendor role - removed CRM and Invoicing access
 
 ### July 14, 2025 - Customer Dashboard Phase 3 (Final Features) Complete Implementation
 - ✓ **Complete My Orders System**: View past/current orders, track delivery status, view/download invoices, reorder functionality, returns/refunds requests

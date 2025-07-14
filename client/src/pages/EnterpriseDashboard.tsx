@@ -213,8 +213,8 @@ export default function EnterpriseDashboard() {
         icon: Bot,
         items: [
           { icon: Bot, label: 'AI Assistant', key: 'ai-assistant', roles: ['all'] },
-          { icon: Users, label: 'CRM', key: 'crm', roles: ['superadmin', 'admin', 'vendor', 'business'] },
-          { icon: FileText, label: 'Invoicing', key: 'invoicing', roles: ['superadmin', 'admin', 'vendor', 'business'] },
+          { icon: Users, label: 'CRM', key: 'crm', roles: ['superadmin', 'admin', 'business'] },
+          { icon: FileText, label: 'Invoicing', key: 'invoicing', roles: ['superadmin', 'admin', 'business'] },
           { icon: Calendar, label: 'Calendar', key: 'calendar', roles: ['all'] },
           { icon: MessageSquare, label: 'Email Marketing', key: 'email-marketing', roles: ['superadmin', 'admin'] },
           { icon: Target, label: 'POS System', key: 'pos', roles: ['superadmin', 'admin'] }
@@ -273,7 +273,7 @@ export default function EnterpriseDashboard() {
         case 'admin':
           return true; // Admin sees all sections except superadmin-only features
         case 'vendor':
-          return ['main', 'ecommerce', 'jarvis', 'directory', 'account', 'settings'].includes(section.id);
+          return ['main', 'ecommerce', 'directory', 'account', 'settings'].includes(section.id);
         case 'customer':
           return ['main', 'ecommerce', 'account', 'settings'].includes(section.id);
         case 'business':
