@@ -145,6 +145,16 @@ export default function EnterpriseDashboard() {
         ]
       },
       {
+        id: 'settings',
+        label: 'Settings',
+        icon: Settings,
+        items: [
+          { icon: Settings, label: 'General Settings', key: 'general-settings', roles: ['all'] },
+          { icon: Globe, label: 'Language & Region', key: 'language', roles: ['all'] },
+          { icon: Bell, label: 'Notifications', key: 'notification-settings', roles: ['all'] }
+        ]
+      },
+      {
         id: 'admin',
         label: 'System Administration',
         icon: Shield,
@@ -155,16 +165,6 @@ export default function EnterpriseDashboard() {
           { icon: Building, label: 'Module Management', key: 'module-management', roles: ['superadmin'] },
           { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
           { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] }
-        ]
-      },
-      {
-        id: 'settings',
-        label: 'Settings',
-        icon: Settings,
-        items: [
-          { icon: Settings, label: 'General Settings', key: 'general-settings', roles: ['all'] },
-          { icon: Globe, label: 'Language & Region', key: 'language', roles: ['all'] },
-          { icon: Bell, label: 'Notifications', key: 'notification-settings', roles: ['all'] }
         ]
       }
     ];
