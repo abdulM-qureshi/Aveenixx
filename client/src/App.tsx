@@ -45,6 +45,7 @@ import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfService from "@/pages/TermsOfService";
 import ReturnsPolicy from "@/pages/ReturnsPolicy";
 import SellerPolicy from "@/pages/SellerPolicy";
+import SecurityPolicy from "@/pages/SecurityPolicy";
 import ShippingInfo from "@/pages/ShippingInfo";
 
 // Shopping & Discovery Pages
@@ -110,6 +111,7 @@ function Router() {
       <Route path="/terms-of-service" component={TermsOfService} />
       <Route path="/returns" component={ReturnsPolicy} />
       <Route path="/seller-policy" component={SellerPolicy} />
+      <Route path="/security-policy" component={SecurityPolicy} />
       <Route path="/shipping-info" component={ShippingInfo} />
       
       {/* Shopping & Discovery Routes */}
