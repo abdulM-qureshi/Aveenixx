@@ -203,8 +203,8 @@ export default function EnterpriseDashboard() {
         icon: FileText,
         items: [
           { icon: FileText, label: 'Autoblog', key: 'autoblog', roles: ['superadmin', 'admin'] },
-          { icon: Globe, label: 'SEO Tools', key: 'seo', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: MessageSquare, label: 'Content Library', key: 'content-library', roles: ['superadmin', 'admin', 'vendor'] }
+          { icon: Globe, label: 'SEO Tools', key: 'seo', roles: ['superadmin', 'admin'] },
+          { icon: MessageSquare, label: 'Content Library', key: 'content-library', roles: ['superadmin', 'admin'] }
         ]
       },
       {
@@ -216,8 +216,8 @@ export default function EnterpriseDashboard() {
           { icon: Users, label: 'CRM', key: 'crm', roles: ['superadmin', 'admin', 'vendor', 'business'] },
           { icon: FileText, label: 'Invoicing', key: 'invoicing', roles: ['superadmin', 'admin', 'vendor', 'business'] },
           { icon: Calendar, label: 'Calendar', key: 'calendar', roles: ['all'] },
-          { icon: MessageSquare, label: 'Email Marketing', key: 'email-marketing', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Target, label: 'POS System', key: 'pos', roles: ['superadmin', 'admin', 'vendor'] }
+          { icon: MessageSquare, label: 'Email Marketing', key: 'email-marketing', roles: ['superadmin', 'admin'] },
+          { icon: Target, label: 'POS System', key: 'pos', roles: ['superadmin', 'admin'] }
         ]
       },
       {
@@ -273,7 +273,7 @@ export default function EnterpriseDashboard() {
         case 'admin':
           return !['workshop'].includes(section.id); // Admin doesn't see workshop-specific sections
         case 'vendor':
-          return ['main', 'ecommerce', 'jarvis', 'directory', 'content', 'account', 'settings'].includes(section.id);
+          return ['main', 'ecommerce', 'jarvis', 'directory', 'account', 'settings'].includes(section.id);
         case 'customer':
           return ['main', 'ecommerce', 'account', 'settings'].includes(section.id);
         case 'business':
