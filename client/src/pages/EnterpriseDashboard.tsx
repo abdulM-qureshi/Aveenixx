@@ -2836,29 +2836,32 @@ export default function EnterpriseDashboard() {
             onClick={() => setShowColorPicker(false)}
           >
             <div 
-              className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto"
+              className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-4 w-80 mx-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                  <Palette className="w-5 h-5" />
-                  Color Theme
-                </h3>
-                <button
-                  onClick={() => setShowColorPicker(false)}
-                  className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                <div className="flex items-center">
+                  <Palette className="w-5 h-5 mr-2 text-gray-600 dark:text-gray-400" />
+                  <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Color Theme</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <span className="text-sm font-medium text-gray-900 dark:text-white capitalize">
+                    {popularColors.find(c => c.value === colorTheme)?.name || extendedColors.find(c => c.value === colorTheme)?.name || 'Yellow'}
+                  </span>
+                  <button
+                    onClick={() => setShowColorPicker(false)}
+                    className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
               
-              <div className="space-y-6">
+              <div className="space-y-3">
                 {/* Popular Colors */}
                 <div>
-                  <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3 uppercase tracking-wide">
-                    Popular
-                  </h4>
-                  <div className="grid grid-cols-3 gap-3">
+                  <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2 uppercase tracking-wide">Popular</h4>
+                  <div className="grid grid-cols-3 gap-2">
                     {popularColors.map((option) => (
                       <button
                         key={option.value}
@@ -2866,26 +2869,16 @@ export default function EnterpriseDashboard() {
                           setColorTheme(option.value as any);
                           setShowColorPicker(false);
                         }}
-                        className={`relative p-4 rounded-lg border-2 transition-all hover:shadow-sm bg-gray-50 dark:bg-gray-700 ${
-                          colorTheme === option.value
-                            ? 'border-blue-500 shadow-sm'
-                            : 'border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500'
+                        className={`group flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
+                          colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
                         }`}
-                        title={option.name}
                       >
-                        <div className="flex flex-col items-center space-y-3">
-                          <div className={`w-12 h-12 rounded-lg ${option.color} flex items-center justify-center shadow-sm`}>
-                            <Palette className="w-6 h-6 text-white" />
-                          </div>
-                          <div className="text-sm font-medium text-gray-700 dark:text-gray-300 text-center">
-                            {option.name}
-                          </div>
+                        <div className={`w-8 h-8 rounded-md shadow-md group-hover:scale-110 transition-transform duration-200 flex items-center justify-center ${option.color}`}>
+                          <Palette className="w-4 h-4 text-white opacity-90" />
                         </div>
-                        {colorTheme === option.value && (
-                          <div className="absolute -top-2 -right-2 w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
-                            <CheckCircle className="w-4 h-4 text-white" />
-                          </div>
-                        )}
+                        <span className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
+                          {option.name}
+                        </span>
                       </button>
                     ))}
                   </div>
@@ -2893,10 +2886,8 @@ export default function EnterpriseDashboard() {
 
                 {/* Extended Palette */}
                 <div>
-                  <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3 uppercase tracking-wide">
-                    Extended Palette
-                  </h4>
-                  <div className="grid grid-cols-3 gap-3">
+                  <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2 uppercase tracking-wide">Extended Palette</h4>
+                  <div className="grid grid-cols-4 gap-2">
                     {extendedColors.map((option) => (
                       <button
                         key={option.value}
@@ -2904,26 +2895,16 @@ export default function EnterpriseDashboard() {
                           setColorTheme(option.value as any);
                           setShowColorPicker(false);
                         }}
-                        className={`relative p-4 rounded-lg border-2 transition-all hover:shadow-sm bg-gray-50 dark:bg-gray-700 ${
-                          colorTheme === option.value
-                            ? 'border-blue-500 shadow-sm'
-                            : 'border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500'
+                        className={`group flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
+                          colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
                         }`}
-                        title={option.name}
                       >
-                        <div className="flex flex-col items-center space-y-3">
-                          <div className={`w-12 h-12 rounded-lg ${option.color} flex items-center justify-center shadow-sm`}>
-                            <Palette className="w-6 h-6 text-white" />
-                          </div>
-                          <div className="text-sm font-medium text-gray-700 dark:text-gray-300 text-center">
-                            {option.name}
-                          </div>
+                        <div className={`w-8 h-8 rounded-md shadow-md group-hover:scale-110 transition-transform duration-200 flex items-center justify-center ${option.color}`}>
+                          <Palette className="w-4 h-4 text-white opacity-90" />
                         </div>
-                        {colorTheme === option.value && (
-                          <div className="absolute -top-2 -right-2 w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
-                            <CheckCircle className="w-4 h-4 text-white" />
-                          </div>
-                        )}
+                        <span className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
+                          {option.name}
+                        </span>
                       </button>
                     ))}
                   </div>
