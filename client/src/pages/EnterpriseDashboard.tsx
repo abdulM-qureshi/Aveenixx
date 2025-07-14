@@ -88,6 +88,7 @@ export default function EnterpriseDashboard() {
   const [expandedSections, setExpandedSections] = useState<string[]>(['main']);
   const [showColorPicker, setShowColorPicker] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
+  const [showHeaderDropdown, setShowHeaderDropdown] = useState(false);
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
 
   // Color theme options
@@ -124,6 +125,9 @@ export default function EnterpriseDashboard() {
       if (e.key === 'Escape' && showUserDropdown) {
         setShowUserDropdown(false);
       }
+      if (e.key === 'Escape' && showHeaderDropdown) {
+        setShowHeaderDropdown(false);
+      }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
@@ -135,10 +139,13 @@ export default function EnterpriseDashboard() {
       if (showUserDropdown && !(event.target as Element).closest('.user-dropdown')) {
         setShowUserDropdown(false);
       }
+      if (showHeaderDropdown && !(event.target as Element).closest('.header-dropdown')) {
+        setShowHeaderDropdown(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [showUserDropdown]);
+  }, [showUserDropdown, showHeaderDropdown]);
 
   // Comprehensive navigation structure for AVEENIX platform
   const getNavigationSections = () => {
@@ -3220,15 +3227,44 @@ export default function EnterpriseDashboard() {
                 View Styles
               </Button>
               
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setLocation('/')}
-                className="text-red-600 hover:text-red-700 border-red-200 hover:border-red-300 hover:bg-red-50 dark:hover:bg-red-900/20"
-              >
-                <LogOut className="w-4 h-4 mr-2" />
-                Logout
-              </Button>
+              <div className="relative header-dropdown">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowHeaderDropdown(!showHeaderDropdown)}
+                  className="text-red-600 hover:text-red-700 border-red-200 hover:border-red-300 hover:bg-red-50 dark:hover:bg-red-900/20"
+                >
+                  <LogOut className="w-4 h-4 mr-2" />
+                  Logout
+                  <ChevronUp className={`w-3 h-3 ml-1 transition-transform ${showHeaderDropdown ? 'rotate-180' : ''}`} />
+                </Button>
+                
+                {/* Header Dropdown Menu */}
+                {showHeaderDropdown && (
+                  <div className="absolute top-full right-0 mt-2 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg py-1 z-50">
+                    <button
+                      onClick={() => {
+                        setShowHeaderDropdown(false);
+                        setLocation('/dashboard');
+                      }}
+                      className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2"
+                    >
+                      <Grid3x3 className="w-4 h-4" />
+                      App Center
+                    </button>
+                    <button
+                      onClick={() => {
+                        setShowHeaderDropdown(false);
+                        setLocation('/');
+                      }}
+                      className="w-full px-4 py-2 text-left text-sm text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors flex items-center gap-2"
+                    >
+                      <LogOut className="w-4 h-4" />
+                      Log out
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </header>
