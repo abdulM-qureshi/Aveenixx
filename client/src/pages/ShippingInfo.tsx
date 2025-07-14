@@ -216,16 +216,8 @@ export default function ShippingInfo() {
                       <h3 className="text-lg font-semibold mb-3">Special Services</h3>
                       <ul className="space-y-2 text-gray-600 dark:text-gray-300">
                         <li className="flex items-start">
-                          <Zap className="w-4 h-4 mr-2 text-yellow-500 mt-0.5" />
-                          Same-day delivery available in select metropolitan areas
-                        </li>
-                        <li className="flex items-start">
                           <Shield className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
                           Signature confirmation for high-value items
-                        </li>
-                        <li className="flex items-start">
-                          <Package className="w-4 h-4 mr-2 text-blue-500 mt-0.5" />
-                          White glove delivery for furniture and appliances
                         </li>
                         <li className="flex items-start">
                           <Clock className="w-4 h-4 mr-2 text-purple-500 mt-0.5" />
