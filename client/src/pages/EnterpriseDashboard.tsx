@@ -68,7 +68,10 @@ import {
   LogOut,
   Monitor,
   Smartphone,
-  Lock
+  Lock,
+  ChevronUp,
+  Grid3x3,
+  MoreHorizontal
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -84,6 +87,7 @@ export default function EnterpriseDashboard() {
   const [userRole, setUserRole] = useState<'superadmin' | 'admin' | 'vendor' | 'customer' | 'workshop'>('admin');
   const [expandedSections, setExpandedSections] = useState<string[]>(['main']);
   const [showColorPicker, setShowColorPicker] = useState(false);
+  const [showUserDropdown, setShowUserDropdown] = useState(false);
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
 
   // Color theme options
@@ -117,10 +121,24 @@ export default function EnterpriseDashboard() {
       if (e.key === 'Escape' && showColorPicker) {
         setShowColorPicker(false);
       }
+      if (e.key === 'Escape' && showUserDropdown) {
+        setShowUserDropdown(false);
+      }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [showColorPicker]);
+  }, [showColorPicker, showUserDropdown]);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (showUserDropdown && !(event.target as Element).closest('.user-dropdown')) {
+        setShowUserDropdown(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [showUserDropdown]);
 
   // Comprehensive navigation structure for AVEENIX platform
   const getNavigationSections = () => {
@@ -3101,25 +3119,54 @@ export default function EnterpriseDashboard() {
         </nav>
 
         {/* Sidebar Footer */}
-        <div className="px-4 py-2 border-t border-gray-200 dark:border-gray-700">
+        <div className="px-4 py-2 border-t border-gray-200 dark:border-gray-700 relative user-dropdown">
           <div className="flex items-center space-x-3">
             <div className="w-8 h-8 bg-gray-300 rounded-full flex-shrink-0" />
             {!sidebarCollapsed && (
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-gray-900 dark:text-white truncate">John Doe</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{userRole}</p>
-              </div>
+              <button
+                className="flex-1 min-w-0 text-left hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors"
+                onClick={() => setShowUserDropdown(!showUserDropdown)}
+              >
+                <p className="text-sm font-medium text-gray-900 dark:text-white truncate">Michael Prasad</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">aveenixz@gmail.com</p>
+              </button>
             )}
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => setLocation('/')}
-              className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20 p-2"
-              title="Logout"
+              onClick={() => setShowUserDropdown(!showUserDropdown)}
+              className="p-2"
+              title="User Menu"
             >
-              <LogOut className="w-4 h-4" />
+              <ChevronUp className={`w-4 h-4 transition-transform ${showUserDropdown ? 'rotate-180' : ''}`} />
             </Button>
           </div>
+          
+          {/* User Dropdown Menu */}
+          {showUserDropdown && !sidebarCollapsed && (
+            <div className="absolute bottom-full left-4 right-4 mb-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg py-1 z-50">
+              <button
+                onClick={() => {
+                  setShowUserDropdown(false);
+                  setLocation('/dashboard');
+                }}
+                className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2"
+              >
+                <Grid3x3 className="w-4 h-4" />
+                App Center
+              </button>
+              <button
+                onClick={() => {
+                  setShowUserDropdown(false);
+                  setLocation('/');
+                }}
+                className="w-full px-4 py-2 text-left text-sm text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors flex items-center gap-2"
+              >
+                <LogOut className="w-4 h-4" />
+                Log out
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
