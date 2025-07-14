@@ -24,9 +24,7 @@ import CategoryPage from "@/pages/CategoryPage";
 import ShopPage from "@/pages/ShopPage";
 
 // Platform Pages
-import UniversalDashboard from "@/pages/UniversalDashboard";
 import EnterpriseDashboard from "@/pages/EnterpriseDashboard";
-import DashboardStyles from "@/pages/DashboardStyles";
 import NotFound from "@/pages/NotFound";
 
 // Authentication Pages
@@ -36,7 +34,6 @@ import Register from "@/pages/Register";
 // User Account Pages
 import Addresses from "@/pages/Addresses";
 import Wishlist from "@/pages/Wishlist";
-import AccountDashboard from "@/pages/AccountDashboard";
 import OrderHistory from "@/pages/OrderHistory";
 import ProfileSettings from "@/pages/ProfileSettings";
 
@@ -77,9 +74,7 @@ function Router() {
   return (
     <Switch>
       {/* Platform Dashboard */}
-      <Route path="/dashboard" component={UniversalDashboard} />
       <Route path="/account-dashboard" component={EnterpriseDashboard} />
-      <Route path="/dashboard-styles" component={DashboardStyles} />
       
       {/* E-commerce Routes */}
       <Route path="/" component={EnhancedHome} />

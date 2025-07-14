@@ -323,6 +323,17 @@ Preferred communication style: Simple, everyday language.
 - ✓ **Enhanced Address Management**: Complete address CRUD operations with default address functionality
 - ✓ **Professional UI/UX**: Consistent design with proper form validation and responsive layouts
 
+### July 14, 2025 - Dashboard Cleanup & Account Route Consolidation
+- ✓ **Main Dashboard Route Consolidated**: `/account` is now the single entry point for all user dashboard functionality
+- ✓ **Homepage My Account Button**: Connected "My Account" button in HeaderUtility to navigate to `/account` instead of `/dashboard`
+- ✓ **Mobile Menu Integration**: Updated both MobileMenu and MobileMenuOptimized components to link My Account to `/account`
+- ✓ **Button Text Update**: Changed "Access Dashboard" to "Access Account Dashboard" for better clarity
+- ✓ **Unused Dashboard Cleanup**: Removed UniversalDashboard.tsx, DashboardStyles.tsx, AccountDashboard.tsx, and TestUnifiedLayout.tsx files
+- ✓ **Route Cleanup**: Removed `/dashboard` and `/dashboard-styles` routes from App.tsx routing
+- ✓ **Import Cleanup**: Removed unused dashboard component imports from App.tsx
+- ✓ **Consistent Navigation**: All "My Account" references across desktop and mobile now point to `/account`
+- ✓ **Codebase Streamlined**: Eliminated redundant dashboard test pages and consolidates user account experience
+
 ### July 14, 2025 - Complete Legal Policy Pages Implementation with Contact Page Format
 - ✓ **Terms of Service Page**: Professional legal policy with Yellow-Orange gradient, 5 tabs (Terms, Account, Payment, Usage, Liability)
 - ✓ **Privacy Policy Page**: Comprehensive privacy coverage with Blue-Purple gradient, 5 tabs (Privacy, Collection, Usage, Sharing, Rights)
