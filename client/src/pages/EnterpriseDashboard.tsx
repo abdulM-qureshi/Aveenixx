@@ -180,10 +180,14 @@ export default function EnterpriseDashboard() {
         items: [
           { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'vendor', 'customer'] },
           { icon: Package, label: 'Products', key: 'products', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Upload, label: 'Upload Product', key: 'upload-product', roles: ['vendor'] },
+          { icon: Grid3X3, label: 'Product Gallery', key: 'product-gallery', roles: ['vendor'] },
           { icon: Users, label: 'Customers', key: 'customers', roles: ['superadmin', 'admin', 'business'] },
           { icon: Heart, label: 'Wishlist', key: 'wishlist', roles: ['customer'] },
           { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
-          { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'vendor', 'customer'] }
+          { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'vendor', 'customer'] },
+          { icon: DollarSign, label: 'Payouts', key: 'payouts', roles: ['vendor'] },
+          { icon: FileText, label: 'Reports', key: 'reports', roles: ['vendor'] }
         ]
       },
       {
@@ -3279,7 +3283,26 @@ export default function EnterpriseDashboard() {
                         key={item.key}
                         variant={activeTab === item.key ? "default" : "ghost"}
                         size="sm"
-                        onClick={() => setActiveTab(item.key)}
+                        onClick={() => {
+                          // Handle vendor-specific navigation
+                          if (item.key === 'products' && userRole === 'vendor') {
+                            setLocation('/vendor/products');
+                          } else if (item.key === 'upload-product') {
+                            setLocation('/vendor/upload');
+                          } else if (item.key === 'product-gallery') {
+                            setLocation('/vendor/products/listing');
+                          } else if (item.key === 'orders' && userRole === 'vendor') {
+                            setLocation('/vendor/orders');
+                          } else if (item.key === 'analytics' && userRole === 'vendor') {
+                            setLocation('/vendor/analytics');
+                          } else if (item.key === 'payouts') {
+                            setLocation('/vendor/payouts');
+                          } else if (item.key === 'reports') {
+                            setLocation('/vendor/reports');
+                          } else {
+                            setActiveTab(item.key);
+                          }
+                        }}
                         className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
                       >
                         <item.icon className="w-3 h-3 mr-2" />
