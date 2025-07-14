@@ -908,7 +908,7 @@ export default function EnterpriseDashboard() {
         </main>
 
         {/* Footer */}
-        <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-6 py-2">
+        <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-6 py-4">
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
               {/* Left side - Legal Links */}
