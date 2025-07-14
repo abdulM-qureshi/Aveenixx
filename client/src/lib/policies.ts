@@ -10,11 +10,11 @@ export interface PolicyItem {
 
 export const legalPolicies: PolicyItem[] = [
   {
-    id: 'terms-of-service',
-    name: 'Terms of Service',
-    icon: ScrollText,
+    id: 'legal-policy',
+    name: 'Legal Policy',
+    icon: FileText,
     href: '/terms-of-service',
-    description: 'Terms and conditions for using our platform'
+    description: 'Legal information and terms for using our platform'
   },
   {
     id: 'privacy-policy',
