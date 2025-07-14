@@ -164,8 +164,7 @@ export default function EnterpriseDashboard() {
         items: [
           { icon: Settings, label: 'General Settings', key: 'general-settings', roles: ['all'] },
           { icon: Globe, label: 'Language & Region', key: 'language', roles: ['all'] },
-          { icon: Bell, label: 'Notifications', key: 'notification-settings', roles: ['all'] },
-          { icon: Shield, label: 'Privacy', key: 'privacy', roles: ['all'] }
+          { icon: Bell, label: 'Notifications', key: 'notification-settings', roles: ['all'] }
         ]
       }
     ];
