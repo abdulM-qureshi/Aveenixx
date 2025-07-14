@@ -906,6 +906,65 @@ export default function EnterpriseDashboard() {
             {renderContent()}
           </div>
         </main>
+
+        {/* Footer */}
+        <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-6 py-4">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+              {/* Left side - Legal Links */}
+              <div className="flex flex-wrap items-center gap-6 text-sm">
+                <button 
+                  onClick={() => setLocation('/')}
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium"
+                >
+                  ← Back to Store
+                </button>
+                <div className="h-4 w-px bg-gray-300 dark:bg-gray-600"></div>
+                <button 
+                  onClick={() => setLocation('/terms-of-service')}
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+                >
+                  Terms of Service
+                </button>
+                <button 
+                  onClick={() => setLocation('/privacy-policy')}
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+                >
+                  Privacy Policy
+                </button>
+                <button 
+                  onClick={() => setLocation('/returns')}
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+                >
+                  Returns Policy
+                </button>
+                <button 
+                  onClick={() => setLocation('/security-policy')}
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+                >
+                  Security Policy
+                </button>
+                <button 
+                  onClick={() => setLocation('/seller-policy')}
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+                >
+                  Seller Policy
+                </button>
+                <button 
+                  onClick={() => setLocation('/shipping-info')}
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+                >
+                  Shipping Policy
+                </button>
+              </div>
+
+              {/* Right side - Copyright */}
+              <div className="text-sm text-gray-600 dark:text-gray-400">
+                © 2025 AVEENIX. All rights reserved.
+              </div>
+            </div>
+          </div>
+        </footer>
       </div>
     </div>
   );
