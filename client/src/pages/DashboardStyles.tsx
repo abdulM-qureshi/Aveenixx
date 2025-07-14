@@ -107,98 +107,146 @@ export default function DashboardStyles() {
   ];
 
   const renderCardsDashboard = () => (
-    <div className="p-6 bg-gray-50 dark:bg-gray-900 min-h-screen">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Card-Based Dashboard</h1>
-          <p className="text-gray-600 dark:text-gray-400">Modern card layout with clean metrics and widgets</p>
-        </div>
-
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {[
-            { title: 'Total Revenue', value: '$12,450', change: '+18%', icon: DollarSign, color: 'green' },
-            { title: 'Active Users', value: '2,341', change: '+12%', icon: Users, color: 'blue' },
-            { title: 'Orders', value: '89', change: '+5%', icon: ShoppingCart, color: 'purple' },
-            { title: 'Conversion', value: '3.2%', change: '+0.8%', icon: TrendingUp, color: 'orange' }
-          ].map((stat, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{stat.title}</p>
-                    <p className="text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</p>
-                  </div>
-                  <div className={`w-12 h-12 rounded-lg bg-${stat.color}-100 flex items-center justify-center`}>
-                    <stat.icon className={`w-6 h-6 text-${stat.color}-600`} />
-                  </div>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      {/* Top Navigation Bar */}
+      <nav className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between h-16">
+            <div className="flex items-center space-x-8">
+              <div className="flex items-center">
+                <div className="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold">
+                  A
                 </div>
-                <div className="mt-4 flex items-center">
-                  <ArrowUp className="w-4 h-4 text-green-600 mr-1" />
-                  <span className="text-sm text-green-600">{stat.change}</span>
+                <span className="ml-2 text-lg font-semibold text-gray-900 dark:text-white">AVEENIX</span>
+              </div>
+              <div className="flex space-x-8">
+                {['Dashboard', 'Analytics', 'Orders', 'Products', 'Customers', 'Reports'].map((item) => (
+                  <a
+                    key={item}
+                    href="#"
+                    className="text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400 px-3 py-2 text-sm font-medium border-b-2 border-transparent hover:border-blue-600"
+                  >
+                    {item}
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center space-x-4">
+              <div className="relative">
+                <Bell className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+                <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full text-xs flex items-center justify-center text-white">3</span>
+              </div>
+              <div className="w-8 h-8 bg-gray-300 rounded-full" />
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Breadcrumb */}
+      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center space-x-2 py-3 text-sm">
+            <Home className="w-4 h-4 text-gray-500" />
+            <ChevronRight className="w-4 h-4 text-gray-500" />
+            <span className="text-gray-900 dark:text-white">Dashboard</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="p-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Card-Based Dashboard</h1>
+            <p className="text-gray-600 dark:text-gray-400">Modern card layout with navigation and clean metrics</p>
+          </div>
+
+          {/* Stats Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            {[
+              { title: 'Total Revenue', value: '$12,450', change: '+18%', icon: DollarSign, color: 'green' },
+              { title: 'Active Users', value: '2,341', change: '+12%', icon: Users, color: 'blue' },
+              { title: 'Orders', value: '89', change: '+5%', icon: ShoppingCart, color: 'purple' },
+              { title: 'Conversion', value: '3.2%', change: '+0.8%', icon: TrendingUp, color: 'orange' }
+            ].map((stat, index) => (
+              <Card key={index} className="hover:shadow-lg transition-shadow">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{stat.title}</p>
+                      <p className="text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</p>
+                    </div>
+                    <div className={`w-12 h-12 rounded-lg bg-${stat.color}-100 flex items-center justify-center`}>
+                      <stat.icon className={`w-6 h-6 text-${stat.color}-600`} />
+                    </div>
+                  </div>
+                  <div className="mt-4 flex items-center">
+                    <ArrowUp className="w-4 h-4 text-green-600 mr-1" />
+                    <span className="text-sm text-green-600">{stat.change}</span>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Chart Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <BarChart3 className="w-5 h-5 mr-2" />
+                  Revenue Chart
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-64 bg-gradient-to-r from-blue-100 to-purple-100 rounded-lg flex items-center justify-center">
+                  <LineChart className="w-16 h-16 text-blue-600" />
                 </div>
               </CardContent>
             </Card>
-          ))}
-        </div>
 
-        {/* Chart Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center">
-                <BarChart3 className="w-5 h-5 mr-2" />
-                Revenue Chart
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="h-64 bg-gradient-to-r from-blue-100 to-purple-100 rounded-lg flex items-center justify-center">
-                <LineChart className="w-16 h-16 text-blue-600" />
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center">
-                <PieChart className="w-5 h-5 mr-2" />
-                User Distribution
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="h-64 bg-gradient-to-r from-green-100 to-teal-100 rounded-lg flex items-center justify-center">
-                <PieChart className="w-16 h-16 text-green-600" />
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Activity Feed */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center">
-              <Activity className="w-5 h-5 mr-2" />
-              Recent Activity
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {[
-                { action: 'New order received', time: '2 minutes ago', user: 'John Doe', status: 'success' },
-                { action: 'Product updated', time: '15 minutes ago', user: 'Jane Smith', status: 'info' },
-                { action: 'Payment processed', time: '1 hour ago', user: 'Mike Johnson', status: 'success' }
-              ].map((activity, index) => (
-                <div key={index} className="flex items-center space-x-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                  <div className={`w-2 h-2 rounded-full ${activity.status === 'success' ? 'bg-green-500' : 'bg-blue-500'}`} />
-                  <div className="flex-1">
-                    <p className="text-sm font-medium text-gray-900 dark:text-white">{activity.action}</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">{activity.user} • {activity.time}</p>
-                  </div>
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <PieChart className="w-5 h-5 mr-2" />
+                  User Distribution
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-64 bg-gradient-to-r from-green-100 to-teal-100 rounded-lg flex items-center justify-center">
+                  <PieChart className="w-16 h-16 text-green-600" />
                 </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Activity Feed */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Activity className="w-5 h-5 mr-2" />
+                Recent Activity
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {[
+                  { action: 'New order received', time: '2 minutes ago', user: 'John Doe', status: 'success' },
+                  { action: 'Product updated', time: '15 minutes ago', user: 'Jane Smith', status: 'info' },
+                  { action: 'Payment processed', time: '1 hour ago', user: 'Mike Johnson', status: 'success' }
+                ].map((activity, index) => (
+                  <div key={index} className="flex items-center space-x-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                    <div className={`w-2 h-2 rounded-full ${activity.status === 'success' ? 'bg-green-500' : 'bg-blue-500'}`} />
+                    <div className="flex-1">
+                      <p className="text-sm font-medium text-gray-900 dark:text-white">{activity.action}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{activity.user} • {activity.time}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );
