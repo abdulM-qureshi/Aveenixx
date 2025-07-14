@@ -3228,16 +3228,17 @@ export default function EnterpriseDashboard() {
               </Button>
               
               <div className="relative header-dropdown">
-                <Button
-                  variant="outline"
-                  size="sm"
+                <button
                   onClick={() => setShowHeaderDropdown(!showHeaderDropdown)}
-                  className="text-red-600 hover:text-red-700 border-red-200 hover:border-red-300 hover:bg-red-50 dark:hover:bg-red-900/20"
+                  className="flex items-center space-x-3 px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
                 >
-                  <LogOut className="w-4 h-4 mr-2" />
-                  Logout
-                  <ChevronUp className={`w-3 h-3 ml-1 transition-transform ${showHeaderDropdown ? 'rotate-180' : ''}`} />
-                </Button>
+                  <div className="w-8 h-8 bg-gray-300 rounded-full flex-shrink-0" />
+                  <div className="text-left">
+                    <p className="text-sm font-medium text-gray-900 dark:text-white">Michael Prasad</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">aveenixz@gmail.com</p>
+                  </div>
+                  <ChevronUp className={`w-4 h-4 text-gray-500 transition-transform ${showHeaderDropdown ? 'rotate-180' : ''}`} />
+                </button>
                 
                 {/* Header Dropdown Menu */}
                 {showHeaderDropdown && (
