@@ -121,21 +121,19 @@ export default function Contact() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <Button 
-                  onClick={() => setActiveTab('contact')}
-                  className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 text-lg font-medium shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
-                >
-                  <MessageSquare className="w-5 h-5 mr-2" />
-                  Start Live Chat
-                </Button>
-                <Button 
-                  variant="outline"
-                  onClick={() => setActiveTab('form')}
-                  className="border-2 border-white text-white hover:bg-white/10 px-8 py-4 text-lg font-medium backdrop-blur-sm"
-                >
-                  <Send className="w-5 h-5 mr-2" />
-                  Send Message
-                </Button>
+                <div className="text-center lg:text-left">
+                  <p className="text-blue-100 font-medium mb-2">Choose your preferred contact method below</p>
+                  <div className="flex items-center justify-center lg:justify-start space-x-4">
+                    <div className="flex items-center space-x-2 text-blue-100">
+                      <CheckCircle className="w-5 h-5" />
+                      <span className="text-sm">Instant Response</span>
+                    </div>
+                    <div className="flex items-center space-x-2 text-blue-100">
+                      <Shield className="w-5 h-5" />
+                      <span className="text-sm">Secure & Private</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             
@@ -179,34 +177,33 @@ export default function Contact() {
         </div>
       </div>
 
-      {/* Enhanced Navigation Tabs for Desktop */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-20 shadow-lg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex space-x-1 overflow-x-auto lg:justify-center">
+      {/* Enhanced Navigation Buttons in Header Area */}
+      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-lg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex flex-wrap justify-center gap-3">
             {[
               { id: 'contact', label: 'Contact Methods', icon: Phone, color: 'blue' },
               { id: 'form', label: 'Send Message', icon: Send, color: 'green' },
               { id: 'offices', label: 'Our Offices', icon: MapPin, color: 'purple' },
               { id: 'faq', label: 'FAQ', icon: HelpCircle, color: 'orange' }
-            ].map((tab) => {
-              const IconComponent = tab.icon;
-              const isActive = activeTab === tab.id;
+            ].map((button) => {
+              const IconComponent = button.icon;
+              const isActive = activeTab === button.id;
               return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center space-x-2 py-4 px-6 border-b-3 text-sm font-semibold transition-all duration-200 whitespace-nowrap rounded-t-lg relative group ${
+                <Button
+                  key={button.id}
+                  onClick={() => setActiveTab(button.id)}
+                  variant={isActive ? "default" : "outline"}
+                  className={`flex items-center space-x-2 px-6 py-3 font-medium transition-all duration-200 transform hover:scale-105 shadow-md hover:shadow-lg ${
                     isActive
-                      ? 'border-blue-500 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 shadow-md transform scale-105'
-                      : 'border-transparent text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/50 hover:scale-105'
+                      ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white border-0 shadow-lg'
+                      : 'border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 bg-white dark:bg-gray-800'
                   }`}
                 >
-                  <IconComponent className={`w-5 h-5 ${isActive ? 'text-blue-600' : 'text-gray-500'} group-hover:scale-110 transition-transform`} />
-                  <span>{tab.label}</span>
-                  {isActive && (
-                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-400 to-blue-600 rounded-t"></div>
-                  )}
-                </button>
+                  <IconComponent className={`w-5 h-5 ${isActive ? 'text-white' : 'text-gray-500 group-hover:text-blue-600'} transition-colors`} />
+                  <span className="hidden sm:inline">{button.label}</span>
+                  <span className="sm:hidden">{button.label.split(' ')[0]}</span>
+                </Button>
               );
             })}
           </div>
