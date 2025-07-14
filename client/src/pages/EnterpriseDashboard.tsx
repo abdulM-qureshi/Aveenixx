@@ -765,7 +765,7 @@ export default function EnterpriseDashboard() {
         title={option.name}
       >
         <div className="flex flex-col items-center space-y-2">
-          <div className={`w-8 h-8 rounded-full ${option.color} flex items-center justify-center shadow-sm`}>
+          <div className={`w-8 h-8 rounded-lg ${option.color} flex items-center justify-center shadow-sm`}>
             <Palette className="w-4 h-4 text-white" />
           </div>
           <div className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
