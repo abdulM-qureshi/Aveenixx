@@ -167,8 +167,8 @@ export default function EnterpriseDashboard() {
         icon: User,
         items: [
           { icon: User, label: 'Profile', key: 'profile', roles: ['all'] },
-          { icon: MapPin, label: 'Addresses', key: 'addresses', roles: ['customer'] },
-          { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['customer'] },
+          { icon: MapPin, label: 'Addresses', key: 'addresses', roles: ['superadmin', 'admin', 'customer'] },
+          { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['superadmin', 'admin', 'customer'] },
           { icon: Bell, label: 'Notifications', key: 'notifications', roles: ['all'] },
           { icon: Shield, label: 'Security', key: 'security', roles: ['all'] },
           { icon: HelpCircle, label: 'Help & Support', key: 'help-support', roles: ['all'] },
@@ -181,7 +181,7 @@ export default function EnterpriseDashboard() {
         icon: ShoppingCart,
         items: [
           { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: Heart, label: 'Wishlist', key: 'wishlist', roles: ['customer'] },
+          { icon: Heart, label: 'Wishlist', key: 'wishlist', roles: ['superadmin', 'admin', 'customer'] },
           { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
           { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'customer'] }
         ]
@@ -191,14 +191,14 @@ export default function EnterpriseDashboard() {
         label: 'Vendor',
         icon: Store,
         items: [
-          { icon: ShoppingCart, label: 'Orders', key: 'vendor-orders', roles: ['vendor'] },
-          { icon: Package, label: 'Products', key: 'products', roles: ['vendor'] },
-          { icon: Upload, label: 'Upload Product', key: 'upload-product', roles: ['vendor'] },
-          { icon: Grid3X3, label: 'Product Gallery', key: 'product-gallery', roles: ['vendor'] },
-          { icon: Users, label: 'Customers', key: 'customers', roles: ['vendor'] },
-          { icon: BarChart3, label: 'Analytics', key: 'vendor-analytics', roles: ['vendor'] },
-          { icon: DollarSign, label: 'Payouts', key: 'payouts', roles: ['vendor'] },
-          { icon: FileText, label: 'Reports', key: 'reports', roles: ['vendor'] }
+          { icon: ShoppingCart, label: 'Orders', key: 'vendor-orders', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Package, label: 'Products', key: 'products', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Upload, label: 'Upload Product', key: 'upload-product', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Grid3X3, label: 'Product Gallery', key: 'product-gallery', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Users, label: 'Customers', key: 'customers', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: BarChart3, label: 'Analytics', key: 'vendor-analytics', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: DollarSign, label: 'Payouts', key: 'payouts', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: FileText, label: 'Reports', key: 'reports', roles: ['superadmin', 'admin', 'vendor'] }
         ]
       },
       {
