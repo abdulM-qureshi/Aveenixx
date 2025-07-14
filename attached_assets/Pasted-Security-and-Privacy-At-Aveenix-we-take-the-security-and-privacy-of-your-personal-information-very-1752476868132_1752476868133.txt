@@ -1,0 +1,49 @@
+Security and Privacy
+At Aveenix, we take the security and privacy of your personal information very seriously. To protect your data, we employ robust encryption measures. When you provide your personal information online, it is encrypted before being transmitted over the internet between your browser and our server. This encryption ensures that your data remains unreadable to any third party that may attempt to intercept or access it during transit.
+
+To further enhance the security of your information, we use a 128-bit Secure Socket Layer (SSL) connection for transmitting encrypted data. Our SSL connection is verified by a signed certificate from PayPal, certifying our authenticity and ensuring the integrity of your information.
+
+We understand you may have questions or concerns about how we protect your personal information. Therefore, we encourage you to review our Terms and Conditions and Privacy Policy, which provide detailed information on our data protection procedures.
+
+If you have any questions or concerns, please feel free to contact us. We are always available to provide additional information and address any issues you may have.
+
+Payment Methods
+At Aveenix, we offer a variety of payment methods to ensure a convenient, secure, and seamless shopping experience. We accept payments through PayPal, Stripe, and major credit cards (Visa, MasterCard, Discover, and American Express). Additionally, we accept cash payments, cheque payments, and internet banking.
+
+Credit Card Payments via PayPal
+For credit card payments, we utilize PayPal, an internationally recognized and secure payment system. When you select PayPal, you will be directed to PayPal's secure website to enter your payment details. This ensures your credit card information remains safe, as Aveenix never stores or directly handles your credit card numbers.
+
+With PayPal, you also have the option to pay using your debit card or e-check (via your bank account), allowing for secure transfers and protecting your credit card details.
+
+How to Pay with PayPal:
+Review your items in your shopping cart and proceed to checkout.
+Choose PayPal as your payment method.
+You will be redirected to PayPal’s website.
+Sign in to your PayPal account or create a new one if you don't have one.
+Follow PayPal's on-screen instructions to complete your payment.
+Once your transaction is accepted, you will be redirected back to the Aveenix website, where you will receive an order confirmation.
+
+Credit Card Payments via Stripe
+We also offer secure payment processing through Stripe, another trusted and reliable payment gateway. When you select Stripe, your credit card information is encrypted and processed securely, in compliance with the highest data security standards.
+
+How to Pay with Stripe:
+Review your items in your shopping cart and proceed to checkout.
+Choose Stripe as your payment method.
+Enter your credit card details directly on our website.
+Your payment will be securely processed through Stripe’s encrypted system.
+Once your transaction is accepted, you will receive an order confirmation.
+
+Why Choose PayPal or Stripe?
+Both PayPal and Stripe offer traceable and secure transactions, providing you with added peace of mind. You can check the status of your payment at any time through your PayPal or Stripe account, ensuring transparency and an extra layer of security.
+
+We prioritize your security and aim to provide a safe and easy checkout process. Thank you for choosing Aveenix!
+
+Company Details:
+Account Name: AVEENIX GLOBAL LTD
+NZBN: 9429051284299
+GST Number: 139-002-016
+Incorporation Date: 27th April 2023
+Account Number: 02-1244-0211757-000
+Payment Options: Credit Card / Internet Payments / Paypal / Stripe
+If you have any questions or concerns about our payment methods or security measures, please do not hesitate to contact us. We are always available to provide you with additional information and assistance. Thank you for shopping with Aveenix!
+
