@@ -78,7 +78,7 @@ function Router() {
     <Switch>
       {/* Platform Dashboard */}
       <Route path="/dashboard" component={UniversalDashboard} />
-      <Route path="/enterprise-dashboard" component={EnterpriseDashboard} />
+      <Route path="/account-dashboard" component={EnterpriseDashboard} />
       <Route path="/dashboard-styles" component={DashboardStyles} />
       
       {/* E-commerce Routes */}
@@ -102,8 +102,8 @@ function Router() {
       <Route path="/register" component={Register} />
       
       {/* User Account Routes */}
-      <Route path="/account" component={AccountDashboard} />
-      <Route path="/account-dashboard" component={AccountDashboard} />
+      <Route path="/account" component={EnterpriseDashboard} />
+      <Route path="/account-dashboard" component={EnterpriseDashboard} />
       <Route path="/orders" component={OrderHistory} />
       <Route path="/settings" component={ProfileSettings} />
       <Route path="/addresses" component={Addresses} />

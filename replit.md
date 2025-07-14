@@ -56,6 +56,12 @@ Aveenix is a comprehensive unified SaaS + E-Commerce platform ecosystem built wi
 - **Capabilities**: Central navigation hub with user role switching
 - **Route**: `/dashboard` - main platform entry point
 
+### 9. Account Dashboard
+- **Status**: Fully implemented
+- **Features**: Role-based account management with separate E-Commerce and Vendor sections
+- **Capabilities**: Personal account management, role-specific tools, comprehensive navigation
+- **Route**: `/account` - main account management interface
+
 ## System Architecture
 
 ### Frontend Architecture
@@ -263,6 +269,15 @@ Preferred communication style: Simple, everyday language.
 - ✓ **Interactive Elements**: Live countdown timers, progress bars for stock levels, and dynamic pricing displays
 - ✓ **Professional UI/UX**: Consistent design with proper visual hierarchy, responsive layouts, and engaging animations
 - ✓ **Complete Shopping Flow**: Enhanced discovery experience with brands, deals, gift cards, and product comparison integrated into the platform navigation
+
+### July 14, 2025 - Account Dashboard Naming & Separate E-Commerce/Vendor Sections Implementation
+- ✓ **Account Dashboard Naming**: Changed route from `/enterprise-dashboard` to `/account` for better user understanding
+- ✓ **Separate Navigation Sections**: Split navigation into distinct E-Commerce and Vendor sections for better organization
+- ✓ **E-Commerce Section**: Contains Orders, Wishlist, Reviews, Payments (for customers/admins)
+- ✓ **Vendor Section**: Contains dedicated vendor tools (Orders, Products, Upload Product, Product Gallery, Customers, Analytics, Payouts, Reports)
+- ✓ **Role-Based Access**: Vendors see Vendor section, customers see E-Commerce section, admins see both
+- ✓ **Enhanced Navigation**: Added Store icon for Vendor section, updated role filtering logic
+- ✓ **Route Consistency**: Both `/account` and `/account-dashboard` routes now point to the comprehensive EnterpriseDashboard
 
 ### July 14, 2025 - Role System Clarification & Customer Overview Section Implementation
 - ✓ **Role Labels Clarification**: Updated confusing "Workshop" label to clearer "Business" role, kept "Customer" for product buyers
