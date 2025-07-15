@@ -2808,7 +2808,10 @@ export default function EnterpriseDashboard() {
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-2">
-                    <div className={`w-6 h-6 rounded-lg ${popularColors.find(c => c.value === colorTheme)?.color || extendedColors.find(c => c.value === colorTheme)?.color || 'bg-yellow-500'} flex items-center justify-center shadow-sm`}>
+                    <div 
+                      className="w-6 h-6 rounded-lg flex items-center justify-center shadow-sm"
+                      style={{ backgroundColor: 'var(--primary-color)' }}
+                    >
                       <Palette className="w-3 h-3 text-white" />
                     </div>
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300 capitalize">
@@ -2822,6 +2825,13 @@ export default function EnterpriseDashboard() {
                     className="relative"
                   >
                     <ChevronDown className="w-4 h-4" />
+                  </Button>
+                  <Button
+                    size="sm"
+                    className="text-white"
+                    style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+                  >
+                    Test Theme
                   </Button>
                 </div>
               </div>
