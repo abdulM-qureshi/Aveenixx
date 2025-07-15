@@ -319,9 +319,6 @@ export default function EnterpriseDashboard() {
       if (showNotifications && !(event.target as Element).closest('.notification-dropdown')) {
         setShowNotifications(false);
       }
-      if (showExportMenu && !(event.target as Element).closest('.export-dropdown')) {
-        setShowExportMenu(false);
-      }
       if (showBulkActions && !(event.target as Element).closest('.bulk-actions')) {
         setShowBulkActions(false);
       }
