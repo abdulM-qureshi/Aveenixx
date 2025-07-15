@@ -104,6 +104,10 @@ export default function EnterpriseDashboard() {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<any[]>([]);
   const [showSearchResults, setShowSearchResults] = useState(false);
+  const [filterBy, setFilterBy] = useState('all');
+  const [sortBy, setSortBy] = useState('date');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
+  const [showFilters, setShowFilters] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [draggedItem, setDraggedItem] = useState<string | null>(null);
   const [widgetOrder, setWidgetOrder] = useState(['stats', 'charts', 'activity', 'notifications']);
@@ -557,6 +561,145 @@ export default function EnterpriseDashboard() {
 
     setSearchResults(results);
     setShowSearchResults(true);
+  };
+
+  // Advanced filtering and sorting
+  const applyFiltersAndSort = (data: any[]) => {
+    let filtered = data;
+    
+    // Apply filters
+    if (filterBy !== 'all') {
+      filtered = data.filter(item => {
+        switch(filterBy) {
+          case 'recent':
+            return new Date(item.date || item.time || Date.now()) > new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+          case 'high-priority':
+            return item.priority === 'high' || item.status === 'urgent';
+          case 'completed':
+            return item.status === 'completed' || item.status === 'success';
+          case 'pending':
+            return item.status === 'pending' || item.status === 'processing';
+          default:
+            return true;
+        }
+      });
+    }
+    
+    // Apply sorting
+    filtered.sort((a, b) => {
+      let aValue, bValue;
+      
+      switch(sortBy) {
+        case 'date':
+          aValue = new Date(a.date || a.time || Date.now()).getTime();
+          bValue = new Date(b.date || b.time || Date.now()).getTime();
+          break;
+        case 'name':
+          aValue = (a.name || a.title || a.action || '').toLowerCase();
+          bValue = (b.name || b.title || b.action || '').toLowerCase();
+          break;
+        case 'status':
+          aValue = (a.status || '').toLowerCase();
+          bValue = (b.status || '').toLowerCase();
+          break;
+        case 'priority':
+          const priorityOrder = { 'high': 3, 'medium': 2, 'low': 1 };
+          aValue = priorityOrder[a.priority] || 0;
+          bValue = priorityOrder[b.priority] || 0;
+          break;
+        default:
+          return 0;
+      }
+      
+      if (sortOrder === 'asc') {
+        return aValue > bValue ? 1 : -1;
+      } else {
+        return aValue < bValue ? 1 : -1;
+      }
+    });
+    
+    return filtered;
+  };
+
+  // Responsive chart configuration
+  const getChartConfig = () => {
+    const isMobile = window.innerWidth < 768;
+    const isTablet = window.innerWidth >= 768 && window.innerWidth < 1024;
+    
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      height: isMobile ? 200 : isTablet ? 250 : 300,
+      fontSize: isMobile ? 10 : 12,
+      showLegend: !isMobile,
+      gridLines: !isMobile,
+      tooltips: {
+        enabled: true,
+        mode: isMobile ? 'index' : 'point',
+        intersect: false
+      },
+      scales: {
+        x: {
+          display: true,
+          grid: {
+            display: !isMobile
+          },
+          ticks: {
+            maxRotation: isMobile ? 45 : 0,
+            font: {
+              size: isMobile ? 10 : 12
+            }
+          }
+        },
+        y: {
+          display: true,
+          grid: {
+            display: !isMobile
+          },
+          ticks: {
+            font: {
+              size: isMobile ? 10 : 12
+            }
+          }
+        }
+      }
+    };
+  };
+
+  // Mobile navigation patterns
+  const [showMobileNav, setShowMobileNav] = useState(false);
+  const [mobileNavCollapsed, setMobileNavCollapsed] = useState(true);
+  
+  const toggleMobileNav = () => {
+    setShowMobileNav(!showMobileNav);
+    setMobileNavCollapsed(!mobileNavCollapsed);
+  };
+
+  // Mobile swipe navigation
+  const [touchStart, setTouchStart] = useState(0);
+  const [touchEnd, setTouchEnd] = useState(0);
+  
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+  
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+  
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > 50;
+    const isRightSwipe = distance < -50;
+    
+    if (isLeftSwipe && !sidebarCollapsed) {
+      setSidebarCollapsed(true);
+    }
+    if (isRightSwipe && sidebarCollapsed) {
+      setSidebarCollapsed(false);
+    }
   };
 
   // Drag and drop functionality
