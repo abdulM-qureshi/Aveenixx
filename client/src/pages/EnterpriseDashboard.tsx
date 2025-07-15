@@ -3926,59 +3926,124 @@ export default function EnterpriseDashboard() {
   const renderModuleManagement = () => <div className="p-8 text-center text-gray-500">Module management</div>;
   const renderSystemLogs = () => <div className="p-8 text-center text-gray-500">System logs and monitoring</div>;
   const renderPlatformSettings = () => <div className="p-8 text-center text-gray-500">Platform configuration</div>;
-  const renderGeneralSettings = () => {
-    return (
-      <div className="p-8 space-y-8">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">General Settings</h2>
-          
-          {/* Dark Mode Toggle */}
-          <Card className="mb-6">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                {theme === 'dark' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
-                Dark Mode
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Toggle between light and dark theme
-                  </p>
-                </div>
-                <button
-                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                    theme === "dark" 
-                      ? "bg-yellow-500 hover:bg-yellow-600" 
-                      : "bg-gray-300 hover:bg-gray-400"
-                  }`}
+  const renderGeneralSettings = () => (
+    <div className="p-8 space-y-8">
+      <div>
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">General Settings</h2>
+        
+        {/* View Settings */}
+        <Card className="mb-6">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <LayoutDashboard className="w-5 h-5" />
+              View Settings
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-6">
+              {/* Dashboard Layout */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Dashboard Layout
+                </label>
+                <select
+                  value={dashboardLayout}
+                  onChange={(e) => setDashboardLayout(e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                    theme === "dark" ? "translate-x-6" : "translate-x-1"
-                  }`} />
-                </button>
+                  <option value="default">Default Layout</option>
+                  <option value="compact">Compact Layout</option>
+                  <option value="expanded">Expanded Layout</option>
+                  <option value="minimal">Minimal Layout</option>
+                </select>
               </div>
-            </CardContent>
-          </Card>
 
-          {/* Color Theme Selector */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Palette className="w-5 h-5" />
-                Color Theme
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Choose your preferred color theme for the platform
-                  </p>
+              {/* Auto-refresh */}
+              <div>
+                <div className="flex items-center justify-between">
+                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Auto-refresh Data
+                  </label>
+                  <button
+                    onClick={() => setAutoRefresh(!autoRefresh)}
+                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                      autoRefresh 
+                        ? "bg-blue-600 hover:bg-blue-700" 
+                        : "bg-gray-300 hover:bg-gray-400"
+                    }`}
+                  >
+                    <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                      autoRefresh ? "translate-x-6" : "translate-x-1"
+                    }`} />
+                  </button>
                 </div>
-                <div className="flex items-center gap-3">
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  Automatically refresh dashboard data
+                </p>
+              </div>
+
+              {/* Refresh Interval */}
+              {autoRefresh && (
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Refresh Interval
+                  </label>
+                  <select
+                    value={refreshInterval}
+                    onChange={(e) => setRefreshInterval(Number(e.target.value))}
+                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value={15000}>15 seconds</option>
+                    <option value={30000}>30 seconds</option>
+                    <option value={60000}>1 minute</option>
+                    <option value={300000}>5 minutes</option>
+                  </select>
+                </div>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Theme Settings */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Palette className="w-5 h-5" />
+              Theme Settings
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-6">
+              {/* Dark Mode Toggle */}
+              <div>
+                <div className="flex items-center justify-between">
+                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Dark Mode
+                  </label>
+                  <button
+                    onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                      theme === "dark" 
+                        ? "bg-yellow-500 hover:bg-yellow-600" 
+                        : "bg-gray-300 hover:bg-gray-400"
+                    }`}
+                  >
+                    <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                      theme === "dark" ? "translate-x-6" : "translate-x-1"
+                    }`} />
+                  </button>
+                </div>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  Toggle between light and dark theme
+                </p>
+              </div>
+
+              {/* Color Theme Display */}
+              <div>
+                <div className="flex items-center justify-between">
+                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Color Theme
+                  </label>
                   <div className="flex items-center gap-2">
                     <div 
                       className="w-6 h-6 rounded-lg flex items-center justify-center shadow-sm"
@@ -3987,110 +4052,20 @@ export default function EnterpriseDashboard() {
                       <Palette className="w-3 h-3 text-white" />
                     </div>
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300 capitalize">
-                      {popularColors.find(c => c.value === colorTheme)?.name || extendedColors.find(c => c.value === colorTheme)?.name || 'Yellow'}
+                      Current Theme
                     </span>
                   </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setShowColorPicker(!showColorPicker)}
-                    className="relative"
-                  >
-                    <ChevronDown className="w-4 h-4" />
-                  </Button>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Color Picker Popup */}
-        {showColorPicker && (
-          <div 
-            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
-            onClick={() => setShowColorPicker(false)}
-          >
-            <div 
-              className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-4 w-80 mx-4"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center">
-                  <Palette className="w-5 h-5 mr-2 text-gray-600 dark:text-gray-400" />
-                  <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Color Theme</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className="text-sm font-medium text-gray-900 dark:text-white capitalize">
-                    {popularColors.find(c => c.value === colorTheme)?.name || extendedColors.find(c => c.value === colorTheme)?.name || 'Yellow'}
-                  </span>
-                  <button
-                    onClick={() => setShowColorPicker(false)}
-                    className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-              
-              <div className="space-y-3">
-                {/* Popular Colors */}
-                <div>
-                  <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2 uppercase tracking-wide">Popular</h4>
-                  <div className="grid grid-cols-3 gap-2">
-                    {popularColors.map((option) => (
-                      <button
-                        key={option.value}
-                        onClick={() => {
-                          setColorTheme(option.value as any);
-                          setShowColorPicker(false);
-                        }}
-                        className={`group flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
-                          colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
-                        }`}
-                      >
-                        <div className={`w-8 h-8 rounded-md shadow-md group-hover:scale-110 transition-transform duration-200 flex items-center justify-center ${option.color}`}>
-                          <Palette className="w-4 h-4 text-white opacity-90" />
-                        </div>
-                        <span className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
-                          {option.name}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Extended Palette */}
-                <div>
-                  <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2 uppercase tracking-wide">Extended Palette</h4>
-                  <div className="grid grid-cols-4 gap-2">
-                    {extendedColors.map((option) => (
-                      <button
-                        key={option.value}
-                        onClick={() => {
-                          setColorTheme(option.value as any);
-                          setShowColorPicker(false);
-                        }}
-                        className={`group flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
-                          colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
-                        }`}
-                      >
-                        <div className={`w-8 h-8 rounded-md shadow-md group-hover:scale-110 transition-transform duration-200 flex items-center justify-center ${option.color}`}>
-                          <Palette className="w-4 h-4 text-white opacity-90" />
-                        </div>
-                        <span className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
-                          {option.name}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  Color theme is managed through the top navigation
+                </p>
               </div>
             </div>
-          </div>
-        )}
+          </CardContent>
+        </Card>
       </div>
-    );
-  };
+    </div>
+  );
   const renderLanguage = () => <div className="p-8 text-center text-gray-500">Language and region settings</div>;
   const renderNotificationSettings = () => <div className="p-8 text-center text-gray-500">Notification preferences</div>;
   const renderPrivacy = () => <div className="p-8 text-center text-gray-500">Privacy settings</div>;
