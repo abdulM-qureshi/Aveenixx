@@ -97,6 +97,7 @@ export default function EnterpriseDashboard() {
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [refreshInterval, setRefreshInterval] = useState(30000);
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const [showExportMenu, setShowExportMenu] = useState(false);
   const [dashboardData, setDashboardData] = useState<any>({
     stats: [],
     recentActivity: []
@@ -222,6 +223,9 @@ export default function EnterpriseDashboard() {
       }
       if (showNotifications && !(event.target as Element).closest('.notification-dropdown')) {
         setShowNotifications(false);
+      }
+      if (showExportMenu && !(event.target as Element).closest('.export-dropdown')) {
+        setShowExportMenu(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -3903,11 +3907,68 @@ export default function EnterpriseDashboard() {
                 </Button>
                 
                 {/* Export Options */}
-                <div className="relative">
-                  <Button variant="outline" size="sm">
+                <div className="relative export-dropdown">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    onClick={() => setShowExportMenu(!showExportMenu)}
+                    className="flex items-center"
+                  >
                     <Download className="w-4 h-4 mr-1" />
-                    Export
+                    Export Data
+                    <ChevronDown className="w-3 h-3 ml-1" />
                   </Button>
+                  
+                  {showExportMenu && (
+                    <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-10">
+                      <div className="py-2">
+                        <button
+                          onClick={() => {
+                            // Export as PDF
+                            console.log('Exporting as PDF...');
+                            setShowExportMenu(false);
+                          }}
+                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          <FileText className="w-4 h-4 inline mr-2" />
+                          Export as PDF
+                        </button>
+                        <button
+                          onClick={() => {
+                            // Export as Excel
+                            console.log('Exporting as Excel...');
+                            setShowExportMenu(false);
+                          }}
+                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          <Grid3X3 className="w-4 h-4 inline mr-2" />
+                          Export as Excel
+                        </button>
+                        <button
+                          onClick={() => {
+                            // Export chart data
+                            console.log('Exporting chart data...');
+                            setShowExportMenu(false);
+                          }}
+                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          <BarChart3 className="w-4 h-4 inline mr-2" />
+                          Export Chart Data
+                        </button>
+                        <button
+                          onClick={() => {
+                            // Export dashboard config
+                            console.log('Exporting dashboard config...');
+                            setShowExportMenu(false);
+                          }}
+                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          <Settings className="w-4 h-4 inline mr-2" />
+                          Export Dashboard Config
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
                 
 
