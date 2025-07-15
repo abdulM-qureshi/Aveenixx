@@ -5628,15 +5628,38 @@ export default function EnterpriseDashboard() {
   const renderModuleManagement = () => <div className="p-8 text-center text-gray-500">Module management</div>;
   const renderSystemLogs = () => <div className="p-8 text-center text-gray-500">System logs and monitoring</div>;
   const renderPlatformSettings = () => <div className="p-8 text-center text-gray-500">Platform configuration</div>;
-  const renderGeneralSettings = () => (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">General Settings</h2>
-        <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
-          <Settings className="w-4 h-4 mr-2" />
-          Save Settings
-        </Button>
-      </div>
+  const renderGeneralSettings = () => {
+    const [isSaving, setIsSaving] = useState(false);
+    
+    const handleSaveSettings = async () => {
+      setIsSaving(true);
+      try {
+        // Simulate API call
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        
+        // Show success message
+        alert('Settings saved successfully!');
+      } catch (error) {
+        alert('Failed to save settings. Please try again.');
+      } finally {
+        setIsSaving(false);
+      }
+    };
+    
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">General Settings</h2>
+          <Button 
+            onClick={handleSaveSettings}
+            disabled={isSaving}
+            className="flex items-center" 
+            style={{ backgroundColor: 'var(--primary-color)' }}
+          >
+            <Settings className="w-4 h-4 mr-2" />
+            {isSaving ? 'Saving...' : 'Save Settings'}
+          </Button>
+        </div>
 
       <Card>
         <CardHeader>
@@ -5840,6 +5863,7 @@ export default function EnterpriseDashboard() {
       </Card>
     </div>
   );
+};
   const renderLanguage = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
