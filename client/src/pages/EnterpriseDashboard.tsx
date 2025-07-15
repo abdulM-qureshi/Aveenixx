@@ -2826,13 +2826,6 @@ export default function EnterpriseDashboard() {
                   >
                     <ChevronDown className="w-4 h-4" />
                   </Button>
-                  <Button
-                    size="sm"
-                    className="text-white"
-                    style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
-                  >
-                    Test Theme
-                  </Button>
                 </div>
               </div>
             </CardContent>
@@ -3308,6 +3301,11 @@ export default function EnterpriseDashboard() {
                           }
                         }}
                         className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
+                        style={activeTab === item.key ? { 
+                          backgroundColor: 'var(--primary-color)', 
+                          borderColor: 'var(--primary-color)',
+                          color: 'white'
+                        } : {}}
                       >
                         <item.icon className="w-3 h-3 mr-2" />
                         {!sidebarCollapsed && item.label}
@@ -3350,7 +3348,12 @@ export default function EnterpriseDashboard() {
             <div className="flex items-center space-x-4">
               <div className="relative">
                 <Bell className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full text-xs flex items-center justify-center text-white">3</span>
+                <span 
+                  className="absolute -top-1 -right-1 w-3 h-3 rounded-full text-xs flex items-center justify-center text-white"
+                  style={{ backgroundColor: 'var(--primary-color)' }}
+                >
+                  3
+                </span>
               </div>
               
               {/* Role Switching Buttons */}
@@ -3368,8 +3371,12 @@ export default function EnterpriseDashboard() {
                     size="sm"
                     onClick={() => setUserRole(roleInfo.role as any)}
                     className="text-xs px-2 py-1 h-7"
+                    style={userRole === roleInfo.role ? { backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' } : {}}
                   >
-                    <div className={`w-2 h-2 rounded-full ${roleInfo.color} mr-1`} />
+                    <div 
+                      className="w-2 h-2 rounded-full mr-1"
+                      style={userRole === roleInfo.role ? { backgroundColor: 'white' } : { backgroundColor: 'var(--primary-color)' }}
+                    />
                     {roleInfo.label}
                   </Button>
                 ))}
@@ -3379,6 +3386,8 @@ export default function EnterpriseDashboard() {
                 variant="outline"
                 size="sm"
                 onClick={() => setLocation('/dashboard-styles')}
+                style={{ color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+                className="hover:bg-opacity-10"
               >
                 <Eye className="w-4 h-4 mr-2" />
                 View Styles
