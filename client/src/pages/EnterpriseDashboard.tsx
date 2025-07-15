@@ -121,6 +121,11 @@ export default function EnterpriseDashboard() {
     analytics: '/api/analytics',
     notifications: '/api/notifications'
   });
+  
+  // Overview page state
+  const [timeRange, setTimeRange] = useState('7d');
+  const [refreshing, setRefreshing] = useState(false);
+  
   const [dashboardData, setDashboardData] = useState<any>({
     stats: [],
     recentActivity: []
@@ -1143,9 +1148,6 @@ export default function EnterpriseDashboard() {
 
 
   const renderOverview = () => {
-    const [timeRange, setTimeRange] = useState('7d');
-    const [refreshing, setRefreshing] = useState(false);
-
     const handleRefresh = () => {
       setRefreshing(true);
       setTimeout(() => {
