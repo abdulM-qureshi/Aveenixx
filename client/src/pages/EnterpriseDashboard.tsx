@@ -97,6 +97,10 @@ export default function EnterpriseDashboard() {
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [refreshInterval, setRefreshInterval] = useState(30000);
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const [dashboardData, setDashboardData] = useState<any>({
+    stats: [],
+    recentActivity: []
+  });
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
 
   // Color theme options
@@ -179,6 +183,11 @@ export default function EnterpriseDashboard() {
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [showColorPicker, showUserDropdown, showNotifications, sidebarCollapsed]);
+
+  // Initialize dashboard data based on user role
+  useEffect(() => {
+    setDashboardData(getDashboardData());
+  }, [userRole]);
 
   // Real-time data updates with customizable intervals
   useEffect(() => {
@@ -482,7 +491,7 @@ export default function EnterpriseDashboard() {
     }
   };
 
-  const dashboardData = getDashboardData();
+
 
   const renderOverview = () => {
     const [timeRange, setTimeRange] = useState('7d');
