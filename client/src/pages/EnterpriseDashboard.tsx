@@ -6877,7 +6877,7 @@ export default function EnterpriseDashboard() {
               </div>
               <div className="ml-2 flex flex-col">
                 <span className="text-lg font-semibold text-gray-900 dark:text-white leading-tight">AVEENIX</span>
-                <span className="text-sm text-gray-500 dark:text-gray-400 leading-tight ml-6">Hub</span>
+                <span className="text-sm text-gray-500 dark:text-gray-400 leading-tight ml-10">Hub</span>
               </div>
             </div>
           )}
