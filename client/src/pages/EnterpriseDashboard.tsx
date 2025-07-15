@@ -4406,37 +4406,180 @@ export default function EnterpriseDashboard() {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-gray-100 dark:bg-gray-900">
-      {/* Header */}
-      <header className="bg-white dark:bg-gray-800 shadow-lg">
-        <div className="px-6 py-4">
-          <div className="flex items-center justify-between">
+    <div className="flex h-screen bg-gray-100 dark:bg-gray-900">
+      {/* Sidebar */}
+      <div className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-white dark:bg-gray-800 shadow-lg transition-all duration-300 flex flex-col`}>
+        {/* Sidebar Header */}
+        <div className="h-16 px-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+          {!sidebarCollapsed && (
             <div className="flex items-center">
-              <h1 className="text-xl font-bold text-gray-900 dark:text-white">
-                AVEENIX
-              </h1>
-            </div>
-            <div className="flex items-center space-x-4">
-              {/* Search Bar */}
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <input
-                  type="text"
-                  placeholder="Search dashboard..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                />
+              <div className="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold">
+                A
               </div>
+              <span className="ml-2 text-lg font-semibold text-gray-900 dark:text-white">AVEENIX</span>
+            </div>
+          )}
+          {sidebarCollapsed && (
+            <div className="flex items-center justify-center w-full">
+              <div className="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold">
+                A
+              </div>
+            </div>
+          )}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+            className="p-2 flex-shrink-0"
+          >
+            {sidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+          </Button>
+        </div>
 
-              {/* Notifications */}
-              <div className="relative">
+        {/* Current Role Display */}
+        {!sidebarCollapsed && (
+          <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+            <div className="flex items-center space-x-2">
+              <div className={`w-3 h-3 rounded-full ${
+                userRole === 'superadmin' ? 'bg-red-500' :
+                userRole === 'admin' ? 'bg-blue-500' :
+                userRole === 'vendor' ? 'bg-green-500' :
+                userRole === 'customer' ? 'bg-purple-500' :
+                'bg-orange-500'
+              }`} />
+              <span className="text-sm font-medium text-gray-900 dark:text-white capitalize">
+                {userRole} Account
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* Navigation */}
+        <nav className="flex-1 p-4 overflow-y-auto">
+          <div className="space-y-1">
+            {!sidebarCollapsed && (
+              <div className="mb-4">
+                <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">Navigation</p>
+                <div className="relative">
+                  <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+                  <input
+                    type="text"
+                    placeholder="Search navigation... (Ctrl+K)"
+                    className="navigation-search w-full pl-10 pr-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+              </div>
+            )}
+            {navigationSections.map((section) => (
+              <div key={section.id} className="space-y-1">
+                {/* Section Header */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => toggleSection(section.id)}
+                  className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-between'} text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700`}
+                >
+                  <div className="flex items-center">
+                    <section.icon className="w-4 h-4 mr-2" />
+                    {!sidebarCollapsed && (
+                      <span className="text-sm font-medium">{section.label}</span>
+                    )}
+                  </div>
+                  {!sidebarCollapsed && (
+                    <ChevronDown className={`w-3 h-3 transition-transform ${
+                      expandedSections.includes(section.id) ? 'transform rotate-180' : ''
+                    }`} />
+                  )}
+                </Button>
+
+                {/* Section Items */}
+                {(sidebarCollapsed || expandedSections.includes(section.id)) && (
+                  <div className={`space-y-1 ${!sidebarCollapsed ? 'ml-4' : ''}`}>
+                    {section.items.map((item) => (
+                      <Button
+                        key={item.key}
+                        variant={activeTab === item.key ? "default" : "ghost"}
+                        size="sm"
+                        onClick={() => {
+                          // Handle vendor-specific navigation
+                          if (item.key === 'products' && userRole === 'vendor') {
+                            setLocation('/vendor/products');
+                          } else if (item.key === 'upload-product') {
+                            setLocation('/vendor/upload');
+                          } else if (item.key === 'product-gallery') {
+                            setLocation('/vendor/products/listing');
+                          } else if (item.key === 'vendor-orders') {
+                            setLocation('/vendor/orders');
+                          } else if (item.key === 'vendor-analytics') {
+                            setLocation('/vendor/analytics');
+                          } else if (item.key === 'customers' && userRole === 'vendor') {
+                            setLocation('/vendor/customers');
+                          } else if (item.key === 'payouts') {
+                            setLocation('/vendor/payouts');
+                          } else if (item.key === 'reports') {
+                            setLocation('/vendor/reports');
+                          } else {
+                            setActiveTab(item.key);
+                          }
+                        }}
+                        className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
+                        style={activeTab === item.key ? { 
+                          backgroundColor: 'var(--primary-color)', 
+                          borderColor: 'var(--primary-color)',
+                          color: 'white'
+                        } : {}}
+                      >
+                        <item.icon className="w-3 h-3 mr-2" />
+                        {!sidebarCollapsed && item.label}
+                      </Button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </nav>
+
+        {/* Sidebar Footer */}
+        <div className="px-4 py-3 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50">
+          <div className="flex items-center space-x-3">
+            <div className="w-8 h-8 bg-gray-300 rounded-full flex-shrink-0" />
+            {!sidebarCollapsed && (
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-gray-900 dark:text-white truncate">Michael Prasad</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">aveenixz@gmail.com</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {/* Top Header */}
+        <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+          <div className="flex items-center justify-between h-16 px-6">
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-2 text-sm">
+                <Home className="w-4 h-4 text-gray-500" />
+                <ChevronRight className="w-4 h-4 text-gray-500" />
+                <span className="text-gray-900 dark:text-white capitalize">{activeTab}</span>
+              </div>
+            </div>
+            
+            <div className="flex items-center space-x-4">
+              <div className="relative notification-dropdown">
                 <button
                   onClick={() => setShowNotifications(!showNotifications)}
-                  className="relative p-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+                  className="relative p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                 >
-                  <Bell className="w-5 h-5" />
-                  <span className="absolute top-0 right-0 block h-2 w-2 bg-red-500 rounded-full" />
+                  <Bell className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+                  <span 
+                    className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-xs flex items-center justify-center text-white animate-pulse"
+                    style={{ backgroundColor: 'var(--primary-color)' }}
+                  >
+                    3
+                  </span>
                 </button>
                 
                 {/* Notification Dropdown */}
@@ -4451,6 +4594,7 @@ export default function EnterpriseDashboard() {
                         </Button>
                       </div>
                     </div>
+                    
                     <div className="max-h-64 overflow-y-auto">
                       {[
                         {
@@ -4502,6 +4646,7 @@ export default function EnterpriseDashboard() {
                         </div>
                       ))}
                     </div>
+                    
                     <div className="p-3 border-t border-gray-200 dark:border-gray-700">
                       <Button variant="ghost" size="sm" className="w-full">
                         View All Notifications
@@ -4547,10 +4692,18 @@ export default function EnterpriseDashboard() {
                             setShowRoleMenu(false);
                           }}
                           className={`block w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 ${
-                            userRole === roleInfo.role ? 'bg-gray-100 dark:bg-gray-700' : ''
+                            userRole === roleInfo.role 
+                              ? 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white' 
+                              : 'text-gray-700 dark:text-gray-200'
                           }`}
                         >
-                          {roleInfo.label}
+                          <div className="flex items-center">
+                            <div 
+                              className="w-2 h-2 rounded-full mr-2"
+                              style={{ backgroundColor: 'var(--primary-color)' }}
+                            />
+                            {roleInfo.label}
+                          </div>
                         </button>
                       ))}
                     </div>
@@ -4558,69 +4711,74 @@ export default function EnterpriseDashboard() {
                 )}
               </div>
 
-              {/* Bulk Actions (when items are selected) */}
-              {selectedItems.length > 0 && (
-                <div className="relative bulk-actions">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setShowBulkActions(!showBulkActions)}
-                    className="flex items-center"
-                  >
-                    <Grid3X3 className="w-4 h-4 mr-1" />
-                    Bulk Actions ({selectedItems.length})
-                    <ChevronDown className="w-3 h-3 ml-1" />
-                  </Button>
-                  
-                  {showBulkActions && (
-                    <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-10">
-                      <div className="py-2">
-                        <button
-                          onClick={() => {
-                            console.log('Bulk export selected items:', selectedItems);
-                            setShowBulkActions(false);
-                          }}
-                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
-                        >
-                          <Upload className="w-4 h-4 inline mr-2" />
-                          Export Selected
-                        </button>
-                        <button
-                          onClick={() => {
-                            console.log('Bulk delete selected items:', selectedItems);
-                            setSelectedItems([]);
-                            setShowBulkActions(false);
-                          }}
-                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
-                        >
-                          <X className="w-4 h-4 inline mr-2" />
-                          Delete Selected
-                        </button>
-                        <button
-                          onClick={() => {
-                            console.log('Bulk archive selected items:', selectedItems);
-                            setShowBulkActions(false);
-                          }}
-                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
-                        >
-                          <Archive className="w-4 h-4 inline mr-2" />
-                          Archive Selected
-                        </button>
-                        <button
-                          onClick={() => {
-                            setSelectedItems([]);
-                            setShowBulkActions(false);
-                          }}
-                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
-                        >
-                          <CheckCircle className="w-4 h-4 inline mr-2" />
-                          Clear Selection
-                        </button>
+              <div className="flex items-center space-x-2">
+                
+                {/* Bulk Actions */}
+                {selectedItems.length > 0 && (
+                  <div className="relative bulk-actions">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      onClick={() => setShowBulkActions(!showBulkActions)}
+                      className="flex items-center"
+                      style={{ color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+                    >
+                      <Grid3X3 className="w-4 h-4 mr-1" />
+                      Bulk Actions ({selectedItems.length})
+                      <ChevronDown className="w-3 h-3 ml-1" />
+                    </Button>
+                    
+                    {showBulkActions && (
+                      <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-10">
+                        <div className="py-2">
+                          <button
+                            onClick={() => {
+                              console.log('Bulk export selected items:', selectedItems);
+                              setShowBulkActions(false);
+                            }}
+                            className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                          >
+                            <Upload className="w-4 h-4 inline mr-2" />
+                            Export Selected
+                          </button>
+                          <button
+                            onClick={() => {
+                              console.log('Bulk delete selected items:', selectedItems);
+                              setSelectedItems([]);
+                              setShowBulkActions(false);
+                            }}
+                            className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                          >
+                            <X className="w-4 h-4 inline mr-2" />
+                            Delete Selected
+                          </button>
+                          <button
+                            onClick={() => {
+                              console.log('Bulk archive selected items:', selectedItems);
+                              setShowBulkActions(false);
+                            }}
+                            className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                          >
+                            <Archive className="w-4 h-4 inline mr-2" />
+                            Archive Selected
+                          </button>
+                          <button
+                            onClick={() => {
+                              setSelectedItems([]);
+                              setShowBulkActions(false);
+                            }}
+                            className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                          >
+                            <CheckCircle className="w-4 h-4 inline mr-2" />
+                            Clear Selection
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  )}
-                </div>
-              )}
+                    )}
+                  </div>
+                )}
+
+              </div>
               
               <div className="relative header-dropdown">
                 <button
@@ -4698,55 +4856,10 @@ export default function EnterpriseDashboard() {
               </div>
             </div>
           </div>
-        </div>
-        
-        {/* Top Navigation Menu */}
-        <nav className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
-          <div className="px-6">
-            <div className="flex space-x-8 overflow-x-auto">
-              {getNavigationSections().map((section) => {
-                const filteredItems = section.items.filter(item => 
-                  item.roles.includes('all') || item.roles.includes(userRole)
-                );
-                
-                if (filteredItems.length === 0) return null;
-                
-                return (
-                  <div key={section.id} className="flex-shrink-0 relative group">
-                    <button className="flex items-center space-x-1 py-4 border-b-2 border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition-colors">
-                      <section.icon className="w-4 h-4 text-gray-500 dark:text-gray-400" />
-                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{section.label}</span>
-                      <ChevronDown className="w-3 h-3 text-gray-400" />
-                    </button>
-                    
-                    {/* Dropdown for navigation items */}
-                    <div className="absolute top-full left-0 mt-1 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                      <div className="py-2">
-                        {filteredItems.map((item) => (
-                          <button
-                            key={item.key}
-                            onClick={() => setActiveTab(item.key)}
-                            className={`block w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
-                              activeTab === item.key ? 'bg-gray-100 dark:bg-gray-700' : ''
-                            }`}
-                          >
-                            <item.icon className="w-4 h-4 inline mr-2" />
-                            {item.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </nav>
-      </header>
+        </header>
 
-      {/* Main Content Area */}
-      <main className="flex-1 overflow-auto">
-        <div className="p-6">
+        {/* Main Content Area */}
+        <main className="flex-1 overflow-auto p-6">
           <div className="max-w-7xl mx-auto">
             <div className="mb-6">
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
@@ -4759,70 +4872,70 @@ export default function EnterpriseDashboard() {
 
             {renderContent()}
           </div>
-        </div>
-      </main>
+        </main>
 
-      {/* Footer */}
-      <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-6 py-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
-            {/* Left side - Legal Links */}
-            <div className="flex flex-wrap items-center gap-4 text-sm">
-              <button 
-                onClick={() => setLocation('/terms-of-service')}
-                className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
-              >
-                <FileText className="w-3 h-3" />
-                Legal Policy
-              </button>
-              <button 
-                onClick={() => setLocation('/privacy-policy')}
-                className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
-              >
-                <Shield className="w-3 h-3" />
-                Privacy Policy
-              </button>
-              <button 
-                onClick={() => setLocation('/returns')}
-                className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
-              >
-                <Package className="w-3 h-3" />
-                Returns Policy
-              </button>
-            </div>
+        {/* Footer */}
+        <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-6 py-4">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
+              {/* Left side - Legal Links */}
+              <div className="flex flex-wrap items-center gap-4 text-sm">
+                <button 
+                  onClick={() => setLocation('/terms-of-service')}
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
+                >
+                  <FileText className="w-3 h-3" />
+                  Legal Policy
+                </button>
+                <button 
+                  onClick={() => setLocation('/privacy-policy')}
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
+                >
+                  <Shield className="w-3 h-3" />
+                  Privacy Policy
+                </button>
+                <button 
+                  onClick={() => setLocation('/returns')}
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
+                >
+                  <Package className="w-3 h-3" />
+                  Returns Policy
+                </button>
+              </div>
 
-            {/* Center - Copyright */}
-            <div className="text-sm text-gray-600 dark:text-gray-400 order-first md:order-none">
-              © 2025 AVEENIX. All rights reserved.
-            </div>
+              {/* Center - Copyright */}
+              <div className="text-sm text-gray-600 dark:text-gray-400 order-first md:order-none">
+                © 2025 AVEENIX. All rights reserved.
+              </div>
 
-            {/* Right side - More Legal Links */}
-            <div className="flex flex-wrap items-center gap-4 text-sm">
-              <button 
-                onClick={() => setLocation('/security-policy')}
-                className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
-              >
-                <Shield className="w-3 h-3" />
-                Security Policy
-              </button>
-              <button 
-                onClick={() => setLocation('/seller-policy')}
-                className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
-              >
-                <User className="w-3 h-3" />
-                Seller Policy
-              </button>
-              <button 
-                onClick={() => setLocation('/shipping-info')}
-                className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
-              >
-                <Package className="w-3 h-3" />
-                Shipping Policy
-              </button>
+              {/* Right side - More Legal Links */}
+              <div className="flex flex-wrap items-center gap-4 text-sm">
+                <button 
+                  onClick={() => setLocation('/security-policy')}
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
+                >
+                  <Shield className="w-3 h-3" />
+                  Security Policy
+                </button>
+                <button 
+                  onClick={() => setLocation('/seller-policy')}
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
+                >
+                  <User className="w-3 h-3" />
+                  Seller Policy
+                </button>
+                <button 
+                  onClick={() => setLocation('/shipping-info')}
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
+                >
+                  <Package className="w-3 h-3" />
+                  Shipping Policy
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      </footer>
+        </footer>
+      </div>
     </div>
   );
 }
