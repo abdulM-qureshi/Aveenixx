@@ -4799,12 +4799,12 @@ export default function EnterpriseDashboard() {
                     <button
                       onClick={() => {
                         setShowHeaderDropdown(false);
-                        setLocation('/dashboard');
+                        setLocation('/');
                       }}
                       className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2"
                     >
-                      <Grid3x3 className="w-4 h-4" />
-                      App Center
+                      <Home className="w-4 h-4" />
+                      Back to Store
                     </button>
                     
                     {/* Export Options */}
