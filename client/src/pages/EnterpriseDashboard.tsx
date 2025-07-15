@@ -380,11 +380,11 @@ export default function EnterpriseDashboard() {
         label: 'Custom Apps',
         icon: Wrench,
         items: [
-          { icon: Wrench, label: 'Workshop', key: 'workshop', roles: ['superadmin', 'admin', 'business'] },
-          { icon: Wrench, label: 'Services', key: 'services', roles: ['superadmin', 'admin', 'business'] },
+          { icon: Wrench, label: 'Workshop', key: 'workshop', roles: ['superadmin', 'admin', 'business', 'customer'] },
+          { icon: Wrench, label: 'Services', key: 'services', roles: ['superadmin', 'admin', 'business', 'customer'] },
           { icon: Calendar, label: 'Appointments', key: 'appointments', roles: ['superadmin', 'admin', 'business', 'customer'] },
           { icon: FileText, label: 'Service Records', key: 'service-records', roles: ['superadmin', 'admin', 'business', 'customer'] },
-          { icon: DollarSign, label: 'Billing', key: 'billing', roles: ['superadmin', 'admin', 'business'] }
+          { icon: DollarSign, label: 'Billing', key: 'billing', roles: ['superadmin', 'admin', 'business', 'customer'] }
         ]
       },
       {
@@ -5848,7 +5848,7 @@ export default function EnterpriseDashboard() {
                   { feature: 'Vendor Tools', superadmin: true, admin: true, business: false, vendor: true, customer: false },
                   { feature: 'Auto Blogs', superadmin: true, admin: true, business: false, vendor: false, customer: false },
                   { feature: 'Network Directory', superadmin: true, admin: true, business: true, vendor: false, customer: false },
-                  { feature: 'Custom Apps', superadmin: true, admin: true, business: false, vendor: false, customer: false }
+                  { feature: 'Custom Apps', superadmin: true, admin: true, business: true, vendor: true, customer: true }
                 ].map((row, index) => (
                   <tr key={index} className="border-b border-gray-100 dark:border-gray-700">
                     <td className="py-3 px-4 text-gray-900 dark:text-white">{row.feature}</td>

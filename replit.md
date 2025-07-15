@@ -449,6 +449,7 @@ Preferred communication style: Simple, everyday language.
 - ✓ **Role Testing Mode**: Clear indicators showing current role testing mode with permission levels
 - ✓ **SuperAdmin Badge**: Added SuperAdmin Only badge to emphasize restricted access level
 - ✓ **Preparation for Header Cleanup**: Role switching functionality now available in System Administration for eventual removal from top header menu
+- ✓ **Custom Apps Access Fix**: Corrected Customer role access to Custom Apps section and all related features (Workshop, Services, Appointments, Service Records, Billing)
 
 ### July 14, 2025 - Color Picker Standardization & Dashboard Navigation Updates
 - ✓ **Color Picker UI Standardization**: Updated account dashboard color picker to match homepage compact style
