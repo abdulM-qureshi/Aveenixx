@@ -104,6 +104,19 @@ export default function EnterpriseDashboard() {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<any[]>([]);
   const [showSearchResults, setShowSearchResults] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [draggedItem, setDraggedItem] = useState<string | null>(null);
+  const [widgetOrder, setWidgetOrder] = useState(['stats', 'charts', 'activity', 'notifications']);
+  const [bulkActionType, setBulkActionType] = useState<'delete' | 'archive' | 'export' | null>(null);
+  const [lazyLoadedData, setLazyLoadedData] = useState<Map<string, any>>(new Map());
+  const [loadingStates, setLoadingStates] = useState<Map<string, boolean>>(new Map());
+  const [apiEndpoints, setApiEndpoints] = useState({
+    webhooks: '/api/webhooks',
+    export: '/api/export',
+    import: '/api/import',
+    analytics: '/api/analytics',
+    notifications: '/api/notifications'
+  });
   const [dashboardData, setDashboardData] = useState<any>({
     stats: [],
     recentActivity: []
@@ -545,6 +558,306 @@ export default function EnterpriseDashboard() {
     setSearchResults(results);
     setShowSearchResults(true);
   };
+
+  // Drag and drop functionality
+  const handleDragStart = (e: React.DragEvent, item: string) => {
+    setIsDragging(true);
+    setDraggedItem(item);
+    e.dataTransfer.effectAllowed = 'move';
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+  };
+
+  const handleDrop = (e: React.DragEvent, targetItem: string) => {
+    e.preventDefault();
+    if (!draggedItem) return;
+
+    const currentOrder = [...widgetOrder];
+    const draggedIndex = currentOrder.indexOf(draggedItem);
+    const targetIndex = currentOrder.indexOf(targetItem);
+
+    // Reorder widgets
+    currentOrder.splice(draggedIndex, 1);
+    currentOrder.splice(targetIndex, 0, draggedItem);
+
+    setWidgetOrder(currentOrder);
+    setIsDragging(false);
+    setDraggedItem(null);
+  };
+
+  // Bulk actions functionality
+  const handleBulkAction = (action: 'delete' | 'archive' | 'export') => {
+    setBulkActionType(action);
+    
+    switch(action) {
+      case 'delete':
+        // Handle bulk delete
+        setSelectedItems([]);
+        setShowBulkActions(false);
+        break;
+      case 'archive':
+        // Handle bulk archive
+        setSelectedItems([]);
+        setShowBulkActions(false);
+        break;
+      case 'export':
+        // Handle bulk export
+        const exportData = {
+          selectedItems,
+          dashboardData,
+          timestamp: new Date().toISOString()
+        };
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dashboard-export-${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        setSelectedItems([]);
+        setShowBulkActions(false);
+        break;
+    }
+  };
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey) {
+        switch(e.key) {
+          case 'k':
+            e.preventDefault();
+            // Focus search
+            const searchInput = document.querySelector('input[type="text"]') as HTMLInputElement;
+            if (searchInput) searchInput.focus();
+            break;
+          case 'n':
+            e.preventDefault();
+            // Open notifications
+            setShowNotifications(true);
+            break;
+          case 'r':
+            e.preventDefault();
+            // Refresh dashboard
+            window.location.reload();
+            break;
+          case 'b':
+            e.preventDefault();
+            // Toggle sidebar
+            setSidebarCollapsed(!sidebarCollapsed);
+            break;
+          case 'e':
+            e.preventDefault();
+            // Export data
+            handleBulkAction('export');
+            break;
+          case '?':
+            e.preventDefault();
+            // Show shortcuts help
+            setShowShortcuts(true);
+            break;
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [sidebarCollapsed]);
+
+  // Lazy loading functionality
+  const lazyLoadData = async (dataType: string, params: any = {}) => {
+    const cacheKey = `${dataType}_${JSON.stringify(params)}`;
+    
+    // Check if data is already loaded
+    if (lazyLoadedData.has(cacheKey)) {
+      return lazyLoadedData.get(cacheKey);
+    }
+    
+    // Set loading state
+    setLoadingStates(prev => new Map(prev).set(cacheKey, true));
+    
+    try {
+      // Simulate API call with delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // Generate mock data based on type
+      let data;
+      switch(dataType) {
+        case 'analytics':
+          data = {
+            pageViews: Math.floor(Math.random() * 10000),
+            sessions: Math.floor(Math.random() * 5000),
+            bounceRate: (Math.random() * 0.5 + 0.2).toFixed(2),
+            avgSessionTime: '2:45'
+          };
+          break;
+        case 'reports':
+          data = Array.from({length: 50}, (_, i) => ({
+            id: i + 1,
+            title: `Report ${i + 1}`,
+            date: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString(),
+            status: ['completed', 'pending', 'failed'][Math.floor(Math.random() * 3)]
+          }));
+          break;
+        default:
+          data = { message: 'Data loaded successfully' };
+      }
+      
+      // Cache the data
+      setLazyLoadedData(prev => new Map(prev).set(cacheKey, data));
+      return data;
+    } catch (error) {
+      console.error(`Error loading ${dataType}:`, error);
+      return null;
+    } finally {
+      setLoadingStates(prev => new Map(prev).set(cacheKey, false));
+    }
+  };
+
+  // API integration functions
+  const callExternalAPI = async (endpoint: string, data: any = {}) => {
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${localStorage.getItem('auth_token')}`
+        },
+        body: JSON.stringify(data)
+      });
+      
+      if (!response.ok) {
+        throw new Error(`API call failed: ${response.statusText}`);
+      }
+      
+      return await response.json();
+    } catch (error) {
+      console.error('API call error:', error);
+      return { error: error.message };
+    }
+  };
+
+  // Webhook support
+  const registerWebhook = async (url: string, events: string[]) => {
+    return await callExternalAPI(apiEndpoints.webhooks, {
+      action: 'register',
+      url,
+      events
+    });
+  };
+
+  // Data export functionality
+  const exportDashboardData = async (format: 'json' | 'csv' | 'pdf' = 'json') => {
+    const exportData = {
+      dashboardData,
+      userRole,
+      timestamp: new Date().toISOString(),
+      format
+    };
+    
+    return await callExternalAPI(apiEndpoints.export, exportData);
+  };
+
+  // Data import functionality
+  const importDashboardData = async (file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    
+    try {
+      const response = await fetch(apiEndpoints.import, {
+        method: 'POST',
+        body: formData
+      });
+      
+      if (!response.ok) {
+        throw new Error('Import failed');
+      }
+      
+      const result = await response.json();
+      // Refresh dashboard after import
+      setDashboardData(prev => ({ ...prev, ...result.data }));
+      return result;
+    } catch (error) {
+      console.error('Import error:', error);
+      return { error: error.message };
+    }
+  };
+
+  // Role-based access control
+  const hasPermission = (action: string, resource: string) => {
+    const permissions = {
+      superadmin: ['*'],
+      admin: ['read', 'write', 'export', 'analytics', 'user_management'],
+      vendor: ['read', 'write', 'export', 'own_data'],
+      customer: ['read', 'own_data'],
+      business: ['read', 'write', 'analytics', 'own_data']
+    };
+
+    const userPermissions = permissions[userRole] || [];
+    return userPermissions.includes('*') || userPermissions.includes(action) || 
+           (action === 'read' && resource === 'own_data');
+  };
+
+  // Audit logging functionality
+  const logUserAction = (action: string, details: any = {}) => {
+    const logEntry = {
+      timestamp: new Date().toISOString(),
+      userId: 'current_user_id',
+      userRole,
+      action,
+      details,
+      sessionId: localStorage.getItem('session_id') || 'unknown',
+      ipAddress: 'client_ip',
+      userAgent: navigator.userAgent
+    };
+
+    // Store in local storage for demo (in production, send to server)
+    const existingLogs = JSON.parse(localStorage.getItem('audit_logs') || '[]');
+    existingLogs.push(logEntry);
+    
+    // Keep only last 100 entries
+    if (existingLogs.length > 100) {
+      existingLogs.splice(0, existingLogs.length - 100);
+    }
+    
+    localStorage.setItem('audit_logs', JSON.stringify(existingLogs));
+    
+    // Also send to server in production
+    // callExternalAPI('/api/audit-log', logEntry);
+  };
+
+  // Session management
+  const extendSession = () => {
+    const sessionData = {
+      lastActivity: new Date().toISOString(),
+      userRole,
+      extendedAt: new Date().toISOString()
+    };
+    
+    localStorage.setItem('session_data', JSON.stringify(sessionData));
+    logUserAction('session_extended', sessionData);
+  };
+
+  // Auto-extend session on activity
+  useEffect(() => {
+    const handleActivity = () => {
+      extendSession();
+    };
+
+    const events = ['mousedown', 'keydown', 'scroll', 'touchstart'];
+    events.forEach(event => {
+      document.addEventListener(event, handleActivity);
+    });
+
+    return () => {
+      events.forEach(event => {
+        document.removeEventListener(event, handleActivity);
+      });
+    };
+  }, [userRole]);
 
   // Role-based dashboard data
   const getDashboardData = () => {
