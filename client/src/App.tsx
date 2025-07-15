@@ -26,6 +26,7 @@ import ShopPage from "@/pages/ShopPage";
 // Platform Pages
 import EnterpriseDashboard from "@/pages/EnterpriseDashboard";
 import TestAPI from "@/pages/TestAPI";
+import EnhancedDashboard from "@/pages/EnhancedDashboard";
 import NotFound from "@/pages/NotFound";
 
 // Authentication Pages
@@ -107,6 +108,7 @@ function Router() {
       
       {/* Developer Tools */}
       <Route path="/test-api" component={TestAPI} />
+      <Route path="/enhanced-dashboard" component={EnhancedDashboard} />
       
       {/* Legal & Information Routes */}
       <Route path="/about" component={About} />

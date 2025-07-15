@@ -209,7 +209,7 @@ export default function TestAPI() {
           'Authorization': `Bearer ${token}`,
         },
         body: JSON.stringify({
-          productId: 1,
+          productId: "prod_1",
           quantity: 2
         }),
       });
@@ -232,6 +232,248 @@ export default function TestAPI() {
       toast({
         title: "Error",
         description: "An error occurred during cart test",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const testOrderCalculation = async () => {
+    if (!token) return;
+    
+    setLoading(true);
+    try {
+      const response = await fetch('/api/orders/calculate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          items: [
+            { productId: "prod_1", quantity: 1, price: "349.99" },
+            { productId: "prod_2", quantity: 1, price: "1199.99" }
+          ],
+          shippingAddress: { country: "USA", state: "CA" },
+          couponCode: "SAVE10"
+        }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        toast({
+          title: "Order Calculation Successful",
+          description: `Total: $${data.total}, Shipping: $${data.shipping}, Tax: $${data.tax}`,
+        });
+      } else {
+        const errorData = await response.json();
+        toast({
+          title: "Order Calculation Failed",
+          description: errorData.error || "Failed to calculate order",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Order calculation error:', error);
+      toast({
+        title: "Error",
+        description: "An error occurred during order calculation",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const testCouponCode = async () => {
+    if (!token) return;
+    
+    setLoading(true);
+    try {
+      const response = await fetch('/api/orders/apply-coupon', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          code: "SAVE20",
+          subtotal: "100.00"
+        }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        toast({
+          title: "Coupon Applied Successfully",
+          description: `Discount: $${data.discount}`,
+        });
+      } else {
+        const errorData = await response.json();
+        toast({
+          title: "Coupon Application Failed",
+          description: errorData.error || "Failed to apply coupon",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Coupon test error:', error);
+      toast({
+        title: "Error",
+        description: "An error occurred during coupon test",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchUserOrders = async () => {
+    if (!token) return;
+    
+    setLoading(true);
+    try {
+      const response = await fetch('/api/orders', {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        toast({
+          title: "Orders Fetched Successfully",
+          description: `Found ${data.length} orders`,
+        });
+      } else {
+        const errorData = await response.json();
+        toast({
+          title: "Failed to Fetch Orders",
+          description: errorData.error || "Failed to fetch orders",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Fetch orders error:', error);
+      toast({
+        title: "Error",
+        description: "An error occurred while fetching orders",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchVendorAnalytics = async () => {
+    if (!token) return;
+    
+    setLoading(true);
+    try {
+      const response = await fetch('/api/analytics/vendors', {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        toast({
+          title: "Vendor Analytics Fetched",
+          description: `Total vendors: ${data.totalVendors}, Active: ${data.activeVendors}`,
+        });
+      } else {
+        const errorData = await response.json();
+        toast({
+          title: "Failed to Fetch Vendor Analytics",
+          description: errorData.error || "Failed to fetch vendor analytics",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Vendor analytics error:', error);
+      toast({
+        title: "Error",
+        description: "An error occurred while fetching vendor analytics",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const testInventoryManagement = async () => {
+    if (!token) return;
+    
+    setLoading(true);
+    try {
+      const response = await fetch('/api/inventory/report', {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        toast({
+          title: "Inventory Report Fetched",
+          description: `Total products: ${data.totalProducts}, Low stock: ${data.lowStockItems}`,
+        });
+      } else {
+        const errorData = await response.json();
+        toast({
+          title: "Failed to Fetch Inventory Report",
+          description: errorData.error || "Failed to fetch inventory report",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Inventory management error:', error);
+      toast({
+        title: "Error",
+        description: "An error occurred while testing inventory management",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchSalesAnalytics = async () => {
+    if (!token) return;
+    
+    setLoading(true);
+    try {
+      const response = await fetch('/api/analytics/sales', {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        toast({
+          title: "Sales Analytics Fetched",
+          description: `Total revenue: $${data.totalRevenue}, Orders: ${data.totalOrders}`,
+        });
+      } else {
+        const errorData = await response.json();
+        toast({
+          title: "Failed to Fetch Sales Analytics",
+          description: errorData.error || "Failed to fetch sales analytics",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Sales analytics error:', error);
+      toast({
+        title: "Error",
+        description: "An error occurred while fetching sales analytics",
         variant: "destructive",
       });
     } finally {
@@ -392,8 +634,35 @@ export default function TestAPI() {
               <CardTitle>Order Management</CardTitle>
               <CardDescription>Test order functionality</CardDescription>
             </CardHeader>
-            <CardContent>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Order testing coming soon...</p>
+            <CardContent className="space-y-4">
+              <div className="flex gap-4 flex-wrap">
+                <Button 
+                  onClick={() => testOrderCalculation()} 
+                  disabled={loading || !currentUser}
+                  variant="outline"
+                >
+                  Test Order Calculation
+                </Button>
+                <Button 
+                  onClick={() => testCouponCode()} 
+                  disabled={loading || !currentUser}
+                  variant="outline"
+                >
+                  Test Coupon Code
+                </Button>
+                <Button 
+                  onClick={() => fetchUserOrders()} 
+                  disabled={loading || !currentUser}
+                  variant="outline"
+                >
+                  Fetch My Orders
+                </Button>
+              </div>
+              {!currentUser && (
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  Please login to test order functionality
+                </p>
+              )}
             </CardContent>
           </Card>
         </TabsContent>
@@ -404,8 +673,40 @@ export default function TestAPI() {
               <CardTitle>Vendor Management</CardTitle>
               <CardDescription>Test vendor functionality</CardDescription>
             </CardHeader>
-            <CardContent>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Vendor testing coming soon...</p>
+            <CardContent className="space-y-4">
+              <div className="flex gap-4 flex-wrap">
+                <Button 
+                  onClick={() => fetchVendorAnalytics()} 
+                  disabled={loading || !currentUser || currentUser.role !== 'admin'}
+                  variant="outline"
+                >
+                  Fetch Vendor Analytics
+                </Button>
+                <Button 
+                  onClick={() => testInventoryManagement()} 
+                  disabled={loading || !currentUser || !['admin', 'vendor'].includes(currentUser.role)}
+                  variant="outline"
+                >
+                  Test Inventory Management
+                </Button>
+                <Button 
+                  onClick={() => fetchSalesAnalytics()} 
+                  disabled={loading || !currentUser || !['admin', 'vendor'].includes(currentUser.role)}
+                  variant="outline"
+                >
+                  Fetch Sales Analytics
+                </Button>
+              </div>
+              {!currentUser && (
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  Please login to test vendor functionality
+                </p>
+              )}
+              {currentUser && !['admin', 'vendor'].includes(currentUser.role) && (
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  Admin or vendor role required for these features
+                </p>
+              )}
             </CardContent>
           </Card>
         </TabsContent>

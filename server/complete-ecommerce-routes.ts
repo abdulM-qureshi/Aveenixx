@@ -4,6 +4,9 @@ import { insertUserSchema, insertProductSchema, insertOrderSchema, insertOrderIt
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { paymentProcessor } from "./payment-processing";
+import { inventoryManager } from "./inventory-management";
+import { analyticsService } from "./analytics-service";
 
 // Middleware for authentication
 const authenticate = async (req: any, res: any, next: any) => {
@@ -400,43 +403,115 @@ export function registerCompleteEcommerceRoutes(app: Express) {
   
   // ==================== ORDER ROUTES ====================
   
-  // Create order
+  // Create order with payment processing
   app.post("/api/orders", authenticate, async (req: any, res) => {
     try {
-      const orderData = insertOrderSchema.parse({
-        ...req.body,
-        userId: req.user.id,
-        orderNumber: `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 6).toUpperCase()}`
-      });
+      const { items, shippingAddress, billingAddress, paymentMethod, paymentData } = req.body;
       
-      const order = await storage.createOrder(orderData);
-      
-      // Add order items
-      const { items } = req.body;
-      if (items && items.length > 0) {
-        for (const item of items) {
-          await storage.createOrderItem({
-            orderId: order.id,
-            productId: item.productId,
-            quantity: item.quantity,
-            unitPrice: item.unitPrice.toString(),
-            totalPrice: item.totalPrice.toString(),
-            productName: item.productName,
-            productImage: item.productImage
-          });
-        }
+      // Calculate order totals
+      let subtotal = 0;
+      for (const item of items) {
+        subtotal += parseFloat(item.price) * item.quantity;
       }
       
-      // Clear cart after order
-      await storage.clearCart(req.user.id);
+      const shipping = await paymentProcessor.calculateShipping(shippingAddress);
+      const tax = await paymentProcessor.calculateTax(subtotal.toString(), shippingAddress);
+      const total = subtotal + parseFloat(shipping.cost) + parseFloat(tax);
+      
+      // Process payment
+      const paymentResult = await paymentProcessor.processPayment({
+        ...paymentData,
+        paymentMethod,
+        amount: total
+      });
+      
+      if (!paymentResult.success) {
+        return res.status(400).json({ error: paymentResult.error });
+      }
+      
+      // Create order
+      const orderResult = await paymentProcessor.createOrder({
+        userId: req.user.id,
+        items,
+        shippingAddress,
+        billingAddress,
+        paymentMethod,
+        subtotal: subtotal.toString(),
+        shippingCost: shipping.cost,
+        tax,
+        total: total.toString()
+      });
+      
+      if (!orderResult.success) {
+        return res.status(400).json({ error: orderResult.error });
+      }
       
       res.status(201).json({
         message: "Order created successfully",
-        order
+        orderId: orderResult.orderId,
+        paymentId: paymentResult.paymentId
       });
     } catch (error) {
       console.error("Create order error:", error);
       res.status(400).json({ error: "Failed to create order" });
+    }
+  });
+  
+  // Calculate order totals
+  app.post("/api/orders/calculate", authenticate, async (req: any, res) => {
+    try {
+      const { items, shippingAddress, couponCode } = req.body;
+      
+      let subtotal = 0;
+      for (const item of items) {
+        subtotal += parseFloat(item.price) * item.quantity;
+      }
+      
+      const shipping = await paymentProcessor.calculateShipping(shippingAddress);
+      const tax = await paymentProcessor.calculateTax(subtotal.toString(), shippingAddress);
+      
+      let discount = "0.00";
+      if (couponCode) {
+        const couponResult = await paymentProcessor.applyCoupon(couponCode, subtotal.toString());
+        if (couponResult.valid) {
+          discount = couponResult.discount!;
+        }
+      }
+      
+      const total = subtotal + parseFloat(shipping.cost) + parseFloat(tax) - parseFloat(discount);
+      
+      res.json({
+        subtotal: subtotal.toFixed(2),
+        shipping: shipping.cost,
+        tax,
+        discount,
+        total: total.toFixed(2),
+        estimatedDelivery: shipping.estimatedDays
+      });
+    } catch (error) {
+      console.error("Calculate order error:", error);
+      res.status(400).json({ error: "Failed to calculate order totals" });
+    }
+  });
+  
+  // Apply coupon code
+  app.post("/api/orders/apply-coupon", authenticate, async (req: any, res) => {
+    try {
+      const { code, subtotal } = req.body;
+      
+      const result = await paymentProcessor.applyCoupon(code, subtotal);
+      
+      if (!result.valid) {
+        return res.status(400).json({ error: result.error });
+      }
+      
+      res.json({
+        message: "Coupon applied successfully",
+        discount: result.discount
+      });
+    } catch (error) {
+      console.error("Apply coupon error:", error);
+      res.status(400).json({ error: "Failed to apply coupon" });
     }
   });
   
@@ -757,7 +832,7 @@ export function registerCompleteEcommerceRoutes(app: Express) {
   // Create category (admin only)
   app.post("/api/categories", authenticate, requireRole(["admin"]), async (req: any, res) => {
     try {
-      const categoryData = insertCategorySchema.parse(req.body);
+      const categoryData = req.body;
       
       const category = await storage.createCategory(categoryData);
       
@@ -770,4 +845,219 @@ export function registerCompleteEcommerceRoutes(app: Express) {
       res.status(400).json({ error: "Failed to create category" });
     }
   });
+  
+  // ==================== ANALYTICS ROUTES ====================
+  
+  // Get sales analytics
+  app.get("/api/analytics/sales", authenticate, requireRole(["admin", "vendor"]), async (req: any, res) => {
+    try {
+      const { startDate, endDate } = req.query;
+      
+      const start = startDate ? new Date(startDate as string) : undefined;
+      const end = endDate ? new Date(endDate as string) : undefined;
+      
+      const analytics = await analyticsService.getSalesAnalytics(start, end);
+      res.json(analytics);
+    } catch (error) {
+      console.error("Get sales analytics error:", error);
+      res.status(500).json({ error: "Failed to fetch sales analytics" });
+    }
+  });
+  
+  // Get customer analytics
+  app.get("/api/analytics/customers", authenticate, requireRole(["admin"]), async (req: any, res) => {
+    try {
+      const analytics = await analyticsService.getCustomerAnalytics();
+      res.json(analytics);
+    } catch (error) {
+      console.error("Get customer analytics error:", error);
+      res.status(500).json({ error: "Failed to fetch customer analytics" });
+    }
+  });
+  
+  // Get vendor analytics
+  app.get("/api/analytics/vendors", authenticate, requireRole(["admin"]), async (req: any, res) => {
+    try {
+      const analytics = await analyticsService.getVendorAnalytics();
+      res.json(analytics);
+    } catch (error) {
+      console.error("Get vendor analytics error:", error);
+      res.status(500).json({ error: "Failed to fetch vendor analytics" });
+    }
+  });
+  
+  // Get product performance
+  app.get("/api/analytics/products/:id", authenticate, requireRole(["admin", "vendor"]), async (req: any, res) => {
+    try {
+      const performance = await analyticsService.getProductPerformance(req.params.id);
+      res.json(performance);
+    } catch (error) {
+      console.error("Get product performance error:", error);
+      res.status(500).json({ error: "Failed to fetch product performance" });
+    }
+  });
+  
+  // Get revenue by period
+  app.get("/api/analytics/revenue", authenticate, requireRole(["admin", "vendor"]), async (req: any, res) => {
+    try {
+      const { period, startDate, endDate } = req.query;
+      
+      if (!period || !startDate || !endDate) {
+        return res.status(400).json({ error: "Missing required parameters" });
+      }
+      
+      const start = new Date(startDate as string);
+      const end = new Date(endDate as string);
+      
+      const revenue = await analyticsService.getRevenueByPeriod(
+        period as 'daily' | 'weekly' | 'monthly' | 'yearly',
+        start,
+        end
+      );
+      
+      res.json(revenue);
+    } catch (error) {
+      console.error("Get revenue by period error:", error);
+      res.status(500).json({ error: "Failed to fetch revenue data" });
+    }
+  });
+  
+  // Get inventory analytics
+  app.get("/api/analytics/inventory", authenticate, requireRole(["admin", "vendor"]), async (req: any, res) => {
+    try {
+      const analytics = await analyticsService.getInventoryAnalytics();
+      res.json(analytics);
+    } catch (error) {
+      console.error("Get inventory analytics error:", error);
+      res.status(500).json({ error: "Failed to fetch inventory analytics" });
+    }
+  });
+  
+  // Get conversion funnel
+  app.get("/api/analytics/conversion-funnel", authenticate, requireRole(["admin"]), async (req: any, res) => {
+    try {
+      const funnel = await analyticsService.getConversionFunnel();
+      res.json(funnel);
+    } catch (error) {
+      console.error("Get conversion funnel error:", error);
+      res.status(500).json({ error: "Failed to fetch conversion funnel" });
+    }
+  });
+  
+  // Get customer segmentation
+  app.get("/api/analytics/customer-segmentation", authenticate, requireRole(["admin"]), async (req: any, res) => {
+    try {
+      const segmentation = await analyticsService.getCustomerSegmentation();
+      res.json(segmentation);
+    } catch (error) {
+      console.error("Get customer segmentation error:", error);
+      res.status(500).json({ error: "Failed to fetch customer segmentation" });
+    }
+  });
+  
+  // ==================== INVENTORY MANAGEMENT ROUTES ====================
+  
+  // Get inventory level for a product
+  app.get("/api/inventory/:productId", authenticate, requireRole(["admin", "vendor"]), async (req: any, res) => {
+    try {
+      const inventory = await inventoryManager.getInventoryLevel(req.params.productId);
+      if (!inventory) {
+        return res.status(404).json({ error: "Product not found in inventory" });
+      }
+      res.json(inventory);
+    } catch (error) {
+      console.error("Get inventory level error:", error);
+      res.status(500).json({ error: "Failed to fetch inventory level" });
+    }
+  });
+  
+  // Update inventory
+  app.post("/api/inventory/:productId/update", authenticate, requireRole(["admin", "vendor"]), async (req: any, res) => {
+    try {
+      const { quantity, reason } = req.body;
+      
+      const success = await inventoryManager.updateInventory(
+        req.params.productId,
+        quantity,
+        reason
+      );
+      
+      if (!success) {
+        return res.status(404).json({ error: "Product not found in inventory" });
+      }
+      
+      res.json({ message: "Inventory updated successfully" });
+    } catch (error) {
+      console.error("Update inventory error:", error);
+      res.status(500).json({ error: "Failed to update inventory" });
+    }
+  });
+  
+  // Get low stock items
+  app.get("/api/inventory/low-stock", authenticate, requireRole(["admin", "vendor"]), async (req: any, res) => {
+    try {
+      const lowStockItems = await inventoryManager.getLowStockItems();
+      res.json(lowStockItems);
+    } catch (error) {
+      console.error("Get low stock items error:", error);
+      res.status(500).json({ error: "Failed to fetch low stock items" });
+    }
+  });
+  
+  // Get stock movements
+  app.get("/api/inventory/movements", authenticate, requireRole(["admin", "vendor"]), async (req: any, res) => {
+    try {
+      const { productId, startDate, endDate } = req.query;
+      
+      const start = startDate ? new Date(startDate as string) : undefined;
+      const end = endDate ? new Date(endDate as string) : undefined;
+      
+      const movements = await inventoryManager.getStockMovements(
+        productId as string,
+        start,
+        end
+      );
+      
+      res.json(movements);
+    } catch (error) {
+      console.error("Get stock movements error:", error);
+      res.status(500).json({ error: "Failed to fetch stock movements" });
+    }
+  });
+  
+  // Get inventory report
+  app.get("/api/inventory/report", authenticate, requireRole(["admin", "vendor"]), async (req: any, res) => {
+    try {
+      const report = await inventoryManager.getInventoryReport();
+      res.json(report);
+    } catch (error) {
+      console.error("Get inventory report error:", error);
+      res.status(500).json({ error: "Failed to fetch inventory report" });
+    }
+  });
+  
+  // Perform inventory adjustment
+  app.post("/api/inventory/:productId/adjust", authenticate, requireRole(["admin", "vendor"]), async (req: any, res) => {
+    try {
+      const { newQuantity, reason } = req.body;
+      
+      const success = await inventoryManager.performInventoryAdjustment(
+        req.params.productId,
+        newQuantity,
+        reason
+      );
+      
+      if (!success) {
+        return res.status(404).json({ error: "Product not found in inventory" });
+      }
+      
+      res.json({ message: "Inventory adjusted successfully" });
+    } catch (error) {
+      console.error("Inventory adjustment error:", error);
+      res.status(500).json({ error: "Failed to adjust inventory" });
+    }
+  });
+  
+  // Initialize inventory management
+  inventoryManager.initializeInventory();
 }
