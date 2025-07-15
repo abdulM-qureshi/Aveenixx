@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
+import { useTheme } from '@/components/providers/ThemeProvider';
 import { 
   LayoutDashboard, 
   ShoppingCart, 
@@ -82,7 +83,6 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
-import { useTheme } from '@/components/providers/ThemeProvider';
 
 export default function EnterpriseDashboard() {
   const [, setLocation] = useLocation();
@@ -126,6 +126,9 @@ export default function EnterpriseDashboard() {
   const [timeRange, setTimeRange] = useState('7d');
   const [refreshing, setRefreshing] = useState(false);
   
+  // Theme state
+  const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
+  
   const [dashboardData, setDashboardData] = useState<any>({
     stats: [],
     recentActivity: []
@@ -142,7 +145,6 @@ export default function EnterpriseDashboard() {
     renderTime: 0,
     memoryUsage: 0
   });
-  const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
 
   // Layout classes based on selected layout
   const getLayoutClasses = () => {
@@ -5739,49 +5741,122 @@ export default function EnterpriseDashboard() {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
                 Theme Mode
               </label>
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <div className="flex items-center space-x-2">
-                  <input type="radio" id="theme-light" name="theme" className="rounded" />
+                  <input 
+                    type="radio" 
+                    id="theme-light" 
+                    name="theme" 
+                    className="rounded" 
+                    checked={theme === 'light'}
+                    onChange={() => setTheme('light')}
+                  />
                   <label htmlFor="theme-light" className="text-sm text-gray-700 dark:text-gray-300">
                     Light theme
                   </label>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <input type="radio" id="theme-dark" name="theme" className="rounded" />
+                  <input 
+                    type="radio" 
+                    id="theme-dark" 
+                    name="theme" 
+                    className="rounded" 
+                    checked={theme === 'dark'}
+                    onChange={() => setTheme('dark')}
+                  />
                   <label htmlFor="theme-dark" className="text-sm text-gray-700 dark:text-gray-300">
                     Dark theme
-                  </label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <input type="radio" id="theme-system" name="theme" className="rounded" defaultChecked />
-                  <label htmlFor="theme-system" className="text-sm text-gray-700 dark:text-gray-300">
-                    System preference
                   </label>
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
                 Color Theme
               </label>
-              <div className="flex items-center space-x-2 mb-2">
+              <div className="flex items-center space-x-2 mb-3">
                 <div 
                   className="w-6 h-6 rounded-lg flex items-center justify-center shadow-sm"
                   style={{ backgroundColor: 'var(--primary-color)' }}
                 >
                   <Palette className="w-3 h-3 text-white" />
                 </div>
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Current Theme
+                <span className="text-sm font-medium text-gray-700 dark:text-gray-300 capitalize">
+                  {colorTheme} Theme
                 </span>
               </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                Color theme can be changed from the top navigation bar
-              </p>
+              
+              {/* Color Selector */}
+              <div className="space-y-3">
+                <div>
+                  <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2 uppercase tracking-wide">Popular</h4>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { value: 'yellow', name: 'Yellow', color: '#F59E0B' },
+                      { value: 'blue', name: 'Blue', color: '#3B82F6' },
+                      { value: 'green', name: 'Green', color: '#10B981' },
+                      { value: 'purple', name: 'Purple', color: '#8B5CF6' },
+                      { value: 'red', name: 'Red', color: '#EF4444' },
+                      { value: 'orange', name: 'Orange', color: '#F97316' }
+                    ].map((option) => (
+                      <button
+                        key={option.value}
+                        onClick={() => setColorTheme(option.value as any)}
+                        className={`group flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
+                          colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
+                        }`}
+                      >
+                        <div 
+                          className="w-6 h-6 rounded-md shadow-md group-hover:scale-110 transition-transform duration-200 flex items-center justify-center"
+                          style={{ backgroundColor: option.color }}
+                        >
+                          <Palette className="w-3 h-3 text-white opacity-90" />
+                        </div>
+                        <span className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
+                          {option.name}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2 uppercase tracking-wide">Extended</h4>
+                  <div className="grid grid-cols-4 gap-2">
+                    {[
+                      { value: 'teal', name: 'Teal', color: '#14B8A6' },
+                      { value: 'indigo', name: 'Indigo', color: '#6366F1' },
+                      { value: 'pink', name: 'Pink', color: '#EC4899' },
+                      { value: 'lime', name: 'Lime', color: '#84CC16' },
+                      { value: 'cyan', name: 'Cyan', color: '#06B6D4' },
+                      { value: 'amber', name: 'Amber', color: '#F59E0B' },
+                      { value: 'violet', name: 'Violet', color: '#8B5CF6' },
+                      { value: 'rose', name: 'Rose', color: '#F43F5E' }
+                    ].map((option) => (
+                      <button
+                        key={option.value}
+                        onClick={() => setColorTheme(option.value as any)}
+                        className={`group flex flex-col items-center space-y-1 p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
+                          colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
+                        }`}
+                      >
+                        <div 
+                          className="w-5 h-5 rounded-md shadow-md group-hover:scale-110 transition-transform duration-200"
+                          style={{ backgroundColor: option.color }}
+                        >
+                        </div>
+                        <span className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
+                          {option.name}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </CardContent>
