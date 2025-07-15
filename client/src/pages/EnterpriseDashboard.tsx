@@ -152,6 +152,7 @@ export default function EnterpriseDashboard() {
   // Comprehensive navigation structure for AVEENIX platform
   const getNavigationSections = () => {
     const sections = [
+      // First Section: Main Platform Modules
       {
         id: 'main',
         label: 'Dashboard',
@@ -160,55 +161,6 @@ export default function EnterpriseDashboard() {
           { icon: Home, label: 'Overview', key: 'overview', roles: ['superadmin', 'admin', 'vendor', 'business', 'customer'] },
           { icon: BarChart3, label: 'Analytics', key: 'analytics', roles: ['superadmin', 'admin', 'vendor', 'business', 'customer'] },
           { icon: TrendingUp, label: 'Performance', key: 'performance', roles: ['superadmin', 'admin', 'vendor', 'business', 'customer'] }
-        ]
-      },
-      {
-        id: 'account',
-        label: 'My Account',
-        icon: User,
-        items: [
-          { icon: User, label: 'Profile', key: 'profile', roles: ['all'] },
-          { icon: MapPin, label: 'Addresses', key: 'addresses', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: HelpCircle, label: 'Help & Support', key: 'help-support', roles: ['all'] },
-          { icon: Monitor, label: 'Session Management', key: 'session-management', roles: ['all'] }
-        ]
-      },
-      {
-        id: 'ecommerce',
-        label: 'E-Commerce',
-        icon: ShoppingCart,
-        items: [
-          { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: Heart, label: 'Wishlist', key: 'wishlist', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
-          { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'customer'] }
-        ]
-      },
-      {
-        id: 'vendor',
-        label: 'Vendor',
-        icon: Store,
-        items: [
-          { icon: ShoppingCart, label: 'Orders', key: 'vendor-orders', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Package, label: 'Products', key: 'products', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Upload, label: 'Upload Product', key: 'upload-product', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Grid3X3, label: 'Product Gallery', key: 'product-gallery', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Users, label: 'Customers', key: 'customers', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: BarChart3, label: 'Analytics', key: 'vendor-analytics', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: DollarSign, label: 'Payouts', key: 'payouts', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: FileText, label: 'Reports', key: 'reports', roles: ['superadmin', 'admin', 'vendor'] }
-        ]
-      },
-      {
-        id: 'directory',
-        label: 'Network',
-        icon: Building,
-        items: [
-          { icon: Building, label: 'Listings', key: 'listings', roles: ['superadmin', 'admin', 'vendor', 'business'] },
-          { icon: MapPin, label: 'Local Businesses', key: 'local-business', roles: ['all'] },
-          { icon: Star, label: 'Claims', key: 'claims', roles: ['superadmin', 'admin', 'vendor', 'business'] },
-          { icon: TrendingUp, label: 'Commission Tracking', key: 'commission', roles: ['superadmin', 'admin', 'vendor', 'business'] }
         ]
       },
       {
@@ -244,6 +196,57 @@ export default function EnterpriseDashboard() {
           { icon: Calendar, label: 'Appointments', key: 'appointments', roles: ['superadmin', 'admin', 'business', 'customer'] },
           { icon: FileText, label: 'Service Records', key: 'service-records', roles: ['superadmin', 'admin', 'business', 'customer'] },
           { icon: DollarSign, label: 'Billing', key: 'billing', roles: ['superadmin', 'admin', 'business'] }
+        ]
+      },
+      {
+        id: 'ecommerce',
+        label: 'E-Commerce',
+        icon: ShoppingCart,
+        items: [
+          { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'customer'] },
+          { icon: Heart, label: 'Wishlist', key: 'wishlist', roles: ['superadmin', 'admin', 'customer'] },
+          { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
+          { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'customer'] }
+        ]
+      },
+      {
+        id: 'directory',
+        label: 'Network',
+        icon: Building,
+        items: [
+          { icon: Building, label: 'Listings', key: 'listings', roles: ['superadmin', 'admin', 'vendor', 'business'] },
+          { icon: MapPin, label: 'Local Businesses', key: 'local-business', roles: ['all'] },
+          { icon: Star, label: 'Claims', key: 'claims', roles: ['superadmin', 'admin', 'vendor', 'business'] },
+          { icon: TrendingUp, label: 'Commission Tracking', key: 'commission', roles: ['superadmin', 'admin', 'vendor', 'business'] }
+        ]
+      },
+      {
+        id: 'vendor',
+        label: 'Vendor',
+        icon: Store,
+        items: [
+          { icon: ShoppingCart, label: 'Orders', key: 'vendor-orders', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Package, label: 'Products', key: 'products', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Upload, label: 'Upload Product', key: 'upload-product', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Grid3X3, label: 'Product Gallery', key: 'product-gallery', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Users, label: 'Customers', key: 'customers', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: BarChart3, label: 'Analytics', key: 'vendor-analytics', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: DollarSign, label: 'Payouts', key: 'payouts', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: FileText, label: 'Reports', key: 'reports', roles: ['superadmin', 'admin', 'vendor'] }
+        ]
+      },
+      
+      // Second Section: Account & System
+      {
+        id: 'account',
+        label: 'My Account',
+        icon: User,
+        items: [
+          { icon: User, label: 'Profile', key: 'profile', roles: ['all'] },
+          { icon: MapPin, label: 'Addresses', key: 'addresses', roles: ['superadmin', 'admin', 'customer'] },
+          { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['superadmin', 'admin', 'customer'] },
+          { icon: HelpCircle, label: 'Help & Support', key: 'help-support', roles: ['all'] },
+          { icon: Monitor, label: 'Session Management', key: 'session-management', roles: ['all'] }
         ]
       },
       {
@@ -288,11 +291,11 @@ export default function EnterpriseDashboard() {
         case 'admin':
           return true; // Admin sees all sections except superadmin-only features
         case 'vendor':
-          return ['main', 'vendor', 'directory', 'account', 'settings'].includes(section.id);
+          return ['main', 'ecommerce', 'directory', 'vendor', 'account', 'settings'].includes(section.id);
         case 'customer':
-          return ['main', 'ecommerce', 'account', 'settings'].includes(section.id);
+          return ['main', 'ecommerce', 'workshop', 'account', 'settings'].includes(section.id);
         case 'business':
-          return ['main', 'ecommerce', 'jarvis', 'workshop', 'directory', 'account', 'settings'].includes(section.id);
+          return ['main', 'content', 'jarvis', 'workshop', 'ecommerce', 'directory', 'account', 'settings'].includes(section.id);
         default:
           return true;
       }
