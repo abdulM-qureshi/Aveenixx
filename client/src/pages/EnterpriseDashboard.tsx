@@ -130,10 +130,6 @@ export default function EnterpriseDashboard() {
   // Theme state
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
   
-  // Debug theme state
-  console.log('Current theme:', theme);
-  console.log('Current color theme:', colorTheme);
-  
   const [dashboardData, setDashboardData] = useState<any>({
     stats: [],
     recentActivity: []
@@ -5626,7 +5622,280 @@ export default function EnterpriseDashboard() {
     </div>
   );
   
-  const renderSystemAdmin = () => <div className="p-8 text-center text-gray-500">System administration</div>;
+  const renderSystemAdmin = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">System Administration</h2>
+        <Badge className="bg-red-100 text-red-800 dark:bg-red-800/20 dark:text-red-400">
+          <Shield className="w-3 h-3 mr-1" />
+          SuperAdmin Only
+        </Badge>
+      </div>
+
+      {/* Role View Section */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Users className="w-5 h-5 mr-2" />
+            Role View & Testing
+          </CardTitle>
+          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+            Switch between different user roles to test platform functionality and permissions
+          </p>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+              <div>
+                <p className="font-medium text-gray-900 dark:text-white">Current Role:</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  You are currently viewing the platform as a {userRole.charAt(0).toUpperCase() + userRole.slice(1)}
+                </p>
+              </div>
+              <div className="flex items-center">
+                <div 
+                  className="w-3 h-3 rounded-full mr-2"
+                  style={{ backgroundColor: 'var(--primary-color)' }}
+                />
+                <span className="font-medium text-gray-900 dark:text-white">
+                  {userRole === 'superadmin' ? 'Superadmin' : 
+                   userRole === 'admin' ? 'Admin' : 
+                   userRole === 'business' ? 'Business' : 
+                   userRole === 'vendor' ? 'Vendor' : 'Customer'}
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {[
+                { 
+                  role: 'superadmin', 
+                  label: 'Superadmin', 
+                  description: 'Full platform access, system management',
+                  icon: Shield,
+                  color: 'bg-red-100 text-red-800 dark:bg-red-800/20 dark:text-red-400'
+                },
+                { 
+                  role: 'admin', 
+                  label: 'Admin', 
+                  description: 'Administrative access, user management',
+                  icon: Settings,
+                  color: 'bg-blue-100 text-blue-800 dark:bg-blue-800/20 dark:text-blue-400'
+                },
+                { 
+                  role: 'business', 
+                  label: 'Business', 
+                  description: 'Business apps, CRM, invoicing tools',
+                  icon: Briefcase,
+                  color: 'bg-purple-100 text-purple-800 dark:bg-purple-800/20 dark:text-purple-400'
+                },
+                { 
+                  role: 'vendor', 
+                  label: 'Vendor', 
+                  description: 'Marketplace seller, product management',
+                  icon: Store,
+                  color: 'bg-green-100 text-green-800 dark:bg-green-800/20 dark:text-green-400'
+                },
+                { 
+                  role: 'customer', 
+                  label: 'Customer', 
+                  description: 'Standard user, shopping experience',
+                  icon: User,
+                  color: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-800/20 dark:text-yellow-400'
+                }
+              ].map((roleInfo) => (
+                <div
+                  key={roleInfo.role}
+                  className={`p-4 rounded-lg border-2 transition-all duration-200 cursor-pointer hover:shadow-md ${
+                    userRole === roleInfo.role 
+                      ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 shadow-md' 
+                      : 'border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-500'
+                  }`}
+                  onClick={() => setUserRole(roleInfo.role as any)}
+                >
+                  <div className="flex items-center space-x-3">
+                    <div className={`p-2 rounded-full ${roleInfo.color}`}>
+                      <roleInfo.icon className="w-4 h-4" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-medium text-gray-900 dark:text-white">
+                          {roleInfo.label}
+                        </h3>
+                        {userRole === roleInfo.role && (
+                          <CheckCircle className="w-4 h-4 text-blue-500" />
+                        )}
+                      </div>
+                      <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                        {roleInfo.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center space-x-4 pt-4 border-t border-gray-200 dark:border-gray-600">
+              <div className="flex items-center space-x-2">
+                <Eye className="w-4 h-4 text-gray-500" />
+                <span className="text-sm text-gray-600 dark:text-gray-400">
+                  Role Testing Mode
+                </span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Shield className="w-4 h-4 text-gray-500" />
+                <span className="text-sm text-gray-600 dark:text-gray-400">
+                  Permissions: {userRole === 'superadmin' ? 'Full Access' : 
+                              userRole === 'admin' ? 'Admin Access' : 
+                              userRole === 'business' ? 'Business Apps' : 
+                              userRole === 'vendor' ? 'Vendor Tools' : 'Customer View'}
+                </span>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* System Management Tools */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Settings className="w-5 h-5 mr-2" />
+            System Management Tools
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <Button 
+              variant="outline" 
+              className="h-20 flex flex-col items-center justify-center space-y-2"
+              onClick={() => setActiveTab('user-management')}
+            >
+              <Users className="w-6 h-6" />
+              <span className="text-sm">User Management</span>
+            </Button>
+            <Button 
+              variant="outline" 
+              className="h-20 flex flex-col items-center justify-center space-y-2"
+              onClick={() => setActiveTab('module-management')}
+            >
+              <Package className="w-6 h-6" />
+              <span className="text-sm">Module Management</span>
+            </Button>
+            <Button 
+              variant="outline" 
+              className="h-20 flex flex-col items-center justify-center space-y-2"
+              onClick={() => setActiveTab('system-logs')}
+            >
+              <FileText className="w-6 h-6" />
+              <span className="text-sm">System Logs</span>
+            </Button>
+            <Button 
+              variant="outline" 
+              className="h-20 flex flex-col items-center justify-center space-y-2"
+              onClick={() => setActiveTab('database')}
+            >
+              <Database className="w-6 h-6" />
+              <span className="text-sm">Database Admin</span>
+            </Button>
+            <Button 
+              variant="outline" 
+              className="h-20 flex flex-col items-center justify-center space-y-2"
+              onClick={() => setActiveTab('platform-settings')}
+            >
+              <Settings className="w-6 h-6" />
+              <span className="text-sm">Platform Settings</span>
+            </Button>
+            <Button 
+              variant="outline" 
+              className="h-20 flex flex-col items-center justify-center space-y-2"
+              onClick={() => setActiveTab('session-management')}
+            >
+              <Lock className="w-6 h-6" />
+              <span className="text-sm">Session Management</span>
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Role Permissions Matrix */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Shield className="w-5 h-5 mr-2" />
+            Role Permissions Matrix
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 dark:border-gray-600">
+                  <th className="text-left py-3 px-4 font-medium text-gray-900 dark:text-white">Feature</th>
+                  <th className="text-center py-3 px-4 font-medium text-gray-900 dark:text-white">Superadmin</th>
+                  <th className="text-center py-3 px-4 font-medium text-gray-900 dark:text-white">Admin</th>
+                  <th className="text-center py-3 px-4 font-medium text-gray-900 dark:text-white">Business</th>
+                  <th className="text-center py-3 px-4 font-medium text-gray-900 dark:text-white">Vendor</th>
+                  <th className="text-center py-3 px-4 font-medium text-gray-900 dark:text-white">Customer</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { feature: 'System Administration', superadmin: true, admin: true, business: false, vendor: false, customer: false },
+                  { feature: 'User Management', superadmin: true, admin: true, business: false, vendor: false, customer: false },
+                  { feature: 'Business Apps (Jarvis)', superadmin: true, admin: true, business: true, vendor: false, customer: false },
+                  { feature: 'E-Commerce Platform', superadmin: true, admin: true, business: false, vendor: true, customer: true },
+                  { feature: 'Vendor Tools', superadmin: true, admin: true, business: false, vendor: true, customer: false },
+                  { feature: 'Auto Blogs', superadmin: true, admin: true, business: false, vendor: false, customer: false },
+                  { feature: 'Network Directory', superadmin: true, admin: true, business: true, vendor: false, customer: false },
+                  { feature: 'Custom Apps', superadmin: true, admin: true, business: false, vendor: false, customer: false }
+                ].map((row, index) => (
+                  <tr key={index} className="border-b border-gray-100 dark:border-gray-700">
+                    <td className="py-3 px-4 text-gray-900 dark:text-white">{row.feature}</td>
+                    <td className="py-3 px-4 text-center">
+                      {row.superadmin ? (
+                        <CheckCircle className="w-4 h-4 text-green-500 mx-auto" />
+                      ) : (
+                        <XCircle className="w-4 h-4 text-red-500 mx-auto" />
+                      )}
+                    </td>
+                    <td className="py-3 px-4 text-center">
+                      {row.admin ? (
+                        <CheckCircle className="w-4 h-4 text-green-500 mx-auto" />
+                      ) : (
+                        <XCircle className="w-4 h-4 text-red-500 mx-auto" />
+                      )}
+                    </td>
+                    <td className="py-3 px-4 text-center">
+                      {row.business ? (
+                        <CheckCircle className="w-4 h-4 text-green-500 mx-auto" />
+                      ) : (
+                        <XCircle className="w-4 h-4 text-red-500 mx-auto" />
+                      )}
+                    </td>
+                    <td className="py-3 px-4 text-center">
+                      {row.vendor ? (
+                        <CheckCircle className="w-4 h-4 text-green-500 mx-auto" />
+                      ) : (
+                        <XCircle className="w-4 h-4 text-red-500 mx-auto" />
+                      )}
+                    </td>
+                    <td className="py-3 px-4 text-center">
+                      {row.customer ? (
+                        <CheckCircle className="w-4 h-4 text-green-500 mx-auto" />
+                      ) : (
+                        <XCircle className="w-4 h-4 text-red-500 mx-auto" />
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
   const renderDatabase = () => <div className="p-8 text-center text-gray-500">Database management</div>;
   const renderUserManagement = () => <div className="p-8 text-center text-gray-500">User management system</div>;
   const renderModuleManagement = () => <div className="p-8 text-center text-gray-500">Module management</div>;
