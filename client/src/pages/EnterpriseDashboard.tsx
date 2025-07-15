@@ -98,7 +98,6 @@ export default function EnterpriseDashboard() {
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [refreshInterval, setRefreshInterval] = useState(30000);
   const [showShortcuts, setShowShortcuts] = useState(false);
-  const [showExportMenu, setShowExportMenu] = useState(false);
   const [showRoleMenu, setShowRoleMenu] = useState(false);
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
   const [showBulkActions, setShowBulkActions] = useState(false);
@@ -4717,60 +4716,6 @@ export default function EnterpriseDashboard() {
 
               <div className="flex items-center space-x-2">
                 
-                {/* Export Options */}
-                <div className="relative export-dropdown">
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    onClick={() => setShowExportMenu(!showExportMenu)}
-                    className="flex items-center"
-                  >
-                    <Upload className="w-4 h-4 mr-1" />
-                    Export Data
-                    <ChevronDown className="w-3 h-3 ml-1" />
-                  </Button>
-                  
-                  {showExportMenu && (
-                    <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-10">
-                      <div className="py-2">
-                        <button
-                          onClick={() => {
-                            // Export as PDF
-                            console.log('Exporting as PDF...');
-                            setShowExportMenu(false);
-                          }}
-                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
-                        >
-                          <FileText className="w-4 h-4 inline mr-2" />
-                          Export as PDF
-                        </button>
-                        <button
-                          onClick={() => {
-                            // Export as Excel
-                            console.log('Exporting as Excel...');
-                            setShowExportMenu(false);
-                          }}
-                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
-                        >
-                          <Grid3X3 className="w-4 h-4 inline mr-2" />
-                          Export as Excel
-                        </button>
-                        <button
-                          onClick={() => {
-                            // Export chart data - simplified name
-                            console.log('Exporting chart data...');
-                            setShowExportMenu(false);
-                          }}
-                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
-                        >
-                          <BarChart3 className="w-4 h-4 inline mr-2" />
-                          Export Chart
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-                
                 {/* Bulk Actions */}
                 {selectedItems.length > 0 && (
                   <div className="relative bulk-actions">
@@ -4864,6 +4809,41 @@ export default function EnterpriseDashboard() {
                       <Grid3x3 className="w-4 h-4" />
                       App Center
                     </button>
+                    
+                    {/* Export Options */}
+                    <div className="border-t border-gray-200 dark:border-gray-600 my-1">
+                      <button
+                        onClick={() => {
+                          console.log('Exporting as PDF...');
+                          setShowHeaderDropdown(false);
+                        }}
+                        className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2"
+                      >
+                        <FileText className="w-4 h-4" />
+                        Export as PDF
+                      </button>
+                      <button
+                        onClick={() => {
+                          console.log('Exporting as Excel...');
+                          setShowHeaderDropdown(false);
+                        }}
+                        className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2"
+                      >
+                        <Grid3X3 className="w-4 h-4" />
+                        Export as Excel
+                      </button>
+                      <button
+                        onClick={() => {
+                          console.log('Exporting chart data...');
+                          setShowHeaderDropdown(false);
+                        }}
+                        className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2"
+                      >
+                        <BarChart3 className="w-4 h-4" />
+                        Export Chart
+                      </button>
+                    </div>
+                    
                     <button
                       onClick={() => {
                         setShowHeaderDropdown(false);
