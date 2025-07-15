@@ -91,6 +91,7 @@ export default function EnterpriseDashboard() {
   const [showColorPicker, setShowColorPicker] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showHeaderDropdown, setShowHeaderDropdown] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
 
   // Color theme options
@@ -130,6 +131,9 @@ export default function EnterpriseDashboard() {
       if (e.key === 'Escape' && showHeaderDropdown) {
         setShowHeaderDropdown(false);
       }
+      if (e.key === 'Escape' && showNotifications) {
+        setShowNotifications(false);
+      }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
@@ -143,6 +147,9 @@ export default function EnterpriseDashboard() {
       }
       if (showHeaderDropdown && !(event.target as Element).closest('.header-dropdown')) {
         setShowHeaderDropdown(false);
+      }
+      if (showNotifications && !(event.target as Element).closest('.notification-dropdown')) {
+        setShowNotifications(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -609,16 +616,74 @@ export default function EnterpriseDashboard() {
                   <LineChart className="w-5 h-5 mr-2" />
                   Performance Trends
                 </div>
-                <Button variant="outline" size="sm">
-                  <Maximize2 className="w-4 h-4 mr-1" />
-                  Expand
-                </Button>
+                <div className="flex items-center space-x-2">
+                  <select className="px-2 py-1 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded text-sm">
+                    <option>Revenue</option>
+                    <option>Orders</option>
+                    <option>Users</option>
+                    <option>Traffic</option>
+                  </select>
+                  <Button variant="outline" size="sm">
+                    <Maximize2 className="w-4 h-4 mr-1" />
+                    Expand
+                  </Button>
+                </div>
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="h-64 bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg flex items-center justify-center relative overflow-hidden">
-                <LineChart className="w-16 h-16 text-blue-600" />
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-pulse"></div>
+              <div className="h-64 bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-4 relative overflow-hidden">
+                {/* Simulated Line Chart */}
+                <div className="absolute inset-4">
+                  <div className="h-full w-full relative">
+                    {/* Chart Grid */}
+                    <div className="absolute inset-0 grid grid-cols-7 grid-rows-5 gap-1 opacity-20">
+                      {Array.from({ length: 35 }).map((_, i) => (
+                        <div key={i} className="border-r border-b border-gray-400 dark:border-gray-600" />
+                      ))}
+                    </div>
+                    
+                    {/* Chart Line */}
+                    <svg className="absolute inset-0 w-full h-full">
+                      <polyline
+                        points="0,180 40,150 80,120 120,100 160,80 200,60 240,40"
+                        fill="none"
+                        stroke="var(--primary-color)"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="drop-shadow-sm"
+                      />
+                      {/* Data Points */}
+                      {[0, 40, 80, 120, 160, 200, 240].map((x, i) => (
+                        <circle
+                          key={i}
+                          cx={x}
+                          cy={[180, 150, 120, 100, 80, 60, 40][i]}
+                          r="4"
+                          fill="var(--primary-color)"
+                          className="drop-shadow-sm"
+                        />
+                      ))}
+                    </svg>
+                    
+                    {/* Chart Labels */}
+                    <div className="absolute bottom-0 left-0 right-0 flex justify-between text-xs text-gray-600 dark:text-gray-400">
+                      <span>Mon</span>
+                      <span>Tue</span>
+                      <span>Wed</span>
+                      <span>Thu</span>
+                      <span>Fri</span>
+                      <span>Sat</span>
+                      <span>Sun</span>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Chart Stats */}
+                <div className="absolute top-4 right-4 bg-white dark:bg-gray-800 rounded-lg p-2 shadow-sm">
+                  <div className="text-xs text-gray-600 dark:text-gray-400">This Week</div>
+                  <div className="text-lg font-bold text-gray-900 dark:text-white">+23.5%</div>
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -630,16 +695,100 @@ export default function EnterpriseDashboard() {
                   <PieChart className="w-5 h-5 mr-2" />
                   Distribution Overview
                 </div>
-                <Button variant="outline" size="sm">
-                  <Eye className="w-4 h-4 mr-1" />
-                  View Details
-                </Button>
+                <div className="flex items-center space-x-2">
+                  <select className="px-2 py-1 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded text-sm">
+                    <option>By Category</option>
+                    <option>By Region</option>
+                    <option>By Device</option>
+                    <option>By Source</option>
+                  </select>
+                  <Button variant="outline" size="sm">
+                    <Eye className="w-4 h-4 mr-1" />
+                    View Details
+                  </Button>
+                </div>
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="h-64 bg-gradient-to-r from-green-100 to-teal-100 dark:from-green-900/20 dark:to-teal-900/20 rounded-lg flex items-center justify-center relative overflow-hidden">
-                <PieChart className="w-16 h-16 text-green-600" />
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-pulse"></div>
+              <div className="h-64 bg-gradient-to-r from-green-100 to-teal-100 dark:from-green-900/20 dark:to-teal-900/20 rounded-lg p-4 relative overflow-hidden">
+                {/* Simulated Pie Chart */}
+                <div className="absolute inset-4 flex items-center justify-center">
+                  <div className="relative w-32 h-32">
+                    <svg className="w-full h-full transform -rotate-90">
+                      {/* Background Circle */}
+                      <circle
+                        cx="64"
+                        cy="64"
+                        r="60"
+                        fill="none"
+                        stroke="rgba(0,0,0,0.1)"
+                        strokeWidth="8"
+                      />
+                      
+                      {/* Pie Segments */}
+                      <circle
+                        cx="64"
+                        cy="64"
+                        r="60"
+                        fill="none"
+                        stroke="var(--primary-color)"
+                        strokeWidth="8"
+                        strokeDasharray={`${2 * Math.PI * 60 * 0.45} ${2 * Math.PI * 60}`}
+                        strokeDashoffset="0"
+                      />
+                      <circle
+                        cx="64"
+                        cy="64"
+                        r="60"
+                        fill="none"
+                        stroke="#10B981"
+                        strokeWidth="8"
+                        strokeDasharray={`${2 * Math.PI * 60 * 0.25} ${2 * Math.PI * 60}`}
+                        strokeDashoffset={`-${2 * Math.PI * 60 * 0.45}`}
+                      />
+                      <circle
+                        cx="64"
+                        cy="64"
+                        r="60"
+                        fill="none"
+                        stroke="#F59E0B"
+                        strokeWidth="8"
+                        strokeDasharray={`${2 * Math.PI * 60 * 0.20} ${2 * Math.PI * 60}`}
+                        strokeDashoffset={`-${2 * Math.PI * 60 * 0.70}`}
+                      />
+                      <circle
+                        cx="64"
+                        cy="64"
+                        r="60"
+                        fill="none"
+                        stroke="#EF4444"
+                        strokeWidth="8"
+                        strokeDasharray={`${2 * Math.PI * 60 * 0.10} ${2 * Math.PI * 60}`}
+                        strokeDashoffset={`-${2 * Math.PI * 60 * 0.90}`}
+                      />
+                    </svg>
+                  </div>
+                </div>
+                
+                {/* Chart Legend */}
+                <div className="absolute bottom-4 left-4 right-4 grid grid-cols-2 gap-2 text-xs">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+                    <span className="text-gray-700 dark:text-gray-300">Electronics (45%)</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                    <span className="text-gray-700 dark:text-gray-300">Clothing (25%)</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <span className="text-gray-700 dark:text-gray-300">Books (20%)</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                    <span className="text-gray-700 dark:text-gray-300">Other (10%)</span>
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -3433,7 +3582,17 @@ export default function EnterpriseDashboard() {
         <nav className="flex-1 p-4 overflow-y-auto">
           <div className="space-y-1">
             {!sidebarCollapsed && (
-              <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-4">Navigation</p>
+              <div className="mb-4">
+                <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">Navigation</p>
+                <div className="relative">
+                  <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+                  <input
+                    type="text"
+                    placeholder="Search navigation..."
+                    className="w-full pl-10 pr-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+              </div>
             )}
             {navigationSections.map((section) => (
               <div key={section.id} className="space-y-1">
@@ -3533,14 +3692,92 @@ export default function EnterpriseDashboard() {
             </div>
             
             <div className="flex items-center space-x-4">
-              <div className="relative">
-                <Bell className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                <span 
-                  className="absolute -top-1 -right-1 w-3 h-3 rounded-full text-xs flex items-center justify-center text-white"
-                  style={{ backgroundColor: 'var(--primary-color)' }}
+              <div className="relative notification-dropdown">
+                <button
+                  onClick={() => setShowNotifications(!showNotifications)}
+                  className="relative p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                 >
-                  3
-                </span>
+                  <Bell className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+                  <span 
+                    className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-xs flex items-center justify-center text-white animate-pulse"
+                    style={{ backgroundColor: 'var(--primary-color)' }}
+                  >
+                    3
+                  </span>
+                </button>
+                
+                {/* Notification Dropdown */}
+                {showNotifications && (
+                  <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50">
+                    <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-medium text-gray-900 dark:text-white">Notifications</h3>
+                        <Button variant="ghost" size="sm">
+                          <Check className="w-4 h-4 mr-1" />
+                          Mark All Read
+                        </Button>
+                      </div>
+                    </div>
+                    
+                    <div className="max-h-64 overflow-y-auto">
+                      {[
+                        {
+                          id: 1,
+                          type: 'success',
+                          title: 'Order Completed',
+                          message: 'Order #12345 has been successfully processed',
+                          time: '2 minutes ago',
+                          unread: true
+                        },
+                        {
+                          id: 2,
+                          type: 'warning',
+                          title: 'Low Stock Alert',
+                          message: 'Product inventory is running low',
+                          time: '15 minutes ago',
+                          unread: true
+                        },
+                        {
+                          id: 3,
+                          type: 'info',
+                          title: 'System Update',
+                          message: 'New features have been deployed',
+                          time: '1 hour ago',
+                          unread: false
+                        }
+                      ].map((notification) => (
+                        <div key={notification.id} className={`p-3 border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors ${
+                          notification.unread ? 'bg-blue-50 dark:bg-blue-900/20' : ''
+                        }`}>
+                          <div className="flex items-start space-x-3">
+                            <div className={`w-2 h-2 mt-2 rounded-full ${
+                              notification.type === 'success' ? 'bg-green-500' :
+                              notification.type === 'warning' ? 'bg-yellow-500' :
+                              'bg-blue-500'
+                            } ${notification.unread ? 'animate-pulse' : ''}`} />
+                            <div className="flex-1">
+                              <p className="font-medium text-gray-900 dark:text-white text-sm">
+                                {notification.title}
+                              </p>
+                              <p className="text-gray-600 dark:text-gray-400 text-xs">
+                                {notification.message}
+                              </p>
+                              <p className="text-gray-500 dark:text-gray-500 text-xs mt-1">
+                                {notification.time}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    
+                    <div className="p-3 border-t border-gray-200 dark:border-gray-700">
+                      <Button variant="ghost" size="sm" className="w-full">
+                        View All Notifications
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </div>
               
               {/* Role Switching Buttons */}
