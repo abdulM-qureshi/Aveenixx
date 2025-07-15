@@ -6875,8 +6875,10 @@ export default function EnterpriseDashboard() {
               <div className="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold">
                 A
               </div>
-              <span className="ml-2 text-lg font-semibold text-gray-900 dark:text-white">AVEENIX</span>
-              <span className="ml-1 text-sm text-gray-500 dark:text-gray-400">Hub</span>
+              <div className="ml-2 flex flex-col">
+                <span className="text-lg font-semibold text-gray-900 dark:text-white leading-tight">AVEENIX</span>
+                <span className="text-sm text-gray-500 dark:text-gray-400 leading-tight">Hub</span>
+              </div>
             </div>
           )}
           {sidebarCollapsed && (

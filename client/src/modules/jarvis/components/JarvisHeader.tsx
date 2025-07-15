@@ -10,12 +10,14 @@ export default function JarvisHeader() {
               <div className="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold">
                 A
               </div>
-              <span className="text-xl font-bold text-gray-900 dark:text-white">
-                AVEENIX
-              </span>
-              <span className="text-sm text-gray-500 dark:text-gray-400">
-                Hub
-              </span>
+              <div className="flex flex-col">
+                <span className="text-xl font-bold text-gray-900 dark:text-white leading-tight">
+                  AVEENIX
+                </span>
+                <span className="text-sm text-gray-500 dark:text-gray-400 leading-tight">
+                  Hub
+                </span>
+              </div>
             </div>
           </div>
           
