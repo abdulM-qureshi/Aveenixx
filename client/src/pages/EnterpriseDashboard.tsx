@@ -130,6 +130,10 @@ export default function EnterpriseDashboard() {
   // Theme state
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
   
+  // Debug theme state
+  console.log('Current theme:', theme);
+  console.log('Current color theme:', colorTheme);
+  
   const [dashboardData, setDashboardData] = useState<any>({
     stats: [],
     recentActivity: []
