@@ -5638,6 +5638,73 @@ export default function EnterpriseDashboard() {
         </Button>
       </div>
 
+      <Card>
+        <CardHeader>
+          <CardTitle>Theme & Appearance</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                Theme Mode
+              </label>
+              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div className="flex items-center space-x-2">
+                  {theme === 'dark' ? (
+                    <Moon className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                  ) : (
+                    <Sun className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                  )}
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}
+                  </span>
+                </div>
+                <button
+                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
+                    theme === 'dark' 
+                      ? 'bg-blue-600' 
+                      : 'bg-gray-200 dark:bg-gray-700'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                      theme === 'dark' ? 'translate-x-6' : 'translate-x-1'
+                    }`}
+                  />
+                </button>
+              </div>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                Toggle between light and dark theme
+              </p>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                Color Theme
+              </label>
+              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div className="flex items-center space-x-2">
+                  <div 
+                    className="w-6 h-6 rounded-lg flex items-center justify-center shadow-sm"
+                    style={{ backgroundColor: 'var(--primary-color)' }}
+                  >
+                    <Palette className="w-3 h-3 text-white" />
+                  </div>
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300 capitalize">
+                    {colorTheme} Theme
+                  </span>
+                </div>
+                <DesktopColorPicker />
+              </div>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                Click the color picker to change your theme color
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
@@ -5734,73 +5801,6 @@ export default function EnterpriseDashboard() {
           </CardContent>
         </Card>
       </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Theme & Appearance</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                Theme Mode
-              </label>
-              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                <div className="flex items-center space-x-2">
-                  {theme === 'dark' ? (
-                    <Moon className="w-5 h-5 text-gray-600 dark:text-gray-400" />
-                  ) : (
-                    <Sun className="w-5 h-5 text-gray-600 dark:text-gray-400" />
-                  )}
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}
-                  </span>
-                </div>
-                <button
-                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-                    theme === 'dark' 
-                      ? 'bg-blue-600' 
-                      : 'bg-gray-200 dark:bg-gray-700'
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                      theme === 'dark' ? 'translate-x-6' : 'translate-x-1'
-                    }`}
-                  />
-                </button>
-              </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                Toggle between light and dark theme
-              </p>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                Color Theme
-              </label>
-              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                <div className="flex items-center space-x-2">
-                  <div 
-                    className="w-6 h-6 rounded-lg flex items-center justify-center shadow-sm"
-                    style={{ backgroundColor: 'var(--primary-color)' }}
-                  >
-                    <Palette className="w-3 h-3 text-white" />
-                  </div>
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300 capitalize">
-                    {colorTheme} Theme
-                  </span>
-                </div>
-                <DesktopColorPicker />
-              </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                Click the color picker to change your theme color
-              </p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
 
       <Card>
         <CardHeader>
