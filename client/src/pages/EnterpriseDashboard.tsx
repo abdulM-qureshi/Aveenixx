@@ -4698,25 +4698,14 @@ export default function EnterpriseDashboard() {
                         </button>
                         <button
                           onClick={() => {
-                            // Export chart data
+                            // Export chart data - simplified name
                             console.log('Exporting chart data...');
                             setShowExportMenu(false);
                           }}
                           className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
                         >
                           <BarChart3 className="w-4 h-4 inline mr-2" />
-                          Export Chart Data
-                        </button>
-                        <button
-                          onClick={() => {
-                            // Export dashboard config
-                            console.log('Exporting dashboard config...');
-                            setShowExportMenu(false);
-                          }}
-                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
-                        >
-                          <Settings className="w-4 h-4 inline mr-2" />
-                          Export Dashboard Config
+                          Export Chart
                         </button>
                       </div>
                     </div>
