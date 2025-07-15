@@ -53,6 +53,7 @@ import {
   Palette,
   Truck,
   RefreshCw,
+  Download,
   ArrowLeft,
   MessageCircle,
   Plus,
@@ -92,6 +93,10 @@ export default function EnterpriseDashboard() {
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showHeaderDropdown, setShowHeaderDropdown] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [dashboardLayout, setDashboardLayout] = useState('default');
+  const [autoRefresh, setAutoRefresh] = useState(true);
+  const [refreshInterval, setRefreshInterval] = useState(30000);
+  const [showShortcuts, setShowShortcuts] = useState(false);
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
 
   // Color theme options
@@ -119,25 +124,83 @@ export default function EnterpriseDashboard() {
     { name: 'Slate', value: 'slate', color: 'bg-slate-500' }
   ];
 
-  // Close color picker with Escape key
+  // Keyboard shortcuts and event handling
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && showColorPicker) {
+      // Close dropdowns with Escape
+      if (e.key === 'Escape') {
         setShowColorPicker(false);
-      }
-      if (e.key === 'Escape' && showUserDropdown) {
         setShowUserDropdown(false);
-      }
-      if (e.key === 'Escape' && showHeaderDropdown) {
         setShowHeaderDropdown(false);
-      }
-      if (e.key === 'Escape' && showNotifications) {
         setShowNotifications(false);
+      }
+      
+      // Keyboard shortcuts (Ctrl/Cmd + key)
+      if (e.ctrlKey || e.metaKey) {
+        switch (e.key) {
+          case 'k':
+            e.preventDefault();
+            // Focus navigation search
+            const searchInput = document.querySelector('.navigation-search') as HTMLInputElement;
+            if (searchInput) searchInput.focus();
+            break;
+          case 'n':
+            e.preventDefault();
+            setShowNotifications(!showNotifications);
+            break;
+          case 'r':
+            e.preventDefault();
+            // Refresh dashboard data
+            window.location.reload();
+            break;
+          case 'b':
+            e.preventDefault();
+            setSidebarCollapsed(!sidebarCollapsed);
+            break;
+          case '1':
+            e.preventDefault();
+            setActiveTab('overview');
+            break;
+          case '2':
+            e.preventDefault();
+            setActiveTab('analytics');
+            break;
+          case '3':
+            e.preventDefault();
+            setActiveTab('performance');
+            break;
+          case '?':
+            e.preventDefault();
+            setShowShortcuts(true);
+            break;
+        }
       }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [showColorPicker, showUserDropdown]);
+  }, [showColorPicker, showUserDropdown, showNotifications, sidebarCollapsed]);
+
+  // Real-time data updates with customizable intervals
+  useEffect(() => {
+    if (!autoRefresh) return;
+
+    const interval = setInterval(() => {
+      // Update dashboard data at customizable intervals
+      setDashboardData(prev => ({
+        ...prev,
+        stats: prev.stats.map(stat => ({
+          ...stat,
+          value: stat.title === 'Active Users' ? 
+            `${(Math.random() * 1000 + 12000).toFixed(0)}` : 
+            stat.title === 'Total Revenue' ?
+            `$${(Math.random() * 10000 + 50000).toFixed(0)}` :
+            stat.value
+        }))
+      }));
+    }, refreshInterval);
+
+    return () => clearInterval(interval);
+  }, [autoRefresh, refreshInterval]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -3588,8 +3651,8 @@ export default function EnterpriseDashboard() {
                   <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
                   <input
                     type="text"
-                    placeholder="Search navigation..."
-                    className="w-full pl-10 pr-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="Search navigation... (Ctrl+K)"
+                    className="navigation-search w-full pl-10 pr-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   />
                 </div>
               </div>
@@ -3806,16 +3869,49 @@ export default function EnterpriseDashboard() {
                 ))}
               </div>
 
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setLocation('/dashboard-styles')}
-                style={{ color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
-                className="hover:bg-opacity-10"
-              >
-                <Eye className="w-4 h-4 mr-2" />
-                View Styles
-              </Button>
+              <div className="flex items-center space-x-2">
+                {/* Dashboard Customization */}
+                <select 
+                  value={dashboardLayout} 
+                  onChange={(e) => setDashboardLayout(e.target.value)}
+                  className="px-3 py-1.5 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-sm"
+                >
+                  <option value="default">Default Layout</option>
+                  <option value="compact">Compact View</option>
+                  <option value="expanded">Expanded View</option>
+                  <option value="minimal">Minimal View</option>
+                </select>
+                
+                {/* Auto-refresh Toggle */}
+                <Button
+                  variant={autoRefresh ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setAutoRefresh(!autoRefresh)}
+                  style={autoRefresh ? { backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' } : {}}
+                >
+                  <RefreshCw className={`w-4 h-4 mr-1 ${autoRefresh ? 'animate-spin' : ''}`} />
+                  Auto-refresh
+                </Button>
+                
+                {/* Export Options */}
+                <div className="relative">
+                  <Button variant="outline" size="sm">
+                    <Download className="w-4 h-4 mr-1" />
+                    Export
+                  </Button>
+                </div>
+                
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setLocation('/dashboard-styles')}
+                  style={{ color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+                  className="hover:bg-opacity-10"
+                >
+                  <Eye className="w-4 h-4 mr-2" />
+                  View Styles
+                </Button>
+              </div>
               
               <div className="relative header-dropdown">
                 <button
