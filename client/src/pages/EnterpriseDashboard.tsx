@@ -2515,21 +2515,1715 @@ export default function EnterpriseDashboard() {
   );
   const renderReviews = () => <div className="p-8 text-center text-gray-500">Reviews and ratings</div>;
   const renderPayments = () => <div className="p-8 text-center text-gray-500">Payment processing</div>;
-  const renderInvoicing = () => <div className="p-8 text-center text-gray-500">Invoicing system</div>;
-  const renderCalendar = () => <div className="p-8 text-center text-gray-500">Calendar and scheduling</div>;
-  const renderEmailMarketing = () => <div className="p-8 text-center text-gray-500">Email marketing campaigns</div>;
-  const renderPOS = () => <div className="p-8 text-center text-gray-500">Point of Sale system</div>;
-  const renderServices = () => <div className="p-8 text-center text-gray-500">Service management</div>;
-  const renderAppointments = () => <div className="p-8 text-center text-gray-500">Appointment scheduling</div>;
-  const renderServiceRecords = () => <div className="p-8 text-center text-gray-500">Service history records</div>;
-  const renderBilling = () => <div className="p-8 text-center text-gray-500">Billing and invoicing</div>;
-  const renderListings = () => <div className="p-8 text-center text-gray-500">Business directory listings</div>;
-  const renderLocalBusiness = () => <div className="p-8 text-center text-gray-500">Local business directory</div>;
-  const renderClaims = () => <div className="p-8 text-center text-gray-500">Business claim management</div>;
-  const renderCommission = () => <div className="p-8 text-center text-gray-500">Commission tracking</div>;
-  const renderAutoblog = () => <div className="p-8 text-center text-gray-500">Automated blog content</div>;
-  const renderSEO = () => <div className="p-8 text-center text-gray-500">SEO tools and analytics</div>;
-  const renderContentLibrary = () => <div className="p-8 text-center text-gray-500">Content management library</div>;
+  const renderInvoicing = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Invoicing System</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <Search className="w-4 h-4 mr-2" />
+            Find Invoice
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Plus className="w-4 h-4 mr-2" />
+            New Invoice
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Total Revenue</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">$45,678</div>
+            <div className="text-xs text-gray-500">+12% this month</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Outstanding</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-orange-600">$8,420</div>
+            <div className="text-xs text-gray-500">5 invoices</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Overdue</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-red-600">$2,145</div>
+            <div className="text-xs text-gray-500">2 invoices</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">This Month</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">$12,456</div>
+            <div className="text-xs text-gray-500">23 invoices</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Recent Invoices</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {[
+              { id: "INV-001", client: "Acme Corp", amount: "$2,500", status: "Paid", date: "2 days ago" },
+              { id: "INV-002", client: "Tech Solutions", amount: "$1,800", status: "Sent", date: "3 days ago" },
+              { id: "INV-003", client: "Marketing Plus", amount: "$3,200", status: "Overdue", date: "1 week ago" },
+              { id: "INV-004", client: "Creative Studio", amount: "$950", status: "Draft", date: "2 weeks ago" }
+            ].map((invoice, index) => (
+              <div key={index} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                <div className="flex items-center space-x-4">
+                  <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                    <FileText className="w-5 h-5 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{invoice.id}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{invoice.client} • {invoice.date}</div>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <div className="text-right">
+                    <div className="font-medium text-gray-900 dark:text-white">{invoice.amount}</div>
+                    <span className={`px-2 py-1 rounded-full text-xs ${
+                      invoice.status === 'Paid' 
+                        ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300' 
+                        : invoice.status === 'Sent'
+                        ? 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300'
+                        : invoice.status === 'Overdue'
+                        ? 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300'
+                        : 'bg-gray-100 text-gray-700 dark:bg-gray-900 dark:text-gray-300'
+                    }`}>
+                      {invoice.status}
+                    </span>
+                  </div>
+                  <Button variant="outline" size="sm">
+                    <Eye className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderCalendar = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Calendar & Scheduling</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <Calendar className="w-4 h-4 mr-2" />
+            Today
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Plus className="w-4 h-4 mr-2" />
+            New Event
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle>Today's Schedule</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {[
+                { time: "9:00 AM", title: "Team Meeting", type: "meeting", duration: "1 hour" },
+                { time: "10:30 AM", title: "Client Call - Acme Corp", type: "call", duration: "30 min" },
+                { time: "2:00 PM", title: "Product Review", type: "meeting", duration: "2 hours" },
+                { time: "4:00 PM", title: "1-on-1 with Sarah", type: "personal", duration: "30 min" }
+              ].map((event, index) => (
+                <div key={index} className="flex items-center space-x-4 p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                    <Clock className="w-5 h-5 text-blue-600" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="font-medium text-gray-900 dark:text-white">{event.title}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{event.time} • {event.duration}</div>
+                  </div>
+                  <div className="flex space-x-2">
+                    <Button variant="outline" size="sm">
+                      <Eye className="w-4 h-4" />
+                    </Button>
+                    <Button variant="outline" size="sm">
+                      <Settings className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Quick Stats</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-gray-900 dark:text-white">28</div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">Events this month</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-blue-600">5</div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">Meetings today</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-green-600">12</div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">Hours scheduled</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-orange-600">3</div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">Free hours</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+
+  const renderEmailMarketing = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Email Marketing</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <Mail className="w-4 h-4 mr-2" />
+            Templates
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Plus className="w-4 h-4 mr-2" />
+            New Campaign
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Total Subscribers</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">12,456</div>
+            <div className="text-xs text-gray-500">+234 this month</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Open Rate</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">28.5%</div>
+            <div className="text-xs text-gray-500">+2.1% improvement</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Click Rate</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-purple-600">4.2%</div>
+            <div className="text-xs text-gray-500">+0.8% improvement</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Campaigns Sent</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-orange-600">47</div>
+            <div className="text-xs text-gray-500">This month</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Recent Campaigns</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {[
+              { name: "Summer Sale Newsletter", sent: "5,678", opened: "1,543", clicked: "245", date: "2 days ago", status: "Sent" },
+              { name: "Product Launch Announcement", sent: "12,456", opened: "3,456", clicked: "567", date: "1 week ago", status: "Sent" },
+              { name: "Weekly Tips & Tricks", sent: "8,901", opened: "2,234", clicked: "334", date: "2 weeks ago", status: "Sent" },
+              { name: "Customer Survey", sent: "0", opened: "0", clicked: "0", date: "Draft", status: "Draft" }
+            ].map((campaign, index) => (
+              <div key={index} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                <div className="flex items-center space-x-4">
+                  <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                    <Mail className="w-5 h-5 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{campaign.name}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">
+                      {campaign.status === 'Sent' ? (
+                        <>Sent: {campaign.sent} • Opened: {campaign.opened} • Clicked: {campaign.clicked}</>
+                      ) : (
+                        <>Draft campaign</>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{campaign.date}</div>
+                    <span className={`px-2 py-1 rounded-full text-xs ${
+                      campaign.status === 'Sent' 
+                        ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300' 
+                        : 'bg-gray-100 text-gray-700 dark:bg-gray-900 dark:text-gray-300'
+                    }`}>
+                      {campaign.status}
+                    </span>
+                  </div>
+                  <Button variant="outline" size="sm">
+                    <Eye className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderPOS = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Point of Sale System</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <BarChart3 className="w-4 h-4 mr-2" />
+            Reports
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Plus className="w-4 h-4 mr-2" />
+            New Sale
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Today's Sales</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">$3,456</div>
+            <div className="text-xs text-gray-500">42 transactions</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Average Transaction</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">$82.29</div>
+            <div className="text-xs text-gray-500">+$5.40 vs yesterday</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Items Sold</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-purple-600">156</div>
+            <div className="text-xs text-gray-500">+23 vs yesterday</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Cash Drawer</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-orange-600">$1,245</div>
+            <div className="text-xs text-gray-500">Current balance</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Transactions</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { id: "TXN-001", customer: "John Doe", amount: "$125.50", items: "3 items", time: "2 min ago", payment: "Card" },
+                { id: "TXN-002", customer: "Jane Smith", amount: "$67.25", items: "2 items", time: "8 min ago", payment: "Cash" },
+                { id: "TXN-003", customer: "Mike Johnson", amount: "$234.75", items: "5 items", time: "15 min ago", payment: "Card" },
+                { id: "TXN-004", customer: "Sarah Wilson", amount: "$45.00", items: "1 item", time: "22 min ago", payment: "Mobile" }
+              ].map((transaction, index) => (
+                <div key={index} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                      <DollarSign className="w-5 h-5 text-green-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-gray-900 dark:text-white">{transaction.id}</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">{transaction.customer} • {transaction.items}</div>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-medium text-gray-900 dark:text-white">{transaction.amount}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{transaction.payment} • {transaction.time}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Top Products</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { name: "Premium Coffee", sold: "24", revenue: "$456", percentage: "85%" },
+                { name: "Chocolate Croissant", sold: "18", revenue: "$234", percentage: "65%" },
+                { name: "Breakfast Sandwich", sold: "15", revenue: "$345", percentage: "55%" },
+                { name: "Green Tea", sold: "12", revenue: "$156", percentage: "45%" }
+              ].map((product, index) => (
+                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{product.name}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{product.sold} sold • {product.revenue}</div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-16 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                      <div className="bg-blue-600 h-2 rounded-full" style={{ width: product.percentage }}></div>
+                    </div>
+                    <span className="text-sm text-gray-600 dark:text-gray-400">{product.percentage}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+  const renderServices = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Service Management</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <Search className="w-4 h-4 mr-2" />
+            Find Service
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Plus className="w-4 h-4 mr-2" />
+            New Service
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Active Services</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">156</div>
+            <div className="text-xs text-gray-500">+12 this month</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Revenue</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">$23,450</div>
+            <div className="text-xs text-gray-500">+8% growth</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Avg. Rating</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-yellow-600">4.8</div>
+            <div className="text-xs text-gray-500">Based on 234 reviews</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Completion Rate</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-purple-600">94%</div>
+            <div className="text-xs text-gray-500">+2% improvement</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Service Categories</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { name: "Oil Change", active: 45, revenue: "$8,900", rating: 4.9 },
+              { name: "Brake Service", active: 23, revenue: "$6,200", rating: 4.7 },
+              { name: "Tire Rotation", active: 34, revenue: "$3,400", rating: 4.8 },
+              { name: "Engine Repair", active: 12, revenue: "$4,950", rating: 4.6 },
+              { name: "AC Service", active: 28, revenue: "$5,600", rating: 4.8 },
+              { name: "Transmission", active: 8, revenue: "$3,200", rating: 4.5 }
+            ].map((service, index) => (
+              <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="font-medium text-gray-900 dark:text-white">{service.name}</h3>
+                  <div className="flex items-center space-x-1">
+                    <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                    <span className="text-sm text-gray-600 dark:text-gray-400">{service.rating}</span>
+                  </div>
+                </div>
+                <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                  <div>Active: {service.active} services</div>
+                  <div>Revenue: {service.revenue}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderAppointments = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Appointment Scheduling</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <Calendar className="w-4 h-4 mr-2" />
+            View Calendar
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Plus className="w-4 h-4 mr-2" />
+            New Appointment
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Today's Appointments</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">12</div>
+            <div className="text-xs text-gray-500">3 pending</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">This Week</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">67</div>
+            <div className="text-xs text-gray-500">+15% vs last week</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">No-Shows</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-red-600">3</div>
+            <div className="text-xs text-gray-500">4.5% rate</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Avg. Duration</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-purple-600">45m</div>
+            <div className="text-xs text-gray-500">Per appointment</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Today's Schedule</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { time: "9:00 AM", customer: "John Smith", service: "Oil Change", status: "Confirmed" },
+                { time: "10:30 AM", customer: "Sarah Johnson", service: "Brake Inspection", status: "In Progress" },
+                { time: "12:00 PM", customer: "Mike Davis", service: "Tire Rotation", status: "Pending" },
+                { time: "2:00 PM", customer: "Lisa Wilson", service: "Engine Repair", status: "Confirmed" },
+                { time: "3:30 PM", customer: "Tom Brown", service: "AC Service", status: "Confirmed" }
+              ].map((appointment, index) => (
+                <div key={index} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                      <Calendar className="w-5 h-5 text-blue-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-gray-900 dark:text-white">{appointment.time}</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">{appointment.customer} • {appointment.service}</div>
+                    </div>
+                  </div>
+                  <span className={`px-2 py-1 rounded-full text-xs ${
+                    appointment.status === 'Confirmed' 
+                      ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300'
+                      : appointment.status === 'In Progress'
+                      ? 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300'
+                      : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300'
+                  }`}>
+                    {appointment.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Service Distribution</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { service: "Oil Change", count: 25, percentage: "35%" },
+                { service: "Brake Service", count: 18, percentage: "25%" },
+                { service: "Tire Service", count: 15, percentage: "20%" },
+                { service: "Engine Repair", count: 10, percentage: "15%" },
+                { service: "Other", count: 4, percentage: "5%" }
+              ].map((item, index) => (
+                <div key={index} className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
+                    <span className="text-sm text-gray-900 dark:text-white">{item.service}</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-16 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                      <div className="bg-blue-600 h-2 rounded-full" style={{ width: item.percentage }}></div>
+                    </div>
+                    <span className="text-sm text-gray-600 dark:text-gray-400">{item.count}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+
+  const renderServiceRecords = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Service Records</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <Search className="w-4 h-4 mr-2" />
+            Search Records
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Download className="w-4 h-4 mr-2" />
+            Export Records
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Total Records</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">2,456</div>
+            <div className="text-xs text-gray-500">All time</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">This Month</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">234</div>
+            <div className="text-xs text-gray-500">+18% vs last month</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Avg. Service Time</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-purple-600">2.5h</div>
+            <div className="text-xs text-gray-500">Per service</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Customer Satisfaction</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-yellow-600">4.7</div>
+            <div className="text-xs text-gray-500">Average rating</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Recent Service Records</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {[
+              { id: "SR-001", customer: "John Smith", vehicle: "2020 Honda Civic", service: "Oil Change", date: "2 hours ago", status: "Completed", rating: 5 },
+              { id: "SR-002", customer: "Sarah Johnson", vehicle: "2019 Toyota Camry", service: "Brake Inspection", date: "1 day ago", status: "Completed", rating: 4 },
+              { id: "SR-003", customer: "Mike Davis", vehicle: "2021 Ford F-150", service: "Tire Rotation", date: "2 days ago", status: "Completed", rating: 5 },
+              { id: "SR-004", customer: "Lisa Wilson", vehicle: "2018 BMW 3 Series", service: "Engine Repair", date: "3 days ago", status: "Completed", rating: 4 }
+            ].map((record, index) => (
+              <div key={index} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                <div className="flex items-center space-x-4">
+                  <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                    <FileText className="w-5 h-5 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{record.id}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{record.customer} • {record.vehicle}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{record.service} • {record.date}</div>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <div className="flex items-center space-x-1">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className={`w-4 h-4 ${i < record.rating ? 'text-yellow-400 fill-current' : 'text-gray-300'}`} />
+                    ))}
+                  </div>
+                  <span className="px-2 py-1 rounded-full text-xs bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300">
+                    {record.status}
+                  </span>
+                  <Button variant="outline" size="sm">
+                    <Eye className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderBilling = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Billing & Invoicing</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <Calculator className="w-4 h-4 mr-2" />
+            Calculate
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Plus className="w-4 h-4 mr-2" />
+            New Invoice
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Monthly Revenue</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">$45,890</div>
+            <div className="text-xs text-gray-500">+12% vs last month</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Outstanding</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-orange-600">$8,920</div>
+            <div className="text-xs text-gray-500">7 invoices</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Overdue</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-red-600">$2,340</div>
+            <div className="text-xs text-gray-500">3 invoices</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Collection Rate</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">94%</div>
+            <div className="text-xs text-gray-500">+2% improvement</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Invoices</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { id: "INV-2025-001", customer: "John Smith", amount: "$450", service: "Oil Change + Inspection", status: "Paid", date: "2 days ago" },
+                { id: "INV-2025-002", customer: "Sarah Johnson", service: "Brake Service", amount: "$680", status: "Sent", date: "3 days ago" },
+                { id: "INV-2025-003", customer: "Mike Davis", service: "Engine Repair", amount: "$1,200", status: "Overdue", date: "1 week ago" },
+                { id: "INV-2025-004", customer: "Lisa Wilson", service: "Tire Replacement", amount: "$340", status: "Draft", date: "Draft" }
+              ].map((invoice, index) => (
+                <div key={index} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                      <Receipt className="w-5 h-5 text-blue-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-gray-900 dark:text-white">{invoice.id}</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">{invoice.customer} • {invoice.service}</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <div className="text-right">
+                      <div className="font-medium text-gray-900 dark:text-white">{invoice.amount}</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">{invoice.date}</div>
+                    </div>
+                    <span className={`px-2 py-1 rounded-full text-xs ${
+                      invoice.status === 'Paid' 
+                        ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300'
+                        : invoice.status === 'Sent'
+                        ? 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300'
+                        : invoice.status === 'Overdue'
+                        ? 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300'
+                        : 'bg-gray-100 text-gray-700 dark:bg-gray-900 dark:text-gray-300'
+                    }`}>
+                      {invoice.status}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Payment Methods</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { method: "Credit Card", amount: "$28,450", percentage: "62%" },
+                { method: "Cash", amount: "$12,340", percentage: "27%" },
+                { method: "Bank Transfer", amount: "$4,200", percentage: "9%" },
+                { method: "Digital Wallet", amount: "$900", percentage: "2%" }
+              ].map((payment, index) => (
+                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center">
+                      <CreditCard className="w-4 h-4 text-blue-600" />
+                    </div>
+                    <span className="text-sm text-gray-900 dark:text-white">{payment.method}</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-16 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                      <div className="bg-blue-600 h-2 rounded-full" style={{ width: payment.percentage }}></div>
+                    </div>
+                    <span className="text-sm text-gray-600 dark:text-gray-400">{payment.amount}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+  const renderListings = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Business Directory Listings</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <Search className="w-4 h-4 mr-2" />
+            Search Listings
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Plus className="w-4 h-4 mr-2" />
+            Add Listing
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Total Listings</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">1,247</div>
+            <div className="text-xs text-gray-500">+34 this month</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Active Listings</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">1,156</div>
+            <div className="text-xs text-gray-500">92.7% active</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Verified Businesses</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-purple-600">892</div>
+            <div className="text-xs text-gray-500">71.5% verified</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Monthly Revenue</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-orange-600">$12,450</div>
+            <div className="text-xs text-gray-500">+18% growth</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Listings</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { name: "TechCorp Solutions", category: "Technology", status: "Active", rating: 4.8, date: "2 hours ago" },
+                { name: "Green Valley Restaurant", category: "Food & Dining", status: "Pending", rating: 4.6, date: "5 hours ago" },
+                { name: "Elite Fitness Center", category: "Health & Fitness", status: "Active", rating: 4.9, date: "1 day ago" },
+                { name: "Downtown Law Firm", category: "Legal Services", status: "Active", rating: 4.7, date: "2 days ago" }
+              ].map((listing, index) => (
+                <div key={index} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                      <Building2 className="w-5 h-5 text-blue-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-gray-900 dark:text-white">{listing.name}</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">{listing.category} • {listing.date}</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <div className="flex items-center space-x-1">
+                      <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                      <span className="text-sm text-gray-600 dark:text-gray-400">{listing.rating}</span>
+                    </div>
+                    <span className={`px-2 py-1 rounded-full text-xs ${
+                      listing.status === 'Active' 
+                        ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300'
+                        : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300'
+                    }`}>
+                      {listing.status}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Categories</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { name: "Technology", count: 234, percentage: "18.8%" },
+                { name: "Food & Dining", count: 189, percentage: "15.2%" },
+                { name: "Health & Fitness", count: 156, percentage: "12.5%" },
+                { name: "Professional Services", count: 145, percentage: "11.6%" },
+                { name: "Retail", count: 132, percentage: "10.6%" },
+                { name: "Other", count: 391, percentage: "31.3%" }
+              ].map((category, index) => (
+                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{category.name}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{category.count} listings</div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-16 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                      <div className="bg-blue-600 h-2 rounded-full" style={{ width: category.percentage }}></div>
+                    </div>
+                    <span className="text-sm text-gray-600 dark:text-gray-400">{category.percentage}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+
+  const renderLocalBusiness = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Local Business Directory</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <MapPin className="w-4 h-4 mr-2" />
+            View Map
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Plus className="w-4 h-4 mr-2" />
+            Add Business
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Local Businesses</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">567</div>
+            <div className="text-xs text-gray-500">In your area</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Verified Locations</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">432</div>
+            <div className="text-xs text-gray-500">76.2% verified</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Average Rating</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-yellow-600">4.3</div>
+            <div className="text-xs text-gray-500">Based on 1,234 reviews</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">New This Week</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-purple-600">23</div>
+            <div className="text-xs text-gray-500">+12 vs last week</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Featured Local Businesses</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              { name: "Mario's Italian Bistro", category: "Restaurant", location: "Downtown", rating: 4.7, distance: "0.3 miles", verified: true },
+              { name: "Quick Fix Auto Repair", category: "Automotive", location: "Industrial District", rating: 4.5, distance: "1.2 miles", verified: true },
+              { name: "Sunset Yoga Studio", category: "Health & Wellness", location: "Riverside", rating: 4.9, distance: "0.8 miles", verified: false },
+              { name: "Tech Solutions Inc.", category: "Technology", location: "Business Park", rating: 4.6, distance: "2.1 miles", verified: true },
+              { name: "Green Thumb Nursery", category: "Garden Center", location: "Suburban", rating: 4.4, distance: "1.5 miles", verified: false },
+              { name: "Elite Hair Salon", category: "Beauty & Spa", location: "Shopping Center", rating: 4.8, distance: "0.6 miles", verified: true }
+            ].map((business, index) => (
+              <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                <div className="flex items-start justify-between mb-2">
+                  <div>
+                    <h3 className="font-medium text-gray-900 dark:text-white flex items-center">
+                      {business.name}
+                      {business.verified && <CheckCircle className="w-4 h-4 ml-1 text-green-500" />}
+                    </h3>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{business.category} • {business.location}</div>
+                  </div>
+                  <div className="flex items-center space-x-1">
+                    <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                    <span className="text-sm text-gray-600 dark:text-gray-400">{business.rating}</span>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
+                  <div className="flex items-center space-x-1">
+                    <MapPin className="w-4 h-4" />
+                    <span>{business.distance}</span>
+                  </div>
+                  <Button variant="outline" size="sm">
+                    View Details
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderClaims = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Business Claims Management</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <Filter className="w-4 h-4 mr-2" />
+            Filter Claims
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Plus className="w-4 h-4 mr-2" />
+            New Claim
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Total Claims</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">189</div>
+            <div className="text-xs text-gray-500">All time</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Pending Review</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-orange-600">23</div>
+            <div className="text-xs text-gray-500">Awaiting verification</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Approved</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">145</div>
+            <div className="text-xs text-gray-500">76.7% approval rate</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Rejected</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-red-600">21</div>
+            <div className="text-xs text-gray-500">11.1% rejection rate</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Recent Claims</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {[
+              { id: "CLM-001", business: "TechCorp Solutions", claimer: "John Smith", type: "Ownership", status: "Approved", date: "2 hours ago" },
+              { id: "CLM-002", business: "Green Valley Restaurant", claimer: "Maria Garcia", type: "Management", status: "Pending", date: "5 hours ago" },
+              { id: "CLM-003", business: "Elite Fitness Center", claimer: "Mike Johnson", type: "Ownership", status: "Under Review", date: "1 day ago" },
+              { id: "CLM-004", business: "Downtown Law Firm", claimer: "Sarah Wilson", type: "Partner", status: "Approved", date: "2 days ago" },
+              { id: "CLM-005", business: "Creative Studio", claimer: "David Lee", type: "Ownership", status: "Rejected", date: "3 days ago" }
+            ].map((claim, index) => (
+              <div key={index} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                <div className="flex items-center space-x-4">
+                  <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                    <FileText className="w-5 h-5 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{claim.id}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{claim.business} • {claim.claimer}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{claim.type} claim • {claim.date}</div>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <span className={`px-2 py-1 rounded-full text-xs ${
+                    claim.status === 'Approved' 
+                      ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300'
+                      : claim.status === 'Pending' || claim.status === 'Under Review'
+                      ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300'
+                      : 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300'
+                  }`}>
+                    {claim.status}
+                  </span>
+                  <Button variant="outline" size="sm">
+                    <Eye className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderCommission = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Commission Tracking</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <Download className="w-4 h-4 mr-2" />
+            Export Report
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <DollarSign className="w-4 h-4 mr-2" />
+            Process Payouts
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Total Earned</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">$23,456</div>
+            <div className="text-xs text-gray-500">All time</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">This Month</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">$3,890</div>
+            <div className="text-xs text-gray-500">+18% vs last month</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Pending Payouts</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-orange-600">$1,245</div>
+            <div className="text-xs text-gray-500">5 affiliates</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Conversion Rate</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-purple-600">4.2%</div>
+            <div className="text-xs text-gray-500">+0.3% improvement</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Top Performers</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { name: "TechCorp Solutions", referrals: 45, earnings: "$2,340", rate: "5.2%" },
+                { name: "Green Valley Restaurant", referrals: 32, earnings: "$1,680", rate: "4.8%" },
+                { name: "Elite Fitness Center", referrals: 28, earnings: "$1,456", rate: "4.3%" },
+                { name: "Downtown Law Firm", referrals: 21, earnings: "$1,092", rate: "3.9%" },
+                { name: "Creative Studio", referrals: 18, earnings: "$936", rate: "3.5%" }
+              ].map((performer, index) => (
+                <div key={index} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center">
+                      <span className="text-sm font-medium text-gray-600 dark:text-gray-400">#{index + 1}</span>
+                    </div>
+                    <div>
+                      <div className="font-medium text-gray-900 dark:text-white">{performer.name}</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">{performer.referrals} referrals • {performer.rate} rate</div>
+                    </div>
+                  </div>
+                  <div className="font-medium text-green-600">{performer.earnings}</div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Transactions</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { id: "TXN-001", affiliate: "TechCorp Solutions", amount: "$125", type: "Referral", date: "2 hours ago", status: "Completed" },
+                { id: "TXN-002", affiliate: "Green Valley Restaurant", amount: "$78", type: "Bonus", date: "5 hours ago", status: "Pending" },
+                { id: "TXN-003", affiliate: "Elite Fitness Center", amount: "$156", type: "Referral", date: "1 day ago", status: "Completed" },
+                { id: "TXN-004", affiliate: "Downtown Law Firm", amount: "$89", type: "Referral", date: "2 days ago", status: "Completed" }
+              ].map((transaction, index) => (
+                <div key={index} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center">
+                      <DollarSign className="w-4 h-4 text-green-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-gray-900 dark:text-white">{transaction.id}</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">{transaction.affiliate} • {transaction.type}</div>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-medium text-green-600">{transaction.amount}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{transaction.date}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+  const renderAutoblog = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Auto Blog System</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <FileText className="w-4 h-4 mr-2" />
+            New Blog
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Bot className="w-4 h-4 mr-2" />
+            AI Generate
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <FileText className="w-5 h-5 mr-2" />
+              Published Articles
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">247</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">+12 this week</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <TrendingUp className="w-5 h-5 mr-2" />
+              SEO Score
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold text-green-600 mb-2">92%</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Excellent rating</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <Eye className="w-5 h-5 mr-2" />
+              Total Views
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold text-blue-600 mb-2">45.2K</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">+2.1K this month</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Recent Blog Posts</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {[
+              { title: "AI-Powered E-commerce Trends 2025", status: "Published", views: "1.2K", date: "2 hours ago" },
+              { title: "Best Practices for SaaS Development", status: "Draft", views: "0", date: "1 day ago" },
+              { title: "The Future of Business Automation", status: "Published", views: "3.4K", date: "3 days ago" },
+              { title: "Customer Experience Optimization", status: "Published", views: "2.8K", date: "1 week ago" }
+            ].map((post, index) => (
+              <div key={index} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                <div className="flex-1">
+                  <h3 className="font-medium text-gray-900 dark:text-white">{post.title}</h3>
+                  <div className="flex items-center space-x-4 text-sm text-gray-600 dark:text-gray-400 mt-1">
+                    <span className={`px-2 py-1 rounded-full text-xs ${
+                      post.status === 'Published' 
+                        ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300' 
+                        : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300'
+                    }`}>
+                      {post.status}
+                    </span>
+                    <span>{post.views} views</span>
+                    <span>{post.date}</span>
+                  </div>
+                </div>
+                <div className="flex space-x-2">
+                  <Button variant="outline" size="sm">
+                    <Eye className="w-4 h-4" />
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    <Settings className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderSEO = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">SEO Tools & Analytics</h2>
+        <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+          <Search className="w-4 h-4 mr-2" />
+          Run SEO Audit
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Domain Authority</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">72</div>
+            <div className="text-xs text-gray-500">+5 this month</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Organic Traffic</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">12.4K</div>
+            <div className="text-xs text-gray-500">+18% growth</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Keywords Ranked</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-purple-600">145</div>
+            <div className="text-xs text-gray-500">+12 new</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Backlinks</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-orange-600">324</div>
+            <div className="text-xs text-gray-500">+8 this week</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Top Keywords</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { keyword: "saas platform", position: 3, traffic: "2.1K", change: "+2" },
+                { keyword: "e-commerce solution", position: 7, traffic: "1.8K", change: "+1" },
+                { keyword: "business automation", position: 12, traffic: "1.2K", change: "-1" },
+                { keyword: "ai assistant", position: 15, traffic: "980", change: "+5" }
+              ].map((item, index) => (
+                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{item.keyword}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{item.traffic} monthly searches</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-medium text-gray-900 dark:text-white">#{item.position}</div>
+                    <div className={`text-sm ${item.change.startsWith('+') ? 'text-green-600' : 'text-red-600'}`}>
+                      {item.change}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Site Health</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-sm">Page Speed</span>
+                <div className="flex items-center space-x-2">
+                  <div className="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                    <div className="bg-green-600 h-2 rounded-full" style={{ width: '85%' }}></div>
+                  </div>
+                  <span className="text-sm text-green-600">85%</span>
+                </div>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm">Mobile Friendly</span>
+                <div className="flex items-center space-x-2">
+                  <div className="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                    <div className="bg-blue-600 h-2 rounded-full" style={{ width: '92%' }}></div>
+                  </div>
+                  <span className="text-sm text-blue-600">92%</span>
+                </div>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm">SSL Security</span>
+                <div className="flex items-center space-x-2">
+                  <div className="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                    <div className="bg-green-600 h-2 rounded-full" style={{ width: '100%' }}></div>
+                  </div>
+                  <span className="text-sm text-green-600">100%</span>
+                </div>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm">SEO Score</span>
+                <div className="flex items-center space-x-2">
+                  <div className="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                    <div className="bg-purple-600 h-2 rounded-full" style={{ width: '78%' }}></div>
+                  </div>
+                  <span className="text-sm text-purple-600">78%</span>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+
+  const renderContentLibrary = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Content Library</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <Upload className="w-4 h-4 mr-2" />
+            Upload Content
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Plus className="w-4 h-4 mr-2" />
+            New Template
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Total Assets</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-gray-900 dark:text-white">1,247</div>
+            <div className="text-xs text-gray-500">+23 this week</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Templates</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">89</div>
+            <div className="text-xs text-gray-500">+5 new</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Media Files</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">456</div>
+            <div className="text-xs text-gray-500">2.3 GB used</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Documents</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-purple-600">702</div>
+            <div className="text-xs text-gray-500">+18 today</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle>Recent Content</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { name: "Product Launch Template", type: "Template", size: "2.3 MB", date: "2 hours ago", status: "Active" },
+                { name: "Hero Banner Image", type: "Image", size: "1.8 MB", date: "5 hours ago", status: "Published" },
+                { name: "Email Newsletter HTML", type: "Document", size: "45 KB", date: "1 day ago", status: "Draft" },
+                { name: "Company Logo SVG", type: "Image", size: "12 KB", date: "2 days ago", status: "Active" },
+                { name: "Blog Post Template", type: "Template", size: "156 KB", date: "3 days ago", status: "Published" }
+              ].map((item, index) => (
+                <div key={index} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                      {item.type === 'Image' ? <ImageIcon className="w-5 h-5 text-blue-600" /> : 
+                       item.type === 'Template' ? <FileText className="w-5 h-5 text-green-600" /> : 
+                       <File className="w-5 h-5 text-purple-600" />}
+                    </div>
+                    <div>
+                      <div className="font-medium text-gray-900 dark:text-white">{item.name}</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">{item.type} • {item.size} • {item.date}</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <span className={`px-2 py-1 rounded-full text-xs ${
+                      item.status === 'Published' || item.status === 'Active' 
+                        ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300' 
+                        : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300'
+                    }`}>
+                      {item.status}
+                    </span>
+                    <Button variant="outline" size="sm">
+                      <Download className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Storage Usage</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-gray-900 dark:text-white">2.3 GB</div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">of 10 GB used</div>
+              </div>
+              <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                <div className="bg-blue-600 h-3 rounded-full" style={{ width: '23%' }}></div>
+              </div>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-gray-600 dark:text-gray-400">Images</span>
+                  <span className="text-gray-900 dark:text-white">1.2 GB</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600 dark:text-gray-400">Documents</span>
+                  <span className="text-gray-900 dark:text-white">0.8 GB</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600 dark:text-gray-400">Templates</span>
+                  <span className="text-gray-900 dark:text-white">0.3 GB</span>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
   const renderProfile = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -4076,9 +5770,446 @@ export default function EnterpriseDashboard() {
       </div>
     );
   };
-  const renderLanguage = () => <div className="p-8 text-center text-gray-500">Language and region settings</div>;
-  const renderNotificationSettings = () => <div className="p-8 text-center text-gray-500">Notification preferences</div>;
-  const renderPrivacy = () => <div className="p-8 text-center text-gray-500">Privacy settings</div>;
+  const renderLanguage = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Language & Region Settings</h2>
+        <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+          <Globe className="w-4 h-4 mr-2" />
+          Auto-Detect
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Language Preferences</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Interface Language
+                </label>
+                <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                  <option value="en">English (US)</option>
+                  <option value="es">Spanish</option>
+                  <option value="fr">French</option>
+                  <option value="de">German</option>
+                  <option value="it">Italian</option>
+                  <option value="pt">Portuguese</option>
+                  <option value="zh">Chinese (Simplified)</option>
+                  <option value="ja">Japanese</option>
+                  <option value="ko">Korean</option>
+                  <option value="ru">Russian</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Secondary Language
+                </label>
+                <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                  <option value="">None</option>
+                  <option value="en">English (US)</option>
+                  <option value="es">Spanish</option>
+                  <option value="fr">French</option>
+                  <option value="de">German</option>
+                </select>
+              </div>
+
+              <div className="flex items-center space-x-2">
+                <input type="checkbox" id="auto-translate" className="rounded" />
+                <label htmlFor="auto-translate" className="text-sm text-gray-700 dark:text-gray-300">
+                  Auto-translate content when available
+                </label>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Regional Settings</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Time Zone
+                </label>
+                <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                  <option value="UTC-8">Pacific Time (UTC-8)</option>
+                  <option value="UTC-7">Mountain Time (UTC-7)</option>
+                  <option value="UTC-6">Central Time (UTC-6)</option>
+                  <option value="UTC-5">Eastern Time (UTC-5)</option>
+                  <option value="UTC+0">UTC (GMT)</option>
+                  <option value="UTC+1">Central European Time (UTC+1)</option>
+                  <option value="UTC+8">China Standard Time (UTC+8)</option>
+                  <option value="UTC+9">Japan Standard Time (UTC+9)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Date Format
+                </label>
+                <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                  <option value="MM/DD/YYYY">MM/DD/YYYY (US)</option>
+                  <option value="DD/MM/YYYY">DD/MM/YYYY (International)</option>
+                  <option value="YYYY-MM-DD">YYYY-MM-DD (ISO)</option>
+                  <option value="DD.MM.YYYY">DD.MM.YYYY (European)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Number Format
+                </label>
+                <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                  <option value="1,234.56">1,234.56 (US)</option>
+                  <option value="1.234,56">1.234,56 (European)</option>
+                  <option value="1 234,56">1 234,56 (French)</option>
+                  <option value="1'234.56">1'234.56 (Swiss)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Currency
+                </label>
+                <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                  <option value="USD">US Dollar ($)</option>
+                  <option value="EUR">Euro (€)</option>
+                  <option value="GBP">British Pound (£)</option>
+                  <option value="JPY">Japanese Yen (¥)</option>
+                  <option value="CAD">Canadian Dollar (C$)</option>
+                  <option value="AUD">Australian Dollar (A$)</option>
+                </select>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Keyboard & Input</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Keyboard Layout
+              </label>
+              <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <option value="qwerty">QWERTY (US)</option>
+                <option value="qwertz">QWERTZ (German)</option>
+                <option value="azerty">AZERTY (French)</option>
+                <option value="dvorak">Dvorak</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Input Method
+              </label>
+              <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <option value="standard">Standard</option>
+                <option value="ime">Input Method Editor (IME)</option>
+                <option value="phonetic">Phonetic</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="mt-4 space-y-3">
+            <div className="flex items-center space-x-2">
+              <input type="checkbox" id="spell-check" className="rounded" defaultChecked />
+              <label htmlFor="spell-check" className="text-sm text-gray-700 dark:text-gray-300">
+                Enable spell check
+              </label>
+            </div>
+            <div className="flex items-center space-x-2">
+              <input type="checkbox" id="auto-correct" className="rounded" />
+              <label htmlFor="auto-correct" className="text-sm text-gray-700 dark:text-gray-300">
+                Auto-correct typos
+              </label>
+            </div>
+            <div className="flex items-center space-x-2">
+              <input type="checkbox" id="voice-input" className="rounded" />
+              <label htmlFor="voice-input" className="text-sm text-gray-700 dark:text-gray-300">
+                Enable voice input
+              </label>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderNotificationSettings = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Notification Settings</h2>
+        <Button variant="outline" className="flex items-center">
+          <Bell className="w-4 h-4 mr-2" />
+          Test Notification
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Email Notifications</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {[
+                { id: 'email-orders', label: 'Order Updates', description: 'New orders, status changes, payments' },
+                { id: 'email-customers', label: 'Customer Messages', description: 'Support requests, feedback' },
+                { id: 'email-marketing', label: 'Marketing Campaigns', description: 'Campaign performance, subscriber updates' },
+                { id: 'email-system', label: 'System Alerts', description: 'Security, maintenance, errors' },
+                { id: 'email-reports', label: 'Weekly Reports', description: 'Sales summaries, analytics' }
+              ].map((item) => (
+                <div key={item.id} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{item.label}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{item.description}</div>
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" className="sr-only peer" defaultChecked />
+                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                  </label>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Push Notifications</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {[
+                { id: 'push-urgent', label: 'Urgent Alerts', description: 'Critical system issues, security alerts' },
+                { id: 'push-orders', label: 'Order Notifications', description: 'New orders, payment confirmations' },
+                { id: 'push-messages', label: 'Messages', description: 'Chat messages, support tickets' },
+                { id: 'push-calendar', label: 'Calendar Reminders', description: 'Upcoming appointments, events' },
+                { id: 'push-marketing', label: 'Marketing Updates', description: 'Campaign results, subscriber milestones' }
+              ].map((item) => (
+                <div key={item.id} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{item.label}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{item.description}</div>
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" className="sr-only peer" defaultChecked />
+                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                  </label>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Notification Schedule</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Quiet Hours
+              </label>
+              <div className="flex items-center space-x-3">
+                <input 
+                  type="time" 
+                  className="p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                  defaultValue="22:00"
+                />
+                <span className="text-gray-500">to</span>
+                <input 
+                  type="time" 
+                  className="p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                  defaultValue="08:00"
+                />
+              </div>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                No notifications during these hours (except urgent)
+              </p>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Notification Frequency
+              </label>
+              <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <option value="instant">Instant</option>
+                <option value="digest-hourly">Hourly Digest</option>
+                <option value="digest-daily">Daily Digest</option>
+                <option value="digest-weekly">Weekly Digest</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Weekend Notifications
+              </label>
+              <div className="space-y-2">
+                <div className="flex items-center space-x-2">
+                  <input type="radio" id="weekend-all" name="weekend" className="rounded" />
+                  <label htmlFor="weekend-all" className="text-sm text-gray-700 dark:text-gray-300">
+                    All notifications
+                  </label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="radio" id="weekend-urgent" name="weekend" className="rounded" defaultChecked />
+                  <label htmlFor="weekend-urgent" className="text-sm text-gray-700 dark:text-gray-300">
+                    Urgent only
+                  </label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="radio" id="weekend-none" name="weekend" className="rounded" />
+                  <label htmlFor="weekend-none" className="text-sm text-gray-700 dark:text-gray-300">
+                    No notifications
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Notification Sound
+              </label>
+              <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <option value="default">Default</option>
+                <option value="chime">Chime</option>
+                <option value="bell">Bell</option>
+                <option value="ding">Ding</option>
+                <option value="none">Silent</option>
+              </select>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderPrivacy = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Privacy Settings</h2>
+        <Button variant="outline" className="flex items-center">
+          <Shield className="w-4 h-4 mr-2" />
+          Privacy Report
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Data Collection</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {[
+                { id: 'analytics', label: 'Usage Analytics', description: 'Help improve our service with usage data' },
+                { id: 'performance', label: 'Performance Monitoring', description: 'Monitor app performance and errors' },
+                { id: 'marketing', label: 'Marketing Insights', description: 'Personalized recommendations and offers' },
+                { id: 'location', label: 'Location Services', description: 'Location-based features and services' }
+              ].map((item) => (
+                <div key={item.id} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{item.label}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{item.description}</div>
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" className="sr-only peer" defaultChecked />
+                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                  </label>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Profile Visibility</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {[
+                { id: 'profile-public', label: 'Public Profile', description: 'Make your profile visible to others' },
+                { id: 'activity-status', label: 'Activity Status', description: 'Show when you\'re online or active' },
+                { id: 'purchase-history', label: 'Purchase History', description: 'Allow others to see your purchases' },
+                { id: 'reviews-public', label: 'Public Reviews', description: 'Make your reviews visible to all users' }
+              ].map((item) => (
+                <div key={item.id} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{item.label}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{item.description}</div>
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" className="sr-only peer" />
+                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                  </label>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Data Management</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+              <div>
+                <div className="font-medium text-blue-900 dark:text-blue-100">Download Your Data</div>
+                <div className="text-sm text-blue-700 dark:text-blue-300">Get a copy of all your data in a portable format</div>
+              </div>
+              <Button variant="outline" className="text-blue-600 border-blue-300 hover:bg-blue-50">
+                <Download className="w-4 h-4 mr-2" />
+                Download
+              </Button>
+            </div>
+
+            <div className="flex items-center justify-between p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
+              <div>
+                <div className="font-medium text-yellow-900 dark:text-yellow-100">Data Retention</div>
+                <div className="text-sm text-yellow-700 dark:text-yellow-300">Automatically delete old data after 2 years</div>
+              </div>
+              <Button variant="outline" className="text-yellow-600 border-yellow-300 hover:bg-yellow-50">
+                <Settings className="w-4 h-4 mr-2" />
+                Configure
+              </Button>
+            </div>
+
+            <div className="flex items-center justify-between p-4 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
+              <div>
+                <div className="font-medium text-red-900 dark:text-red-100">Delete Account</div>
+                <div className="text-sm text-red-700 dark:text-red-300">Permanently delete your account and all data</div>
+              </div>
+              <Button variant="outline" className="text-red-600 border-red-300 hover:bg-red-50">
+                <Trash2 className="w-4 h-4 mr-2" />
+                Delete
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
   
   const renderSessionManagement = () => (
     <div className="space-y-6">
