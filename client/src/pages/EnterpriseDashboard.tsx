@@ -5623,153 +5623,206 @@ export default function EnterpriseDashboard() {
   const renderModuleManagement = () => <div className="p-8 text-center text-gray-500">Module management</div>;
   const renderSystemLogs = () => <div className="p-8 text-center text-gray-500">System logs and monitoring</div>;
   const renderPlatformSettings = () => <div className="p-8 text-center text-gray-500">Platform configuration</div>;
-  const renderGeneralSettings = () => {
-    const currentTheme = theme || 'light';
-    const currentLayout = dashboardLayout || 'default';
-    const currentAutoRefresh = autoRefresh || false;
-    const currentRefreshInterval = refreshInterval || 30000;
-    
-    return (
-      <div className="p-8 space-y-8">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">General Settings</h2>
-          
-          {/* View Settings */}
-          <Card className="mb-6">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <LayoutDashboard className="w-5 h-5" />
-                View Settings
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-6">
-                {/* Dashboard Layout */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Dashboard Layout
-                  </label>
-                  <select
-                    value={currentLayout}
-                    onChange={(e) => setDashboardLayout && setDashboardLayout(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  >
-                    <option value="default">Default Layout</option>
-                    <option value="compact">Compact Layout</option>
-                    <option value="expanded">Expanded Layout</option>
-                    <option value="minimal">Minimal Layout</option>
-                  </select>
-                </div>
-
-                {/* Auto-refresh */}
-                <div>
-                  <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Auto-refresh Data
-                    </label>
-                    <button
-                      onClick={() => setAutoRefresh && setAutoRefresh(!currentAutoRefresh)}
-                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                        currentAutoRefresh 
-                          ? "bg-blue-600 hover:bg-blue-700" 
-                          : "bg-gray-300 hover:bg-gray-400"
-                      }`}
-                    >
-                      <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                        currentAutoRefresh ? "translate-x-6" : "translate-x-1"
-                      }`} />
-                    </button>
-                  </div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    Automatically refresh dashboard data
-                  </p>
-                </div>
-
-                {/* Refresh Interval */}
-                {currentAutoRefresh && (
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      Refresh Interval
-                    </label>
-                    <select
-                      value={currentRefreshInterval}
-                      onChange={(e) => setRefreshInterval && setRefreshInterval(Number(e.target.value))}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                      <option value={15000}>15 seconds</option>
-                      <option value={30000}>30 seconds</option>
-                      <option value={60000}>1 minute</option>
-                      <option value={300000}>5 minutes</option>
-                    </select>
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Theme Settings */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Palette className="w-5 h-5" />
-                Theme Settings
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-6">
-                {/* Dark Mode Toggle */}
-                <div>
-                  <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Dark Mode
-                    </label>
-                    <button
-                      onClick={() => setTheme && setTheme(currentTheme === "dark" ? "light" : "dark")}
-                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                        currentTheme === "dark" 
-                          ? "bg-yellow-500 hover:bg-yellow-600" 
-                          : "bg-gray-300 hover:bg-gray-400"
-                      }`}
-                    >
-                      <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                        currentTheme === "dark" ? "translate-x-6" : "translate-x-1"
-                      }`} />
-                    </button>
-                  </div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    Toggle between light and dark theme
-                  </p>
-                </div>
-
-                {/* Color Theme Display */}
-                <div>
-                  <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Color Theme
-                    </label>
-                    <div className="flex items-center gap-2">
-                      <div 
-                        className="w-6 h-6 rounded-lg flex items-center justify-center shadow-sm"
-                        style={{ backgroundColor: 'var(--primary-color)' }}
-                      >
-                        <Palette className="w-3 h-3 text-white" />
-                      </div>
-                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300 capitalize">
-                        Current Theme
-                      </span>
-                    </div>
-                  </div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    Color theme is managed through the top navigation
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+  const renderGeneralSettings = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">General Settings</h2>
+        <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+          <Settings className="w-4 h-4 mr-2" />
+          Save Settings
+        </Button>
       </div>
-    );
-  };
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Display Preferences</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Dashboard Layout
+                </label>
+                <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                  <option value="default">Default Layout</option>
+                  <option value="compact">Compact Layout</option>
+                  <option value="expanded">Expanded Layout</option>
+                  <option value="minimal">Minimal Layout</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Items per Page
+                </label>
+                <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                  <option value="10">10 items</option>
+                  <option value="25">25 items</option>
+                  <option value="50">50 items</option>
+                  <option value="100">100 items</option>
+                </select>
+              </div>
+
+              <div className="flex items-center space-x-2">
+                <input type="checkbox" id="sidebar-collapsed" className="rounded" />
+                <label htmlFor="sidebar-collapsed" className="text-sm text-gray-700 dark:text-gray-300">
+                  Collapse sidebar by default
+                </label>
+              </div>
+
+              <div className="flex items-center space-x-2">
+                <input type="checkbox" id="show-breadcrumbs" className="rounded" defaultChecked />
+                <label htmlFor="show-breadcrumbs" className="text-sm text-gray-700 dark:text-gray-300">
+                  Show breadcrumb navigation
+                </label>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Performance Settings</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Auto-refresh Interval
+                </label>
+                <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                  <option value="15">15 seconds</option>
+                  <option value="30">30 seconds</option>
+                  <option value="60">1 minute</option>
+                  <option value="300">5 minutes</option>
+                  <option value="0">Disabled</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Animation Speed
+                </label>
+                <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                  <option value="fast">Fast</option>
+                  <option value="normal">Normal</option>
+                  <option value="slow">Slow</option>
+                  <option value="disabled">Disabled</option>
+                </select>
+              </div>
+
+              <div className="flex items-center space-x-2">
+                <input type="checkbox" id="lazy-loading" className="rounded" defaultChecked />
+                <label htmlFor="lazy-loading" className="text-sm text-gray-700 dark:text-gray-300">
+                  Enable lazy loading
+                </label>
+              </div>
+
+              <div className="flex items-center space-x-2">
+                <input type="checkbox" id="cache-data" className="rounded" defaultChecked />
+                <label htmlFor="cache-data" className="text-sm text-gray-700 dark:text-gray-300">
+                  Cache data for faster loading
+                </label>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Theme & Appearance</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Theme Mode
+              </label>
+              <div className="space-y-2">
+                <div className="flex items-center space-x-2">
+                  <input type="radio" id="theme-light" name="theme" className="rounded" />
+                  <label htmlFor="theme-light" className="text-sm text-gray-700 dark:text-gray-300">
+                    Light theme
+                  </label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="radio" id="theme-dark" name="theme" className="rounded" />
+                  <label htmlFor="theme-dark" className="text-sm text-gray-700 dark:text-gray-300">
+                    Dark theme
+                  </label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="radio" id="theme-system" name="theme" className="rounded" defaultChecked />
+                  <label htmlFor="theme-system" className="text-sm text-gray-700 dark:text-gray-300">
+                    System preference
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Color Theme
+              </label>
+              <div className="flex items-center space-x-2 mb-2">
+                <div 
+                  className="w-6 h-6 rounded-lg flex items-center justify-center shadow-sm"
+                  style={{ backgroundColor: 'var(--primary-color)' }}
+                >
+                  <Palette className="w-3 h-3 text-white" />
+                </div>
+                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  Current Theme
+                </span>
+              </div>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Color theme can be changed from the top navigation bar
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Accessibility</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="flex items-center space-x-2">
+              <input type="checkbox" id="high-contrast" className="rounded" />
+              <label htmlFor="high-contrast" className="text-sm text-gray-700 dark:text-gray-300">
+                High contrast mode
+              </label>
+            </div>
+
+            <div className="flex items-center space-x-2">
+              <input type="checkbox" id="large-text" className="rounded" />
+              <label htmlFor="large-text" className="text-sm text-gray-700 dark:text-gray-300">
+                Large text size
+              </label>
+            </div>
+
+            <div className="flex items-center space-x-2">
+              <input type="checkbox" id="reduce-motion" className="rounded" />
+              <label htmlFor="reduce-motion" className="text-sm text-gray-700 dark:text-gray-300">
+                Reduce motion and animations
+              </label>
+            </div>
+
+            <div className="flex items-center space-x-2">
+              <input type="checkbox" id="screen-reader" className="rounded" />
+              <label htmlFor="screen-reader" className="text-sm text-gray-700 dark:text-gray-300">
+                Screen reader optimizations
+              </label>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
   const renderLanguage = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
