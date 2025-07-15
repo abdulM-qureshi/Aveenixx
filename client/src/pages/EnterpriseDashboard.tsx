@@ -458,7 +458,7 @@ export default function EnterpriseDashboard() {
     
     // Measure performance after component mounts
     setTimeout(measurePerformance, 100);
-  }, [activeSection, userRole]);
+  }, [userRole]);
 
   // Initialize dashboard data on component mount with caching and error handling
   useEffect(() => {
