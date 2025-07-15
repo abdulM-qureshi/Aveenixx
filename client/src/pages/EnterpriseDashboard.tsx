@@ -414,86 +414,270 @@ export default function EnterpriseDashboard() {
 
   const dashboardData = getDashboardData();
 
-  const renderOverview = () => (
-    <div className="space-y-6">
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {dashboardData.stats.map((stat, index) => (
-          <Card key={index} className="hover:shadow-lg transition-shadow">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{stat.title}</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</p>
+  const renderOverview = () => {
+    const [timeRange, setTimeRange] = useState('7d');
+    const [refreshing, setRefreshing] = useState(false);
+
+    const handleRefresh = () => {
+      setRefreshing(true);
+      setTimeout(() => {
+        setRefreshing(false);
+      }, 1000);
+    };
+
+    return (
+      <div className="space-y-6">
+        {/* Real-time Header */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Dashboard Overview</h2>
+            <div className="flex items-center space-x-2">
+              <div className="h-2 w-2 bg-green-500 rounded-full animate-pulse"></div>
+              <span className="text-sm text-gray-600 dark:text-gray-400">Live</span>
+            </div>
+          </div>
+          <div className="flex items-center space-x-2">
+            <select 
+              value={timeRange} 
+              onChange={(e) => setTimeRange(e.target.value)}
+              className="px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm"
+            >
+              <option value="1h">Last Hour</option>
+              <option value="24h">Last 24 Hours</option>
+              <option value="7d">Last 7 Days</option>
+              <option value="30d">Last 30 Days</option>
+            </select>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={handleRefresh}
+              disabled={refreshing}
+              className="flex items-center"
+            >
+              <RefreshCw className={`w-4 h-4 mr-1 ${refreshing ? 'animate-spin' : ''}`} />
+              Refresh
+            </Button>
+          </div>
+        </div>
+
+        {/* Enhanced Stats Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {dashboardData.stats.map((stat, index) => (
+            <Card key={index} className="relative overflow-hidden hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{stat.title}</p>
+                    <p className="text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</p>
+                    <p className="text-sm text-green-600 flex items-center mt-1">
+                      <ArrowUp className="w-4 h-4 mr-1" />
+                      {stat.change}
+                    </p>
+                  </div>
+                  <div className={`w-12 h-12 rounded-lg bg-${stat.color}-100 dark:bg-${stat.color}-900/20 flex items-center justify-center`}>
+                    <stat.icon className={`w-6 h-6 text-${stat.color}-600`} />
+                  </div>
                 </div>
-                <div className={`w-12 h-12 rounded-lg bg-${stat.color}-100 flex items-center justify-center`}>
-                  <stat.icon className={`w-6 h-6 text-${stat.color}-600`} />
+                <div className={`absolute bottom-0 left-0 right-0 h-1 bg-${stat.color}-200 dark:bg-${stat.color}-900`}>
+                  <div className={`h-full bg-${stat.color}-600 w-${['3/4', '4/5', '2/3', '5/6'][index]} rounded-r`}></div>
                 </div>
-              </div>
-              <div className="mt-4 flex items-center">
-                <ArrowUp className="w-4 h-4 text-green-600 mr-1" />
-                <span className="text-sm text-green-600">{stat.change}</span>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* Quick Actions */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <Zap className="w-5 h-5 mr-2" />
+              Quick Actions
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {userRole === 'superadmin' && (
+                <>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <Users className="w-6 h-6" />
+                    <span className="text-sm">Manage Users</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <Settings className="w-6 h-6" />
+                    <span className="text-sm">System Settings</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <Database className="w-6 h-6" />
+                    <span className="text-sm">Database</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <FileText className="w-6 h-6" />
+                    <span className="text-sm">View Logs</span>
+                  </Button>
+                </>
+              )}
+              {userRole === 'admin' && (
+                <>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <Package className="w-6 h-6" />
+                    <span className="text-sm">Manage Products</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <ShoppingCart className="w-6 h-6" />
+                    <span className="text-sm">View Orders</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <Users className="w-6 h-6" />
+                    <span className="text-sm">User Management</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <BarChart3 className="w-6 h-6" />
+                    <span className="text-sm">Analytics</span>
+                  </Button>
+                </>
+              )}
+              {userRole === 'vendor' && (
+                <>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <Upload className="w-6 h-6" />
+                    <span className="text-sm">Add Product</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <ShoppingCart className="w-6 h-6" />
+                    <span className="text-sm">View Orders</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <BarChart3 className="w-6 h-6" />
+                    <span className="text-sm">Analytics</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <DollarSign className="w-6 h-6" />
+                    <span className="text-sm">Payouts</span>
+                  </Button>
+                </>
+              )}
+              {userRole === 'business' && (
+                <>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <Calendar className="w-6 h-6" />
+                    <span className="text-sm">Schedule</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <Users className="w-6 h-6" />
+                    <span className="text-sm">Manage Clients</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <FileText className="w-6 h-6" />
+                    <span className="text-sm">Create Invoice</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <BarChart3 className="w-6 h-6" />
+                    <span className="text-sm">View Reports</span>
+                  </Button>
+                </>
+              )}
+              {userRole === 'customer' && (
+                <>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <ShoppingCart className="w-6 h-6" />
+                    <span className="text-sm">Track Orders</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <Heart className="w-6 h-6" />
+                    <span className="text-sm">View Wishlist</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <Star className="w-6 h-6" />
+                    <span className="text-sm">Write Review</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
+                    <CreditCard className="w-6 h-6" />
+                    <span className="text-sm">Payment Methods</span>
+                  </Button>
+                </>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Interactive Charts */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center justify-between">
+                <div className="flex items-center">
+                  <LineChart className="w-5 h-5 mr-2" />
+                  Performance Trends
+                </div>
+                <Button variant="outline" size="sm">
+                  <Maximize2 className="w-4 h-4 mr-1" />
+                  Expand
+                </Button>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="h-64 bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg flex items-center justify-center relative overflow-hidden">
+                <LineChart className="w-16 h-16 text-blue-600" />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-pulse"></div>
               </div>
             </CardContent>
           </Card>
-        ))}
-      </div>
 
-      {/* Chart Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center">
-              <BarChart3 className="w-5 h-5 mr-2" />
-              Performance Chart
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-64 bg-gradient-to-r from-blue-100 to-purple-100 rounded-lg flex items-center justify-center">
-              <LineChart className="w-16 h-16 text-blue-600" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center">
-              <PieChart className="w-5 h-5 mr-2" />
-              Distribution
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-64 bg-gradient-to-r from-green-100 to-teal-100 rounded-lg flex items-center justify-center">
-              <PieChart className="w-16 h-16 text-green-600" />
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Recent Activity */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center">
-            <Activity className="w-5 h-5 mr-2" />
-            Recent Activity
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {dashboardData.recentActivity.map((activity, index) => (
-              <div key={index} className="flex items-center space-x-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                <div className={`w-2 h-2 rounded-full ${activity.status === 'success' ? 'bg-green-500' : 'bg-blue-500'}`} />
-                <div className="flex-1">
-                  <p className="text-sm font-medium text-gray-900 dark:text-white">{activity.action}</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">{activity.user} • {activity.time}</p>
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center justify-between">
+                <div className="flex items-center">
+                  <PieChart className="w-5 h-5 mr-2" />
+                  Distribution Overview
                 </div>
+                <Button variant="outline" size="sm">
+                  <Eye className="w-4 h-4 mr-1" />
+                  View Details
+                </Button>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="h-64 bg-gradient-to-r from-green-100 to-teal-100 dark:from-green-900/20 dark:to-teal-900/20 rounded-lg flex items-center justify-center relative overflow-hidden">
+                <PieChart className="w-16 h-16 text-green-600" />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-pulse"></div>
               </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Enhanced Recent Activity */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center justify-between">
+              <div className="flex items-center">
+                <Clock className="w-5 h-5 mr-2" />
+                Recent Activity
+              </div>
+              <Button variant="outline" size="sm">
+                View All
+              </Button>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {dashboardData.recentActivity.map((activity, index) => (
+                <div key={index} className="flex items-center space-x-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                  <div className={`w-3 h-3 rounded-full ${activity.status === 'success' ? 'bg-green-500' : activity.status === 'info' ? 'bg-blue-500' : 'bg-yellow-500'} animate-pulse`} />
+                  <div className="flex-1">
+                    <p className="text-sm font-medium text-gray-900 dark:text-white">{activity.action}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">{activity.user} • {activity.time}</p>
+                  </div>
+                  <Button variant="ghost" size="sm">
+                    <ChevronRight className="w-4 h-4" />
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  };
 
   const renderAnalytics = () => {
     const getAnalyticsContent = () => {
