@@ -397,15 +397,16 @@ Preferred communication style: Simple, everyday language.
 - ✓ **Maintained Functionality**: All role switching capabilities preserved while dramatically improving space efficiency
 - ✓ **Professional UI Enhancement**: Cleaner top navigation bar with better visual hierarchy and reduced clutter
 
-### July 15, 2025 - View Settings Dropdown Implementation & Navigation Consolidation
-- ✓ **View Settings Dropdown**: Combined Default Layout and Auto-refresh controls into single "View Settings" dropdown
-- ✓ **Layout Options Integration**: Dashboard Layout selector (Default, Compact, Expanded, Minimal) moved to dropdown
-- ✓ **Auto-refresh Controls**: Auto-refresh toggle with modern switch design and interval settings in dropdown
-- ✓ **Advanced Auto-refresh Settings**: Refresh interval selector (15s, 30s, 1min, 5min) with conditional display
-- ✓ **Professional Toggle Design**: Replaced button-style auto-refresh with modern toggle switch interface
-- ✓ **Space Optimization**: Reduced top navigation items from 2 separate controls to 1 organized dropdown
-- ✓ **Enhanced User Experience**: Logical grouping of display preferences with clean, organized interface
-- ✓ **Export Data Separation**: Kept Export Data as separate dropdown for easy access to frequently used functionality
+### July 15, 2025 - View Settings Sidebar Integration & Navigation Optimization
+- ✓ **View Settings Sidebar Integration**: Moved Dashboard Layout and Auto-refresh controls to left sidebar Settings section
+- ✓ **Settings Section Enhancement**: Added comprehensive "View Settings" card with proper layout and descriptions
+- ✓ **Dashboard Layout Controls**: Full-width layout selector (Default, Compact, Expanded, Minimal) with help text
+- ✓ **Enhanced Auto-refresh Interface**: Professional toggle switch design with descriptive labels and conditional interval settings
+- ✓ **Advanced Auto-refresh Settings**: Refresh interval selector (15s, 30s, 1min, 5min) with helpful descriptions
+- ✓ **Logical UX Organization**: View settings moved to natural location where users expect configuration options
+- ✓ **Top Navigation Cleanup**: Removed View Settings dropdown from top bar, significantly reducing navigation clutter
+- ✓ **Improved Settings Structure**: Split Settings into "View Settings" and "Account Settings" for better organization
+- ✓ **Professional Settings UI**: Enhanced settings interface with proper spacing, labels, and visual hierarchy
 
 ### July 14, 2025 - Color Picker Standardization & Dashboard Navigation Updates
 - ✓ **Color Picker UI Standardization**: Updated account dashboard color picker to match homepage compact style
