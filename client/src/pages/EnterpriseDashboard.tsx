@@ -6876,6 +6876,7 @@ export default function EnterpriseDashboard() {
                 A
               </div>
               <span className="ml-2 text-lg font-semibold text-gray-900 dark:text-white">AVEENIX</span>
+              <span className="ml-1 text-sm text-gray-500 dark:text-gray-400">Hub</span>
             </div>
           )}
           {sidebarCollapsed && (

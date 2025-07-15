@@ -7,14 +7,14 @@ export default function WorkshopHeader() {
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center text-white">
-                <Wrench className="w-5 h-5" />
+              <div className="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold">
+                A
               </div>
               <span className="text-xl font-bold text-gray-900 dark:text-white">
                 AVEENIX
               </span>
               <span className="text-sm text-gray-500 dark:text-gray-400">
-                Workshop
+                Hub
               </span>
             </div>
           </div>
