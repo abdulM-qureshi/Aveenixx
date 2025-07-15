@@ -3910,16 +3910,7 @@ export default function EnterpriseDashboard() {
                   </Button>
                 </div>
                 
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setLocation('/dashboard-styles')}
-                  style={{ color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
-                  className="hover:bg-opacity-10"
-                >
-                  <Eye className="w-4 h-4 mr-2" />
-                  View Styles
-                </Button>
+
               </div>
               
               <div className="relative header-dropdown">
