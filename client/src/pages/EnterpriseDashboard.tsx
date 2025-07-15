@@ -139,6 +139,66 @@ export default function EnterpriseDashboard() {
   });
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
 
+  // Layout classes based on selected layout
+  const getLayoutClasses = () => {
+    switch (dashboardLayout) {
+      case 'compact':
+        return {
+          container: 'space-y-3',
+          card: 'p-3',
+          header: 'pb-2',
+          content: 'space-y-2',
+          text: 'text-sm',
+          grid: 'grid-cols-2 md:grid-cols-4 gap-3',
+          chart: 'h-48',
+          stats: 'p-2',
+          statsText: 'text-xs',
+          statsValue: 'text-lg'
+        };
+      case 'expanded':
+        return {
+          container: 'space-y-8',
+          card: 'p-8',
+          header: 'pb-6',
+          content: 'space-y-6',
+          text: 'text-base',
+          grid: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8',
+          chart: 'h-96',
+          stats: 'p-6',
+          statsText: 'text-base',
+          statsValue: 'text-3xl'
+        };
+      case 'minimal':
+        return {
+          container: 'space-y-2',
+          card: 'p-2',
+          header: 'pb-1',
+          content: 'space-y-1',
+          text: 'text-xs',
+          grid: 'grid-cols-4 md:grid-cols-6 gap-2',
+          chart: 'h-32',
+          stats: 'p-1',
+          statsText: 'text-xs',
+          statsValue: 'text-sm'
+        };
+      default:
+        return {
+          container: 'space-y-6',
+          card: 'p-6',
+          header: 'pb-4',
+          content: 'space-y-4',
+          text: 'text-sm',
+          grid: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6',
+          chart: 'h-64',
+          stats: 'p-4',
+          statsText: 'text-sm',
+          statsValue: 'text-2xl'
+        };
+    }
+  };
+
+  const layoutClasses = getLayoutClasses();
+
   // Color theme options
   const popularColors = [
     { name: 'Yellow', value: 'yellow', color: 'bg-yellow-500' },
@@ -1094,7 +1154,7 @@ export default function EnterpriseDashboard() {
     };
 
     return (
-      <div className="space-y-6">
+      <div className={layoutClasses.container}>
         {/* Real-time Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
@@ -1144,40 +1204,46 @@ export default function EnterpriseDashboard() {
         </div>
 
         {/* Enhanced Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className={layoutClasses.grid}>
           {dashboardData.stats.map((stat, index) => (
             <Card key={index} className="relative overflow-hidden hover:shadow-lg transition-shadow">
-              <CardContent className="p-6">
+              <CardContent className={layoutClasses.stats}>
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-3">
-                    <input
-                      type="checkbox"
-                      checked={selectedItems.includes(stat.title)}
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          setSelectedItems([...selectedItems, stat.title]);
-                        } else {
-                          setSelectedItems(selectedItems.filter(item => item !== stat.title));
-                        }
-                      }}
-                      className="w-4 h-4 text-yellow-500 rounded border-gray-300 focus:ring-yellow-500"
-                    />
+                  <div className={`flex items-center ${dashboardLayout === 'minimal' ? 'space-x-1' : 'space-x-3'}`}>
+                    {dashboardLayout !== 'minimal' && (
+                      <input
+                        type="checkbox"
+                        checked={selectedItems.includes(stat.title)}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedItems([...selectedItems, stat.title]);
+                          } else {
+                            setSelectedItems(selectedItems.filter(item => item !== stat.title));
+                          }
+                        }}
+                        className="w-4 h-4 text-yellow-500 rounded border-gray-300 focus:ring-yellow-500"
+                      />
+                    )}
                     <div>
-                      <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{stat.title}</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</p>
-                      <p className="text-sm text-green-600 flex items-center mt-1">
-                        <ArrowUp className="w-4 h-4 mr-1" />
-                        {stat.change}
-                      </p>
+                      <p className={`${layoutClasses.statsText} font-medium text-gray-600 dark:text-gray-400`}>{stat.title}</p>
+                      <p className={`${layoutClasses.statsValue} font-bold text-gray-900 dark:text-white`}>{stat.value}</p>
+                      {dashboardLayout !== 'minimal' && (
+                        <p className={`${layoutClasses.statsText} text-green-600 flex items-center mt-1`}>
+                          <ArrowUp className={`${dashboardLayout === 'minimal' ? 'w-3 h-3' : 'w-4 h-4'} mr-1`} />
+                          {stat.change}
+                        </p>
+                      )}
                     </div>
                   </div>
-                  <div className={`w-12 h-12 rounded-lg bg-${stat.color}-100 dark:bg-${stat.color}-900/20 flex items-center justify-center`}>
-                    <stat.icon className={`w-6 h-6 text-${stat.color}-600`} />
+                  <div className={`${dashboardLayout === 'minimal' ? 'w-8 h-8' : dashboardLayout === 'expanded' ? 'w-16 h-16' : 'w-12 h-12'} rounded-lg bg-${stat.color}-100 dark:bg-${stat.color}-900/20 flex items-center justify-center`}>
+                    <stat.icon className={`${dashboardLayout === 'minimal' ? 'w-4 h-4' : dashboardLayout === 'expanded' ? 'w-8 h-8' : 'w-6 h-6'} text-${stat.color}-600`} />
                   </div>
                 </div>
-                <div className={`absolute bottom-0 left-0 right-0 h-1 bg-${stat.color}-200 dark:bg-${stat.color}-900`}>
-                  <div className={`h-full bg-${stat.color}-600 w-${['3/4', '4/5', '2/3', '5/6'][index]} rounded-r`}></div>
-                </div>
+                {dashboardLayout !== 'minimal' && (
+                  <div className={`absolute bottom-0 left-0 right-0 h-1 bg-${stat.color}-200 dark:bg-${stat.color}-900`}>
+                    <div className={`h-full bg-${stat.color}-600 w-${['3/4', '4/5', '2/3', '5/6'][index]} rounded-r`}></div>
+                  </div>
+                )}
               </CardContent>
             </Card>
           ))}
@@ -1185,14 +1251,14 @@ export default function EnterpriseDashboard() {
 
         {/* Quick Actions */}
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center">
-              <Zap className="w-5 h-5 mr-2" />
+          <CardHeader className={layoutClasses.header}>
+            <CardTitle className={`flex items-center ${layoutClasses.text}`}>
+              <Zap className={`${dashboardLayout === 'minimal' ? 'w-4 h-4' : 'w-5 h-5'} mr-2`} />
               Quick Actions
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <CardContent className={layoutClasses.content}>
+            <div className={`grid grid-cols-2 md:grid-cols-4 ${layoutClasses.container.includes('space-y-8') ? 'gap-8' : layoutClasses.container.includes('space-y-3') ? 'gap-3' : layoutClasses.container.includes('space-y-2') ? 'gap-2' : 'gap-4'}`}>
               {userRole === 'superadmin' && (
                 <>
                   <Button variant="outline" className="h-20 flex flex-col items-center justify-center space-y-2">
@@ -1298,30 +1364,32 @@ export default function EnterpriseDashboard() {
         </Card>
 
         {/* Interactive Charts */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className={`grid grid-cols-1 lg:grid-cols-2 ${layoutClasses.container.includes('space-y-8') ? 'gap-8' : layoutClasses.container.includes('space-y-3') ? 'gap-3' : layoutClasses.container.includes('space-y-2') ? 'gap-2' : 'gap-6'}`}>
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center justify-between">
+            <CardHeader className={layoutClasses.header}>
+              <CardTitle className={`flex items-center justify-between ${layoutClasses.text}`}>
                 <div className="flex items-center">
-                  <LineChart className="w-5 h-5 mr-2" />
+                  <LineChart className={`${dashboardLayout === 'minimal' ? 'w-4 h-4' : 'w-5 h-5'} mr-2`} />
                   Performance Trends
                 </div>
-                <div className="flex items-center space-x-2">
-                  <select className="px-2 py-1 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded text-sm">
-                    <option>Revenue</option>
-                    <option>Orders</option>
-                    <option>Users</option>
-                    <option>Traffic</option>
-                  </select>
-                  <Button variant="outline" size="sm">
-                    <Maximize2 className="w-4 h-4 mr-1" />
-                    Expand
-                  </Button>
-                </div>
+                {dashboardLayout !== 'minimal' && (
+                  <div className="flex items-center space-x-2">
+                    <select className={`px-2 py-1 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded ${layoutClasses.text}`}>
+                      <option>Revenue</option>
+                      <option>Orders</option>
+                      <option>Users</option>
+                      <option>Traffic</option>
+                    </select>
+                    <Button variant="outline" size="sm">
+                      <Maximize2 className="w-4 h-4 mr-1" />
+                      Expand
+                    </Button>
+                  </div>
+                )}
               </CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="h-64 bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-4 relative overflow-hidden">
+            <CardContent className={layoutClasses.content}>
+              <div className={`${layoutClasses.chart} bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-4 relative overflow-hidden`}>
                 {/* Simulated Line Chart */}
                 <div className="absolute inset-4">
                   <div className="h-full w-full relative">
