@@ -3926,146 +3926,153 @@ export default function EnterpriseDashboard() {
   const renderModuleManagement = () => <div className="p-8 text-center text-gray-500">Module management</div>;
   const renderSystemLogs = () => <div className="p-8 text-center text-gray-500">System logs and monitoring</div>;
   const renderPlatformSettings = () => <div className="p-8 text-center text-gray-500">Platform configuration</div>;
-  const renderGeneralSettings = () => (
-    <div className="p-8 space-y-8">
-      <div>
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">General Settings</h2>
-        
-        {/* View Settings */}
-        <Card className="mb-6">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <LayoutDashboard className="w-5 h-5" />
-              View Settings
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-6">
-              {/* Dashboard Layout */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Dashboard Layout
-                </label>
-                <select
-                  value={dashboardLayout}
-                  onChange={(e) => setDashboardLayout(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                >
-                  <option value="default">Default Layout</option>
-                  <option value="compact">Compact Layout</option>
-                  <option value="expanded">Expanded Layout</option>
-                  <option value="minimal">Minimal Layout</option>
-                </select>
-              </div>
-
-              {/* Auto-refresh */}
-              <div>
-                <div className="flex items-center justify-between">
-                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Auto-refresh Data
-                  </label>
-                  <button
-                    onClick={() => setAutoRefresh(!autoRefresh)}
-                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                      autoRefresh 
-                        ? "bg-blue-600 hover:bg-blue-700" 
-                        : "bg-gray-300 hover:bg-gray-400"
-                    }`}
-                  >
-                    <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                      autoRefresh ? "translate-x-6" : "translate-x-1"
-                    }`} />
-                  </button>
-                </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Automatically refresh dashboard data
-                </p>
-              </div>
-
-              {/* Refresh Interval */}
-              {autoRefresh && (
+  const renderGeneralSettings = () => {
+    const currentTheme = theme || 'light';
+    const currentLayout = dashboardLayout || 'default';
+    const currentAutoRefresh = autoRefresh || false;
+    const currentRefreshInterval = refreshInterval || 30000;
+    
+    return (
+      <div className="p-8 space-y-8">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">General Settings</h2>
+          
+          {/* View Settings */}
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <LayoutDashboard className="w-5 h-5" />
+                View Settings
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-6">
+                {/* Dashboard Layout */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Refresh Interval
+                    Dashboard Layout
                   </label>
                   <select
-                    value={refreshInterval}
-                    onChange={(e) => setRefreshInterval(Number(e.target.value))}
+                    value={currentLayout}
+                    onChange={(e) => setDashboardLayout && setDashboardLayout(e.target.value)}
                     className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
-                    <option value={15000}>15 seconds</option>
-                    <option value={30000}>30 seconds</option>
-                    <option value={60000}>1 minute</option>
-                    <option value={300000}>5 minutes</option>
+                    <option value="default">Default Layout</option>
+                    <option value="compact">Compact Layout</option>
+                    <option value="expanded">Expanded Layout</option>
+                    <option value="minimal">Minimal Layout</option>
                   </select>
                 </div>
-              )}
-            </div>
-          </CardContent>
-        </Card>
 
-        {/* Theme Settings */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Palette className="w-5 h-5" />
-              Theme Settings
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-6">
-              {/* Dark Mode Toggle */}
-              <div>
-                <div className="flex items-center justify-between">
-                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Dark Mode
-                  </label>
-                  <button
-                    onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                      theme === "dark" 
-                        ? "bg-yellow-500 hover:bg-yellow-600" 
-                        : "bg-gray-300 hover:bg-gray-400"
-                    }`}
-                  >
-                    <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                      theme === "dark" ? "translate-x-6" : "translate-x-1"
-                    }`} />
-                  </button>
-                </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Toggle between light and dark theme
-                </p>
-              </div>
-
-              {/* Color Theme Display */}
-              <div>
-                <div className="flex items-center justify-between">
-                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Color Theme
-                  </label>
-                  <div className="flex items-center gap-2">
-                    <div 
-                      className="w-6 h-6 rounded-lg flex items-center justify-center shadow-sm"
-                      style={{ backgroundColor: 'var(--primary-color)' }}
+                {/* Auto-refresh */}
+                <div>
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Auto-refresh Data
+                    </label>
+                    <button
+                      onClick={() => setAutoRefresh && setAutoRefresh(!currentAutoRefresh)}
+                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                        currentAutoRefresh 
+                          ? "bg-blue-600 hover:bg-blue-700" 
+                          : "bg-gray-300 hover:bg-gray-400"
+                      }`}
                     >
-                      <Palette className="w-3 h-3 text-white" />
-                    </div>
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300 capitalize">
-                      Current Theme
-                    </span>
+                      <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                        currentAutoRefresh ? "translate-x-6" : "translate-x-1"
+                      }`} />
+                    </button>
                   </div>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    Automatically refresh dashboard data
+                  </p>
                 </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Color theme is managed through the top navigation
-                </p>
+
+                {/* Refresh Interval */}
+                {currentAutoRefresh && (
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      Refresh Interval
+                    </label>
+                    <select
+                      value={currentRefreshInterval}
+                      onChange={(e) => setRefreshInterval && setRefreshInterval(Number(e.target.value))}
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                      <option value={15000}>15 seconds</option>
+                      <option value={30000}>30 seconds</option>
+                      <option value={60000}>1 minute</option>
+                      <option value={300000}>5 minutes</option>
+                    </select>
+                  </div>
+                )}
               </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+
+          {/* Theme Settings */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Palette className="w-5 h-5" />
+                Theme Settings
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-6">
+                {/* Dark Mode Toggle */}
+                <div>
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Dark Mode
+                    </label>
+                    <button
+                      onClick={() => setTheme && setTheme(currentTheme === "dark" ? "light" : "dark")}
+                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                        currentTheme === "dark" 
+                          ? "bg-yellow-500 hover:bg-yellow-600" 
+                          : "bg-gray-300 hover:bg-gray-400"
+                      }`}
+                    >
+                      <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                        currentTheme === "dark" ? "translate-x-6" : "translate-x-1"
+                      }`} />
+                    </button>
+                  </div>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    Toggle between light and dark theme
+                  </p>
+                </div>
+
+                {/* Color Theme Display */}
+                <div>
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Color Theme
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <div 
+                        className="w-6 h-6 rounded-lg flex items-center justify-center shadow-sm"
+                        style={{ backgroundColor: 'var(--primary-color)' }}
+                      >
+                        <Palette className="w-3 h-3 text-white" />
+                      </div>
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300 capitalize">
+                        Current Theme
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    Color theme is managed through the top navigation
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
   const renderLanguage = () => <div className="p-8 text-center text-gray-500">Language and region settings</div>;
   const renderNotificationSettings = () => <div className="p-8 text-center text-gray-500">Notification preferences</div>;
   const renderPrivacy = () => <div className="p-8 text-center text-gray-500">Privacy settings</div>;
