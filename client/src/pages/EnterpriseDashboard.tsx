@@ -5745,34 +5745,35 @@ export default function EnterpriseDashboard() {
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
                 Theme Mode
               </label>
-              <div className="space-y-3">
+              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
                 <div className="flex items-center space-x-2">
-                  <input 
-                    type="radio" 
-                    id="theme-light" 
-                    name="theme" 
-                    className="rounded" 
-                    checked={theme === 'light'}
-                    onChange={() => setTheme('light')}
-                  />
-                  <label htmlFor="theme-light" className="text-sm text-gray-700 dark:text-gray-300">
-                    Light theme
-                  </label>
+                  {theme === 'dark' ? (
+                    <Moon className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                  ) : (
+                    <Sun className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                  )}
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}
+                  </span>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <input 
-                    type="radio" 
-                    id="theme-dark" 
-                    name="theme" 
-                    className="rounded" 
-                    checked={theme === 'dark'}
-                    onChange={() => setTheme('dark')}
+                <button
+                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
+                    theme === 'dark' 
+                      ? 'bg-blue-600' 
+                      : 'bg-gray-200 dark:bg-gray-700'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                      theme === 'dark' ? 'translate-x-6' : 'translate-x-1'
+                    }`}
                   />
-                  <label htmlFor="theme-dark" className="text-sm text-gray-700 dark:text-gray-300">
-                    Dark theme
-                  </label>
-                </div>
+                </button>
               </div>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                Toggle between light and dark theme
+              </p>
             </div>
 
             <div>
