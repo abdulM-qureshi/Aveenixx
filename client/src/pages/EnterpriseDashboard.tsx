@@ -4881,13 +4881,6 @@ export default function EnterpriseDashboard() {
               {/* Left side - Legal Links */}
               <div className="flex flex-wrap items-center gap-4 text-sm">
                 <button 
-                  onClick={() => setLocation('/')}
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium"
-                >
-                  ← Back to Store
-                </button>
-                <div className="h-4 w-px bg-gray-300 dark:bg-gray-600"></div>
-                <button 
                   onClick={() => setLocation('/terms-of-service')}
                   className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
                 >
