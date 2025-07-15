@@ -130,24 +130,6 @@ export default function EnterpriseDashboard() {
   // Theme state
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
   
-  // Settings state
-  const [isSaving, setIsSaving] = useState(false);
-  
-  const handleSaveSettings = async () => {
-    setIsSaving(true);
-    try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // Show success message
-      alert('Settings saved successfully!');
-    } catch (error) {
-      alert('Failed to save settings. Please try again.');
-    } finally {
-      setIsSaving(false);
-    }
-  };
-  
   const [dashboardData, setDashboardData] = useState<any>({
     stats: [],
     recentActivity: []
@@ -5650,14 +5632,9 @@ export default function EnterpriseDashboard() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold text-gray-900 dark:text-white">General Settings</h2>
-        <Button 
-          onClick={handleSaveSettings}
-          disabled={isSaving}
-          className="flex items-center" 
-          style={{ backgroundColor: 'var(--primary-color)' }}
-        >
+        <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
           <Settings className="w-4 h-4 mr-2" />
-          {isSaving ? 'Saving...' : 'Save Settings'}
+          Save Settings
         </Button>
       </div>
 
@@ -5863,7 +5840,6 @@ export default function EnterpriseDashboard() {
       </Card>
     </div>
   );
-};
   const renderLanguage = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -6574,6 +6550,193 @@ export default function EnterpriseDashboard() {
       </Card>
     </div>
   );
+
+  // Error state component
+  const ErrorState = ({ error, onRetry }: { error: string; onRetry: () => void }) => (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+      <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 text-center">
+        <div className="text-red-500 mb-4">
+          <AlertCircle className="w-12 h-12 mx-auto" />
+        </div>
+        <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+          Something went wrong
+        </h2>
+        <p className="text-gray-600 dark:text-gray-400 mb-4">
+          {error}
+        </p>
+        <Button onClick={onRetry} className="w-full">
+          Try Again
+        </Button>
+      </div>
+    </div>
+  );
+
+  // Loading state component
+  const LoadingState = () => (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+        <p className="text-gray-600 dark:text-gray-400">Loading dashboard...</p>
+      </div>
+    </div>
+  );
+
+  // Show error state if there's an error
+  if (dataError) {
+    return <ErrorState error={dataError} onRetry={() => window.location.reload()} />;
+  }
+
+  // Show loading state if data is loading
+  if (isDataLoading) {
+    return <LoadingState />;
+  }
+
+  return (
+    <div className="flex h-screen bg-gray-100 dark:bg-gray-900">
+      {/* Sidebar */}
+      <div className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-white dark:bg-gray-800 shadow-lg transition-all duration-300 flex flex-col`}>
+        {/* Sidebar Header */}
+        <div className="h-16 px-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+          {!sidebarCollapsed && (
+            <div className="flex items-center">
+              <div className="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold">
+                A
+              </div>
+              <span className="ml-2 text-lg font-semibold text-gray-900 dark:text-white">AVEENIX</span>
+            </div>
+          )}
+          {sidebarCollapsed && (
+            <div className="flex items-center justify-center w-full">
+              <div className="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold">
+                A
+              </div>
+            </div>
+          )}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+            className="p-2 flex-shrink-0"
+          >
+            {sidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+          </Button>
+        </div>
+
+        {/* Current Role Display */}
+        {!sidebarCollapsed && (
+          <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+            <div className="flex items-center space-x-2">
+              <div className={`w-3 h-3 rounded-full ${
+                userRole === 'superadmin' ? 'bg-red-500' :
+                userRole === 'admin' ? 'bg-blue-500' :
+                userRole === 'vendor' ? 'bg-green-500' :
+                userRole === 'customer' ? 'bg-purple-500' :
+                'bg-orange-500'
+              }`} />
+              <span className="text-sm font-medium text-gray-900 dark:text-white capitalize">
+                {userRole} Account
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* Navigation */}
+        <nav className="flex-1 p-4 overflow-y-auto">
+          <div className="space-y-1">
+            {navigationSections.map((section) => (
+              <div key={section.id} className="space-y-1">
+                {/* Section Header */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => toggleSection(section.id)}
+                  className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-between'} text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700`}
+                >
+                  <div className="flex items-center">
+                    <section.icon className="w-4 h-4 mr-2" />
+                    {!sidebarCollapsed && (
+                      <span className="text-sm font-medium">{section.label}</span>
+                    )}
+                  </div>
+                  {!sidebarCollapsed && (
+                    <ChevronDown className={`w-3 h-3 transition-transform ${
+                      expandedSections.includes(section.id) ? 'transform rotate-180' : ''
+                    }`} />
+                  )}
+                </Button>
+
+                {/* Section Items */}
+                {(sidebarCollapsed || expandedSections.includes(section.id)) && (
+                  <div className={`space-y-1 ${!sidebarCollapsed ? 'ml-4' : ''}`}>
+                    {section.items.map((item) => (
+                      <Button
+                        key={item.key}
+                        variant={activeTab === item.key ? "default" : "ghost"}
+                        size="sm"
+                        onClick={() => {
+                          // Handle vendor-specific navigation
+                          if (item.key === 'products' && userRole === 'vendor') {
+                            setLocation('/vendor/products');
+                          } else if (item.key === 'upload-product') {
+                            setLocation('/vendor/upload');
+                          } else if (item.key === 'product-gallery') {
+                            setLocation('/vendor/products/listing');
+                          } else if (item.key === 'vendor-orders') {
+                            setLocation('/vendor/orders');
+                          } else if (item.key === 'vendor-analytics') {
+                            setLocation('/vendor/analytics');
+                          } else if (item.key === 'customers' && userRole === 'vendor') {
+                            setLocation('/vendor/customers');
+                          } else if (item.key === 'payouts') {
+                            setLocation('/vendor/payouts');
+                          } else if (item.key === 'reports') {
+                            setLocation('/vendor/reports');
+                          } else {
+                            setActiveTab(item.key);
+                          }
+                        }}
+                        className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
+                        style={activeTab === item.key ? { 
+                          backgroundColor: 'var(--primary-color)', 
+                          borderColor: 'var(--primary-color)',
+                          color: 'white'
+                        } : {}}
+                      >
+                        <item.icon className="w-3 h-3 mr-2" />
+                        {!sidebarCollapsed && item.label}
+                      </Button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </nav>
+
+        {/* Sidebar Footer */}
+        <div className="px-4 py-2 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50">
+          <div className="flex items-center space-x-3">
+            <div className="w-8 h-8 bg-gray-300 rounded-full flex-shrink-0" />
+            {!sidebarCollapsed && (
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-gray-900 dark:text-white truncate">Michael Prasad</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">aveenixz@gmail.com</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {/* Top Header */}
+        <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+          <div className="flex items-center justify-between h-16 px-6">
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-2 text-sm">
+                <Home className="w-4 h-4 text-gray-500" />
+                <ChevronRight className="w-4 h-4 text-gray-500" />
+                <span className="text-gray-900 dark:text-white capitalize">{activeTab}</span>
               </div>
             </div>
             
