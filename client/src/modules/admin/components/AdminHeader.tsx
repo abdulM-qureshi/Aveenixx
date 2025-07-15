@@ -14,7 +14,7 @@ export default function AdminHeader() {
                 <span className="text-xl font-bold text-gray-900 dark:text-white leading-tight">
                   AVEENIX
                 </span>
-                <span className="text-sm text-gray-500 dark:text-gray-400 leading-tight ml-6">
+                <span className="text-sm text-gray-500 dark:text-gray-400 leading-tight ml-12">
                   Hub
                 </span>
               </div>
