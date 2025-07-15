@@ -344,6 +344,52 @@ body {
     left: 0 !important;
   }
 
+  /* Touch-friendly interface elements */
+  @media (hover: none) and (pointer: coarse) {
+    /* Larger touch targets for mobile */
+    .touch-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    
+    /* Increased button padding for better touch interaction */
+    .btn-touch {
+      padding: 12px 20px;
+      font-size: 16px;
+    }
+    
+    /* Larger checkbox and radio buttons */
+    input[type="checkbox"], input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      margin: 4px;
+    }
+    
+    /* Better spacing for form elements */
+    .form-touch {
+      margin-bottom: 16px;
+    }
+    
+    /* Improved dropdown touch interaction */
+    select {
+      padding: 12px 16px;
+      font-size: 16px;
+      min-height: 44px;
+    }
+    
+    /* Enhanced card touch interaction */
+    .card-touch {
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    
+    /* Larger icon buttons */
+    .icon-btn-touch {
+      padding: 16px;
+      border-radius: 8px;
+    }
+  }
+
   /* Custom 1500px max-width constraint */
   .max-w-1500 {
     max-width: 1500px;

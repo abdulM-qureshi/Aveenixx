@@ -55,6 +55,7 @@ import {
   RefreshCw,
   Download,
   Upload,
+  Archive,
   ArrowLeft,
   MessageCircle,
   Plus,
@@ -98,9 +99,26 @@ export default function EnterpriseDashboard() {
   const [refreshInterval, setRefreshInterval] = useState(30000);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [showExportMenu, setShowExportMenu] = useState(false);
+  const [selectedItems, setSelectedItems] = useState<string[]>([]);
+  const [showBulkActions, setShowBulkActions] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<any[]>([]);
+  const [showSearchResults, setShowSearchResults] = useState(false);
   const [dashboardData, setDashboardData] = useState<any>({
     stats: [],
     recentActivity: []
+  });
+  const [dataCache, setDataCache] = useState<Map<string, any>>(new Map());
+  const [dataError, setDataError] = useState<string | null>(null);
+  const [isDataLoading, setIsDataLoading] = useState(false);
+  const [performanceMetrics, setPerformanceMetrics] = useState<{
+    loadTime: number;
+    renderTime: number;
+    memoryUsage: number;
+  }>({
+    loadTime: 0,
+    renderTime: 0,
+    memoryUsage: 0
   });
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
 
@@ -226,6 +244,9 @@ export default function EnterpriseDashboard() {
       }
       if (showExportMenu && !(event.target as Element).closest('.export-dropdown')) {
         setShowExportMenu(false);
+      }
+      if (showBulkActions && !(event.target as Element).closest('.bulk-actions')) {
+        setShowBulkActions(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -417,6 +438,114 @@ export default function EnterpriseDashboard() {
     }
   };
 
+  // Performance monitoring
+  useEffect(() => {
+    const startTime = performance.now();
+    
+    const measurePerformance = () => {
+      const endTime = performance.now();
+      const loadTime = endTime - startTime;
+      
+      const memoryInfo = (performance as any).memory;
+      const memoryUsage = memoryInfo ? memoryInfo.usedJSHeapSize / 1024 / 1024 : 0;
+      
+      setPerformanceMetrics({
+        loadTime: Math.round(loadTime),
+        renderTime: Math.round(performance.now() - startTime),
+        memoryUsage: Math.round(memoryUsage)
+      });
+    };
+    
+    // Measure performance after component mounts
+    setTimeout(measurePerformance, 100);
+  }, [activeSection, userRole]);
+
+  // Initialize dashboard data on component mount with caching and error handling
+  useEffect(() => {
+    const cacheKey = `dashboard_${userRole}`;
+    const cachedData = dataCache.get(cacheKey);
+    
+    // Check if we have cached data that's less than 5 minutes old
+    if (cachedData && Date.now() - cachedData.timestamp < 5 * 60 * 1000) {
+      setDashboardData(cachedData.data);
+      setDataError(null);
+    } else {
+      // Fetch fresh data with error handling
+      try {
+        setIsDataLoading(true);
+        setDataError(null);
+        
+        const freshData = getDashboardData();
+        setDashboardData(freshData);
+        
+        // Update cache
+        const newCache = new Map(dataCache);
+        newCache.set(cacheKey, {
+          data: freshData,
+          timestamp: Date.now()
+        });
+        setDataCache(newCache);
+      } catch (error) {
+        setDataError('Failed to load dashboard data. Please try again.');
+        console.error('Dashboard data error:', error);
+      } finally {
+        setIsDataLoading(false);
+      }
+    }
+  }, [userRole]);
+
+  // Search functionality
+  const handleSearch = (query: string) => {
+    setSearchQuery(query);
+    if (query.trim() === '') {
+      setSearchResults([]);
+      setShowSearchResults(false);
+      return;
+    }
+
+    // Search through dashboard data, menu items, and other content
+    const results = [];
+    
+    // Search menu items
+    menuItems.forEach(item => {
+      if (item.name.toLowerCase().includes(query.toLowerCase())) {
+        results.push({
+          type: 'menu',
+          title: item.name,
+          description: `Navigate to ${item.name}`,
+          action: () => setActiveSection(item.name)
+        });
+      }
+    });
+
+    // Search dashboard stats
+    dashboardData.stats.forEach(stat => {
+      if (stat.title.toLowerCase().includes(query.toLowerCase())) {
+        results.push({
+          type: 'stat',
+          title: stat.title,
+          description: `${stat.value} (${stat.change})`,
+          action: () => setActiveSection('Dashboard')
+        });
+      }
+    });
+
+    // Search recent activity
+    dashboardData.recentActivity.forEach(activity => {
+      if (activity.action.toLowerCase().includes(query.toLowerCase())) {
+        results.push({
+          type: 'activity',
+          title: activity.action,
+          description: `${activity.time} by ${activity.user}`,
+          action: () => setActiveSection('Dashboard')
+        });
+      }
+    });
+
+    setSearchResults(results);
+    setShowSearchResults(true);
+  };
+
   // Role-based dashboard data
   const getDashboardData = () => {
     switch (userRole) {
@@ -532,6 +661,21 @@ export default function EnterpriseDashboard() {
             </select>
             <Button 
               variant="outline" 
+              size="sm"
+              onClick={() => {
+                if (selectedItems.length === dashboardData.stats.length) {
+                  setSelectedItems([]);
+                } else {
+                  setSelectedItems(dashboardData.stats.map(stat => stat.title));
+                }
+              }}
+              className="flex items-center"
+            >
+              <CheckCircle className="w-4 h-4 mr-1" />
+              {selectedItems.length === dashboardData.stats.length ? 'Deselect All' : 'Select All'}
+            </Button>
+            <Button 
+              variant="outline" 
               size="sm" 
               onClick={handleRefresh}
               disabled={refreshing}
@@ -549,13 +693,27 @@ export default function EnterpriseDashboard() {
             <Card key={index} className="relative overflow-hidden hover:shadow-lg transition-shadow">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{stat.title}</p>
-                    <p className="text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</p>
-                    <p className="text-sm text-green-600 flex items-center mt-1">
-                      <ArrowUp className="w-4 h-4 mr-1" />
-                      {stat.change}
-                    </p>
+                  <div className="flex items-center space-x-3">
+                    <input
+                      type="checkbox"
+                      checked={selectedItems.includes(stat.title)}
+                      onChange={(e) => {
+                        if (e.target.checked) {
+                          setSelectedItems([...selectedItems, stat.title]);
+                        } else {
+                          setSelectedItems(selectedItems.filter(item => item !== stat.title));
+                        }
+                      }}
+                      className="w-4 h-4 text-yellow-500 rounded border-gray-300 focus:ring-yellow-500"
+                    />
+                    <div>
+                      <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{stat.title}</p>
+                      <p className="text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</p>
+                      <p className="text-sm text-green-600 flex items-center mt-1">
+                        <ArrowUp className="w-4 h-4 mr-1" />
+                        {stat.change}
+                      </p>
+                    </div>
                   </div>
                   <div className={`w-12 h-12 rounded-lg bg-${stat.color}-100 dark:bg-${stat.color}-900/20 flex items-center justify-center`}>
                     <stat.icon className={`w-6 h-6 text-${stat.color}-600`} />
@@ -3605,6 +3763,46 @@ export default function EnterpriseDashboard() {
     </div>
   );
 
+  // Error state component
+  const ErrorState = ({ error, onRetry }: { error: string; onRetry: () => void }) => (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+      <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 text-center">
+        <div className="text-red-500 mb-4">
+          <AlertCircle className="w-12 h-12 mx-auto" />
+        </div>
+        <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+          Something went wrong
+        </h2>
+        <p className="text-gray-600 dark:text-gray-400 mb-4">
+          {error}
+        </p>
+        <Button onClick={onRetry} className="w-full">
+          Try Again
+        </Button>
+      </div>
+    </div>
+  );
+
+  // Loading state component
+  const LoadingState = () => (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+        <p className="text-gray-600 dark:text-gray-400">Loading dashboard...</p>
+      </div>
+    </div>
+  );
+
+  // Show error state if there's an error
+  if (dataError) {
+    return <ErrorState error={dataError} onRetry={() => window.location.reload()} />;
+  }
+
+  // Show loading state if data is loading
+  if (isDataLoading) {
+    return <LoadingState />;
+  }
+
   return (
     <div className="flex h-screen bg-gray-100 dark:bg-gray-900">
       {/* Sidebar */}
@@ -3971,6 +4169,70 @@ export default function EnterpriseDashboard() {
                   )}
                 </div>
                 
+                {/* Bulk Actions */}
+                {selectedItems.length > 0 && (
+                  <div className="relative bulk-actions">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      onClick={() => setShowBulkActions(!showBulkActions)}
+                      className="flex items-center"
+                      style={{ color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+                    >
+                      <Grid3X3 className="w-4 h-4 mr-1" />
+                      Bulk Actions ({selectedItems.length})
+                      <ChevronDown className="w-3 h-3 ml-1" />
+                    </Button>
+                    
+                    {showBulkActions && (
+                      <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-10">
+                        <div className="py-2">
+                          <button
+                            onClick={() => {
+                              console.log('Bulk export selected items:', selectedItems);
+                              setShowBulkActions(false);
+                            }}
+                            className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                          >
+                            <Upload className="w-4 h-4 inline mr-2" />
+                            Export Selected
+                          </button>
+                          <button
+                            onClick={() => {
+                              console.log('Bulk delete selected items:', selectedItems);
+                              setSelectedItems([]);
+                              setShowBulkActions(false);
+                            }}
+                            className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                          >
+                            <X className="w-4 h-4 inline mr-2" />
+                            Delete Selected
+                          </button>
+                          <button
+                            onClick={() => {
+                              console.log('Bulk archive selected items:', selectedItems);
+                              setShowBulkActions(false);
+                            }}
+                            className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                          >
+                            <Archive className="w-4 h-4 inline mr-2" />
+                            Archive Selected
+                          </button>
+                          <button
+                            onClick={() => {
+                              setSelectedItems([]);
+                              setShowBulkActions(false);
+                            }}
+                            className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                          >
+                            <CheckCircle className="w-4 h-4 inline mr-2" />
+                            Clear Selection
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
 
               </div>
               
