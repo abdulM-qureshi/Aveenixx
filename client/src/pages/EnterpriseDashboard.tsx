@@ -54,6 +54,7 @@ import {
   Truck,
   RefreshCw,
   Download,
+  Upload,
   ArrowLeft,
   MessageCircle,
   Plus,
@@ -73,7 +74,6 @@ import {
   ChevronUp,
   Grid3x3,
   MoreHorizontal,
-  Upload,
   Store
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -3914,7 +3914,7 @@ export default function EnterpriseDashboard() {
                     onClick={() => setShowExportMenu(!showExportMenu)}
                     className="flex items-center"
                   >
-                    <Download className="w-4 h-4 mr-1" />
+                    <Upload className="w-4 h-4 mr-1" />
                     Export Data
                     <ChevronDown className="w-3 h-3 ml-1" />
                   </Button>
