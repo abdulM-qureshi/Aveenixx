@@ -1,206 +1,324 @@
-import { users, type User, type InsertUser, type Product } from "@shared/schema";
-
-// modify the interface with any CRUD methods
-// you might need
+import { 
+  users, products, categories, orders, orderItems, reviews, wishlist, cart, 
+  addresses, promoCodes, vendors,
+  type User, type InsertUser, type Product, type InsertProduct, 
+  type Category, type InsertCategory, type Order, type InsertOrder,
+  type OrderItem, type InsertOrderItem, type Review, type InsertReview,
+  type Wishlist, type InsertWishlist, type Cart, type InsertCart,
+  type Address, type InsertAddress, type PromoCode, type InsertPromoCode,
+  type Vendor, type InsertVendor, type OrderWithItems, type ProductWithReviews
+} from "@shared/schema";
+import { db } from "./db";
+import { eq, and, like, or, desc, asc, gte, lte, count, sql } from "drizzle-orm";
 
 export interface IStorage {
+  // User management
   getUser(id: number): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateUser(id: number, user: Partial<InsertUser>): Promise<User | undefined>;
+  
+  // Product management
   getProduct(id: string): Promise<Product | undefined>;
+  getProducts(filters?: any, page?: number, limit?: number, sortBy?: string, sortOrder?: string): Promise<Product[]>;
+  createProduct(product: InsertProduct): Promise<Product>;
+  updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product | undefined>;
+  deleteProduct(id: string): Promise<boolean>;
+  
+  // Category management
+  getCategories(): Promise<Category[]>;
+  getCategory(id: number): Promise<Category | undefined>;
+  createCategory(category: InsertCategory): Promise<Category>;
+  
+  // Order management
+  getOrder(id: number): Promise<OrderWithItems | undefined>;
+  getOrders(userId?: number, vendorId?: number, page?: number, limit?: number): Promise<Order[]>;
+  createOrder(order: InsertOrder): Promise<Order>;
+  updateOrderStatus(id: number, status: string): Promise<Order | undefined>;
+  
+  // Order items
+  createOrderItem(orderItem: InsertOrderItem): Promise<OrderItem>;
+  getOrderItems(orderId: number): Promise<OrderItem[]>;
+  
+  // Cart management
+  getCart(userId: number): Promise<Cart[]>;
+  addToCart(cartItem: InsertCart): Promise<Cart>;
+  updateCartItem(id: number, quantity: number): Promise<Cart | undefined>;
+  removeFromCart(id: number): Promise<boolean>;
+  clearCart(userId: number): Promise<boolean>;
+  
+  // Wishlist management
+  getWishlist(userId: number): Promise<Wishlist[]>;
+  addToWishlist(wishlistItem: InsertWishlist): Promise<Wishlist>;
+  removeFromWishlist(id: number): Promise<boolean>;
+  
+  // Address management
+  getAddresses(userId: number): Promise<Address[]>;
+  createAddress(address: InsertAddress): Promise<Address>;
+  updateAddress(id: number, address: Partial<InsertAddress>): Promise<Address | undefined>;
+  deleteAddress(id: number): Promise<boolean>;
+  
+  // Review management
+  getReviews(productId: string): Promise<Review[]>;
+  createReview(review: InsertReview): Promise<Review>;
+  
+  // Promo codes
+  getPromoCode(code: string): Promise<PromoCode | undefined>;
+  
+  // Vendor management
+  getVendor(id: number): Promise<Vendor | undefined>;
+  getVendorByUserId(userId: number): Promise<Vendor | undefined>;
+  createVendor(vendor: InsertVendor): Promise<Vendor>;
+  updateVendor(id: number, vendor: Partial<InsertVendor>): Promise<Vendor | undefined>;
+  getVendors(status?: string): Promise<Vendor[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<number, User>;
-  private products: Map<string, Product>;
-  currentId: number;
-
-  constructor() {
-    this.users = new Map();
-    this.products = new Map();
-    this.currentId = 1;
-    this.initializeProducts();
-  }
-
+export class DatabaseStorage implements IStorage {
+  // User management
   async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
-  }
-
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = this.currentId++;
-    const user: User = { 
-      ...insertUser, 
-      id,
-      role: insertUser.role || "customer",
-      firstName: insertUser.firstName || null,
-      lastName: insertUser.lastName || null,
-      phone: insertUser.phone || null,
-      isActive: insertUser.isActive || true,
-      createdAt: new Date(),
-      updatedAt: new Date()
-    };
-    this.users.set(id, user);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
   }
 
-  async getProduct(id: string): Promise<Product | undefined> {
-    return this.products.get(id);
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user;
   }
 
-  private initializeProducts(): void {
-    const mockProducts: Product[] = [
-      {
-        id: "1",
-        name: "Sony WH-1000XM4 Wireless Headphones",
-        description: "Industry-leading noise canceling with Dual Noise Sensor technology",
-        price: 349.99,
-        imageUrl: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&h=500&fit=crop",
-        category: "Electronics",
-        brand: "Sony",
-        rating: "4.5",
-        reviewCount: 1234,
-        isNew: false,
-        isBestseller: true,
-        isOnSale: false
-      },
-      {
-        id: "2",
-        name: "Apple MacBook Air M2",
-        description: "Supercharged by M2 chip with 8-core CPU and 8-core GPU",
-        price: "1199.99",
-        imageUrl: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&h=500&fit=crop",
-        category: "Computers",
-        brand: "Apple",
-        rating: "4.8",
-        reviewCount: 2156,
-        isNew: true,
-        isBestseller: false,
-        isOnSale: false
-      },
-      {
-        id: "3",
-        name: "Samsung Galaxy S23 Ultra",
-        description: "The ultimate Android smartphone with S Pen and 200MP camera",
-        price: "1199.99",
-        imageUrl: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500&h=500&fit=crop",
-        category: "Smartphones",
-        brand: "Samsung",
-        rating: 4.6,
-        reviewCount: 987,
-        isNew: true,
-        isBestseller: true,
-        isOnSale: false
-      },
-      {
-        id: 4,
-        name: "Nike Air Max 270",
-        description: "Lifestyle running shoes with Max Air unit for all-day comfort",
-        price: 150.00,
-        imageUrl: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop",
-        category: "Footwear",
-        brand: "Nike",
-        rating: 4.3,
-        reviewCount: 654,
-        isNew: false,
-        isBestseller: false,
-        isOnSale: true
-      },
-      {
-        id: 5,
-        name: "Dell XPS 13 Plus",
-        description: "Premium ultrabook with 12th Gen Intel Core processors",
-        price: 1299.99,
-        imageUrl: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&h=500&fit=crop",
-        category: "Computers",
-        brand: "Dell",
-        rating: 4.4,
-        reviewCount: 432,
-        isNew: false,
-        isBestseller: false,
-        isOnSale: false
-      },
-      {
-        id: 6,
-        name: "Adidas Ultraboost 22",
-        description: "Energy-returning running shoes with Primeknit upper",
-        price: 190.00,
-        imageUrl: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500&h=500&fit=crop",
-        category: "Footwear",
-        brand: "Adidas",
-        rating: 4.7,
-        reviewCount: 823,
-        isNew: true,
-        isBestseller: true,
-        isOnSale: false
-      },
-      {
-        id: 7,
-        name: "Canon EOS R5",
-        description: "Professional mirrorless camera with 45MP full-frame sensor",
-        price: 3899.99,
-        imageUrl: "https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=500&h=500&fit=crop",
-        category: "Photography",
-        brand: "Canon",
-        rating: 4.9,
-        reviewCount: 156,
-        isNew: false,
-        isBestseller: false,
-        isOnSale: false
-      },
-      {
-        id: 8,
-        name: "Levi's 501 Original Jeans",
-        description: "The original straight fit jeans with button fly",
-        price: 89.95,
-        imageUrl: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&h=500&fit=crop",
-        category: "Clothing",
-        brand: "Levi's",
-        rating: 4.2,
-        reviewCount: 2341,
-        isNew: false,
-        isBestseller: true,
-        isOnSale: false
-      },
-      {
-        id: 9,
-        name: "Apple Watch Series 9",
-        description: "The most advanced Apple Watch with S9 chip and double tap gesture",
-        price: 399.99,
-        imageUrl: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=500&h=500&fit=crop",
-        category: "Wearables",
-        brand: "Apple",
-        rating: 4.6,
-        reviewCount: 1567,
-        isNew: true,
-        isBestseller: true,
-        isOnSale: false
-      },
-      {
-        id: 10,
-        name: "Dyson V15 Detect",
-        description: "Cordless vacuum with laser dust detection and powerful suction",
-        price: 749.99,
-        imageUrl: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&h=500&fit=crop",
-        category: "Home Appliances",
-        brand: "Dyson",
-        rating: 4.5,
-        reviewCount: 789,
-        isNew: false,
-        isBestseller: false,
-        isOnSale: true
-      }
-    ];
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user;
+  }
 
-    mockProducts.forEach(product => {
-      this.products.set(product.id, product);
-    });
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const [user] = await db.insert(users).values(insertUser).returning();
+    return user;
+  }
+
+  async updateUser(id: number, userData: Partial<InsertUser>): Promise<User | undefined> {
+    const [user] = await db.update(users).set({ ...userData, updatedAt: new Date() }).where(eq(users.id, id)).returning();
+    return user;
+  }
+
+  // Product management
+  async getProduct(id: string): Promise<Product | undefined> {
+    const [product] = await db.select().from(products).where(eq(products.id, id));
+    return product;
+  }
+
+  async getProducts(filters: any = {}, page: number = 1, limit: number = 20, sortBy: string = 'name', sortOrder: string = 'asc'): Promise<Product[]> {
+    let query = db.select().from(products);
+    
+    // Apply filters
+    const conditions = [];
+    if (filters.category) conditions.push(eq(products.category, filters.category));
+    if (filters.search) conditions.push(like(products.name, `%${filters.search}%`));
+    if (filters.minPrice) conditions.push(gte(products.price, filters.minPrice.toString()));
+    if (filters.maxPrice) conditions.push(lte(products.price, filters.maxPrice.toString()));
+    if (filters.isNew) conditions.push(eq(products.isNew, true));
+    if (filters.isBestseller) conditions.push(eq(products.isBestseller, true));
+    if (filters.isOnSale) conditions.push(eq(products.isOnSale, true));
+    
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions));
+    }
+    
+    // Apply sorting
+    const sortColumn = products[sortBy as keyof typeof products] || products.name;
+    query = query.orderBy(sortOrder === 'desc' ? desc(sortColumn) : asc(sortColumn));
+    
+    // Apply pagination
+    query = query.limit(limit).offset((page - 1) * limit);
+    
+    return await query;
+  }
+
+  async createProduct(productData: InsertProduct): Promise<Product> {
+    const [product] = await db.insert(products).values(productData).returning();
+    return product;
+  }
+
+  async updateProduct(id: string, productData: Partial<InsertProduct>): Promise<Product | undefined> {
+    const [product] = await db.update(products).set(productData).where(eq(products.id, id)).returning();
+    return product;
+  }
+
+  async deleteProduct(id: string): Promise<boolean> {
+    const result = await db.delete(products).where(eq(products.id, id));
+    return result.rowCount > 0;
+  }
+
+  // Category management
+  async getCategories(): Promise<Category[]> {
+    return await db.select().from(categories).orderBy(asc(categories.sortOrder));
+  }
+
+  async getCategory(id: number): Promise<Category | undefined> {
+    const [category] = await db.select().from(categories).where(eq(categories.id, id));
+    return category;
+  }
+
+  async createCategory(categoryData: InsertCategory): Promise<Category> {
+    const [category] = await db.insert(categories).values(categoryData).returning();
+    return category;
+  }
+
+  // Order management
+  async getOrder(id: number): Promise<OrderWithItems | undefined> {
+    const [order] = await db.select().from(orders).where(eq(orders.id, id));
+    if (!order) return undefined;
+    
+    const items = await this.getOrderItems(id);
+    const shippingAddress = await db.select().from(addresses).where(eq(addresses.id, order.shippingAddressId));
+    const billingAddress = await db.select().from(addresses).where(eq(addresses.id, order.billingAddressId));
+    const user = await db.select().from(users).where(eq(users.id, order.userId));
+    
+    return {
+      ...order,
+      items,
+      shippingAddress: shippingAddress[0],
+      billingAddress: billingAddress[0],
+      user: user[0]
+    };
+  }
+
+  async getOrders(userId?: number, vendorId?: number, page: number = 1, limit: number = 20): Promise<Order[]> {
+    let query = db.select().from(orders);
+    
+    if (userId) {
+      query = query.where(eq(orders.userId, userId));
+    }
+    
+    return await query.orderBy(desc(orders.createdAt)).limit(limit).offset((page - 1) * limit);
+  }
+
+  async createOrder(orderData: InsertOrder): Promise<Order> {
+    const [order] = await db.insert(orders).values(orderData).returning();
+    return order;
+  }
+
+  async updateOrderStatus(id: number, status: string): Promise<Order | undefined> {
+    const [order] = await db.update(orders).set({ status: status as any, updatedAt: new Date() }).where(eq(orders.id, id)).returning();
+    return order;
+  }
+
+  // Order items
+  async createOrderItem(orderItemData: InsertOrderItem): Promise<OrderItem> {
+    const [orderItem] = await db.insert(orderItems).values(orderItemData).returning();
+    return orderItem;
+  }
+
+  async getOrderItems(orderId: number): Promise<OrderItem[]> {
+    return await db.select().from(orderItems).where(eq(orderItems.orderId, orderId));
+  }
+
+  // Cart management
+  async getCart(userId: number): Promise<Cart[]> {
+    return await db.select().from(cart).where(eq(cart.userId, userId));
+  }
+
+  async addToCart(cartData: InsertCart): Promise<Cart> {
+    const [cartItem] = await db.insert(cart).values(cartData).returning();
+    return cartItem;
+  }
+
+  async updateCartItem(id: number, quantity: number): Promise<Cart | undefined> {
+    const [cartItem] = await db.update(cart).set({ quantity, updatedAt: new Date() }).where(eq(cart.id, id)).returning();
+    return cartItem;
+  }
+
+  async removeFromCart(id: number): Promise<boolean> {
+    const result = await db.delete(cart).where(eq(cart.id, id));
+    return result.rowCount > 0;
+  }
+
+  async clearCart(userId: number): Promise<boolean> {
+    const result = await db.delete(cart).where(eq(cart.userId, userId));
+    return result.rowCount > 0;
+  }
+
+  // Wishlist management
+  async getWishlist(userId: number): Promise<Wishlist[]> {
+    return await db.select().from(wishlist).where(eq(wishlist.userId, userId));
+  }
+
+  async addToWishlist(wishlistData: InsertWishlist): Promise<Wishlist> {
+    const [wishlistItem] = await db.insert(wishlist).values(wishlistData).returning();
+    return wishlistItem;
+  }
+
+  async removeFromWishlist(id: number): Promise<boolean> {
+    const result = await db.delete(wishlist).where(eq(wishlist.id, id));
+    return result.rowCount > 0;
+  }
+
+  // Address management
+  async getAddresses(userId: number): Promise<Address[]> {
+    return await db.select().from(addresses).where(eq(addresses.userId, userId));
+  }
+
+  async createAddress(addressData: InsertAddress): Promise<Address> {
+    const [address] = await db.insert(addresses).values(addressData).returning();
+    return address;
+  }
+
+  async updateAddress(id: number, addressData: Partial<InsertAddress>): Promise<Address | undefined> {
+    const [address] = await db.update(addresses).set(addressData).where(eq(addresses.id, id)).returning();
+    return address;
+  }
+
+  async deleteAddress(id: number): Promise<boolean> {
+    const result = await db.delete(addresses).where(eq(addresses.id, id));
+    return result.rowCount > 0;
+  }
+
+  // Review management
+  async getReviews(productId: string): Promise<Review[]> {
+    return await db.select().from(reviews).where(eq(reviews.productId, parseInt(productId)));
+  }
+
+  async createReview(reviewData: InsertReview): Promise<Review> {
+    const [review] = await db.insert(reviews).values(reviewData).returning();
+    return review;
+  }
+
+  // Promo codes
+  async getPromoCode(code: string): Promise<PromoCode | undefined> {
+    const [promoCode] = await db.select().from(promoCodes).where(eq(promoCodes.code, code));
+    return promoCode;
+  }
+
+  // Vendor management
+  async getVendor(id: number): Promise<Vendor | undefined> {
+    const [vendor] = await db.select().from(vendors).where(eq(vendors.id, id));
+    return vendor;
+  }
+
+  async getVendorByUserId(userId: number): Promise<Vendor | undefined> {
+    const [vendor] = await db.select().from(vendors).where(eq(vendors.userId, userId));
+    return vendor;
+  }
+
+  async createVendor(vendorData: InsertVendor): Promise<Vendor> {
+    const [vendor] = await db.insert(vendors).values(vendorData).returning();
+    return vendor;
+  }
+
+  async updateVendor(id: number, vendorData: Partial<InsertVendor>): Promise<Vendor | undefined> {
+    const [vendor] = await db.update(vendors).set({ ...vendorData, updatedAt: new Date() }).where(eq(vendors.id, id)).returning();
+    return vendor;
+  }
+
+  async getVendors(status?: string): Promise<Vendor[]> {
+    let query = db.select().from(vendors);
+    
+    if (status) {
+      query = query.where(eq(vendors.status, status as any));
+    }
+    
+    return await query.orderBy(desc(vendors.createdAt));
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

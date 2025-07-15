@@ -25,6 +25,7 @@ import ShopPage from "@/pages/ShopPage";
 
 // Platform Pages
 import EnterpriseDashboard from "@/pages/EnterpriseDashboard";
+import TestAPI from "@/pages/TestAPI";
 import NotFound from "@/pages/NotFound";
 
 // Authentication Pages
@@ -103,6 +104,9 @@ function Router() {
       <Route path="/settings" component={ProfileSettings} />
       <Route path="/addresses" component={Addresses} />
       <Route path="/wishlist" component={Wishlist} />
+      
+      {/* Developer Tools */}
+      <Route path="/test-api" component={TestAPI} />
       
       {/* Legal & Information Routes */}
       <Route path="/about" component={About} />

@@ -3,10 +3,23 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { registerEcommerceRoutes } from "./ecommerce-routes";
 import { registerCheckoutRoutes } from "./checkout-routes";
+import { registerCompleteEcommerceRoutes } from "./complete-ecommerce-routes";
+import { seedInitialData } from "./seed-data";
 import { createPaymentIntent, retrievePaymentIntent, confirmPaymentIntent, createRefund, listPaymentIntents } from "./stripe";
 import vendorRoutes from "./routes/vendorRoutes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Initialize database with sample data
+  app.post('/api/seed-data', async (req, res) => {
+    try {
+      await seedInitialData();
+      res.json({ message: 'Database seeded successfully' });
+    } catch (error) {
+      console.error('Error seeding database:', error);
+      res.status(500).json({ error: 'Failed to seed database' });
+    }
+  });
+
   // Location API endpoint
   app.get('/api/location', async (req, res) => {
     try {
@@ -235,6 +248,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Register e-commerce routes (includes authenticated order endpoint)
   registerEcommerceRoutes(app);
+
+  // Register complete e-commerce routes with full functionality
+  registerCompleteEcommerceRoutes(app);
 
   // Register vendor routes
   app.use('/api/vendor', vendorRoutes);
