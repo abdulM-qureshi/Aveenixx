@@ -4,7 +4,7 @@ import { useAuth } from '../providers/AuthProvider';
 import { useLocalization } from '../providers/LocalizationProvider';
 import { useTheme } from '../providers/ThemeProvider';
 import WeatherWidget from '../ui/WeatherWidget';
-import { useLocation } from 'wouter';
+import { useLocation, Link } from 'wouter';
 import LoginModal from '../auth/LoginModal';
 import DesktopColorPicker from '../ui/DesktopColorPicker';
 
@@ -215,18 +215,16 @@ export default function HeaderUtility() {
                   </div>
                 </div>
                 <div className="p-3 border-t border-gray-200 dark:border-gray-600">
-                  <a 
-                    href="/notifications"
-                    onClick={(e) => {
-                      e.preventDefault();
+                  <Link 
+                    to="/notifications"
+                    onClick={() => {
                       console.log('Navigating to notifications page');
                       setOpenDropdown(null);
-                      setLocation('/notifications');
                     }}
                     className="w-full text-center text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 block py-2"
                   >
                     View all notifications
-                  </a>
+                  </Link>
                 </div>
               </div>
             )}
