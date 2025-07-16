@@ -6891,7 +6891,7 @@ export default function EnterpriseDashboard() {
       
       <div className="flex flex-1 bg-gray-100 dark:bg-gray-900">
       {/* Sidebar */}
-      <div className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-white dark:bg-gray-800 shadow-lg transition-all duration-300 flex flex-col`}>
+      <div className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-gray-50 dark:bg-gray-800 shadow-lg transition-all duration-300 flex flex-col`}>
         {/* Sidebar Header */}
         <div className="h-16 px-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
           {!sidebarCollapsed && (
@@ -7019,7 +7019,7 @@ export default function EnterpriseDashboard() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-h-0">
         {/* Top Header */}
-        <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
+        <header className="bg-gray-50 dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
           <div className="flex items-center justify-between h-16 px-6">
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-2 text-sm">
@@ -7473,7 +7473,7 @@ export default function EnterpriseDashboard() {
         </main>
 
         {/* Footer - Full Width with Better Spacing */}
-        <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-8 py-3 flex-shrink-0">
+        <footer className="border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-8 py-3 flex-shrink-0">
           <div className="w-full max-w-none">
             <div className="flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0">
               {/* Left side - Legal Links */}
