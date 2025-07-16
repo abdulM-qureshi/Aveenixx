@@ -85,6 +85,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
 import DesktopColorPicker from '@/components/ui/DesktopColorPicker';
+import HeaderUtility from '@/components/layout/HeaderUtility';
 
 export default function EnterpriseDashboard() {
   const [, setLocation] = useLocation();
@@ -6884,7 +6885,11 @@ export default function EnterpriseDashboard() {
   }
 
   return (
-    <div className="flex h-screen bg-gray-100 dark:bg-gray-900">
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900">
+      {/* Header Utility Bar */}
+      <HeaderUtility />
+      
+      <div className="flex h-screen bg-gray-100 dark:bg-gray-900">
       {/* Sidebar */}
       <div className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-white dark:bg-gray-800 shadow-lg transition-all duration-300 flex flex-col`}>
         {/* Sidebar Header */}
@@ -7540,6 +7545,7 @@ export default function EnterpriseDashboard() {
           </div>
         </footer>
       </div>
+    </div>
     </div>
   );
 }
