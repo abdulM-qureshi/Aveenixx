@@ -54,6 +54,7 @@ import Brands from "@/pages/Brands";
 import Deals from "@/pages/Deals";
 import GiftCards from "@/pages/GiftCards";
 import Compare from "@/pages/Compare";
+import DesignLayoutTests from "@/pages/DesignLayoutTests";
 
 // Admin Pages
 import AdminHome from "@/pages/admin/AdminHome";
@@ -125,6 +126,7 @@ function Router() {
       <Route path="/deals" component={Deals} />
       <Route path="/gift-cards" component={GiftCards} />
       <Route path="/compare" component={Compare} />
+      <Route path="/design-tests" component={DesignLayoutTests} />
       
       {/* Admin Routes */}
       <Route path="/admin" component={AdminHome} />
