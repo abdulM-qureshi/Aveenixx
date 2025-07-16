@@ -550,7 +550,18 @@ export default function Contact() {
                     key={category.id}
                     variant={activeFAQCategory === category.id ? "default" : "outline"}
                     onClick={() => setActiveFAQCategory(category.id)}
-                    className="mb-2"
+                    className={`mb-2 ${
+                      activeFAQCategory === category.id 
+                        ? 'text-white' 
+                        : 'hover:text-white'
+                    }`}
+                    style={activeFAQCategory === category.id ? {
+                      backgroundColor: 'var(--primary-color)',
+                      borderColor: 'var(--primary-color)'
+                    } : {
+                      borderColor: 'var(--primary-color)',
+                      color: 'var(--primary-color)'
+                    }}
                   >
                     {category.name}
                   </Button>
