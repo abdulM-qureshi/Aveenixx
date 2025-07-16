@@ -5,13 +5,13 @@ import {
   Globe, 
   Clock, 
   MapPin,
-  CreditCard,
-  AlertTriangle,
   CheckCircle,
+  AlertTriangle,
   Mail,
   Phone,
   Zap,
-  Shield
+  Shield,
+  CreditCard
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -30,453 +30,392 @@ export default function ShippingInfo() {
 
   const lastUpdated = "January 1, 2024";
 
+  // Sub-navigation component
+  const shippingNavigation = (
+    <>
+      {tabs.map((tab) => {
+        const IconComponent = tab.icon;
+        return (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
+              activeTab === tab.id
+                ? 'text-white'
+                : 'text-black hover:text-white'
+            }`}
+          >
+            <IconComponent className="w-4 h-4" />
+            <span>{tab.label}</span>
+          </button>
+        );
+      })}
+    </>
+  );
+
+  const shippingOptions = [
+    {
+      icon: Truck,
+      title: "Standard Shipping",
+      description: "Free shipping on orders over $50. Delivery in 5-7 business days",
+      info: "Free over $50",
+      action: "Learn More"
+    },
+    {
+      icon: Zap,
+      title: "Express Shipping",
+      description: "Fast delivery in 2-3 business days for urgent orders",
+      info: "$9.99 flat rate",
+      action: "Select Option"
+    },
+    {
+      icon: Package,
+      title: "Overnight Shipping",
+      description: "Next business day delivery for time-sensitive orders",
+      info: "$19.99 flat rate",
+      action: "Select Option"
+    },
+    {
+      icon: Shield,
+      title: "Premium Shipping",
+      description: "White-glove delivery with insurance and signature confirmation",
+      info: "$29.99 flat rate",
+      action: "Select Option"
+    }
+  ];
+
+  const shippingZones = [
+    {
+      zone: "Zone 1 - Local",
+      description: "Within 50 miles of our fulfillment centers",
+      timeframe: "1-2 business days"
+    },
+    {
+      zone: "Zone 2 - Regional",
+      description: "Within 200 miles of our fulfillment centers",
+      timeframe: "2-3 business days"
+    },
+    {
+      zone: "Zone 3 - National",
+      description: "Anywhere within the continental United States",
+      timeframe: "3-5 business days"
+    },
+    {
+      zone: "Zone 4 - Remote",
+      description: "Alaska, Hawaii, and remote areas",
+      timeframe: "5-7 business days"
+    }
+  ];
+
   return (
     <MainEcommerceLayout 
-      subtitle="Shipping Policy"
+      subtitle="Shipping Information"
       showSearch={false}
       showEcommerceActions={false}
       showProductCategories={false}
+      customSubNavContent={shippingNavigation}
     >
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-        {/* Hero Section */}
-        <div className="relative bg-gradient-to-r from-orange-500 to-red-600 py-20">
-          <div className="absolute inset-0 bg-black/20"></div>
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-6">
-              <Truck className="w-8 h-8 text-white" />
+      {/* Hero Section */}
+      <div className="relative bg-gradient-to-br from-orange-600 via-red-600 to-orange-800 overflow-hidden">
+        <div className="absolute inset-0 bg-black/10"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-orange-600/20 to-red-600/20"></div>
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="text-center">
+            <div className="flex items-center justify-center mb-4">
+              <div className="p-3 bg-white/20 rounded-full backdrop-blur-sm border border-white/30">
+                <Truck className="w-8 h-8 text-white" />
+              </div>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Shipping Information
+            
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+              Shipping Information & Policies
             </h1>
-            <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-              Fast, reliable shipping options to get your orders delivered quickly and safely.
+            <p className="text-base md:text-lg text-orange-100 max-w-2xl mx-auto">
+              Fast, reliable shipping options to get your orders delivered quickly and safely. Learn about our shipping policies and track your orders.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-white text-gray-900 hover:bg-gray-100">
-                <MapPin className="w-5 h-5 mr-2" />
-                Track Your Order
-              </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-gray-900">
-                <Phone className="w-5 h-5 mr-2" />
-                Shipping Support
-              </Button>
-            </div>
           </div>
         </div>
+        
+        {/* Decorative Elements */}
+        <div className="absolute top-0 left-0 w-24 h-24 bg-white/5 rounded-full -translate-x-12 -translate-y-12 animate-pulse"></div>
+        <div className="absolute bottom-0 right-0 w-32 h-32 bg-white/5 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/10 rounded-full animate-bounce delay-500"></div>
+        <div className="absolute top-1/3 right-1/3 w-8 h-8 bg-white/10 rounded-full animate-ping delay-700"></div>
+      </div>
 
-        {/* Main Content */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24">
-          {/* Tab Navigation */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm mb-6">
-            <div className="border-b border-gray-200 dark:border-gray-700">
-              <div className="flex overflow-x-auto scrollbar-hide">
-                {tabs.map((tab) => {
-                  const Icon = tab.icon;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`flex items-center px-6 py-4 text-sm font-medium border-b-2 whitespace-nowrap transition-colors ${
-                        activeTab === tab.id
-                          ? 'border-orange-500 text-orange-600 dark:text-orange-400'
-                          : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
-                      }`}
-                    >
-                      <Icon className="w-5 h-5 mr-2" />
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16">
+        <div className="space-y-6">
+          {/* Last Updated */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
+            <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
+              <Clock className="w-4 h-4 mr-2" />
+              Last updated: {lastUpdated}
             </div>
           </div>
 
-          {/* Content Sections */}
-          <div className="space-y-6">
-            {/* Last Updated */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
-              <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                <Clock className="w-4 h-4 mr-2" />
-                Last updated: {lastUpdated}
-              </div>
+          {activeTab === 'shipping' && (
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Truck className="w-5 h-5 mr-2 text-orange-500" />
+                    Shipping Policy Overview
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Fast & Reliable Shipping</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      We're committed to getting your orders to you quickly and safely. Our shipping partners include major carriers to ensure reliable delivery nationwide.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Shipping Carriers</h3>
+                    <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                      <li className="flex items-start">
+                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        UPS: Ground, Next Day, and 2-Day delivery
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        FedEx: Express and Ground services
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        USPS: Priority Mail and Express
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        DHL: International express shipping
+                      </li>
+                    </ul>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Processing Time</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Orders are typically processed within 1-2 business days. Orders placed on weekends or holidays will be processed the next business day.
+                    </p>
+                  </section>
+                </CardContent>
+              </Card>
+
+              {/* Shipping Options */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Package className="w-5 h-5 mr-2 text-orange-500" />
+                    Available Shipping Options
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {shippingOptions.map((option, index) => {
+                      const Icon = option.icon;
+                      return (
+                        <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:shadow-md transition-shadow">
+                          <div className="flex items-start space-x-3">
+                            <div className="p-2 bg-orange-50 dark:bg-orange-900/20 rounded-lg">
+                              <Icon className="w-5 h-5 text-orange-600 dark:text-orange-400" />
+                            </div>
+                            <div className="flex-1">
+                              <h4 className="font-semibold mb-1">{option.title}</h4>
+                              <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">{option.description}</p>
+                              <div className="text-sm font-medium text-orange-600 dark:text-orange-400 mb-3">{option.info}</div>
+                              <Button size="sm" className="bg-orange-600 hover:bg-orange-700 text-white">
+                                {option.action}
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Contact Information */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Mail className="w-5 h-5 mr-2 text-orange-500" />
+                    Shipping Support Contact
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-semibold mb-2">Shipping Support</h4>
+                      <p className="text-gray-600 dark:text-gray-300 mb-2">
+                        <Mail className="w-4 h-4 inline mr-2" />
+                        shipping@aveenix.com
+                      </p>
+                      <p className="text-gray-600 dark:text-gray-300">
+                        <Phone className="w-4 h-4 inline mr-2" />
+                        +1 (555) 567-8901
+                      </p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-2">Order Tracking</h4>
+                      <p className="text-gray-600 dark:text-gray-300 mb-2">
+                        <MapPin className="w-4 h-4 inline mr-2" />
+                        Track Your Order
+                      </p>
+                      <p className="text-gray-600 dark:text-gray-300">
+                        <Mail className="w-4 h-4 inline mr-2" />
+                        tracking@aveenix.com
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
+          )}
 
-            {activeTab === 'shipping' && (
-              <div className="space-y-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center">
-                      <Truck className="w-5 h-5 mr-2 text-orange-500" />
-                      Shipping Policy Overview
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">Our Shipping Commitment</h3>
-                      <p className="text-gray-600 dark:text-gray-300 mb-4">
-                        AVEENIX is committed to delivering your orders quickly, safely, and cost-effectively. We offer multiple shipping options to meet your needs and provide full tracking visibility.
-                      </p>
-                    </section>
-
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">Processing Time</h3>
-                      <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                        <li className="flex items-start">
-                          <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
-                          Standard items: 1-2 business days
-                        </li>
-                        <li className="flex items-start">
-                          <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
-                          Custom or personalized items: 3-5 business days
-                        </li>
-                        <li className="flex items-start">
-                          <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
-                          Electronics: 1-3 business days
-                        </li>
-                        <li className="flex items-start">
-                          <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
-                          Bulk orders: 2-4 business days
-                        </li>
-                      </ul>
-                    </section>
-
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">Shipping Carriers</h3>
-                      <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                        <li className="flex items-start">
-                          <CheckCircle className="w-4 h-4 mr-2 text-blue-500 mt-0.5" />
-                          UPS: Ground, Next Day, 2-Day delivery
-                        </li>
-                        <li className="flex items-start">
-                          <CheckCircle className="w-4 h-4 mr-2 text-blue-500 mt-0.5" />
-                          FedEx: Express and Ground services
-                        </li>
-                        <li className="flex items-start">
-                          <CheckCircle className="w-4 h-4 mr-2 text-blue-500 mt-0.5" />
-                          USPS: Priority Mail and Express
-                        </li>
-                        <li className="flex items-start">
-                          <CheckCircle className="w-4 h-4 mr-2 text-blue-500 mt-0.5" />
-                          DHL: International express shipping
-                        </li>
-                      </ul>
-                    </section>
-
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">Free Shipping</h3>
-                      <div className="bg-orange-50 dark:bg-orange-900/20 p-4 rounded-lg">
-                        <p className="text-orange-800 dark:text-orange-200">
-                          Free standard shipping on orders over $50 within the continental United States. Free shipping promotions may apply during special events.
-                        </p>
-                      </div>
-                    </section>
-                  </CardContent>
-                </Card>
-              </div>
-            )}
-
-            {activeTab === 'options' && (
-              <div className="space-y-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center">
-                      <Package className="w-5 h-5 mr-2 text-blue-500" />
-                      Shipping Options
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">Standard Shipping</h3>
-                      <div className="grid md:grid-cols-2 gap-4">
-                        <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                          <h4 className="font-medium mb-2">Ground Shipping</h4>
-                          <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">5-7 business days</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-300">$5.99 - $9.99</p>
-                        </div>
-                        <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                          <h4 className="font-medium mb-2">Standard Shipping</h4>
-                          <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">3-5 business days</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-300">$7.99 - $12.99</p>
-                        </div>
-                      </div>
-                    </section>
-
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">Expedited Shipping</h3>
-                      <div className="grid md:grid-cols-2 gap-4">
-                        <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-                          <h4 className="font-medium mb-2">Express Shipping</h4>
-                          <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">1-2 business days</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-300">$14.99 - $24.99</p>
-                        </div>
-                        <div className="bg-red-50 dark:bg-red-900/20 p-4 rounded-lg">
-                          <h4 className="font-medium mb-2">Overnight Shipping</h4>
-                          <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">Next business day</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-300">$24.99 - $39.99</p>
-                        </div>
-                      </div>
-                    </section>
-
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">Special Services</h3>
-                      <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                        <li className="flex items-start">
-                          <Shield className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
-                          Signature confirmation for high-value items
-                        </li>
-                        <li className="flex items-start">
-                          <Clock className="w-4 h-4 mr-2 text-purple-500 mt-0.5" />
-                          Scheduled delivery appointments
-                        </li>
-                      </ul>
-                    </section>
-                  </CardContent>
-                </Card>
-              </div>
-            )}
-
-            {activeTab === 'zones' && (
-              <div className="space-y-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center">
-                      <Globe className="w-5 h-5 mr-2 text-green-500" />
-                      Shipping Zones and Rates
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">Domestic Shipping (United States)</h3>
-                      <div className="space-y-3">
-                        <div className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                          <span className="font-medium">Zone 1: West Coast</span>
-                          <span className="text-sm text-gray-600 dark:text-gray-300">1-3 business days</span>
-                        </div>
-                        <div className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                          <span className="font-medium">Zone 2: Mountain & Central</span>
-                          <span className="text-sm text-gray-600 dark:text-gray-300">2-4 business days</span>
-                        </div>
-                        <div className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                          <span className="font-medium">Zone 3: East Coast</span>
-                          <span className="text-sm text-gray-600 dark:text-gray-300">3-5 business days</span>
-                        </div>
-                        <div className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                          <span className="font-medium">Zone 4: Alaska & Hawaii</span>
-                          <span className="text-sm text-gray-600 dark:text-gray-300">5-7 business days</span>
-                        </div>
-                      </div>
-                    </section>
-
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">International Shipping</h3>
-                      <div className="space-y-3">
-                        <div className="flex justify-between items-center p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                          <span className="font-medium">Canada & Mexico</span>
-                          <span className="text-sm text-gray-600 dark:text-gray-300">5-10 business days</span>
-                        </div>
-                        <div className="flex justify-between items-center p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                          <span className="font-medium">Europe & Australia</span>
-                          <span className="text-sm text-gray-600 dark:text-gray-300">7-14 business days</span>
-                        </div>
-                        <div className="flex justify-between items-center p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                          <span className="font-medium">Asia & South America</span>
-                          <span className="text-sm text-gray-600 dark:text-gray-300">10-21 business days</span>
-                        </div>
-                      </div>
-                    </section>
-
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">Shipping Restrictions</h3>
-                      <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                        <li className="flex items-start">
-                          <AlertTriangle className="w-4 h-4 mr-2 text-red-500 mt-0.5" />
-                          Hazardous materials and batteries may have shipping restrictions
-                        </li>
-                        <li className="flex items-start">
-                          <AlertTriangle className="w-4 h-4 mr-2 text-red-500 mt-0.5" />
-                          Some items cannot be shipped to PO boxes or APO/FPO addresses
-                        </li>
-                        <li className="flex items-start">
-                          <AlertTriangle className="w-4 h-4 mr-2 text-red-500 mt-0.5" />
-                          Certain products may be restricted in international shipping
-                        </li>
-                      </ul>
-                    </section>
-                  </CardContent>
-                </Card>
-              </div>
-            )}
-
-            {activeTab === 'tracking' && (
-              <div className="space-y-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center">
-                      <MapPin className="w-5 h-5 mr-2 text-purple-500" />
-                      Order Tracking
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">Tracking Information</h3>
-                      <p className="text-gray-600 dark:text-gray-300 mb-4">
-                        Once your order ships, you'll receive a tracking number via email. Track your package in real-time through our website or the carrier's tracking system.
-                      </p>
-                    </section>
-
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">Tracking Updates</h3>
-                      <div className="space-y-3">
-                        <div className="flex items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                          <Package className="w-5 h-5 mr-3 text-blue-500" />
-                          <div>
-                            <p className="font-medium">Order Processed</p>
-                            <p className="text-sm text-gray-600 dark:text-gray-300">Your order has been received and is being prepared</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                          <Truck className="w-5 h-5 mr-3 text-orange-500" />
-                          <div>
-                            <p className="font-medium">Shipped</p>
-                            <p className="text-sm text-gray-600 dark:text-gray-300">Your package is on its way</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                          <MapPin className="w-5 h-5 mr-3 text-green-500" />
-                          <div>
-                            <p className="font-medium">Delivered</p>
-                            <p className="text-sm text-gray-600 dark:text-gray-300">Package delivered to your address</p>
-                          </div>
-                        </div>
-                      </div>
-                    </section>
-
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">Delivery Options</h3>
-                      <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                        <li className="flex items-start">
-                          <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
-                          Standard delivery to your doorstep
-                        </li>
-                        <li className="flex items-start">
-                          <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
-                          Safe drop-off for secure packages
-                        </li>
-                        <li className="flex items-start">
-                          <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
-                          Delivery to pickup locations
-                        </li>
-                        <li className="flex items-start">
-                          <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
-                          Scheduled delivery windows
-                        </li>
-                      </ul>
-                    </section>
-                  </CardContent>
-                </Card>
-              </div>
-            )}
-
-            {activeTab === 'international' && (
-              <div className="space-y-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center">
-                      <Globe className="w-5 h-5 mr-2 text-red-500" />
-                      International Shipping
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">International Delivery</h3>
-                      <p className="text-gray-600 dark:text-gray-300 mb-4">
-                        We ship to over 200 countries and territories worldwide. International shipping times vary by destination and selected service level.
-                      </p>
-                    </section>
-
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">Customs and Duties</h3>
-                      <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                        <li className="flex items-start">
-                          <AlertTriangle className="w-4 h-4 mr-2 text-orange-500 mt-0.5" />
-                          Customs duties and taxes are the responsibility of the recipient
-                        </li>
-                        <li className="flex items-start">
-                          <AlertTriangle className="w-4 h-4 mr-2 text-orange-500 mt-0.5" />
-                          Some countries may have import restrictions on certain products
-                        </li>
-                        <li className="flex items-start">
-                          <AlertTriangle className="w-4 h-4 mr-2 text-orange-500 mt-0.5" />
-                          Packages may be subject to customs inspection and delays
-                        </li>
-                      </ul>
-                    </section>
-
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">International Shipping Rates</h3>
-                      <div className="space-y-3">
-                        <div className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                          <span className="font-medium">Express International</span>
-                          <span className="text-sm text-gray-600 dark:text-gray-300">$29.99 - $79.99</span>
-                        </div>
-                        <div className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                          <span className="font-medium">Standard International</span>
-                          <span className="text-sm text-gray-600 dark:text-gray-300">$19.99 - $49.99</span>
-                        </div>
-                        <div className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                          <span className="font-medium">Economy International</span>
-                          <span className="text-sm text-gray-600 dark:text-gray-300">$14.99 - $29.99</span>
-                        </div>
-                      </div>
-                    </section>
-
-                    <section>
-                      <h3 className="text-lg font-semibold mb-3">Documentation</h3>
-                      <p className="text-gray-600 dark:text-gray-300 mb-4">
-                        All international shipments include proper customs documentation. We provide commercial invoices and any required certificates for your order.
-                      </p>
-                    </section>
-                  </CardContent>
-                </Card>
-              </div>
-            )}
-
-            {/* Contact Information */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <Mail className="w-5 h-5 mr-2 text-blue-500" />
-                  Shipping Support Contact
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <h4 className="font-semibold mb-2">Shipping Department</h4>
-                    <p className="text-gray-600 dark:text-gray-300 mb-2">
-                      <Mail className="w-4 h-4 inline mr-2" />
-                      shipping@aveenix.com
+          {activeTab === 'options' && (
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Package className="w-5 h-5 mr-2 text-orange-500" />
+                    Shipping Options & Pricing
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Standard Shipping</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Free standard shipping on orders over $50. Delivery typically takes 5-7 business days within the continental US.
                     </p>
-                    <p className="text-gray-600 dark:text-gray-300">
-                      <Phone className="w-4 h-4 inline mr-2" />
-                      +1 (555) 123-4567
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Express Shipping</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Express shipping available for $9.99 flat rate. Delivery in 2-3 business days to most locations.
                     </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Overnight Shipping</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Next business day delivery available for $19.99. Order by 2 PM ET for next day delivery.
+                    </p>
+                  </section>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {activeTab === 'zones' && (
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Globe className="w-5 h-5 mr-2 text-orange-500" />
+                    Shipping Zones & Delivery Times
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Delivery Zones</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      We ship nationwide with different delivery times based on your location relative to our fulfillment centers.
+                    </p>
+                  </section>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {shippingZones.map((zone, index) => (
+                      <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <h4 className="font-semibold mb-1">{zone.zone}</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">{zone.description}</p>
+                          </div>
+                          <div className="flex items-center">
+                            <span className="text-sm font-medium text-orange-600 dark:text-orange-400">{zone.timeframe}</span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                  <div>
-                    <h4 className="font-semibold mb-2">International Support</h4>
-                    <p className="text-gray-600 dark:text-gray-300 mb-2">
-                      <Globe className="w-4 h-4 inline mr-2" />
-                      Global Shipping Assistance
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {activeTab === 'tracking' && (
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <MapPin className="w-5 h-5 mr-2 text-orange-500" />
+                    Order Tracking Information
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Tracking Your Order</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Once your order ships, you'll receive a tracking number via email. You can track your package using our tracking tool or directly with the carrier.
                     </p>
-                    <p className="text-gray-600 dark:text-gray-300">
-                      <Mail className="w-4 h-4 inline mr-2" />
-                      international@aveenix.com
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Tracking Updates</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Tracking information is updated regularly and may take 24-48 hours to appear in the system after shipping.
                     </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Delivery Confirmation</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      You'll receive a delivery confirmation email when your package is successfully delivered.
+                    </p>
+                  </section>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {activeTab === 'international' && (
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Globe className="w-5 h-5 mr-2 text-orange-500" />
+                    International Shipping
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">International Delivery</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      We ship to over 200 countries worldwide. International shipping times vary by destination and shipping method selected.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Customs & Duties</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      International orders may be subject to customs duties and taxes. These charges are not included in the order total and are the responsibility of the recipient.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Restrictions</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Certain products may be restricted from international shipping due to customs regulations or carrier limitations.
+                    </p>
+                  </section>
+                </CardContent>
+              </Card>
+            </div>
+          )}
         </div>
       </div>
     </MainEcommerceLayout>
