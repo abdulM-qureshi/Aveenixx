@@ -85,12 +85,40 @@ export default function Contact() {
     });
   };
 
+  const contactNavigation = (
+    <>
+      {[
+        { id: 'contact', label: 'Contact Methods', icon: Phone },
+        { id: 'form', label: 'Send Message', icon: Send },
+        { id: 'offices', label: 'Our Offices', icon: MapPin },
+        { id: 'faq', label: 'FAQ', icon: MessageSquare }
+      ].map((tab) => {
+        const IconComponent = tab.icon;
+        return (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap rounded-lg ${
+              activeTab === tab.id
+                ? 'bg-white/20 text-white shadow-sm'
+                : 'text-black hover:text-white hover:bg-white/10'
+            }`}
+          >
+            <IconComponent className="w-4 h-4" />
+            <span>{tab.label}</span>
+          </button>
+        );
+      })}
+    </>
+  );
+
   return (
     <MainEcommerceLayout 
       showSearch={false} 
       showEcommerceActions={false} 
       showProductCategories={false}
       subtitle="Contact"
+      customSubNavContent={contactNavigation}
     >
       
       {/* Hero Section */}
@@ -140,35 +168,7 @@ export default function Contact() {
         <div className="absolute bottom-1/3 right-1/4 w-20 h-20 bg-white/5 rounded-full animate-bounce opacity-30"></div>
       </div>
 
-      {/* Navigation Tabs */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-20 shadow-lg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex space-x-4 overflow-x-auto">
-            {[
-              { id: 'contact', label: 'Contact Methods', icon: Phone },
-              { id: 'form', label: 'Send Message', icon: Send },
-              { id: 'offices', label: 'Our Offices', icon: MapPin },
-              { id: 'faq', label: 'FAQ', icon: MessageSquare }
-            ].map((tab) => {
-              const IconComponent = tab.icon;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center space-x-2 py-4 px-4 border-b-3 text-sm font-semibold transition-all duration-200 whitespace-nowrap rounded-t-lg ${
-                    activeTab === tab.id
-                      ? 'border-blue-500 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 shadow-sm'
-                      : 'border-transparent text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/50'
-                  }`}
-                >
-                  <IconComponent className="w-5 h-5" />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">

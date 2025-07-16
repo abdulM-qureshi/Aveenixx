@@ -12,6 +12,7 @@ interface MainEcommerceLayoutProps {
   showEcommerceActions?: boolean;
   showProductCategories?: boolean;
   subtitle?: string;
+  customSubNavContent?: React.ReactNode;
 }
 
 export default function MainEcommerceLayout({ 
@@ -19,7 +20,8 @@ export default function MainEcommerceLayout({
   showSearch = true, 
   showEcommerceActions = true, 
   showProductCategories = true,
-  subtitle = "Express"
+  subtitle = "Express",
+  customSubNavContent
 }: MainEcommerceLayoutProps) {
   const isMobile = useIsMobile();
   const [isActualMobile, setIsActualMobile] = useState(false);
@@ -43,7 +45,7 @@ export default function MainEcommerceLayout({
           <HeaderUtility />
           <div className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
             <MainNavbar showSearch={showSearch} showEcommerceActions={showEcommerceActions} subtitle={subtitle} />
-            <SubNavbar showProductCategories={showProductCategories} />
+            <SubNavbar showProductCategories={showProductCategories} customContent={customSubNavContent} />
           </div>
         </>
       )}
