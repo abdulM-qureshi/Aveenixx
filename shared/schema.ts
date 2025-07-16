@@ -18,6 +18,11 @@ export const users = pgTable("users", {
   lastName: text("last_name"),
   phone: text("phone"),
   isActive: boolean("is_active").default(true),
+  // User preferences for localization
+  preferredCountry: text("preferred_country").default("US"),
+  preferredLanguage: text("preferred_language").default("en"),
+  preferredCurrency: text("preferred_currency").default("USD"),
+  timezone: text("timezone").default("America/New_York"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

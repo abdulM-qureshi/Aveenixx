@@ -35,18 +35,18 @@ export default function HeaderUtility() {
     setOpenDropdown(openDropdown === dropdown ? null : dropdown);
   };
 
-  const selectCountry = (country: any) => {
-    setSelectedCountry(country);
+  const selectCountry = async (country: any) => {
+    await setSelectedCountry(country);
     setOpenDropdown(null);
   };
 
-  const selectLanguage = (language: any) => {
-    setSelectedLanguage(language);
+  const selectLanguage = async (language: any) => {
+    await setSelectedLanguage(language);
     setOpenDropdown(null);
   };
 
-  const selectCurrency = (currency: any) => {
-    setSelectedCurrency(currency);
+  const selectCurrency = async (currency: any) => {
+    await setSelectedCurrency(currency);
     setOpenDropdown(null);
   };
 

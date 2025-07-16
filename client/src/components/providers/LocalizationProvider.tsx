@@ -79,69 +79,110 @@ export const LocalizationProvider: React.FC<{ children: React.ReactNode }> = ({ 
   useEffect(() => {
     const loadUserPreferences = async () => {
       if (isLoggedIn && user) {
-        // Check if user has saved preferences
-        const savedPrefs = localStorage.getItem(`user_prefs_${user.id}`);
-        
-        if (savedPrefs) {
-          try {
-            const parsed = JSON.parse(savedPrefs);
-            const country = countries.find(c => c.code === parsed.country) || countries[0];
-            const language = languages.find(l => l.code === parsed.language) || languages[0];
-            const currency = currencies.find(c => c.code === parsed.currency) || currencies[0];
-            
-            setSelectedCountry(country);
-            setSelectedLanguage(language);
-            setSelectedCurrency(currency);
-          } catch (error) {
-            // Error loading saved preferences
-            autoDetectPreferences();
+        // Get user preferences from backend
+        try {
+          const response = await fetch('/api/user/preferences', {
+            headers: {
+              'user-id': user.id.toString()
+            }
+          });
+          
+          if (response.ok) {
+            const preferences = await response.json();
+            setSelectedCountry(preferences.country);
+            setSelectedLanguage(preferences.language);
+            setSelectedCurrency(preferences.currency);
+          } else {
+            // Auto-detect for new user
+            await autoDetectPreferences();
           }
-        } else {
-          // Auto-detect for new user
-          autoDetectPreferences();
+        } catch (error) {
+          console.error('Error loading user preferences:', error);
+          await autoDetectPreferences();
         }
       } else {
         // Guest user - use auto-detection
-        autoDetectPreferences();
+        await autoDetectPreferences();
       }
     };
 
-    const autoDetectPreferences = () => {
-      // Detect browser language
-      const browserLang = navigator.language.split('-')[0];
-      const userLanguage = languages.find(l => l.code === browserLang) || languages[0];
-      
-      // Default to US country and USD currency for simplicity
-      const defaultCountry = countries[0]; // US
-      const defaultCurrency = currencies[0]; // USD
-      
-      setSelectedCountry(defaultCountry);
-      setSelectedLanguage(userLanguage);
-      setSelectedCurrency(defaultCurrency);
+    const autoDetectPreferences = async () => {
+      try {
+        // Auto-detect location from backend
+        const response = await fetch('/api/user/auto-detect-location', {
+          method: 'POST'
+        });
+        
+        if (response.ok) {
+          const data = await response.json();
+          setSelectedCountry(data.detected.country);
+          setSelectedLanguage(data.detected.language);
+          setSelectedCurrency(data.detected.currency);
+        } else {
+          // Fallback to browser language detection
+          const browserLang = navigator.language.split('-')[0];
+          const userLanguage = languages.find(l => l.code === browserLang) || languages[0];
+          
+          setSelectedCountry(countries[0]); // US
+          setSelectedLanguage(userLanguage);
+          setSelectedCurrency(currencies[0]); // USD
+        }
+      } catch (error) {
+        console.error('Error auto-detecting preferences:', error);
+        // Final fallback
+        const browserLang = navigator.language.split('-')[0];
+        const userLanguage = languages.find(l => l.code === browserLang) || languages[0];
+        
+        setSelectedCountry(countries[0]); // US
+        setSelectedLanguage(userLanguage);
+        setSelectedCurrency(currencies[0]); // USD
+      }
     };
 
     loadUserPreferences();
   }, [isLoggedIn, user]);
 
-  // Save preferences when user makes changes
-  useEffect(() => {
+  // Save preferences to backend when user makes changes
+  const saveUserPreferences = async (preferences: any) => {
     if (isLoggedIn && user) {
-      const prefs = {
-        country: selectedCountry.code,
-        language: selectedLanguage.code,
-        currency: selectedCurrency.code
-      };
-      localStorage.setItem(`user_prefs_${user.id}`, JSON.stringify(prefs));
+      try {
+        await fetch('/api/user/preferences', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'user-id': user.id.toString()
+          },
+          body: JSON.stringify(preferences)
+        });
+      } catch (error) {
+        console.error('Error saving user preferences:', error);
+      }
     }
-  }, [selectedCountry, selectedLanguage, selectedCurrency, isLoggedIn, user]);
+  };
+
+  // Enhanced selection functions that save to backend
+  const selectCountry = async (country: Country) => {
+    setSelectedCountry(country);
+    await saveUserPreferences({ preferredCountry: country.code });
+  };
+
+  const selectLanguage = async (language: Language) => {
+    setSelectedLanguage(language);
+    await saveUserPreferences({ preferredLanguage: language.code });
+  };
+
+  const selectCurrency = async (currency: Currency) => {
+    setSelectedCurrency(currency);
+    await saveUserPreferences({ preferredCurrency: currency.code });
+  };
 
   const value = {
     selectedCountry,
     selectedLanguage,
     selectedCurrency,
-    setSelectedCountry,
-    setSelectedLanguage,
-    setSelectedCurrency,
+    setSelectedCountry: selectCountry,
+    setSelectedLanguage: selectLanguage,
+    setSelectedCurrency: selectCurrency,
     countries,
     languages,
     currencies

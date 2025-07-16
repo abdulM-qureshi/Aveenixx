@@ -7,6 +7,7 @@ import { registerCompleteEcommerceRoutes } from "./complete-ecommerce-routes";
 import { seedInitialData } from "./seed-data";
 import { createPaymentIntent, retrievePaymentIntent, confirmPaymentIntent, createRefund, listPaymentIntents } from "./stripe";
 import vendorRoutes from "./routes/vendorRoutes";
+import userPreferencesRoutes from "./user-preferences-routes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize database with sample data
@@ -254,6 +255,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Register vendor routes
   app.use('/api/vendor', vendorRoutes);
+
+  // Register user preferences routes
+  app.use(userPreferencesRoutes);
 
   const httpServer = createServer(app);
 

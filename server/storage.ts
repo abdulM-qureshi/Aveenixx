@@ -18,6 +18,12 @@ export interface IStorage {
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
   updateUser(id: number, user: Partial<InsertUser>): Promise<User | undefined>;
+  updateUserPreferences(userId: number, preferences: {
+    preferredCountry?: string;
+    preferredLanguage?: string;
+    preferredCurrency?: string;
+    timezone?: string;
+  }): Promise<User | undefined>;
   
   // Product management
   getProduct(id: string): Promise<Product | undefined>;
@@ -98,6 +104,19 @@ export class DatabaseStorage implements IStorage {
 
   async updateUser(id: number, userData: Partial<InsertUser>): Promise<User | undefined> {
     const [user] = await db.update(users).set({ ...userData, updatedAt: new Date() }).where(eq(users.id, id)).returning();
+    return user;
+  }
+
+  async updateUserPreferences(userId: number, preferences: {
+    preferredCountry?: string;
+    preferredLanguage?: string;
+    preferredCurrency?: string;
+    timezone?: string;
+  }): Promise<User | undefined> {
+    const [user] = await db.update(users).set({ 
+      ...preferences, 
+      updatedAt: new Date() 
+    }).where(eq(users.id, userId)).returning();
     return user;
   }
 
