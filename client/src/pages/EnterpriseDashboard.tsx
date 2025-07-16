@@ -6885,11 +6885,11 @@ export default function EnterpriseDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900">
+    <div className="h-screen bg-gray-100 dark:bg-gray-900 flex flex-col">
       {/* Header Utility Bar */}
       <HeaderUtility />
       
-      <div className="flex h-screen bg-gray-100 dark:bg-gray-900">
+      <div className="flex flex-1 bg-gray-100 dark:bg-gray-900">
       {/* Sidebar */}
       <div className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-white dark:bg-gray-800 shadow-lg transition-all duration-300 flex flex-col`}>
         {/* Sidebar Header */}
@@ -7017,9 +7017,9 @@ export default function EnterpriseDashboard() {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col min-h-0">
         {/* Top Header */}
-        <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+        <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
           <div className="flex items-center justify-between h-16 px-6">
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-2 text-sm">
@@ -7457,7 +7457,7 @@ export default function EnterpriseDashboard() {
         </header>
 
         {/* Main Content Area */}
-        <main className="flex-1 overflow-auto p-6">
+        <main className="flex-1 min-h-0 overflow-y-auto p-6">
           <div className="max-w-7xl mx-auto">
             <div className="mb-6">
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
@@ -7473,7 +7473,7 @@ export default function EnterpriseDashboard() {
         </main>
 
         {/* Footer - Full Width with Better Spacing */}
-        <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-8 py-3">
+        <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-8 py-3 flex-shrink-0">
           <div className="w-full max-w-none">
             <div className="flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0">
               {/* Left side - Legal Links */}
