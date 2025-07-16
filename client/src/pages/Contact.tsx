@@ -552,16 +552,9 @@ export default function Contact() {
                     onClick={() => setActiveFAQCategory(category.id)}
                     className={`mb-2 ${
                       activeFAQCategory === category.id 
-                        ? 'text-white' 
-                        : 'hover:text-white'
+                        ? 'bg-blue-600 hover:bg-blue-700 border-blue-600 text-white' 
+                        : 'border-blue-600 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20'
                     }`}
-                    style={activeFAQCategory === category.id ? {
-                      backgroundColor: 'var(--primary-color)',
-                      borderColor: 'var(--primary-color)'
-                    } : {
-                      borderColor: 'var(--primary-color)',
-                      color: 'var(--primary-color)'
-                    }}
                   >
                     {category.name}
                   </Button>
