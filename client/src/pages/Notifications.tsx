@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
 import { 
   Bell, 
-  Search, 
   Filter, 
   Check, 
   X, 
@@ -162,7 +161,7 @@ const getNotificationColor = (type: string) => {
 
 export default function Notifications() {
   const [notifications, setNotifications] = useState<Notification[]>(mockNotifications);
-  const [searchTerm, setSearchTerm] = useState('');
+
   const [filterType, setFilterType] = useState('all');
   const [filterStatus, setFilterStatus] = useState('all');
   const [sortBy, setSortBy] = useState('newest');
@@ -172,14 +171,7 @@ export default function Notifications() {
   const filteredNotifications = useMemo(() => {
     let filtered = notifications;
 
-    // Search filter
-    if (searchTerm) {
-      filtered = filtered.filter(
-        (notification) =>
-          notification.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          notification.message.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-    }
+
 
     // Type filter
     if (filterType !== 'all') {
@@ -206,7 +198,7 @@ export default function Notifications() {
     });
 
     return filtered;
-  }, [notifications, searchTerm, filterType, filterStatus, sortBy]);
+  }, [notifications, filterType, filterStatus, sortBy]);
 
   const unreadCount = notifications.filter(n => !n.read).length;
   const importantCount = notifications.filter(n => n.important && !n.read).length;
@@ -292,18 +284,9 @@ export default function Notifications() {
 
         {/* Controls */}
         <div className="mb-6 space-y-4">
-          {/* Search and Filter Toggle */}
+          {/* Filter Toggle */}
           <div className="flex flex-col sm:flex-row gap-4">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-              <Input
-                type="text"
-                placeholder="Search notifications..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
-              />
-            </div>
+            <div className="flex-1"></div>
             <div className="flex items-center space-x-2">
               <Button
                 variant="outline"
@@ -536,8 +519,8 @@ export default function Notifications() {
                 No notifications found
               </h3>
               <p className="text-gray-600 dark:text-gray-400">
-                {searchTerm || filterType !== 'all' || filterStatus !== 'all'
-                  ? 'Try adjusting your search or filters.'
+                {filterType !== 'all' || filterStatus !== 'all'
+                  ? 'Try adjusting your filters.'
                   : 'You\'re all caught up! No notifications to display.'}
               </p>
             </CardContent>
