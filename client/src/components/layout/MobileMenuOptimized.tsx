@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { X, Menu, ChevronDown, ChevronRight, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, ShoppingBag, UserCircle, LogOut, Headphones, User } from "lucide-react";
+import { X, Menu, ChevronDown, ChevronRight, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, ShoppingBag, UserCircle, LogOut, Headphones, User, Bell } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTheme } from "../providers/ThemeProvider";
 import { useAuth } from "../providers/AuthProvider";
@@ -82,6 +82,7 @@ export default function MobileMenu() {
 
   // Account menu items
   const accountItems = [
+    { icon: Bell, label: "Notifications", action: () => { setLocation('/notifications'); closeMenu(); } },
     { icon: Store, label: "Sellers", action: () => {} },
     { icon: MapPin, label: "Store Locator", action: () => { setIsStoreLocatorOpen(true); setIsOpen(false); } },
     { icon: Package, label: "Track Order", action: () => {} },
