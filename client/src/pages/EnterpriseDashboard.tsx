@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { useTheme } from '@/components/providers/ThemeProvider';
+import { useLocalization } from '@/components/providers/LocalizationProvider';
 import { 
   LayoutDashboard, 
   ShoppingCart, 
@@ -88,6 +89,7 @@ import DesktopColorPicker from '@/components/ui/DesktopColorPicker';
 export default function EnterpriseDashboard() {
   const [, setLocation] = useLocation();
   const [activeTab, setActiveTab] = useState('overview');
+  const { selectedCountry, setSelectedCountry, countries } = useLocalization();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [userRole, setUserRole] = useState<'superadmin' | 'admin' | 'vendor' | 'customer' | 'business'>('admin');
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
@@ -6177,6 +6179,23 @@ export default function EnterpriseDashboard() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Country/Region
+                </label>
+                <select 
+                  value={selectedCountry} 
+                  onChange={(e) => setSelectedCountry(e.target.value)}
+                  className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                >
+                  {countries.map((country) => (
+                    <option key={country.code} value={country.code}>
+                      {country.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Time Zone
