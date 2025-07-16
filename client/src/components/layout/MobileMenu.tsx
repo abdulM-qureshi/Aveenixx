@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { X, Menu, ChevronDown, ChevronRight, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, ShoppingBag, UserCircle, LogOut, Headphones, User } from "lucide-react";
+import { useLocation } from "wouter";
 import { useTheme } from "../providers/ThemeProvider";
 import { useAuth } from "../providers/AuthProvider";
 import { useLocalization } from "../providers/LocalizationProvider";
@@ -12,6 +13,7 @@ export default function MobileMenu() {
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
   const { user, isLoggedIn, logout } = useAuth();
   const { selectedCountry, selectedLanguage, selectedCurrency, setSelectedCountry, setSelectedLanguage, setSelectedCurrency, countries, languages, currencies } = useLocalization();
+  const [, setLocation] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
@@ -574,7 +576,7 @@ export default function MobileMenu() {
                             <span className="flex-1 font-medium text-sm">Welcome, {user?.name}!</span>
                           </div>
                           <button 
-                            onClick={() => setLocation('/account')}
+                            onClick={() => { setLocation('/account'); closeMenu(); }}
                             className="flex items-center text-gray-600 dark:text-gray-300 hover-color-text hover:bg-gray-100 dark:hover:bg-gray-700 py-1.5 px-2 rounded-lg transition-all duration-200 w-full text-left"
                           >
                             <User className="w-4 h-4 mr-2 theme-color" />

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { X, Menu, ChevronDown, ChevronRight, Globe, Languages, DollarSign, Moon, Palette, Store, MapPin, Package, ShoppingBag, UserCircle, LogOut, Headphones, User } from "lucide-react";
+import { useLocation } from "wouter";
 import { useTheme } from "../providers/ThemeProvider";
 import { useAuth } from "../providers/AuthProvider";
 import { useLocalization } from "../providers/LocalizationProvider";
@@ -17,6 +18,7 @@ export default function MobileMenu() {
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
   const { user, isLoggedIn, logout } = useAuth();
   const { selectedCountry, selectedLanguage, selectedCurrency, setSelectedCountry, setSelectedLanguage, setSelectedCurrency, countries, languages, currencies } = useLocalization();
+  const [, setLocation] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
@@ -252,7 +254,7 @@ export default function MobileMenu() {
                             )}
                             <span className="flex-1 font-medium text-sm">Welcome, {user?.name}!</span>
                           </div>
-                          <button onClick={() => setLocation('/account')} className={BUTTON_CLASSES}><User className="w-4 h-4 mr-2 theme-color" /><span className="flex-1 text-sm">My Account</span></button>
+                          <button onClick={() => { setLocation('/account'); closeMenu(); }} className={BUTTON_CLASSES}><User className="w-4 h-4 mr-2 theme-color" /><span className="flex-1 text-sm">My Account</span></button>
                           <button onClick={logout} className={BUTTON_CLASSES}><LogOut className="w-4 h-4 mr-2 theme-color" /><span className="flex-1 text-sm">Logout</span></button>
                         </>
                       )}
