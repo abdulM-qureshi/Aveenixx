@@ -108,13 +108,14 @@ export default function Contact() {
     });
   };
 
-  // Counter animation hook
+  // Counter animation hooks - moved to top level to avoid conditional hook calls
   const useCounterAnimation = (targetValue: number, duration: number = 2000) => {
     const [count, setCount] = useState(0);
     const countRef = useRef<NodeJS.Timeout | null>(null);
 
     useEffect(() => {
       if (activeTab === 'contact') {
+        setCount(0); // Reset count when switching to contact tab
         const increment = targetValue / (duration / 50);
         let currentValue = 0;
         
@@ -127,6 +128,8 @@ export default function Contact() {
             setCount(Math.floor(currentValue));
           }
         }, 50);
+      } else {
+        setCount(targetValue); // Show final value when not on contact tab
       }
 
       return () => {
@@ -136,6 +139,12 @@ export default function Contact() {
 
     return count;
   };
+
+  // Call all counter animations at the top level
+  const customerCounter = useCounterAnimation(50, 2000);
+  const responseTimeCounter = useCounterAnimation(2, 1500);
+  const satisfactionCounter = useCounterAnimation(99, 2500);
+  const supportCounter = useCounterAnimation(24, 1800);
 
   const contactNavigation = (
     <>
@@ -267,7 +276,7 @@ export default function Contact() {
                   suffix="K+" 
                   label="Happy Customers" 
                   color="blue"
-                  counter={useCounterAnimation(50, 2000)}
+                  counter={customerCounter}
                 />
                 <StatCard 
                   icon={Zap} 
@@ -275,7 +284,7 @@ export default function Contact() {
                   suffix=" min" 
                   label="Avg Response Time" 
                   color="green"
-                  counter={useCounterAnimation(2, 1500)}
+                  counter={responseTimeCounter}
                 />
                 <StatCard 
                   icon={Award} 
@@ -283,7 +292,7 @@ export default function Contact() {
                   suffix="%" 
                   label="Satisfaction Rate" 
                   color="purple"
-                  counter={useCounterAnimation(99, 2500)}
+                  counter={satisfactionCounter}
                 />
                 <StatCard 
                   icon={Shield} 
@@ -291,7 +300,7 @@ export default function Contact() {
                   suffix="/7" 
                   label="Support Available" 
                   color="orange"
-                  counter={useCounterAnimation(24, 1800)}
+                  counter={supportCounter}
                 />
               </div>
             </div>
