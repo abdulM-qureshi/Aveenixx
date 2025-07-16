@@ -158,7 +158,14 @@ export default function MobileOptimizedNavbar() {
             ))}
           </div>
           <div className="p-3 border-t border-gray-200 dark:border-gray-600">
-            <button className="w-full text-center text-sm text-primary-color hover:underline" style={{ color: 'var(--primary-color)' }}>
+            <button 
+              onClick={() => {
+                setLocation('/notifications');
+                setIsNotificationOpen(false);
+              }}
+              className="w-full text-center text-sm text-primary-color hover:underline" 
+              style={{ color: 'var(--primary-color)' }}
+            >
               View All Notifications
             </button>
           </div>

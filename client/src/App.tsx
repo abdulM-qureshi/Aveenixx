@@ -38,6 +38,7 @@ import Addresses from "@/pages/Addresses";
 import Wishlist from "@/pages/Wishlist";
 import OrderHistory from "@/pages/OrderHistory";
 import ProfileSettings from "@/pages/ProfileSettings";
+import Notifications from "@/pages/Notifications";
 
 // Legal & Information Pages
 import About from "@/pages/About";
@@ -103,6 +104,7 @@ function Router() {
       <Route path="/account" component={EnterpriseDashboard} />
       <Route path="/account-dashboard" component={EnterpriseDashboard} />
       <Route path="/orders" component={OrderHistory} />
+      <Route path="/notifications" component={Notifications} />
       <Route path="/settings" component={ProfileSettings} />
       <Route path="/addresses" component={Addresses} />
       <Route path="/wishlist" component={Wishlist} />

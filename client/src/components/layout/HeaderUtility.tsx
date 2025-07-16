@@ -215,7 +215,13 @@ export default function HeaderUtility() {
                   </div>
                 </div>
                 <div className="p-3 border-t border-gray-200 dark:border-gray-600">
-                  <button className="w-full text-center text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
+                  <button 
+                    onClick={() => {
+                      setLocation('/notifications');
+                      setOpenDropdown(null);
+                    }}
+                    className="w-full text-center text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+                  >
                     View all notifications
                   </button>
                 </div>

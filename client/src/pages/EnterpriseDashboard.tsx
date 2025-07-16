@@ -5085,7 +5085,11 @@ export default function EnterpriseDashboard() {
           </div>
           
           <div className="mt-4 text-center">
-            <Button variant="outline" size="sm">
+            <Button 
+              variant="outline" 
+              size="sm"
+              onClick={() => setLocation('/notifications')}
+            >
               View All Notifications
             </Button>
           </div>
@@ -7233,7 +7237,12 @@ export default function EnterpriseDashboard() {
                     </div>
                     
                     <div className="p-3 border-t border-gray-200 dark:border-gray-700">
-                      <Button variant="ghost" size="sm" className="w-full">
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        className="w-full"
+                        onClick={() => setLocation('/notifications')}
+                      >
                         View All Notifications
                       </Button>
                     </div>
