@@ -39,50 +39,52 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
               className="hidden md:flex flex-grow mx-4 max-w-2xl"
             />
           )}
-          {showEcommerceActions && (
+          {showEcommerceActions ? (
             <div className="flex space-x-4 md:space-x-6 items-center text-gray-900 dark:text-white">
-            <Link href="/compare" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
-              <Scale className="w-4 h-4 mr-2" />
-              <span>Compare</span>
-            </Link>
-            <Link href="/wishlist" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
-              <i className="far fa-heart mr-2 text-sm"></i>
-              <span>Wishlist</span>
-            </Link>
+              <Link href="/compare" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
+                <Scale className="w-4 h-4 mr-2" />
+                <span>Compare</span>
+              </Link>
+              <Link href="/wishlist" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
+                <i className="far fa-heart mr-2 text-sm"></i>
+                <span>Wishlist</span>
+              </Link>
 
-            <button 
-              onClick={() => isLoggedIn ? {} : setIsLoginOpen(true)}
-              className="transition-colors flex items-center hover-color-text text-sm font-normal"
-            >
-              {isLoggedIn ? (
-                <>
-                  {user?.avatar ? (
-                    <img 
-                      src={user.avatar} 
-                      alt={user.name}
-                      className="w-4 h-4 mr-2 rounded-full"
-                    />
-                  ) : (
+              <button 
+                onClick={() => isLoggedIn ? {} : setIsLoginOpen(true)}
+                className="transition-colors flex items-center hover-color-text text-sm font-normal"
+              >
+                {isLoggedIn ? (
+                  <>
+                    {user?.avatar ? (
+                      <img 
+                        src={user.avatar} 
+                        alt={user.name}
+                        className="w-4 h-4 mr-2 rounded-full"
+                      />
+                    ) : (
+                      <User className="w-4 h-4 mr-2" />
+                    )}
+                    <span className="hidden md:block">Hi, {user?.name}</span>
+                  </>
+                ) : (
+                  <>
                     <User className="w-4 h-4 mr-2" />
-                  )}
-                  <span className="hidden md:block">Hi, {user?.name}</span>
-                </>
-              ) : (
-                <>
-                  <User className="w-4 h-4 mr-2" />
-                  <span className="hidden md:block">Login</span>
-                </>
-              )}
-            </button>
-            <button 
-              onClick={() => setIsCartOpen(true)}
-              className="transition-colors flex items-center hover-color-text text-sm font-normal ml-2"
-            >
-              <ShoppingCart className="w-4 h-4 mr-2" />
-              <span className="hidden md:block">Cart</span>
-              <span className="ml-1 text-sm font-semibold hidden lg:inline">${cartTotal}</span>
-            </button>
-          </div>
+                    <span className="hidden md:block">Login</span>
+                  </>
+                )}
+              </button>
+              <button 
+                onClick={() => setIsCartOpen(true)}
+                className="transition-colors flex items-center hover-color-text text-sm font-normal ml-2"
+              >
+                <ShoppingCart className="w-4 h-4 mr-2" />
+                <span className="hidden md:block">Cart</span>
+                <span className="ml-1 text-sm font-semibold hidden lg:inline">${cartTotal}</span>
+              </button>
+            </div>
+          ) : (
+            <div className="w-60"></div>
           )}
         </div>
       </div>
