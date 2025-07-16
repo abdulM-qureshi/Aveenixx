@@ -257,7 +257,7 @@ export async function seedInitialData() {
         originalPrice: "279.99",
         category: "Electronics",
         brand: "Apple",
-        imageUrl: "https://images.unsplash.com/photo-1603351154351-5e2d2600d03c?w=500&h=500&fit=crop",
+        imageUrl: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=500&h=500&fit=crop",
         rating: "4.7",
         reviewCount: 4567,
         isNew: true,
