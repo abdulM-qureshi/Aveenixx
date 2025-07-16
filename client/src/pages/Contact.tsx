@@ -202,17 +202,15 @@ export default function Contact() {
         <div className="absolute bottom-1/3 right-1/4 w-16 h-16 bg-white/5 rounded-full animate-bounce opacity-30"></div>
       </div>
 
-
-
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
         {/* Contact Methods Tab */}
         {activeTab === 'contact' && (
-          <div className="space-y-10">
+          <div className="space-y-8">
             {/* Contact Methods Grid */}
             <div>
-              <div className="text-center mb-10">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+              <div className="text-center mb-8">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">
                   Choose Your Preferred Contact Method
                 </h2>
                 <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -253,8 +251,8 @@ export default function Contact() {
             </div>
 
             {/* Stats Section */}
-            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl p-8 border border-blue-100 dark:border-blue-800">
-              <div className="text-center mb-8">
+            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl p-6 border border-blue-100 dark:border-blue-800">
+              <div className="text-center mb-6">
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
                   Why Choose Our Support
                 </h3>
@@ -315,9 +313,9 @@ export default function Contact() {
                   Fill out the form below and we'll get back to you within 24 hours
                 </p>
               </CardHeader>
-              <CardContent className="p-6">
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <CardContent className="p-5">
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
                       <Label htmlFor="name" className="text-base font-medium">Full Name</Label>
                       <Input
@@ -416,8 +414,8 @@ export default function Contact() {
 
         {/* Offices Tab */}
         {activeTab === 'offices' && (
-          <div className="space-y-8">
-            <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">
+          <div className="space-y-6">
+            <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-8">
               Our Global Office Locations
             </h2>
             
@@ -437,7 +435,7 @@ export default function Contact() {
                       {office.city}
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="p-6 space-y-4">
+                  <CardContent className="p-5 space-y-4">
                     <div className="flex items-start">
                       <MapPin className="w-5 h-5 mr-3 mt-0.5 text-gray-400 flex-shrink-0" />
                       <div>
@@ -478,7 +476,7 @@ export default function Contact() {
                   Business Hours
                 </CardTitle>
               </CardHeader>
-              <CardContent className="p-6">
+              <CardContent className="p-5">
                 <div className="space-y-4">
                   <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
                     <span className="text-gray-600 dark:text-gray-400 font-medium">Monday - Friday</span>
@@ -492,7 +490,7 @@ export default function Contact() {
                     <span className="text-gray-600 dark:text-gray-400 font-medium">Sunday</span>
                     <span className="font-semibold text-gray-900 dark:text-white">{businessHours.sunday}</span>
                   </div>
-                  <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 mt-6">
+                  <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 mt-4">
                     <div className="flex items-center text-blue-600 dark:text-blue-400">
                       <Globe className="w-5 h-5 mr-3" />
                       <span className="font-medium">{businessHours.onlineSupport}</span>
@@ -506,14 +504,14 @@ export default function Contact() {
 
         {/* FAQ Tab */}
         {activeTab === 'faq' && (
-          <div className="space-y-6">
-            <div className="text-center mb-6">
-              <div className="flex items-center justify-center mb-4">
+          <div className="space-y-5">
+            <div className="text-center mb-5">
+              <div className="flex items-center justify-center mb-3">
                 <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full">
                   <HelpCircle className="w-8 h-8 text-blue-600 dark:text-blue-400" />
                 </div>
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
                 Frequently Asked Questions
               </h2>
               <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -522,7 +520,7 @@ export default function Contact() {
             </div>
 
             {/* FAQ Search */}
-            <div className="max-w-2xl mx-auto mb-5">
+            <div className="max-w-2xl mx-auto mb-4">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <Input
@@ -536,7 +534,7 @@ export default function Contact() {
             </div>
 
             {/* FAQ Categories */}
-            <div className="max-w-5xl mx-auto mb-6">
+            <div className="max-w-5xl mx-auto mb-5">
               <div className="flex flex-wrap gap-2 justify-center">
                 {faqCategories.map((category) => (
                   <Button
@@ -552,15 +550,15 @@ export default function Contact() {
             </div>
 
             {/* FAQ Items */}
-            <div className="max-w-4xl mx-auto space-y-3">
+            <div className="max-w-4xl mx-auto space-y-2">
               {filteredFAQs.map((faq) => (
                 <Card key={faq.id} className="hover:border-blue-300 transition-colors">
                   <CardContent className="p-0">
                     <button
                       onClick={() => setExpandedFAQ(expandedFAQ === faq.id ? null : faq.id)}
-                      className="w-full p-5 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                      className="w-full p-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                     >
-                      <span className="text-lg font-medium text-gray-900 dark:text-white pr-4">
+                      <span className="text-base font-medium text-gray-900 dark:text-white pr-4">
                         {faq.question}
                       </span>
                       {expandedFAQ === faq.id ? (
@@ -570,7 +568,7 @@ export default function Contact() {
                       )}
                     </button>
                     {expandedFAQ === faq.id && (
-                      <div className="px-5 pb-5 border-t border-gray-200 dark:border-gray-700">
+                      <div className="px-4 pb-4 border-t border-gray-200 dark:border-gray-700">
                         <p className="text-gray-600 dark:text-gray-400 mt-3">
                           {faq.answer}
                         </p>
