@@ -58,7 +58,10 @@ export default function MobileOptimizedNavbar() {
         <div className="mx-auto flex justify-between items-center max-w-full">
           <div className="flex items-center">
             <MobileMenu />
-            <div className="flex items-center ml-2">
+            <div 
+              className="flex items-center ml-2 cursor-pointer hover:opacity-80 transition-opacity"
+              onClick={() => setLocation('/')}
+            >
               <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 text-xl font-bold">A</span>
               <div className="flex flex-col">
                 <span className="text-2xl font-bold text-gray-900 dark:text-white leading-tight">AVEENIX</span>

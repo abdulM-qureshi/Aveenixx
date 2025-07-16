@@ -37,6 +37,8 @@ export default function MobileBottomNav() {
     setIsOrdersOpen(false);
     setIsSearchOpen(false);
     setIsCategoriesOpen(false);
+    // Navigate to home page
+    setLocation('/');
     // Scroll to top of page
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
