@@ -303,6 +303,118 @@ export default function MobileMenu() {
                   )}
                 </div>
 
+                {/* Settings Section - Duplicated after Legal */}
+                <div>
+                  <button
+                    onClick={() => toggleSection('settings2')}
+                    className={`${SECTION_BUTTON_CLASSES} ${
+                      isExpanded('settings2') ? '' : 'bg-gray-600 dark:bg-gray-700'
+                    }`}
+                    style={isExpanded('settings2') ? { backgroundColor: 'var(--primary-color)' } : {}}
+                  >
+                    <span>Settings</span>
+                    {isExpanded('settings2') ? (
+                      <ChevronDown className="w-4 h-4 text-white" />
+                    ) : (
+                      <ChevronRight className="w-4 h-4 text-white" />
+                    )}
+                  </button>
+                  
+                  {isExpanded('settings2') && (
+                    <div className="space-y-1 ml-2">
+                      {/* Localization Selectors */}
+                      {renderSelector(Globe, "Country", selectedCountry, countries, setSelectedCountry, 'countrySelector2')}
+                      {renderSelector(Languages, "Language", selectedLanguage, languages, setSelectedLanguage, 'languageSelector2')}
+                      {renderSelector(DollarSign, "Currency", selectedCurrency, currencies, setSelectedCurrency, 'currencySelector2')}
+                      
+                      {/* Dark Mode Toggle */}
+                      <div className="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
+                        <div className="flex items-center">
+                          <Moon className="w-4 h-4 mr-2 theme-color" />
+                          <span className="text-gray-600 dark:text-gray-300 text-sm">Dark Mode</span>
+                        </div>
+                        <button
+                          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                          className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
+                            theme === "dark" ? "hover-color-bg" : "bg-gray-300"
+                          }`}
+                        >
+                          <span className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                            theme === "dark" ? "translate-x-5" : "translate-x-1"
+                          }`} />
+                        </button>
+                      </div>
+                      
+                      {/* Color Theme Selector */}
+                      <div className="py-1.5 px-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
+                        <button onClick={() => toggleSection('colorPicker2')} className="flex items-center justify-between w-full">
+                          <div className="flex items-center">
+                            <Palette className="w-4 h-4 mr-2 theme-color" />
+                            <span className="text-gray-600 dark:text-gray-300 text-sm">Color Theme</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <span className="text-xs text-gray-500 hover-color-text capitalize">{colorTheme}</span>
+                            <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isExpanded('colorPicker2') ? 'rotate-180' : ''}`} />
+                          </div>
+                        </button>
+                        
+                        {isExpanded('colorPicker2') && (
+                          <div className="mt-2 pt-2 border-t border-gray-200 dark:border-gray-600">
+                            <div className="grid grid-cols-3 gap-2 mb-3">
+                              {[
+                                { value: 'yellow', name: 'Yellow', color: 'hsl(43, 96%, 56%)' },
+                                { value: 'blue', name: 'Blue', color: 'hsl(217, 91%, 60%)' },
+                                { value: 'green', name: 'Green', color: 'hsl(160, 84%, 39%)' },
+                                { value: 'purple', name: 'Purple', color: 'hsl(262, 83%, 58%)' },
+                                { value: 'red', name: 'Red', color: 'hsl(0, 84%, 60%)' },
+                                { value: 'orange', name: 'Orange', color: 'hsl(21, 90%, 48%)' }
+                              ].map((option) => (
+                                <button
+                                  key={option.value}
+                                  onClick={() => setColorTheme(option.value as any)}
+                                  className={`group flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
+                                    colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
+                                  }`}
+                                >
+                                  <div className="w-6 h-6 rounded-lg border border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110 transition-transform duration-200" style={{ backgroundColor: option.color }} />
+                                  <span className="text-xs text-gray-700 dark:text-gray-300 font-medium">{option.name}</span>
+                                </button>
+                              ))}
+                            </div>
+                            <div className="grid grid-cols-4 gap-2">
+                              {[
+                                { value: 'teal', name: 'Teal', color: 'hsl(173, 58%, 39%)' },
+                                { value: 'indigo', name: 'Indigo', color: 'hsl(231, 48%, 48%)' },
+                                { value: 'pink', name: 'Pink', color: 'hsl(328, 85%, 70%)' },
+                                { value: 'lime', name: 'Lime', color: 'hsl(84, 81%, 44%)' },
+                                { value: 'cyan', name: 'Cyan', color: 'hsl(188, 78%, 41%)' },
+                                { value: 'amber', name: 'Amber', color: 'hsl(43, 96%, 56%)' },
+                                { value: 'emerald', name: 'Emerald', color: 'hsl(160, 84%, 39%)' },
+                                { value: 'violet', name: 'Violet', color: 'hsl(258, 90%, 66%)' },
+                                { value: 'rose', name: 'Rose', color: 'hsl(330, 81%, 60%)' },
+                                { value: 'sky', name: 'Sky', color: 'hsl(200, 98%, 39%)' },
+                                { value: 'fuchsia', name: 'Fuchsia', color: 'hsl(292, 84%, 61%)' },
+                                { value: 'slate', name: 'Slate', color: 'hsl(215, 16%, 47%)' }
+                              ].map((option) => (
+                                <button
+                                  key={option.value}
+                                  onClick={() => setColorTheme(option.value as any)}
+                                  className={`group flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
+                                    colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
+                                  }`}
+                                >
+                                  <div className="w-6 h-6 rounded-lg border border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110 transition-transform duration-200" style={{ backgroundColor: option.color }} />
+                                  <span className="text-xs text-gray-700 dark:text-gray-300 font-medium">{option.name}</span>
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
                 {/* Settings Section */}
                 <div>
                   <button
