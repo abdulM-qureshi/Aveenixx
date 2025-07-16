@@ -287,8 +287,15 @@ export default function Notifications() {
         {/* Controls */}
         <div className="mb-5 space-y-4">
           {/* Filter Toggle */}
-          <div className="flex flex-col sm:flex-row gap-4">
-            <div className="flex-1"></div>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center space-x-4">
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+                All Notifications
+              </h2>
+              <span className="text-sm text-gray-500 dark:text-gray-400">
+                {filteredNotifications.length} of {notifications.length} notifications
+              </span>
+            </div>
             <div className="flex items-center space-x-2">
               <Button
                 variant="outline"
