@@ -171,8 +171,6 @@ export default function Notifications() {
   const filteredNotifications = useMemo(() => {
     let filtered = notifications;
 
-
-
     // Type filter
     if (filterType !== 'all') {
       filtered = filtered.filter((notification) => notification.type === filterType);
@@ -256,9 +254,9 @@ export default function Notifications() {
       showEcommerceActions={false}
       showProductCategories={false}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full">
@@ -287,7 +285,7 @@ export default function Notifications() {
         </div>
 
         {/* Controls */}
-        <div className="mb-6 space-y-4">
+        <div className="mb-5 space-y-4">
           {/* Filter Toggle */}
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="flex-1"></div>
@@ -314,7 +312,7 @@ export default function Notifications() {
 
           {/* Advanced Filters */}
           {showFilters && (
-            <Card>
+            <Card className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
               <CardContent className="p-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div>
@@ -322,7 +320,7 @@ export default function Notifications() {
                       Type
                     </label>
                     <Select value={filterType} onValueChange={setFilterType}>
-                      <SelectTrigger>
+                      <SelectTrigger className="bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600">
                         <SelectValue placeholder="All Types" />
                       </SelectTrigger>
                       <SelectContent>
@@ -342,7 +340,7 @@ export default function Notifications() {
                       Status
                     </label>
                     <Select value={filterStatus} onValueChange={setFilterStatus}>
-                      <SelectTrigger>
+                      <SelectTrigger className="bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600">
                         <SelectValue placeholder="All Status" />
                       </SelectTrigger>
                       <SelectContent>
@@ -357,7 +355,7 @@ export default function Notifications() {
                       Sort By
                     </label>
                     <Select value={sortBy} onValueChange={setSortBy}>
-                      <SelectTrigger>
+                      <SelectTrigger className="bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600">
                         <SelectValue placeholder="Sort by" />
                       </SelectTrigger>
                       <SelectContent>
@@ -374,7 +372,7 @@ export default function Notifications() {
 
           {/* Bulk Actions */}
           {selectedNotifications.length > 0 && (
-            <Card>
+            <Card className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -405,14 +403,14 @@ export default function Notifications() {
         </div>
 
         {/* Notifications List */}
-        <div className="space-y-4">
+        <div className="space-y-3">
           {/* Select All */}
           <div className="flex items-center space-x-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
             <input
               type="checkbox"
               checked={selectedNotifications.length === filteredNotifications.length}
               onChange={handleSelectAll}
-              className="w-4 h-4 text-blue-600 rounded"
+              className="w-4 h-4 text-blue-600 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 rounded focus:ring-blue-500 dark:focus:ring-blue-600"
             />
             <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
               Select All ({filteredNotifications.length})
@@ -427,7 +425,7 @@ export default function Notifications() {
             return (
               <Card 
                 key={notification.id} 
-                className={`transition-all duration-200 ${
+                className={`transition-all duration-200 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 ${
                   !notification.read ? 'bg-blue-50 dark:bg-blue-900/10 border-blue-200 dark:border-blue-800' : ''
                 } ${isSelected ? 'ring-2 ring-blue-500' : ''}`}
               >
@@ -443,7 +441,7 @@ export default function Notifications() {
                           setSelectedNotifications(prev => prev.filter(id => id !== notification.id));
                         }
                       }}
-                      className="w-4 h-4 text-blue-600 rounded mt-1"
+                      className="w-4 h-4 text-blue-600 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 rounded mt-1 focus:ring-blue-500 dark:focus:ring-blue-600"
                     />
                     
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center ${getNotificationColor(notification.type)}`}>
@@ -469,12 +467,12 @@ export default function Notifications() {
                           <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
                             {notification.message}
                           </p>
-                          <div className="flex items-center space-x-4 mt-3">
+                          <div className="flex items-center space-x-4 mt-2">
                             <div className="flex items-center text-xs text-gray-500 dark:text-gray-400">
                               <Clock className="w-4 h-4 mr-1" />
                               {notification.time}
                             </div>
-                            <Badge variant="outline" className="text-xs">
+                            <Badge variant="outline" className="text-xs border-gray-300 dark:border-gray-600">
                               {notification.category}
                             </Badge>
                           </div>
@@ -516,9 +514,9 @@ export default function Notifications() {
 
         {/* Empty State */}
         {filteredNotifications.length === 0 && (
-          <Card>
+          <Card className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
             <CardContent className="p-12 text-center">
-              <Bell className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+              <Bell className="w-16 h-16 text-gray-400 dark:text-gray-500 mx-auto mb-4" />
               <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
                 No notifications found
               </h3>
