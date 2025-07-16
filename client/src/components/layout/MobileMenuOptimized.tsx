@@ -274,6 +274,35 @@ export default function MobileMenu() {
                   )}
                 </div>
 
+                {/* Legal & Policies Section */}
+                <div>
+                  <button
+                    onClick={() => toggleSection('legal')}
+                    className={`${SECTION_BUTTON_CLASSES} ${
+                      isExpanded('legal') ? '' : 'bg-gray-600 dark:bg-gray-700'
+                    }`}
+                    style={isExpanded('legal') ? { backgroundColor: 'var(--primary-color)' } : {}}
+                  >
+                    <span>Legal & Policies</span>
+                    {isExpanded('legal') ? (
+                      <ChevronDown className="w-4 h-4 text-white" />
+                    ) : (
+                      <ChevronRight className="w-4 h-4 text-white" />
+                    )}
+                  </button>
+                  
+                  {isExpanded('legal') && (
+                    <div className="space-y-1 ml-2">
+                      {legalPolicies.map((policy, index) => (
+                        <a key={index} href={policy.href} className={BUTTON_CLASSES}>
+                          <policy.icon className="w-4 h-4 mr-2 theme-color" />
+                          <span className="flex-1 text-sm">{policy.name}</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
                 {/* Settings Section */}
                 <div>
                   <button
@@ -354,35 +383,6 @@ export default function MobileMenu() {
                           </div>
                         )}
                       </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Legal & Policies Section */}
-                <div>
-                  <button
-                    onClick={() => toggleSection('legal')}
-                    className={`${SECTION_BUTTON_CLASSES} ${
-                      isExpanded('legal') ? '' : 'bg-gray-600 dark:bg-gray-700'
-                    }`}
-                    style={isExpanded('legal') ? { backgroundColor: 'var(--primary-color)' } : {}}
-                  >
-                    <span>Legal & Policies</span>
-                    {isExpanded('legal') ? (
-                      <ChevronDown className="w-4 h-4 text-white" />
-                    ) : (
-                      <ChevronRight className="w-4 h-4 text-white" />
-                    )}
-                  </button>
-                  
-                  {isExpanded('legal') && (
-                    <div className="space-y-1 ml-2">
-                      {legalPolicies.map((policy, index) => (
-                        <a key={index} href={policy.href} className={BUTTON_CLASSES}>
-                          <policy.icon className="w-4 h-4 mr-2 theme-color" />
-                          <span className="flex-1 text-sm">{policy.name}</span>
-                        </a>
-                      ))}
                     </div>
                   )}
                 </div>
