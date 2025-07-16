@@ -323,18 +323,18 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
           )}
           {showEcommerceActions && (
             <div className="flex space-x-4 md:space-x-6 items-center text-gray-900 dark:text-white">
-            <a href="#" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-medium">
+            <a href="#" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
               <Scale className="w-4 h-4 mr-2" />
               <span>Compare</span>
             </a>
-            <a href="#" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-medium">
+            <a href="#" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
               <i className="far fa-heart mr-2 text-sm"></i>
               <span>Wishlist</span>
             </a>
 
             <button 
               onClick={() => isLoggedIn ? {} : setIsLoginOpen(true)}
-              className="transition-colors flex items-center hover-color-text text-sm font-medium"
+              className="transition-colors flex items-center hover-color-text text-sm font-normal"
             >
               {isLoggedIn ? (
                 <>
@@ -358,7 +358,7 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
             </button>
             <button 
               onClick={() => setIsCartOpen(true)}
-              className="transition-colors flex items-center hover-color-text text-sm font-medium ml-2"
+              className="transition-colors flex items-center hover-color-text text-sm font-normal ml-2"
             >
               <ShoppingCart className="w-4 h-4 mr-2" />
               <span className="hidden md:block">Cart</span>
