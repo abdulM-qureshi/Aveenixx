@@ -98,10 +98,10 @@ export default function Contact() {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap rounded-lg ${
+            className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
               activeTab === tab.id
-                ? 'bg-white/20 text-white shadow-sm'
-                : 'text-black hover:text-white hover:bg-white/10'
+                ? 'text-white'
+                : 'text-black hover:text-white'
             }`}
           >
             <IconComponent className="w-4 h-4" />
