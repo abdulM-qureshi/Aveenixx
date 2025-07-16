@@ -7472,29 +7472,29 @@ export default function EnterpriseDashboard() {
           </div>
         </main>
 
-        {/* Footer - Full Width */}
-        <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-6 py-3">
-          <div className="w-full">
-            <div className="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
+        {/* Footer - Full Width with Better Spacing */}
+        <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-8 py-3">
+          <div className="w-full max-w-none">
+            <div className="flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0">
               {/* Left side - Legal Links */}
-              <div className="flex flex-wrap items-center gap-4 text-sm">
+              <div className="flex flex-wrap items-center gap-6 text-sm">
                 <button 
                   onClick={() => setLocation('/terms-of-service')}
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <FileText className="w-3 h-3" />
                   Legal Policy
                 </button>
                 <button 
                   onClick={() => setLocation('/privacy-policy')}
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <Shield className="w-3 h-3" />
                   Privacy Policy
                 </button>
                 <button 
                   onClick={() => setLocation('/returns')}
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <Package className="w-3 h-3" />
                   Returns Policy
@@ -7502,29 +7502,29 @@ export default function EnterpriseDashboard() {
               </div>
 
               {/* Center - Copyright */}
-              <div className="text-sm text-gray-600 dark:text-gray-400 order-first md:order-none">
+              <div className="text-sm text-gray-600 dark:text-gray-400 order-first md:order-none font-medium">
                 © 2025 AVEENIX. All rights reserved.
               </div>
 
               {/* Right side - More Legal Links */}
-              <div className="flex flex-wrap items-center gap-4 text-sm">
+              <div className="flex flex-wrap items-center gap-6 text-sm">
                 <button 
                   onClick={() => setLocation('/security-policy')}
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <Shield className="w-3 h-3" />
                   Security Policy
                 </button>
                 <button 
                   onClick={() => setLocation('/seller-policy')}
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <User className="w-3 h-3" />
                   Seller Policy
                 </button>
                 <button 
                   onClick={() => setLocation('/shipping-info')}
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1"
+                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <Package className="w-3 h-3" />
                   Shipping Policy
