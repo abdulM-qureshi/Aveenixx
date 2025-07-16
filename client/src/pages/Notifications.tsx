@@ -254,29 +254,29 @@ export default function Notifications() {
       showEcommerceActions={false}
       showProductCategories={false}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="max-w-6xl mx-auto px-2 sm:px-4 lg:px-8 py-6">
         {/* Header */}
         <div className="mb-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full">
-                <Bell className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center space-x-3">
+              <div className="p-2 sm:p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full">
+                <Bell className="w-6 h-6 sm:w-8 sm:h-8 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
                   Notifications
                 </h1>
-                <p className="text-gray-600 dark:text-gray-400">
+                <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
                   Manage all your notifications in one place
                 </p>
               </div>
             </div>
-            <div className="flex items-center space-x-3">
-              <Badge variant="secondary">
+            <div className="flex items-center space-x-2 sm:space-x-3">
+              <Badge variant="secondary" className="text-xs">
                 {unreadCount} unread
               </Badge>
               {importantCount > 0 && (
-                <Badge variant="destructive">
+                <Badge variant="destructive" className="text-xs">
                   {importantCount} important
                 </Badge>
               )}
@@ -296,23 +296,23 @@ export default function Notifications() {
                 {filteredNotifications.length} of {notifications.length} notifications
               </span>
             </div>
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-2 flex-wrap">
               <Button
                 variant="outline"
                 onClick={() => setShowFilters(!showFilters)}
-                className="flex items-center space-x-2"
+                className="flex items-center space-x-1 sm:space-x-2 text-sm"
               >
                 <Filter className="w-4 h-4" />
-                <span>Filters</span>
+                <span className="hidden sm:inline">Filters</span>
                 <ChevronDown className={`w-4 h-4 transition-transform ${showFilters ? 'rotate-180' : ''}`} />
               </Button>
               <Button
                 onClick={handleMarkAllAsRead}
                 variant="outline"
-                className="flex items-center space-x-2"
+                className="flex items-center space-x-1 sm:space-x-2 text-sm"
               >
                 <CheckCircle className="w-4 h-4" />
-                <span>Mark All Read</span>
+                <span className="hidden sm:inline">Mark All Read</span>
               </Button>
             </div>
           </div>
@@ -455,39 +455,39 @@ export default function Notifications() {
                       <IconComponent className="w-5 h-5 text-white" />
                     </div>
                     
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
+                    <div className="flex-1 min-w-0 pr-2">
+                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                        <div className="flex-1 min-w-0">
                           <div className="flex items-center space-x-2">
-                            <h3 className={`font-medium text-gray-900 dark:text-white ${!notification.read ? 'font-semibold' : ''}`}>
+                            <h3 className={`font-medium text-gray-900 dark:text-white ${!notification.read ? 'font-semibold' : ''} truncate`}>
                               {notification.title}
                             </h3>
                             {notification.important && (
-                              <Badge variant="destructive" className="text-xs">
+                              <Badge variant="destructive" className="text-xs flex-shrink-0">
                                 Important
                               </Badge>
                             )}
                             {!notification.read && (
-                              <div className="w-2 h-2 bg-blue-500 rounded-full" />
+                              <div className="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0" />
                             )}
                           </div>
-                          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 line-clamp-2">
                             {notification.message}
                           </p>
                           <div className="flex items-center space-x-4 mt-2">
                             <div className="flex items-center text-xs text-gray-500 dark:text-gray-400">
-                              <Clock className="w-4 h-4 mr-1" />
+                              <Clock className="w-4 h-4 mr-1 flex-shrink-0" />
                               {notification.time}
                             </div>
-                            <Badge variant="outline" className="text-xs border-gray-300 dark:border-gray-600">
+                            <Badge variant="outline" className="text-xs border-gray-300 dark:border-gray-600 flex-shrink-0">
                               {notification.category}
                             </Badge>
                           </div>
                         </div>
                         
-                        <div className="flex items-center space-x-2">
+                        <div className="flex items-center space-x-1 flex-shrink-0">
                           {notification.actionable && (
-                            <Button variant="outline" size="sm">
+                            <Button variant="outline" size="sm" className="text-xs px-2 py-1">
                               View
                             </Button>
                           )}
@@ -495,6 +495,7 @@ export default function Notifications() {
                             variant="ghost"
                             size="sm"
                             onClick={() => notification.read ? handleMarkAsUnread(notification.id) : handleMarkAsRead(notification.id)}
+                            className="p-1 h-8 w-8"
                           >
                             {notification.read ? (
                               <Bell className="w-4 h-4" />
@@ -506,6 +507,7 @@ export default function Notifications() {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleDeleteNotification(notification.id)}
+                            className="p-1 h-8 w-8"
                           >
                             <X className="w-4 h-4" />
                           </Button>
