@@ -527,7 +527,7 @@ Preferred communication style: Simple, everyday language.
 - ✅ **Legal Team Contact**: Dedicated legal department and business address contact information
 - ✅ **Consistent Design Implementation**: Maintained Contact page styling template with legal-themed yellow-orange gradient and professional card layouts
 
-### July 16, 2025 - Mobile Menu My Account Button Implementation
+### July 16, 2025 - Mobile Menu My Account Button Implementation & Authentication Fix
 - ✅ **My Account Button Addition**: Added My Account button to both MobileMenu.tsx and MobileMenuOptimized.tsx components
 - ✅ **Routing Integration**: Added useLocation hook from wouter for proper navigation functionality
 - ✅ **Auto-Close Menu**: My Account button automatically closes mobile menu when clicked for better user experience
@@ -535,6 +535,9 @@ Preferred communication style: Simple, everyday language.
 - ✅ **User Icon Integration**: Added User icon from lucide-react for consistent visual design
 - ✅ **Account Section Placement**: Button logically placed in Account section alongside logout and other user actions
 - ✅ **Mobile UX Enhancement**: Users can now access account dashboard from mobile navigation matching desktop experience
+- ✅ **Authentication State Fix**: Fixed issue where My Account button was only visible for logged-in users
+- ✅ **Login Button Addition**: Added Login button for non-logged-in users alongside My Account button
+- ✅ **Universal Access**: Both logged-in and non-logged-in users can now see and access My Account functionality
 
 ### July 16, 2025 - Account Dashboard Country Selector & Complete Theme Backend Integration
 - ✓ **Country Selector Addition**: Added comprehensive country/region selector to Account Dashboard Language & Region Settings

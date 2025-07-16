@@ -244,7 +244,7 @@ export default function MobileMenu() {
                   
                   {isExpanded('account') && (
                     <div className="space-y-1 ml-2">
-                      {isLoggedIn && (
+                      {isLoggedIn ? (
                         <>
                           <div className="flex items-center text-gray-600 dark:text-gray-300 py-1.5 px-2 rounded-lg bg-gray-100 dark:bg-gray-700">
                             {user?.avatar ? (
@@ -256,6 +256,11 @@ export default function MobileMenu() {
                           </div>
                           <button onClick={() => { setLocation('/account'); closeMenu(); }} className={BUTTON_CLASSES}><User className="w-4 h-4 mr-2 theme-color" /><span className="flex-1 text-sm">My Account</span></button>
                           <button onClick={logout} className={BUTTON_CLASSES}><LogOut className="w-4 h-4 mr-2 theme-color" /><span className="flex-1 text-sm">Logout</span></button>
+                        </>
+                      ) : (
+                        <>
+                          <button onClick={() => { setLocation('/login'); closeMenu(); }} className={BUTTON_CLASSES}><User className="w-4 h-4 mr-2 theme-color" /><span className="flex-1 text-sm">Login</span></button>
+                          <button onClick={() => { setLocation('/account'); closeMenu(); }} className={BUTTON_CLASSES}><UserCircle className="w-4 h-4 mr-2 theme-color" /><span className="flex-1 text-sm">My Account</span></button>
                         </>
                       )}
                       {accountItems.map((item, index) => (
