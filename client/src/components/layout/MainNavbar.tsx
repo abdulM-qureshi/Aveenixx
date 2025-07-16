@@ -323,14 +323,14 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
           )}
           {showEcommerceActions && (
             <div className="flex space-x-4 md:space-x-6 items-center text-gray-900 dark:text-white">
-            <a href="#" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
+            <Link href="/compare" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
               <Scale className="w-4 h-4 mr-2" />
               <span>Compare</span>
-            </a>
-            <a href="#" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
+            </Link>
+            <Link href="/wishlist" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
               <i className="far fa-heart mr-2 text-sm"></i>
               <span>Wishlist</span>
-            </a>
+            </Link>
 
             <button 
               onClick={() => isLoggedIn ? {} : setIsLoginOpen(true)}
