@@ -11,6 +11,8 @@ const userPreferencesSchema = z.object({
   preferredLanguage: z.string().optional(),
   preferredCurrency: z.string().optional(),
   timezone: z.string().optional(),
+  theme: z.string().optional(),
+  colorTheme: z.string().optional(),
 });
 
 /**
@@ -76,7 +78,9 @@ router.get('/api/user/preferences', async (req, res) => {
       country: geolocationService.getCountryMapping(user.preferredCountry || 'US'),
       language: geolocationService.getLanguageMapping(user.preferredLanguage || 'en'),
       currency: geolocationService.getCurrencyMapping(user.preferredCurrency || 'USD', '$'),
-      timezone: user.timezone || 'America/New_York'
+      timezone: user.timezone || 'America/New_York',
+      theme: user.theme || 'light',
+      colorTheme: user.colorTheme || 'yellow'
     };
 
     res.json(preferences);

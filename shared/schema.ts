@@ -23,6 +23,9 @@ export const users = pgTable("users", {
   preferredLanguage: text("preferred_language").default("en"),
   preferredCurrency: text("preferred_currency").default("USD"),
   timezone: text("timezone").default("America/New_York"),
+  // Theme preferences
+  theme: text("theme").default("light"),
+  colorTheme: text("color_theme").default("yellow"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

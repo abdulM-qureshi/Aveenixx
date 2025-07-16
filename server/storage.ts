@@ -23,6 +23,8 @@ export interface IStorage {
     preferredLanguage?: string;
     preferredCurrency?: string;
     timezone?: string;
+    theme?: string;
+    colorTheme?: string;
   }): Promise<User | undefined>;
   
   // Product management
@@ -112,6 +114,8 @@ export class DatabaseStorage implements IStorage {
     preferredLanguage?: string;
     preferredCurrency?: string;
     timezone?: string;
+    theme?: string;
+    colorTheme?: string;
   }): Promise<User | undefined> {
     const [user] = await db.update(users).set({ 
       ...preferences, 

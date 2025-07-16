@@ -165,17 +165,63 @@ export default function HeaderUtility() {
           </button>
           
           <span className="text-gray-400 hidden sm:inline text-xs mx-1">|</span>
-          <button 
-            onClick={() => {/* Notifications functionality */}}
-            className="flex items-center hover-color-text transition-colors px-2 py-1 relative"
-            title="Platform Notifications"
-          >
-            <Bell className="w-3 h-3 mr-1" />
-            <span className="hidden sm:inline text-xs">Notifications</span>
-            <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
-              2
-            </span>
-          </button>
+          <div className="relative">
+            <button 
+              onClick={() => toggleDropdown('notifications')}
+              className="flex items-center hover-color-text transition-colors px-2 py-1 relative"
+              title="Platform Notifications"
+            >
+              <Bell className="w-3 h-3 mr-1" />
+              <span className="hidden sm:inline text-xs">Notifications</span>
+              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
+                2
+              </span>
+            </button>
+            {openDropdown === 'notifications' && (
+              <div className="absolute top-full right-0 mt-1 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-[100] min-w-80">
+                <div className="p-4 border-b border-gray-200 dark:border-gray-600">
+                  <h3 className="font-semibold text-sm text-gray-900 dark:text-white">Notifications</h3>
+                </div>
+                <div className="max-h-96 overflow-y-auto">
+                  <div className="p-3 hover:bg-gray-50 dark:hover:bg-gray-600 border-b border-gray-100 dark:border-gray-700">
+                    <div className="flex items-start space-x-3">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                      <div>
+                        <p className="text-sm text-gray-900 dark:text-white">New order received</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">Order #12345 from John Doe</p>
+                        <p className="text-xs text-gray-400">2 minutes ago</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-3 hover:bg-gray-50 dark:hover:bg-gray-600 border-b border-gray-100 dark:border-gray-700">
+                    <div className="flex items-start space-x-3">
+                      <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                      <div>
+                        <p className="text-sm text-gray-900 dark:text-white">Payment confirmed</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">Payment of $299.99 received</p>
+                        <p className="text-xs text-gray-400">5 minutes ago</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-3 hover:bg-gray-50 dark:hover:bg-gray-600">
+                    <div className="flex items-start space-x-3">
+                      <div className="w-2 h-2 bg-gray-400 rounded-full mt-2 flex-shrink-0"></div>
+                      <div>
+                        <p className="text-sm text-gray-700 dark:text-gray-300">System maintenance</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">Scheduled for tonight at 2 AM</p>
+                        <p className="text-xs text-gray-400">1 hour ago</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-3 border-t border-gray-200 dark:border-gray-600">
+                  <button className="w-full text-center text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
+                    View all notifications
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
           
           <span className="text-gray-400 hidden sm:inline text-xs mx-1">|</span>
           <DesktopColorPicker />
