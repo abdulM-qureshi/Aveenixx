@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { 
   Mail, 
   Phone, 
@@ -26,6 +26,29 @@ import { Label } from '@/components/ui/label';
 import { contactMethods, offices, businessHours } from '@/lib/customerSupport';
 import { faqData, faqCategories, getFAQsByCategory } from '@/lib/faqData';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
+
+interface StatCardProps {
+  icon: React.ElementType;
+  value: number;
+  suffix: string;
+  label: string;
+  color: string;
+  counter: number;
+}
+
+function StatCard({ icon: Icon, value, suffix, label, color, counter }: StatCardProps) {
+  return (
+    <div className="text-center group">
+      <div className={`w-16 h-16 bg-gradient-to-br from-${color}-500 to-${color}-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg`}>
+        <Icon className="w-8 h-8 text-white" />
+      </div>
+      <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+        {counter}{suffix}
+      </div>
+      <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">{label}</div>
+    </div>
+  );
+}
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -83,6 +106,35 @@ export default function Contact() {
       message: '',
       category: 'general'
     });
+  };
+
+  // Counter animation hook
+  const useCounterAnimation = (targetValue: number, duration: number = 2000) => {
+    const [count, setCount] = useState(0);
+    const countRef = useRef<NodeJS.Timeout | null>(null);
+
+    useEffect(() => {
+      if (activeTab === 'contact') {
+        const increment = targetValue / (duration / 50);
+        let currentValue = 0;
+        
+        countRef.current = setInterval(() => {
+          currentValue += increment;
+          if (currentValue >= targetValue) {
+            setCount(targetValue);
+            if (countRef.current) clearInterval(countRef.current);
+          } else {
+            setCount(Math.floor(currentValue));
+          }
+        }, 50);
+      }
+
+      return () => {
+        if (countRef.current) clearInterval(countRef.current);
+      };
+    }, [activeTab, targetValue, duration]);
+
+    return count;
   };
 
   const contactNavigation = (
@@ -229,20 +281,38 @@ export default function Contact() {
                 </p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {[
-                  { icon: Users, value: "50K+", label: "Happy Customers", color: "blue" },
-                  { icon: Zap, value: "2 min", label: "Avg Response Time", color: "green" },
-                  { icon: Award, value: "99%", label: "Satisfaction Rate", color: "purple" },
-                  { icon: Shield, value: "24/7", label: "Support Available", color: "orange" }
-                ].map((stat, index) => (
-                  <div key={index} className="text-center group">
-                    <div className={`w-16 h-16 bg-gradient-to-br from-${stat.color}-500 to-${stat.color}-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg`}>
-                      <stat.icon className="w-8 h-8 text-white" />
-                    </div>
-                    <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">{stat.value}</div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">{stat.label}</div>
-                  </div>
-                ))}
+                <StatCard 
+                  icon={Users} 
+                  value={50000} 
+                  suffix="K+" 
+                  label="Happy Customers" 
+                  color="blue"
+                  counter={useCounterAnimation(50, 2000)}
+                />
+                <StatCard 
+                  icon={Zap} 
+                  value={2} 
+                  suffix=" min" 
+                  label="Avg Response Time" 
+                  color="green"
+                  counter={useCounterAnimation(2, 1500)}
+                />
+                <StatCard 
+                  icon={Award} 
+                  value={99} 
+                  suffix="%" 
+                  label="Satisfaction Rate" 
+                  color="purple"
+                  counter={useCounterAnimation(99, 2500)}
+                />
+                <StatCard 
+                  icon={Shield} 
+                  value={24} 
+                  suffix="/7" 
+                  label="Support Available" 
+                  color="orange"
+                  counter={useCounterAnimation(24, 1800)}
+                />
               </div>
             </div>
           </div>
