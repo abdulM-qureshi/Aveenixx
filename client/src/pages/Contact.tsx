@@ -113,6 +113,45 @@ export default function Contact() {
     });
   };
 
+  // Interactive handler functions
+  const handlePhoneClick = (phoneNumber: string) => {
+    window.open(`tel:${phoneNumber}`, '_self');
+  };
+
+  const handleEmailClick = (email: string) => {
+    window.open(`mailto:${email}`, '_self');
+  };
+
+  const handleMapClick = (address: string) => {
+    const encodedAddress = encodeURIComponent(address);
+    window.open(`https://maps.google.com/?q=${encodedAddress}`, '_blank');
+  };
+
+  const handleScheduleCall = () => {
+    // Placeholder for scheduling integration (Calendly, etc.)
+    alert('Schedule Call functionality would integrate with your preferred scheduling system (Calendly, Acuity, etc.)');
+  };
+
+  const handleRequestDemo = () => {
+    // Placeholder for demo request
+    alert('Request Demo functionality would open a demo request form or redirect to a demo booking page');
+  };
+
+  const handleGetQuote = () => {
+    // Placeholder for quote request
+    alert('Get Quote functionality would open a quote request form or redirect to pricing calculator');
+  };
+
+  const handleReportIssue = () => {
+    // Placeholder for issue reporting
+    alert('Report Issue functionality would open a support ticket form or redirect to help desk');
+  };
+
+  const handleLiveChatClick = () => {
+    // Placeholder for live chat integration
+    alert('Live Chat would integrate with your preferred chat system (Intercom, Zendesk, etc.)');
+  };
+
   // Counter animation hooks - moved to top level to avoid conditional hook calls
   const useCounterAnimation = (targetValue: number, duration: number = 2000) => {
     const [count, setCount] = useState(0);
@@ -309,18 +348,34 @@ export default function Contact() {
                         <Phone className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
                         <div>
                           <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Phone</p>
-                          <p className="text-sm" style={{ color: 'var(--primary-color)' }}>{office.phone}</p>
+                          <button 
+                            onClick={() => handlePhoneClick(office.phone)}
+                            className="text-sm hover:underline cursor-pointer transition-colors"
+                            style={{ color: 'var(--primary-color)' }}
+                          >
+                            {office.phone}
+                          </button>
                         </div>
                       </div>
                       <div className="flex items-center">
                         <Mail className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
                         <div>
                           <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Email</p>
-                          <p className="text-sm" style={{ color: 'var(--primary-color)' }}>{office.email}</p>
+                          <button 
+                            onClick={() => handleEmailClick(office.email)}
+                            className="text-sm hover:underline cursor-pointer transition-colors"
+                            style={{ color: 'var(--primary-color)' }}
+                          >
+                            {office.email}
+                          </button>
                         </div>
                       </div>
                       <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-                        <Button className="w-full" variant="outline">
+                        <Button 
+                          className="w-full" 
+                          variant="outline"
+                          onClick={() => handleMapClick(office.address)}
+                        >
                           <MapPin className="w-4 h-4 mr-2" />
                           View on Map
                         </Button>
