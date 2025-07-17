@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { 
   Store, 
   Package, 
@@ -9,106 +8,28 @@ import {
   Clock,
   Mail,
   Phone,
-  Globe,
+  Settings,
   Award,
   Shield,
   AlertTriangle,
-  Truck,
-  Settings
+  Truck
 } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
 export default function SellerPolicy() {
-  const [activeTab, setActiveTab] = useState('seller');
-
-  const tabs = [
-    { id: 'seller', label: 'Seller Guidelines', icon: Store },
-    { id: 'registration', label: 'Registration', icon: Users },
-    { id: 'listing', label: 'Product Listing', icon: Package },
-    { id: 'fees', label: 'Fees & Payments', icon: CreditCard },
-    { id: 'performance', label: 'Performance', icon: TrendingUp }
-  ];
-
   const lastUpdated = "January 1, 2024";
 
   // Sub-navigation component
   const sellerNavigation = (
     <>
-      {tabs.map((tab) => {
-        const IconComponent = tab.icon;
-        return (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
-              activeTab === tab.id
-                ? 'text-white'
-                : 'text-black hover:text-white'
-            }`}
-          >
-            <IconComponent className="w-4 h-4" />
-            <span>{tab.label}</span>
-          </button>
-        );
-      })}
+      <button
+        className="flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap text-white"
+      >
+        <Store className="w-4 h-4" />
+        <span>Seller Policy</span>
+      </button>
     </>
   );
-
-  const sellerMethods = [
-    {
-      icon: Store,
-      title: "Seller Registration",
-      description: "Start your seller journey with our comprehensive onboarding process",
-      info: "Get started in minutes",
-      action: "Register Now"
-    },
-    {
-      icon: Award,
-      title: "Seller Success Program",
-      description: "Access tools and resources to grow your business on our platform",
-      info: "Free for all sellers",
-      action: "Learn More"
-    },
-    {
-      icon: Shield,
-      title: "Seller Protection",
-      description: "Comprehensive protection against fraud and disputes",
-      info: "Built-in protection",
-      action: "View Details"
-    },
-    {
-      icon: TrendingUp,
-      title: "Performance Analytics",
-      description: "Track your sales, reviews, and performance metrics",
-      info: "Real-time insights",
-      action: "View Dashboard"
-    }
-  ];
-
-  const performanceMetrics = [
-    {
-      metric: "Order Defect Rate",
-      description: "Percentage of orders with negative feedback, A-to-Z claims, or chargebacks",
-      target: "< 1%"
-    },
-    {
-      metric: "Late Shipment Rate",
-      description: "Percentage of orders shipped after the expected ship date",
-      target: "< 4%"
-    },
-    {
-      metric: "Customer Service Rating",
-      description: "Average rating based on customer service interactions",
-      target: "> 4.5"
-    },
-    {
-      metric: "Response Time",
-      description: "Average time to respond to customer inquiries",
-      target: "< 24 hours"
-    }
-  ];
 
   return (
     <MainEcommerceLayout 
@@ -119,14 +40,18 @@ export default function SellerPolicy() {
       customSubNavContent={sellerNavigation}
     >
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 overflow-hidden">
-        <div className="absolute inset-0" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 8%, transparent)' }}></div>
-        <div className="absolute inset-0 bg-gradient-to-r" style={{ background: `linear-gradient(to right, color-mix(in srgb, var(--primary-color) 5%, transparent), color-mix(in srgb, var(--primary-color) 10%, transparent))` }}></div>
+      <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden">
+        <div className="absolute inset-0" style={{
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
+        }}></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="text-center">
             <div className="flex items-center justify-center mb-4">
-              <div className="p-3 rounded-full backdrop-blur-sm border" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 15%, rgba(255, 255, 255, 0.1))', borderColor: 'color-mix(in srgb, var(--primary-color) 30%, rgba(255, 255, 255, 0.3))' }}>
+              <div className="p-3 rounded-full backdrop-blur-sm border" style={{
+                backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, white)',
+                borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+              }}>
                 <Store className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
             </div>
@@ -135,7 +60,7 @@ export default function SellerPolicy() {
               Seller Guidelines & Policies
             </h1>
             <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
-              Everything you need to know about selling on our marketplace. Start your journey as a successful seller today.
+              Comprehensive guidelines for marketplace sellers including registration, product listing, fees, and performance requirements.
             </p>
           </div>
         </div>
@@ -158,274 +83,387 @@ export default function SellerPolicy() {
             </div>
           </div>
 
-          {activeTab === 'seller' && (
+          {/* Seller Guidelines */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
             <div className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Store className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                    Seller Guidelines Overview
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Welcome to Our Marketplace</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      Our marketplace provides a platform for sellers to reach millions of customers worldwide. By following these guidelines, you'll build a successful business while providing excellent customer experience.
-                    </p>
-                  </section>
+              <div className="flex items-center mb-4">
+                <Store className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Seller Guidelines</h2>
+              </div>
+              
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Welcome to Aveenix Marketplace</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  As a seller on the Aveenix marketplace, you have the opportunity to reach millions of customers worldwide. Our platform is designed to help you succeed while maintaining the highest standards of customer service and product quality.
+                </p>
+              </section>
 
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Key Requirements</h3>
-                    <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                      <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        Valid business registration and tax information
-                      </li>
-                      <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        High-quality product listings with accurate descriptions
-                      </li>
-                      <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        Prompt order fulfillment and customer service
-                      </li>
-                      <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        Compliance with all applicable laws and regulations
-                      </li>
-                    </ul>
-                  </section>
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Seller Requirements</h3>
+                <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Valid business registration and tax identification
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Compliance with all applicable laws and regulations
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Commitment to providing excellent customer service
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Agreement to follow all marketplace policies and guidelines
+                  </li>
+                </ul>
+              </section>
 
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Seller Success</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      We're committed to helping you succeed. Our seller success team provides ongoing support, training resources, and tools to help you grow your business on our platform.
-                    </p>
-                  </section>
-                </CardContent>
-              </Card>
-
-              {/* Seller Methods */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Package className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                    Seller Resources
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {sellerMethods.map((method, index) => {
-                      const Icon = method.icon;
-                      return (
-                        <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:shadow-md transition-shadow">
-                          <div className="flex items-start space-x-3">
-                            <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                              <Icon className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                            </div>
-                            <div className="flex-1">
-                              <h4 className="font-semibold mb-1">{method.title}</h4>
-                              <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">{method.description}</p>
-                              <div className="text-sm font-medium mb-3" style={{ color: 'var(--primary-color)' }}>{method.info}</div>
-                              <Button size="sm" className="text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
-                                {method.action}
-                              </Button>
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Contact Information */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                    Seller Support Contact
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <h4 className="font-semibold mb-2">Seller Success Team</h4>
-                      <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                        sellers@aveenix.com
-                      </p>
-                      <p className="text-gray-600 dark:text-gray-300">
-                        <Phone className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                        +1 (555) 789-0123
-                      </p>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold mb-2">Technical Support</h4>
-                      <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        <Globe className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                        Seller Help Center
-                      </p>
-                      <p className="text-gray-600 dark:text-gray-300">
-                        <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                        seller-support@aveenix.com
-                      </p>
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Seller Resources</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                    <div className="flex items-start space-x-3">
+                      <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                        <Award className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-1">Seller Success Program</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Access tools and resources to grow your business</p>
+                      </div>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
+                  <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                    <div className="flex items-start space-x-3">
+                      <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                        <Shield className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-1">Seller Protection</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Comprehensive protection for eligible transactions</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
             </div>
-          )}
+          </div>
 
-          {activeTab === 'registration' && (
+          {/* Registration Process */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
             <div className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Users className="w-5 h-5 mr-2 text-purple-500" />
-                    Registration Requirements
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Business Information</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      All sellers must provide valid business information including legal business name, address, and tax identification number.
-                    </p>
-                  </section>
+              <div className="flex items-center mb-4">
+                <Users className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Registration Process</h2>
+              </div>
+              
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Getting Started</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  The registration process is designed to be simple and efficient. You'll need to provide basic business information, verify your identity, and set up your seller account.
+                </p>
+              </section>
 
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Identity Verification</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      We require identity verification for all sellers to ensure marketplace safety and security. This includes government-issued ID and proof of address.
-                    </p>
-                  </section>
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Required Documentation</h3>
+                <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Government-issued photo ID
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Business registration documents
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Tax identification number
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Bank account information for payments
+                  </li>
+                </ul>
+              </section>
 
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Bank Account Setup</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      A valid bank account is required for payment processing. We support major banks and payment processors worldwide.
-                    </p>
-                  </section>
-                </CardContent>
-              </Card>
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Verification Process</h3>
+                <p className="text-gray-600 dark:text-gray-300">
+                  Once you submit your registration, our team will review your application within 1-2 business days. You'll receive email notifications about the status of your application and any additional information needed.
+                </p>
+              </section>
             </div>
-          )}
+          </div>
 
-          {activeTab === 'listing' && (
+          {/* Product Listing */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
             <div className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Package className="w-5 h-5 mr-2 text-purple-500" />
-                    Product Listing Guidelines
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Product Information</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      All product listings must include accurate titles, descriptions, images, and pricing. Misleading information is prohibited.
-                    </p>
-                  </section>
+              <div className="flex items-center mb-4">
+                <Package className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Product Listing</h2>
+              </div>
+              
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Listing Requirements</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  All product listings must be accurate, complete, and comply with our content policies. Products must be legally available for sale and meet all safety and quality standards.
+                </p>
+              </section>
 
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Image Requirements</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      Product images must be high-quality, accurately represent the item, and meet our technical specifications (minimum 1000x1000 pixels).
-                    </p>
-                  </section>
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Product Information</h3>
+                <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Clear, high-quality product images
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Detailed product descriptions and specifications
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Accurate pricing and availability information
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Proper categorization and search keywords
+                  </li>
+                </ul>
+              </section>
 
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Prohibited Items</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      Certain items are prohibited from our marketplace including counterfeit goods, hazardous materials, and items that violate intellectual property rights.
-                    </p>
-                  </section>
-                </CardContent>
-              </Card>
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Prohibited Items</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  Certain items are prohibited from sale on our marketplace, including counterfeit goods, dangerous items, regulated substances, and items that violate intellectual property rights.
+                </p>
+              </section>
             </div>
-          )}
+          </div>
 
-          {activeTab === 'fees' && (
+          {/* Fees & Payments */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
             <div className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <CreditCard className="w-5 h-5 mr-2 text-purple-500" />
-                    Fees & Payment Structure
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Commission Structure</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      Our commission rates vary by category, typically ranging from 8-15% of the sale price. This includes payment processing and platform fees.
-                    </p>
-                  </section>
+              <div className="flex items-center mb-4">
+                <CreditCard className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Fees & Payments</h2>
+              </div>
+              
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Fee Structure</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  Our fee structure is transparent and competitive. We charge a small percentage of each sale to cover platform costs, payment processing, and customer support.
+                </p>
+              </section>
 
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Payment Schedule</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      Payments are processed weekly, typically within 3-5 business days after the order is marked as delivered and the return window has passed.
-                    </p>
-                  </section>
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Payment Schedule</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                    <h4 className="font-semibold mb-2">Standard Payments</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">Bi-weekly payments for established sellers</p>
+                  </div>
+                  <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                    <h4 className="font-semibold mb-2">Express Payments</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">Daily payments for qualifying sellers</p>
+                  </div>
+                </div>
+              </section>
 
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Additional Fees</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      Additional fees may apply for premium services such as promoted listings, expedited review processes, or premium seller tools.
-                    </p>
-                  </section>
-                </CardContent>
-              </Card>
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Fee Categories</h3>
+                <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                  <li className="flex items-start">
+                    <div className="w-4 h-4 mr-2 mt-0.5 rounded-full bg-blue-100 dark:bg-blue-900/20 flex items-center justify-center">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                    </div>
+                    Referral fees (varies by category)
+                  </li>
+                  <li className="flex items-start">
+                    <div className="w-4 h-4 mr-2 mt-0.5 rounded-full bg-blue-100 dark:bg-blue-900/20 flex items-center justify-center">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                    </div>
+                    Closing fees (per item sold)
+                  </li>
+                  <li className="flex items-start">
+                    <div className="w-4 h-4 mr-2 mt-0.5 rounded-full bg-blue-100 dark:bg-blue-900/20 flex items-center justify-center">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                    </div>
+                    Monthly subscription fees (for professional sellers)
+                  </li>
+                  <li className="flex items-start">
+                    <div className="w-4 h-4 mr-2 mt-0.5 rounded-full bg-blue-100 dark:bg-blue-900/20 flex items-center justify-center">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                    </div>
+                    Storage fees (for fulfillment services)
+                  </li>
+                </ul>
+              </section>
             </div>
-          )}
+          </div>
 
-          {activeTab === 'performance' && (
+          {/* Performance Standards */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
             <div className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <TrendingUp className="w-5 h-5 mr-2 text-purple-500" />
-                    Performance Standards
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Performance Metrics</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      We monitor several key performance indicators to ensure sellers maintain high standards and provide excellent customer experience.
-                    </p>
-                  </section>
+              <div className="flex items-center mb-4">
+                <TrendingUp className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Performance Standards</h2>
+              </div>
+              
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Performance Metrics</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  We track several key performance indicators to ensure sellers maintain high standards of service. These metrics help us identify top-performing sellers and provide coaching for improvement.
+                </p>
+              </section>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {performanceMetrics.map((metric, index) => (
-                      <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                        <div className="flex items-start justify-between">
-                          <div className="flex-1">
-                            <h4 className="font-semibold mb-1">{metric.metric}</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">{metric.description}</p>
-                          </div>
-                          <div className="flex items-center">
-                            <span className="text-sm font-medium text-purple-600 dark:text-purple-400">{metric.target}</span>
-                          </div>
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Key Performance Indicators</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                    <h4 className="font-semibold mb-2">Order Defect Rate</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">Target: Less than 1%</p>
+                  </div>
+                  <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                    <h4 className="font-semibold mb-2">Late Shipment Rate</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">Target: Less than 4%</p>
+                  </div>
+                  <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                    <h4 className="font-semibold mb-2">Customer Service Rating</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">Target: 4.5 stars or higher</p>
+                  </div>
+                  <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                    <h4 className="font-semibold mb-2">Response Time</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">Target: Within 24 hours</p>
+                  </div>
+                </div>
+              </section>
+
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Performance Improvement</h3>
+                <p className="text-gray-600 dark:text-gray-300">
+                  Sellers who don't meet performance standards will receive coaching and support to improve. Persistent performance issues may result in account restrictions or suspension.
+                </p>
+              </section>
+            </div>
+          </div>
+
+          {/* Contact Us Options */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <div className="space-y-6">
+              <div className="flex items-center mb-4">
+                <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Contact Us</h2>
+              </div>
+              <div className="space-y-4">
+                <p className="text-gray-600 dark:text-gray-300">
+                  If you have questions about seller policies or need support with your seller account, please contact us:
+                </p>
+                
+                {/* Contact Method Tiles */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {/* Email Support */}
+                  <div 
+                    className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 cursor-pointer hover:shadow-md transition-all duration-200 hover:border-opacity-50 text-center"
+                    style={{ 
+                      borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+                    }}
+                    onClick={() => window.location.href = '/contact'}
+                  >
+                    <div className="flex justify-center mb-4">
+                      <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <Mail className="w-7 h-7 text-white" />
+                      </div>
+                    </div>
+                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Email Support</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Get help via email</p>
+                    <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
+                      Contact us by email
+                    </p>
+                    <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Within 24 hours
+                    </div>
+                  </div>
+
+                  {/* Phone Support */}
+                  <div 
+                    className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 cursor-pointer hover:shadow-md transition-all duration-200 hover:border-opacity-50 text-center"
+                    style={{ 
+                      borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+                    }}
+                    onClick={() => window.location.href = '/contact'}
+                  >
+                    <div className="flex justify-center mb-4">
+                      <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <Phone className="w-7 h-7 text-white" />
+                      </div>
+                    </div>
+                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Phone Support</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Speak with our team</p>
+                    <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
+                      Call us directly
+                    </p>
+                    <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Mon-Fri 9AM-6PM EST
+                    </div>
+                  </div>
+
+                  {/* Live Chat */}
+                  <div 
+                    className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 cursor-pointer hover:shadow-md transition-all duration-200 hover:border-opacity-50 text-center"
+                    style={{ 
+                      borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+                    }}
+                    onClick={() => window.location.href = '/contact'}
+                  >
+                    <div className="flex justify-center mb-4">
+                      <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <div className="w-7 h-7 bg-white rounded flex items-center justify-center">
+                          <div className="w-4 h-4 border-2 border-current rounded" style={{ color: 'var(--primary-color)' }}></div>
                         </div>
                       </div>
-                    ))}
+                    </div>
+                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Live Chat</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Chat with support</p>
+                    <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
+                      Available on our platform
+                    </p>
+                    <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Real-time assistance
+                    </div>
                   </div>
 
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Performance Consequences</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      Sellers who consistently fail to meet performance standards may face account restrictions, reduced visibility, or account suspension.
+                  {/* Seller Support */}
+                  <div 
+                    className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 cursor-pointer hover:shadow-md transition-all duration-200 hover:border-opacity-50 text-center"
+                    style={{ 
+                      borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+                    }}
+                    onClick={() => window.location.href = '/contact'}
+                  >
+                    <div className="flex justify-center mb-4">
+                      <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <Settings className="w-7 h-7 text-white" />
+                      </div>
+                    </div>
+                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Seller Support</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Specialized seller help</p>
+                    <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
+                      Seller success team
                     </p>
-                  </section>
-                </CardContent>
-              </Card>
+                    <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Business hours
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </MainEcommerceLayout>
