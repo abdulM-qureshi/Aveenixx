@@ -17,6 +17,12 @@ export default function MobileBottomNav() {
   const [, setLocation] = useLocation();
 
   const handleAccountClick = () => {
+    // Close mobile menu if open
+    const mobileMenuOverlay = document.querySelector('.fixed.inset-0.bg-black.bg-opacity-50');
+    if (mobileMenuOverlay) {
+      (mobileMenuOverlay as HTMLElement).click();
+    }
+    
     if (isLoggedIn) {
       setActiveTab('account');
       setLocation('/dashboard');
@@ -26,6 +32,12 @@ export default function MobileBottomNav() {
   };
 
   const handleOrdersClick = () => {
+    // Close mobile menu if open
+    const mobileMenuOverlay = document.querySelector('.fixed.inset-0.bg-black.bg-opacity-50');
+    if (mobileMenuOverlay) {
+      (mobileMenuOverlay as HTMLElement).click();
+    }
+    
     setActiveTab('orders');
     setIsOrdersOpen(true);
   };
@@ -37,6 +49,11 @@ export default function MobileBottomNav() {
     setIsOrdersOpen(false);
     setIsSearchOpen(false);
     setIsCategoriesOpen(false);
+    // Close mobile menu if open by clicking the overlay
+    const mobileMenuOverlay = document.querySelector('.fixed.inset-0.bg-black.bg-opacity-50');
+    if (mobileMenuOverlay) {
+      (mobileMenuOverlay as HTMLElement).click();
+    }
     // Navigate to home page
     setLocation('/');
     // Scroll to top of page
@@ -44,11 +61,23 @@ export default function MobileBottomNav() {
   };
 
   const handleCategoriesClick = () => {
+    // Close mobile menu if open
+    const mobileMenuOverlay = document.querySelector('.fixed.inset-0.bg-black.bg-opacity-50');
+    if (mobileMenuOverlay) {
+      (mobileMenuOverlay as HTMLElement).click();
+    }
+    
     setActiveTab('categories');
     setIsCategoriesOpen(true);
   };
 
   const handleSearchClick = () => {
+    // Close mobile menu if open
+    const mobileMenuOverlay = document.querySelector('.fixed.inset-0.bg-black.bg-opacity-50');
+    if (mobileMenuOverlay) {
+      (mobileMenuOverlay as HTMLElement).click();
+    }
+    
     setActiveTab('search');
     setIsSearchOpen(true);
   };
