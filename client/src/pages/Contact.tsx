@@ -578,6 +578,19 @@ export default function Contact() {
                         <span className="text-gray-600 dark:text-gray-400 text-sm">Sunday</span>
                         <span className="font-medium text-gray-900 dark:text-white text-sm">{businessHours.sunday}</span>
                       </div>
+                      
+                      {/* Live Chat Button */}
+                      <div className="pt-3 border-t border-gray-200 dark:border-gray-700 mt-3">
+                        <Button 
+                          className="w-full text-white hover:opacity-90 transition-opacity h-9"
+                          style={{ backgroundColor: 'var(--primary-color)' }}
+                          onClick={handleLiveChatClick}
+                        >
+                          <MessageSquare className="w-4 h-4 mr-2" />
+                          {supportAvailable ? 'Start Live Chat' : 'Leave Message'}
+                        </Button>
+                      </div>
+                      
                       <div className="rounded-lg p-4 mt-4" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
                         <div className="flex items-center justify-between" style={{ color: 'var(--primary-color)' }}>
                           <div className="flex items-center">
@@ -591,18 +604,6 @@ export default function Contact() {
                             </span>
                           </div>
                         </div>
-                      </div>
-                      
-                      {/* Live Chat Button */}
-                      <div className="pt-3 border-t border-gray-200 dark:border-gray-700 mt-3">
-                        <Button 
-                          className="w-full text-white hover:opacity-90 transition-opacity h-9"
-                          style={{ backgroundColor: 'var(--primary-color)' }}
-                          onClick={handleLiveChatClick}
-                        >
-                          <MessageSquare className="w-4 h-4 mr-2" />
-                          {supportAvailable ? 'Start Live Chat' : 'Leave Message'}
-                        </Button>
                       </div>
                     </div>
                   </CardContent>
