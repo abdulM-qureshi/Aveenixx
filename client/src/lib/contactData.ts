@@ -5,7 +5,7 @@ export const contactMethods = [
   {
     title: 'Email Support',
     description: 'Get detailed help via email',
-    contact: 'support@aveenix.com',
+    contact: 'Send Message',
     response: 'Response within 24 hours',
     icon: Mail
   },
