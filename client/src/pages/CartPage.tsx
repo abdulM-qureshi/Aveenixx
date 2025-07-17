@@ -178,9 +178,9 @@ function CartContent() {
   }
 
   return (
-    <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-6">
+    <div className="max-w-full md:max-w-[1500px] mx-auto px-3 sm:px-4 py-4 sm:py-6">
       {/* Breadcrumb */}
-      <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 mb-6">
+      <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 mb-4 sm:mb-6">
         <Link href="/" className="hover:text-yellow-500 flex items-center">
           <Home className="w-4 h-4 mr-1" />
           Home
@@ -190,45 +190,45 @@ function CartContent() {
       </nav>
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 sm:mb-8">
+        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-0">
           Shopping Cart ({cart.length} {cart.length === 1 ? 'item' : 'items'})
         </h1>
         {totalSavings > 0 && (
-          <Badge className="bg-green-100 text-green-800 px-3 py-1">
+          <Badge className="bg-green-100 text-green-800 px-3 py-1 self-start sm:self-center">
             You're saving ${totalSavings.toFixed(2)}!
           </Badge>
         )}
       </div>
       
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
         {/* Cart Items */}
-        <div className="lg:col-span-2 space-y-4">
+        <div className="lg:col-span-2 space-y-3 sm:space-y-4">
           {cart.map(item => (
             <Card key={item.id} className="overflow-hidden bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4">
+              <CardContent className="p-4 sm:p-6">
+                <div className="flex items-start gap-3 sm:gap-4">
                   <Link href={`/product/${item.id}`} className="flex-shrink-0">
                     <img 
                       src={item.image} 
                       alt={item.name} 
-                      className="w-24 h-24 object-cover rounded-lg hover:opacity-80 transition-opacity" 
+                      className="w-16 sm:w-20 md:w-24 h-16 sm:h-20 md:h-24 object-cover rounded-lg hover:opacity-80 transition-opacity" 
                     />
                   </Link>
                   
                   <div className="flex-1 min-w-0">
                     <Link href={`/product/${item.id}`} className="block hover:text-yellow-600 transition-colors">
-                      <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-1">{item.name}</h3>
+                      <h3 className="font-semibold text-base sm:text-lg text-gray-900 dark:text-white mb-1 line-clamp-2">{item.name}</h3>
                     </Link>
                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{item.brand}</p>
                     
-                    <div className="flex flex-wrap gap-4 text-sm text-gray-600 dark:text-gray-400 mb-3">
+                    <div className="flex flex-wrap gap-2 sm:gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2 sm:mb-3">
                       {item.color && <span>Color: {item.color}</span>}
                       {item.size && <span>Size: {item.size}</span>}
                     </div>
                     
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="text-lg font-bold text-gray-900 dark:text-white">
+                    <div className="flex items-center gap-2 mb-2 sm:mb-3">
+                      <span className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
                         ${item.price.toFixed(2)}
                       </span>
                       {item.originalPrice && (
@@ -236,78 +236,80 @@ function CartContent() {
                           ${item.originalPrice.toFixed(2)}
                         </span>
                       )}
+                      {item.originalPrice && (
+                        <span className="text-sm text-green-600 font-medium">
+                          Save ${((item.originalPrice - item.price) * item.quantity).toFixed(2)}
+                        </span>
+                      )}
                     </div>
                     
-                    <div className="flex items-center gap-2 mb-3">
+                    <div className="flex flex-wrap items-center gap-2 mb-2 sm:mb-3">
                       {item.inStock ? (
-                        <Badge className="bg-green-100 text-green-800">
+                        <Badge className="bg-green-100 text-green-800 text-xs">
                           <CheckCircle className="w-3 h-3 mr-1" />
                           In Stock ({item.stockCount} available)
                         </Badge>
                       ) : (
-                        <Badge className="bg-red-100 text-red-800">
+                        <Badge className="bg-red-100 text-red-800 text-xs">
                           <AlertCircle className="w-3 h-3 mr-1" />
                           Out of Stock
                         </Badge>
                       )}
-                      <span className="text-sm text-gray-600 dark:text-gray-400 flex items-center">
-                        <Truck className="w-3 h-3 mr-1" />
+                      <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 flex items-center">
+                        <Clock className="w-3 h-3 mr-1" />
                         {item.estimatedDelivery}
                       </span>
                     </div>
                     
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <Button
                           variant="outline"
                           size="sm"
                           onClick={() => updateQuantity(item.id, -1)}
                           disabled={item.quantity <= 1}
+                          className="w-8 h-8 p-0"
                         >
                           <Minus className="w-4 h-4" />
                         </Button>
-                        <span className="w-12 text-center font-medium">{item.quantity}</span>
+                        <span className="w-8 text-center font-medium text-sm">{item.quantity}</span>
                         <Button
                           variant="outline"
                           size="sm"
                           onClick={() => updateQuantity(item.id, 1)}
+                          className="w-8 h-8 p-0"
                         >
                           <Plus className="w-4 h-4" />
                         </Button>
                       </div>
                       
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1 sm:gap-2">
                         <Button
                           variant="ghost"
                           size="sm"
                           onClick={() => saveForLater(item.id)}
-                          className="text-gray-600 hover:text-gray-900"
+                          className="text-gray-600 hover:text-gray-900 text-xs sm:text-sm px-2 sm:px-3"
                         >
                           <Heart className="w-4 h-4 mr-1" />
-                          Save for Later
+                          <span className="hidden sm:inline">Save for Later</span>
                         </Button>
                         <Button
                           variant="ghost"
                           size="sm"
                           onClick={() => removeItem(item.id)}
-                          className="text-red-600 hover:text-red-700"
+                          className="text-red-600 hover:text-red-700 text-xs sm:text-sm px-2 sm:px-3"
                         >
                           <Trash2 className="w-4 h-4 mr-1" />
-                          Remove
+                          <span className="hidden sm:inline">Remove</span>
                         </Button>
                       </div>
                     </div>
                   </div>
                   
-                  <div className="text-right">
+                  <div className="text-right hidden sm:block">
                     <p className="text-lg font-bold text-gray-900 dark:text-white">
                       ${(item.price * item.quantity).toFixed(2)}
                     </p>
-                    {item.originalPrice && (
-                      <p className="text-sm text-green-600">
-                        Save ${((item.originalPrice - item.price) * item.quantity).toFixed(2)}
-                      </p>
-                    )}
                   </div>
                 </div>
               </CardContent>
@@ -349,16 +351,16 @@ function CartContent() {
 
         {/* Order Summary */}
         <div className="lg:col-span-1">
-          <div className="sticky top-4 space-y-6">
+          <div className="sticky top-4 space-y-4 sm:space-y-6">
             {/* Promo Code */}
             <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <Tag className="w-5 h-5 mr-2" />
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center text-base sm:text-lg">
+                  <Tag className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                   Promo Code
                 </CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="pt-0">
                 {appliedPromo ? (
                   <div className="flex items-center justify-between p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
                     <div>
@@ -375,14 +377,14 @@ function CartContent() {
                     </Button>
                   </div>
                 ) : (
-                  <div className="flex gap-2">
+                  <div className="flex flex-col sm:flex-row gap-2">
                     <Input
                       placeholder="Enter promo code"
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value)}
                       className="flex-1"
                     />
-                    <Button onClick={applyPromoCode} disabled={!promoCode.trim()}>
+                    <Button onClick={applyPromoCode} disabled={!promoCode.trim()} className="w-full sm:w-auto">
                       Apply
                     </Button>
                   </div>
@@ -392,22 +394,23 @@ function CartContent() {
 
             {/* Shipping Calculator */}
             <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader>
-                <CardTitle className="flex items-center justify-between">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center justify-between text-base sm:text-lg">
                   <div className="flex items-center">
-                    <Calculator className="w-5 h-5 mr-2" />
+                    <Truck className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                     Shipping
                   </div>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => setShowShippingCalc(!showShippingCalc)}
+                    className="text-sm"
                   >
                     {showShippingCalc ? 'Hide' : 'Calculate'}
                   </Button>
                 </CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="pt-0">
                 {showShippingCalc && (
                   <div className="space-y-3">
                     {shippingOptions.map(option => (
@@ -423,19 +426,19 @@ function CartContent() {
                             className="w-4 h-4 text-yellow-600"
                           />
                           <label htmlFor={option.id} className="flex-1 cursor-pointer">
-                            <div className="font-medium">{option.name}</div>
-                            <div className="text-sm text-gray-600 dark:text-gray-400">{option.time}</div>
+                            <div className="font-medium text-sm sm:text-base">{option.name}</div>
+                            <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">{option.time}</div>
                             <div className="text-xs text-gray-500">{option.description}</div>
                           </label>
                         </div>
                         <div className="text-right">
-                          <div className="font-medium">
+                          <div className="font-medium text-sm sm:text-base">
                             {(appliedPromo?.freeShipping || (subtotal > 50 && option.id === "standard")) ? 'FREE' : `$${option.price.toFixed(2)}`}
                           </div>
                         </div>
                       </div>
                     ))}
-                    <div className="text-sm text-gray-600 dark:text-gray-400 pt-2">
+                    <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 pt-2">
                       Total weight: {totalWeight.toFixed(1)} lbs
                     </div>
                   </div>
@@ -445,52 +448,52 @@ function CartContent() {
 
             {/* Order Summary */}
             <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader>
-                <CardTitle>Order Summary</CardTitle>
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base sm:text-lg">Order Summary</CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="pt-0">
                 <div className="space-y-3">
-                  <div className="flex justify-between">
+                  <div className="flex justify-between text-sm sm:text-base">
                     <span>Subtotal ({cart.length} items):</span>
-                    <span>${subtotal.toFixed(2)}</span>
+                    <span className="font-medium">${subtotal.toFixed(2)}</span>
                   </div>
                   
                   {totalSavings > 0 && (
-                    <div className="flex justify-between text-green-600">
+                    <div className="flex justify-between text-green-600 text-sm sm:text-base">
                       <span>Savings:</span>
-                      <span>-${totalSavings.toFixed(2)}</span>
+                      <span className="font-medium">-${totalSavings.toFixed(2)}</span>
                     </div>
                   )}
                   
                   {appliedPromo && (
-                    <div className="flex justify-between text-green-600">
+                    <div className="flex justify-between text-green-600 text-sm sm:text-base">
                       <span>Promo ({appliedPromo.code}):</span>
-                      <span>-${promoDiscount.toFixed(2)}</span>
+                      <span className="font-medium">-${promoDiscount.toFixed(2)}</span>
                     </div>
                   )}
                   
-                  <div className="flex justify-between">
+                  <div className="flex justify-between text-sm sm:text-base">
                     <span>Shipping:</span>
-                    <span>{shippingCost === 0 ? 'FREE' : `$${shippingCost.toFixed(2)}`}</span>
+                    <span className="font-medium">{shippingCost === 0 ? 'FREE' : `$${shippingCost.toFixed(2)}`}</span>
                   </div>
                   
-                  <div className="flex justify-between">
+                  <div className="flex justify-between text-sm sm:text-base">
                     <span>Tax:</span>
-                    <span>${tax.toFixed(2)}</span>
+                    <span className="font-medium">${tax.toFixed(2)}</span>
                   </div>
                   
                   <Separator />
                   
-                  <div className="flex justify-between font-bold text-lg">
+                  <div className="flex justify-between font-bold text-base sm:text-lg">
                     <span>Total:</span>
-                    <span>${total.toFixed(2)}</span>
+                    <span className="text-lg sm:text-xl">${total.toFixed(2)}</span>
                   </div>
                 </div>
                 
-                <div className="mt-6 space-y-3">
+                <div className="mt-4 sm:mt-6 space-y-2 sm:space-y-3">
                   <Button 
                     onClick={() => navigate("/checkout")}
-                    className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-3"
+                    className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-3 text-sm sm:text-base"
                   >
                     Proceed to Checkout
                     <ArrowRight className="w-4 h-4 ml-2" />
@@ -499,7 +502,7 @@ function CartContent() {
                   <Button 
                     variant="outline"
                     onClick={() => navigate("/")}
-                    className="w-full"
+                    className="w-full text-sm sm:text-base"
                   >
                     Continue Shopping
                   </Button>
