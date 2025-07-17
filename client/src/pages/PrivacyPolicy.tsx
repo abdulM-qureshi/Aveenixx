@@ -62,34 +62,34 @@ export default function PrivacyPolicy() {
     >
       {/* Hero Section */}
       <div className="relative overflow-hidden" style={{
-        background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 90%, white) 0%, color-mix(in srgb, var(--primary-color) 80%, white) 50%, color-mix(in srgb, var(--primary-color) 85%, white) 100%)'
+        background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 60%, #f3f4f6) 0%, color-mix(in srgb, var(--primary-color) 50%, #f9fafb) 50%, color-mix(in srgb, var(--primary-color) 55%, #f3f4f6) 100%)'
       }}>
         <div className="absolute inset-0" style={{
-          background: 'radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, transparent 70%)'
+          background: 'radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--primary-color) 8%, transparent) 0%, transparent 70%)'
         }}></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="text-center">
             <div className="flex items-center justify-center mb-4">
-              <div className="p-3 bg-white/30 rounded-full backdrop-blur-sm border border-white/50">
-                <Shield className="w-8 h-8 text-white" />
+              <div className="p-3 bg-white/50 rounded-full backdrop-blur-sm border border-white/70">
+                <Shield className="w-8 h-8 text-gray-700" />
               </div>
             </div>
             
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
               Privacy Policy
             </h1>
-            <p className="text-base md:text-lg text-white/95 max-w-2xl mx-auto">
+            <p className="text-base md:text-lg text-gray-700 max-w-2xl mx-auto">
               Your privacy is important to us. Learn how we collect, use, and protect your data.
             </p>
           </div>
         </div>
         
         {/* Decorative Elements */}
-        <div className="absolute top-0 left-0 w-24 h-24 bg-white/10 rounded-full -translate-x-12 -translate-y-12 animate-pulse"></div>
-        <div className="absolute bottom-0 right-0 w-32 h-32 bg-white/10 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/15 rounded-full animate-bounce delay-500"></div>
-        <div className="absolute top-1/3 right-1/3 w-8 h-8 bg-white/15 rounded-full animate-ping delay-700"></div>
+        <div className="absolute top-0 left-0 w-24 h-24 bg-white/20 rounded-full -translate-x-12 -translate-y-12 animate-pulse"></div>
+        <div className="absolute bottom-0 right-0 w-32 h-32 bg-white/20 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/25 rounded-full animate-bounce delay-500"></div>
+        <div className="absolute top-1/3 right-1/3 w-8 h-8 bg-white/25 rounded-full animate-ping delay-700"></div>
       </div>
 
       {/* Main Content */}
