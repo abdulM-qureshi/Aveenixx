@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ChevronDown, ChevronUp, ChevronRight, FileText, Shield, Lock, Store, Map, ScrollText, CheckCircle, Loader2, Users, MapPin, Package, User, UserCircle, Bell, Headphones, ShoppingBag, LogOut, Globe, Languages, DollarSign, Settings } from 'lucide-react';
+import { ChevronDown, ChevronUp, ChevronRight, FileText, Shield, Lock, Store, Map, ScrollText, CheckCircle, Loader2, Users, MapPin, Package, User, UserCircle, Bell, Headphones, ShoppingBag, LogOut, Globe, Languages, DollarSign, Settings, Moon, Sun, Palette } from 'lucide-react';
 import { useTheme } from '@/components/providers/ThemeProvider';
 import { legalPolicies } from '@/lib/policies';
 import { Link, useLocation } from 'wouter';
@@ -9,7 +9,7 @@ export default function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [emailError, setEmailError] = useState('');
-  const { colorTheme } = useTheme();
+  const { colorTheme, theme, setTheme, setColorTheme } = useTheme();
   const [location, setLocation] = useLocation();
   
   // Mock authentication state
@@ -596,6 +596,90 @@ export default function Footer() {
                                 className="w-full flex items-center p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                               >
                                 <span className="text-sm text-gray-700 dark:text-gray-300">{currency}</span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                    
+                    {/* Dark Mode Toggle */}
+                    <div className="py-1.5 px-2 rounded-lg transition-all duration-200">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center">
+                          {theme === 'dark' ? (
+                            <Moon className="w-4 h-4 mr-2 theme-color" />
+                          ) : (
+                            <Sun className="w-4 h-4 mr-2 theme-color" />
+                          )}
+                          <span className="text-gray-600 dark:text-gray-300 text-sm">Dark Mode</span>
+                        </div>
+                        <button
+                          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                          className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+                            theme === 'dark' 
+                              ? 'bg-gray-600 focus:ring-gray-500' 
+                              : 'bg-gray-200 focus:ring-gray-400'
+                          }`}
+                          style={theme === 'dark' ? { backgroundColor: 'var(--primary-color)' } : {}}
+                        >
+                          <span
+                            className={`pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow transform ring-0 transition duration-200 ease-in-out ${
+                              theme === 'dark' ? 'translate-x-5' : 'translate-x-0'
+                            }`}
+                          />
+                        </button>
+                      </div>
+                    </div>
+                    
+                    {/* Color Theme Selector */}
+                    <div className="py-1.5 px-2 rounded-lg transition-all duration-200">
+                      <button 
+                        onClick={() => toggleSection('colorThemeSelector')}
+                        className="flex items-center justify-between w-full"
+                      >
+                        <div className="flex items-center">
+                          <Palette className="w-4 h-4 mr-2 theme-color" />
+                          <span className="text-gray-600 dark:text-gray-300 text-sm">Color Theme</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <div 
+                            className="w-4 h-4 rounded-full border-2 border-gray-300 dark:border-gray-600"
+                            style={{ backgroundColor: 'var(--primary-color)' }}
+                          />
+                          <span className="text-sm text-gray-500 capitalize">{colorTheme}</span>
+                          <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${openSections.colorThemeSelector ? 'rotate-180' : ''}`} />
+                        </div>
+                      </button>
+                      
+                      {openSections.colorThemeSelector && (
+                        <div className="mt-2.5 pt-2.5 border-t border-gray-200 dark:border-gray-600">
+                          <div className="grid grid-cols-3 gap-2">
+                            {[
+                              { name: 'yellow', color: '#eab308' },
+                              { name: 'blue', color: '#3b82f6' },
+                              { name: 'green', color: '#10b981' },
+                              { name: 'red', color: '#ef4444' },
+                              { name: 'purple', color: '#8b5cf6' },
+                              { name: 'pink', color: '#ec4899' },
+                              { name: 'orange', color: '#f97316' },
+                              { name: 'teal', color: '#14b8a6' },
+                              { name: 'indigo', color: '#6366f1' }
+                            ].map((themeOption) => (
+                              <button
+                                key={themeOption.name}
+                                onClick={() => {
+                                  setColorTheme(themeOption.name);
+                                  toggleSection('colorThemeSelector');
+                                }}
+                                className={`flex items-center justify-center p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
+                                  colorTheme === themeOption.name ? 'bg-gray-100 dark:bg-gray-700' : ''
+                                }`}
+                              >
+                                <div 
+                                  className="w-6 h-6 rounded-full border-2 border-gray-300 dark:border-gray-600"
+                                  style={{ backgroundColor: themeOption.color }}
+                                />
                               </button>
                             ))}
                           </div>
