@@ -112,8 +112,8 @@ export default function MobileOptimizedNavbar() {
               )}
             </div>
 
-            {/* Cart Icon with item count - Click to go to cart page */}
-            <div className="relative cursor-pointer" onClick={() => setLocation('/cart')}>
+            {/* Cart Icon with item count - Click to open cart popup */}
+            <div className="relative cursor-pointer" onClick={() => setIsCartOpen(true)}>
               <ShoppingCart 
                 className="w-6 h-6 text-gray-600 dark:text-gray-300 hover:text-primary-color transition-colors"
               />
