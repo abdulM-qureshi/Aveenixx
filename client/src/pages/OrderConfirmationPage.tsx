@@ -80,73 +80,73 @@ function OrderConfirmationContent({ orderId }: { orderId: string }) {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <div className="max-w-4xl mx-auto px-4 py-8">
+      <div className="max-w-4xl mx-auto px-4 py-6 sm:py-8">
         {/* Header Success Message */}
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
-            <CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" />
+        <div className="text-center mb-6 sm:mb-8">
+          <div className="w-12 h-12 sm:w-16 sm:h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+            <CheckCircle className="w-6 h-6 sm:w-8 sm:h-8 text-green-600 dark:text-green-400" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">
             Order Confirmed!
           </h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 px-4">
             Thank you for your purchase. Your order has been successfully placed.
           </p>
         </div>
 
         {/* Order Overview */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
           <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <FileText className="w-5 h-5" />
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+                <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
                 Order Details
               </CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="space-y-2">
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Order Number:</span>
-                  <span className="font-semibold">{orderData.orderNumber}</span>
+            <CardContent className="pt-0">
+              <div className="space-y-2 sm:space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Order Number:</span>
+                  <span className="font-semibold text-sm sm:text-base">{orderData.orderNumber}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Date:</span>
-                  <span className="font-semibold">{orderData.date}</span>
+                <div className="flex justify-between items-center">
+                  <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Date:</span>
+                  <span className="font-semibold text-sm sm:text-base">{orderData.date}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Status:</span>
-                  <Badge variant="default" className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Status:</span>
+                  <Badge variant="default" className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300 text-xs">
                     {orderData.status}
                   </Badge>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Total:</span>
-                  <span className="font-bold text-lg">${orderData.total.toFixed(2)}</span>
+                <div className="flex justify-between items-center">
+                  <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Total:</span>
+                  <span className="font-bold text-base sm:text-lg">${orderData.total.toFixed(2)}</span>
                 </div>
               </div>
             </CardContent>
           </Card>
 
           <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Truck className="w-5 h-5" />
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+                <Truck className="w-4 h-4 sm:w-5 sm:h-5" />
                 Shipping Info
               </CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="space-y-2">
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Method:</span>
-                  <span className="font-semibold">{orderData.shippingMethod}</span>
+            <CardContent className="pt-0">
+              <div className="space-y-2 sm:space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Method:</span>
+                  <span className="font-semibold text-sm sm:text-base">{orderData.shippingMethod}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Estimated Delivery:</span>
-                  <span className="font-semibold">{orderData.estimatedDelivery}</span>
+                <div className="flex justify-between items-center">
+                  <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Estimated Delivery:</span>
+                  <span className="font-semibold text-sm sm:text-base">{orderData.estimatedDelivery}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Tracking:</span>
-                  <span className="text-blue-600 dark:text-blue-400 cursor-pointer hover:underline">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Tracking:</span>
+                  <span className="text-blue-600 dark:text-blue-400 cursor-pointer hover:underline text-sm sm:text-base">
                     Track Package
                   </span>
                 </div>
@@ -155,25 +155,25 @@ function OrderConfirmationContent({ orderId }: { orderId: string }) {
           </Card>
 
           <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <CreditCard className="w-5 h-5" />
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+                <CreditCard className="w-4 h-4 sm:w-5 sm:h-5" />
                 Payment
               </CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="space-y-2">
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Method:</span>
-                  <span className="font-semibold">{orderData.paymentMethod.type}</span>
+            <CardContent className="pt-0">
+              <div className="space-y-2 sm:space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Method:</span>
+                  <span className="font-semibold text-sm sm:text-base">{orderData.paymentMethod.type}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Card:</span>
-                  <span className="font-semibold">**** {orderData.paymentMethod.last4}</span>
+                <div className="flex justify-between items-center">
+                  <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Card:</span>
+                  <span className="font-semibold text-sm sm:text-base">**** {orderData.paymentMethod.last4}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Status:</span>
-                  <Badge variant="default" className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Status:</span>
+                  <Badge variant="default" className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300 text-xs">
                     Paid
                   </Badge>
                 </div>
@@ -183,40 +183,40 @@ function OrderConfirmationContent({ orderId }: { orderId: string }) {
         </div>
 
         {/* Order Timeline */}
-        <Card className="mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Clock className="w-5 h-5" />
+        <Card className="mb-6 sm:mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+              <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
               Order Timeline
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
+          <CardContent className="pt-0">
+            <div className="space-y-3 sm:space-y-4">
               {timeline.map((step, index) => {
                 const IconComponent = step.icon;
                 return (
-                  <div key={index} className="flex items-center gap-4">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                  <div key={index} className="flex items-center gap-3 sm:gap-4">
+                    <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0 ${
                       step.completed 
                         ? 'bg-green-100 dark:bg-green-900' 
                         : 'bg-gray-100 dark:bg-gray-800'
                     }`}>
-                      <IconComponent className={`w-5 h-5 ${
+                      <IconComponent className={`w-4 h-4 sm:w-5 sm:h-5 ${
                         step.completed 
                           ? 'text-green-600 dark:text-green-400' 
                           : 'text-gray-400'
                       }`} />
                     </div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className={`font-semibold ${
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-0">
+                        <span className={`font-semibold text-sm sm:text-base ${
                           step.completed 
                             ? 'text-gray-900 dark:text-white' 
                             : 'text-gray-600 dark:text-gray-400'
                         }`}>
                           {step.status}
                         </span>
-                        <span className="text-sm text-gray-500 dark:text-gray-400">
+                        <span className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                           {step.date} • {step.time}
                         </span>
                       </div>
@@ -229,30 +229,30 @@ function OrderConfirmationContent({ orderId }: { orderId: string }) {
         </Card>
 
         {/* Order Items */}
-        <Card className="mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <ShoppingBag className="w-5 h-5" />
+        <Card className="mb-6 sm:mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
               Order Items ({orderData.items.length})
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
+          <CardContent className="pt-0">
+            <div className="space-y-3 sm:space-y-4">
               {orderData.items.map((item, index) => (
-                <div key={index} className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div key={index} className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
                   <img 
                     src={item.image} 
                     alt={item.name}
-                    className="w-16 h-16 object-cover rounded-lg"
+                    className="w-12 h-12 sm:w-16 sm:h-16 object-cover rounded-lg flex-shrink-0"
                   />
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-gray-900 dark:text-white">{item.name}</h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-semibold text-sm sm:text-base text-gray-900 dark:text-white line-clamp-1">{item.name}</h3>
+                    <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
                       {item.brand} • {item.color} {item.size && `• ${item.size}`}
                     </p>
-                    <div className="flex items-center justify-between mt-2">
-                      <span className="text-gray-600 dark:text-gray-400">Qty: {item.quantity}</span>
-                      <span className="font-semibold">${(item.price * item.quantity).toFixed(2)}</span>
+                    <div className="flex items-center justify-between mt-1 sm:mt-2">
+                      <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Qty: {item.quantity}</span>
+                      <span className="font-semibold text-sm sm:text-base">${(item.price * item.quantity).toFixed(2)}</span>
                     </div>
                   </div>
                 </div>
@@ -262,114 +262,118 @@ function OrderConfirmationContent({ orderId }: { orderId: string }) {
         </Card>
 
         {/* Shipping Address */}
-        <Card className="mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <MapPin className="w-5 h-5" />
+        <Card className="mb-6 sm:mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+              <MapPin className="w-4 h-4 sm:w-5 sm:h-5" />
               Shipping Address
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-0">
             <div className="space-y-2">
-              <p className="font-semibold text-gray-900 dark:text-white">{orderData.shippingAddress.name}</p>
-              <p className="text-gray-600 dark:text-gray-400">{orderData.shippingAddress.street}</p>
-              <p className="text-gray-600 dark:text-gray-400">
+              <p className="font-semibold text-sm sm:text-base text-gray-900 dark:text-white">{orderData.shippingAddress.name}</p>
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">{orderData.shippingAddress.street}</p>
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
                 {orderData.shippingAddress.city}, {orderData.shippingAddress.state} {orderData.shippingAddress.zipCode}
               </p>
-              <p className="text-gray-600 dark:text-gray-400">{orderData.shippingAddress.phone}</p>
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">{orderData.shippingAddress.phone}</p>
             </div>
           </CardContent>
         </Card>
 
         {/* Order Summary */}
-        <Card className="mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-          <CardHeader>
-            <CardTitle>Order Summary</CardTitle>
+        <Card className="mb-6 sm:mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+          <CardHeader className="pb-3">
+            <CardTitle className="text-base sm:text-lg">Order Summary</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              <div className="flex justify-between">
-                <span className="text-gray-600 dark:text-gray-400">Subtotal:</span>
-                <span>${orderData.subtotal.toFixed(2)}</span>
+          <CardContent className="pt-0">
+            <div className="space-y-2 sm:space-y-3">
+              <div className="flex justify-between items-center">
+                <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Subtotal:</span>
+                <span className="text-sm sm:text-base font-medium">${orderData.subtotal.toFixed(2)}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600 dark:text-gray-400">Shipping:</span>
-                <span>{orderData.shippingCost === 0 ? 'FREE' : `$${orderData.shippingCost.toFixed(2)}`}</span>
+              <div className="flex justify-between items-center">
+                <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Shipping:</span>
+                <span className="text-sm sm:text-base font-medium">{orderData.shippingCost === 0 ? 'FREE' : `$${orderData.shippingCost.toFixed(2)}`}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600 dark:text-gray-400">Tax:</span>
-                <span>${orderData.tax.toFixed(2)}</span>
+              <div className="flex justify-between items-center">
+                <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Tax:</span>
+                <span className="text-sm sm:text-base font-medium">${orderData.tax.toFixed(2)}</span>
               </div>
               {orderData.discountAmount > 0 && (
-                <div className="flex justify-between text-green-600 dark:text-green-400">
-                  <span>Discount:</span>
-                  <span>-${orderData.discountAmount.toFixed(2)}</span>
+                <div className="flex justify-between items-center text-green-600 dark:text-green-400">
+                  <span className="text-xs sm:text-sm">Discount:</span>
+                  <span className="text-sm sm:text-base font-medium">-${orderData.discountAmount.toFixed(2)}</span>
                 </div>
               )}
               <Separator />
-              <div className="flex justify-between font-bold text-lg">
+              <div className="flex justify-between items-center font-bold text-base sm:text-lg">
                 <span>Total:</span>
-                <span>${orderData.total.toFixed(2)}</span>
+                <span className="text-lg sm:text-xl">${orderData.total.toFixed(2)}</span>
               </div>
             </div>
           </CardContent>
         </Card>
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button variant="outline" className="flex items-center gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
+          <Button variant="outline" className="flex items-center justify-center gap-2 h-11 sm:h-12 text-sm sm:text-base">
             <Download className="w-4 h-4" />
-            Download Invoice
+            <span className="hidden sm:inline">Download Invoice</span>
+            <span className="sm:hidden">Invoice</span>
           </Button>
-          <Button variant="outline" className="flex items-center gap-2">
+          <Button variant="outline" className="flex items-center justify-center gap-2 h-11 sm:h-12 text-sm sm:text-base">
             <Share2 className="w-4 h-4" />
-            Share Order
+            <span className="hidden sm:inline">Share Order</span>
+            <span className="sm:hidden">Share</span>
           </Button>
-          <Button variant="outline" className="flex items-center gap-2">
+          <Button variant="outline" className="flex items-center justify-center gap-2 h-11 sm:h-12 text-sm sm:text-base">
             <MessageSquare className="w-4 h-4" />
-            Contact Support
+            <span className="hidden sm:inline">Contact Support</span>
+            <span className="sm:hidden">Support</span>
           </Button>
           <Link href="/">
-            <Button className="flex items-center gap-2">
+            <Button className="flex items-center justify-center gap-2 h-11 sm:h-12 text-sm sm:text-base bg-yellow-500 hover:bg-yellow-600 text-black font-medium">
               <Home className="w-4 h-4" />
-              Continue Shopping
+              <span className="hidden sm:inline">Continue Shopping</span>
+              <span className="sm:hidden">Shop</span>
             </Button>
           </Link>
         </div>
 
         {/* Next Steps */}
-        <Card className="mt-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <AlertCircle className="w-5 h-5" />
+        <Card className="mt-4 sm:mt-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+              <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5" />
               What's Next?
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-blue-500 mt-0.5" />
-                <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white">Order Confirmation Email</h4>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+          <CardContent className="pt-0">
+            <div className="space-y-3 sm:space-y-4">
+              <div className="flex items-start gap-3 sm:gap-4">
+                <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500 mt-0.5 flex-shrink-0" />
+                <div className="min-w-0">
+                  <h4 className="font-semibold text-sm sm:text-base text-gray-900 dark:text-white">Order Confirmation Email</h4>
+                  <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1">
                     You'll receive an email confirmation with your order details and tracking information.
                   </p>
                 </div>
               </div>
-              <div className="flex items-start gap-3">
-                <Package className="w-5 h-5 text-green-500 mt-0.5" />
-                <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white">Order Processing</h4>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+              <div className="flex items-start gap-3 sm:gap-4">
+                <Package className="w-4 h-4 sm:w-5 sm:h-5 text-green-500 mt-0.5 flex-shrink-0" />
+                <div className="min-w-0">
+                  <h4 className="font-semibold text-sm sm:text-base text-gray-900 dark:text-white">Order Processing</h4>
+                  <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1">
                     Your order is being prepared for shipment. You'll receive updates as it progresses.
                   </p>
                 </div>
               </div>
-              <div className="flex items-start gap-3">
-                <Truck className="w-5 h-5 text-purple-500 mt-0.5" />
-                <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white">Shipping Notification</h4>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+              <div className="flex items-start gap-3 sm:gap-4">
+                <Truck className="w-4 h-4 sm:w-5 sm:h-5 text-purple-500 mt-0.5 flex-shrink-0" />
+                <div className="min-w-0">
+                  <h4 className="font-semibold text-sm sm:text-base text-gray-900 dark:text-white">Shipping Notification</h4>
+                  <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1">
                     Once shipped, you'll receive tracking information to monitor your delivery.
                   </p>
                 </div>
