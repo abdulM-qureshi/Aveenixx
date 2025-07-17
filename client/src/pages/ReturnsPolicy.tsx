@@ -335,18 +335,7 @@ export default function ReturnsPolicy() {
                 </p>
               </section>
 
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Return Address</h3>
-                <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
-                  <p className="text-gray-600 dark:text-gray-300 font-mono text-sm">
-                    Aveenix Returns Department<br />
-                    1234 Commerce Street<br />
-                    Suite 100<br />
-                    Commerce City, CA 90210<br />
-                    United States
-                  </p>
-                </div>
-              </section>
+
             </div>
           </div>
 
