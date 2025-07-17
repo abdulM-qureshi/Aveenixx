@@ -20,11 +20,7 @@ export default function PrivacyPolicy() {
   const [activeTab, setActiveTab] = useState('privacy');
 
   const tabs = [
-    { id: 'privacy', label: 'Privacy Policy', icon: Shield },
-    { id: 'collection', label: 'Data Collection', icon: Database },
-    { id: 'usage', label: 'Data Usage', icon: Eye },
-    { id: 'sharing', label: 'Data Sharing', icon: Share2 },
-    { id: 'rights', label: 'Your Rights', icon: Settings }
+    { id: 'privacy', label: 'Privacy Policy', icon: Shield }
   ];
 
   const lastUpdated = "January 1, 2024";
@@ -106,6 +102,7 @@ export default function PrivacyPolicy() {
 
           {activeTab === 'privacy' && (
             <div className="space-y-8">
+              {/* Privacy Policy Overview */}
               <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
                 <div className="flex items-center mb-4">
                   <Shield className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
@@ -113,176 +110,269 @@ export default function PrivacyPolicy() {
                 </div>
                 <div className="space-y-6">
                   <section>
-                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Our Commitment to Privacy</h3>
                     <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      At AVEENIX, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our services.
-                    </p>
-                  </section>
-
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Information We Collect</h3>
-                    <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                      <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        Personal identification information (name, email, phone number)
-                      </li>
-                      <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        Usage data and analytics information
-                      </li>
-                      <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        Device information and IP addresses
-                      </li>
-                      <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        Cookies and tracking technologies
-                      </li>
-                    </ul>
-                  </section>
-
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">How We Use Your Information</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      We use the information we collect to provide, maintain, and improve our services, process transactions, communicate with you, and ensure the security of our platform.
+                      Aveenix ("we," "us," or "our") is committed to protecting your privacy and ensuring that your personal information is secure. This Privacy Policy outlines how we collect, use, store, and share your personal data when you use our website and services. By using our website, mobile application, and software-as-a-service products (collectively referred to as the "Services"), you consent to the practices described in this Privacy Policy.
                     </p>
                   </section>
                 </div>
               </div>
 
-              {/* Contact Information */}
-              <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
-                <div className="flex items-center mb-4">
-                  <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Privacy Contact Information</h2>
-                </div>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Privacy Officer</h4>
-                    <p className="text-gray-600 dark:text-gray-300 mb-2">
-                      <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                      privacy@aveenix.com
-                    </p>
-                    <p className="text-gray-600 dark:text-gray-300">
-                      <Phone className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                      +1 (555) 123-4567
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">International Privacy</h4>
-                    <p className="text-gray-600 dark:text-gray-300 mb-2">
-                      <Globe className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                      GDPR Compliance Officer
-                    </p>
-                    <p className="text-gray-600 dark:text-gray-300">
-                      <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                      gdpr@aveenix.com
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'collection' && (
-            <div className="space-y-8">
+              {/* Information We Collect */}
               <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
                 <div className="flex items-center mb-4">
                   <Database className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Data Collection Methods</h2>
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Information We Collect</h2>
                 </div>
-                <div className="space-y-6">
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Information You Provide</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      We collect information you directly provide to us, such as when you create an account, make a purchase, or contact customer support.
-                    </p>
-                  </section>
-
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Automatically Collected Information</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      We automatically collect certain information when you use our services, including usage patterns, device information, and location data.
-                    </p>
-                  </section>
+                <div className="space-y-4">
+                  <p className="text-gray-600 dark:text-gray-300 mb-4">
+                    We collect various types of personal information to provide our services and enhance your experience. This may include:
+                  </p>
+                  <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Personal Information:</strong> Your name, email address, shipping address, phone number, and payment details.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Account Information:</strong> Login credentials, purchase history, and saved preferences.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Transaction Information:</strong> Details of products purchased through our platform, including Affiliate Products, Dropshipping Products, and Multivendor Products.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Device & Usage Data:</strong> Your IP address, browser type, device information, and browsing patterns on our website.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Marketing Preferences:</strong> Information on subscriptions, newsletter preferences, and interaction with our marketing communications.
+                    </li>
+                  </ul>
                 </div>
               </div>
-            </div>
-          )}
 
-          {activeTab === 'usage' && (
-            <div className="space-y-8">
+              {/* How We Use Your Information */}
               <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
                 <div className="flex items-center mb-4">
                   <Eye className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">How We Use Your Data</h2>
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">How We Use Your Information</h2>
                 </div>
-                <div className="space-y-6">
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Service Provision</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      We use your information to provide, maintain, and improve our services, process transactions, and provide customer support.
-                    </p>
-                  </section>
-
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Communication</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      We may use your information to send you important updates, promotional materials, and respond to your inquiries.
-                    </p>
-                  </section>
+                <div className="space-y-4">
+                  <p className="text-gray-600 dark:text-gray-300 mb-4">
+                    We use your personal data for the following purposes:
+                  </p>
+                  <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Order Processing and Fulfillment:</strong> To process and ship your orders for Affiliate Products, Dropshipping Products, and Multivendor Products.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Customer Support:</strong> To respond to inquiries, resolve issues, and provide assistance.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Personalization:</strong> To deliver personalized product recommendations and offers based on your browsing and purchasing history.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Communication:</strong> To send updates about your orders, promotional offers, and other service-related messages.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Compliance:</strong> To ensure security, prevent fraud, and comply with legal requirements.
+                    </li>
+                  </ul>
                 </div>
               </div>
-            </div>
-          )}
 
-          {activeTab === 'sharing' && (
-            <div className="space-y-8">
+              {/* Sharing Your Information */}
               <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
                 <div className="flex items-center mb-4">
                   <Share2 className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Data Sharing Practices</h2>
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Sharing Your Information</h2>
                 </div>
-                <div className="space-y-6">
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Third-Party Service Providers</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      We may share your information with trusted third-party service providers who help us operate our business and provide services to you.
-                    </p>
-                  </section>
-
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Legal Requirements</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      We may disclose your information when required by law or to protect our rights, property, or safety.
-                    </p>
-                  </section>
+                <div className="space-y-4">
+                  <p className="text-gray-600 dark:text-gray-300 mb-4">
+                    We do not sell your personal data. However, we may share your information with:
+                  </p>
+                  <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Affiliate Partners:</strong> When you purchase an Affiliate Product, your data may be shared with the affiliate partner to complete the transaction and track sales.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Dropshipping Suppliers:</strong> If you purchase a Dropshipping Product, your data will be shared with the supplier to fulfill and ship your order.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Multivendor Sellers:</strong> When purchasing Multivendor Products, your details will be shared with the respective vendors for order fulfillment.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Service Providers:</strong> Payment processors, shipping companies, and IT providers who help facilitate transactions and services.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Legal Requirements:</strong> To comply with legal processes, prevent fraud, and protect our rights.
+                    </li>
+                  </ul>
                 </div>
               </div>
-            </div>
-          )}
 
-          {activeTab === 'rights' && (
-            <div className="space-y-8">
+              {/* Advertising, Cookies, and Tracking Technologies */}
+              <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
+                <div className="flex items-center mb-4">
+                  <Settings className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Advertising, Cookies, and Tracking Technologies</h2>
+                </div>
+                <div className="space-y-4">
+                  <p className="text-gray-600 dark:text-gray-300 mb-4">
+                    We use cookies and similar tracking technologies to enhance your experience on our website, including:
+                  </p>
+                  <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Cookies:</strong> These are small data files that help us understand how you use our website and provide personalized content. Cookies may be set by us or by third-party vendors.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Advertising:</strong> We may use your browsing and purchase data to deliver personalized ads and offers. You can manage your cookie preferences and opt out of targeted ads through your browser settings or your account preferences.
+                    </li>
+                  </ul>
+                  <p className="text-gray-600 dark:text-gray-300 mt-4">
+                    If you prefer not to have cookies collected, you can adjust your browser settings to block or delete them.
+                  </p>
+                </div>
+              </div>
+
+              {/* Data Security */}
+              <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
+                <div className="flex items-center mb-4">
+                  <Lock className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Data Security</h2>
+                </div>
+                <div className="space-y-4">
+                  <p className="text-gray-600 dark:text-gray-300">
+                    We use industry-standard security measures, including encryption protocols and secure payment gateways, to protect your personal data. However, no method of data transmission over the internet is 100% secure, and we cannot guarantee the absolute security of your information.
+                  </p>
+                </div>
+              </div>
+
+              {/* Your Privacy Rights */}
               <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
                 <div className="flex items-center mb-4">
                   <Settings className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Your Privacy Rights</h2>
                 </div>
-                <div className="space-y-6">
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Access and Control</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      You have the right to access, update, or delete your personal information. You can also control how we use your data for marketing purposes.
-                    </p>
-                  </section>
+                <div className="space-y-4">
+                  <p className="text-gray-600 dark:text-gray-300 mb-4">
+                    Depending on your location, you may have the following rights:
+                  </p>
+                  <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Access and Rectification:</strong> You can access and update your personal data.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Deletion:</strong> You may request that we delete your personal data under certain conditions.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Opt-Out of Marketing:</strong> You can unsubscribe from promotional emails and communications.
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <strong>Data Portability:</strong> You may request a copy of your personal data in a structured, commonly used format.
+                    </li>
+                  </ul>
+                  <p className="text-gray-600 dark:text-gray-300 mt-4">
+                    To exercise any of these rights, please contact us at privacy@aveenix.com.
+                  </p>
+                </div>
+              </div>
 
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Data Portability</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      You have the right to request a copy of your data in a portable format and transfer it to another service provider.
+              {/* Regional Privacy Rights */}
+              <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
+                <div className="flex items-center mb-4">
+                  <Globe className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Regional Privacy Rights</h2>
+                </div>
+                <div className="space-y-4">
+                  <p className="text-gray-600 dark:text-gray-300">
+                    If you're located in regions such as the European Union (EU) or California (USA), you may have additional rights under laws like the General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA). For more information, please refer to our dedicated GDPR and CCPA sections.
+                  </p>
+                </div>
+              </div>
+
+              {/* Children's Privacy */}
+              <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
+                <div className="flex items-center mb-4">
+                  <Shield className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Children's Privacy</h2>
+                </div>
+                <div className="space-y-4">
+                  <p className="text-gray-600 dark:text-gray-300">
+                    Our services are not intended for children under the age of 18. We do not knowingly collect or solicit personal information from children. If we learn that we have collected personal data from a child under 18, we will take steps to delete that information promptly.
+                  </p>
+                </div>
+              </div>
+
+              {/* Changes to This Policy */}
+              <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
+                <div className="flex items-center mb-4">
+                  <Clock className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Changes to This Policy</h2>
+                </div>
+                <div className="space-y-4">
+                  <p className="text-gray-600 dark:text-gray-300">
+                    We may update this Privacy Policy from time to time. Any changes will be posted on this page, and the revised date will be noted at the top of the policy. We encourage you to review this policy periodically for any updates.
+                  </p>
+                </div>
+              </div>
+
+              {/* Contact Information */}
+              <div className="pb-6">
+                <div className="flex items-center mb-4">
+                  <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Contact Us</h2>
+                </div>
+                <div className="space-y-4">
+                  <p className="text-gray-600 dark:text-gray-300">
+                    If you have questions about this Privacy Policy or wish to exercise your rights, please contact us at:
+                  </p>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Privacy Officer</h4>
+                      <p className="text-gray-600 dark:text-gray-300 mb-2">
+                        <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
+                        privacy@aveenix.com
+                      </p>
+                      <p className="text-gray-600 dark:text-gray-300">
+                        <Phone className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
+                        +1 (555) 123-4567
+                      </p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">International Privacy</h4>
+                      <p className="text-gray-600 dark:text-gray-300 mb-2">
+                        <Globe className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
+                        GDPR Compliance Officer
+                      </p>
+                      <p className="text-gray-600 dark:text-gray-300">
+                        <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
+                        gdpr@aveenix.com
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">
+                      If you have questions about this Privacy Policy or wish to exercise your rights, please <a href="/contact" className="underline" style={{ color: 'var(--primary-color)' }}>contact us</a>.
                     </p>
-                  </section>
+                  </div>
                 </div>
               </div>
             </div>
