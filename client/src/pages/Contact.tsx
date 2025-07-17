@@ -17,7 +17,12 @@ import {
   Search,
   ChevronDown,
   ChevronUp,
-  HelpCircle
+  HelpCircle,
+  TrendingUp,
+  Calendar,
+  Play,
+  FileText,
+  AlertCircle
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -271,7 +276,7 @@ export default function Contact() {
                 Our Office Location & Business Hours
               </h2>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
                 {/* Office Location */}
                 {offices.map((office, index) => (
                   <Card 
@@ -352,6 +357,83 @@ export default function Contact() {
                           <span className="font-medium">{businessHours.onlineSupport}</span>
                         </div>
                       </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Contact Stats Card */}
+                <Card className="border-2" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }}>
+                  <CardHeader className="rounded-t-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
+                    <CardTitle className="flex items-center text-xl">
+                      <TrendingUp className="w-6 h-6 mr-3" style={{ color: 'var(--primary-color)' }} />
+                      Support Statistics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-5">
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
+                        <span className="text-gray-600 dark:text-gray-400 font-medium">Avg Response Time</span>
+                        <span className="font-semibold text-gray-900 dark:text-white">2.3 hrs</span>
+                      </div>
+                      <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
+                        <span className="text-gray-600 dark:text-gray-400 font-medium">Satisfaction Rate</span>
+                        <span className="font-semibold text-gray-900 dark:text-white">98.5%</span>
+                      </div>
+                      <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
+                        <span className="text-gray-600 dark:text-gray-400 font-medium">Tickets Resolved Today</span>
+                        <span className="font-semibold text-gray-900 dark:text-white">247</span>
+                      </div>
+                      <div className="rounded-lg p-4 mt-4" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
+                        <div className="flex items-center" style={{ color: 'var(--primary-color)' }}>
+                          <div className="w-2 h-2 rounded-full bg-green-500 mr-3 animate-pulse"></div>
+                          <span className="font-medium">Live Chat Available</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Quick Actions Card */}
+                <Card className="border-2" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }}>
+                  <CardHeader className="rounded-t-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
+                    <CardTitle className="flex items-center text-xl">
+                      <Zap className="w-6 h-6 mr-3" style={{ color: 'var(--primary-color)' }} />
+                      Quick Actions
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-5">
+                    <div className="space-y-3">
+                      <Button 
+                        className="w-full justify-start text-white hover:opacity-90 transition-opacity"
+                        style={{ backgroundColor: 'var(--primary-color)' }}
+                      >
+                        <Calendar className="w-4 h-4 mr-2" />
+                        Schedule a Call
+                      </Button>
+                      <Button 
+                        variant="outline" 
+                        className="w-full justify-start"
+                        style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                      >
+                        <Play className="w-4 h-4 mr-2" />
+                        Request Demo
+                      </Button>
+                      <Button 
+                        variant="outline" 
+                        className="w-full justify-start"
+                        style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                      >
+                        <FileText className="w-4 h-4 mr-2" />
+                        Get Quote
+                      </Button>
+                      <Button 
+                        variant="outline" 
+                        className="w-full justify-start"
+                        style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                      >
+                        <AlertCircle className="w-4 h-4 mr-2" />
+                        Report Issue
+                      </Button>
                     </div>
                   </CardContent>
                 </Card>
