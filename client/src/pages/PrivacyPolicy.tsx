@@ -12,7 +12,7 @@ import {
   Phone,
   Globe
 } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
 import { Button } from '@/components/ui/button';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
@@ -93,7 +93,7 @@ export default function PrivacyPolicy() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16">
         <div className="space-y-6">
           {/* Last Updated */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
+          <div className="border-b border-gray-200 dark:border-gray-700 pb-4">
             <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
               <Clock className="w-4 h-4 mr-2" />
               Last updated: {lastUpdated}
@@ -101,15 +101,13 @@ export default function PrivacyPolicy() {
           </div>
 
           {activeTab === 'privacy' && (
-            <div className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Shield className="w-5 h-5 mr-2 text-blue-500" />
-                    Privacy Policy Overview
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
+            <div className="space-y-8">
+              <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+                <div className="flex items-center mb-4">
+                  <Shield className="w-5 h-5 mr-2 text-blue-500" />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Privacy Policy Overview</h2>
+                </div>
+                <div className="space-y-6">
                   <section>
                     <h3 className="text-lg font-semibold mb-3">Our Commitment to Privacy</h3>
                     <p className="text-gray-600 dark:text-gray-300 mb-4">
@@ -140,161 +138,149 @@ export default function PrivacyPolicy() {
                   </section>
 
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">How We Use Your Information</h3>
+                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">How We Use Your Information</h3>
                     <p className="text-gray-600 dark:text-gray-300 mb-4">
                       We use the information we collect to provide, maintain, and improve our services, process transactions, communicate with you, and ensure the security of our platform.
                     </p>
                   </section>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
 
               {/* Contact Information */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Mail className="w-5 h-5 mr-2 text-blue-500" />
-                    Privacy Contact Information
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <h4 className="font-semibold mb-2">Privacy Officer</h4>
-                      <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        <Mail className="w-4 h-4 inline mr-2" />
-                        privacy@aveenix.com
-                      </p>
-                      <p className="text-gray-600 dark:text-gray-300">
-                        <Phone className="w-4 h-4 inline mr-2" />
-                        +1 (555) 123-4567
-                      </p>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold mb-2">International Privacy</h4>
-                      <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        <Globe className="w-4 h-4 inline mr-2" />
-                        GDPR Compliance Officer
-                      </p>
-                      <p className="text-gray-600 dark:text-gray-300">
-                        <Mail className="w-4 h-4 inline mr-2" />
-                        gdpr@aveenix.com
-                      </p>
-                    </div>
+              <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+                <div className="flex items-center mb-4">
+                  <Mail className="w-5 h-5 mr-2 text-blue-500" />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Privacy Contact Information</h2>
+                </div>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Privacy Officer</h4>
+                    <p className="text-gray-600 dark:text-gray-300 mb-2">
+                      <Mail className="w-4 h-4 inline mr-2" />
+                      privacy@aveenix.com
+                    </p>
+                    <p className="text-gray-600 dark:text-gray-300">
+                      <Phone className="w-4 h-4 inline mr-2" />
+                      +1 (555) 123-4567
+                    </p>
                   </div>
-                </CardContent>
-              </Card>
+                  <div>
+                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">International Privacy</h4>
+                    <p className="text-gray-600 dark:text-gray-300 mb-2">
+                      <Globe className="w-4 h-4 inline mr-2" />
+                      GDPR Compliance Officer
+                    </p>
+                    <p className="text-gray-600 dark:text-gray-300">
+                      <Mail className="w-4 h-4 inline mr-2" />
+                      gdpr@aveenix.com
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
 
           {activeTab === 'collection' && (
-            <div className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Database className="w-5 h-5 mr-2 text-blue-500" />
-                    Data Collection Methods
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
+            <div className="space-y-8">
+              <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+                <div className="flex items-center mb-4">
+                  <Database className="w-5 h-5 mr-2 text-blue-500" />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Data Collection Methods</h2>
+                </div>
+                <div className="space-y-6">
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">Information You Provide</h3>
+                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Information You Provide</h3>
                     <p className="text-gray-600 dark:text-gray-300 mb-4">
                       We collect information you directly provide to us, such as when you create an account, make a purchase, or contact customer support.
                     </p>
                   </section>
 
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">Automatically Collected Information</h3>
+                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Automatically Collected Information</h3>
                     <p className="text-gray-600 dark:text-gray-300 mb-4">
                       We automatically collect certain information when you use our services, including usage patterns, device information, and location data.
                     </p>
                   </section>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </div>
           )}
 
           {activeTab === 'usage' && (
-            <div className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Eye className="w-5 h-5 mr-2 text-blue-500" />
-                    How We Use Your Data
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
+            <div className="space-y-8">
+              <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+                <div className="flex items-center mb-4">
+                  <Eye className="w-5 h-5 mr-2 text-blue-500" />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">How We Use Your Data</h2>
+                </div>
+                <div className="space-y-6">
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">Service Provision</h3>
+                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Service Provision</h3>
                     <p className="text-gray-600 dark:text-gray-300 mb-4">
                       We use your information to provide, maintain, and improve our services, process transactions, and provide customer support.
                     </p>
                   </section>
 
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">Communication</h3>
+                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Communication</h3>
                     <p className="text-gray-600 dark:text-gray-300 mb-4">
                       We may use your information to send you important updates, promotional materials, and respond to your inquiries.
                     </p>
                   </section>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </div>
           )}
 
           {activeTab === 'sharing' && (
-            <div className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Share2 className="w-5 h-5 mr-2 text-blue-500" />
-                    Data Sharing Practices
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
+            <div className="space-y-8">
+              <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+                <div className="flex items-center mb-4">
+                  <Share2 className="w-5 h-5 mr-2 text-blue-500" />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Data Sharing Practices</h2>
+                </div>
+                <div className="space-y-6">
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">Third-Party Service Providers</h3>
+                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Third-Party Service Providers</h3>
                     <p className="text-gray-600 dark:text-gray-300 mb-4">
                       We may share your information with trusted third-party service providers who help us operate our business and provide services to you.
                     </p>
                   </section>
 
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">Legal Requirements</h3>
+                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Legal Requirements</h3>
                     <p className="text-gray-600 dark:text-gray-300 mb-4">
                       We may disclose your information when required by law or to protect our rights, property, or safety.
                     </p>
                   </section>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </div>
           )}
 
           {activeTab === 'rights' && (
-            <div className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Settings className="w-5 h-5 mr-2 text-blue-500" />
-                    Your Privacy Rights
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
+            <div className="space-y-8">
+              <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+                <div className="flex items-center mb-4">
+                  <Settings className="w-5 h-5 mr-2 text-blue-500" />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Your Privacy Rights</h2>
+                </div>
+                <div className="space-y-6">
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">Access and Control</h3>
+                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Access and Control</h3>
                     <p className="text-gray-600 dark:text-gray-300 mb-4">
                       You have the right to access, update, or delete your personal information. You can also control how we use your data for marketing purposes.
                     </p>
                   </section>
 
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">Data Portability</h3>
+                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Data Portability</h3>
                     <p className="text-gray-600 dark:text-gray-300 mb-4">
                       You have the right to request a copy of your data in a portable format and transfer it to another service provider.
                     </p>
                   </section>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </div>
           )}
         </div>
