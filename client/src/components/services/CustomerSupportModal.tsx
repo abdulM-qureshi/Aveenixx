@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X, MessageCircle, Phone, Mail, FileText, Clock, User, Send, Paperclip, Search, Star, ThumbsUp, ChevronRight } from "lucide-react";
-import { supportCategories, faqItems, contactMethods, businessHours } from '@/lib/customerSupport';
+import { supportCategories, faqItems } from '@/lib/customerSupport';
+import { contactMethods, businessHours } from '@/lib/contactData';
 
 interface CustomerSupportModalProps {
   isOpen: boolean;

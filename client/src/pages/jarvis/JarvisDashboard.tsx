@@ -19,10 +19,14 @@ import {
   Star,
   Briefcase,
   CreditCard,
-  BarChart3
+  BarChart3,
+  Headphones,
+  Ticket,
+  MessageSquare
 } from 'lucide-react';
 import { getJarvisInsights, type JarvisInsights } from '@/lib/api/jarvis';
 import JarvisChat from '@/components/JarvisChat';
+import Helpdesk from '@/pages/Helpdesk';
 
 export default function JarvisDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -174,11 +178,12 @@ export default function JarvisDashboard() {
         {/* Business Suite Modules */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
           <div className="border-b border-gray-200 dark:border-gray-700">
-            <TabsList className="grid w-full grid-cols-6 lg:w-auto lg:grid-cols-none lg:inline-flex">
+            <TabsList className="grid w-full grid-cols-7 lg:w-auto lg:grid-cols-none lg:inline-flex">
               <TabsTrigger value="overview">Overview</TabsTrigger>
               <TabsTrigger value="crm">CRM</TabsTrigger>
               <TabsTrigger value="invoicing">Invoicing</TabsTrigger>
               <TabsTrigger value="hr">HR Management</TabsTrigger>
+              <TabsTrigger value="helpdesk">Helpdesk</TabsTrigger>
               <TabsTrigger value="analytics">Analytics</TabsTrigger>
               <TabsTrigger value="ai-assistant">AI Assistant</TabsTrigger>
             </TabsList>
@@ -186,7 +191,7 @@ export default function JarvisDashboard() {
 
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-8">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
               {/* CRM Overview */}
               <Card>
                 <CardHeader>
@@ -267,6 +272,34 @@ export default function JarvisDashboard() {
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-gray-600 dark:text-gray-400">Birthdays This Week</span>
                     <Badge className="bg-pink-100 text-pink-800">{insights.hrStats.birthdaysThisWeek}</Badge>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Helpdesk Overview */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Headphones className="w-5 h-5 mr-2" />
+                    Helpdesk Overview
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600 dark:text-gray-400">Open Tickets</span>
+                    <Badge className="bg-red-100 text-red-800">12</Badge>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600 dark:text-gray-400">In Progress</span>
+                    <Badge className="bg-yellow-100 text-yellow-800">8</Badge>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600 dark:text-gray-400">Resolved Today</span>
+                    <Badge className="bg-green-100 text-green-800">15</Badge>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600 dark:text-gray-400">Avg Response Time</span>
+                    <span className="text-sm font-medium">2.5 hours</span>
                   </div>
                 </CardContent>
               </Card>
@@ -471,6 +504,11 @@ export default function JarvisDashboard() {
                 </div>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* Helpdesk Tab */}
+          <TabsContent value="helpdesk" className="space-y-6">
+            <Helpdesk />
           </TabsContent>
 
           {/* AI Assistant Tab */}

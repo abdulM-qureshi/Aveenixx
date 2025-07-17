@@ -62,6 +62,7 @@ import AdminHome from "@/pages/admin/AdminHome";
 
 // Jarvis Business Suite Pages
 import JarvisDashboard from "@/pages/jarvis/JarvisDashboard";
+import Helpdesk from "@/pages/Helpdesk";
 
 // Vendor Pages
 import VendorDashboard from "@/pages/VendorDashboard";
@@ -135,6 +136,7 @@ function Router() {
       
       {/* Jarvis Business Suite Routes */}
       <Route path="/jarvis" component={JarvisDashboard} />
+      <Route path="/helpdesk" component={Helpdesk} />
       
       {/* Vendor Routes */}
       <Route path="/vendor/register" component={RegisterVendor} />

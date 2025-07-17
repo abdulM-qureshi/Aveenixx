@@ -28,8 +28,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { contactMethods, offices, businessHours } from '@/lib/customerSupport';
+import { ticketingService } from '@/lib/customerSupport';
 import { faqData, faqCategories, getFAQsByCategory } from '@/lib/faqData';
+import { contactMethods, offices, businessHours } from '@/lib/contactData';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
 interface StatCardProps {
@@ -218,10 +219,27 @@ export default function Contact() {
     setIsSubmitting(true);
     
     try {
-      // Simulate form submission
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      // Create support ticket from contact form
+      const ticketData = {
+        title: formData.subject,
+        description: formData.message,
+        priority: formData.category === 'urgent' ? 'urgent' : 
+                 formData.category === 'technical' ? 'high' : 'medium',
+        category: formData.category,
+        customer: {
+          id: 'contact-form',
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone
+        },
+        tags: ['contact-form', formData.category],
+        status: 'open'
+      };
+
+      // Create ticket via API
+      const ticket = await ticketingService.createTicket(ticketData);
       
-      console.log('Contact form submitted:', formData);
+      console.log('Support ticket created:', ticket);
       
       // Success state
       setShowSuccessMessage(true);
