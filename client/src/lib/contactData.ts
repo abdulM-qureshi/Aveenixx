@@ -41,33 +41,11 @@ export const offices = [
     manager: 'John Smith',
     timezone: 'EST',
     hours: 'Mon-Fri: 9AM-6PM'
-  },
-  {
-    city: 'San Francisco',
-    address: '456 Tech Street, Floor 15, San Francisco, CA 94105',
-    phone: '+1 (555) 987-6543',
-    email: 'sf@aveenix.com',
-    manager: 'Sarah Johnson',
-    timezone: 'PST',
-    hours: 'Mon-Fri: 9AM-6PM'
-  },
-  {
-    city: 'London',
-    address: '789 Innovation Road, London, UK EC1A 1BB',
-    phone: '+44 20 7946 0958',
-    email: 'london@aveenix.com',
-    manager: 'David Wilson',
-    timezone: 'GMT',
-    hours: 'Mon-Fri: 9AM-5PM'
   }
 ];
 
 export const businessHours = {
-  monday: '9:00 AM - 6:00 PM',
-  tuesday: '9:00 AM - 6:00 PM',
-  wednesday: '9:00 AM - 6:00 PM',
-  thursday: '9:00 AM - 6:00 PM',
-  friday: '9:00 AM - 6:00 PM',
+  weekdays: '9:00 AM - 6:00 PM',
   saturday: '10:00 AM - 4:00 PM',
   sunday: 'Closed',
   onlineSupport: '24/7 Online Support Available'
