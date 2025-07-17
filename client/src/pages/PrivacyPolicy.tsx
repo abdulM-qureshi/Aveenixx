@@ -363,7 +363,7 @@ export default function PrivacyPolicy() {
                       <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Email Support</h4>
                       <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Get help via email</p>
                       <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
-                        support@aveenix.com
+                        Contact us by email
                       </p>
                       <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
                         <Clock className="w-3 h-3 mr-1" />
@@ -387,7 +387,7 @@ export default function PrivacyPolicy() {
                       <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Phone Support</h4>
                       <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Speak with our team</p>
                       <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
-                        +1 (555) 123-4567
+                        Call us directly
                       </p>
                       <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
                         <Clock className="w-3 h-3 mr-1" />
@@ -437,7 +437,7 @@ export default function PrivacyPolicy() {
                       <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Technical Support</h4>
                       <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">For platform issues</p>
                       <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
-                        tech@aveenix.com
+                        Technical assistance
                       </p>
                       <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
                         <Clock className="w-3 h-3 mr-1" />
