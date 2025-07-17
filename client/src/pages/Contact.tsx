@@ -432,7 +432,7 @@ export default function Contact() {
                   const handleMethodClick = () => {
                     switch(method.title) {
                       case 'Email Support':
-                        window.open(`mailto:${method.contact}`, '_blank');
+                        setActiveTab('message');
                         break;
                       case 'Phone Support':
                         window.open(`tel:${method.contact}`, '_blank');
