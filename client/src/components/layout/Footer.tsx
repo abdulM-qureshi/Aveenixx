@@ -198,7 +198,7 @@ export default function Footer() {
               <button
                 onClick={() => toggleSection('company')}
                 className={`w-full flex items-center justify-between px-2.5 py-1.5 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
-                  openSections.company ? '' : 'bg-gray-600 dark:bg-gray-700'
+                  openSections.company ? '' : 'bg-gray-800 dark:bg-gray-800'
                 }`}
                 style={openSections.company ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
               >
@@ -224,7 +224,7 @@ export default function Footer() {
               <button
                 onClick={() => toggleSection('services')}
                 className={`w-full flex items-center justify-between px-2.5 py-1.5 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
-                  openSections.services ? '' : 'bg-gray-600 dark:bg-gray-700'
+                  openSections.services ? '' : 'bg-gray-800 dark:bg-gray-800'
                 }`}
                 style={openSections.services ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
               >
@@ -248,7 +248,7 @@ export default function Footer() {
               <button
                 onClick={() => toggleSection('customers')}
                 className={`w-full flex items-center justify-between px-2.5 py-1.5 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
-                  openSections.customers ? '' : 'bg-gray-600 dark:bg-gray-700'
+                  openSections.customers ? '' : 'bg-gray-800 dark:bg-gray-800'
                 }`}
                 style={openSections.customers ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
               >
@@ -274,7 +274,7 @@ export default function Footer() {
               <button
                 onClick={() => toggleSection('support')}
                 className={`w-full flex items-center justify-between px-2.5 py-1.5 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
-                  openSections.support ? '' : 'bg-gray-600 dark:bg-gray-700'
+                  openSections.support ? '' : 'bg-gray-800 dark:bg-gray-800'
                 }`}
                 style={openSections.support ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
               >
