@@ -336,94 +336,102 @@ function CheckoutContent() {
           {/* Step 2: Shipping */}
           {currentStep === 2 && (
             <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <MapPin className="w-5 h-5 mr-2" />
+              <CardHeader className="pb-3 sm:pb-6">
+                <CardTitle className="flex items-center text-base sm:text-lg">
+                  <MapPin className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                   Shipping Information
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="grid grid-cols-2 gap-4">
+              <CardContent className="space-y-4 sm:space-y-6 pt-0">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <div>
-                    <label className="block text-sm font-medium mb-2">First Name</label>
+                    <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">First Name</label>
                     <Input
                       placeholder="First name"
                       value={shippingForm.firstName}
                       onChange={(e) => setShippingForm({...shippingForm, firstName: e.target.value})}
+                      className="h-11 sm:h-12"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-2">Last Name</label>
+                    <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Last Name</label>
                     <Input
                       placeholder="Last name"
                       value={shippingForm.lastName}
                       onChange={(e) => setShippingForm({...shippingForm, lastName: e.target.value})}
+                      className="h-11 sm:h-12"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Address</label>
+                  <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Address</label>
                   <Input
                     placeholder="Street address"
                     value={shippingForm.address}
                     onChange={(e) => setShippingForm({...shippingForm, address: e.target.value})}
+                    className="h-11 sm:h-12"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Apartment, suite, etc. (optional)</label>
+                  <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Apartment, suite, etc. (optional)</label>
                   <Input
                     placeholder="Apartment, suite, etc."
                     value={shippingForm.apartment}
                     onChange={(e) => setShippingForm({...shippingForm, apartment: e.target.value})}
+                    className="h-11 sm:h-12"
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <div>
-                    <label className="block text-sm font-medium mb-2">City</label>
+                    <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">City</label>
                     <Input
                       placeholder="City"
                       value={shippingForm.city}
                       onChange={(e) => setShippingForm({...shippingForm, city: e.target.value})}
+                      className="h-11 sm:h-12"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-2">State</label>
+                    <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">State</label>
                     <Input
                       placeholder="State"
                       value={shippingForm.state}
                       onChange={(e) => setShippingForm({...shippingForm, state: e.target.value})}
+                      className="h-11 sm:h-12"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <div>
-                    <label className="block text-sm font-medium mb-2">ZIP Code</label>
+                    <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">ZIP Code</label>
                     <Input
                       placeholder="ZIP code"
                       value={shippingForm.zipCode}
                       onChange={(e) => setShippingForm({...shippingForm, zipCode: e.target.value})}
+                      className="h-11 sm:h-12"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-2">Phone Number</label>
+                    <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Phone Number</label>
                     <Input
                       placeholder="Phone number"
                       value={shippingForm.phone}
                       onChange={(e) => setShippingForm({...shippingForm, phone: e.target.value})}
+                      className="h-11 sm:h-12"
                     />
                   </div>
                 </div>
 
                 {/* Shipping Options */}
-                <div className="space-y-3">
-                  <h3 className="text-lg font-semibold">Shipping Method</h3>
+                <div className="space-y-3 sm:space-y-4">
+                  <h3 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">Shipping Method</h3>
                   {shippingOptions.map(option => (
-                    <div key={option.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
-                      <div className="flex items-center gap-3">
+                    <div key={option.id} className="flex items-center justify-between p-3 sm:p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer">
+                      <div className="flex items-center gap-2 sm:gap-3 flex-1">
                         <input
                           type="radio"
                           id={option.id}
@@ -434,13 +442,13 @@ function CheckoutContent() {
                           className="w-4 h-4 text-yellow-600"
                         />
                         <label htmlFor={option.id} className="flex-1 cursor-pointer">
-                          <div className="font-medium">{option.name}</div>
-                          <div className="text-sm text-gray-600 dark:text-gray-400">{option.time}</div>
-                          <div className="text-xs text-gray-500">{option.description}</div>
+                          <div className="font-medium text-sm sm:text-base text-gray-900 dark:text-white">{option.name}</div>
+                          <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">{option.time}</div>
+                          <div className="text-xs text-gray-500 dark:text-gray-400">{option.description}</div>
                         </label>
                       </div>
-                      <div className="text-right">
-                        <div className="font-medium">
+                      <div className="text-right ml-2">
+                        <div className="font-medium text-sm sm:text-base text-gray-900 dark:text-white">
                           {(subtotal > 50 && option.id === "standard") ? 'FREE' : `$${option.price.toFixed(2)}`}
                         </div>
                       </div>
@@ -448,17 +456,17 @@ function CheckoutContent() {
                   ))}
                 </div>
 
-                <div className="flex gap-4">
+                <div className="flex gap-3 sm:gap-4 pt-2">
                   <Button
                     variant="outline"
                     onClick={() => setCurrentStep(1)}
-                    className="flex-1"
+                    className="flex-1 h-11 sm:h-12 text-sm sm:text-base border-gray-300 hover:bg-gray-50 dark:border-gray-600 dark:hover:bg-gray-800"
                   >
                     Back
                   </Button>
                   <Button
                     onClick={() => handleStepComplete(2)}
-                    className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-black"
+                    className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-black font-medium h-11 sm:h-12 text-sm sm:text-base"
                   >
                     Continue to Payment
                   </Button>
