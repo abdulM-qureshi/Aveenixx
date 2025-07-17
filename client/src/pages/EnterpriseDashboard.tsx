@@ -375,6 +375,7 @@ export default function EnterpriseDashboard() {
           { icon: FileText, label: 'Invoicing', key: 'invoicing', roles: ['superadmin', 'admin', 'business'] },
           { icon: Calendar, label: 'Calendar', key: 'calendar', roles: ['all'] },
           { icon: MessageSquare, label: 'Email Marketing', key: 'email-marketing', roles: ['superadmin', 'admin'] },
+          { icon: HelpCircle, label: 'Helpdesk', key: 'helpdesk', roles: ['superadmin', 'admin', 'business'] },
           { icon: Target, label: 'POS System', key: 'pos', roles: ['superadmin', 'admin'] }
         ]
       },
@@ -1843,6 +1844,7 @@ export default function EnterpriseDashboard() {
       case 'invoicing': return renderInvoicing();
       case 'calendar': return renderCalendar();
       case 'email-marketing': return renderEmailMarketing();
+      case 'helpdesk': return renderHelpdesk();
       case 'pos': return renderPOS();
       case 'services': return renderServices();
       case 'appointments': return renderAppointments();
@@ -2816,6 +2818,155 @@ export default function EnterpriseDashboard() {
           </div>
         </CardContent>
       </Card>
+    </div>
+  );
+
+  const renderHelpdesk = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Helpdesk System</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <BarChart3 className="w-4 h-4 mr-2" />
+            Reports
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Plus className="w-4 h-4 mr-2" />
+            New Ticket
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Open Tickets</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-orange-600">23</div>
+            <div className="text-xs text-gray-500">+3 new today</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Resolved Today</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">18</div>
+            <div className="text-xs text-gray-500">92% resolution rate</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Avg Response Time</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">2.5h</div>
+            <div className="text-xs text-gray-500">-30min vs yesterday</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Customer Satisfaction</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-purple-600">4.8★</div>
+            <div className="text-xs text-gray-500">Based on 156 reviews</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Tickets</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { id: "TKT-001", subject: "Login Issues", customer: "John Doe", priority: "High", status: "Open", time: "2 min ago" },
+                { id: "TKT-002", subject: "Payment Problem", customer: "Jane Smith", priority: "Medium", status: "In Progress", time: "15 min ago" },
+                { id: "TKT-003", subject: "Feature Request", customer: "Mike Johnson", priority: "Low", status: "Resolved", time: "1 hour ago" },
+                { id: "TKT-004", subject: "Bug Report", customer: "Sarah Wilson", priority: "High", status: "Open", time: "2 hours ago" }
+              ].map((ticket, index) => (
+                <div key={index} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                      <HelpCircle className="w-5 h-5 text-blue-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-gray-900 dark:text-white">{ticket.id}</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">{ticket.subject} • {ticket.customer}</div>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="flex items-center space-x-2">
+                      <span className={`px-2 py-1 rounded-full text-xs ${
+                        ticket.priority === 'High' ? 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300' :
+                        ticket.priority === 'Medium' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300' :
+                        'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300'
+                      }`}>
+                        {ticket.priority}
+                      </span>
+                      <span className={`px-2 py-1 rounded-full text-xs ${
+                        ticket.status === 'Open' ? 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300' :
+                        ticket.status === 'In Progress' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300' :
+                        'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300'
+                      }`}>
+                        {ticket.status}
+                      </span>
+                    </div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400 mt-1">{ticket.time}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Support Categories</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { name: "Technical Issues", count: "12", percentage: "52%" },
+                { name: "Billing Questions", count: "6", percentage: "26%" },
+                { name: "Feature Requests", count: "3", percentage: "13%" },
+                { name: "General Support", count: "2", percentage: "9%" }
+              ].map((category, index) => (
+                <div key={index} className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                      <HelpCircle className="w-4 h-4 text-blue-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-gray-900 dark:text-white">{category.name}</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">{category.count} tickets</div>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-sm font-medium text-gray-900 dark:text-white">{category.percentage}</div>
+                    <div className="w-16 h-2 bg-gray-200 dark:bg-gray-700 rounded-full mt-1">
+                      <div 
+                        className="h-2 rounded-full" 
+                        style={{ 
+                          width: category.percentage, 
+                          backgroundColor: 'var(--primary-color)' 
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 
