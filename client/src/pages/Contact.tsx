@@ -70,6 +70,12 @@ export default function Contact() {
   const [expandedFAQ, setExpandedFAQ] = useState<string | null>(null);
   const [activeFAQCategory, setActiveFAQCategory] = useState('all');
   const [hoveredOffice, setHoveredOffice] = useState<string | null>(null);
+  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
+  const [formErrors, setFormErrors] = useState<{[key: string]: string}>({});
+  const [isDraftSaved, setIsDraftSaved] = useState(false);
+  const [lastSavedTime, setLastSavedTime] = useState<Date | null>(null);
+  const [isOnline, setIsOnline] = useState(true);
+  const [supportAvailable, setSupportAvailable] = useState(true);
 
   // Handle #faq fragment in URL
   useEffect(() => {
@@ -77,6 +83,45 @@ export default function Contact() {
     if (hash === '#faq') {
       setActiveTab('faq');
     }
+  }, []);
+
+  // Load draft on component mount
+  useEffect(() => {
+    loadDraft();
+  }, []);
+
+  // Check online status
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+    
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
+
+  // Simulate support availability check
+  useEffect(() => {
+    const checkSupportAvailability = () => {
+      const now = new Date();
+      const hour = now.getHours();
+      const day = now.getDay();
+      
+      // Business hours: Mon-Fri 9-17, Sat 9-15, Sun closed
+      const isBusinessHours = (day >= 1 && day <= 5 && hour >= 9 && hour < 17) ||
+                             (day === 6 && hour >= 9 && hour < 15);
+      
+      setSupportAvailable(isBusinessHours);
+    };
+    
+    checkSupportAvailability();
+    const interval = setInterval(checkSupportAvailability, 60000); // Check every minute
+    
+    return () => clearInterval(interval);
   }, []);
 
   // Filter FAQs based on search and category
@@ -91,26 +136,110 @@ export default function Contact() {
       ...prev,
       [name]: value
     }));
+
+    // Clear error when user starts typing
+    if (formErrors[name]) {
+      setFormErrors(prev => ({
+        ...prev,
+        [name]: ''
+      }));
+    }
+
+    // Auto-save draft after 1 second delay
+    setTimeout(() => {
+      saveDraft();
+    }, 1000);
+  };
+
+  const validateForm = () => {
+    const errors: {[key: string]: string} = {};
+    
+    if (!formData.name.trim()) errors.name = 'Name is required';
+    if (!formData.email.trim()) errors.email = 'Email is required';
+    if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      errors.email = 'Please enter a valid email address';
+    }
+    if (!formData.subject.trim()) errors.subject = 'Subject is required';
+    if (!formData.message.trim()) errors.message = 'Message is required';
+    if (formData.message && formData.message.length < 10) {
+      errors.message = 'Message must be at least 10 characters long';
+    }
+
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  const saveDraft = () => {
+    if (formData.name || formData.email || formData.subject || formData.message) {
+      localStorage.setItem('contactFormDraft', JSON.stringify(formData));
+      setIsDraftSaved(true);
+      setLastSavedTime(new Date());
+      setTimeout(() => setIsDraftSaved(false), 2000);
+    }
+  };
+
+  const loadDraft = () => {
+    const saved = localStorage.getItem('contactFormDraft');
+    if (saved) {
+      const parsedData = JSON.parse(saved);
+      setFormData(parsedData);
+      setLastSavedTime(new Date());
+    }
+  };
+
+  const clearDraft = () => {
+    localStorage.removeItem('contactFormDraft');
+    setLastSavedTime(null);
+  };
+
+  const handleLiveChatClick = () => {
+    if (supportAvailable) {
+      alert('Live chat would open here - connecting you with support...');
+    } else {
+      alert('Support is currently offline. Please leave a message and we\'ll get back to you.');
+      setActiveTab('message');
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!validateForm()) {
+      return;
+    }
+
     setIsSubmitting(true);
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    console.log('Contact form submitted:', formData);
-    setIsSubmitting(false);
-    
-    // Reset form
-    setFormData({
-      name: '',
-      email: '',
-      subject: '',
-      message: '',
-      category: 'general'
-    });
+    try {
+      // Simulate form submission
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      console.log('Contact form submitted:', formData);
+      
+      // Success state
+      setShowSuccessMessage(true);
+      clearDraft();
+      
+      // Reset form
+      setFormData({
+        name: '',
+        email: '',
+        subject: '',
+        message: '',
+        category: 'general'
+      });
+
+      // Hide success message after 5 seconds
+      setTimeout(() => {
+        setShowSuccessMessage(false);
+      }, 5000);
+      
+    } catch (error) {
+      console.error('Form submission error:', error);
+      // Handle error state here
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   // Interactive handler functions
@@ -147,10 +276,7 @@ export default function Contact() {
     alert('Report Issue functionality would open a support ticket form or redirect to help desk');
   };
 
-  const handleLiveChatClick = () => {
-    // Placeholder for live chat integration
-    alert('Live Chat would integrate with your preferred chat system (Intercom, Zendesk, etc.)');
-  };
+
 
   // Counter animation hooks - moved to top level to avoid conditional hook calls
   const useCounterAnimation = (targetValue: number, duration: number = 2000) => {
@@ -407,10 +533,30 @@ export default function Contact() {
                         <span className="font-semibold text-gray-900 dark:text-white">{businessHours.sunday}</span>
                       </div>
                       <div className="rounded-lg p-4 mt-4" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
-                        <div className="flex items-center" style={{ color: 'var(--primary-color)' }}>
-                          <Globe className="w-5 h-5 mr-3" />
-                          <span className="font-medium">{businessHours.onlineSupport}</span>
+                        <div className="flex items-center justify-between" style={{ color: 'var(--primary-color)' }}>
+                          <div className="flex items-center">
+                            <Globe className="w-5 h-5 mr-3" />
+                            <span className="font-medium">{businessHours.onlineSupport}</span>
+                          </div>
+                          <div className="flex items-center">
+                            <div className={`w-2 h-2 rounded-full mr-2 ${supportAvailable ? 'bg-green-500 animate-pulse' : 'bg-yellow-500'}`}></div>
+                            <span className="text-sm">
+                              {supportAvailable ? 'Available Now' : 'Offline'}
+                            </span>
+                          </div>
                         </div>
+                      </div>
+                      
+                      {/* Live Chat Button */}
+                      <div className="pt-4 border-t border-gray-200 dark:border-gray-700 mt-4">
+                        <Button 
+                          className="w-full text-white hover:opacity-90 transition-opacity"
+                          style={{ backgroundColor: 'var(--primary-color)' }}
+                          onClick={handleLiveChatClick}
+                        >
+                          <MessageSquare className="w-4 h-4 mr-2" />
+                          {supportAvailable ? 'Start Live Chat' : 'Leave Message'}
+                        </Button>
                       </div>
                     </div>
                   </CardContent>
@@ -534,6 +680,35 @@ export default function Contact() {
                 </p>
               </CardHeader>
               <CardContent className="p-5">
+                {/* Success Message */}
+                {showSuccessMessage && (
+                  <div className="mb-6 p-4 rounded-lg border-2 border-green-200 bg-green-50 dark:bg-green-900/20 dark:border-green-800">
+                    <div className="flex items-center">
+                      <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 mr-3" />
+                      <div>
+                        <p className="font-medium text-green-800 dark:text-green-200">Message Sent Successfully!</p>
+                        <p className="text-sm text-green-600 dark:text-green-300 mt-1">
+                          Thank you for contacting us. We'll get back to you within 24 hours.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Draft Status */}
+                {lastSavedTime && !showSuccessMessage && (
+                  <div className="mb-4 flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+                    <span>
+                      Draft saved at {lastSavedTime.toLocaleTimeString()}
+                    </span>
+                    {isDraftSaved && (
+                      <span className="text-green-600 dark:text-green-400">
+                        ✓ Auto-saved
+                      </span>
+                    )}
+                  </div>
+                )}
+
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
@@ -545,9 +720,12 @@ export default function Contact() {
                         value={formData.name}
                         onChange={handleInputChange}
                         required
-                        className="mt-2 h-12"
+                        className={`mt-2 h-12 ${formErrors.name ? 'border-red-500' : ''}`}
                         placeholder="Enter your full name"
                       />
+                      {formErrors.name && (
+                        <p className="text-red-500 text-sm mt-1">{formErrors.name}</p>
+                      )}
                     </div>
                     <div>
                       <Label htmlFor="email" className="text-base font-medium">Email Address</Label>
@@ -558,9 +736,12 @@ export default function Contact() {
                         value={formData.email}
                         onChange={handleInputChange}
                         required
-                        className="mt-2 h-12"
+                        className={`mt-2 h-12 ${formErrors.email ? 'border-red-500' : ''}`}
                         placeholder="Enter your email address"
                       />
+                      {formErrors.email && (
+                        <p className="text-red-500 text-sm mt-1">{formErrors.email}</p>
+                      )}
                     </div>
                   </div>
                   
@@ -594,39 +775,75 @@ export default function Contact() {
                       value={formData.subject}
                       onChange={handleInputChange}
                       required
-                      className="mt-2 h-12"
+                      className={`mt-2 h-12 ${formErrors.subject ? 'border-red-500' : ''}`}
                       placeholder="Brief description of your inquiry"
                     />
+                    {formErrors.subject && (
+                      <p className="text-red-500 text-sm mt-1">{formErrors.subject}</p>
+                    )}
                   </div>
                   
                   <div>
-                    <Label htmlFor="message" className="text-base font-medium">Message</Label>
+                    <Label htmlFor="message" className="text-base font-medium">
+                      Message
+                      <span className="text-sm text-gray-500 ml-2">
+                        ({formData.message.length}/1000 characters)
+                      </span>
+                    </Label>
                     <textarea
                       id="message"
                       name="message"
                       rows={8}
+                      maxLength={1000}
                       value={formData.message}
                       onChange={handleInputChange}
                       required
-                      className="mt-2 block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none"
+                      className={`mt-2 block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none ${formErrors.message ? 'border-red-500' : ''}`}
                       style={{ 
                         '--tw-ring-color': 'var(--primary-color)',
-                        'borderColor': 'var(--primary-color)' 
+                        'borderColor': formErrors.message ? '#ef4444' : 'var(--primary-color)' 
                       } as React.CSSProperties}
                       placeholder="Please describe your inquiry in detail..."
                     />
+                    {formErrors.message && (
+                      <p className="text-red-500 text-sm mt-1">{formErrors.message}</p>
+                    )}
                   </div>
                   
+                  {/* Status Indicators */}
+                  <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+                    <div className="flex items-center space-x-4">
+                      <div className="flex items-center">
+                        <div className={`w-2 h-2 rounded-full mr-2 ${isOnline ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                        <span>{isOnline ? 'Online' : 'Offline'}</span>
+                      </div>
+                      <div className="flex items-center">
+                        <div className={`w-2 h-2 rounded-full mr-2 ${supportAvailable ? 'bg-green-500 animate-pulse' : 'bg-yellow-500'}`}></div>
+                        <span>{supportAvailable ? 'Support Available' : 'Outside Business Hours'}</span>
+                      </div>
+                    </div>
+                    {!isOnline && (
+                      <span className="text-yellow-600 dark:text-yellow-400">
+                        Message will be sent when connection is restored
+                      </span>
+                    )}
+                  </div>
+
                   <Button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="w-full h-12 text-lg font-medium text-white"
+                    disabled={isSubmitting || !isOnline}
+                    className="w-full h-12 text-lg font-medium text-white disabled:opacity-50"
                     style={{ backgroundColor: 'var(--primary-color)' }}
                   >
                     {isSubmitting ? (
                       <>
                         <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-3"></div>
                         Sending Message...
+                      </>
+                    ) : !isOnline ? (
+                      <>
+                        <AlertCircle className="w-5 h-5 mr-3" />
+                        Connection Required
                       </>
                     ) : (
                       <>
