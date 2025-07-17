@@ -161,9 +161,9 @@ function CheckoutContent() {
   ];
 
   return (
-    <div className="max-w-full md:max-w-[1500px] mx-auto px-3 sm:px-4 py-3 sm:py-4">
+    <div className="max-w-full md:max-w-[1500px] mx-auto px-3 sm:px-4 py-4 sm:py-6">
       {/* Breadcrumb */}
-      <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 mb-3 sm:mb-4">
+      <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 mb-4 sm:mb-6">
         <Link href="/" className="hover:text-yellow-500 flex items-center">
           <Home className="w-4 h-4 mr-1" />
           Home
@@ -175,7 +175,7 @@ function CheckoutContent() {
       </nav>
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 sm:mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 sm:mb-8">
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-0">Checkout</h1>
         <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
           <Lock className="w-4 h-4 mr-1" />
@@ -184,7 +184,7 @@ function CheckoutContent() {
       </div>
 
       {/* Progress Steps - Mobile Optimized */}
-      <div className="mb-4 sm:mb-6">
+      <div className="mb-6 sm:mb-8">
         <div className="flex items-center justify-between px-1">
           {steps.map((step, index) => (
             <div key={step.id} className="flex items-center flex-1 min-w-0">
@@ -220,19 +220,19 @@ function CheckoutContent() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
         {/* Main Content */}
-        <div className="lg:col-span-2 space-y-3 sm:space-y-4">
+        <div className="lg:col-span-2 space-y-4 sm:space-y-6">
           {/* Step 1: Account */}
           {currentStep === 1 && (
             <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader className="pb-2 sm:pb-3">
+              <CardHeader className="pb-3 sm:pb-6">
                 <CardTitle className="flex items-center text-base sm:text-lg">
                   <User className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                   Account Information
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3 sm:space-y-4 pt-0">
+              <CardContent className="space-y-4 sm:space-y-6 pt-0">
                 {/* Guest vs Registered Toggle */}
                 <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
                   <Button
@@ -283,8 +283,8 @@ function CheckoutContent() {
                         />
                       </div>
                     </div>
-                    <div className="bg-blue-50 dark:bg-blue-900/20 p-2 sm:p-3 rounded-lg">
-                      <p className="text-xs sm:text-sm text-blue-800 dark:text-blue-300">
+                    <div className="bg-blue-50 dark:bg-blue-900/20 p-3 sm:p-4 rounded-lg">
+                      <p className="text-sm text-blue-800 dark:text-blue-300">
                         💡 Create an account to save your information and track orders easily.
                       </p>
                     </div>
