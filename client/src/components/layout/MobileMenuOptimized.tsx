@@ -63,80 +63,64 @@ export default function MobileMenu() {
     { 
       title: "🏆 Best Sellers", 
       products: bestSellerProducts.slice(0, 3), 
-      gradient: "from-blue-600 to-purple-600",
-      badge: "Popular"
-    },
-    { 
-      title: "⭐ Featured Products", 
-      products: featuredProducts.slice(0, 3), 
-      gradient: "from-green-600 to-blue-600",
-      badge: "Curated"
+      badge: "Top Rated"
     },
     { 
       title: "🔥 Hot Products", 
       products: hotProducts.slice(0, 3), 
-      gradient: "from-orange-600 to-red-600",
       badge: "Trending"
+    },
+    { 
+      title: "⭐ Featured", 
+      products: featuredProducts.slice(0, 3), 
+      badge: "New"
     }
   ];
 
   // Account menu items
   const accountItems = [
     { icon: Bell, label: "Notifications", action: () => { setLocation('/notifications'); closeMenu(); } },
-    { icon: Store, label: "Sellers", action: () => {} },
-    { icon: MapPin, label: "Store Locator", action: () => { setIsStoreLocatorOpen(true); setIsOpen(false); } },
-    { icon: Package, label: "Track Order", action: () => {} },
-    { icon: ShoppingBag, label: "Shop", action: () => {} },
-    { icon: Headphones, label: "Customer Support", action: () => { setIsCustomerSupportOpen(true); setIsOpen(false); } }
+    { icon: Package, label: "Track Order", action: () => { setLocation('/track-order'); closeMenu(); } },
+    { icon: Store, label: "Store Locator", action: () => { setIsStoreLocatorOpen(true); closeMenu(); } },
+    { icon: Headphones, label: "Customer Support", action: () => { setIsCustomerSupportOpen(true); closeMenu(); } },
+    { icon: MapPin, label: "Shipping Info", action: () => { setLocation('/shipping-info'); closeMenu(); } },
+    { icon: ShoppingBag, label: "Returns", action: () => { setLocation('/returns'); closeMenu(); } }
   ];
 
-  // Color theme options
-  const colorOptions = [
-    { value: 'yellow', name: 'Yellow', color: 'hsl(43, 96%, 56%)' },
-    { value: 'blue', name: 'Blue', color: 'hsl(217, 91%, 60%)' },
-    { value: 'green', name: 'Green', color: 'hsl(160, 84%, 39%)' },
-    { value: 'purple', name: 'Purple', color: 'hsl(262, 83%, 58%)' },
-    { value: 'red', name: 'Red', color: 'hsl(0, 84%, 60%)' },
-    { value: 'orange', name: 'Orange', color: 'hsl(21, 90%, 48%)' }
-  ];
-
-  // Render selector component
-  const renderSelector = (icon: any, label: string, current: any, items: any[], onSelect: any, sectionKey: string) => (
+  // Define the helper function for rendering selectors
+  const renderSelector = (IconComponent: any, label: string, selectedOption: any, options: any[], setSelectedOption: any, sectionKey: string) => (
     <div className={SELECTOR_CLASSES}>
-      <button 
-        onClick={() => toggleSection(sectionKey)}
-        className="flex items-center justify-between w-full"
-      >
+      <button onClick={() => toggleSection(sectionKey)} className="flex items-center justify-between w-full">
         <div className="flex items-center">
-          {icon && <icon className="w-4 h-4 mr-2 theme-color" />}
+          <IconComponent className="w-4 h-4 mr-2 theme-color" />
           <span className="text-gray-600 dark:text-gray-300 text-sm">{label}</span>
         </div>
         <div className="flex items-center space-x-2">
-          <span className="text-xs">{current.flag || current.symbol}</span>
-          <span className="text-xs text-gray-500">{current.code || current.name}</span>
-          <ChevronDown className={`w-3 h-3 text-gray-500 transition-transform duration-200 ${isExpanded(sectionKey) ? 'rotate-180' : ''}`} />
+          <span className="text-xs text-gray-500">{selectedOption.flag || selectedOption.symbol}</span>
+          <span className="text-xs text-gray-500">{selectedOption.code}</span>
+          <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isExpanded(sectionKey) ? 'rotate-180' : ''}`} />
         </div>
       </button>
       
       {isExpanded(sectionKey) && (
         <div className="mt-2 pt-2 border-t border-gray-200 dark:border-gray-600 max-h-32 overflow-y-auto">
           <div className="space-y-1">
-            {items.map((item) => (
+            {options.map((option) => (
               <button
-                key={item.code}
+                key={option.code}
                 onClick={() => {
-                  onSelect(item);
+                  setSelectedOption(option);
                   toggleSection(sectionKey);
                 }}
                 className={`w-full flex items-center justify-between p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
-                  current.code === item.code ? 'bg-gray-100 dark:bg-gray-700' : ''
+                  (selectedOption.code === option.code || selectedOption.name === option.name) ? 'bg-gray-100 dark:bg-gray-700' : ''
                 }`}
               >
                 <div className="flex items-center space-x-2">
-                  <span className="text-sm">{item.flag || item.symbol}</span>
-                  <span className="text-xs text-gray-700 dark:text-gray-300">{item.name}</span>
+                  <span className="text-sm">{option.flag || option.symbol}</span>
+                  <span className="text-sm text-gray-700 dark:text-gray-300">{option.name}</span>
                 </div>
-                <span className="text-xs text-gray-500">{item.code}</span>
+                <span className="text-xs text-gray-500">{option.code}</span>
               </button>
             ))}
           </div>
@@ -147,273 +131,69 @@ export default function MobileMenu() {
 
   return (
     <>
-      {/* Hamburger Menu Button */}
       <button
         onClick={openMenu}
-        className="lg:hidden p-2 text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md"
+        className="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
       >
-        <Menu className="w-6 h-6" />
+        <Menu className="w-6 h-6 theme-color" />
       </button>
 
-      {/* Mobile Menu Overlay */}
       {isOpen && (
-        <div className="fixed inset-0 z-[100] lg:hidden">
-          {/* Backdrop */}
-          <div 
-            className={`fixed inset-0 bg-black bg-opacity-60 z-[90] transition-opacity duration-300 ${isAnimating ? 'opacity-100' : 'opacity-0'}`}
-            onClick={closeMenu}
-            style={{ touchAction: 'none' }}
-          />
-          
-          {/* Menu Panel */}
-          <div className={`fixed left-0 top-0 h-full w-full bg-white dark:bg-gray-800 shadow-xl flex flex-col z-[100] transform transition-transform duration-300 ease-out ${isAnimating ? 'translate-x-0' : '-translate-x-full'}`}
-            style={{ touchAction: 'pan-y' }}>
-            
-            {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 flex-shrink-0 bg-gray-100 dark:bg-gray-800">
-              <div className="flex items-center">
-                <span className="bg-red-500 text-white px-3 py-2 rounded mr-3 font-bold text-xl">A</span>
-                <div className="flex flex-col">
-                  <span className="text-2xl font-bold text-gray-900 dark:text-white leading-tight">AVEENIX</span>
-                  <span className="text-xs text-gray-500 dark:text-gray-400 -mt-1 self-end">Express</span>
-                </div>
+        <div
+          className={`fixed inset-0 bg-black bg-opacity-50 transition-opacity duration-300 lg:hidden z-50 ${
+            isAnimating ? 'opacity-100' : 'opacity-0'
+          }`}
+          onClick={closeMenu}
+        >
+          <div
+            className={`fixed top-0 left-0 h-full w-[400px] bg-white dark:bg-gray-900 shadow-xl transform transition-transform duration-300 ease-in-out ${
+              isAnimating ? 'translate-x-0' : '-translate-x-full'
+            }`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex flex-col h-full">
+              <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Menu</h2>
+                <button
+                  onClick={closeMenu}
+                  className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                >
+                  <X className="w-6 h-6 theme-color" />
+                </button>
               </div>
-              <button
-                onClick={closeMenu}
-                className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
 
-            {/* Menu Content */}
-            <div className="flex-1 overflow-y-auto">
-              <div className="p-4 space-y-3">
-                
+              <div className="flex-1 overflow-y-auto p-4 space-y-4">
                 {/* Product Sections */}
-                <div className="space-y-3">
-                  {productSections.map((section, index) => (
-                    <div key={index}>
-                      <div className={`bg-gradient-to-r ${section.gradient} rounded-lg p-3 text-white mb-2`}>
-                        <div className="flex items-center justify-between mb-1">
-                          <h4 className="font-bold text-sm">{section.title}</h4>
-                          <div className="bg-white/20 px-2 py-1 rounded text-xs font-medium">
-                            {section.badge}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="space-y-1">
-                        {section.products.map((product, productIndex) => (
-                          <a key={product.id} href="#" className="flex items-center space-x-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
-                            <img 
-                              src={product.imageUrl} 
-                              alt={product.name}
-                              className="w-8 h-8 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
-                            />
-                            <div className="flex-1 min-w-0">
-                              <h5 className="text-xs font-medium text-gray-900 dark:text-white truncate">
-                                {product.name}
-                              </h5>
-                              <p className="text-xs font-semibold theme-color">
-                                ${product.price}
-                              </p>
-                            </div>
-                            <span className="text-xs font-medium theme-color">#{productIndex + 1}</span>
-                          </a>
-                        ))}
+                {productSections.map((section, index) => (
+                  <div key={index} className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{section.title}</h3>
+                      <div className="bg-white/20 px-2 py-1 rounded text-xs font-medium">
+                        {section.badge}
                       </div>
                     </div>
-                  ))}
-                </div>
-
-                {/* Account Section */}
-                <div>
-                  <button
-                    onClick={() => toggleSection('account')}
-                    className={`${SECTION_BUTTON_CLASSES} ${
-                      isExpanded('account') ? '' : 'bg-gray-600 dark:bg-gray-700'
-                    }`}
-                    style={isExpanded('account') ? { backgroundColor: 'var(--primary-color)' } : {}}
-                  >
-                    <span>Account</span>
-                    {isExpanded('account') ? (
-                      <ChevronDown className="w-4 h-4 text-white" />
-                    ) : (
-                      <ChevronRight className="w-4 h-4 text-white" />
-                    )}
-                  </button>
-                  
-                  {isExpanded('account') && (
-                    <div className="space-y-1 ml-2">
-                      {isLoggedIn ? (
-                        <>
-                          <div className="flex items-center text-gray-600 dark:text-gray-300 py-1.5 px-2 rounded-lg bg-gray-100 dark:bg-gray-700">
-                            {user?.avatar ? (
-                              <img src={user.avatar} alt={user.name} className="w-4 h-4 mr-2 rounded-full" />
-                            ) : (
-                              <UserCircle className="w-4 h-4 mr-2 theme-color" />
-                            )}
-                            <span className="flex-1 font-medium text-sm">Welcome, {user?.name}!</span>
+                    <div className="space-y-1">
+                      {section.products.map((product, productIndex) => (
+                        <a key={product.id} href="#" className="flex items-center space-x-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                          <img 
+                            src={product.imageUrl} 
+                            alt={product.name}
+                            className="w-8 h-8 object-cover rounded-md bg-gray-200 dark:bg-gray-600"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <h5 className="text-xs font-medium text-gray-900 dark:text-white truncate">
+                              {product.name}
+                            </h5>
+                            <p className="text-xs font-semibold theme-color">
+                              ${product.price}
+                            </p>
                           </div>
-                          <button onClick={() => { setLocation('/account'); closeMenu(); }} className={BUTTON_CLASSES}><User className="w-4 h-4 mr-2 theme-color" /><span className="flex-1 text-sm">My Account</span></button>
-                          <button onClick={logout} className={BUTTON_CLASSES}><LogOut className="w-4 h-4 mr-2 theme-color" /><span className="flex-1 text-sm">Logout</span></button>
-                        </>
-                      ) : (
-                        <>
-                          <button onClick={() => { setLocation('/login'); closeMenu(); }} className={BUTTON_CLASSES}><User className="w-4 h-4 mr-2 theme-color" /><span className="flex-1 text-sm">Login</span></button>
-                          <button onClick={() => { setLocation('/account'); closeMenu(); }} className={BUTTON_CLASSES}><UserCircle className="w-4 h-4 mr-2 theme-color" /><span className="flex-1 text-sm">My Account</span></button>
-                        </>
-                      )}
-                      {accountItems.map((item, index) => (
-                        <button key={index} onClick={item.action} className={BUTTON_CLASSES}>
-                          <item.icon className="w-4 h-4 mr-2 theme-color" />
-                          <span className="flex-1 text-sm">{item.label}</span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Legal & Policies Section */}
-                <div>
-                  <button
-                    onClick={() => toggleSection('legal')}
-                    className={`${SECTION_BUTTON_CLASSES} ${
-                      isExpanded('legal') ? '' : 'bg-gray-600 dark:bg-gray-700'
-                    }`}
-                    style={isExpanded('legal') ? { backgroundColor: 'var(--primary-color)' } : {}}
-                  >
-                    <span>Legal & Policies</span>
-                    {isExpanded('legal') ? (
-                      <ChevronDown className="w-4 h-4 text-white" />
-                    ) : (
-                      <ChevronRight className="w-4 h-4 text-white" />
-                    )}
-                  </button>
-                  
-                  {isExpanded('legal') && (
-                    <div className="space-y-1 ml-2">
-                      {legalPolicies.map((policy, index) => (
-                        <a key={index} href={policy.href} className={BUTTON_CLASSES}>
-                          <policy.icon className="w-4 h-4 mr-2 theme-color" />
-                          <span className="flex-1 text-sm">{policy.name}</span>
+                          <span className="text-xs font-medium theme-color">#{productIndex + 1}</span>
                         </a>
                       ))}
                     </div>
-                  )}
-                </div>
-
-                {/* Settings Section - Duplicated after Legal */}
-                <div>
-                  <button
-                    onClick={() => toggleSection('settings2')}
-                    className={`${SECTION_BUTTON_CLASSES} ${
-                      isExpanded('settings2') ? '' : 'bg-gray-600 dark:bg-gray-700'
-                    }`}
-                    style={isExpanded('settings2') ? { backgroundColor: 'var(--primary-color)' } : {}}
-                  >
-                    <span>Settings</span>
-                    {isExpanded('settings2') ? (
-                      <ChevronDown className="w-4 h-4 text-white" />
-                    ) : (
-                      <ChevronRight className="w-4 h-4 text-white" />
-                    )}
-                  </button>
-                  
-                  {isExpanded('settings2') && (
-                    <div className="space-y-1 ml-2">
-                      {/* Localization Selectors */}
-                      {renderSelector(Globe, "Country", selectedCountry, countries, setSelectedCountry, 'countrySelector2')}
-                      {renderSelector(Languages, "Language", selectedLanguage, languages, setSelectedLanguage, 'languageSelector2')}
-                      {renderSelector(DollarSign, "Currency", selectedCurrency, currencies, setSelectedCurrency, 'currencySelector2')}
-                      
-                      {/* Dark Mode Toggle */}
-                      <div className="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
-                        <div className="flex items-center">
-                          <Moon className="w-4 h-4 mr-2 theme-color" />
-                          <span className="text-gray-600 dark:text-gray-300 text-sm">Dark Mode</span>
-                        </div>
-                        <button
-                          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                          className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-                            theme === "dark" ? "hover-color-bg" : "bg-gray-300"
-                          }`}
-                        >
-                          <span className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                            theme === "dark" ? "translate-x-5" : "translate-x-1"
-                          }`} />
-                        </button>
-                      </div>
-                      
-                      {/* Color Theme Selector */}
-                      <div className="py-1.5 px-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200">
-                        <button onClick={() => toggleSection('colorPicker2')} className="flex items-center justify-between w-full">
-                          <div className="flex items-center">
-                            <Palette className="w-4 h-4 mr-2 theme-color" />
-                            <span className="text-gray-600 dark:text-gray-300 text-sm">Color Theme</span>
-                          </div>
-                          <div className="flex items-center space-x-2">
-                            <span className="text-xs text-gray-500 hover-color-text capitalize">{colorTheme}</span>
-                            <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isExpanded('colorPicker2') ? 'rotate-180' : ''}`} />
-                          </div>
-                        </button>
-                        
-                        {isExpanded('colorPicker2') && (
-                          <div className="mt-2 pt-2 border-t border-gray-200 dark:border-gray-600">
-                            <div className="grid grid-cols-3 gap-2 mb-3">
-                              {[
-                                { value: 'yellow', name: 'Yellow', color: 'hsl(43, 96%, 56%)' },
-                                { value: 'blue', name: 'Blue', color: 'hsl(217, 91%, 60%)' },
-                                { value: 'green', name: 'Green', color: 'hsl(160, 84%, 39%)' },
-                                { value: 'purple', name: 'Purple', color: 'hsl(262, 83%, 58%)' },
-                                { value: 'red', name: 'Red', color: 'hsl(0, 84%, 60%)' },
-                                { value: 'orange', name: 'Orange', color: 'hsl(21, 90%, 48%)' }
-                              ].map((option) => (
-                                <button
-                                  key={option.value}
-                                  onClick={() => setColorTheme(option.value as any)}
-                                  className={`group flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
-                                    colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
-                                  }`}
-                                >
-                                  <div className="w-6 h-6 rounded-lg border border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110 transition-transform duration-200" style={{ backgroundColor: option.color }} />
-                                  <span className="text-xs text-gray-700 dark:text-gray-300 font-medium">{option.name}</span>
-                                </button>
-                              ))}
-                            </div>
-                            <div className="grid grid-cols-4 gap-2">
-                              {[
-                                { value: 'teal', name: 'Teal', color: 'hsl(173, 58%, 39%)' },
-                                { value: 'indigo', name: 'Indigo', color: 'hsl(231, 48%, 48%)' },
-                                { value: 'pink', name: 'Pink', color: 'hsl(328, 85%, 70%)' },
-                                { value: 'lime', name: 'Lime', color: 'hsl(84, 81%, 44%)' },
-                                { value: 'cyan', name: 'Cyan', color: 'hsl(188, 78%, 41%)' },
-                                { value: 'amber', name: 'Amber', color: 'hsl(43, 96%, 56%)' },
-                                { value: 'emerald', name: 'Emerald', color: 'hsl(160, 84%, 39%)' },
-                                { value: 'violet', name: 'Violet', color: 'hsl(258, 90%, 66%)' },
-                                { value: 'rose', name: 'Rose', color: 'hsl(330, 81%, 60%)' },
-                                { value: 'sky', name: 'Sky', color: 'hsl(200, 98%, 39%)' },
-                                { value: 'fuchsia', name: 'Fuchsia', color: 'hsl(292, 84%, 61%)' },
-                                { value: 'slate', name: 'Slate', color: 'hsl(215, 16%, 47%)' }
-                              ].map((option) => (
-                                <button
-                                  key={option.value}
-                                  onClick={() => setColorTheme(option.value as any)}
-                                  className={`group flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
-                                    colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
-                                  }`}
-                                >
-                                  <div className="w-6 h-6 rounded-lg border border-gray-300 dark:border-gray-600 shadow-sm group-hover:scale-110 transition-transform duration-200" style={{ backgroundColor: option.color }} />
-                                  <span className="text-xs text-gray-700 dark:text-gray-300 font-medium">{option.name}</span>
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
+                  </div>
+                ))}
 
               </div>
             </div>
