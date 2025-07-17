@@ -61,7 +61,8 @@ export default function Contact() {
     email: '',
     subject: '',
     message: '',
-    category: 'general'
+    category: 'general',
+    phone: ''
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -164,6 +165,12 @@ export default function Contact() {
     if (formData.message && formData.message.length < 10) {
       errors.message = 'Message must be at least 10 characters long';
     }
+    if (formData.category === 'urgent' && !formData.phone.trim()) {
+      errors.phone = 'Phone number is required for urgent support';
+    }
+    if (formData.phone && !/^\+?[\d\s\-\(\)\.]{10,}$/.test(formData.phone)) {
+      errors.phone = 'Please enter a valid phone number';
+    }
 
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
@@ -226,7 +233,8 @@ export default function Contact() {
         email: '',
         subject: '',
         message: '',
-        category: 'general'
+        category: 'general',
+        phone: ''
       });
 
       // Hide success message after 5 seconds
@@ -763,8 +771,46 @@ export default function Contact() {
                       <option value="billing">Billing Question</option>
                       <option value="partnership">Partnership</option>
                       <option value="feedback">Feedback</option>
+                      <option value="sales">Sales Question</option>
+                      <option value="demo">Product Demo</option>
+                      <option value="urgent">Urgent Support</option>
                     </select>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                      {formData.category === 'urgent' && '⚡ Urgent: 2-4 hours response time'}
+                      {formData.category === 'support' && '🔧 Support: 4-8 hours response time'}
+                      {formData.category === 'billing' && '💳 Billing: 8-24 hours response time'}
+                      {formData.category === 'sales' && '💼 Sales: 2-6 hours response time'}
+                      {formData.category === 'demo' && '🎯 Demo: We\'ll schedule within 24 hours'}
+                      {formData.category === 'partnership' && '🤝 Partnership: 1-2 business days'}
+                      {formData.category === 'feedback' && '📝 Feedback: 24-48 hours response time'}
+                      {formData.category === 'general' && '📧 General: 24 hours response time'}
+                    </p>
                   </div>
+
+                  {/* Conditional Phone Number for Urgent Support */}
+                  {formData.category === 'urgent' && (
+                    <div>
+                      <Label htmlFor="phone" className="text-base font-medium">
+                        Phone Number <span className="text-red-500">*</span>
+                      </Label>
+                      <Input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        value={formData.phone || ''}
+                        onChange={handleInputChange}
+                        required={formData.category === 'urgent'}
+                        className={`mt-2 h-12 ${formErrors.phone ? 'border-red-500' : ''}`}
+                        placeholder="Enter your phone number for urgent support"
+                      />
+                      {formErrors.phone && (
+                        <p className="text-red-500 text-sm mt-1">{formErrors.phone}</p>
+                      )}
+                      <p className="text-sm text-amber-600 dark:text-amber-400 mt-1">
+                        📞 For urgent support, we may call you directly to resolve the issue faster
+                      </p>
+                    </div>
+                  )}
                   
                   <div>
                     <Label htmlFor="subject" className="text-base font-medium">Subject</Label>
@@ -809,6 +855,72 @@ export default function Contact() {
                       <p className="text-red-500 text-sm mt-1">{formErrors.message}</p>
                     )}
                   </div>
+
+                  {/* File Attachment */}
+                  {(formData.category === 'support' || formData.category === 'urgent') && (
+                    <div>
+                      <Label htmlFor="attachment" className="text-base font-medium">
+                        Attachment <span className="text-gray-500">(Optional)</span>
+                      </Label>
+                      <input
+                        id="attachment"
+                        name="attachment"
+                        type="file"
+                        accept=".png,.jpg,.jpeg,.pdf,.txt,.doc,.docx"
+                        className="mt-2 block w-full text-sm text-gray-500 dark:text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:cursor-pointer hover:file:opacity-80"
+                        style={{ 
+                          '--file-bg': 'var(--primary-color)'
+                        } as React.CSSProperties}
+                      />
+                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                        📎 Attach screenshots, error logs, or documents to help us understand your issue better
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Quick Help Section */}
+                  {formData.category !== 'general' && (
+                    <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+                      <h4 className="font-medium text-blue-900 dark:text-blue-100 mb-2">💡 Quick Help</h4>
+                      <div className="text-sm text-blue-800 dark:text-blue-200">
+                        {formData.category === 'urgent' && (
+                          <div>
+                            <p>• Have you tried restarting the application?</p>
+                            <p>• Check our <a href="/faq" className="underline">FAQ section</a> for common urgent issues</p>
+                            <p>• Include error messages or screenshots if possible</p>
+                          </div>
+                        )}
+                        {formData.category === 'support' && (
+                          <div>
+                            <p>• Describe the steps you took before the issue occurred</p>
+                            <p>• Include your browser version and operating system</p>
+                            <p>• Mention if this is a recurring issue</p>
+                          </div>
+                        )}
+                        {formData.category === 'billing' && (
+                          <div>
+                            <p>• Have your account details and invoice numbers ready</p>
+                            <p>• Check your payment method is up to date</p>
+                            <p>• Review our <a href="/billing-help" className="underline">billing help center</a></p>
+                          </div>
+                        )}
+                        {formData.category === 'sales' && (
+                          <div>
+                            <p>• Let us know your business size and requirements</p>
+                            <p>• Mention your timeline for implementation</p>
+                            <p>• Check our <a href="/pricing" className="underline">pricing page</a> for quick answers</p>
+                          </div>
+                        )}
+                        {formData.category === 'demo' && (
+                          <div>
+                            <p>• Specify which features you're most interested in</p>
+                            <p>• Let us know your preferred demo date/time</p>
+                            <p>• Mention your team size and use case</p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
                   
                   {/* Status Indicators */}
                   <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
