@@ -582,30 +582,30 @@ function CheckoutContent() {
           {/* Step 4: Review */}
           {currentStep === 4 && (
             <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <Eye className="w-5 h-5 mr-2" />
+              <CardHeader className="pb-3 sm:pb-6">
+                <CardTitle className="flex items-center text-base sm:text-lg">
+                  <Eye className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                   Review Your Order
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-4 sm:space-y-6 pt-0">
                 {/* Order Summary */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-semibold">Order Items</h3>
+                <div className="space-y-3 sm:space-y-4">
+                  <h3 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">Order Items</h3>
                   {mockCartItems.map(item => (
-                    <div key={item.id} className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                      <img src={item.image} alt={item.name} className="w-16 h-16 object-cover rounded" />
-                      <div className="flex-1">
-                        <h4 className="font-semibold">{item.name}</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">{item.brand}</p>
-                        <div className="flex gap-4 text-sm text-gray-600 dark:text-gray-400">
+                    <div key={item.id} className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                      <img src={item.image} alt={item.name} className="w-12 h-12 sm:w-16 sm:h-16 object-cover rounded flex-shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-semibold text-sm sm:text-base text-gray-900 dark:text-white line-clamp-1">{item.name}</h4>
+                        <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">{item.brand}</p>
+                        <div className="flex gap-2 sm:gap-4 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
                           {item.color && <span>Color: {item.color}</span>}
                           {item.size && <span>Size: {item.size}</span>}
                         </div>
                       </div>
-                      <div className="text-right">
-                        <p className="font-medium">${item.price.toFixed(2)} × {item.quantity}</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="text-right flex-shrink-0">
+                        <p className="font-medium text-sm sm:text-base text-gray-900 dark:text-white">${item.price.toFixed(2)} × {item.quantity}</p>
+                        <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
                           ${(item.price * item.quantity).toFixed(2)}
                         </p>
                       </div>
@@ -614,50 +614,52 @@ function CheckoutContent() {
                 </div>
 
                 {/* Shipping & Payment Info */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                   <div>
-                    <h3 className="text-lg font-semibold mb-3">Shipping Address</h3>
-                    <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                      <p className="font-medium">{shippingForm.firstName} {shippingForm.lastName}</p>
-                      <p>{shippingForm.address}</p>
-                      {shippingForm.apartment && <p>{shippingForm.apartment}</p>}
-                      <p>{shippingForm.city}, {shippingForm.state} {shippingForm.zipCode}</p>
-                      <p>{shippingForm.phone}</p>
+                    <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3 text-gray-900 dark:text-white">Shipping Address</h3>
+                    <div className="p-3 sm:p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                      <p className="font-medium text-sm sm:text-base text-gray-900 dark:text-white">{shippingForm.firstName} {shippingForm.lastName}</p>
+                      <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300">{shippingForm.address}</p>
+                      {shippingForm.apartment && <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300">{shippingForm.apartment}</p>}
+                      <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300">{shippingForm.city}, {shippingForm.state} {shippingForm.zipCode}</p>
+                      <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300">{shippingForm.phone}</p>
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold mb-3">Payment Method</h3>
-                    <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                      <p className="font-medium">{paymentMethods.find(m => m.id === selectedPayment)?.name}</p>
+                    <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3 text-gray-900 dark:text-white">Payment Method</h3>
+                    <div className="p-3 sm:p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                      <p className="font-medium text-sm sm:text-base text-gray-900 dark:text-white">{paymentMethods.find(m => m.id === selectedPayment)?.name}</p>
                       {selectedPayment === 'card' && (
-                        <p>**** **** **** {paymentForm.cardNumber.slice(-4)}</p>
+                        <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300">**** **** **** {paymentForm.cardNumber.slice(-4)}</p>
                       )}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex gap-4">
+                <div className="flex gap-3 sm:gap-4 pt-2">
                   <Button
                     variant="outline"
                     onClick={() => setCurrentStep(3)}
-                    className="flex-1"
+                    className="flex-1 h-11 sm:h-12 text-sm sm:text-base border-gray-300 hover:bg-gray-50 dark:border-gray-600 dark:hover:bg-gray-800"
                   >
                     Back
                   </Button>
                   <Button
                     onClick={handlePlaceOrder}
                     disabled={isProcessing}
-                    className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-black"
+                    className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-black font-medium h-11 sm:h-12 text-sm sm:text-base"
                   >
                     {isProcessing ? (
                       <>
-                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                        Processing...
+                        <div className="animate-spin rounded-full h-3 w-3 sm:h-4 sm:w-4 border-b-2 border-white mr-2"></div>
+                        <span className="hidden sm:inline">Processing...</span>
+                        <span className="sm:hidden">Processing</span>
                       </>
                     ) : (
                       <>
-                        <CheckCircle className="w-4 h-4 mr-2" />
-                        Place Order
+                        <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                        <span className="hidden sm:inline">Place Order</span>
+                        <span className="sm:hidden">Place Order</span>
                       </>
                     )}
                   </Button>
