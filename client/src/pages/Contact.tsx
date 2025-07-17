@@ -482,27 +482,27 @@ export default function Contact() {
                     onMouseEnter={() => setHoveredOffice(office.city)}
                     onMouseLeave={() => setHoveredOffice(null)}
                   >
-                    <CardHeader className="rounded-t-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
-                      <CardTitle className="flex items-center text-xl">
-                        <MapPin className="w-6 h-6 mr-3" style={{ color: 'var(--primary-color)' }} />
+                    <CardHeader className="rounded-t-lg py-3 px-4" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
+                      <CardTitle className="flex items-center text-lg">
+                        <MapPin className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                         {office.city}
                       </CardTitle>
                     </CardHeader>
-                    <CardContent className="p-5 space-y-4">
+                    <CardContent className="p-4 space-y-3">
                       <div className="flex items-start">
-                        <MapPin className="w-5 h-5 mr-3 mt-0.5 text-gray-400 flex-shrink-0" />
+                        <MapPin className="w-4 h-4 mr-2 mt-0.5 text-gray-400 flex-shrink-0" />
                         <div>
-                          <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Address</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400 whitespace-pre-line">{office.address}</p>
+                          <p className="text-xs font-medium text-gray-900 dark:text-white mb-1">Address</p>
+                          <p className="text-xs text-gray-600 dark:text-gray-400 whitespace-pre-line">{office.address}</p>
                         </div>
                       </div>
                       <div className="flex items-center">
-                        <Phone className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
+                        <Phone className="w-4 h-4 mr-2 text-gray-400 flex-shrink-0" />
                         <div>
-                          <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Phone</p>
+                          <p className="text-xs font-medium text-gray-900 dark:text-white mb-1">Phone</p>
                           <button 
                             onClick={() => handlePhoneClick(office.phone)}
-                            className="text-sm hover:underline cursor-pointer transition-colors"
+                            className="text-xs hover:underline cursor-pointer transition-colors"
                             style={{ color: 'var(--primary-color)' }}
                           >
                             {office.phone}
@@ -510,21 +510,21 @@ export default function Contact() {
                         </div>
                       </div>
                       <div className="flex items-center">
-                        <Mail className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
+                        <Mail className="w-4 h-4 mr-2 text-gray-400 flex-shrink-0" />
                         <div>
-                          <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Email</p>
+                          <p className="text-xs font-medium text-gray-900 dark:text-white mb-1">Email</p>
                           <button 
                             onClick={() => handleEmailClick(office.email)}
-                            className="text-sm hover:underline cursor-pointer transition-colors"
+                            className="text-xs hover:underline cursor-pointer transition-colors"
                             style={{ color: 'var(--primary-color)' }}
                           >
                             {office.email}
                           </button>
                         </div>
                       </div>
-                      <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+                      <div className="pt-3 border-t border-gray-200 dark:border-gray-700">
                         <Button 
-                          className="w-full" 
+                          className="w-full h-9" 
                           variant="outline"
                           onClick={() => handleMapClick(office.address)}
                         >
@@ -538,25 +538,25 @@ export default function Contact() {
 
                 {/* Business Hours Card */}
                 <Card className="border-2" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }}>
-                  <CardHeader className="rounded-t-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
-                    <CardTitle className="flex items-center text-xl">
-                      <Clock className="w-6 h-6 mr-3" style={{ color: 'var(--primary-color)' }} />
+                  <CardHeader className="rounded-t-lg py-3 px-4" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
+                    <CardTitle className="flex items-center text-lg">
+                      <Clock className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                       Business Hours
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="p-5">
-                    <div className="space-y-4">
-                      <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
-                        <span className="text-gray-600 dark:text-gray-400 font-medium">Monday - Friday</span>
-                        <span className="font-semibold text-gray-900 dark:text-white">{businessHours.weekdays}</span>
+                  <CardContent className="p-4">
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-700">
+                        <span className="text-gray-600 dark:text-gray-400 text-sm">Monday - Friday</span>
+                        <span className="font-medium text-gray-900 dark:text-white text-sm">{businessHours.weekdays}</span>
                       </div>
-                      <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
-                        <span className="text-gray-600 dark:text-gray-400 font-medium">Saturday</span>
-                        <span className="font-semibold text-gray-900 dark:text-white">{businessHours.saturday}</span>
+                      <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-700">
+                        <span className="text-gray-600 dark:text-gray-400 text-sm">Saturday</span>
+                        <span className="font-medium text-gray-900 dark:text-white text-sm">{businessHours.saturday}</span>
                       </div>
-                      <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
-                        <span className="text-gray-600 dark:text-gray-400 font-medium">Sunday</span>
-                        <span className="font-semibold text-gray-900 dark:text-white">{businessHours.sunday}</span>
+                      <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-700">
+                        <span className="text-gray-600 dark:text-gray-400 text-sm">Sunday</span>
+                        <span className="font-medium text-gray-900 dark:text-white text-sm">{businessHours.sunday}</span>
                       </div>
                       <div className="rounded-lg p-4 mt-4" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
                         <div className="flex items-center justify-between" style={{ color: 'var(--primary-color)' }}>
@@ -574,9 +574,9 @@ export default function Contact() {
                       </div>
                       
                       {/* Live Chat Button */}
-                      <div className="pt-4 border-t border-gray-200 dark:border-gray-700 mt-4">
+                      <div className="pt-3 border-t border-gray-200 dark:border-gray-700 mt-3">
                         <Button 
-                          className="w-full text-white hover:opacity-90 transition-opacity"
+                          className="w-full text-white hover:opacity-90 transition-opacity h-9"
                           style={{ backgroundColor: 'var(--primary-color)' }}
                           onClick={handleLiveChatClick}
                         >
@@ -590,16 +590,16 @@ export default function Contact() {
 
                 {/* Quick Actions Card */}
                 <Card className="border-2" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }}>
-                  <CardHeader className="rounded-t-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
-                    <CardTitle className="flex items-center text-xl">
-                      <Zap className="w-6 h-6 mr-3" style={{ color: 'var(--primary-color)' }} />
+                  <CardHeader className="rounded-t-lg py-3 px-4" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
+                    <CardTitle className="flex items-center text-lg">
+                      <Zap className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                       Quick Actions
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="p-5">
-                    <div className="space-y-3">
+                  <CardContent className="p-4">
+                    <div className="space-y-2">
                       <Button 
-                        className="w-full justify-start text-white hover:opacity-90 transition-opacity"
+                        className="w-full justify-start text-white hover:opacity-90 transition-opacity h-9"
                         style={{ backgroundColor: 'var(--primary-color)' }}
                         onClick={handleScheduleCall}
                       >
@@ -608,7 +608,7 @@ export default function Contact() {
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="w-full justify-start hover:bg-opacity-10"
+                        className="w-full justify-start hover:bg-opacity-10 h-9"
                         style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                         onClick={handleRequestDemo}
                       >
@@ -617,7 +617,7 @@ export default function Contact() {
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="w-full justify-start hover:bg-opacity-10"
+                        className="w-full justify-start hover:bg-opacity-10 h-9"
                         style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                         onClick={handleGetQuote}
                       >
@@ -626,7 +626,7 @@ export default function Contact() {
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="w-full justify-start hover:bg-opacity-10"
+                        className="w-full justify-start hover:bg-opacity-10 h-9"
                         style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                         onClick={handleReportIssue}
                       >
