@@ -61,18 +61,19 @@ export default function PrivacyPolicy() {
       customSubNavContent={privacyNavigation}
     >
       {/* Hero Section */}
-      <div className="relative overflow-hidden" style={{
-        background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 60%, #f3f4f6) 0%, color-mix(in srgb, var(--primary-color) 50%, #f9fafb) 50%, color-mix(in srgb, var(--primary-color) 55%, #f3f4f6) 100%)'
-      }}>
+      <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden">
         <div className="absolute inset-0" style={{
-          background: 'radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--primary-color) 8%, transparent) 0%, transparent 70%)'
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
         }}></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="text-center">
             <div className="flex items-center justify-center mb-4">
-              <div className="p-3 bg-white/50 rounded-full backdrop-blur-sm border border-white/70">
-                <Shield className="w-8 h-8 text-gray-700" />
+              <div className="p-3 rounded-full backdrop-blur-sm border" style={{
+                backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, white)',
+                borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+              }}>
+                <Shield className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
             </div>
             
