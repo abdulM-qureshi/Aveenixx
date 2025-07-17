@@ -334,7 +334,7 @@ export default function PrivacyPolicy() {
                 </div>
               </div>
 
-              {/* Contact Information */}
+              {/* Contact Us Tile */}
               <div className="pb-6">
                 <div className="flex items-center mb-4">
                   <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
@@ -344,45 +344,58 @@ export default function PrivacyPolicy() {
                   <p className="text-gray-600 dark:text-gray-300">
                     If you have questions about this Privacy Policy or wish to exercise your rights, please contact us at:
                   </p>
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Privacy Officer</h4>
-                      <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                        privacy@aveenix.com
-                      </p>
-                      <p className="text-gray-600 dark:text-gray-300">
-                        <Phone className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                        +1 (555) 123-4567
-                      </p>
+                  
+                  {/* Contact Us Clickable Tile */}
+                  <div 
+                    className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 cursor-pointer hover:shadow-md transition-all duration-200 hover:border-opacity-50"
+                    style={{ 
+                      borderColor: 'color-mix(in srgb, var(--primary-color) 30%, #d1d5db)',
+                      '--hover-shadow': 'color-mix(in srgb, var(--primary-color) 20%, transparent)'
+                    }}
+                    onClick={() => window.location.href = '/contact'}
+                  >
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Privacy Officer</h4>
+                        <p className="text-gray-600 dark:text-gray-300 mb-2">
+                          <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
+                          privacy@aveenix.com
+                        </p>
+                        <p className="text-gray-600 dark:text-gray-300">
+                          <Phone className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
+                          +1 (555) 123-4567
+                        </p>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">International Privacy</h4>
+                        <p className="text-gray-600 dark:text-gray-300 mb-2">
+                          <Globe className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
+                          GDPR Compliance Officer
+                        </p>
+                        <p className="text-gray-600 dark:text-gray-300">
+                          <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
+                          gdpr@aveenix.com
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">International Privacy</h4>
-                      <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        <Globe className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                        GDPR Compliance Officer
+                    
+                    <div className="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
+                      <p className="text-gray-600 dark:text-gray-300 text-sm mb-3">
+                        If you have questions about this Privacy Policy or wish to exercise your rights, please contact us.
                       </p>
-                      <p className="text-gray-600 dark:text-gray-300">
-                        <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                        gdpr@aveenix.com
-                      </p>
+                      <div className="flex items-center justify-center">
+                        <Button 
+                          className="w-full sm:w-auto"
+                          style={{ 
+                            backgroundColor: 'var(--primary-color)',
+                            borderColor: 'var(--primary-color)'
+                          }}
+                        >
+                          <Mail className="w-4 h-4 mr-2" />
+                          Contact
+                        </Button>
+                      </div>
                     </div>
-                  </div>
-                  <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                    <p className="text-gray-600 dark:text-gray-300 text-sm mb-4">
-                      If you have questions about this Privacy Policy or wish to exercise your rights, please contact us.
-                    </p>
-                    <Button 
-                      className="w-full sm:w-auto"
-                      style={{ 
-                        backgroundColor: 'var(--primary-color)',
-                        borderColor: 'var(--primary-color)'
-                      }}
-                      onClick={() => window.location.href = '/contact'}
-                    >
-                      <Mail className="w-4 h-4 mr-2" />
-                      Contact
-                    </Button>
                   </div>
                 </div>
               </div>
