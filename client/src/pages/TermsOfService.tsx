@@ -116,32 +116,32 @@ export default function TermsOfService() {
       customSubNavContent={termsNavigation}
     >
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-br from-yellow-500 via-orange-500 to-yellow-600 overflow-hidden">
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-yellow-500/20 to-orange-500/20"></div>
+      <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 overflow-hidden">
+        <div className="absolute inset-0" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 8%, transparent)' }}></div>
+        <div className="absolute inset-0 bg-gradient-to-r" style={{ background: `linear-gradient(to right, color-mix(in srgb, var(--primary-color) 5%, transparent), color-mix(in srgb, var(--primary-color) 10%, transparent))` }}></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="text-center">
             <div className="flex items-center justify-center mb-4">
-              <div className="p-3 bg-white/20 rounded-full backdrop-blur-sm border border-white/30">
-                <Scale className="w-8 h-8 text-white" />
+              <div className="p-3 rounded-full backdrop-blur-sm border" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 15%, rgba(255, 255, 255, 0.1))', borderColor: 'color-mix(in srgb, var(--primary-color) 30%, rgba(255, 255, 255, 0.3))' }}>
+                <Scale className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
             </div>
             
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
               Terms of Service & Legal Policy
             </h1>
-            <p className="text-base md:text-lg text-yellow-100 max-w-2xl mx-auto">
+            <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
               Please read these terms carefully before using our services. These terms govern your use of our platform and services.
             </p>
           </div>
         </div>
         
         {/* Decorative Elements */}
-        <div className="absolute top-0 left-0 w-24 h-24 bg-white/5 rounded-full -translate-x-12 -translate-y-12 animate-pulse"></div>
-        <div className="absolute bottom-0 right-0 w-32 h-32 bg-white/5 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/10 rounded-full animate-bounce delay-500"></div>
-        <div className="absolute top-1/3 right-1/3 w-8 h-8 bg-white/10 rounded-full animate-ping delay-700"></div>
+        <div className="absolute top-0 left-0 w-24 h-24 rounded-full -translate-x-12 -translate-y-12 animate-pulse" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+        <div className="absolute bottom-0 right-0 w-32 h-32 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+        <div className="absolute top-1/2 left-1/4 w-16 h-16 rounded-full animate-bounce delay-500" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
+        <div className="absolute top-1/3 right-1/3 w-8 h-8 rounded-full animate-ping delay-700" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
       </div>
 
       {/* Main Content */}
@@ -150,7 +150,7 @@ export default function TermsOfService() {
           {/* Last Updated */}
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
             <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-              <Clock className="w-4 h-4 mr-2" />
+              <Clock className="w-4 h-4 mr-2" style={{ color: 'var(--primary-color)' }} />
               Last updated: {lastUpdated}
             </div>
           </div>
@@ -160,7 +160,7 @@ export default function TermsOfService() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <Scale className="w-5 h-5 mr-2 text-yellow-500" />
+                    <Scale className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Terms of Service Agreement
                   </CardTitle>
                 </CardHeader>
@@ -192,7 +192,7 @@ export default function TermsOfService() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <FileText className="w-5 h-5 mr-2 text-yellow-500" />
+                    <FileText className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Key Terms & Conditions
                   </CardTitle>
                 </CardHeader>
@@ -201,16 +201,16 @@ export default function TermsOfService() {
                     {termsSections.map((section, index) => {
                       const Icon = section.icon;
                       return (
-                        <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:shadow-md transition-shadow">
+                        <div key={index} className="p-4 border rounded-lg hover:shadow-md transition-shadow" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
                           <div className="flex items-start space-x-3">
-                            <div className="p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
-                              <Icon className="w-5 h-5 text-yellow-600 dark:text-yellow-400" />
+                            <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, #f9fafb)' }}>
+                              <Icon className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                             </div>
                             <div className="flex-1">
                               <h4 className="font-semibold mb-1">{section.title}</h4>
                               <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">{section.description}</p>
-                              <div className="text-sm font-medium text-yellow-600 dark:text-yellow-400 mb-3">{section.info}</div>
-                              <Button size="sm" className="bg-yellow-600 hover:bg-yellow-700 text-white">
+                              <div className="text-sm font-medium mb-3" style={{ color: 'var(--primary-color)' }}>{section.info}</div>
+                              <Button size="sm" className="text-white hover:opacity-90" style={{ backgroundColor: 'var(--primary-color)' }}>
                                 {section.action}
                               </Button>
                             </div>
@@ -226,7 +226,7 @@ export default function TermsOfService() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <Mail className="w-5 h-5 mr-2 text-yellow-500" />
+                    <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Legal Team Contact
                   </CardTitle>
                 </CardHeader>
@@ -235,18 +235,18 @@ export default function TermsOfService() {
                     <div>
                       <h4 className="font-semibold mb-2">Legal Department</h4>
                       <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        <Mail className="w-4 h-4 inline mr-2" />
+                        <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         legal@aveenix.com
                       </p>
                       <p className="text-gray-600 dark:text-gray-300">
-                        <Phone className="w-4 h-4 inline mr-2" />
+                        <Phone className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         +1 (555) 123-4567
                       </p>
                     </div>
                     <div>
                       <h4 className="font-semibold mb-2">Business Address</h4>
                       <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        <Building className="w-4 h-4 inline mr-2" />
+                        <Building className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         123 Business Street, Suite 100
                       </p>
                       <p className="text-gray-600 dark:text-gray-300">
@@ -264,7 +264,7 @@ export default function TermsOfService() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <User className="w-5 h-5 mr-2 text-yellow-500" />
+                    <User className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Account Terms & Requirements
                   </CardTitle>
                 </CardHeader>
@@ -280,14 +280,14 @@ export default function TermsOfService() {
                     <h3 className="text-lg font-semibold mb-3">Account Requirements</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {accountRequirements.map((req, index) => (
-                        <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div key={index} className="p-4 border rounded-lg" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
                           <div className="flex items-start justify-between">
                             <div className="flex-1">
                               <h4 className="font-semibold mb-1">{req.requirement}</h4>
                               <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">{req.description}</p>
                             </div>
                             <div className="flex items-center">
-                              <span className="text-sm font-medium text-yellow-600 dark:text-yellow-400">{req.status}</span>
+                              <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{req.status}</span>
                             </div>
                           </div>
                         </div>
@@ -311,7 +311,7 @@ export default function TermsOfService() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <CreditCard className="w-5 h-5 mr-2 text-yellow-500" />
+                    <CreditCard className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Payment Terms & Conditions
                   </CardTitle>
                 </CardHeader>
@@ -346,7 +346,7 @@ export default function TermsOfService() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <FileText className="w-5 h-5 mr-2 text-yellow-500" />
+                    <FileText className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Usage Policy & Guidelines
                   </CardTitle>
                 </CardHeader>
@@ -362,19 +362,19 @@ export default function TermsOfService() {
                     <h3 className="text-lg font-semibold mb-3">Prohibited Activities</h3>
                     <ul className="space-y-2 text-gray-600 dark:text-gray-300">
                       <li className="flex items-start">
-                        <AlertTriangle className="w-4 h-4 mr-2 text-red-500 mt-0.5" />
+                        <AlertTriangle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Using the service for illegal activities or fraud
                       </li>
                       <li className="flex items-start">
-                        <AlertTriangle className="w-4 h-4 mr-2 text-red-500 mt-0.5" />
+                        <AlertTriangle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Attempting to gain unauthorized access to our systems
                       </li>
                       <li className="flex items-start">
-                        <AlertTriangle className="w-4 h-4 mr-2 text-red-500 mt-0.5" />
+                        <AlertTriangle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Uploading malicious software or harmful content
                       </li>
                       <li className="flex items-start">
-                        <AlertTriangle className="w-4 h-4 mr-2 text-red-500 mt-0.5" />
+                        <AlertTriangle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Violating intellectual property rights
                       </li>
                     </ul>
@@ -396,7 +396,7 @@ export default function TermsOfService() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <Shield className="w-5 h-5 mr-2 text-yellow-500" />
+                    <Shield className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Liability & Disclaimers
                   </CardTitle>
                 </CardHeader>

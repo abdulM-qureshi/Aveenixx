@@ -93,32 +93,32 @@ export default function ReturnsPolicy() {
       customSubNavContent={returnsNavigation}
     >
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-br from-green-600 via-teal-600 to-green-800 overflow-hidden">
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-green-600/20 to-teal-600/20"></div>
+      <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 overflow-hidden">
+        <div className="absolute inset-0" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 8%, transparent)' }}></div>
+        <div className="absolute inset-0 bg-gradient-to-r" style={{ background: `linear-gradient(to right, color-mix(in srgb, var(--primary-color) 5%, transparent), color-mix(in srgb, var(--primary-color) 10%, transparent))` }}></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="text-center">
             <div className="flex items-center justify-center mb-4">
-              <div className="p-3 bg-white/20 rounded-full backdrop-blur-sm border border-white/30">
-                <RotateCcw className="w-8 h-8 text-white" />
+              <div className="p-3 rounded-full backdrop-blur-sm border" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 15%, rgba(255, 255, 255, 0.1))', borderColor: 'color-mix(in srgb, var(--primary-color) 30%, rgba(255, 255, 255, 0.3))' }}>
+                <RotateCcw className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
             </div>
             
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
               Easy Returns & Exchanges
             </h1>
-            <p className="text-base md:text-lg text-green-100 max-w-2xl mx-auto">
+            <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
               Hassle-free returns within 30 days. Your satisfaction is our priority with free return shipping and fast refunds.
             </p>
           </div>
         </div>
         
         {/* Decorative Elements */}
-        <div className="absolute top-0 left-0 w-24 h-24 bg-white/5 rounded-full -translate-x-12 -translate-y-12 animate-pulse"></div>
-        <div className="absolute bottom-0 right-0 w-32 h-32 bg-white/5 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/10 rounded-full animate-bounce delay-500"></div>
-        <div className="absolute top-1/3 right-1/3 w-8 h-8 bg-white/10 rounded-full animate-ping delay-700"></div>
+        <div className="absolute top-0 left-0 w-24 h-24 rounded-full -translate-x-12 -translate-y-12 animate-pulse" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+        <div className="absolute bottom-0 right-0 w-32 h-32 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+        <div className="absolute top-1/2 left-1/4 w-16 h-16 rounded-full animate-bounce delay-500" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
+        <div className="absolute top-1/3 right-1/3 w-8 h-8 rounded-full animate-ping delay-700" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
       </div>
 
       {/* Main Content */}
@@ -127,7 +127,7 @@ export default function ReturnsPolicy() {
           {/* Last Updated */}
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
             <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-              <Clock className="w-4 h-4 mr-2" />
+              <Clock className="w-4 h-4 mr-2" style={{ color: 'var(--primary-color)' }} />
               Last updated: {lastUpdated}
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function ReturnsPolicy() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <RotateCcw className="w-5 h-5 mr-2 text-green-500" />
+                    <RotateCcw className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Returns Policy Overview
                   </CardTitle>
                 </CardHeader>
@@ -153,19 +153,19 @@ export default function ReturnsPolicy() {
                     <h3 className="text-lg font-semibold mb-3">What Can Be Returned</h3>
                     <ul className="space-y-2 text-gray-600 dark:text-gray-300">
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Most items in original condition with tags
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Unused items with original packaging
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Items with proof of purchase
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Items purchased within 30 days
                       </li>
                     </ul>
