@@ -428,8 +428,29 @@ export default function Contact() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {contactMethods.map((method, index) => {
                   const IconComponent = method.icon;
+                  
+                  const handleMethodClick = () => {
+                    switch(method.title) {
+                      case 'Email Support':
+                        window.open(`mailto:${method.contact}`, '_blank');
+                        break;
+                      case 'Phone Support':
+                        window.open(`tel:${method.contact}`, '_blank');
+                        break;
+                      case 'Live Chat':
+                        handleLiveChatClick();
+                        break;
+                      case 'Help Center':
+                        // Navigate to help center or show help modal
+                        window.open('/help', '_blank');
+                        break;
+                      default:
+                        console.log('Contact method clicked:', method.title);
+                    }
+                  };
+                  
                   return (
-                    <Card key={index} className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border-2 bg-white dark:bg-gray-800" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }}>
+                    <Card key={index} className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border-2 bg-white dark:bg-gray-800" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }} onClick={handleMethodClick}>
                       <CardContent className="p-6 text-center">
                         <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg" style={{ backgroundColor: 'var(--primary-color)' }}>
                           <IconComponent className="w-8 h-8 text-white" />
@@ -440,14 +461,16 @@ export default function Contact() {
                         <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
                           {method.description}
                         </p>
-                        <div className="rounded-lg p-3 mb-4 border" style={{ 
-                          backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)',
-                          borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
-                        }}>
-                          <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
-                            {method.contact}
-                          </p>
-                        </div>
+                        <Button 
+                          className="w-full mb-4 text-white hover:opacity-90 transition-opacity" 
+                          style={{ backgroundColor: 'var(--primary-color)' }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleMethodClick();
+                          }}
+                        >
+                          {method.contact}
+                        </Button>
                         <div className="flex items-center justify-center bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
                           <Clock className="w-4 h-4 text-gray-400 mr-2" />
                           <span className="text-xs text-gray-500 dark:text-gray-400">
