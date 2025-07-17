@@ -369,9 +369,20 @@ export default function PrivacyPolicy() {
                     </div>
                   </div>
                   <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">
-                      If you have questions about this Privacy Policy or wish to exercise your rights, please <a href="/contact" className="underline" style={{ color: 'var(--primary-color)' }}>contact us</a>.
+                    <p className="text-gray-600 dark:text-gray-300 text-sm mb-4">
+                      If you have questions about this Privacy Policy or wish to exercise your rights, please contact us.
                     </p>
+                    <Button 
+                      className="w-full sm:w-auto"
+                      style={{ 
+                        backgroundColor: 'var(--primary-color)',
+                        borderColor: 'var(--primary-color)'
+                      }}
+                      onClick={() => window.location.href = '/contact'}
+                    >
+                      <Mail className="w-4 h-4 mr-2" />
+                      Contact
+                    </Button>
                   </div>
                 </div>
               </div>
