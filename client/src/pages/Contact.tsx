@@ -429,30 +429,34 @@ export default function Contact() {
                       <Button 
                         className="w-full justify-start text-white hover:opacity-90 transition-opacity"
                         style={{ backgroundColor: 'var(--primary-color)' }}
+                        onClick={handleScheduleCall}
                       >
                         <Calendar className="w-4 h-4 mr-2" />
                         Schedule a Call
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="w-full justify-start"
+                        className="w-full justify-start hover:bg-opacity-10"
                         style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                        onClick={handleRequestDemo}
                       >
                         <Play className="w-4 h-4 mr-2" />
                         Request Demo
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="w-full justify-start"
+                        className="w-full justify-start hover:bg-opacity-10"
                         style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                        onClick={handleGetQuote}
                       >
                         <FileText className="w-4 h-4 mr-2" />
                         Get Quote
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="w-full justify-start"
+                        className="w-full justify-start hover:bg-opacity-10"
                         style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                        onClick={handleReportIssue}
                       >
                         <AlertCircle className="w-4 h-4 mr-2" />
                         Report Issue
