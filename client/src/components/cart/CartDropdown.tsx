@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, Trash2, Plus, Minus, ShoppingCart, Heart } from 'lucide-react';
+import { useLocation } from 'wouter';
 
 interface CartItem {
   id: string;
@@ -16,6 +17,7 @@ interface CartDropdownProps {
 
 export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
   const [isAnimating, setIsAnimating] = useState(false);
+  const [, setLocation] = useLocation();
   
   const [cartItems, setCartItems] = useState<CartItem[]>([
     {
@@ -100,6 +102,21 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
       console.log('Moving to wishlist:', item);
       removeItem(id);
     }
+  };
+
+  const handleProceedToCheckout = () => {
+    onClose();
+    setLocation('/checkout');
+  };
+
+  const handleViewCart = () => {
+    onClose();
+    setLocation('/cart');
+  };
+
+  const handleContinueShopping = () => {
+    onClose();
+    setLocation('/');
   };
 
   const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
@@ -257,20 +274,21 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
               </div>
 
               <button 
-                className="w-full py-2.5 text-white rounded-lg font-semibold transition-colors text-sm"
+                onClick={handleProceedToCheckout}
+                className="w-full py-2.5 text-white rounded-lg font-semibold transition-colors text-sm hover:opacity-90"
                 style={{ backgroundColor: 'var(--primary-color)' }}
               >
                 Proceed to Checkout
               </button>
               <div className="flex space-x-2">
                 <button 
-                  onClick={onClose}
+                  onClick={handleViewCart}
                   className="flex-1 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors border border-gray-300 dark:border-gray-600 rounded hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700"
                 >
                   View Cart
                 </button>
                 <button 
-                  onClick={onClose}
+                  onClick={handleContinueShopping}
                   className="flex-1 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors border border-gray-300 dark:border-gray-600 rounded hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700"
                 >
                   Continue Shopping
