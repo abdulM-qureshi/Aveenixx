@@ -109,14 +109,14 @@ export default function PrivacyPolicy() {
                 </div>
                 <div className="space-y-6">
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">Our Commitment to Privacy</h3>
+                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Our Commitment to Privacy</h3>
                     <p className="text-gray-600 dark:text-gray-300 mb-4">
                       At AVEENIX, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our services.
                     </p>
                   </section>
 
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">Information We Collect</h3>
+                    <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Information We Collect</h3>
                     <ul className="space-y-2 text-gray-600 dark:text-gray-300">
                       <li className="flex items-start">
                         <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
