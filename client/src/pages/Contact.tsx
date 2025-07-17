@@ -533,20 +533,15 @@ export default function Contact() {
                           </button>
                         </div>
                       </div>
-                      <div className="flex items-center">
-                        <Mail className="w-4 h-4 mr-2 text-gray-400 flex-shrink-0" />
-                        <div>
-                          <p className="text-xs font-medium text-gray-900 dark:text-white mb-1">Email</p>
-                          <button 
-                            onClick={() => handleEmailClick(office.email)}
-                            className="text-xs hover:underline cursor-pointer transition-colors"
-                            style={{ color: 'var(--primary-color)' }}
-                          >
-                            {office.email}
-                          </button>
-                        </div>
-                      </div>
-                      <div className="pt-3 border-t border-gray-200 dark:border-gray-700">
+                      <div className="pt-3 border-t border-gray-200 dark:border-gray-700 space-y-2">
+                        <Button 
+                          className="w-full h-9 text-white hover:opacity-90 transition-opacity" 
+                          style={{ backgroundColor: 'var(--primary-color)' }}
+                          onClick={() => setActiveTab('form')}
+                        >
+                          <Send className="w-4 h-4 mr-2" />
+                          Send Message
+                        </Button>
                         <Button 
                           className="w-full h-9" 
                           variant="outline"
