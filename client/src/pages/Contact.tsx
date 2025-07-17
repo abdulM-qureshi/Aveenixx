@@ -438,11 +438,12 @@ export default function Contact() {
                         window.open(`tel:${method.contact}`, '_blank');
                         break;
                       case 'Live Chat':
-                        handleLiveChatClick();
+                        // Navigate to Jarvis for chat support
+                        window.open('/jarvis', '_blank');
                         break;
                       case 'Help Center':
-                        // Navigate to help center or show help modal
-                        window.open('/help', '_blank');
+                        // Navigate to FAQ page
+                        setActiveTab('faq');
                         break;
                       default:
                         console.log('Contact method clicked:', method.title);

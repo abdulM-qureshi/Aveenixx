@@ -12,7 +12,7 @@ export const contactMethods = [
   {
     title: 'Phone Support',
     description: 'Speak directly with our team',
-    contact: '+1 (555) 123-4567',
+    contact: '+64 21 494 881',
     response: 'Mon-Fri: 9AM-6PM EST',
     icon: Phone
   },
@@ -36,7 +36,7 @@ export const offices = [
   {
     city: 'New York',
     address: '123 Business Ave, Suite 100, New York, NY 10001',
-    phone: '+1 (555) 123-4567',
+    phone: '+64 21 494 881',
     email: 'ny@aveenix.com',
     manager: 'John Smith',
     timezone: 'EST',
