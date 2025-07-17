@@ -39,7 +39,7 @@ interface StatCardProps {
 function StatCard({ icon: Icon, value, suffix, label, color, counter }: StatCardProps) {
   return (
     <div className="text-center group">
-      <div className={`w-16 h-16 bg-gradient-to-br from-${color}-500 to-${color}-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg`}>
+      <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg" style={{ backgroundColor: 'var(--primary-color)' }}>
         <Icon className="w-8 h-8 text-white" />
       </div>
       <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
@@ -183,32 +183,36 @@ export default function Contact() {
     >
       
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-br from-blue-600 via-purple-600 to-blue-800 overflow-hidden">
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20"></div>
+      <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden">
+        <div className="absolute inset-0" style={{
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
+        }}></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="text-center">
             <div className="flex items-center justify-center mb-4">
-              <div className="p-3 bg-white/20 rounded-full backdrop-blur-sm border border-white/30">
-                <MessageSquare className="w-8 h-8 text-white" />
+              <div className="p-3 rounded-full backdrop-blur-sm border" style={{
+                backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, white)',
+                borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+              }}>
+                <MessageSquare className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
             </div>
             
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
               We're Here to Help
             </h1>
-            <p className="text-base md:text-lg text-blue-100 max-w-2xl mx-auto">
+            <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
               Get instant support from our expert team. We're available 24/7 to assist you with any questions or concerns.
             </p>
           </div>
         </div>
         
         {/* Decorative Elements */}
-        <div className="absolute top-0 left-0 w-24 h-24 bg-white/5 rounded-full -translate-x-12 -translate-y-12 animate-pulse"></div>
-        <div className="absolute bottom-0 right-0 w-32 h-32 bg-white/5 rounded-full translate-x-16 translate-y-16 animate-pulse"></div>
-        <div className="absolute top-1/2 left-1/4 w-12 h-12 bg-white/5 rounded-full animate-bounce opacity-50"></div>
-        <div className="absolute bottom-1/3 right-1/4 w-16 h-16 bg-white/5 rounded-full animate-bounce opacity-30"></div>
+        <div className="absolute top-0 left-0 w-24 h-24 rounded-full -translate-x-12 -translate-y-12 animate-pulse" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+        <div className="absolute bottom-0 right-0 w-32 h-32 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+        <div className="absolute top-1/2 left-1/4 w-16 h-16 rounded-full animate-bounce delay-500" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
+        <div className="absolute top-1/3 right-1/3 w-8 h-8 rounded-full animate-ping delay-700" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
       </div>
 
       {/* Main Content */}
@@ -230,9 +234,9 @@ export default function Contact() {
                 {contactMethods.map((method, index) => {
                   const IconComponent = method.icon;
                   return (
-                    <Card key={index} className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border-2 hover:border-blue-500 bg-white dark:bg-gray-800">
+                    <Card key={index} className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border-2 bg-white dark:bg-gray-800" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }}>
                       <CardContent className="p-6 text-center">
-                        <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
+                        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg" style={{ backgroundColor: 'var(--primary-color)' }}>
                           <IconComponent className="w-8 h-8 text-white" />
                         </div>
                         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
@@ -241,8 +245,11 @@ export default function Contact() {
                         <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
                           {method.description}
                         </p>
-                        <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-3 mb-4 border border-blue-100 dark:border-blue-800">
-                          <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
+                        <div className="rounded-lg p-3 mb-4 border" style={{ 
+                          backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)',
+                          borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+                        }}>
+                          <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
                             {method.contact}
                           </p>
                         </div>
@@ -260,7 +267,10 @@ export default function Contact() {
             </div>
 
             {/* Stats Section */}
-            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl p-6 border border-blue-100 dark:border-blue-800">
+            <div className="rounded-2xl p-6 border" style={{ 
+              backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)',
+              borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+            }}>
               <div className="text-center mb-6">
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
                   Why Choose Our Support
@@ -393,7 +403,11 @@ export default function Contact() {
                       value={formData.message}
                       onChange={handleInputChange}
                       required
-                      className="mt-2 block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none"
+                      className="mt-2 block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none"
+                      style={{ 
+                        '--tw-ring-color': 'var(--primary-color)',
+                        'borderColor': 'var(--primary-color)' 
+                      } as React.CSSProperties}
                       placeholder="Please describe your inquiry in detail..."
                     />
                   </div>
@@ -401,7 +415,8 @@ export default function Contact() {
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full h-12 text-lg font-medium bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                    className="w-full h-12 text-lg font-medium text-white"
+                    style={{ backgroundColor: 'var(--primary-color)' }}
                   >
                     {isSubmitting ? (
                       <>
@@ -432,15 +447,19 @@ export default function Contact() {
               {offices.map((office, index) => (
                 <Card 
                   key={index} 
-                  className={`group hover:shadow-xl transition-all duration-300 cursor-pointer border-2 ${
-                    hoveredOffice === office.city ? 'border-blue-500 scale-105' : 'hover:border-blue-300'
-                  }`}
+                  className="group hover:shadow-xl transition-all duration-300 cursor-pointer border-2"
+                  style={{ 
+                    borderColor: hoveredOffice === office.city 
+                      ? 'var(--primary-color)' 
+                      : 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)',
+                    transform: hoveredOffice === office.city ? 'scale(1.05)' : 'scale(1)'
+                  }}
                   onMouseEnter={() => setHoveredOffice(office.city)}
                   onMouseLeave={() => setHoveredOffice(null)}
                 >
-                  <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20">
+                  <CardHeader className="rounded-t-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
                     <CardTitle className="flex items-center text-xl">
-                      <MapPin className="w-6 h-6 mr-3 text-blue-600" />
+                      <MapPin className="w-6 h-6 mr-3" style={{ color: 'var(--primary-color)' }} />
                       {office.city}
                     </CardTitle>
                   </CardHeader>
@@ -456,14 +475,14 @@ export default function Contact() {
                       <Phone className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
                       <div>
                         <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Phone</p>
-                        <p className="text-sm text-blue-600 dark:text-blue-400">{office.phone}</p>
+                        <p className="text-sm" style={{ color: 'var(--primary-color)' }}>{office.phone}</p>
                       </div>
                     </div>
                     <div className="flex items-center">
                       <Mail className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
                       <div>
                         <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Email</p>
-                        <p className="text-sm text-blue-600 dark:text-blue-400">{office.email}</p>
+                        <p className="text-sm" style={{ color: 'var(--primary-color)' }}>{office.email}</p>
                       </div>
                     </div>
                     <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
@@ -479,9 +498,9 @@ export default function Contact() {
 
             {/* Business Hours */}
             <Card className="max-w-2xl mx-auto">
-              <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20">
+              <CardHeader className="rounded-t-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
                 <CardTitle className="flex items-center text-2xl">
-                  <Clock className="w-6 h-6 mr-3" />
+                  <Clock className="w-6 h-6 mr-3" style={{ color: 'var(--primary-color)' }} />
                   Business Hours
                 </CardTitle>
               </CardHeader>
@@ -499,8 +518,8 @@ export default function Contact() {
                     <span className="text-gray-600 dark:text-gray-400 font-medium">Sunday</span>
                     <span className="font-semibold text-gray-900 dark:text-white">{businessHours.sunday}</span>
                   </div>
-                  <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 mt-4">
-                    <div className="flex items-center text-blue-600 dark:text-blue-400">
+                  <div className="rounded-lg p-4 mt-4" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
+                    <div className="flex items-center" style={{ color: 'var(--primary-color)' }}>
                       <Globe className="w-5 h-5 mr-3" />
                       <span className="font-medium">{businessHours.onlineSupport}</span>
                     </div>
@@ -516,8 +535,8 @@ export default function Contact() {
           <div className="space-y-5">
             <div className="text-center mb-5">
               <div className="flex items-center justify-center mb-3">
-                <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full">
-                  <HelpCircle className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+                <div className="p-3 rounded-full" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                  <HelpCircle className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
                 </div>
               </div>
               <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
@@ -550,11 +569,12 @@ export default function Contact() {
                     key={category.id}
                     variant={activeFAQCategory === category.id ? "default" : "outline"}
                     onClick={() => setActiveFAQCategory(category.id)}
-                    className={`mb-2 ${
-                      activeFAQCategory === category.id 
-                        ? 'bg-purple-600 hover:bg-purple-700 border-purple-600 text-white' 
-                        : 'border-purple-600 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20'
-                    }`}
+                    className="mb-2 text-white"
+                    style={{
+                      backgroundColor: activeFAQCategory === category.id ? 'var(--primary-color)' : 'transparent',
+                      borderColor: 'var(--primary-color)',
+                      color: activeFAQCategory === category.id ? 'white' : 'var(--primary-color)'
+                    }}
                   >
                     {category.name}
                   </Button>
@@ -565,7 +585,7 @@ export default function Contact() {
             {/* FAQ Items */}
             <div className="max-w-4xl mx-auto space-y-2">
               {filteredFAQs.map((faq) => (
-                <Card key={faq.id} className="hover:border-blue-300 transition-colors">
+                <Card key={faq.id} className="transition-colors hover:border-opacity-50" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }}>
                   <CardContent className="p-0">
                     <button
                       onClick={() => setExpandedFAQ(expandedFAQ === faq.id ? null : faq.id)}
@@ -606,8 +626,8 @@ export default function Contact() {
             )}
 
             {/* Contact Support CTA */}
-            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-6 text-center max-w-2xl mx-auto">
-              <MessageSquare className="w-10 h-10 mx-auto text-blue-600 dark:text-blue-400 mb-3" />
+            <div className="rounded-lg p-6 text-center max-w-2xl mx-auto" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
+              <MessageSquare className="w-10 h-10 mx-auto mb-3" style={{ color: 'var(--primary-color)' }} />
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                 Still have questions?
               </h3>
@@ -617,7 +637,8 @@ export default function Contact() {
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Button 
                   onClick={() => setActiveTab('contact')}
-                  className="bg-blue-600 hover:bg-blue-700 text-white"
+                  className="text-white"
+                  style={{ backgroundColor: 'var(--primary-color)' }}
                 >
                   <MessageSquare className="w-4 h-4 mr-2" />
                   Contact Support
@@ -625,7 +646,7 @@ export default function Contact() {
                 <Button 
                   onClick={() => setActiveTab('form')}
                   variant="outline"
-                  className="border-blue-600 text-blue-600 hover:bg-blue-50"
+                  style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                 >
                   <Send className="w-4 h-4 mr-2" />
                   Email Us Directly
@@ -638,7 +659,8 @@ export default function Contact() {
         {/* Live Chat Widget */}
         <div className="fixed bottom-6 right-6 z-50">
           <Button 
-            className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg px-6 py-3 rounded-full"
+            className="text-white shadow-lg px-6 py-3 rounded-full"
+            style={{ backgroundColor: 'var(--primary-color)' }}
             onClick={() => setActiveTab('contact')}
           >
             <MessageSquare className="w-5 h-5 mr-2" />
