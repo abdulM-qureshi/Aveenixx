@@ -183,12 +183,12 @@ function CheckoutContent() {
         </div>
       </div>
 
-      {/* Progress Steps - Compact Mobile */}
+      {/* Progress Steps - Mobile Optimized */}
       <div className="mb-4 sm:mb-6">
-        <div className="flex items-center justify-between overflow-x-auto">
+        <div className="flex items-center justify-between px-1">
           {steps.map((step, index) => (
-            <div key={step.id} className="flex items-center min-w-0 flex-shrink-0">
-              <div className={`flex items-center justify-center w-7 sm:w-9 h-7 sm:h-9 rounded-full border-2 ${
+            <div key={step.id} className="flex items-center flex-1 min-w-0">
+              <div className={`flex items-center justify-center w-6 sm:w-8 h-6 sm:h-8 rounded-full border-2 flex-shrink-0 ${
                 currentStep === step.id
                   ? "border-yellow-500 bg-yellow-500 text-white"
                   : step.completed
@@ -201,7 +201,7 @@ function CheckoutContent() {
                   <step.icon className="w-3 h-3 sm:w-4 sm:h-4" />
                 )}
               </div>
-              <span className={`ml-1 sm:ml-2 text-xs font-medium ${
+              <span className={`ml-1 text-xs font-medium truncate ${
                 currentStep === step.id
                   ? "text-yellow-600"
                   : step.completed
@@ -211,7 +211,7 @@ function CheckoutContent() {
                 {step.title}
               </span>
               {index < steps.length - 1 && (
-                <div className={`w-4 sm:w-8 h-0.5 ml-1 sm:ml-2 ${
+                <div className={`flex-1 h-0.5 ml-1 mr-1 ${
                   step.completed ? "bg-green-500" : "bg-gray-300"
                 }`} />
               )}
