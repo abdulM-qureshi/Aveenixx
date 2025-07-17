@@ -13,7 +13,7 @@ export const contactMethods = [
     title: 'Phone Support',
     description: 'Speak directly with our team',
     contact: '+64 21 494 881',
-    response: 'Mon-Fri: 9AM-6PM EST',
+    response: 'Mon-Fri: 8AM-6PM NZST',
     icon: Phone
   },
   {
@@ -34,18 +34,18 @@ export const contactMethods = [
 
 export const offices = [
   {
-    city: 'New York',
-    address: '123 Business Ave, Suite 100, New York, NY 10001',
+    city: 'New Zealand',
+    address: '401 Ellerslie Panmure Highway, Mount Wellington, Auckland 1060',
     phone: '+64 21 494 881',
-    email: 'ny@aveenix.com',
+    email: 'nz@aveenix.com',
     manager: 'John Smith',
-    timezone: 'EST',
-    hours: 'Mon-Fri: 9AM-6PM'
+    timezone: 'NZST',
+    hours: 'Mon-Fri: 8AM-6PM'
   }
 ];
 
 export const businessHours = {
-  weekdays: '9:00 AM - 6:00 PM',
+  weekdays: '8:00 AM - 6:00 PM',
   saturday: '10:00 AM - 4:00 PM',
   sunday: 'Closed',
   onlineSupport: '24/7 Online Support Available'

@@ -113,9 +113,9 @@ export default function Contact() {
       const hour = now.getHours();
       const day = now.getDay();
       
-      // Business hours: Mon-Fri 9-17, Sat 9-15, Sun closed
-      const isBusinessHours = (day >= 1 && day <= 5 && hour >= 9 && hour < 17) ||
-                             (day === 6 && hour >= 9 && hour < 15);
+      // Business hours: Mon-Fri 8-18, Sat 10-16, Sun closed
+      const isBusinessHours = (day >= 1 && day <= 5 && hour >= 8 && hour < 18) ||
+                             (day === 6 && hour >= 10 && hour < 16);
       
       setSupportAvailable(isBusinessHours);
     };
@@ -274,7 +274,7 @@ export default function Contact() {
   };
 
   const handleEmailClick = (email: string) => {
-    window.open(`mailto:${email}`, '_self');
+    setActiveTab('form');
   };
 
   const handleMapClick = (address: string) => {
