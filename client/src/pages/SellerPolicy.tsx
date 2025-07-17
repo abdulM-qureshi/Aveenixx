@@ -163,7 +163,7 @@ export default function SellerPolicy() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <Store className="w-5 h-5 mr-2 text-purple-500" />
+                    <Store className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Seller Guidelines Overview
                   </CardTitle>
                 </CardHeader>
@@ -179,19 +179,19 @@ export default function SellerPolicy() {
                     <h3 className="text-lg font-semibold mb-3">Key Requirements</h3>
                     <ul className="space-y-2 text-gray-600 dark:text-gray-300">
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Valid business registration and tax information
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         High-quality product listings with accurate descriptions
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Prompt order fulfillment and customer service
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Compliance with all applicable laws and regulations
                       </li>
                     </ul>
@@ -210,7 +210,7 @@ export default function SellerPolicy() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <Package className="w-5 h-5 mr-2 text-purple-500" />
+                    <Package className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Seller Resources
                   </CardTitle>
                 </CardHeader>
@@ -221,14 +221,14 @@ export default function SellerPolicy() {
                       return (
                         <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:shadow-md transition-shadow">
                           <div className="flex items-start space-x-3">
-                            <div className="p-2 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
-                              <Icon className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+                            <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                              <Icon className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                             </div>
                             <div className="flex-1">
                               <h4 className="font-semibold mb-1">{method.title}</h4>
                               <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">{method.description}</p>
-                              <div className="text-sm font-medium text-purple-600 dark:text-purple-400 mb-3">{method.info}</div>
-                              <Button size="sm" className="bg-purple-600 hover:bg-purple-700 text-white">
+                              <div className="text-sm font-medium mb-3" style={{ color: 'var(--primary-color)' }}>{method.info}</div>
+                              <Button size="sm" className="text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
                                 {method.action}
                               </Button>
                             </div>
@@ -244,7 +244,7 @@ export default function SellerPolicy() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <Mail className="w-5 h-5 mr-2 text-purple-500" />
+                    <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Seller Support Contact
                   </CardTitle>
                 </CardHeader>
@@ -253,22 +253,22 @@ export default function SellerPolicy() {
                     <div>
                       <h4 className="font-semibold mb-2">Seller Success Team</h4>
                       <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        <Mail className="w-4 h-4 inline mr-2" />
+                        <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         sellers@aveenix.com
                       </p>
                       <p className="text-gray-600 dark:text-gray-300">
-                        <Phone className="w-4 h-4 inline mr-2" />
+                        <Phone className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         +1 (555) 789-0123
                       </p>
                     </div>
                     <div>
                       <h4 className="font-semibold mb-2">Technical Support</h4>
                       <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        <Globe className="w-4 h-4 inline mr-2" />
+                        <Globe className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         Seller Help Center
                       </p>
                       <p className="text-gray-600 dark:text-gray-300">
-                        <Mail className="w-4 h-4 inline mr-2" />
+                        <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         seller-support@aveenix.com
                       </p>
                     </div>

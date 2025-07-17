@@ -160,7 +160,7 @@ export default function ShippingInfo() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <Truck className="w-5 h-5 mr-2 text-orange-500" />
+                    <Truck className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Shipping Policy Overview
                   </CardTitle>
                 </CardHeader>
@@ -176,19 +176,19 @@ export default function ShippingInfo() {
                     <h3 className="text-lg font-semibold mb-3">Shipping Carriers</h3>
                     <ul className="space-y-2 text-gray-600 dark:text-gray-300">
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         UPS: Ground, Next Day, and 2-Day delivery
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         FedEx: Express and Ground services
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         USPS: Priority Mail and Express
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         DHL: International express shipping
                       </li>
                     </ul>
@@ -207,7 +207,7 @@ export default function ShippingInfo() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <Package className="w-5 h-5 mr-2 text-orange-500" />
+                    <Package className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Available Shipping Options
                   </CardTitle>
                 </CardHeader>
@@ -218,14 +218,14 @@ export default function ShippingInfo() {
                       return (
                         <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:shadow-md transition-shadow">
                           <div className="flex items-start space-x-3">
-                            <div className="p-2 bg-orange-50 dark:bg-orange-900/20 rounded-lg">
-                              <Icon className="w-5 h-5 text-orange-600 dark:text-orange-400" />
+                            <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                              <Icon className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                             </div>
                             <div className="flex-1">
                               <h4 className="font-semibold mb-1">{option.title}</h4>
                               <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">{option.description}</p>
-                              <div className="text-sm font-medium text-orange-600 dark:text-orange-400 mb-3">{option.info}</div>
-                              <Button size="sm" className="bg-orange-600 hover:bg-orange-700 text-white">
+                              <div className="text-sm font-medium mb-3" style={{ color: 'var(--primary-color)' }}>{option.info}</div>
+                              <Button size="sm" className="text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
                                 {option.action}
                               </Button>
                             </div>
@@ -241,7 +241,7 @@ export default function ShippingInfo() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <Mail className="w-5 h-5 mr-2 text-orange-500" />
+                    <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Shipping Support Contact
                   </CardTitle>
                 </CardHeader>
@@ -250,22 +250,22 @@ export default function ShippingInfo() {
                     <div>
                       <h4 className="font-semibold mb-2">Shipping Support</h4>
                       <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        <Mail className="w-4 h-4 inline mr-2" />
+                        <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         shipping@aveenix.com
                       </p>
                       <p className="text-gray-600 dark:text-gray-300">
-                        <Phone className="w-4 h-4 inline mr-2" />
+                        <Phone className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         +1 (555) 567-8901
                       </p>
                     </div>
                     <div>
                       <h4 className="font-semibold mb-2">Order Tracking</h4>
                       <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        <MapPin className="w-4 h-4 inline mr-2" />
+                        <MapPin className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         Track Your Order
                       </p>
                       <p className="text-gray-600 dark:text-gray-300">
-                        <Mail className="w-4 h-4 inline mr-2" />
+                        <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         tracking@aveenix.com
                       </p>
                     </div>
