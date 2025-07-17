@@ -334,7 +334,7 @@ export default function PrivacyPolicy() {
                 </div>
               </div>
 
-              {/* Contact Us Tile */}
+              {/* Contact Us Options */}
               <div className="pb-6">
                 <div className="flex items-center mb-4">
                   <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
@@ -342,58 +342,106 @@ export default function PrivacyPolicy() {
                 </div>
                 <div className="space-y-4">
                   <p className="text-gray-600 dark:text-gray-300">
-                    If you have questions about this Privacy Policy or wish to exercise your rights, please contact us at:
+                    If you have questions about this Privacy Policy or wish to exercise your rights, please contact us:
                   </p>
                   
-                  {/* Contact Us Clickable Tile */}
-                  <div 
-                    className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 cursor-pointer hover:shadow-md transition-all duration-200 hover:border-opacity-50"
-                    style={{ 
-                      borderColor: 'color-mix(in srgb, var(--primary-color) 30%, #d1d5db)',
-                      '--hover-shadow': 'color-mix(in srgb, var(--primary-color) 20%, transparent)'
-                    }}
-                    onClick={() => window.location.href = '/contact'}
-                  >
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div>
-                        <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Privacy Officer</h4>
-                        <p className="text-gray-600 dark:text-gray-300 mb-2">
-                          <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                          privacy@aveenix.com
-                        </p>
-                        <p className="text-gray-600 dark:text-gray-300">
-                          <Phone className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                          +1 (555) 123-4567
-                        </p>
+                  {/* Contact Method Tiles */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {/* Email Support */}
+                    <div 
+                      className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 cursor-pointer hover:shadow-md transition-all duration-200 hover:border-opacity-50 text-center"
+                      style={{ 
+                        borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+                      }}
+                      onClick={() => window.location.href = '/contact'}
+                    >
+                      <div className="flex justify-center mb-4">
+                        <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          <Mail className="w-7 h-7 text-white" />
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">International Privacy</h4>
-                        <p className="text-gray-600 dark:text-gray-300 mb-2">
-                          <Globe className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                          GDPR Compliance Officer
-                        </p>
-                        <p className="text-gray-600 dark:text-gray-300">
-                          <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
-                          gdpr@aveenix.com
-                        </p>
+                      <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Email Support</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Get help via email</p>
+                      <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
+                        support@aveenix.com
+                      </p>
+                      <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
+                        <Clock className="w-3 h-3 mr-1" />
+                        Within 24 hours
                       </div>
                     </div>
-                    
-                    <div className="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
-                      <p className="text-gray-600 dark:text-gray-300 text-sm mb-3">
-                        If you have questions about this Privacy Policy or wish to exercise your rights, please contact us.
+
+                    {/* Phone Support */}
+                    <div 
+                      className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 cursor-pointer hover:shadow-md transition-all duration-200 hover:border-opacity-50 text-center"
+                      style={{ 
+                        borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+                      }}
+                      onClick={() => window.location.href = '/contact'}
+                    >
+                      <div className="flex justify-center mb-4">
+                        <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          <Phone className="w-7 h-7 text-white" />
+                        </div>
+                      </div>
+                      <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Phone Support</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Speak with our team</p>
+                      <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
+                        +1 (555) 123-4567
                       </p>
-                      <div className="flex items-center justify-center">
-                        <Button 
-                          className="w-full sm:w-auto"
-                          style={{ 
-                            backgroundColor: 'var(--primary-color)',
-                            borderColor: 'var(--primary-color)'
-                          }}
-                        >
-                          <Mail className="w-4 h-4 mr-2" />
-                          Contact
-                        </Button>
+                      <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
+                        <Clock className="w-3 h-3 mr-1" />
+                        Mon-Fri 9AM-6PM EST
+                      </div>
+                    </div>
+
+                    {/* Live Chat */}
+                    <div 
+                      className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 cursor-pointer hover:shadow-md transition-all duration-200 hover:border-opacity-50 text-center"
+                      style={{ 
+                        borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+                      }}
+                      onClick={() => window.location.href = '/contact'}
+                    >
+                      <div className="flex justify-center mb-4">
+                        <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          <div className="w-7 h-7 bg-white rounded flex items-center justify-center">
+                            <div className="w-4 h-4 border-2 border-current rounded" style={{ color: 'var(--primary-color)' }}></div>
+                          </div>
+                        </div>
+                      </div>
+                      <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Live Chat</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Chat with support</p>
+                      <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
+                        Available on our platform
+                      </p>
+                      <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
+                        <Clock className="w-3 h-3 mr-1" />
+                        Real-time assistance
+                      </div>
+                    </div>
+
+                    {/* Technical Support */}
+                    <div 
+                      className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 cursor-pointer hover:shadow-md transition-all duration-200 hover:border-opacity-50 text-center"
+                      style={{ 
+                        borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+                      }}
+                      onClick={() => window.location.href = '/contact'}
+                    >
+                      <div className="flex justify-center mb-4">
+                        <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          <Settings className="w-7 h-7 text-white" />
+                        </div>
+                      </div>
+                      <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Technical Support</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">For platform issues</p>
+                      <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
+                        tech@aveenix.com
+                      </p>
+                      <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
+                        <Clock className="w-3 h-3 mr-1" />
+                        Within 12 hours
                       </div>
                     </div>
                   </div>
