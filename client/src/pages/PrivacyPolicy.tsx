@@ -61,14 +61,21 @@ export default function PrivacyPolicy() {
       customSubNavContent={privacyNavigation}
     >
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 dark:from-gray-800 dark:via-gray-800 dark:to-gray-900 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-500/5 to-purple-500/5"></div>
+      <div className="relative bg-gradient-to-br from-gray-50 via-gray-100 to-gray-50 dark:from-gray-800 dark:via-gray-900 dark:to-gray-800 overflow-hidden" style={{
+        background: 'linear-gradient(135deg, rgb(249 250 251) 0%, color-mix(in srgb, var(--primary-color) 5%, rgb(249 250 251)) 50%, rgb(249 250 251) 100%)'
+      }}>
+        <div className="absolute inset-0" style={{
+          background: 'linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--primary-color) 3%, transparent) 50%, transparent 100%)'
+        }}></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="text-center">
             <div className="flex items-center justify-center mb-4">
-              <div className="p-3 bg-blue-500/10 rounded-full backdrop-blur-sm border border-blue-500/20">
-                <Shield className="w-8 h-8 text-blue-500" />
+              <div className="p-3 rounded-full backdrop-blur-sm border" style={{
+                backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)',
+                borderColor: 'color-mix(in srgb, var(--primary-color) 20%, transparent)'
+              }}>
+                <Shield className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
             </div>
             
@@ -82,10 +89,18 @@ export default function PrivacyPolicy() {
         </div>
         
         {/* Decorative Elements */}
-        <div className="absolute top-0 left-0 w-24 h-24 bg-blue-500/5 rounded-full -translate-x-12 -translate-y-12 animate-pulse"></div>
-        <div className="absolute bottom-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-blue-500/10 rounded-full animate-bounce delay-500"></div>
-        <div className="absolute top-1/3 right-1/3 w-8 h-8 bg-purple-500/10 rounded-full animate-ping delay-700"></div>
+        <div className="absolute top-0 left-0 w-24 h-24 rounded-full -translate-x-12 -translate-y-12 animate-pulse" style={{
+          backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)'
+        }}></div>
+        <div className="absolute bottom-0 right-0 w-32 h-32 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000" style={{
+          backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)'
+        }}></div>
+        <div className="absolute top-1/2 left-1/4 w-16 h-16 rounded-full animate-bounce delay-500" style={{
+          backgroundColor: 'color-mix(in srgb, var(--primary-color) 8%, transparent)'
+        }}></div>
+        <div className="absolute top-1/3 right-1/3 w-8 h-8 rounded-full animate-ping delay-700" style={{
+          backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)'
+        }}></div>
       </div>
 
       {/* Main Content */}
