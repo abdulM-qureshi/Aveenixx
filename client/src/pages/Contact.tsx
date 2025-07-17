@@ -149,9 +149,8 @@ export default function Contact() {
   const contactNavigation = (
     <>
       {[
-        { id: 'contact', label: 'Contact Methods', icon: Phone },
+        { id: 'contact', label: 'Contact & Offices', icon: Phone },
         { id: 'form', label: 'Send Message', icon: Send },
-        { id: 'offices', label: 'Our Offices', icon: MapPin },
         { id: 'faq', label: 'FAQ', icon: MessageSquare }
       ].map((tab) => {
         const IconComponent = tab.icon;
@@ -217,7 +216,7 @@ export default function Contact() {
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
-        {/* Contact Methods Tab */}
+        {/* Contact & Offices Tab */}
         {activeTab === 'contact' && (
           <div className="space-y-8">
             {/* Contact Methods Grid */}
@@ -264,6 +263,98 @@ export default function Contact() {
                   );
                 })}
               </div>
+            </div>
+
+            {/* Our Global Office Locations */}
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-8">
+                Our Global Office Locations
+              </h2>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {offices.map((office, index) => (
+                  <Card 
+                    key={index} 
+                    className="group hover:shadow-xl transition-all duration-300 cursor-pointer border-2"
+                    style={{ 
+                      borderColor: hoveredOffice === office.city 
+                        ? 'var(--primary-color)' 
+                        : 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)',
+                      transform: hoveredOffice === office.city ? 'scale(1.05)' : 'scale(1)'
+                    }}
+                    onMouseEnter={() => setHoveredOffice(office.city)}
+                    onMouseLeave={() => setHoveredOffice(null)}
+                  >
+                    <CardHeader className="rounded-t-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
+                      <CardTitle className="flex items-center text-xl">
+                        <MapPin className="w-6 h-6 mr-3" style={{ color: 'var(--primary-color)' }} />
+                        {office.city}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-5 space-y-4">
+                      <div className="flex items-start">
+                        <MapPin className="w-5 h-5 mr-3 mt-0.5 text-gray-400 flex-shrink-0" />
+                        <div>
+                          <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Address</p>
+                          <p className="text-sm text-gray-600 dark:text-gray-400 whitespace-pre-line">{office.address}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center">
+                        <Phone className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
+                        <div>
+                          <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Phone</p>
+                          <p className="text-sm" style={{ color: 'var(--primary-color)' }}>{office.phone}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center">
+                        <Mail className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
+                        <div>
+                          <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Email</p>
+                          <p className="text-sm" style={{ color: 'var(--primary-color)' }}>{office.email}</p>
+                        </div>
+                      </div>
+                      <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+                        <Button className="w-full" variant="outline">
+                          <MapPin className="w-4 h-4 mr-2" />
+                          View on Map
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              {/* Business Hours */}
+              <Card className="max-w-2xl mx-auto">
+                <CardHeader className="rounded-t-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
+                  <CardTitle className="flex items-center text-2xl">
+                    <Clock className="w-6 h-6 mr-3" style={{ color: 'var(--primary-color)' }} />
+                    Business Hours
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-5">
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
+                      <span className="text-gray-600 dark:text-gray-400 font-medium">Monday - Friday</span>
+                      <span className="font-semibold text-gray-900 dark:text-white">{businessHours.weekdays}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
+                      <span className="text-gray-600 dark:text-gray-400 font-medium">Saturday</span>
+                      <span className="font-semibold text-gray-900 dark:text-white">{businessHours.saturday}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
+                      <span className="text-gray-600 dark:text-gray-400 font-medium">Sunday</span>
+                      <span className="font-semibold text-gray-900 dark:text-white">{businessHours.sunday}</span>
+                    </div>
+                    <div className="rounded-lg p-4 mt-4" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
+                      <div className="flex items-center" style={{ color: 'var(--primary-color)' }}>
+                        <Globe className="w-5 h-5 mr-3" />
+                        <span className="font-medium">{businessHours.onlineSupport}</span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
 
             {/* Stats Section */}
@@ -436,99 +527,7 @@ export default function Contact() {
           </div>
         )}
 
-        {/* Offices Tab */}
-        {activeTab === 'offices' && (
-          <div className="space-y-6">
-            <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-8">
-              Our Global Office Locations
-            </h2>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {offices.map((office, index) => (
-                <Card 
-                  key={index} 
-                  className="group hover:shadow-xl transition-all duration-300 cursor-pointer border-2"
-                  style={{ 
-                    borderColor: hoveredOffice === office.city 
-                      ? 'var(--primary-color)' 
-                      : 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)',
-                    transform: hoveredOffice === office.city ? 'scale(1.05)' : 'scale(1)'
-                  }}
-                  onMouseEnter={() => setHoveredOffice(office.city)}
-                  onMouseLeave={() => setHoveredOffice(null)}
-                >
-                  <CardHeader className="rounded-t-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
-                    <CardTitle className="flex items-center text-xl">
-                      <MapPin className="w-6 h-6 mr-3" style={{ color: 'var(--primary-color)' }} />
-                      {office.city}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-5 space-y-4">
-                    <div className="flex items-start">
-                      <MapPin className="w-5 h-5 mr-3 mt-0.5 text-gray-400 flex-shrink-0" />
-                      <div>
-                        <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Address</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 whitespace-pre-line">{office.address}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center">
-                      <Phone className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
-                      <div>
-                        <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Phone</p>
-                        <p className="text-sm" style={{ color: 'var(--primary-color)' }}>{office.phone}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center">
-                      <Mail className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
-                      <div>
-                        <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Email</p>
-                        <p className="text-sm" style={{ color: 'var(--primary-color)' }}>{office.email}</p>
-                      </div>
-                    </div>
-                    <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-                      <Button className="w-full" variant="outline">
-                        <MapPin className="w-4 h-4 mr-2" />
-                        View on Map
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
 
-            {/* Business Hours */}
-            <Card className="max-w-2xl mx-auto">
-              <CardHeader className="rounded-t-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
-                <CardTitle className="flex items-center text-2xl">
-                  <Clock className="w-6 h-6 mr-3" style={{ color: 'var(--primary-color)' }} />
-                  Business Hours
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-5">
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
-                    <span className="text-gray-600 dark:text-gray-400 font-medium">Monday - Friday</span>
-                    <span className="font-semibold text-gray-900 dark:text-white">{businessHours.weekdays}</span>
-                  </div>
-                  <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
-                    <span className="text-gray-600 dark:text-gray-400 font-medium">Saturday</span>
-                    <span className="font-semibold text-gray-900 dark:text-white">{businessHours.saturday}</span>
-                  </div>
-                  <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-700">
-                    <span className="text-gray-600 dark:text-gray-400 font-medium">Sunday</span>
-                    <span className="font-semibold text-gray-900 dark:text-white">{businessHours.sunday}</span>
-                  </div>
-                  <div className="rounded-lg p-4 mt-4" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
-                    <div className="flex items-center" style={{ color: 'var(--primary-color)' }}>
-                      <Globe className="w-5 h-5 mr-3" />
-                      <span className="font-medium">{businessHours.onlineSupport}</span>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        )}
 
         {/* FAQ Tab */}
         {activeTab === 'faq' && (
