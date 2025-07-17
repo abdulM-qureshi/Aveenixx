@@ -478,19 +478,19 @@ function CheckoutContent() {
           {/* Step 3: Payment */}
           {currentStep === 3 && (
             <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <CreditCard className="w-5 h-5 mr-2" />
+              <CardHeader className="pb-3 sm:pb-6">
+                <CardTitle className="flex items-center text-base sm:text-lg">
+                  <CreditCard className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                   Payment Information
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-4 sm:space-y-6 pt-0">
                 {/* Payment Methods */}
-                <div className="space-y-3">
-                  <h3 className="text-lg font-semibold">Payment Method</h3>
+                <div className="space-y-3 sm:space-y-4">
+                  <h3 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">Payment Method</h3>
                   {paymentMethods.map(method => (
-                    <div key={method.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
-                      <div className="flex items-center gap-3">
+                    <div key={method.id} className="flex items-center justify-between p-3 sm:p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer">
+                      <div className="flex items-center gap-2 sm:gap-3 flex-1">
                         <input
                           type="radio"
                           id={method.id}
@@ -501,15 +501,15 @@ function CheckoutContent() {
                           className="w-4 h-4 text-yellow-600"
                         />
                         <label htmlFor={method.id} className="flex-1 cursor-pointer">
-                          <div className="font-medium flex items-center">
+                          <div className="font-medium flex items-center text-sm sm:text-base text-gray-900 dark:text-white">
                             {typeof method.icon === 'string' ? (
-                              <span className="text-lg mr-2">{method.icon}</span>
+                              <span className="text-base sm:text-lg mr-2">{method.icon}</span>
                             ) : (
-                              <method.icon className="w-5 h-5 mr-2" />
+                              <method.icon className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                             )}
                             {method.name}
                           </div>
-                          <div className="text-sm text-gray-600 dark:text-gray-400">{method.description}</div>
+                          <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">{method.description}</div>
                         </label>
                       </div>
                     </div>
@@ -518,55 +518,59 @@ function CheckoutContent() {
 
                 {/* Credit Card Form */}
                 {selectedPayment === 'card' && (
-                  <div className="space-y-4">
+                  <div className="space-y-4 sm:space-y-6">
                     <div>
-                      <label className="block text-sm font-medium mb-2">Card Number</label>
+                      <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Card Number</label>
                       <Input
                         placeholder="1234 5678 9012 3456"
                         value={paymentForm.cardNumber}
                         onChange={(e) => setPaymentForm({...paymentForm, cardNumber: e.target.value})}
+                        className="h-11 sm:h-12"
                       />
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                       <div>
-                        <label className="block text-sm font-medium mb-2">Expiry Date</label>
+                        <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Expiry Date</label>
                         <Input
                           placeholder="MM/YY"
                           value={paymentForm.expiryDate}
                           onChange={(e) => setPaymentForm({...paymentForm, expiryDate: e.target.value})}
+                          className="h-11 sm:h-12"
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium mb-2">CVV</label>
+                        <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">CVV</label>
                         <Input
                           placeholder="123"
                           value={paymentForm.cvv}
                           onChange={(e) => setPaymentForm({...paymentForm, cvv: e.target.value})}
+                          className="h-11 sm:h-12"
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium mb-2">Name on Card</label>
+                      <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Name on Card</label>
                       <Input
                         placeholder="Full name as shown on card"
                         value={paymentForm.nameOnCard}
                         onChange={(e) => setPaymentForm({...paymentForm, nameOnCard: e.target.value})}
+                        className="h-11 sm:h-12"
                       />
                     </div>
                   </div>
                 )}
 
-                <div className="flex gap-4">
+                <div className="flex gap-3 sm:gap-4 pt-2">
                   <Button
                     variant="outline"
                     onClick={() => setCurrentStep(2)}
-                    className="flex-1"
+                    className="flex-1 h-11 sm:h-12 text-sm sm:text-base border-gray-300 hover:bg-gray-50 dark:border-gray-600 dark:hover:bg-gray-800"
                   >
                     Back
                   </Button>
                   <Button
                     onClick={() => handleStepComplete(3)}
-                    className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-black"
+                    className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-black font-medium h-11 sm:h-12 text-sm sm:text-base"
                   >
                     Review Order
                   </Button>
