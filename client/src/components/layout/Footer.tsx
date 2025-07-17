@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import { ChevronDown, ChevronUp, ChevronRight, FileText, Shield, Lock, Store, Map, ScrollText, CheckCircle, Loader2, Users, MapPin, Package } from 'lucide-react';
+import { ChevronDown, ChevronUp, ChevronRight, FileText, Shield, Lock, Store, Map, ScrollText, CheckCircle, Loader2, Users, MapPin, Package, User, UserCircle, Bell, Headphones, ShoppingBag, LogOut, Globe, Languages, DollarSign, Settings } from 'lucide-react';
 import { useTheme } from '@/components/providers/ThemeProvider';
 import { legalPolicies } from '@/lib/policies';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 
 export default function Footer() {
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
@@ -10,6 +10,43 @@ export default function Footer() {
   const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [emailError, setEmailError] = useState('');
   const { colorTheme } = useTheme();
+  const [location, setLocation] = useLocation();
+  
+  // Mock authentication state
+  const isLoggedIn = false;
+  const user = null;
+  
+  // Mock language/country data
+  const countries = [
+    { code: 'US', name: 'United States', flag: '🇺🇸' },
+    { code: 'CA', name: 'Canada', flag: '🇨🇦' },
+    { code: 'GB', name: 'United Kingdom', flag: '🇬🇧' },
+    { code: 'AU', name: 'Australia', flag: '🇦🇺' },
+    { code: 'DE', name: 'Germany', flag: '🇩🇪' },
+    { code: 'FR', name: 'France', flag: '🇫🇷' },
+    { code: 'JP', name: 'Japan', flag: '🇯🇵' },
+    { code: 'IN', name: 'India', flag: '🇮🇳' },
+  ];
+  
+  const languages = [
+    { code: 'en', name: 'English', flag: '🇺🇸' },
+    { code: 'es', name: 'Spanish', flag: '🇪🇸' },
+    { code: 'fr', name: 'French', flag: '🇫🇷' },
+    { code: 'de', name: 'German', flag: '🇩🇪' },
+    { code: 'ja', name: 'Japanese', flag: '🇯🇵' },
+    { code: 'zh', name: 'Chinese', flag: '🇨🇳' },
+  ];
+  
+  const [selectedCountry, setSelectedCountry] = useState(countries[0]);
+  const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
+  
+  const logout = () => {
+    console.log('Logout action');
+  };
+  
+  const closeMenu = () => {
+    setOpenSections({});
+  };
 
   // Force CSS variable refresh when theme changes
   useEffect(() => {
@@ -289,6 +326,283 @@ export default function Footer() {
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Live Chat</a></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Email Support</a></li>
                   </ul>
+                </div>
+              )}
+            </div>
+
+            {/* Account Accordion */}
+            <div>
+              <button
+                onClick={() => toggleSection('account')}
+                className={`w-full flex items-center justify-between px-2.5 py-1.5 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
+                  openSections.account ? '' : 'bg-gray-800 dark:bg-gray-800'
+                }`}
+                style={openSections.account ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
+              >
+                <span>Account</span>
+                {openSections.account ? <ChevronDown size={16} className="text-white" /> : <ChevronRight size={16} className="text-white" />}
+              </button>
+              {openSections.account && (
+                <div className="bg-gray-50 dark:bg-gray-700 p-4">
+                  <div className="space-y-3">
+                    {isLoggedIn ? (
+                      <>
+                        <div className="flex items-center text-gray-600 dark:text-gray-300 py-1.5 px-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-sm">
+                          {user?.avatar ? (
+                            <img 
+                              src={user.avatar} 
+                              alt={user.name}
+                              className="w-4 h-4 mr-2 rounded-full"
+                            />
+                          ) : (
+                            <UserCircle className="w-4 h-4 mr-2 theme-color" />
+                          )}
+                          <span className="flex-1 font-medium">Welcome, {user?.name}!</span>
+                        </div>
+                        <button 
+                          onClick={() => { setLocation('/account'); closeMenu(); }}
+                          className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
+                        >
+                          <User className="w-4 h-4 mr-2 theme-color" />
+                          <span className="flex-1">My Account</span>
+                        </button>
+                        <button 
+                          onClick={logout}
+                          className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
+                        >
+                          <LogOut className="w-4 h-4 mr-2 theme-color" />
+                          <span className="flex-1">Logout</span>
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button 
+                          onClick={() => { setLocation('/login'); closeMenu(); }}
+                          className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
+                        >
+                          <User className="w-4 h-4 mr-2 theme-color" />
+                          <span className="flex-1">Login</span>
+                        </button>
+                        <button 
+                          onClick={() => { setLocation('/account'); closeMenu(); }}
+                          className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
+                        >
+                          <UserCircle className="w-4 h-4 mr-2 theme-color" />
+                          <span className="flex-1">My Account</span>
+                        </button>
+                      </>
+                    )}
+                    <button 
+                      onClick={() => { setLocation('/notifications'); closeMenu(); }}
+                      className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
+                    >
+                      <Bell className="w-4 h-4 mr-2 theme-color" />
+                      <span className="flex-1">Notifications</span>
+                    </button>
+                    <button 
+                      onClick={() => {}}
+                      className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
+                    >
+                      <Store className="w-4 h-4 mr-2 theme-color" />
+                      <span className="flex-1">Sellers</span>
+                    </button>
+                    <button 
+                      onClick={() => {}}
+                      className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
+                    >
+                      <Package className="w-4 h-4 mr-2 theme-color" />
+                      <span className="flex-1">Track Order</span>
+                    </button>
+                    <button 
+                      onClick={() => {}}
+                      className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
+                    >
+                      <ShoppingBag className="w-4 h-4 mr-2 theme-color" />
+                      <span className="flex-1">Shop</span>
+                    </button>
+                    <button 
+                      onClick={() => {}}
+                      className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
+                    >
+                      <Headphones className="w-4 h-4 mr-2 theme-color" />
+                      <span className="flex-1">Customer Support</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Legal Accordion */}
+            <div>
+              <button
+                onClick={() => toggleSection('legal')}
+                className={`w-full flex items-center justify-between px-2.5 py-1.5 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
+                  openSections.legal ? '' : 'bg-gray-800 dark:bg-gray-800'
+                }`}
+                style={openSections.legal ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
+              >
+                <span>Legal</span>
+                {openSections.legal ? <ChevronDown size={16} className="text-white" /> : <ChevronRight size={16} className="text-white" />}
+              </button>
+              {openSections.legal && (
+                <div className="bg-gray-50 dark:bg-gray-700 p-4">
+                  <ul className="space-y-3">
+                    {legalPolicies.map((policy) => {
+                      const IconComponent = policy.icon;
+                      return (
+                        <li key={policy.id}>
+                          <Link 
+                            href={policy.href} 
+                            className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"
+                            onClick={closeMenu}
+                          >
+                            <IconComponent className="w-4 h-4 mr-2 theme-color" />
+                            <span className="flex-1">{policy.name}</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            {/* Settings Accordion */}
+            <div>
+              <button
+                onClick={() => toggleSection('settings')}
+                className={`w-full flex items-center justify-between px-2.5 py-1.5 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
+                  openSections.settings ? '' : 'bg-gray-800 dark:bg-gray-800'
+                }`}
+                style={openSections.settings ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
+              >
+                <span>Settings</span>
+                {openSections.settings ? <ChevronDown size={16} className="text-white" /> : <ChevronRight size={16} className="text-white" />}
+              </button>
+              {openSections.settings && (
+                <div className="bg-gray-50 dark:bg-gray-700 p-4">
+                  <div className="space-y-3">
+                    {/* Country Selector */}
+                    <div className="py-1.5 px-2 rounded-lg transition-all duration-200">
+                      <button 
+                        onClick={() => toggleSection('countrySelector')}
+                        className="flex items-center justify-between w-full"
+                      >
+                        <div className="flex items-center">
+                          <Globe className="w-4 h-4 mr-2 theme-color" />
+                          <span className="text-gray-600 dark:text-gray-300 text-sm">Country</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <span className="text-sm">{selectedCountry.flag}</span>
+                          <span className="text-sm text-gray-500">{selectedCountry.code}</span>
+                          <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${openSections.countrySelector ? 'rotate-180' : ''}`} />
+                        </div>
+                      </button>
+                      
+                      {openSections.countrySelector && (
+                        <div className="mt-2.5 pt-2.5 border-t border-gray-200 dark:border-gray-600 max-h-40 overflow-y-auto">
+                          <div className="space-y-1">
+                            {countries.map((country) => (
+                              <button
+                                key={country.code}
+                                onClick={() => {
+                                  setSelectedCountry(country);
+                                  toggleSection('countrySelector');
+                                }}
+                                className={`w-full flex items-center justify-between p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
+                                  selectedCountry.code === country.code ? 'bg-gray-100 dark:bg-gray-700' : ''
+                                }`}
+                              >
+                                <div className="flex items-center space-x-2.5">
+                                  <span className="text-lg">{country.flag}</span>
+                                  <span className="text-sm text-gray-700 dark:text-gray-300">{country.name}</span>
+                                </div>
+                                <span className="text-xs text-gray-500">{country.code}</span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                    
+                    {/* Language Selector */}
+                    <div className="py-1.5 px-2 rounded-lg transition-all duration-200">
+                      <button 
+                        onClick={() => toggleSection('languageSelector')}
+                        className="flex items-center justify-between w-full"
+                      >
+                        <div className="flex items-center">
+                          <Languages className="w-4 h-4 mr-2 theme-color" />
+                          <span className="text-gray-600 dark:text-gray-300 text-sm">Language</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <span className="text-sm">{selectedLanguage.flag}</span>
+                          <span className="text-sm text-gray-500">{selectedLanguage.name}</span>
+                          <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${openSections.languageSelector ? 'rotate-180' : ''}`} />
+                        </div>
+                      </button>
+                      
+                      {openSections.languageSelector && (
+                        <div className="mt-2.5 pt-2.5 border-t border-gray-200 dark:border-gray-600 max-h-40 overflow-y-auto">
+                          <div className="space-y-1">
+                            {languages.map((language) => (
+                              <button
+                                key={language.code}
+                                onClick={() => {
+                                  setSelectedLanguage(language);
+                                  toggleSection('languageSelector');
+                                }}
+                                className={`w-full flex items-center justify-between p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
+                                  selectedLanguage.code === language.code ? 'bg-gray-100 dark:bg-gray-700' : ''
+                                }`}
+                              >
+                                <div className="flex items-center space-x-2.5">
+                                  <span className="text-lg">{language.flag}</span>
+                                  <span className="text-sm text-gray-700 dark:text-gray-300">{language.name}</span>
+                                </div>
+                                <span className="text-xs text-gray-500">{language.code}</span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                    
+                    {/* Currency Selector */}
+                    <div className="py-1.5 px-2 rounded-lg transition-all duration-200">
+                      <button 
+                        onClick={() => toggleSection('currencySelector')}
+                        className="flex items-center justify-between w-full"
+                      >
+                        <div className="flex items-center">
+                          <DollarSign className="w-4 h-4 mr-2 theme-color" />
+                          <span className="text-gray-600 dark:text-gray-300 text-sm">Currency</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <span className="text-sm text-gray-500">USD</span>
+                          <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${openSections.currencySelector ? 'rotate-180' : ''}`} />
+                        </div>
+                      </button>
+                      
+                      {openSections.currencySelector && (
+                        <div className="mt-2.5 pt-2.5 border-t border-gray-200 dark:border-gray-600">
+                          <div className="space-y-1">
+                            {['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY'].map((currency) => (
+                              <button
+                                key={currency}
+                                onClick={() => {
+                                  toggleSection('currencySelector');
+                                }}
+                                className="w-full flex items-center p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                              >
+                                <span className="text-sm text-gray-700 dark:text-gray-300">{currency}</span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
