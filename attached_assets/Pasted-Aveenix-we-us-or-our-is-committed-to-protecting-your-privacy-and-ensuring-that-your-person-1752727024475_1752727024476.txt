@@ -1,0 +1,54 @@
+Aveenix ("we," "us," or "our") is committed to protecting your privacy and ensuring that your personal information is secure. This Privacy Policy outlines how we collect, use, store, and share your personal data when you use our website and services. By using our website, mobile application, and software-as-a-service products (collectively referred to as the "Services"), you consent to the practices described in this Privacy Policy.
+
+Information We Collect
+We collect various types of personal information to provide our services and enhance your experience. This may include:
+Personal Information: Your name, email address, shipping address, phone number, and payment details.
+Account Information: Login credentials, purchase history, and saved preferences.
+Transaction Information: Details of products purchased through our platform, including Affiliate Products, Dropshipping Products, and Multivendor Products.
+Device & Usage Data: Your IP address, browser type, device information, and browsing patterns on our website.
+Marketing Preferences: Information on subscriptions, newsletter preferences, and interaction with our marketing communications.
+
+How We Use Your Information
+We use your personal data for the following purposes:
+Order Processing and Fulfillment: To process and ship your orders for Affiliate Products, Dropshipping Products, and Multivendor Products.
+Customer Support: To respond to inquiries, resolve issues, and provide assistance.
+Personalization: To deliver personalized product recommendations and offers based on your browsing and purchasing history.
+Communication: To send updates about your orders, promotional offers, and other service-related messages.
+Compliance: To ensure security, prevent fraud, and comply with legal requirements.
+
+Sharing Your Information
+We do not sell your personal data. However, we may share your information with:
+Affiliate Partners: When you purchase an Affiliate Product, your data may be shared with the affiliate partner to complete the transaction and track sales.
+Dropshipping Suppliers: If you purchase a Dropshipping Product, your data will be shared with the supplier to fulfill and ship your order.
+Multivendor Sellers: When purchasing Multivendor Products, your details will be shared with the respective vendors for order fulfillment.
+Service Providers: Payment processors, shipping companies, and IT providers who help facilitate transactions and services.
+Legal Requirements: To comply with legal processes, prevent fraud, and protect our rights.
+
+Advertising, Cookies, and Tracking Technologies
+We use cookies and similar tracking technologies to enhance your experience on our website, including:
+Cookies: These are small data files that help us understand how you use our website and provide personalized content. Cookies may be set by us or by third-party vendors.
+Advertising: We may use your browsing and purchase data to deliver personalized ads and offers. You can manage your cookie preferences and opt out of targeted ads through your browser settings or your account preferences.
+If you prefer not to have cookies collected, you can adjust your browser settings to block or delete them.
+
+Data Security
+We use industry-standard security measures, including encryption protocols and secure payment gateways, to protect your personal data. However, no method of data transmission over the internet is 100% secure, and we cannot guarantee the absolute security of your information.
+
+Your Privacy Rights
+Depending on your location, you may have the following rights:
+Access and Rectification: You can access and update your personal data.
+Deletion: You may request that we delete your personal data under certain conditions.
+Opt-Out of Marketing: You can unsubscribe from promotional emails and communications.
+Data Portability: You may request a copy of your personal data in a structured, commonly used format.
+To exercise any of these rights, please contact us at [Email Address].
+
+Regional Privacy Rights
+If you're located in regions such as the European Union (EU) or California (USA), you may have additional rights under laws like the General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA). For more information, please refer to our dedicated GDPR and CCPA sections.
+
+Children’s Privacy
+Our services are not intended for children under the age of 18. We do not knowingly collect or solicit personal information from children. If we learn that we have collected personal data from a child under 18, we will take steps to delete that information promptly.
+
+Changes to This Policy
+We may update this Privacy Policy from time to time. Any changes will be posted on this page, and the revised date will be noted at the top of the policy. We encourage you to review this policy periodically for any updates.
+
+Contact Us
+If you have questions about this Privacy Policy or wish to exercise your rights, please contact us at: [Link to Contact Page]
