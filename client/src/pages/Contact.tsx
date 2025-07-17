@@ -202,10 +202,11 @@ export default function Contact() {
 
   const handleLiveChatClick = () => {
     if (supportAvailable) {
-      alert('Live chat would open here - connecting you with support...');
+      // Navigate to Jarvis for live chat support
+      window.open('/jarvis', '_blank');
     } else {
       alert('Support is currently offline. Please leave a message and we\'ll get back to you.');
-      setActiveTab('message');
+      setActiveTab('form');
     }
   };
 
