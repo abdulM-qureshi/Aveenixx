@@ -184,7 +184,7 @@ export default function ReturnsPolicy() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <Package className="w-5 h-5 mr-2 text-green-500" />
+                    <Package className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     How to Return Items
                   </CardTitle>
                 </CardHeader>
@@ -195,14 +195,14 @@ export default function ReturnsPolicy() {
                       return (
                         <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:shadow-md transition-shadow">
                           <div className="flex items-start space-x-3">
-                            <div className="p-2 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                              <Icon className="w-5 h-5 text-green-600 dark:text-green-400" />
+                            <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                              <Icon className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                             </div>
                             <div className="flex-1">
                               <h4 className="font-semibold mb-1">{method.title}</h4>
                               <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">{method.description}</p>
-                              <div className="text-sm font-medium text-green-600 dark:text-green-400 mb-3">{method.info}</div>
-                              <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white">
+                              <div className="text-sm font-medium mb-3" style={{ color: 'var(--primary-color)' }}>{method.info}</div>
+                              <Button size="sm" className="text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
                                 {method.action}
                                 <ArrowRight className="w-4 h-4 ml-1" />
                               </Button>
@@ -219,7 +219,7 @@ export default function ReturnsPolicy() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <Mail className="w-5 h-5 mr-2 text-green-500" />
+                    <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                     Returns Contact Information
                   </CardTitle>
                 </CardHeader>
@@ -228,22 +228,22 @@ export default function ReturnsPolicy() {
                     <div>
                       <h4 className="font-semibold mb-2">Returns Department</h4>
                       <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        <Mail className="w-4 h-4 inline mr-2" />
+                        <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         returns@aveenix.com
                       </p>
                       <p className="text-gray-600 dark:text-gray-300">
-                        <Phone className="w-4 h-4 inline mr-2" />
+                        <Phone className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         +1 (555) 123-4567
                       </p>
                     </div>
                     <div>
                       <h4 className="font-semibold mb-2">International Returns</h4>
                       <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        <Globe className="w-4 h-4 inline mr-2" />
+                        <Globe className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         Global Return Support
                       </p>
                       <p className="text-gray-600 dark:text-gray-300">
-                        <Mail className="w-4 h-4 inline mr-2" />
+                        <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         international.returns@aveenix.com
                       </p>
                     </div>
