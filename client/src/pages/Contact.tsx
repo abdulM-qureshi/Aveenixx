@@ -518,9 +518,9 @@ export default function Contact() {
         {activeTab === 'form' && (
           <div className="max-w-4xl mx-auto">
             <Card className="shadow-2xl border-2 bg-white dark:bg-gray-800">
-              <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 border-b border-gray-200 dark:border-gray-700">
+              <CardHeader className="border-b border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
                 <CardTitle className="flex items-center text-2xl md:text-3xl">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mr-4">
+                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center mr-4" style={{ backgroundColor: 'var(--primary-color)' }}>
                     <Send className="w-6 h-6 text-white" />
                   </div>
                   Send us a Message
@@ -567,7 +567,11 @@ export default function Contact() {
                       name="category"
                       value={formData.category}
                       onChange={handleInputChange}
-                      className="mt-2 block w-full h-12 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      className="mt-2 block w-full h-12 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      style={{ 
+                        '--tw-ring-color': 'var(--primary-color)',
+                        'borderColor': 'var(--primary-color)' 
+                      } as React.CSSProperties}
                     >
                       <option value="general">General Inquiry</option>
                       <option value="support">Technical Support</option>
