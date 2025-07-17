@@ -161,9 +161,9 @@ function CheckoutContent() {
   ];
 
   return (
-    <div className="max-w-full md:max-w-[1500px] mx-auto px-4 py-6">
+    <div className="max-w-full md:max-w-[1500px] mx-auto px-3 sm:px-4 py-4 sm:py-6">
       {/* Breadcrumb */}
-      <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 mb-6">
+      <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 mb-4 sm:mb-6">
         <Link href="/" className="hover:text-yellow-500 flex items-center">
           <Home className="w-4 h-4 mr-1" />
           Home
@@ -175,20 +175,20 @@ function CheckoutContent() {
       </nav>
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Checkout</h1>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 sm:mb-8">
+        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-0">Checkout</h1>
         <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
           <Lock className="w-4 h-4 mr-1" />
           Secure Checkout
         </div>
       </div>
 
-      {/* Progress Steps */}
-      <div className="mb-8">
-        <div className="flex items-center justify-between">
+      {/* Progress Steps - Mobile Optimized */}
+      <div className="mb-6 sm:mb-8">
+        <div className="flex items-center justify-between overflow-x-auto pb-2">
           {steps.map((step, index) => (
-            <div key={step.id} className="flex items-center">
-              <div className={`flex items-center justify-center w-10 h-10 rounded-full border-2 ${
+            <div key={step.id} className="flex items-center min-w-0 flex-shrink-0">
+              <div className={`flex items-center justify-center w-8 sm:w-10 h-8 sm:h-10 rounded-full border-2 ${
                 currentStep === step.id
                   ? "border-yellow-500 bg-yellow-500 text-white"
                   : step.completed
@@ -196,12 +196,12 @@ function CheckoutContent() {
                   : "border-gray-300 bg-white text-gray-400"
               }`}>
                 {step.completed ? (
-                  <Check className="w-5 h-5" />
+                  <Check className="w-4 h-4 sm:w-5 sm:h-5" />
                 ) : (
-                  <step.icon className="w-5 h-5" />
+                  <step.icon className="w-4 h-4 sm:w-5 sm:h-5" />
                 )}
               </div>
-              <span className={`ml-2 text-sm font-medium ${
+              <span className={`ml-1 sm:ml-2 text-xs sm:text-sm font-medium ${
                 currentStep === step.id
                   ? "text-yellow-600"
                   : step.completed
@@ -211,7 +211,7 @@ function CheckoutContent() {
                 {step.title}
               </span>
               {index < steps.length - 1 && (
-                <div className={`w-12 h-0.5 ml-4 ${
+                <div className={`w-6 sm:w-12 h-0.5 ml-2 sm:ml-4 ${
                   step.completed ? "bg-green-500" : "bg-gray-300"
                 }`} />
               )}
@@ -220,25 +220,25 @@ function CheckoutContent() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
         {/* Main Content */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-4 sm:space-y-6">
           {/* Step 1: Account */}
           {currentStep === 1 && (
             <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <User className="w-5 h-5 mr-2" />
+              <CardHeader className="pb-3 sm:pb-6">
+                <CardTitle className="flex items-center text-base sm:text-lg">
+                  <User className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                   Account Information
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-4 sm:space-y-6 pt-0">
                 {/* Guest vs Registered Toggle */}
-                <div className="flex space-x-4">
+                <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
                   <Button
                     variant={isGuest ? "default" : "outline"}
                     onClick={() => setIsGuest(true)}
-                    className="flex-1"
+                    className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-black font-medium"
                   >
                     Checkout as Guest
                   </Button>
@@ -254,33 +254,36 @@ function CheckoutContent() {
                 {isGuest ? (
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-sm font-medium mb-2">Email Address</label>
+                      <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Email Address</label>
                       <Input
                         type="email"
                         placeholder="Enter your email"
                         value={guestForm.email}
                         onChange={(e) => setGuestForm({...guestForm, email: e.target.value})}
+                        className="h-11 sm:h-12"
                       />
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium mb-2">First Name</label>
+                        <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">First Name</label>
                         <Input
                           placeholder="First name"
                           value={guestForm.firstName}
                           onChange={(e) => setGuestForm({...guestForm, firstName: e.target.value})}
+                          className="h-11 sm:h-12"
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium mb-2">Last Name</label>
+                        <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Last Name</label>
                         <Input
                           placeholder="Last name"
                           value={guestForm.lastName}
                           onChange={(e) => setGuestForm({...guestForm, lastName: e.target.value})}
+                          className="h-11 sm:h-12"
                         />
                       </div>
                     </div>
-                    <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                    <div className="bg-blue-50 dark:bg-blue-900/20 p-3 sm:p-4 rounded-lg">
                       <p className="text-sm text-blue-800 dark:text-blue-300">
                         💡 Create an account to save your information and track orders easily.
                       </p>
@@ -289,27 +292,29 @@ function CheckoutContent() {
                 ) : (
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-sm font-medium mb-2">Email Address</label>
+                      <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Email Address</label>
                       <Input
                         type="email"
                         placeholder="Enter your email"
                         value={loginForm.email}
                         onChange={(e) => setLoginForm({...loginForm, email: e.target.value})}
+                        className="h-11 sm:h-12"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium mb-2">Password</label>
+                      <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Password</label>
                       <Input
                         type="password"
                         placeholder="Enter your password"
                         value={loginForm.password}
                         onChange={(e) => setLoginForm({...loginForm, password: e.target.value})}
+                        className="h-11 sm:h-12"
                       />
                     </div>
                     <div className="flex items-center justify-between">
                       <label className="flex items-center">
                         <input type="checkbox" className="mr-2" />
-                        Remember me
+                        <span className="text-sm text-gray-700 dark:text-gray-300">Remember me</span>
                       </label>
                       <Link href="/forgot-password" className="text-sm text-yellow-600 hover:text-yellow-700">
                         Forgot password?
@@ -320,7 +325,7 @@ function CheckoutContent() {
 
                 <Button
                   onClick={() => handleStepComplete(1)}
-                  className="w-full bg-yellow-500 hover:bg-yellow-600 text-black"
+                  className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-medium h-11 sm:h-12"
                 >
                   Continue to Shipping
                 </Button>
@@ -654,27 +659,27 @@ function CheckoutContent() {
         <div className="lg:col-span-1">
           <div className="sticky top-4">
             <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader>
-                <CardTitle>Order Summary</CardTitle>
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base sm:text-lg">Order Summary</CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="pt-0">
                 <div className="space-y-3">
-                  <div className="flex justify-between">
+                  <div className="flex justify-between text-sm sm:text-base">
                     <span>Subtotal ({mockCartItems.length} items):</span>
-                    <span>${subtotal.toFixed(2)}</span>
+                    <span className="font-medium">${subtotal.toFixed(2)}</span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between text-sm sm:text-base">
                     <span>Shipping:</span>
-                    <span>{shippingCost === 0 ? 'FREE' : `$${shippingCost.toFixed(2)}`}</span>
+                    <span className="font-medium">{shippingCost === 0 ? 'FREE' : `$${shippingCost.toFixed(2)}`}</span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between text-sm sm:text-base">
                     <span>Tax:</span>
-                    <span>${tax.toFixed(2)}</span>
+                    <span className="font-medium">${tax.toFixed(2)}</span>
                   </div>
                   <Separator />
-                  <div className="flex justify-between font-bold text-lg">
+                  <div className="flex justify-between font-bold text-base sm:text-lg">
                     <span>Total:</span>
-                    <span>${total.toFixed(2)}</span>
+                    <span className="text-lg sm:text-xl">${total.toFixed(2)}</span>
                   </div>
                 </div>
 
@@ -687,15 +692,15 @@ function CheckoutContent() {
                   </div>
                 )}
 
-                <div className="mt-6 space-y-2">
-                  <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
+                <div className="mt-4 sm:mt-6 space-y-2">
+                  <div className="flex items-center text-xs sm:text-sm text-gray-600 dark:text-gray-400">
                     <Truck className="w-4 h-4 mr-2" />
                     Estimated delivery: 
                     <span className="ml-1 font-medium">
                       {selectedShippingOption?.time}
                     </span>
                   </div>
-                  <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
+                  <div className="flex items-center text-xs sm:text-sm text-gray-600 dark:text-gray-400">
                     <Calendar className="w-4 h-4 mr-2" />
                     Order by 2 PM for same day processing
                   </div>
