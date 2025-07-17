@@ -299,7 +299,7 @@ export default function Footer() {
             
             {/* Company */}
             <div>
-              <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Company</h3>
+              <h3 className="text-base font-bold underline mb-4 text-gray-800 dark:text-white">Company</h3>
               <ul className="space-y-2">
                 <li><Link href="/about" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">About Us</span></Link></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Affiliate Program</span></a></li>
@@ -312,7 +312,7 @@ export default function Footer() {
 
             {/* Services Column 1 */}
             <div>
-              <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Services</h3>
+              <h3 className="text-base font-bold underline mb-4 text-gray-800 dark:text-white">Services</h3>
               <ul className="space-y-2">
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Business</span></a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Digital</span></a></li>
@@ -323,7 +323,7 @@ export default function Footer() {
 
             {/* Services Column 2 */}
             <div>
-              <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Services</h3>
+              <h3 className="text-base font-bold underline mb-4 text-gray-800 dark:text-white">Services</h3>
               <ul className="space-y-2">
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">My Account</span></a></li>
                 <li><Link href="/contact" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Contact</span></Link></li>
@@ -335,7 +335,7 @@ export default function Footer() {
 
             {/* Services Column 3 */}
             <div>
-              <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Services</h3>
+              <h3 className="text-base font-bold underline mb-4 text-gray-800 dark:text-white">Services</h3>
               <ul className="space-y-2">
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">My Account</span></a></li>
                 <li><Link href="/contact" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Contact</span></Link></li>
@@ -347,7 +347,7 @@ export default function Footer() {
 
             {/* Customers */}
             <div>
-              <h3 className="text-base font-bold underline mb-4 text-gray-900 dark:text-white">Customers</h3>
+              <h3 className="text-base font-bold underline mb-4 text-gray-800 dark:text-white">Customers</h3>
               <ul className="space-y-2">
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Buyer Protection</span></a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Cashback Program</span></a></li>
