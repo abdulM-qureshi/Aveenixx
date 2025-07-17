@@ -109,18 +109,6 @@ export const offices: Office[] = [
     address: "123 Business Ave, Suite 500\nNew York, NY 10001",
     phone: "+1 (555) 123-4567",
     email: "ny@aveenix.com"
-  },
-  {
-    city: "San Francisco",
-    address: "456 Tech Street, Floor 12\nSan Francisco, CA 94105",
-    phone: "+1 (555) 987-6543",
-    email: "sf@aveenix.com"
-  },
-  {
-    city: "London",
-    address: "789 Commerce Road\nLondon, UK EC1A 1BB",
-    phone: "+44 20 7123 4567",
-    email: "london@aveenix.com"
   }
 ];
 

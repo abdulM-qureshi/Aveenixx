@@ -265,15 +265,15 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Our Global Office Locations */}
+            {/* Our Office Location & Business Hours */}
             <div className="space-y-6">
               <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-8">
-                Our Global Office Locations
+                Our Office Location & Business Hours
               </h2>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {/* First Two Offices */}
-                {offices.slice(0, 2).map((office, index) => (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                {/* Office Location */}
+                {offices.map((office, index) => (
                   <Card 
                     key={index} 
                     className="group hover:shadow-xl transition-all duration-300 cursor-pointer border-2"
