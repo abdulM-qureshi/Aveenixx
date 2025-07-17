@@ -97,18 +97,18 @@ export default function PrivacyPolicy() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16">
         <div className="space-y-6">
           {/* Last Updated */}
-          <div className="border-b border-gray-200 dark:border-gray-700 pb-4">
+          <div className="border-b pb-4" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
             <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-              <Clock className="w-4 h-4 mr-2" />
+              <Clock className="w-4 h-4 mr-2" style={{ color: 'var(--primary-color)' }} />
               Last updated: {lastUpdated}
             </div>
           </div>
 
           {activeTab === 'privacy' && (
             <div className="space-y-8">
-              <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+              <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
                 <div className="flex items-center mb-4">
-                  <Shield className="w-5 h-5 mr-2 text-blue-500" />
+                  <Shield className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Privacy Policy Overview</h2>
                 </div>
                 <div className="space-y-6">
@@ -123,19 +123,19 @@ export default function PrivacyPolicy() {
                     <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Information We Collect</h3>
                     <ul className="space-y-2 text-gray-600 dark:text-gray-300">
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Personal identification information (name, email, phone number)
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Usage data and analytics information
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Device information and IP addresses
                       </li>
                       <li className="flex items-start">
-                        <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                         Cookies and tracking technologies
                       </li>
                     </ul>
@@ -151,31 +151,31 @@ export default function PrivacyPolicy() {
               </div>
 
               {/* Contact Information */}
-              <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+              <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
                 <div className="flex items-center mb-4">
-                  <Mail className="w-5 h-5 mr-2 text-blue-500" />
+                  <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Privacy Contact Information</h2>
                 </div>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Privacy Officer</h4>
                     <p className="text-gray-600 dark:text-gray-300 mb-2">
-                      <Mail className="w-4 h-4 inline mr-2" />
+                      <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                       privacy@aveenix.com
                     </p>
                     <p className="text-gray-600 dark:text-gray-300">
-                      <Phone className="w-4 h-4 inline mr-2" />
+                      <Phone className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                       +1 (555) 123-4567
                     </p>
                   </div>
                   <div>
                     <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">International Privacy</h4>
                     <p className="text-gray-600 dark:text-gray-300 mb-2">
-                      <Globe className="w-4 h-4 inline mr-2" />
+                      <Globe className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                       GDPR Compliance Officer
                     </p>
                     <p className="text-gray-600 dark:text-gray-300">
-                      <Mail className="w-4 h-4 inline mr-2" />
+                      <Mail className="w-4 h-4 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                       gdpr@aveenix.com
                     </p>
                   </div>
@@ -186,9 +186,9 @@ export default function PrivacyPolicy() {
 
           {activeTab === 'collection' && (
             <div className="space-y-8">
-              <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+              <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
                 <div className="flex items-center mb-4">
-                  <Database className="w-5 h-5 mr-2 text-blue-500" />
+                  <Database className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Data Collection Methods</h2>
                 </div>
                 <div className="space-y-6">
@@ -212,9 +212,9 @@ export default function PrivacyPolicy() {
 
           {activeTab === 'usage' && (
             <div className="space-y-8">
-              <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+              <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
                 <div className="flex items-center mb-4">
-                  <Eye className="w-5 h-5 mr-2 text-blue-500" />
+                  <Eye className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white">How We Use Your Data</h2>
                 </div>
                 <div className="space-y-6">
@@ -238,9 +238,9 @@ export default function PrivacyPolicy() {
 
           {activeTab === 'sharing' && (
             <div className="space-y-8">
-              <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+              <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
                 <div className="flex items-center mb-4">
-                  <Share2 className="w-5 h-5 mr-2 text-blue-500" />
+                  <Share2 className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Data Sharing Practices</h2>
                 </div>
                 <div className="space-y-6">
@@ -264,9 +264,9 @@ export default function PrivacyPolicy() {
 
           {activeTab === 'rights' && (
             <div className="space-y-8">
-              <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+              <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
                 <div className="flex items-center mb-4">
-                  <Settings className="w-5 h-5 mr-2 text-blue-500" />
+                  <Settings className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Your Privacy Rights</h2>
                 </div>
                 <div className="space-y-6">
