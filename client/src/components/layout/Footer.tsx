@@ -656,31 +656,35 @@ export default function Footer() {
                         <div className="mt-2.5 pt-2.5 border-t border-gray-200 dark:border-gray-600">
                           {/* Popular Colors */}
                           <div className="mb-4">
-                            <h4 className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Popular</h4>
-                            <div className="grid grid-cols-3 gap-2">
+                            <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-3 uppercase tracking-wide">Popular</h4>
+                            <div className="grid grid-cols-3 gap-3">
                               {[
-                                { name: 'yellow', color: '#eab308', label: 'Yellow' },
-                                { name: 'blue', color: '#3b82f6', label: 'Blue' },
-                                { name: 'green', color: '#10b981', label: 'Green' },
-                                { name: 'purple', color: '#8b5cf6', label: 'Purple' },
-                                { name: 'red', color: '#ef4444', label: 'Red' },
-                                { name: 'orange', color: '#f97316', label: 'Orange' }
-                              ].map((themeOption) => (
+                                { value: 'yellow', name: 'Yellow', color: 'hsl(43, 96%, 56%)' },
+                                { value: 'blue', name: 'Blue', color: 'hsl(217, 91%, 60%)' },
+                                { value: 'green', name: 'Green', color: 'hsl(160, 84%, 39%)' },
+                                { value: 'purple', name: 'Purple', color: 'hsl(262, 83%, 58%)' },
+                                { value: 'red', name: 'Red', color: 'hsl(0, 84%, 60%)' },
+                                { value: 'orange', name: 'Orange', color: 'hsl(21, 90%, 48%)' }
+                              ].map((option) => (
                                 <button
-                                  key={themeOption.name}
+                                  key={option.value}
                                   onClick={() => {
-                                    setColorTheme(themeOption.name);
+                                    setColorTheme(option.value as any);
                                     toggleSection('colorThemeSelector');
                                   }}
-                                  className={`flex flex-col items-center p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
-                                    colorTheme === themeOption.name ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-offset-2 ring-gray-300' : ''
+                                  className={`group flex flex-col items-center space-y-2 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
+                                    colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
                                   }`}
                                 >
                                   <div 
-                                    className="w-6 h-6 rounded-full border-2 border-gray-300 dark:border-gray-600 mb-1"
-                                    style={{ backgroundColor: themeOption.color }}
-                                  />
-                                  <span className="text-xs text-gray-600 dark:text-gray-400">{themeOption.label}</span>
+                                    className="w-10 h-10 rounded-lg shadow-md group-hover:scale-105 transition-transform duration-200 flex items-center justify-center"
+                                    style={{ backgroundColor: option.color }}
+                                  >
+                                    <Palette className="w-4 h-4 text-white opacity-90" />
+                                  </div>
+                                  <span className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
+                                    {option.name}
+                                  </span>
                                 </button>
                               ))}
                             </div>
@@ -688,37 +692,41 @@ export default function Footer() {
                           
                           {/* Extended Palette */}
                           <div>
-                            <h4 className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Extended Palette</h4>
-                            <div className="grid grid-cols-3 gap-2">
+                            <h4 className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-3 uppercase tracking-wide">Extended Palette</h4>
+                            <div className="grid grid-cols-3 gap-3">
                               {[
-                                { name: 'teal', color: '#14b8a6', label: 'Teal' },
-                                { name: 'indigo', color: '#6366f1', label: 'Indigo' },
-                                { name: 'pink', color: '#ec4899', label: 'Pink' },
-                                { name: 'lime', color: '#84cc16', label: 'Lime' },
-                                { name: 'cyan', color: '#06b6d4', label: 'Cyan' },
-                                { name: 'amber', color: '#f59e0b', label: 'Amber' },
-                                { name: 'emerald', color: '#10b981', label: 'Emerald' },
-                                { name: 'violet', color: '#8b5cf6', label: 'Violet' },
-                                { name: 'rose', color: '#f43f5e', label: 'Rose' },
-                                { name: 'sky', color: '#0ea5e9', label: 'Sky' },
-                                { name: 'fuchsia', color: '#d946ef', label: 'Fuchsia' },
-                                { name: 'slate', color: '#64748b', label: 'Slate' }
-                              ].map((themeOption) => (
+                                { value: 'teal', name: 'Teal', color: 'hsl(173, 58%, 39%)' },
+                                { value: 'indigo', name: 'Indigo', color: 'hsl(231, 48%, 48%)' },
+                                { value: 'pink', name: 'Pink', color: 'hsl(328, 85%, 70%)' },
+                                { value: 'lime', name: 'Lime', color: 'hsl(84, 81%, 44%)' },
+                                { value: 'cyan', name: 'Cyan', color: 'hsl(188, 78%, 41%)' },
+                                { value: 'amber', name: 'Amber', color: 'hsl(43, 96%, 56%)' },
+                                { value: 'emerald', name: 'Emerald', color: 'hsl(160, 84%, 39%)' },
+                                { value: 'violet', name: 'Violet', color: 'hsl(258, 90%, 66%)' },
+                                { value: 'rose', name: 'Rose', color: 'hsl(330, 81%, 60%)' },
+                                { value: 'sky', name: 'Sky', color: 'hsl(200, 98%, 39%)' },
+                                { value: 'fuchsia', name: 'Fuchsia', color: 'hsl(292, 84%, 61%)' },
+                                { value: 'slate', name: 'Slate', color: 'hsl(215, 16%, 47%)' }
+                              ].map((option) => (
                                 <button
-                                  key={themeOption.name}
+                                  key={option.value}
                                   onClick={() => {
-                                    setColorTheme(themeOption.name);
+                                    setColorTheme(option.value as any);
                                     toggleSection('colorThemeSelector');
                                   }}
-                                  className={`flex flex-col items-center p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
-                                    colorTheme === themeOption.name ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-offset-2 ring-gray-300' : ''
+                                  className={`group flex flex-col items-center space-y-2 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 ${
+                                    colorTheme === option.value ? 'bg-gray-100 dark:bg-gray-700 ring-2 ring-blue-500 dark:ring-blue-400' : ''
                                   }`}
                                 >
                                   <div 
-                                    className="w-6 h-6 rounded-full border-2 border-gray-300 dark:border-gray-600 mb-1"
-                                    style={{ backgroundColor: themeOption.color }}
-                                  />
-                                  <span className="text-xs text-gray-600 dark:text-gray-400">{themeOption.label}</span>
+                                    className="w-10 h-10 rounded-lg shadow-md group-hover:scale-105 transition-transform duration-200 flex items-center justify-center"
+                                    style={{ backgroundColor: option.color }}
+                                  >
+                                    <Palette className="w-4 h-4 text-white opacity-90" />
+                                  </div>
+                                  <span className="text-xs font-medium text-gray-700 dark:text-gray-300 text-center">
+                                    {option.name}
+                                  </span>
                                 </button>
                               ))}
                             </div>
