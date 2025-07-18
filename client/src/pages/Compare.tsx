@@ -654,7 +654,7 @@ export default function Compare() {
           /* Empty State */
           <Card>
             <CardContent className="p-12 text-center">
-              <Filter className="w-16 h-16 mx-auto text-gray-400 mb-6" />
+              <Filter className="w-16 h-16 mx-auto mb-6" style={{ color: 'var(--primary-color)' }} />
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
                 No Products Selected
               </h3>
