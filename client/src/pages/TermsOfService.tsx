@@ -79,7 +79,7 @@ export default function TermsOfService() {
               Terms of Service
             </h1>
             <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
-              Comprehensive terms and conditions governing your use of our services, including account requirements, payment terms, and user responsibilities.
+              Comprehensive terms and conditions governing your use of our services, including Buyer Protection and Cashback Program policies.
             </p>
           </div>
         </div>
