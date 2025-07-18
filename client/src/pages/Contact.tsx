@@ -425,7 +425,7 @@ export default function Contact() {
               style={activeTab === 'contact' ? { backgroundColor: 'var(--primary-color)' } : {}}
             >
               <Phone className="w-4 h-4" />
-              <span>Contact & Offices</span>
+              <span>Contact</span>
             </Button>
             
             <Button 
@@ -438,7 +438,7 @@ export default function Contact() {
               style={activeTab === 'form' ? { backgroundColor: 'var(--primary-color)' } : {}}
             >
               <Send className="w-4 h-4" />
-              <span>Send Message</span>
+              <span>Message</span>
             </Button>
             
             <Button 
