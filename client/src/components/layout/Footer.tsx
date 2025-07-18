@@ -390,46 +390,7 @@ export default function Footer() {
               )}
             </div>
 
-            {/* Shopping Accordion */}
-            <div>
-              <button
-                onClick={() => toggleSection('shopping')}
-                className={`w-full flex items-center justify-between px-2.5 py-1.5 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
-                  openSections.shopping ? '' : 'bg-gray-800 dark:bg-gray-800'
-                }`}
-                style={openSections.shopping ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
-              >
-                <span>Shopping</span>
-                {openSections.shopping ? <ChevronDown size={16} className="text-white" /> : <ChevronRight size={16} className="text-white" />}
-              </button>
-              {openSections.shopping && (
-                <div className="bg-gray-50 dark:bg-gray-700 p-4">
-                  <div className="space-y-3">
-                    <button 
-                      onClick={() => { setLocation('/shop'); closeMenu(); }}
-                      className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
-                    >
-                      <ShoppingBag className="w-4 h-4 mr-2 theme-color" />
-                      <span className="flex-1">Shop</span>
-                    </button>
-                    <button 
-                      onClick={() => {}}
-                      className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
-                    >
-                      <Package className="w-4 h-4 mr-2 theme-color" />
-                      <span className="flex-1">Track Order</span>
-                    </button>
-                    <button 
-                      onClick={() => {}}
-                      className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
-                    >
-                      <Store className="w-4 h-4 mr-2 theme-color" />
-                      <span className="flex-1">Sellers</span>
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+
 
             {/* Legal Accordion */}
             <div>
