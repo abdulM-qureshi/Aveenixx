@@ -3,7 +3,7 @@ import { ShoppingCart, Bell, GitCompare, X, Heart } from "lucide-react";
 import { useLocation } from "wouter";
 import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
-import WishlistModal from "../wishlist/WishlistModal";
+
 import MobileBottomNav from "./MobileBottomNav";
 import { useAuth } from "../providers/AuthProvider";
 
@@ -14,8 +14,7 @@ interface MobileOptimizedNavbarProps {
 export default function MobileOptimizedNavbar({ subtitle = "Express" }: MobileOptimizedNavbarProps) {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
-  const [isCompareOpen, setIsCompareOpen] = useState(false);
-  const [isWishlistOpen, setIsWishlistOpen] = useState(false);
+
   const [notificationCount] = useState(3);
   const [compareCount] = useState(2);
   const [cartItemCount] = useState(20);
@@ -30,11 +29,7 @@ export default function MobileOptimizedNavbar({ subtitle = "Express" }: MobileOp
     { id: 3, title: "Back in Stock", message: "MacBook Pro M3 is available again", time: "3 hours ago", type: "stock" }
   ];
   
-  // Mock compare products
-  const compareProducts = [
-    { id: 1, name: "iPhone 15 Pro Max", price: "$1,199", image: "/api/placeholder/60/60" },
-    { id: 2, name: "Samsung Galaxy S24", price: "$899", image: "/api/placeholder/60/60" }
-  ];
+
   
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -45,9 +40,7 @@ export default function MobileOptimizedNavbar({ subtitle = "Express" }: MobileOp
       if (!target.closest('.notification-dropdown') && !target.closest('.notification-trigger')) {
         setIsNotificationOpen(false);
       }
-      if (!target.closest('.compare-dropdown') && !target.closest('.compare-trigger')) {
-        setIsCompareOpen(false);
-      }
+
     };
 
     document.addEventListener('mousedown', handleClickOutside);
@@ -91,11 +84,10 @@ export default function MobileOptimizedNavbar({ subtitle = "Express" }: MobileOp
               )}
             </div>
 
-            {/* Compare Products icon */}
-            <div className="relative">
+            {/* Compare Products icon - Navigate to Compare page */}
+            <div className="relative cursor-pointer" onClick={() => setLocation('/compare')}>
               <GitCompare 
-                className="w-6 h-6 text-gray-600 dark:text-gray-300 cursor-pointer hover:text-primary-color transition-colors compare-trigger" 
-                onClick={() => setIsCompareOpen(!isCompareOpen)}
+                className="w-6 h-6 text-gray-600 dark:text-gray-300 hover:text-primary-color transition-colors" 
               />
               {compareCount > 0 && (
                 <span className="absolute -top-3 -right-2 bg-blue-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
@@ -104,8 +96,8 @@ export default function MobileOptimizedNavbar({ subtitle = "Express" }: MobileOp
               )}
             </div>
 
-            {/* Wishlist Icon with item count */}
-            <div className="relative cursor-pointer" onClick={() => setIsWishlistOpen(true)}>
+            {/* Wishlist Icon - Navigate to Wishlist page */}
+            <div className="relative cursor-pointer" onClick={() => setLocation('/wishlist')}>
               <Heart 
                 className="w-6 h-6 text-gray-600 dark:text-gray-300 hover:text-primary-color transition-colors"
               />
@@ -179,52 +171,10 @@ export default function MobileOptimizedNavbar({ subtitle = "Express" }: MobileOp
         </div>
       )}
 
-      {/* Compare Products Dropdown */}
-      {isCompareOpen && (
-        <div className="fixed top-[76px] right-4 z-[100] w-80 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg shadow-lg compare-dropdown">
-          <div className="p-4 border-b border-gray-200 dark:border-gray-600">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Compare Products</h3>
-              <button
-                onClick={() => setIsCompareOpen(false)}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
-          <div className="p-4 space-y-3">
-            {compareProducts.map((product) => (
-              <div key={product.id} className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                <img src={product.image} alt={product.name} className="w-12 h-12 object-cover rounded" />
-                <div className="flex-1">
-                  <h4 className="text-sm font-medium text-gray-900 dark:text-white truncate">{product.name}</h4>
-                  <p className="text-sm text-primary-color font-semibold" style={{ color: 'var(--primary-color)' }}>{product.price}</p>
-                </div>
-                <button className="text-gray-400 hover:text-red-500 transition-colors">
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            ))}
-          </div>
-          <div className="p-3 border-t border-gray-200 dark:border-gray-600">
-            <button className="w-full py-2 text-white rounded-lg font-medium transition-colors" style={{ backgroundColor: 'var(--primary-color)' }}>
-              Compare Now
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Mobile-optimized Cart Dropdown */}
       <CartDropdown 
         isOpen={isCartOpen} 
         onClose={() => setIsCartOpen(false)} 
-      />
-      
-      {/* Wishlist Modal */}
-      <WishlistModal 
-        isOpen={isWishlistOpen} 
-        onClose={() => setIsWishlistOpen(false)} 
       />
       
       {/* Mobile Bottom Navigation */}
