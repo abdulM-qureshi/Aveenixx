@@ -1136,43 +1136,8 @@ export default function Contact() {
           </div>
         )}
 
-        {/* Mobile Floating Action Buttons - Only visible on mobile */}
-        <div className="fixed bottom-6 right-6 z-50 md:hidden">
-          <div className="flex flex-col space-y-3">
-            {/* FAQ Button */}
-            <Button 
-              className="text-white shadow-lg w-14 h-14 rounded-full flex items-center justify-center"
-              style={{ backgroundColor: 'var(--primary-color)' }}
-              onClick={() => setActiveTab('faq')}
-              title="FAQ"
-            >
-              <HelpCircle className="w-6 h-6" />
-            </Button>
-            
-            {/* Send Message Button */}
-            <Button 
-              className="text-white shadow-lg w-14 h-14 rounded-full flex items-center justify-center"
-              style={{ backgroundColor: 'var(--primary-color)' }}
-              onClick={() => setActiveTab('form')}
-              title="Send Message"
-            >
-              <Send className="w-6 h-6" />
-            </Button>
-            
-            {/* Live Chat Button */}
-            <Button 
-              className="text-white shadow-lg w-14 h-14 rounded-full flex items-center justify-center"
-              style={{ backgroundColor: 'var(--primary-color)' }}
-              onClick={() => setActiveTab('contact')}
-              title="Live Chat"
-            >
-              <MessageSquare className="w-6 h-6" />
-            </Button>
-          </div>
-        </div>
-
-        {/* Desktop Live Chat Widget - Only visible on desktop */}
-        <div className="fixed bottom-6 right-6 z-50 hidden md:block">
+        {/* Live Chat Widget */}
+        <div className="fixed bottom-6 right-6 z-50">
           <Button 
             className="text-white shadow-lg px-6 py-3 rounded-full"
             style={{ backgroundColor: 'var(--primary-color)' }}
