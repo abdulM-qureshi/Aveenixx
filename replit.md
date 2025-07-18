@@ -591,6 +591,13 @@ Preferred communication style: Simple, everyday language.
 - ✅ **Consistent Authentication**: Login modal preserves user context and provides consistent experience across all entry points
 - ✅ **Navigation Logic Improvement**: Separated account management from shopping activities for better user experience
 
+### July 18, 2025 - Known Issues & Future Tasks
+- 🔴 **UNRESOLVED**: Desktop notifications dropdown "View all notifications" button not functioning despite multiple fix attempts
+  - **Location**: client/src/components/layout/HeaderUtility.tsx (lines 221-228)
+  - **Attempted Solutions**: onClick handlers, window.location.href, setLocation, Link components, button vs div elements
+  - **Status**: All navigation methods tested but click events not registering
+  - **Need to investigate**: Potential CSS z-index conflicts, event bubbling issues, or overlapping UI elements
+
 ### July 18, 2025 - Authentication Standardization & Modal-Only Login Implementation
 - ✅ **Login Modal Standardization**: Completed standardization to use LoginModal.tsx exclusively across all components
 - ✅ **Full-Page Login Removal**: Removed Login.tsx page and /login route completely for cleaner authentication flow
