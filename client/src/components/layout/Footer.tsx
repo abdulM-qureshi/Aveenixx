@@ -392,6 +392,13 @@ export default function Footer() {
                           <UserCircle className="w-4 h-4 mr-2 theme-color" />
                           <span className="flex-1">My Account</span>
                         </button>
+                        <button 
+                          onClick={() => { setLocation('/contact'); closeMenu(); }}
+                          className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
+                        >
+                          <Headphones className="w-4 h-4 mr-2 theme-color" />
+                          <span className="flex-1">Contact</span>
+                        </button>
                       </>
                     )}
                     <button 
@@ -422,13 +429,7 @@ export default function Footer() {
                       <ShoppingBag className="w-4 h-4 mr-2 theme-color" />
                       <span className="flex-1">Shop</span>
                     </button>
-                    <button 
-                      onClick={() => { setLocation('/contact'); closeMenu(); }}
-                      className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
-                    >
-                      <Headphones className="w-4 h-4 mr-2 theme-color" />
-                      <span className="flex-1">Contact</span>
-                    </button>
+
                   </div>
                 </div>
               )}
