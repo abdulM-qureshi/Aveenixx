@@ -14,7 +14,8 @@ import {
   Building,
   ShieldCheck,
   Gift,
-  Cookie
+  Cookie,
+  Link
 } from 'lucide-react';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 import { useState } from 'react';
@@ -28,6 +29,7 @@ export default function TermsOfService() {
     <>
       {[
         { id: 'terms', label: 'Terms of Service', icon: Scale },
+        { id: 'affiliate-disclaimer', label: 'Affiliate Disclaimer', icon: Link },
         { id: 'buyer-protection', label: 'Buyer Protection', icon: ShieldCheck },
         { id: 'cashback-program', label: 'Cashback Program', icon: Gift }
       ].map((tab) => {
@@ -72,6 +74,7 @@ export default function TermsOfService() {
                 borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
               }}>
                 {activeTab === 'terms' && <Scale className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />}
+                {activeTab === 'affiliate-disclaimer' && <Link className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />}
                 {activeTab === 'buyer-protection' && <ShieldCheck className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />}
                 {activeTab === 'cashback-program' && <Gift className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />}
               </div>
@@ -79,11 +82,13 @@ export default function TermsOfService() {
             
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
               {activeTab === 'terms' && 'Terms of Service'}
+              {activeTab === 'affiliate-disclaimer' && 'Affiliate Disclaimer'}
               {activeTab === 'buyer-protection' && 'Buyer Protection'}
               {activeTab === 'cashback-program' && 'Cashback Program'}
             </h1>
             <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
               {activeTab === 'terms' && 'Comprehensive terms and conditions governing your use of our services, including Buyer Protection and Cashback Program policies.'}
+              {activeTab === 'affiliate-disclaimer' && 'Transparency is core to our operations. Learn about our affiliate partnerships and how we earn commissions to support our services.'}
               {activeTab === 'buyer-protection' && 'Your satisfaction and security are our top priority. Our comprehensive Buyer Protection Program ensures safe, secure, and hassle-free shopping experience.'}
               {activeTab === 'cashback-program' && 'Earn cashback on every purchase with our rewards program. Join thousands of satisfied customers earning rewards on their purchases.'}
             </p>
@@ -497,6 +502,138 @@ export default function TermsOfService() {
                         <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">For legal inquiries</p>
                         <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
                           Legal assistance
+                        </p>
+                        <div className="flex items-center justify-center text-xs text-gray-500">
+                          <Clock className="w-3 h-3 mr-1" />
+                          Within 48 hours
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Affiliate Disclaimer Tab */}
+          {activeTab === 'affiliate-disclaimer' && (
+            <div className="space-y-6">
+              {/* Affiliate Disclaimer */}
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center mb-4">
+                    <Link className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Affiliate Disclaimer</h2>
+                  </div>
+                  
+                  <p className="text-gray-600 dark:text-gray-300 mb-6">
+                    At Aveenix Express, transparency is a core part of how we operate. Some of the links on our website are affiliate links, which means we may earn a small commission if you click through and make a purchase — at no additional cost to you.
+                  </p>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Our Product Selection</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      We only feature products and services that meet our quality standards and are likely to bring value to our audience. Many of these products are selected based on real user reviews and performance data.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Cashback Benefits</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      When you shop through our affiliate links, you may also qualify for cashback through our Cashback Program, where we share a portion of our earned commissions directly with you. For full details, please see our Cashback Terms of Use.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Supporting Our Mission</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Your support not only helps us maintain and improve Aveenix Express, but also contributes to our wider mission of supporting small businesses, funding local projects, and giving back to children's charities like Starship.
+                    </p>
+                  </section>
+                </div>
+              </div>
+
+              {/* Contact Us */}
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center mb-4">
+                    <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Contact Us</h2>
+                  </div>
+                  
+                  <section>
+                    <p className="text-gray-600 dark:text-gray-300 mb-6">
+                      If you have questions about our affiliate partnerships or need more information, please contact us:
+                    </p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                      {/* Email Support */}
+                      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center">
+                        <div className="flex justify-center mb-4">
+                          <div className="w-14 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                            <Mail className="w-7 h-7 text-white" />
+                          </div>
+                        </div>
+                        <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Email Support</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Quick response time</p>
+                        <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                          Send us an email
+                        </p>
+                        <div className="flex items-center justify-center text-xs text-gray-500">
+                          <Clock className="w-3 h-3 mr-1" />
+                          Within 24 hours
+                        </div>
+                      </div>
+
+                      {/* Phone Support */}
+                      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center">
+                        <div className="flex justify-center mb-4">
+                          <div className="w-14 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                            <Phone className="w-7 h-7 text-white" />
+                          </div>
+                        </div>
+                        <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Phone Support</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Speak with our team</p>
+                        <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                          Call us directly
+                        </p>
+                        <div className="flex items-center justify-center text-xs text-gray-500">
+                          <Clock className="w-3 h-3 mr-1" />
+                          Mon-Fri 9AM-6PM EST
+                        </div>
+                      </div>
+
+                      {/* Live Chat */}
+                      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center">
+                        <div className="flex justify-center mb-4">
+                          <div className="w-14 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                            <div className="w-7 h-7 bg-white rounded flex items-center justify-center">
+                              <div className="w-4 h-4 border-2 border-current rounded" style={{ color: 'var(--primary-color)' }}></div>
+                            </div>
+                          </div>
+                        </div>
+                        <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Live Chat</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Chat with support</p>
+                        <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                          Available on our platform
+                        </p>
+                        <div className="flex items-center justify-center text-xs text-gray-500">
+                          <Clock className="w-3 h-3 mr-1" />
+                          Real-time assistance
+                        </div>
+                      </div>
+
+                      {/* Affiliate Team */}
+                      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center">
+                        <div className="flex justify-center mb-4">
+                          <div className="w-14 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                            <Link className="w-7 h-7 text-white" />
+                          </div>
+                        </div>
+                        <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Affiliate Team</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Partnership inquiries</p>
+                        <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                          Partnership support
                         </p>
                         <div className="flex items-center justify-center text-xs text-gray-500">
                           <Clock className="w-3 h-3 mr-1" />
