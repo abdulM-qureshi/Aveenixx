@@ -38,7 +38,7 @@ const legalDocuments = [
     description: 'Guidelines and requirements for marketplace sellers',
     icon: Users,
     color: 'bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400',
-    route: '/seller-policy',
+    route: '/seller',
     lastUpdated: 'January 1, 2024'
   },
   {
@@ -47,7 +47,7 @@ const legalDocuments = [
     description: 'Our commitment to keeping your data safe and secure',
     icon: Lock,
     color: 'bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400',
-    route: '/security-policy',
+    route: '/security',
     lastUpdated: 'January 1, 2024'
   },
   {
@@ -56,7 +56,7 @@ const legalDocuments = [
     description: 'Shipping policies, rates, and delivery information',
     icon: Truck,
     color: 'bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400',
-    route: '/shipping-info',
+    route: '/shipping',
     lastUpdated: 'January 1, 2024'
   }
 ];

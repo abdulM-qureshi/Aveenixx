@@ -7669,21 +7669,21 @@ export default function EnterpriseDashboard() {
               {/* Right side - More Legal Links */}
               <div className="flex flex-wrap items-center gap-6 text-sm">
                 <button 
-                  onClick={() => setLocation('/security-policy')}
+                  onClick={() => setLocation('/security')}
                   className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <Shield className="w-3 h-3" />
                   Security Policy
                 </button>
                 <button 
-                  onClick={() => setLocation('/seller-policy')}
+                  onClick={() => setLocation('/seller')}
                   className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <User className="w-3 h-3" />
                   Seller Policy
                 </button>
                 <button 
-                  onClick={() => setLocation('/shipping-info')}
+                  onClick={() => setLocation('/shipping')}
                   className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <Package className="w-3 h-3" />

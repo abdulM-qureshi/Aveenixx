@@ -118,9 +118,9 @@ function Router() {
       <Route path="/privacy" component={PrivacyPolicy} />
       <Route path="/legal" component={TermsOfService} />
       <Route path="/returns" component={ReturnsPolicy} />
-      <Route path="/seller-policy" component={SellerPolicy} />
-      <Route path="/security-policy" component={SecurityPolicy} />
-      <Route path="/shipping-info" component={ShippingInfo} />
+      <Route path="/seller" component={SellerPolicy} />
+      <Route path="/security" component={SecurityPolicy} />
+      <Route path="/shipping" component={ShippingInfo} />
       
       {/* Shopping & Discovery Routes */}
       <Route path="/brands" component={Brands} />

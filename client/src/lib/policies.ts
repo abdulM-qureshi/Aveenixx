@@ -34,21 +34,21 @@ export const legalPolicies: PolicyItem[] = [
     id: 'security-policy',
     name: 'Security Policy',
     icon: Lock,
-    href: '/security-policy',
+    href: '/security',
     description: 'Our commitment to keeping your data safe and secure'
   },
   {
     id: 'seller-policy',
     name: 'Seller Policy',
     icon: Store,
-    href: '/seller-policy',
+    href: '/seller',
     description: 'Guidelines and policies for sellers on our platform'
   },
   {
     id: 'shipping-policy',
     name: 'Shipping Policy',
     icon: Truck,
-    href: '/shipping-info',
+    href: '/shipping',
     description: 'Information about shipping options and delivery'
   }
 ];

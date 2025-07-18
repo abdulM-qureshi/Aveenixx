@@ -217,7 +217,7 @@ Preferred communication style: Simple, everyday language.
 - ✓ **Content Density**: Optimized all section spacing from p-6 to p-5 and reduced margins throughout for professional layout
 - ✓ **Footer Navigation Links**: Added About Us link to footer Company section with proper hover effects
 - ✓ **Legal Policy Links**: Updated Privacy Policy to `/privacy`, Terms of Service to `/legal`
-- ✓ **Returns & Shipping Links**: Added Returns Policy link to `/returns` and Shipping Policy link to `/shipping-info`
+- ✓ **Returns & Shipping Links**: Added Returns Policy link to `/returns` and Shipping Policy link to `/shipping`
 - ✓ **Consistent Design Pattern**: Maintained same MainEcommerceLayout structure with matching visual hierarchy
 - ✓ **Professional Enhancement**: Enhanced team cards, statistics display, and timeline with improved spacing and animations
 
@@ -530,6 +530,9 @@ Preferred communication style: Simple, everyday language.
 ### July 18, 2025 - SEO URL Optimization & Route Renaming Implementation
 - ✅ **Privacy Policy URL Optimization**: Renamed `/privacy-policy` to `/privacy` for better SEO and user experience
 - ✅ **Terms of Service URL Optimization**: Renamed `/terms-of-service` to `/legal` for cleaner, more intuitive URLs
+- ✅ **Security Policy URL Optimization**: Renamed `/security-policy` to `/security` for better SEO and user experience
+- ✅ **Seller Policy URL Optimization**: Renamed `/seller-policy` to `/seller` for cleaner marketplace URLs
+- ✅ **Shipping Info URL Optimization**: Renamed `/shipping-info` to `/shipping` for better user experience
 - ✅ **Route Updates**: Updated App.tsx routing to use new shortened URLs
 - ✅ **Policy Links Updates**: Updated policies.ts with new URL references
 - ✅ **Dashboard Navigation**: Updated EnterpriseDashboard.tsx navigation links
