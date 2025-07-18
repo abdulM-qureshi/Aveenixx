@@ -177,46 +177,67 @@ export default function Wishlist() {
 
   return (
     <MainEcommerceLayout subtitle="Wishlist">
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        {/* Hero Section */}
+        <div className="bg-gradient-to-r from-pink-50 to-rose-100 dark:from-pink-900 dark:to-rose-900 border-b border-pink-200 dark:border-pink-700">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div className="text-center">
+              <div className="w-12 h-12 mx-auto bg-pink-100 dark:bg-pink-800 rounded-full flex items-center justify-center mb-3">
+                <Heart className="w-6 h-6 text-pink-600 dark:text-pink-400" />
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-pink-900 dark:text-pink-100 mb-2">
+                My Wishlist
+              </h1>
+              <p className="text-base sm:text-lg text-pink-700 dark:text-pink-300 max-w-2xl mx-auto">
+                Save your favorite items and track price changes across multiple wishlists.
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
         
         {/* Wishlist Selector */}
         <div className="mb-4">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <div className="flex items-center gap-2 flex-1">
-              <select
-                value={activeWishlistId}
-                onChange={(e) => setActiveWishlistId(e.target.value)}
-                className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm min-w-0"
-              >
-                {wishlists.map(wishlist => (
-                  <option key={wishlist.id} value={wishlist.id}>
-                    {wishlist.name} ({wishlist.items.length} items)
-                  </option>
-                ))}
-              </select>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setShowCreateModal(true)}
-                className="px-3 py-2 text-xs whitespace-nowrap"
-              >
-                <Plus className="w-3 h-3 mr-1" />
-                New
-              </Button>
-            </div>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setShowAnalytics(!showAnalytics)}
-                className="px-3 py-2 text-xs"
-              >
-                <BarChart3 className="w-3 h-3 mr-1" />
-                Analytics
-              </Button>
-            </div>
-          </div>
+          <Card className="bg-gradient-to-r from-pink-50 to-rose-50 dark:from-pink-900 dark:to-rose-900 border-pink-200 dark:border-pink-700">
+            <CardContent className="p-3">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                <div className="flex items-center gap-2 flex-1">
+                  <select
+                    value={activeWishlistId}
+                    onChange={(e) => setActiveWishlistId(e.target.value)}
+                    className="flex-1 px-3 py-2 border border-pink-300 dark:border-pink-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm min-w-0 focus:ring-pink-500 focus:border-pink-500"
+                  >
+                    {wishlists.map(wishlist => (
+                      <option key={wishlist.id} value={wishlist.id}>
+                        {wishlist.name} ({wishlist.items.length} items)
+                      </option>
+                    ))}
+                  </select>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowCreateModal(true)}
+                    className="px-3 py-2 text-xs whitespace-nowrap border-pink-300 text-pink-700 hover:bg-pink-100 dark:border-pink-600 dark:text-pink-300 dark:hover:bg-pink-800"
+                  >
+                    <Plus className="w-3 h-3 mr-1" />
+                    New
+                  </Button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowAnalytics(!showAnalytics)}
+                    className="px-3 py-2 text-xs border-pink-300 text-pink-700 hover:bg-pink-100 dark:border-pink-600 dark:text-pink-300 dark:hover:bg-pink-800"
+                  >
+                    <BarChart3 className="w-3 h-3 mr-1" />
+                    Analytics
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Wishlist Header */}
@@ -232,7 +253,7 @@ export default function Wishlist() {
               </p>
             </div>
             {activeWishlist.isPublic && (
-              <Badge className="bg-green-100 text-green-800 border-green-200 w-fit">
+              <Badge className="bg-pink-100 text-pink-800 border-pink-200 w-fit">
                 <Users className="w-3 h-3 mr-1" />
                 Public
               </Badge>
@@ -242,10 +263,10 @@ export default function Wishlist() {
 
         {/* Analytics Panel */}
         {showAnalytics && (
-          <Card className="mb-4 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900 dark:to-pink-900">
+          <Card className="mb-4 bg-gradient-to-r from-pink-50 to-rose-50 dark:from-pink-900 dark:to-rose-900 border-pink-200 dark:border-pink-700">
             <CardContent className="p-3">
-              <h3 className="text-base sm:text-lg font-semibold mb-2 flex items-center">
-                <BarChart3 className="w-5 h-5 mr-2" />
+              <h3 className="text-base sm:text-lg font-semibold mb-2 flex items-center text-pink-900 dark:text-pink-100">
+                <BarChart3 className="w-5 h-5 mr-2 text-pink-600 dark:text-pink-400" />
                 Wishlist Analytics
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -260,12 +281,12 @@ export default function Wishlist() {
                   <p className="text-xs text-gray-600 dark:text-gray-400">Avg Discount</p>
                 </div>
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <Target className="w-5 h-5 mx-auto text-blue-500 mb-1" />
+                  <Target className="w-5 h-5 mx-auto text-pink-500 mb-1" />
                   <p className="text-xl font-bold">{wishlistItems.filter(i => i.priority === 'high').length}</p>
                   <p className="text-xs text-gray-600 dark:text-gray-400">High Priority</p>
                 </div>
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <Gift className="w-5 h-5 mx-auto text-purple-500 mb-1" />
+                  <Gift className="w-5 h-5 mx-auto text-pink-500 mb-1" />
                   <p className="text-xl font-bold">{wishlistItems.filter(i => i.isGift).length}</p>
                   <p className="text-xs text-gray-600 dark:text-gray-400">Gift Items</p>
                 </div>
