@@ -102,7 +102,6 @@ export default function MobileBottomNav() {
     { id: 'categories', icon: Grid3X3, label: 'Categories', href: '/categories', onClick: handleCategoriesClick },
     { id: 'search', icon: Search, label: 'Search', href: '/search', onClick: handleSearchClick },
     { id: 'shop', icon: ShoppingBag, label: 'Shop', href: '/shop', onClick: handleShopClick },
-    { id: 'orders', icon: Package, label: 'My Orders', href: '/account', badge: 2, onClick: handleOrdersClick },
     { id: 'account', icon: User, label: 'Account', href: '/account', onClick: handleAccountClick }
   ];
 

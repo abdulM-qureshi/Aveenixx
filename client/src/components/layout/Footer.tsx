@@ -4,6 +4,7 @@ import { useTheme } from '@/components/providers/ThemeProvider';
 import { legalPolicies } from '@/lib/policies';
 import { Link, useLocation } from 'wouter';
 import LoginModal from '../auth/LoginModal';
+import OrdersModal from '../orders/OrdersModal';
 
 export default function Footer() {
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
@@ -11,6 +12,7 @@ export default function Footer() {
   const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [emailError, setEmailError] = useState('');
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [isOrdersOpen, setIsOrdersOpen] = useState(false);
   const { colorTheme, theme, setTheme, setColorTheme } = useTheme();
   const [location, setLocation] = useLocation();
   
@@ -297,7 +299,7 @@ export default function Footer() {
               {openSections.support && (
                 <div className="bg-gray-50 dark:bg-gray-700 p-4">
                   <ul className="space-y-3">
-                    <li><Link href="/account" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm" onClick={closeMenu}><span className="hover-color-text mr-2">»</span>My Orders</Link></li>
+                    <li><button onClick={() => { setIsOrdersOpen(true); closeMenu(); }} className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm w-full text-left"><span className="hover-color-text mr-2">»</span>My Orders</button></li>
                     <li><Link href="/shop" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm" onClick={closeMenu}><span className="hover-color-text mr-2">»</span>Sellers</Link></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Site Map</a></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Store Locator</a></li>
@@ -755,7 +757,7 @@ export default function Footer() {
             <div>
               <h3 className="text-base font-bold underline mb-4 text-gray-800 dark:text-white">Support</h3>
               <ul className="space-y-2">
-                <li><Link href="/account" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">My Orders</span></Link></li>
+                <li><button onClick={() => setIsOrdersOpen(true)} className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm w-full text-left"><span className="hover-color-text mr-2">»</span><span className="hover:underline">My Orders</span></button></li>
                 <li><Link href="/shop" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Sellers</span></Link></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Site Map</span></a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Store Locator</span></a></li>
@@ -876,6 +878,12 @@ export default function Footer() {
       <LoginModal 
         isOpen={isLoginOpen}
         onClose={() => setIsLoginOpen(false)}
+      />
+      
+      {/* Orders Modal */}
+      <OrdersModal 
+        isOpen={isOrdersOpen}
+        onClose={() => setIsOrdersOpen(false)}
       />
     </footer>
   );
