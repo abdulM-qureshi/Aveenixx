@@ -28,8 +28,8 @@ export default function TermsOfService() {
     <>
       <button
         onClick={() => setActiveTab('terms')}
-        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
-          activeTab === 'terms' ? 'text-white bg-white bg-opacity-20' : 'text-white hover:bg-white hover:bg-opacity-10'
+        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap rounded-lg ${
+          activeTab === 'terms' ? 'text-white bg-white bg-opacity-30 shadow-md' : 'text-white hover:bg-white hover:bg-opacity-20'
         }`}
       >
         <Scale className="w-4 h-4" />
@@ -37,8 +37,8 @@ export default function TermsOfService() {
       </button>
       <button
         onClick={() => setActiveTab('buyer-protection')}
-        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
-          activeTab === 'buyer-protection' ? 'text-white bg-white bg-opacity-20' : 'text-white hover:bg-white hover:bg-opacity-10'
+        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap rounded-lg ${
+          activeTab === 'buyer-protection' ? 'text-white bg-white bg-opacity-30 shadow-md' : 'text-white hover:bg-white hover:bg-opacity-20'
         }`}
       >
         <ShieldCheck className="w-4 h-4" />
@@ -46,8 +46,8 @@ export default function TermsOfService() {
       </button>
       <button
         onClick={() => setActiveTab('cashback-program')}
-        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
-          activeTab === 'cashback-program' ? 'text-white bg-white bg-opacity-20' : 'text-white hover:bg-white hover:bg-opacity-10'
+        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap rounded-lg ${
+          activeTab === 'cashback-program' ? 'text-white bg-white bg-opacity-30 shadow-md' : 'text-white hover:bg-white hover:bg-opacity-20'
         }`}
       >
         <Gift className="w-4 h-4" />
@@ -55,8 +55,8 @@ export default function TermsOfService() {
       </button>
       <button
         onClick={() => setActiveTab('cookie-policy')}
-        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
-          activeTab === 'cookie-policy' ? 'text-white bg-white bg-opacity-20' : 'text-white hover:bg-white hover:bg-opacity-10'
+        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap rounded-lg ${
+          activeTab === 'cookie-policy' ? 'text-white bg-white bg-opacity-30 shadow-md' : 'text-white hover:bg-white hover:bg-opacity-20'
         }`}
       >
         <Cookie className="w-4 h-4" />
