@@ -158,9 +158,9 @@ export default function Wishlist() {
 
   const getPriorityColor = (priority?: string) => {
     switch (priority) {
-      case 'high': return 'text-xs';
-      case 'medium': return 'text-xs';
-      case 'low': return 'text-xs';
+      case 'high': return 'bg-red-100 text-red-800 border-red-200 text-xs';
+      case 'medium': return 'bg-yellow-100 text-yellow-800 border-yellow-200 text-xs';
+      case 'low': return 'bg-green-100 text-green-800 border-green-200 text-xs';
       default: return 'bg-gray-100 text-gray-800 border-gray-200 text-xs';
     }
   };
@@ -180,7 +180,7 @@ export default function Wishlist() {
       <div className="bg-gray-50 dark:bg-gray-900">
         {/* Hero Section */}
         <div className="border-b border-gray-200 dark:border-gray-700" style={{ background: 'linear-gradient(to right, color-mix(in srgb, var(--primary-color) 10%, transparent), color-mix(in srgb, var(--primary-color) 20%, transparent))' }}>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
             <div className="text-center">
               <div className="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-3" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 20%, transparent)' }}>
                 <Heart className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
@@ -195,10 +195,10 @@ export default function Wishlist() {
           </div>
         </div>
         
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         
         {/* Wishlist Selector */}
-        <div className="mb-4">
+        <div className="mb-3">
           <Card style={{ background: 'linear-gradient(to right, color-mix(in srgb, var(--primary-color) 8%, transparent), color-mix(in srgb, var(--primary-color) 12%, transparent))', borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)' }}>
             <CardContent className="p-3">
               <div className="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -244,7 +244,7 @@ export default function Wishlist() {
         </div>
 
         {/* Wishlist Header */}
-        <div className="mb-4">
+        <div className="mb-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-1">
@@ -266,7 +266,7 @@ export default function Wishlist() {
 
         {/* Analytics Panel */}
         {showAnalytics && (
-          <Card className="mb-4" style={{ background: 'color-mix(in srgb, var(--primary-color) 8%, transparent)', borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)' }}>
+          <Card className="mb-3" style={{ background: 'color-mix(in srgb, var(--primary-color) 8%, transparent)', borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)' }}>
             <CardContent className="p-3">
               <h3 className="text-base sm:text-lg font-semibold mb-2 flex items-center text-gray-900 dark:text-white">
                 <BarChart3 className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
@@ -299,7 +299,7 @@ export default function Wishlist() {
         )}
 
         {/* Enhanced Search and Filter Bar */}
-        <Card className="mb-4">
+        <Card className="mb-3">
           <CardContent className="p-3">
             <div className="flex flex-col gap-2">
               <div className="relative">
@@ -370,7 +370,7 @@ export default function Wishlist() {
             </Button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
             {filteredItems.map((item) => (
               <Card key={item.id} className="group hover:shadow-lg transition-shadow">
                 <CardContent className="p-3">
@@ -387,7 +387,7 @@ export default function Wishlist() {
                         </Badge>
                       )}
                       {item.priority && (
-                        <Badge className={getPriorityColor(item.priority)} style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 15%, transparent)', color: 'var(--primary-color)', borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)' }}>
+                        <Badge className={getPriorityColor(item.priority)}>
                           {item.priority}
                         </Badge>
                       )}
@@ -525,13 +525,13 @@ export default function Wishlist() {
 
         {/* Smart Recommendations */}
         {wishlistItems.length > 0 && (
-          <Card className="mt-6">
+          <Card className="mt-4">
             <CardContent className="p-4">
               <h3 className="text-lg font-semibold mb-3 flex items-center">
                 <Zap className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                 Smart Recommendations
               </h3>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {[
                   { name: "Wireless Mouse", price: 29.99, image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=150&h=150&fit=crop", reason: "Pairs well with your headphones" },
                   { name: "USB-C Hub", price: 49.99, image: "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=150&h=150&fit=crop", reason: "Tech accessories you might like" },
@@ -556,7 +556,7 @@ export default function Wishlist() {
 
         {/* Price Drop Alerts */}
         {wishlistItems.some(item => item.priceHistory && item.priceHistory.length > 1) && (
-          <Card className="mt-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)', backgroundColor: 'color-mix(in srgb, var(--primary-color) 8%, transparent)' }}>
+          <Card className="mt-4" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)', backgroundColor: 'color-mix(in srgb, var(--primary-color) 8%, transparent)' }}>
             <CardContent className="p-4">
               <h3 className="text-lg font-semibold mb-3 flex items-center text-gray-900 dark:text-white">
                 <TrendingDown className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />

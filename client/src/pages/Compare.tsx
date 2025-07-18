@@ -299,7 +299,7 @@ export default function Compare() {
       <div className="bg-gray-50 dark:bg-gray-900">
         {/* Hero Section */}
         <div className="border-b border-gray-200 dark:border-gray-700" style={{ background: 'linear-gradient(to right, color-mix(in srgb, var(--primary-color) 10%, transparent), color-mix(in srgb, var(--primary-color) 20%, transparent))' }}>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
             <div className="text-center">
               <div className="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-3" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 20%, transparent)' }}>
                 <Filter className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
@@ -314,11 +314,11 @@ export default function Compare() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         
         {/* Enhanced Action Bar */}
         {selectedProducts.length > 0 && (
-          <Card className="mb-4" style={{ background: 'linear-gradient(to right, color-mix(in srgb, var(--primary-color) 8%, transparent), color-mix(in srgb, var(--primary-color) 12%, transparent))', borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)' }}>
+          <Card className="mb-3" style={{ background: 'linear-gradient(to right, color-mix(in srgb, var(--primary-color) 8%, transparent), color-mix(in srgb, var(--primary-color) 12%, transparent))', borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)' }}>
             <CardContent className="p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
@@ -382,7 +382,7 @@ export default function Compare() {
 
         {/* AI Insights Panel */}
         {showAnalytics && selectedProducts.length > 0 && (
-          <Card className="mb-4" style={{ background: 'color-mix(in srgb, var(--primary-color) 8%, transparent)', borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)' }}>
+          <Card className="mb-3" style={{ background: 'color-mix(in srgb, var(--primary-color) 8%, transparent)', borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)' }}>
             <CardContent className="p-3">
               <h3 className="text-base sm:text-lg font-semibold mb-2 flex items-center text-gray-900 dark:text-white">
                 <Lightbulb className="w-4 h-4 mr-2" style={{ color: 'var(--primary-color)' }} />
@@ -402,7 +402,7 @@ export default function Compare() {
 
         {/* Search and Add Products */}
         {(selectedProducts.length < 4 || showSearch) && (
-          <Card className="mb-4">
+          <Card className="mb-3">
             <CardContent className="p-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                 <h3 className="text-base sm:text-lg font-semibold flex items-center">
@@ -428,7 +428,7 @@ export default function Compare() {
               </div>
 
               {searchResults.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {searchResults.map((product) => (
                     <div
                       key={product.id}
@@ -471,7 +471,7 @@ export default function Compare() {
 
         {/* Comparison Table */}
         {selectedProducts.length > 0 ? (
-          <div className="space-y-8">
+          <div className="space-y-6">
             {/* Product Overview */}
             <Card>
               <CardContent className="p-0">
@@ -671,7 +671,7 @@ export default function Compare() {
 
         {/* Comparison History & Popular Comparisons */}
         {selectedProducts.length === 0 && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
             {/* Saved Comparisons */}
             <Card>
               <CardContent className="p-4">
@@ -740,7 +740,7 @@ export default function Compare() {
 
         {/* Comparison Analytics */}
         {selectedProducts.length >= 2 && (
-          <Card className="mt-6" style={{ background: 'linear-gradient(to right, color-mix(in srgb, var(--primary-color) 8%, transparent), color-mix(in srgb, var(--primary-color) 12%, transparent))' }}>
+          <Card className="mt-4" style={{ background: 'linear-gradient(to right, color-mix(in srgb, var(--primary-color) 8%, transparent), color-mix(in srgb, var(--primary-color) 12%, transparent))' }}>
             <CardContent className="p-4">
               <h3 className="text-lg font-semibold mb-3 flex items-center">
                 <BarChart3 className="w-5 h-5 mr-2" />
