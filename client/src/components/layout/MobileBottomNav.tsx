@@ -82,12 +82,24 @@ export default function MobileBottomNav() {
     setIsSearchOpen(true);
   };
 
+  const handleShopClick = () => {
+    // Close mobile menu if open
+    const mobileMenuOverlay = document.querySelector('.fixed.inset-0.bg-black.bg-opacity-50');
+    if (mobileMenuOverlay) {
+      (mobileMenuOverlay as HTMLElement).click();
+    }
+    
+    setActiveTab('shop');
+    setLocation('/shop');
+  };
+
   const navItems = [
     { id: 'home', icon: Home, label: 'Home', href: '/', onClick: handleHomeClick },
     { id: 'categories', icon: Grid3X3, label: 'Categories', href: '/categories', onClick: handleCategoriesClick },
     { id: 'search', icon: Search, label: 'Search', href: '/search', onClick: handleSearchClick },
+    { id: 'shop', icon: ShoppingBag, label: 'Shop', href: '/shop', onClick: handleShopClick },
     { id: 'orders', icon: Package, label: 'Orders', href: '/orders', badge: 2, onClick: handleOrdersClick },
-    { id: 'account', icon: User, label: isLoggedIn ? 'Account' : 'Login', href: '/account', onClick: handleAccountClick }
+    { id: 'account', icon: User, label: 'Account', href: '/account', onClick: handleAccountClick }
   ];
 
   return (
