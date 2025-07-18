@@ -210,11 +210,11 @@ export default function About() {
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Our Journey</h2>
                 </div>
                 
-                <div className="space-y-4">
+                <div className="space-y-3">
                   {milestones.map((milestone, index) => (
-                    <div key={index} className="flex items-start space-x-4">
+                    <div key={index} className="flex items-start space-x-3">
                       <div className="flex-shrink-0">
-                        <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <div className="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ backgroundColor: 'var(--primary-color)' }}>
                           {milestone.year.slice(-2)}
                         </div>
                       </div>
@@ -223,7 +223,7 @@ export default function About() {
                           <h3 className="font-semibold text-gray-900 dark:text-white">{milestone.title}</h3>
                           <span className="text-sm text-gray-500">({milestone.year})</span>
                         </div>
-                        <p className="text-gray-600 dark:text-gray-300">{milestone.description}</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">{milestone.description}</p>
                       </div>
                     </div>
                   ))}
