@@ -38,8 +38,12 @@ export default function MobileBottomNav() {
       (mobileMenuOverlay as HTMLElement).click();
     }
     
-    setActiveTab('orders');
-    setIsOrdersOpen(true);
+    if (isLoggedIn) {
+      setActiveTab('orders');
+      setLocation('/account');
+    } else {
+      setIsLoginOpen(true);
+    }
   };
 
   const handleHomeClick = () => {
