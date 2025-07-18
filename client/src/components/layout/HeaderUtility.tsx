@@ -205,11 +205,11 @@ export default function HeaderUtility() {
                   </div>
                   <div className="p-3 hover:bg-gray-50 dark:hover:bg-gray-600">
                     <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 bg-gray-400 rounded-full mt-2 flex-shrink-0"></div>
+                      <div className="w-2 h-2 bg-purple-500 rounded-full mt-2 flex-shrink-0"></div>
                       <div>
-                        <p className="text-sm text-gray-700 dark:text-gray-300">System maintenance</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">Scheduled for tonight at 2 AM</p>
-                        <p className="text-xs text-gray-400">1 hour ago</p>
+                        <p className="text-sm text-gray-900 dark:text-white">Product restocked</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">MacBook Pro M3 is back in stock</p>
+                        <p className="text-xs text-gray-400">30 minutes ago</p>
                       </div>
                     </div>
                   </div>
