@@ -299,26 +299,26 @@ export default function Compare() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Hero Section */}
         <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div className="text-center">
-              <Filter className="w-16 h-16 mx-auto text-blue-600 mb-6" />
-              <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+              <Filter className="w-12 h-12 mx-auto text-blue-600 mb-4" />
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
                 Compare Products
               </h1>
-              <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+              <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
                 Select multiple products to compare their features, pricing, and specifications side-by-side.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
         {/* Enhanced Action Bar */}
         {selectedProducts.length > 0 && (
-          <Card className="mb-8 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900 dark:to-purple-900">
-            <CardContent className="p-6">
-              <div className="flex flex-wrap items-center justify-between gap-4">
+          <Card className="mb-6 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900 dark:to-purple-900">
+            <CardContent className="p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-4">
                   <div className="flex items-center gap-2">
                     <BarChart3 className="w-5 h-5 text-blue-600" />
@@ -375,18 +375,16 @@ export default function Compare() {
 
         {/* AI Insights Panel */}
         {showAnalytics && selectedProducts.length > 0 && (
-          <Card className="mb-8 border-blue-200 bg-blue-50 dark:bg-blue-900 dark:border-blue-800">
-            <CardHeader>
-              <CardTitle className="flex items-center text-blue-800 dark:text-blue-200">
+          <Card className="mb-6 border-blue-200 bg-blue-50 dark:bg-blue-900 dark:border-blue-800">
+            <CardContent className="p-4">
+              <h3 className="text-lg font-semibold mb-3 flex items-center text-blue-800 dark:text-blue-200">
                 <Lightbulb className="w-5 h-5 mr-2" />
                 AI-Powered Insights
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid gap-3">
+              </h3>
+              <div className="grid gap-2">
                 {getAIInsights().map((insight, index) => (
                   <div key={index} className="flex items-start gap-3 p-3 bg-white dark:bg-gray-800 rounded-lg">
-                    <Zap className="w-5 h-5 text-yellow-500 mt-0.5" />
+                    <Zap className="w-4 h-4 text-yellow-500 mt-0.5 flex-shrink-0" />
                     <p className="text-sm text-gray-700 dark:text-gray-300">{insight}</p>
                   </div>
                 ))}
@@ -397,22 +395,20 @@ export default function Compare() {
 
         {/* Search and Add Products */}
         {(selectedProducts.length < 4 || showSearch) && (
-          <Card className="mb-8">
-            <CardHeader>
-              <CardTitle className="flex items-center justify-between">
-                <span className="flex items-center">
+          <Card className="mb-6">
+            <CardContent className="p-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <h3 className="text-lg font-semibold flex items-center">
                   <Plus className="w-5 h-5 mr-2" />
                   Add Products to Compare ({selectedProducts.length}/4)
-                </span>
+                </h3>
                 {selectedProducts.length > 0 && (
                   <Button variant="outline" size="sm" onClick={clearAllProducts}>
                     <RotateCw className="w-4 h-4 mr-2" />
                     Clear All
                   </Button>
                 )}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
+              </div>
               <div className="relative mb-4">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <Input
@@ -668,11 +664,11 @@ export default function Compare() {
 
         {/* Comparison History & Popular Comparisons */}
         {selectedProducts.length === 0 && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
             {/* Saved Comparisons */}
             <Card>
-              <CardContent className="p-6">
-                <h3 className="text-lg font-semibold mb-4 flex items-center">
+              <CardContent className="p-4">
+                <h3 className="text-lg font-semibold mb-3 flex items-center">
                   <BookmarkPlus className="w-5 h-5 mr-2" />
                   Your Saved Comparisons
                 </h3>
@@ -681,7 +677,7 @@ export default function Compare() {
                     {savedComparisons.slice(0, 5).map((comparison, index) => (
                       <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
                         <span className="text-sm font-medium">{comparison}</span>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-1">
                           <Button size="sm" variant="outline">Load</Button>
                           <Button size="sm" variant="outline">
                             <Share2 className="w-3 h-3" />
@@ -698,8 +694,8 @@ export default function Compare() {
 
             {/* Popular Comparisons */}
             <Card>
-              <CardContent className="p-6">
-                <h3 className="text-lg font-semibold mb-4 flex items-center">
+              <CardContent className="p-4">
+                <h3 className="text-lg font-semibold mb-3 flex items-center">
                   <TrendingUp className="w-5 h-5 mr-2" />
                   Popular Comparisons
                 </h3>
@@ -712,8 +708,8 @@ export default function Compare() {
                     { name: "Tesla Model 3 vs BMW i4", views: "3.9k", category: "Electric Cars" }
                   ].map((comparison, index) => (
                     <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer transition-colors">
-                      <div>
-                        <span className="text-sm font-medium">{comparison.name}</span>
+                      <div className="min-w-0 flex-1">
+                        <span className="text-sm font-medium block truncate">{comparison.name}</span>
                         <div className="flex items-center gap-2 text-xs text-gray-500 mt-1">
                           <span>{comparison.category}</span>
                           <span>•</span>
@@ -723,7 +719,7 @@ export default function Compare() {
                           </div>
                         </div>
                       </div>
-                      <Button size="sm" variant="outline">
+                      <Button size="sm" variant="outline" className="ml-2 flex-shrink-0">
                         <Eye className="w-3 h-3 mr-1" />
                         View
                       </Button>
@@ -737,32 +733,32 @@ export default function Compare() {
 
         {/* Comparison Analytics */}
         {selectedProducts.length >= 2 && (
-          <Card className="mt-8 bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900 dark:to-blue-900">
-            <CardContent className="p-6">
-              <h3 className="text-lg font-semibold mb-4 flex items-center">
+          <Card className="mt-6 bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900 dark:to-blue-900">
+            <CardContent className="p-4">
+              <h3 className="text-lg font-semibold mb-3 flex items-center">
                 <BarChart3 className="w-5 h-5 mr-2" />
                 Comparison Analytics
               </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <DollarSign className="w-6 h-6 mx-auto text-green-500 mb-2" />
-                  <p className="text-xl font-bold">${Math.min(...selectedProducts.map(p => p.price)).toFixed(0)}</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Lowest Price</p>
+                  <DollarSign className="w-5 h-5 mx-auto text-green-500 mb-1" />
+                  <p className="text-lg font-bold">${Math.min(...selectedProducts.map(p => p.price)).toFixed(0)}</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400">Lowest Price</p>
                 </div>
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <Star className="w-6 h-6 mx-auto text-yellow-500 mb-2" />
-                  <p className="text-xl font-bold">{Math.max(...selectedProducts.map(p => p.rating)).toFixed(1)}</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Highest Rated</p>
+                  <Star className="w-5 h-5 mx-auto text-yellow-500 mb-1" />
+                  <p className="text-lg font-bold">{Math.max(...selectedProducts.map(p => p.rating)).toFixed(1)}</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400">Highest Rated</p>
                 </div>
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <TrendingDown className="w-6 h-6 mx-auto text-red-500 mb-2" />
-                  <p className="text-xl font-bold">{Math.round((Math.max(...selectedProducts.map(p => p.price)) - Math.min(...selectedProducts.map(p => p.price))) / Math.min(...selectedProducts.map(p => p.price)) * 100)}%</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Price Difference</p>
+                  <TrendingDown className="w-5 h-5 mx-auto text-red-500 mb-1" />
+                  <p className="text-lg font-bold">{Math.round((Math.max(...selectedProducts.map(p => p.price)) - Math.min(...selectedProducts.map(p => p.price))) / Math.min(...selectedProducts.map(p => p.price)) * 100)}%</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400">Price Difference</p>
                 </div>
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <AlertCircle className="w-6 h-6 mx-auto text-blue-500 mb-2" />
-                  <p className="text-xl font-bold">{selectedProducts.filter(p => p.availability === 'in-stock').length}</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">In Stock</p>
+                  <AlertCircle className="w-5 h-5 mx-auto text-blue-500 mb-1" />
+                  <p className="text-lg font-bold">{selectedProducts.filter(p => p.availability === 'in-stock').length}</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400">In Stock</p>
                 </div>
               </div>
             </CardContent>

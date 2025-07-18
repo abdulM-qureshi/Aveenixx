@@ -218,19 +218,19 @@ export default function Wishlist() {
         </div>
 
         {/* Wishlist Header */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between">
+        <div className="mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">
                 {activeWishlist.name}
               </h1>
-              <p className="text-gray-600 dark:text-gray-400">
-                {wishlistItems.length} items • Total value: ${totalValue.toFixed(2)}
+              <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
+                {wishlistItems.length} items • Total: ${totalValue.toFixed(2)}
                 {activeWishlist.budget && ` • Budget: $${activeWishlist.budget}`}
               </p>
             </div>
             {activeWishlist.isPublic && (
-              <Badge className="bg-green-100 text-green-800 border-green-200">
+              <Badge className="bg-green-100 text-green-800 border-green-200 w-fit">
                 <Users className="w-3 h-3 mr-1" />
                 Public
               </Badge>
@@ -240,32 +240,32 @@ export default function Wishlist() {
 
         {/* Analytics Panel */}
         {showAnalytics && (
-          <Card className="mb-8 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900 dark:to-pink-900">
-            <CardContent className="p-6">
-              <h3 className="text-lg font-semibold mb-4 flex items-center">
+          <Card className="mb-6 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900 dark:to-pink-900">
+            <CardContent className="p-4">
+              <h3 className="text-lg font-semibold mb-3 flex items-center">
                 <BarChart3 className="w-5 h-5 mr-2" />
                 Wishlist Analytics
               </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <DollarSign className="w-6 h-6 mx-auto text-green-500 mb-2" />
-                  <p className="text-2xl font-bold">${totalValue.toFixed(0)}</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Total Value</p>
+                  <DollarSign className="w-5 h-5 mx-auto text-green-500 mb-1" />
+                  <p className="text-xl font-bold">${totalValue.toFixed(0)}</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400">Total Value</p>
                 </div>
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <TrendingDown className="w-6 h-6 mx-auto text-red-500 mb-2" />
-                  <p className="text-2xl font-bold">{avgDiscount.toFixed(0)}%</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Avg Discount</p>
+                  <TrendingDown className="w-5 h-5 mx-auto text-red-500 mb-1" />
+                  <p className="text-xl font-bold">{avgDiscount.toFixed(0)}%</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400">Avg Discount</p>
                 </div>
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <Target className="w-6 h-6 mx-auto text-blue-500 mb-2" />
-                  <p className="text-2xl font-bold">{wishlistItems.filter(i => i.priority === 'high').length}</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">High Priority</p>
+                  <Target className="w-5 h-5 mx-auto text-blue-500 mb-1" />
+                  <p className="text-xl font-bold">{wishlistItems.filter(i => i.priority === 'high').length}</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400">High Priority</p>
                 </div>
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <Gift className="w-6 h-6 mx-auto text-purple-500 mb-2" />
-                  <p className="text-2xl font-bold">{wishlistItems.filter(i => i.isGift).length}</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Gift Items</p>
+                  <Gift className="w-5 h-5 mx-auto text-purple-500 mb-1" />
+                  <p className="text-xl font-bold">{wishlistItems.filter(i => i.isGift).length}</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400">Gift Items</p>
                 </div>
               </div>
             </CardContent>
@@ -275,8 +275,8 @@ export default function Wishlist() {
         {/* Enhanced Search and Filter Bar */}
         <Card className="mb-6">
           <CardContent className="p-4">
-            <div className="flex flex-col lg:flex-row gap-4">
-              <div className="relative flex-1">
+            <div className="flex flex-col gap-3">
+              <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                 <Input
                   type="text"
@@ -287,12 +287,12 @@ export default function Wishlist() {
                 />
               </div>
               
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Filter className="w-4 h-4 text-gray-400" />
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                  className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm"
                 >
                   {categories.map(category => (
                     <option key={category} value={category}>
@@ -304,20 +304,19 @@ export default function Wishlist() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as 'date' | 'price' | 'priority')}
-                  className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                  className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm"
                 >
                   <option value="date">Sort by Date</option>
                   <option value="price">Sort by Price</option>
                   <option value="priority">Sort by Priority</option>
                 </select>
-              </div>
-              
-              <div className="flex items-center gap-2">
+                
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => {/* Add all to cart */}}
                   disabled={filteredItems.length === 0}
+                  className="ml-auto"
                 >
                   <ShoppingCart className="w-4 h-4 mr-2" />
                   Add All to Cart
@@ -498,25 +497,25 @@ export default function Wishlist() {
 
         {/* Smart Recommendations */}
         {wishlistItems.length > 0 && (
-          <Card className="mt-8">
-            <CardContent className="p-6">
-              <h3 className="text-lg font-semibold mb-4 flex items-center">
+          <Card className="mt-6">
+            <CardContent className="p-4">
+              <h3 className="text-lg font-semibold mb-3 flex items-center">
                 <Zap className="w-5 h-5 mr-2" />
                 Smart Recommendations
               </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 {[
                   { name: "Wireless Mouse", price: 29.99, image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=150&h=150&fit=crop", reason: "Pairs well with your headphones" },
                   { name: "USB-C Hub", price: 49.99, image: "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=150&h=150&fit=crop", reason: "Tech accessories you might like" },
                   { name: "Coffee Warmer", price: 24.99, image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=150&h=150&fit=crop", reason: "Goes with your coffee mug set" },
                   { name: "Desk Organizer", price: 34.99, image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=150&h=150&fit=crop", reason: "Complete your office setup" }
                 ].map((item, index) => (
-                  <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-lg p-3 hover:shadow-md transition-shadow">
-                    <img src={item.image} alt={item.name} className="w-full h-32 object-cover rounded mb-3" />
+                  <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-lg p-3 hover:shadow-sm transition-shadow">
+                    <img src={item.image} alt={item.name} className="w-full h-24 sm:h-32 object-cover rounded mb-2" />
                     <h4 className="font-medium text-sm mb-1">{item.name}</h4>
-                    <p className="text-lg font-bold text-green-600 mb-1">${item.price}</p>
-                    <p className="text-xs text-gray-500 mb-3">{item.reason}</p>
-                    <Button size="sm" className="w-full">
+                    <p className="text-sm font-bold text-green-600 mb-1">${item.price}</p>
+                    <p className="text-xs text-gray-500 mb-2">{item.reason}</p>
+                    <Button size="sm" className="w-full text-xs">
                       <Heart className="w-3 h-3 mr-1" />
                       Add to Wishlist
                     </Button>
@@ -529,13 +528,13 @@ export default function Wishlist() {
 
         {/* Price Drop Alerts */}
         {wishlistItems.some(item => item.priceHistory && item.priceHistory.length > 1) && (
-          <Card className="mt-8 border-yellow-200 bg-yellow-50 dark:bg-yellow-900 dark:border-yellow-800">
-            <CardContent className="p-6">
-              <h3 className="text-lg font-semibold mb-4 flex items-center text-yellow-800 dark:text-yellow-200">
+          <Card className="mt-6 border-yellow-200 bg-yellow-50 dark:bg-yellow-900 dark:border-yellow-800">
+            <CardContent className="p-4">
+              <h3 className="text-lg font-semibold mb-3 flex items-center text-yellow-800 dark:text-yellow-200">
                 <TrendingDown className="w-5 h-5 mr-2" />
                 Price Drop Alerts
               </h3>
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {wishlistItems.filter(item => item.priceHistory && item.priceHistory.length > 1).map((item) => {
                   const priceHistory = item.priceHistory!;
                   const oldPrice = priceHistory[priceHistory.length - 2];
@@ -543,14 +542,14 @@ export default function Wishlist() {
                   return (
                     <div key={item.id} className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 rounded-lg">
                       <div className="flex items-center gap-3">
-                        <img src={item.image} alt={item.name} className="w-12 h-12 object-cover rounded" />
+                        <img src={item.image} alt={item.name} className="w-10 h-10 object-cover rounded" />
                         <div>
                           <h4 className="font-medium text-sm">{item.name}</h4>
                           <p className="text-xs text-gray-500">Price dropped by {priceDrop}%</p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="text-lg font-bold text-green-600">${item.price}</p>
+                        <p className="text-sm font-bold text-green-600">${item.price}</p>
                         <p className="text-xs text-gray-500 line-through">${oldPrice.toFixed(2)}</p>
                       </div>
                     </div>
@@ -563,21 +562,21 @@ export default function Wishlist() {
 
         {/* Wishlist Sharing */}
         {activeWishlist.isPublic && (
-          <Card className="mt-8 border-green-200 bg-green-50 dark:bg-green-900 dark:border-green-800">
-            <CardContent className="p-6">
-              <h3 className="text-lg font-semibold mb-4 flex items-center text-green-800 dark:text-green-200">
+          <Card className="mt-6 border-green-200 bg-green-50 dark:bg-green-900 dark:border-green-800">
+            <CardContent className="p-4">
+              <h3 className="text-lg font-semibold mb-3 flex items-center text-green-800 dark:text-green-200">
                 <Users className="w-5 h-5 mr-2" />
                 Public Wishlist
               </h3>
-              <p className="text-sm text-green-700 dark:text-green-300 mb-4">
+              <p className="text-sm text-green-700 dark:text-green-300 mb-3">
                 This wishlist is public and can be viewed by others. Perfect for gift registries and sharing with friends and family.
               </p>
-              <div className="flex gap-2">
-                <Button size="sm" variant="outline" className="border-green-300 text-green-700 hover:bg-green-100">
+              <div className="flex flex-wrap gap-2">
+                <Button size="sm" variant="outline" className="border-green-300 text-green-700 hover:bg-green-100 dark:border-green-600 dark:text-green-300 dark:hover:bg-green-800">
                   <Share2 className="w-4 h-4 mr-2" />
                   Share Link
                 </Button>
-                <Button size="sm" variant="outline" className="border-green-300 text-green-700 hover:bg-green-100">
+                <Button size="sm" variant="outline" className="border-green-300 text-green-700 hover:bg-green-100 dark:border-green-600 dark:text-green-300 dark:hover:bg-green-800">
                   <Gift className="w-4 h-4 mr-2" />
                   Gift Registry Mode
                 </Button>
