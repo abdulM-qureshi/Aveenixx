@@ -282,27 +282,26 @@ export default function Footer() {
               )}
             </div>
 
-            {/* Customers Accordion */}
+            {/* Support Accordion */}
             <div>
               <button
-                onClick={() => toggleSection('customers')}
+                onClick={() => toggleSection('support')}
                 className={`w-full flex items-center justify-between px-2.5 py-1.5 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
-                  openSections.customers ? '' : 'bg-gray-800 dark:bg-gray-800'
+                  openSections.support ? '' : 'bg-gray-800 dark:bg-gray-800'
                 }`}
-                style={openSections.customers ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
+                style={openSections.support ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
               >
-                <span>Customers</span>
-                {openSections.customers ? <ChevronDown size={16} className="text-white" /> : <ChevronRight size={16} className="text-white" />}
+                <span>Support</span>
+                {openSections.support ? <ChevronDown size={16} className="text-white" /> : <ChevronRight size={16} className="text-white" />}
               </button>
-              {openSections.customers && (
+              {openSections.support && (
                 <div className="bg-gray-50 dark:bg-gray-700 p-4">
                   <ul className="space-y-3">
-                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Buyer Protection</a></li>
-                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Cashback Program</a></li>
-                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Cookie Policy</a></li>
+                    <li><Link href="/account" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm" onClick={closeMenu}><span className="hover-color-text mr-2">»</span>My Orders</Link></li>
+                    <li><Link href="/shop" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm" onClick={closeMenu}><span className="hover-color-text mr-2">»</span>Sellers</Link></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Site Map</a></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Store Locator</a></li>
-                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Track Order</a></li>
+                    <li><Link href="/track-order" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm" onClick={closeMenu}><span className="hover-color-text mr-2">»</span>Track Order</Link></li>
                   </ul>
                 </div>
               )}
@@ -814,16 +813,15 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Customers */}
+            {/* Support */}
             <div>
-              <h3 className="text-base font-bold underline mb-4 text-gray-800 dark:text-white">Customers</h3>
+              <h3 className="text-base font-bold underline mb-4 text-gray-800 dark:text-white">Support</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Buyer Protection</span></a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Cashback Program</span></a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Cookie Policy</span></a></li>
+                <li><Link href="/account" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">My Orders</span></Link></li>
+                <li><Link href="/shop" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Sellers</span></Link></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Site Map</span></a></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Store Locator</span></a></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Track Order</span></a></li>
+                <li><Link href="/track-order" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Track Order</span></Link></li>
               </ul>
             </div>
           </div>
