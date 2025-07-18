@@ -384,9 +384,9 @@ export default function Contact() {
           background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
         }}></div>
         
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="text-center">
-            <div className="flex items-center justify-center mb-4">
+            <div className="flex items-center justify-center mb-3">
               <div className="p-3 rounded-full backdrop-blur-sm border" style={{
                 backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, white)',
                 borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
@@ -395,7 +395,7 @@ export default function Contact() {
               </div>
             </div>
             
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-3">
               We're Here to Help
             </h1>
             <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
@@ -412,13 +412,13 @@ export default function Contact() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-10">
         {/* Contact & Offices Tab */}
         {activeTab === 'contact' && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             {/* Contact Methods Grid */}
             <div>
-              <div className="text-center mb-6">
+              <div className="text-center mb-5">
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
                   Choose Your Preferred Contact Method
                 </h2>
@@ -485,8 +485,8 @@ export default function Contact() {
             </div>
 
             {/* Our Office Location & Business Hours */}
-            <div className="space-y-5">
-              <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-900 dark:text-white mb-6">
+            <div className="space-y-4">
+              <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-900 dark:text-white mb-5">
                 Our Office Location & Business Hours
               </h2>
               
@@ -511,7 +511,7 @@ export default function Contact() {
                         {office.city}
                       </CardTitle>
                     </CardHeader>
-                    <CardContent className="p-4 space-y-3">
+                    <CardContent className="p-4 space-y-2">
                       <div className="flex items-start">
                         <MapPin className="w-4 h-4 mr-2 mt-0.5 text-gray-400 flex-shrink-0" />
                         <div>
@@ -532,7 +532,7 @@ export default function Contact() {
                           </button>
                         </div>
                       </div>
-                      <div className="pt-3 border-t border-gray-200 dark:border-gray-700 space-y-2">
+                      <div className="pt-2 border-t border-gray-200 dark:border-gray-700 space-y-2">
                         <Button 
                           className="w-full h-9 text-white hover:opacity-90 transition-opacity" 
                           style={{ backgroundColor: 'var(--primary-color)' }}
@@ -727,7 +727,7 @@ export default function Contact() {
               <CardContent className="p-5">
                 {/* Success Message */}
                 {showSuccessMessage && (
-                  <div className="mb-6 p-4 rounded-lg border-2 border-green-200 bg-green-50 dark:bg-green-900/20 dark:border-green-800">
+                  <div className="mb-5 p-4 rounded-lg border-2 border-green-200 bg-green-50 dark:bg-green-900/20 dark:border-green-800">
                     <div className="flex items-center">
                       <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 mr-3" />
                       <div>
@@ -754,8 +754,8 @@ export default function Contact() {
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <Label htmlFor="name" className="text-base font-medium">Full Name</Label>
                       <Input
@@ -1010,12 +1010,10 @@ export default function Contact() {
           </div>
         )}
 
-
-
         {/* FAQ Tab */}
         {activeTab === 'faq' && (
-          <div className="space-y-5">
-            <div className="text-center mb-5">
+          <div className="space-y-4">
+            <div className="text-center mb-4">
               <div className="flex items-center justify-center mb-3">
                 <div className="p-3 rounded-full" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
                   <HelpCircle className="w-7 h-7" style={{ color: 'var(--primary-color)' }} />
@@ -1030,7 +1028,7 @@ export default function Contact() {
             </div>
 
             {/* FAQ Search */}
-            <div className="max-w-2xl mx-auto mb-4">
+            <div className="max-w-2xl mx-auto mb-3">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                 <Input
@@ -1044,7 +1042,7 @@ export default function Contact() {
             </div>
 
             {/* FAQ Categories */}
-            <div className="max-w-5xl mx-auto mb-4">
+            <div className="max-w-5xl mx-auto mb-3">
               <div className="flex flex-wrap gap-2 justify-center">
                 {faqCategories.map((category) => (
                   <Button
