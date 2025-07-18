@@ -80,11 +80,11 @@ export default function WishlistButton({
       disabled={isLoading}
     >
       <Heart
-        className={`w-4 h-4 transition-colors duration-200 ${
-          inWishlist 
-            ? 'fill-red-500 text-red-500' 
-            : 'text-gray-400 hover:text-red-500'
-        } ${showText ? 'mr-2' : ''}`}
+        className={`w-4 h-4 transition-colors duration-200 ${showText ? 'mr-2' : ''}`}
+        style={{ 
+          color: inWishlist ? 'var(--primary-color)' : '#9ca3af',
+          fill: inWishlist ? 'var(--primary-color)' : 'none'
+        }}
       />
       {showText && (
         <span className="text-sm">

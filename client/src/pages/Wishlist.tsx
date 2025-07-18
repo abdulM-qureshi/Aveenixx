@@ -528,7 +528,7 @@ export default function Wishlist() {
           <Card className="mt-6">
             <CardContent className="p-4">
               <h3 className="text-lg font-semibold mb-3 flex items-center">
-                <Zap className="w-5 h-5 mr-2" />
+                <Zap className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                 Smart Recommendations
               </h3>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -543,7 +543,7 @@ export default function Wishlist() {
                     <h4 className="font-medium text-sm mb-1">{item.name}</h4>
                     <p className="text-sm font-bold mb-1" style={{ color: 'var(--primary-color)' }}>${item.price}</p>
                     <p className="text-xs text-gray-500 mb-2">{item.reason}</p>
-                    <Button size="sm" className="w-full text-xs">
+                    <Button size="sm" className="w-full text-xs" style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
                       <Heart className="w-3 h-3 mr-1" />
                       Add to Wishlist
                     </Button>
