@@ -32,7 +32,7 @@ export default function ShippingInfo() {
 
   return (
     <MainEcommerceLayout 
-      subtitle="Shipping Information"
+      subtitle="Shipping Policy"
       showSearch={false}
       showEcommerceActions={false}
       showProductCategories={false}
