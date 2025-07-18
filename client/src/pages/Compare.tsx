@@ -299,73 +299,78 @@ export default function Compare() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Hero Section */}
         <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <div className="text-center">
-              <Filter className="w-12 h-12 mx-auto text-blue-600 mb-4" />
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
+              <Filter className="w-10 h-10 mx-auto text-blue-600 mb-3" />
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">
                 Compare Products
               </h1>
-              <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+              <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
                 Select multiple products to compare their features, pricing, and specifications side-by-side.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
         
         {/* Enhanced Action Bar */}
         {selectedProducts.length > 0 && (
-          <Card className="mb-6 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900 dark:to-purple-900">
-            <CardContent className="p-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-4">
+          <Card className="mb-4 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900 dark:to-purple-900">
+            <CardContent className="p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-3">
                   <div className="flex items-center gap-2">
-                    <BarChart3 className="w-5 h-5 text-blue-600" />
-                    <span className="font-semibold">Comparing {selectedProducts.length} Products</span>
+                    <BarChart3 className="w-4 h-4 text-blue-600" />
+                    <span className="text-sm font-semibold">Comparing {selectedProducts.length} Products</span>
                   </div>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => setShowAnalytics(!showAnalytics)}
+                    className="h-8 px-2 text-xs"
                   >
-                    <TrendingUp className="w-4 h-4 mr-2" />
+                    <TrendingUp className="w-3 h-3 mr-1" />
                     AI Insights
                   </Button>
                 </div>
                 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1">
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => setShowSaveModal(true)}
+                    className="h-8 px-2 text-xs"
                   >
-                    <Save className="w-4 h-4 mr-2" />
+                    <Save className="w-3 h-3 mr-1" />
                     Save
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={shareComparison}
+                    className="h-8 px-2 text-xs"
                   >
-                    <Share2 className="w-4 h-4 mr-2" />
+                    <Share2 className="w-3 h-3 mr-1" />
                     Share
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => exportComparison('pdf')}
+                    className="h-8 px-2 text-xs hidden sm:flex"
                   >
-                    <Download className="w-4 h-4 mr-2" />
-                    Export PDF
+                    <Download className="w-3 h-3 mr-1" />
+                    PDF
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => exportComparison('excel')}
+                    className="h-8 px-2 text-xs hidden sm:flex"
                   >
-                    <Download className="w-4 h-4 mr-2" />
-                    Export Excel
+                    <Download className="w-3 h-3 mr-1" />
+                    Excel
                   </Button>
                 </div>
               </div>
@@ -375,17 +380,17 @@ export default function Compare() {
 
         {/* AI Insights Panel */}
         {showAnalytics && selectedProducts.length > 0 && (
-          <Card className="mb-6 border-blue-200 bg-blue-50 dark:bg-blue-900 dark:border-blue-800">
-            <CardContent className="p-4">
-              <h3 className="text-lg font-semibold mb-3 flex items-center text-blue-800 dark:text-blue-200">
-                <Lightbulb className="w-5 h-5 mr-2" />
+          <Card className="mb-4 border-blue-200 bg-blue-50 dark:bg-blue-900 dark:border-blue-800">
+            <CardContent className="p-3">
+              <h3 className="text-base sm:text-lg font-semibold mb-2 flex items-center text-blue-800 dark:text-blue-200">
+                <Lightbulb className="w-4 h-4 mr-2" />
                 AI-Powered Insights
               </h3>
               <div className="grid gap-2">
                 {getAIInsights().map((insight, index) => (
-                  <div key={index} className="flex items-start gap-3 p-3 bg-white dark:bg-gray-800 rounded-lg">
-                    <Zap className="w-4 h-4 text-yellow-500 mt-0.5 flex-shrink-0" />
-                    <p className="text-sm text-gray-700 dark:text-gray-300">{insight}</p>
+                  <div key={index} className="flex items-start gap-2 p-2 bg-white dark:bg-gray-800 rounded-lg">
+                    <Zap className="w-3 h-3 text-yellow-500 mt-0.5 flex-shrink-0" />
+                    <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300">{insight}</p>
                   </div>
                 ))}
               </div>
@@ -395,49 +400,49 @@ export default function Compare() {
 
         {/* Search and Add Products */}
         {(selectedProducts.length < 4 || showSearch) && (
-          <Card className="mb-6">
-            <CardContent className="p-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                <h3 className="text-lg font-semibold flex items-center">
-                  <Plus className="w-5 h-5 mr-2" />
+          <Card className="mb-4">
+            <CardContent className="p-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <h3 className="text-base sm:text-lg font-semibold flex items-center">
+                  <Plus className="w-4 h-4 mr-2" />
                   Add Products to Compare ({selectedProducts.length}/4)
                 </h3>
                 {selectedProducts.length > 0 && (
-                  <Button variant="outline" size="sm" onClick={clearAllProducts}>
-                    <RotateCw className="w-4 h-4 mr-2" />
+                  <Button variant="outline" size="sm" onClick={clearAllProducts} className="h-8 px-2 text-xs">
+                    <RotateCw className="w-3 h-3 mr-1" />
                     Clear All
                   </Button>
                 )}
               </div>
-              <div className="relative mb-4">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <div className="relative mb-3">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                 <Input
                   type="text"
                   placeholder="Search for products to compare..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
+                  className="pl-9 h-9"
                 />
               </div>
 
               {searchResults.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                   {searchResults.map((product) => (
                     <div
                       key={product.id}
-                      className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:shadow-md transition-shadow"
+                      className="border border-gray-200 dark:border-gray-700 rounded-lg p-3 hover:shadow-md transition-shadow"
                     >
-                      <div className="flex items-start space-x-3">
+                      <div className="flex items-start space-x-2">
                         <img
                           src={product.image}
                           alt={product.name}
-                          className="w-16 h-16 object-cover rounded-lg"
+                          className="w-12 h-12 object-cover rounded-lg"
                         />
                         <div className="flex-1">
-                          <h3 className="font-semibold text-sm line-clamp-2">{product.name}</h3>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">{product.brand}</p>
-                          <div className="flex items-center justify-between mt-2">
-                            <span className="font-bold text-sm">${product.price}</span>
+                          <h3 className="font-semibold text-xs line-clamp-2">{product.name}</h3>
+                          <p className="text-xs text-gray-600 dark:text-gray-400">{product.brand}</p>
+                          <div className="flex items-center justify-between mt-1">
+                            <span className="font-bold text-xs">${product.price}</span>
                             <Button
                               size="sm"
                               onClick={() => addProductToCompare(product)}
