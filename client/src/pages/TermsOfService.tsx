@@ -28,36 +28,28 @@ export default function TermsOfService() {
     <>
       <button
         onClick={() => setActiveTab('terms')}
-        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap rounded-lg ${
-          activeTab === 'terms' ? 'text-white bg-white bg-opacity-30 shadow-md' : 'text-white hover:bg-white hover:bg-opacity-20'
-        }`}
+        className="flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap text-white hover:text-opacity-80"
       >
         <Scale className="w-4 h-4" />
         <span>Terms of Service</span>
       </button>
       <button
         onClick={() => setActiveTab('buyer-protection')}
-        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap rounded-lg ${
-          activeTab === 'buyer-protection' ? 'text-white bg-white bg-opacity-30 shadow-md' : 'text-white hover:bg-white hover:bg-opacity-20'
-        }`}
+        className="flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap text-white hover:text-opacity-80"
       >
         <ShieldCheck className="w-4 h-4" />
         <span>Buyer Protection</span>
       </button>
       <button
         onClick={() => setActiveTab('cashback-program')}
-        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap rounded-lg ${
-          activeTab === 'cashback-program' ? 'text-white bg-white bg-opacity-30 shadow-md' : 'text-white hover:bg-white hover:bg-opacity-20'
-        }`}
+        className="flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap text-white hover:text-opacity-80"
       >
         <Gift className="w-4 h-4" />
         <span>Cashback Program</span>
       </button>
       <button
         onClick={() => setActiveTab('cookie-policy')}
-        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap rounded-lg ${
-          activeTab === 'cookie-policy' ? 'text-white bg-white bg-opacity-30 shadow-md' : 'text-white hover:bg-white hover:bg-opacity-20'
-        }`}
+        className="flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap text-white hover:text-opacity-80"
       >
         <Cookie className="w-4 h-4" />
         <span>Cookie Policy</span>
