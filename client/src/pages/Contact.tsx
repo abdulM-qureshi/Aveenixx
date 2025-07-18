@@ -412,21 +412,21 @@ export default function Contact() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-12">
         {/* Contact & Offices Tab */}
         {activeTab === 'contact' && (
-          <div className="space-y-8">
+          <div className="space-y-6">
             {/* Contact Methods Grid */}
             <div>
-              <div className="text-center mb-8">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">
+              <div className="text-center mb-6">
+                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
                   Choose Your Preferred Contact Method
                 </h2>
-                <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
                   We offer multiple ways to connect with our support team. Select the method that works best for you.
                 </p>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                 {contactMethods.map((method, index) => {
                   const IconComponent = method.icon;
                   
@@ -439,11 +439,9 @@ export default function Contact() {
                         window.open(`tel:${method.contact}`, '_blank');
                         break;
                       case 'Live Chat':
-                        // Navigate to Jarvis for chat support
                         window.open('/jarvis', '_blank');
                         break;
                       case 'Help Center':
-                        // Navigate to FAQ page
                         setActiveTab('faq');
                         break;
                       default:
@@ -452,19 +450,19 @@ export default function Contact() {
                   };
                   
                   return (
-                    <Card key={index} className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border-2 bg-white dark:bg-gray-800" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }} onClick={handleMethodClick}>
-                      <CardContent className="p-6 text-center">
-                        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg" style={{ backgroundColor: 'var(--primary-color)' }}>
-                          <IconComponent className="w-8 h-8 text-white" />
+                    <Card key={index} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer border-2 bg-white dark:bg-gray-800" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }} onClick={handleMethodClick}>
+                      <CardContent className="p-5 text-center">
+                        <div className="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform shadow-lg" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          <IconComponent className="w-7 h-7 text-white" />
                         </div>
-                        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                           {method.title}
                         </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
                           {method.description}
                         </p>
                         <Button 
-                          className="w-full mb-4 text-white hover:opacity-90 transition-opacity" 
+                          className="w-full mb-3 text-white hover:opacity-90 transition-opacity" 
                           style={{ backgroundColor: 'var(--primary-color)' }}
                           onClick={(e) => {
                             e.stopPropagation();
@@ -487,22 +485,22 @@ export default function Contact() {
             </div>
 
             {/* Our Office Location & Business Hours */}
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-8">
+            <div className="space-y-5">
+              <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-900 dark:text-white mb-6">
                 Our Office Location & Business Hours
               </h2>
               
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
                 {/* Office Location */}
                 {offices.map((office, index) => (
                   <Card 
                     key={index} 
-                    className="group hover:shadow-xl transition-all duration-300 cursor-pointer border-2"
+                    className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-2 bg-white dark:bg-gray-800"
                     style={{ 
                       borderColor: hoveredOffice === office.city 
                         ? 'var(--primary-color)' 
                         : 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)',
-                      transform: hoveredOffice === office.city ? 'scale(1.05)' : 'scale(1)'
+                      transform: hoveredOffice === office.city ? 'scale(1.02)' : 'scale(1)'
                     }}
                     onMouseEnter={() => setHoveredOffice(office.city)}
                     onMouseLeave={() => setHoveredOffice(null)}
@@ -661,19 +659,19 @@ export default function Contact() {
             </div>
 
             {/* Stats Section */}
-            <div className="rounded-2xl p-6 border" style={{ 
+            <div className="rounded-xl p-5 border" style={{ 
               backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)',
               borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
             }}>
-              <div className="text-center mb-6">
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+              <div className="text-center mb-5">
+                <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-2">
                   Why Choose Our Support
                 </h3>
                 <p className="text-gray-600 dark:text-gray-400">
                   We're committed to providing exceptional customer service
                 </p>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                 <StatCard 
                   icon={Users} 
                   value={50000} 
@@ -714,15 +712,15 @@ export default function Contact() {
         {/* Contact Form Tab */}
         {activeTab === 'form' && (
           <div className="max-w-4xl mx-auto">
-            <Card className="shadow-2xl border-2 bg-white dark:bg-gray-800">
+            <Card className="shadow-lg border-2 bg-white dark:bg-gray-800">
               <CardHeader className="border-b border-gray-200 dark:border-gray-700" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
-                <CardTitle className="flex items-center text-2xl md:text-3xl">
-                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center mr-4" style={{ backgroundColor: 'var(--primary-color)' }}>
-                    <Send className="w-6 h-6 text-white" />
+                <CardTitle className="flex items-center text-xl md:text-2xl">
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center mr-3" style={{ backgroundColor: 'var(--primary-color)' }}>
+                    <Send className="w-5 h-5 text-white" />
                   </div>
                   Send us a Message
                 </CardTitle>
-                <p className="text-gray-600 dark:text-gray-400 mt-2 text-lg">
+                <p className="text-gray-600 dark:text-gray-400 mt-2">
                   Fill out the form below and we'll get back to you within 24 hours
                 </p>
               </CardHeader>
@@ -1017,10 +1015,10 @@ export default function Contact() {
             <div className="text-center mb-5">
               <div className="flex items-center justify-center mb-3">
                 <div className="p-3 rounded-full" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                  <HelpCircle className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+                  <HelpCircle className="w-7 h-7" style={{ color: 'var(--primary-color)' }} />
                 </div>
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
                 Frequently Asked Questions
               </h2>
               <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -1031,26 +1029,26 @@ export default function Contact() {
             {/* FAQ Search */}
             <div className="max-w-2xl mx-auto mb-4">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                 <Input
                   type="text"
                   placeholder="Search frequently asked questions..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 h-11"
+                  className="pl-10 h-10 bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600"
                 />
               </div>
             </div>
 
             {/* FAQ Categories */}
-            <div className="max-w-5xl mx-auto mb-5">
+            <div className="max-w-5xl mx-auto mb-4">
               <div className="flex flex-wrap gap-2 justify-center">
                 {faqCategories.map((category) => (
                   <Button
                     key={category.id}
                     variant={activeFAQCategory === category.id ? "default" : "outline"}
                     onClick={() => setActiveFAQCategory(category.id)}
-                    className="mb-2 text-white"
+                    className="mb-2 h-9"
                     style={{
                       backgroundColor: activeFAQCategory === category.id ? 'var(--primary-color)' : 'transparent',
                       borderColor: 'var(--primary-color)',
@@ -1066,24 +1064,24 @@ export default function Contact() {
             {/* FAQ Items */}
             <div className="max-w-4xl mx-auto space-y-2">
               {filteredFAQs.map((faq) => (
-                <Card key={faq.id} className="transition-colors hover:border-opacity-50" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }}>
+                <Card key={faq.id} className="transition-colors hover:border-opacity-50 bg-white dark:bg-gray-800" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }}>
                   <CardContent className="p-0">
                     <button
                       onClick={() => setExpandedFAQ(expandedFAQ === faq.id ? null : faq.id)}
-                      className="w-full p-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                      className="w-full p-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                     >
-                      <span className="text-base font-medium text-gray-900 dark:text-white pr-4">
+                      <span className="text-sm md:text-base font-medium text-gray-900 dark:text-white pr-4">
                         {faq.question}
                       </span>
                       {expandedFAQ === faq.id ? (
-                        <ChevronUp className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                        <ChevronUp className="w-4 h-4 text-gray-400 flex-shrink-0" />
                       ) : (
-                        <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                        <ChevronDown className="w-4 h-4 text-gray-400 flex-shrink-0" />
                       )}
                     </button>
                     {expandedFAQ === faq.id && (
                       <div className="px-4 pb-4 border-t border-gray-200 dark:border-gray-700">
-                        <p className="text-gray-600 dark:text-gray-400 mt-3">
+                        <p className="text-gray-600 dark:text-gray-400 mt-3 text-sm md:text-base">
                           {faq.answer}
                         </p>
                         {faq.helpful && (
