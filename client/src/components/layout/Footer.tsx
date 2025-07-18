@@ -386,7 +386,7 @@ export default function Footer() {
                           <span className="flex-1">Login</span>
                         </button>
                         <button 
-                          onClick={() => { setLocation('/account'); closeMenu(); }}
+                          onClick={() => { setIsLoginOpen(true); closeMenu(); }}
                           className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
                         >
                           <UserCircle className="w-4 h-4 mr-2 theme-color" />
