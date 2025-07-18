@@ -391,7 +391,7 @@ export default function Compare() {
               <div className="grid gap-2">
                 {getAIInsights().map((insight, index) => (
                   <div key={index} className="flex items-start gap-2 p-2 bg-white dark:bg-gray-800 rounded-lg">
-                    <Zap className="w-3 h-3 text-yellow-500 mt-0.5 flex-shrink-0" />
+                    <Zap className="w-3 h-3 mt-0.5 flex-shrink-0" style={{ color: 'var(--primary-color)' }} />
                     <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300">{insight}</p>
                   </div>
                 ))}
@@ -515,7 +515,7 @@ export default function Compare() {
                         {selectedProducts.map((product) => (
                           <td key={product.id} className="p-4 text-center">
                             <div className="space-y-1">
-                              <div className="text-2xl font-bold text-green-600">
+                              <div className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>
                                 ${product.price}
                               </div>
                               {product.originalPrice && (
@@ -534,7 +534,7 @@ export default function Compare() {
                         {selectedProducts.map((product) => (
                           <td key={product.id} className="p-4 text-center">
                             <div className="flex items-center justify-center space-x-1 mb-1">
-                              <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                              <Star className="w-4 h-4 fill-current" style={{ color: 'var(--primary-color)' }} />
                               <span className="font-semibold">{product.rating}</span>
                             </div>
                             <div className="text-sm text-gray-500">
@@ -569,12 +569,12 @@ export default function Compare() {
                                 size="sm"
                                 variant="outline"
                                 onClick={() => togglePriceAlert(product.id)}
-                                className={priceAlerts[product.id] ? 'bg-yellow-100 border-yellow-400' : ''}
+                                style={priceAlerts[product.id] ? { backgroundColor: 'color-mix(in srgb, var(--primary-color) 15%, transparent)', borderColor: 'var(--primary-color)' } : {}}
                               >
                                 <Bell className="w-4 h-4 mr-1" />
                                 {priceAlerts[product.id] ? 'Alert On' : 'Price Alert'}
                               </Button>
-                              <Button className="w-full" size="sm">
+                              <Button className="w-full" size="sm" style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
                                 <ShoppingCart className="w-4 h-4 mr-2" />
                                 Add to Cart
                               </Button>
@@ -661,7 +661,7 @@ export default function Compare() {
               <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-md mx-auto">
                 Search and add products above to start comparing their features, specifications, and pricing.
               </p>
-              <Button onClick={() => setShowSearch(true)}>
+              <Button onClick={() => setShowSearch(true)} style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
                 <Plus className="w-4 h-4 mr-2" />
                 Add Products to Compare
               </Button>

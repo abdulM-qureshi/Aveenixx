@@ -406,7 +406,7 @@ export default function Wishlist() {
                         </Badge>
                       )}
                       {item.targetPrice && item.price <= item.targetPrice && (
-                        <Badge className="bg-green-500 text-white">
+                        <Badge style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}>
                           <Target className="w-3 h-3 mr-1" />
                           Target Price!
                         </Badge>
@@ -454,7 +454,8 @@ export default function Wishlist() {
                         {[...Array(5)].map((_, i) => (
                           <svg
                             key={i}
-                            className={`w-4 h-4 ${i < Math.floor(item.rating) ? 'text-yellow-400' : 'text-gray-300'}`}
+                            className="w-4 h-4"
+                            style={{ color: i < Math.floor(item.rating) ? 'var(--primary-color)' : '#d1d5db' }}
                             fill="currentColor"
                             viewBox="0 0 20 20"
                           >
@@ -480,12 +481,12 @@ export default function Wishlist() {
                     
                     {item.targetPrice && (
                       <div className="flex items-center gap-2 text-sm">
-                        <Target className="w-4 h-4 text-blue-500" />
+                        <Target className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                         <span className="text-gray-600 dark:text-gray-400">
                           Target: ${item.targetPrice.toFixed(2)}
                         </span>
                         {item.price <= item.targetPrice && (
-                          <Badge className="bg-green-100 text-green-800 text-xs">
+                          <Badge className="text-xs" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 15%, transparent)', color: 'var(--primary-color)' }}>
                             Reached!
                           </Badge>
                         )}
@@ -498,6 +499,7 @@ export default function Wishlist() {
                         className="flex-1"
                         onClick={() => handleAddToCart(item)}
                         disabled={!item.inStock}
+                        style={item.inStock ? { backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' } : {}}
                       >
                         <ShoppingCart className="w-4 h-4 mr-2" />
                         {item.inStock ? 'Add to Cart' : 'Out of Stock'}
@@ -575,7 +577,7 @@ export default function Wishlist() {
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="text-sm font-bold text-green-600">${item.price}</p>
+                        <p className="text-sm font-bold" style={{ color: 'var(--primary-color)' }}>${item.price}</p>
                         <p className="text-xs text-gray-500 line-through">${oldPrice.toFixed(2)}</p>
                       </div>
                     </div>
@@ -588,21 +590,21 @@ export default function Wishlist() {
 
         {/* Wishlist Sharing */}
         {activeWishlist.isPublic && (
-          <Card className="mt-6 border-green-200 bg-green-50 dark:bg-green-900 dark:border-green-800">
+          <Card className="mt-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)', backgroundColor: 'color-mix(in srgb, var(--primary-color) 8%, transparent)' }}>
             <CardContent className="p-4">
-              <h3 className="text-lg font-semibold mb-3 flex items-center text-green-800 dark:text-green-200">
-                <Users className="w-5 h-5 mr-2" />
+              <h3 className="text-lg font-semibold mb-3 flex items-center text-gray-900 dark:text-white">
+                <Users className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                 Public Wishlist
               </h3>
-              <p className="text-sm text-green-700 dark:text-green-300 mb-3">
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
                 This wishlist is public and can be viewed by others. Perfect for gift registries and sharing with friends and family.
               </p>
               <div className="flex flex-wrap gap-2">
-                <Button size="sm" variant="outline" className="border-green-300 text-green-700 hover:bg-green-100 dark:border-green-600 dark:text-green-300 dark:hover:bg-green-800">
+                <Button size="sm" variant="outline" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 50%, transparent)', color: 'var(--primary-color)' }}>
                   <Share2 className="w-4 h-4 mr-2" />
                   Share Link
                 </Button>
-                <Button size="sm" variant="outline" className="border-green-300 text-green-700 hover:bg-green-100 dark:border-green-600 dark:text-green-300 dark:hover:bg-green-800">
+                <Button size="sm" variant="outline" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 50%, transparent)', color: 'var(--primary-color)' }}>
                   <Gift className="w-4 h-4 mr-2" />
                   Gift Registry Mode
                 </Button>
@@ -630,7 +632,7 @@ export default function Wishlist() {
                 >
                   Cancel
                 </Button>
-                <Button onClick={createNewWishlist}>
+                <Button onClick={createNewWishlist} style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
                   Create
                 </Button>
               </div>
