@@ -284,23 +284,23 @@ export default function Contact() {
   };
 
   const handleScheduleCall = () => {
-    // Placeholder for scheduling integration (Calendly, etc.)
-    alert('Schedule Call functionality would integrate with your preferred scheduling system (Calendly, Acuity, etc.)');
+    setFormData(prev => ({ ...prev, category: 'schedule-call', subject: 'Schedule a Call Request' }));
+    setActiveTab('form');
   };
 
   const handleRequestDemo = () => {
-    // Placeholder for demo request
-    alert('Request Demo functionality would open a demo request form or redirect to a demo booking page');
+    setFormData(prev => ({ ...prev, category: 'demo-request', subject: 'Demo Request' }));
+    setActiveTab('form');
   };
 
   const handleGetQuote = () => {
-    // Placeholder for quote request
-    alert('Get Quote functionality would open a quote request form or redirect to pricing calculator');
+    setFormData(prev => ({ ...prev, category: 'quote-request', subject: 'Quote Request' }));
+    setActiveTab('form');
   };
 
   const handleReportIssue = () => {
-    // Placeholder for issue reporting
-    alert('Report Issue functionality would open a support ticket form or redirect to help desk');
+    setFormData(prev => ({ ...prev, category: 'technical', subject: 'Issue Report' }));
+    setActiveTab('form');
   };
 
 
@@ -804,6 +804,10 @@ export default function Contact() {
                       } as React.CSSProperties}
                     >
                       <option value="general">General Inquiry</option>
+                      <option value="schedule-call">Schedule a Call</option>
+                      <option value="demo-request">Request Demo</option>
+                      <option value="quote-request">Get Quote</option>
+                      <option value="technical">Report Issue</option>
                       <option value="support">Technical Support</option>
                       <option value="billing">Billing Question</option>
                       <option value="partnership">Partnership</option>
@@ -814,18 +818,22 @@ export default function Contact() {
                     </select>
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                       {formData.category === 'urgent' && '⚡ Urgent: 2-4 hours response time'}
+                      {formData.category === 'schedule-call' && '📞 Schedule Call: We will contact you within 4 hours to arrange a call'}
+                      {formData.category === 'demo-request' && '🎯 Demo Request: We will schedule your demo within 24 hours'}
+                      {formData.category === 'quote-request' && '💰 Quote Request: Custom pricing within 24 hours'}
+                      {formData.category === 'technical' && '🔧 Issue Report: 2-4 hours response time for technical issues'}
                       {formData.category === 'support' && '🔧 Support: 4-8 hours response time'}
                       {formData.category === 'billing' && '💳 Billing: 8-24 hours response time'}
                       {formData.category === 'sales' && '💼 Sales: 2-6 hours response time'}
-                      {formData.category === 'demo' && '🎯 Demo: We\'ll schedule within 24 hours'}
+                      {formData.category === 'demo' && '🎯 Demo: We will schedule within 24 hours'}
                       {formData.category === 'partnership' && '🤝 Partnership: 1-2 business days'}
                       {formData.category === 'feedback' && '📝 Feedback: 24-48 hours response time'}
                       {formData.category === 'general' && '📧 General: 24 hours response time'}
                     </p>
                   </div>
 
-                  {/* Conditional Phone Number for Urgent Support */}
-                  {formData.category === 'urgent' && (
+                  {/* Conditional Phone Number for Urgent Support and Schedule Call */}
+                  {(formData.category === 'urgent' || formData.category === 'schedule-call') && (
                     <div>
                       <Label htmlFor="phone" className="text-base font-medium">
                         Phone Number <span className="text-red-500">*</span>
@@ -836,15 +844,18 @@ export default function Contact() {
                         type="tel"
                         value={formData.phone || ''}
                         onChange={handleInputChange}
-                        required={formData.category === 'urgent'}
+                        required={formData.category === 'urgent' || formData.category === 'schedule-call'}
                         className={`mt-2 h-12 ${formErrors.phone ? 'border-red-500' : ''}`}
-                        placeholder="Enter your phone number for urgent support"
+                        placeholder={formData.category === 'schedule-call' ? 'Enter your phone number for the scheduled call' : 'Enter your phone number for urgent support'}
                       />
                       {formErrors.phone && (
                         <p className="text-red-500 text-sm mt-1">{formErrors.phone}</p>
                       )}
                       <p className="text-sm text-amber-600 dark:text-amber-400 mt-1">
-                        📞 For urgent support, we may call you directly to resolve the issue faster
+                        {formData.category === 'schedule-call' ? 
+                          '📞 We will call you at this number to schedule your consultation' : 
+                          '📞 For urgent support, we may call you directly to resolve the issue faster'
+                        }
                       </p>
                     </div>
                   )}
