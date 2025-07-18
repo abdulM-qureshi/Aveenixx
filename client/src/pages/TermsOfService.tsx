@@ -71,15 +71,21 @@ export default function TermsOfService() {
                 backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, white)',
                 borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
               }}>
-                <Scale className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+                {activeTab === 'terms' && <Scale className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />}
+                {activeTab === 'buyer-protection' && <ShieldCheck className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />}
+                {activeTab === 'cashback-program' && <Gift className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />}
               </div>
             </div>
             
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-              Terms of Service
+              {activeTab === 'terms' && 'Terms of Service'}
+              {activeTab === 'buyer-protection' && 'Buyer Protection'}
+              {activeTab === 'cashback-program' && 'Cashback Program'}
             </h1>
             <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
-              Comprehensive terms and conditions governing your use of our services, including Buyer Protection and Cashback Program policies.
+              {activeTab === 'terms' && 'Comprehensive terms and conditions governing your use of our services, including Buyer Protection and Cashback Program policies.'}
+              {activeTab === 'buyer-protection' && 'Your satisfaction and security are our top priority. Our comprehensive Buyer Protection Program ensures safe, secure, and hassle-free shopping experience.'}
+              {activeTab === 'cashback-program' && 'Earn cashback on every purchase with our rewards program. Join thousands of satisfied customers earning rewards on their purchases.'}
             </p>
           </div>
         </div>
