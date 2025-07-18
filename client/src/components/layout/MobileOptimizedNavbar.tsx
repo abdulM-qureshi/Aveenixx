@@ -7,7 +7,11 @@ import WishlistModal from "../wishlist/WishlistModal";
 import MobileBottomNav from "./MobileBottomNav";
 import { useAuth } from "../providers/AuthProvider";
 
-export default function MobileOptimizedNavbar() {
+interface MobileOptimizedNavbarProps {
+  subtitle?: string;
+}
+
+export default function MobileOptimizedNavbar({ subtitle = "Express" }: MobileOptimizedNavbarProps) {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
@@ -66,7 +70,7 @@ export default function MobileOptimizedNavbar() {
               <div className="flex flex-col">
                 <span className="text-2xl font-bold text-gray-900 dark:text-white leading-tight">AVEENIX</span>
                 <div className="flex items-center space-x-2 -mt-1 self-end">
-                  <span className="text-xs text-gray-500 dark:text-gray-400">Express</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">{subtitle}</span>
                 </div>
               </div>
             </div>
