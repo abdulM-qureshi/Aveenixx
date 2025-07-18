@@ -668,15 +668,17 @@ Preferred communication style: Simple, everyday language.
 - ✅ **Mobile Spacing Optimization**: Reduced padding (px-3 py-2), text size (text-xs), and icon sizes (w-3 h-3) for mobile
 - ✅ **Text Prevention**: Added whitespace-nowrap and min-w-0 classes to prevent text wrapping and cutting issues
 
-### July 18, 2025 - Compare & Wishlist Color Theme Implementation
-- ✅ **Compare Page Blue Theme**: Added blue gradient hero section (from-blue-50 to-indigo-100) with blue accent colors throughout
-- ✅ **Blue Icon Containers**: Added circular icon containers with blue backgrounds for Compare page branding
-- ✅ **Blue Action Bars**: Updated action bars and analytics panels with blue gradients and accent colors
-- ✅ **Wishlist Page Pink Theme**: Added pink gradient hero section (from-pink-50 to-rose-100) with pink accent colors throughout
-- ✅ **Pink Card Styling**: Enhanced wishlist selector with pink gradient cards and pink-themed buttons
-- ✅ **Pink Analytics Integration**: Updated analytics icons (Target, Gift) to use pink colors for consistency
-- ✅ **Theme Color Consistency**: Applied blue theme to Compare page and pink theme to Wishlist page matching notification system colors
-- ✅ **Professional Visual Enhancement**: Both pages now have distinctive, visually appealing color schemes while maintaining accessibility
+### July 18, 2025 - Compare & Wishlist Global Color System Implementation
+- ✅ **Global Color System Integration**: Replaced hardcoded blue/pink colors with var(--primary-color) global color system
+- ✅ **Hero Section Global Colors**: Both Compare and Wishlist pages now use dynamic hero sections with color-mix gradients based on user's selected theme
+- ✅ **Dynamic Icon Containers**: Icon containers adapt to user's selected theme color with proper opacity mixing
+- ✅ **Adaptive Action Bars**: Action bars and analytics panels use global color variables for consistent theming
+- ✅ **Theme-Responsive Cards**: Wishlist selector and Compare action bars use global colors with proper color-mix opacity
+- ✅ **Dynamic Analytics Icons**: All analytics icons (Target, Gift, BarChart, Lightbulb) now use var(--primary-color)
+- ✅ **User Color Preference Support**: Pages now adapt to any user-selected theme color (yellow, blue, green, purple, etc.)
+- ✅ **Enhanced Visual Contrast**: Global color system provides better visual contrast and user customization
+- ✅ **Consistent Theming**: Both pages maintain professional styling while respecting user color preferences
+- ✅ **Color-Mix CSS Implementation**: Used modern CSS color-mix function for transparent gradients and adaptive theming
 - ✅ **Mobile Navigation Updates**: Fixed MobileBottomNav to navigate to /account instead of /dashboard for logged-in users
 - ✅ **Register Page Updates**: Updated Register page "Sign in" button to navigate to home page instead of login page
 - ✅ **Enhanced Dashboard Updates**: Updated EnhancedDashboard login button to navigate to home page
