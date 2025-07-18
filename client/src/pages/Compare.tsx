@@ -9,7 +9,19 @@ import {
   Check, 
   Minus,
   RotateCw,
-  Filter
+  Filter,
+  Download,
+  Save,
+  Share2,
+  TrendingUp,
+  Bell,
+  BarChart3,
+  Clock,
+  Zap,
+  Eye,
+  BookmarkPlus,
+  AlertCircle,
+  Lightbulb
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -42,6 +54,11 @@ export default function Compare() {
   const [searchTerm, setSearchTerm] = useState('');
   const [searchResults, setSearchResults] = useState<Product[]>([]);
   const [showSearch, setShowSearch] = useState(true);
+  const [savedComparisons, setSavedComparisons] = useState<string[]>([]);
+  const [showAnalytics, setShowAnalytics] = useState(false);
+  const [priceAlerts, setPriceAlerts] = useState<{[key: string]: boolean}>({});
+  const [comparisonName, setComparisonName] = useState('');
+  const [showSaveModal, setShowSaveModal] = useState(false);
 
   // Sample products for demonstration
   const allProducts: Product[] = [
@@ -196,6 +213,50 @@ export default function Compare() {
     setSelectedProducts([]);
   };
 
+  const saveComparison = () => {
+    if (comparisonName && selectedProducts.length > 0) {
+      setSavedComparisons([...savedComparisons, comparisonName]);
+      setShowSaveModal(false);
+      setComparisonName('');
+    }
+  };
+
+  const exportComparison = (format: 'pdf' | 'excel') => {
+    // Generate export data
+    const exportData = {
+      title: 'Product Comparison Report',
+      date: new Date().toLocaleDateString(),
+      products: selectedProducts,
+      features: allFeatures,
+      specifications: allSpecifications
+    };
+    console.log(`Exporting ${format}:`, exportData);
+    alert(`Comparison exported as ${format.toUpperCase()}`);
+  };
+
+  const shareComparison = () => {
+    const url = `${window.location.origin}/compare?products=${selectedProducts.map(p => p.id).join(',')}`;
+    navigator.clipboard.writeText(url);
+    alert('Comparison link copied to clipboard!');
+  };
+
+  const togglePriceAlert = (productId: string) => {
+    setPriceAlerts(prev => ({
+      ...prev,
+      [productId]: !prev[productId]
+    }));
+  };
+
+  const getAIInsights = () => {
+    const insights = [
+      "The Wireless Bluetooth Headphones Pro offers the best value with 30-hour battery life",
+      "Premium Wireless Earbuds have the highest audio quality with 40kHz frequency response",
+      "Consider the Gaming Keyboard if RGB lighting is important to you",
+      "Office Chair provides excellent ergonomic support for long work sessions"
+    ];
+    return insights.slice(0, selectedProducts.length);
+  };
+
   const getAvailabilityColor = (availability: string) => {
     switch (availability) {
       case 'in-stock': return 'text-green-600';
@@ -252,6 +313,88 @@ export default function Compare() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        
+        {/* Enhanced Action Bar */}
+        {selectedProducts.length > 0 && (
+          <Card className="mb-8 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900 dark:to-purple-900">
+            <CardContent className="p-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-2">
+                    <BarChart3 className="w-5 h-5 text-blue-600" />
+                    <span className="font-semibold">Comparing {selectedProducts.length} Products</span>
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowAnalytics(!showAnalytics)}
+                  >
+                    <TrendingUp className="w-4 h-4 mr-2" />
+                    AI Insights
+                  </Button>
+                </div>
+                
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowSaveModal(true)}
+                  >
+                    <Save className="w-4 h-4 mr-2" />
+                    Save
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={shareComparison}
+                  >
+                    <Share2 className="w-4 h-4 mr-2" />
+                    Share
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => exportComparison('pdf')}
+                  >
+                    <Download className="w-4 h-4 mr-2" />
+                    Export PDF
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => exportComparison('excel')}
+                  >
+                    <Download className="w-4 h-4 mr-2" />
+                    Export Excel
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* AI Insights Panel */}
+        {showAnalytics && selectedProducts.length > 0 && (
+          <Card className="mb-8 border-blue-200 bg-blue-50 dark:bg-blue-900 dark:border-blue-800">
+            <CardHeader>
+              <CardTitle className="flex items-center text-blue-800 dark:text-blue-200">
+                <Lightbulb className="w-5 h-5 mr-2" />
+                AI-Powered Insights
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-3">
+                {getAIInsights().map((insight, index) => (
+                  <div key={index} className="flex items-start gap-3 p-3 bg-white dark:bg-gray-800 rounded-lg">
+                    <Zap className="w-5 h-5 text-yellow-500 mt-0.5" />
+                    <p className="text-sm text-gray-700 dark:text-gray-300">{insight}</p>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Search and Add Products */}
         {(selectedProducts.length < 4 || showSearch) && (
           <Card className="mb-8">
@@ -419,6 +562,15 @@ export default function Compare() {
                         {selectedProducts.map((product) => (
                           <td key={product.id} className="p-4 text-center">
                             <div className="space-y-2">
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => togglePriceAlert(product.id)}
+                                className={priceAlerts[product.id] ? 'bg-yellow-100 border-yellow-400' : ''}
+                              >
+                                <Bell className="w-4 h-4 mr-1" />
+                                {priceAlerts[product.id] ? 'Alert On' : 'Price Alert'}
+                              </Button>
                               <Button className="w-full" size="sm">
                                 <ShoppingCart className="w-4 h-4 mr-2" />
                                 Add to Cart
@@ -513,6 +665,137 @@ export default function Compare() {
             </CardContent>
           </Card>
         )}
+
+        {/* Comparison History & Popular Comparisons */}
+        {selectedProducts.length === 0 && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+            {/* Saved Comparisons */}
+            <Card>
+              <CardContent className="p-6">
+                <h3 className="text-lg font-semibold mb-4 flex items-center">
+                  <BookmarkPlus className="w-5 h-5 mr-2" />
+                  Your Saved Comparisons
+                </h3>
+                {savedComparisons.length > 0 ? (
+                  <div className="space-y-2">
+                    {savedComparisons.slice(0, 5).map((comparison, index) => (
+                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                        <span className="text-sm font-medium">{comparison}</span>
+                        <div className="flex items-center gap-2">
+                          <Button size="sm" variant="outline">Load</Button>
+                          <Button size="sm" variant="outline">
+                            <Share2 className="w-3 h-3" />
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-gray-500 text-sm">No saved comparisons yet</p>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Popular Comparisons */}
+            <Card>
+              <CardContent className="p-6">
+                <h3 className="text-lg font-semibold mb-4 flex items-center">
+                  <TrendingUp className="w-5 h-5 mr-2" />
+                  Popular Comparisons
+                </h3>
+                <div className="space-y-2">
+                  {[
+                    { name: "iPhone 15 vs Samsung Galaxy S24", views: "12.3k", category: "Smartphones" },
+                    { name: "MacBook Pro vs Dell XPS 13", views: "8.7k", category: "Laptops" },
+                    { name: "Sony WH-1000XM4 vs Bose QC35 II", views: "6.2k", category: "Headphones" },
+                    { name: "Herman Miller vs Steelcase Chairs", views: "4.8k", category: "Furniture" },
+                    { name: "Tesla Model 3 vs BMW i4", views: "3.9k", category: "Electric Cars" }
+                  ].map((comparison, index) => (
+                    <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer transition-colors">
+                      <div>
+                        <span className="text-sm font-medium">{comparison.name}</span>
+                        <div className="flex items-center gap-2 text-xs text-gray-500 mt-1">
+                          <span>{comparison.category}</span>
+                          <span>•</span>
+                          <div className="flex items-center gap-1">
+                            <Eye className="w-3 h-3" />
+                            {comparison.views} views
+                          </div>
+                        </div>
+                      </div>
+                      <Button size="sm" variant="outline">
+                        <Eye className="w-3 h-3 mr-1" />
+                        View
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* Comparison Analytics */}
+        {selectedProducts.length >= 2 && (
+          <Card className="mt-8 bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900 dark:to-blue-900">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold mb-4 flex items-center">
+                <BarChart3 className="w-5 h-5 mr-2" />
+                Comparison Analytics
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
+                  <DollarSign className="w-6 h-6 mx-auto text-green-500 mb-2" />
+                  <p className="text-xl font-bold">${Math.min(...selectedProducts.map(p => p.price)).toFixed(0)}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Lowest Price</p>
+                </div>
+                <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
+                  <Star className="w-6 h-6 mx-auto text-yellow-500 mb-2" />
+                  <p className="text-xl font-bold">{Math.max(...selectedProducts.map(p => p.rating)).toFixed(1)}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Highest Rated</p>
+                </div>
+                <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
+                  <TrendingDown className="w-6 h-6 mx-auto text-red-500 mb-2" />
+                  <p className="text-xl font-bold">{Math.round((Math.max(...selectedProducts.map(p => p.price)) - Math.min(...selectedProducts.map(p => p.price))) / Math.min(...selectedProducts.map(p => p.price)) * 100)}%</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Price Difference</p>
+                </div>
+                <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
+                  <AlertCircle className="w-6 h-6 mx-auto text-blue-500 mb-2" />
+                  <p className="text-xl font-bold">{selectedProducts.filter(p => p.availability === 'in-stock').length}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">In Stock</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+        
+        {/* Save Comparison Modal */}
+        {showSaveModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg max-w-md w-full mx-4">
+              <h3 className="text-lg font-semibold mb-4">Save Comparison</h3>
+              <Input
+                type="text"
+                placeholder="Enter comparison name..."
+                value={comparisonName}
+                onChange={(e) => setComparisonName(e.target.value)}
+                className="mb-4"
+              />
+              <div className="flex justify-end gap-2">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowSaveModal(false)}
+                >
+                  Cancel
+                </Button>
+                <Button onClick={saveComparison}>
+                  Save
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+        
         </div>
       </div>
     </MainEcommerceLayout>

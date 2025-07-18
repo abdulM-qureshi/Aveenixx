@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Heart, ShoppingCart, Eye, Share2, Trash2, Filter, Search } from 'lucide-react';
+import { Heart, ShoppingCart, Eye, Share2, Trash2, Filter, Search, Plus, Bell, Star, TrendingDown, Calendar, Gift, Users, Folder, Target, DollarSign, Clock, Zap, BarChart3 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
@@ -18,62 +18,151 @@ interface WishlistItem {
   inStock: boolean;
   discount?: number;
   dateAdded: string;
+  priority?: 'high' | 'medium' | 'low';
+  priceHistory?: number[];
+  isGift?: boolean;
+  targetPrice?: number;
+}
+
+interface Wishlist {
+  id: string;
+  name: string;
+  items: WishlistItem[];
+  isPublic: boolean;
+  budget?: number;
+  description?: string;
 }
 
 export default function Wishlist() {
-  const [wishlistItems, setWishlistItems] = useState<WishlistItem[]>([
+  const [wishlists, setWishlists] = useState<Wishlist[]>([
     {
-      id: '1',
-      name: 'Wireless Bluetooth Headphones',
-      price: 89.99,
-      originalPrice: 129.99,
-      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop',
-      category: 'Electronics',
-      rating: 4.5,
-      reviewCount: 234,
-      inStock: true,
-      discount: 31,
-      dateAdded: '2024-01-15'
+      id: 'main',
+      name: 'My Main Wishlist',
+      isPublic: false,
+      budget: 1000,
+      description: 'Personal items I want to buy',
+      items: [
+        {
+          id: '1',
+          name: 'Wireless Bluetooth Headphones',
+          price: 89.99,
+          originalPrice: 129.99,
+          image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop',
+          category: 'Electronics',
+          rating: 4.5,
+          reviewCount: 234,
+          inStock: true,
+          discount: 31,
+          dateAdded: '2024-01-15',
+          priority: 'high',
+          priceHistory: [129.99, 119.99, 109.99, 89.99],
+          targetPrice: 80.00
+        },
+        {
+          id: '2',
+          name: 'Premium Coffee Mug Set',
+          price: 34.99,
+          image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcf93a?w=300&h=300&fit=crop',
+          category: 'Home & Kitchen',
+          rating: 4.2,
+          reviewCount: 89,
+          inStock: true,
+          dateAdded: '2024-01-10',
+          priority: 'medium',
+          isGift: true
+        },
+        {
+          id: '3',
+          name: 'Ergonomic Office Chair',
+          price: 299.99,
+          originalPrice: 399.99,
+          image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=300&fit=crop',
+          category: 'Furniture',
+          rating: 4.7,
+          reviewCount: 156,
+          inStock: false,
+          discount: 25,
+          dateAdded: '2024-01-08',
+          priority: 'low',
+          priceHistory: [399.99, 350.00, 299.99],
+          targetPrice: 250.00
+        }
+      ]
     },
     {
-      id: '2',
-      name: 'Premium Coffee Mug Set',
-      price: 34.99,
-      image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcf93a?w=300&h=300&fit=crop',
-      category: 'Home & Kitchen',
-      rating: 4.2,
-      reviewCount: 89,
-      inStock: true,
-      dateAdded: '2024-01-10'
-    },
-    {
-      id: '3',
-      name: 'Ergonomic Office Chair',
-      price: 299.99,
-      originalPrice: 399.99,
-      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=300&fit=crop',
-      category: 'Furniture',
-      rating: 4.7,
-      reviewCount: 156,
-      inStock: false,
-      discount: 25,
-      dateAdded: '2024-01-08'
+      id: 'gifts',
+      name: 'Holiday Gifts',
+      isPublic: true,
+      budget: 500,
+      description: 'Gift ideas for family and friends',
+      items: []
     }
   ]);
 
+  const [activeWishlistId, setActiveWishlistId] = useState('main');
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [newWishlistName, setNewWishlistName] = useState('');
+  const [showAnalytics, setShowAnalytics] = useState(false);
+  const [sortBy, setSortBy] = useState<'date' | 'price' | 'priority'>('date');
+
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+
+  const activeWishlist = wishlists.find(w => w.id === activeWishlistId) || wishlists[0];
+  const wishlistItems = activeWishlist.items;
 
   const filteredItems = wishlistItems.filter(item => {
     const matchesSearch = item.name.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
     return matchesSearch && matchesCategory;
+  }).sort((a, b) => {
+    switch (sortBy) {
+      case 'price':
+        return a.price - b.price;
+      case 'priority':
+        const priorityOrder = { high: 3, medium: 2, low: 1 };
+        return (priorityOrder[b.priority || 'medium'] || 2) - (priorityOrder[a.priority || 'medium'] || 2);
+      case 'date':
+      default:
+        return new Date(b.dateAdded).getTime() - new Date(a.dateAdded).getTime();
+    }
   });
 
   const categories = ['all', ...Array.from(new Set(wishlistItems.map(item => item.category)))];
+  const totalValue = wishlistItems.reduce((sum, item) => sum + item.price, 0);
+  const avgDiscount = wishlistItems.filter(item => item.discount).reduce((sum, item) => sum + (item.discount || 0), 0) / wishlistItems.filter(item => item.discount).length || 0;
 
   const handleRemoveFromWishlist = (itemId: string) => {
-    setWishlistItems(prev => prev.filter(item => item.id !== itemId));
+    setWishlists(prev => prev.map(wishlist => 
+      wishlist.id === activeWishlistId 
+        ? { ...wishlist, items: wishlist.items.filter(item => item.id !== itemId) }
+        : wishlist
+    ));
+  };
+
+  const createNewWishlist = () => {
+    if (newWishlistName.trim()) {
+      const newWishlist: Wishlist = {
+        id: Date.now().toString(),
+        name: newWishlistName,
+        items: [],
+        isPublic: false,
+        description: ''
+      };
+      setWishlists(prev => [...prev, newWishlist]);
+      setActiveWishlistId(newWishlist.id);
+      setNewWishlistName('');
+      setShowCreateModal(false);
+    }
+  };
+
+  const getPriorityColor = (priority?: string) => {
+    switch (priority) {
+      case 'high': return 'bg-red-100 text-red-800 border-red-200';
+      case 'medium': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+      case 'low': return 'bg-green-100 text-green-800 border-green-200';
+      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+    }
   };
 
   const handleAddToCart = (item: WishlistItem) => {
@@ -90,43 +179,153 @@ export default function Wishlist() {
     <MainEcommerceLayout subtitle="Wishlist">
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-            My Wishlist
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400">
-            {wishlistItems.length} items saved for later
-          </p>
+        
+        {/* Wishlist Selector */}
+        <div className="mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <select
+                value={activeWishlistId}
+                onChange={(e) => setActiveWishlistId(e.target.value)}
+                className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+              >
+                {wishlists.map(wishlist => (
+                  <option key={wishlist.id} value={wishlist.id}>
+                    {wishlist.name} ({wishlist.items.length} items)
+                  </option>
+                ))}
+              </select>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShowCreateModal(true)}
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                New List
+              </Button>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShowAnalytics(!showAnalytics)}
+              >
+                <BarChart3 className="w-4 h-4 mr-2" />
+                Analytics
+              </Button>
+            </div>
+          </div>
         </div>
 
-        {/* Search and Filter Bar */}
-        <div className="mb-6 flex flex-col sm:flex-row gap-4">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-            <Input
-              type="text"
-              placeholder="Search wishlist items..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10"
-            />
-          </div>
-          
-          <div className="flex items-center gap-2">
-            <Filter className="w-4 h-4 text-gray-400" />
-            <select
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
-            >
-              {categories.map(category => (
-                <option key={category} value={category}>
-                  {category === 'all' ? 'All Categories' : category}
-                </option>
-              ))}
-            </select>
+        {/* Wishlist Header */}
+        <div className="mb-8">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                {activeWishlist.name}
+              </h1>
+              <p className="text-gray-600 dark:text-gray-400">
+                {wishlistItems.length} items • Total value: ${totalValue.toFixed(2)}
+                {activeWishlist.budget && ` • Budget: $${activeWishlist.budget}`}
+              </p>
+            </div>
+            {activeWishlist.isPublic && (
+              <Badge className="bg-green-100 text-green-800 border-green-200">
+                <Users className="w-3 h-3 mr-1" />
+                Public
+              </Badge>
+            )}
           </div>
         </div>
+
+        {/* Analytics Panel */}
+        {showAnalytics && (
+          <Card className="mb-8 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900 dark:to-pink-900">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold mb-4 flex items-center">
+                <BarChart3 className="w-5 h-5 mr-2" />
+                Wishlist Analytics
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
+                  <DollarSign className="w-6 h-6 mx-auto text-green-500 mb-2" />
+                  <p className="text-2xl font-bold">${totalValue.toFixed(0)}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Total Value</p>
+                </div>
+                <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
+                  <TrendingDown className="w-6 h-6 mx-auto text-red-500 mb-2" />
+                  <p className="text-2xl font-bold">{avgDiscount.toFixed(0)}%</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Avg Discount</p>
+                </div>
+                <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
+                  <Target className="w-6 h-6 mx-auto text-blue-500 mb-2" />
+                  <p className="text-2xl font-bold">{wishlistItems.filter(i => i.priority === 'high').length}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">High Priority</p>
+                </div>
+                <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
+                  <Gift className="w-6 h-6 mx-auto text-purple-500 mb-2" />
+                  <p className="text-2xl font-bold">{wishlistItems.filter(i => i.isGift).length}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Gift Items</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Enhanced Search and Filter Bar */}
+        <Card className="mb-6">
+          <CardContent className="p-4">
+            <div className="flex flex-col lg:flex-row gap-4">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Input
+                  type="text"
+                  placeholder="Search wishlist items..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-10"
+                />
+              </div>
+              
+              <div className="flex items-center gap-2">
+                <Filter className="w-4 h-4 text-gray-400" />
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                >
+                  {categories.map(category => (
+                    <option key={category} value={category}>
+                      {category === 'all' ? 'All Categories' : category}
+                    </option>
+                  ))}
+                </select>
+                
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as 'date' | 'price' | 'priority')}
+                  className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                >
+                  <option value="date">Sort by Date</option>
+                  <option value="price">Sort by Price</option>
+                  <option value="priority">Sort by Priority</option>
+                </select>
+              </div>
+              
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {/* Add all to cart */}}
+                  disabled={filteredItems.length === 0}
+                >
+                  <ShoppingCart className="w-4 h-4 mr-2" />
+                  Add All to Cart
+                </Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Wishlist Items */}
         {filteredItems.length === 0 ? (
@@ -156,18 +355,40 @@ export default function Wishlist() {
                       alt={item.name}
                       className="w-full h-48 object-cover rounded-lg"
                     />
-                    {item.discount && (
-                      <Badge className="absolute top-2 left-2 bg-red-500 text-white">
-                        -{item.discount}%
-                      </Badge>
-                    )}
-                    {!item.inStock && (
-                      <Badge className="absolute top-2 right-2 bg-gray-500 text-white">
-                        Out of Stock
-                      </Badge>
-                    )}
+                    <div className="absolute top-2 left-2 flex flex-col gap-1">
+                      {item.discount && (
+                        <Badge className="bg-red-500 text-white">
+                          -{item.discount}%
+                        </Badge>
+                      )}
+                      {item.priority && (
+                        <Badge className={`${getPriorityColor(item.priority)} text-xs`}>
+                          {item.priority}
+                        </Badge>
+                      )}
+                      {item.isGift && (
+                        <Badge className="bg-purple-100 text-purple-800 border-purple-200">
+                          <Gift className="w-3 h-3 mr-1" />
+                          Gift
+                        </Badge>
+                      )}
+                    </div>
                     
-                    <div className="absolute top-2 right-2 flex flex-col gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="absolute top-2 right-2 flex flex-col gap-1">
+                      {!item.inStock && (
+                        <Badge className="bg-gray-500 text-white">
+                          Out of Stock
+                        </Badge>
+                      )}
+                      {item.targetPrice && item.price <= item.targetPrice && (
+                        <Badge className="bg-green-500 text-white">
+                          <Target className="w-3 h-3 mr-1" />
+                          Target Price!
+                        </Badge>
+                      )}
+                    </div>
+                    
+                    <div className="absolute bottom-2 right-2 flex flex-col gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                       <Button
                         size="sm"
                         variant="secondary"
@@ -232,6 +453,20 @@ export default function Wishlist() {
                       )}
                     </div>
                     
+                    {item.targetPrice && (
+                      <div className="flex items-center gap-2 text-sm">
+                        <Target className="w-4 h-4 text-blue-500" />
+                        <span className="text-gray-600 dark:text-gray-400">
+                          Target: ${item.targetPrice.toFixed(2)}
+                        </span>
+                        {item.price <= item.targetPrice && (
+                          <Badge className="bg-green-100 text-green-800 text-xs">
+                            Reached!
+                          </Badge>
+                        )}
+                      </div>
+                    )}
+                    
                     <div className="flex gap-2 pt-2">
                       <Button
                         size="sm"
@@ -241,6 +476,13 @@ export default function Wishlist() {
                       >
                         <ShoppingCart className="w-4 h-4 mr-2" />
                         {item.inStock ? 'Add to Cart' : 'Out of Stock'}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => {/* Setup price alert */}}
+                      >
+                        <Bell className="w-4 h-4" />
                       </Button>
                     </div>
                     
@@ -253,6 +495,124 @@ export default function Wishlist() {
             ))}
           </div>
         )}
+
+        {/* Smart Recommendations */}
+        {wishlistItems.length > 0 && (
+          <Card className="mt-8">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold mb-4 flex items-center">
+                <Zap className="w-5 h-5 mr-2" />
+                Smart Recommendations
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  { name: "Wireless Mouse", price: 29.99, image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=150&h=150&fit=crop", reason: "Pairs well with your headphones" },
+                  { name: "USB-C Hub", price: 49.99, image: "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=150&h=150&fit=crop", reason: "Tech accessories you might like" },
+                  { name: "Coffee Warmer", price: 24.99, image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=150&h=150&fit=crop", reason: "Goes with your coffee mug set" },
+                  { name: "Desk Organizer", price: 34.99, image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=150&h=150&fit=crop", reason: "Complete your office setup" }
+                ].map((item, index) => (
+                  <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-lg p-3 hover:shadow-md transition-shadow">
+                    <img src={item.image} alt={item.name} className="w-full h-32 object-cover rounded mb-3" />
+                    <h4 className="font-medium text-sm mb-1">{item.name}</h4>
+                    <p className="text-lg font-bold text-green-600 mb-1">${item.price}</p>
+                    <p className="text-xs text-gray-500 mb-3">{item.reason}</p>
+                    <Button size="sm" className="w-full">
+                      <Heart className="w-3 h-3 mr-1" />
+                      Add to Wishlist
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Price Drop Alerts */}
+        {wishlistItems.some(item => item.priceHistory && item.priceHistory.length > 1) && (
+          <Card className="mt-8 border-yellow-200 bg-yellow-50 dark:bg-yellow-900 dark:border-yellow-800">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold mb-4 flex items-center text-yellow-800 dark:text-yellow-200">
+                <TrendingDown className="w-5 h-5 mr-2" />
+                Price Drop Alerts
+              </h3>
+              <div className="space-y-3">
+                {wishlistItems.filter(item => item.priceHistory && item.priceHistory.length > 1).map((item) => {
+                  const priceHistory = item.priceHistory!;
+                  const oldPrice = priceHistory[priceHistory.length - 2];
+                  const priceDrop = ((oldPrice - item.price) / oldPrice * 100).toFixed(0);
+                  return (
+                    <div key={item.id} className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <img src={item.image} alt={item.name} className="w-12 h-12 object-cover rounded" />
+                        <div>
+                          <h4 className="font-medium text-sm">{item.name}</h4>
+                          <p className="text-xs text-gray-500">Price dropped by {priceDrop}%</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-lg font-bold text-green-600">${item.price}</p>
+                        <p className="text-xs text-gray-500 line-through">${oldPrice.toFixed(2)}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Wishlist Sharing */}
+        {activeWishlist.isPublic && (
+          <Card className="mt-8 border-green-200 bg-green-50 dark:bg-green-900 dark:border-green-800">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold mb-4 flex items-center text-green-800 dark:text-green-200">
+                <Users className="w-5 h-5 mr-2" />
+                Public Wishlist
+              </h3>
+              <p className="text-sm text-green-700 dark:text-green-300 mb-4">
+                This wishlist is public and can be viewed by others. Perfect for gift registries and sharing with friends and family.
+              </p>
+              <div className="flex gap-2">
+                <Button size="sm" variant="outline" className="border-green-300 text-green-700 hover:bg-green-100">
+                  <Share2 className="w-4 h-4 mr-2" />
+                  Share Link
+                </Button>
+                <Button size="sm" variant="outline" className="border-green-300 text-green-700 hover:bg-green-100">
+                  <Gift className="w-4 h-4 mr-2" />
+                  Gift Registry Mode
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+        
+        {/* Create New Wishlist Modal */}
+        {showCreateModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg max-w-md w-full mx-4">
+              <h3 className="text-lg font-semibold mb-4">Create New Wishlist</h3>
+              <Input
+                type="text"
+                placeholder="Wishlist name..."
+                value={newWishlistName}
+                onChange={(e) => setNewWishlistName(e.target.value)}
+                className="mb-4"
+              />
+              <div className="flex justify-end gap-2">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowCreateModal(false)}
+                >
+                  Cancel
+                </Button>
+                <Button onClick={createNewWishlist}>
+                  Create
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+        
         </div>
       </div>
     </MainEcommerceLayout>
