@@ -307,29 +307,6 @@ export default function Footer() {
               )}
             </div>
 
-            {/* Support Accordion */}
-            <div>
-              <button
-                onClick={() => toggleSection('support')}
-                className={`w-full flex items-center justify-between px-2.5 py-1.5 text-left font-semibold text-white rounded-lg transition-all duration-200 hover-color-bg ${
-                  openSections.support ? '' : 'bg-gray-800 dark:bg-gray-800'
-                }`}
-                style={openSections.support ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: '' }}
-              >
-                <span>Support</span>
-                {openSections.support ? <ChevronDown size={16} className="text-white" /> : <ChevronRight size={16} className="text-white" />}
-              </button>
-              {openSections.support && (
-                <div className="bg-gray-50 dark:bg-gray-700 p-4">
-                  <ul className="space-y-3">
-                    <li><a href="/contact#faq" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Help Center</a></li>
-                    <li><Link href="/contact" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Contact Support</Link></li>
-                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Live Chat</a></li>
-                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Email Support</a></li>
-                  </ul>
-                </div>
-              )}
-            </div>
 
             {/* Account Accordion */}
             <div>
