@@ -808,12 +808,8 @@ export default function Contact() {
                       <option value="demo-request">Request Demo</option>
                       <option value="quote-request">Get Quote</option>
                       <option value="technical">Report Issue</option>
-                      <option value="support">Technical Support</option>
                       <option value="billing">Billing Question</option>
-                      <option value="partnership">Partnership</option>
-                      <option value="feedback">Feedback</option>
                       <option value="sales">Sales Question</option>
-                      <option value="demo">Product Demo</option>
                       <option value="urgent">Urgent Support</option>
                     </select>
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
@@ -822,12 +818,8 @@ export default function Contact() {
                       {formData.category === 'demo-request' && '🎯 Demo Request: We will schedule your demo within 24 hours'}
                       {formData.category === 'quote-request' && '💰 Quote Request: Custom pricing within 24 hours'}
                       {formData.category === 'technical' && '🔧 Issue Report: 2-4 hours response time for technical issues'}
-                      {formData.category === 'support' && '🔧 Support: 4-8 hours response time'}
                       {formData.category === 'billing' && '💳 Billing: 8-24 hours response time'}
                       {formData.category === 'sales' && '💼 Sales: 2-6 hours response time'}
-                      {formData.category === 'demo' && '🎯 Demo: We will schedule within 24 hours'}
-                      {formData.category === 'partnership' && '🤝 Partnership: 1-2 business days'}
-                      {formData.category === 'feedback' && '📝 Feedback: 24-48 hours response time'}
                       {formData.category === 'general' && '📧 General: 24 hours response time'}
                     </p>
                   </div>
