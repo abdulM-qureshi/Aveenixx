@@ -52,7 +52,7 @@ export default function TermsOfService() {
 
   return (
     <MainEcommerceLayout 
-      subtitle="Terms of Service"
+      subtitle="Legal Policy"
       showSearch={false}
       showEcommerceActions={false}
       showProductCategories={false}
