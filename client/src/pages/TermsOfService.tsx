@@ -29,8 +29,7 @@ export default function TermsOfService() {
       {[
         { id: 'terms', label: 'Terms of Service', icon: Scale },
         { id: 'buyer-protection', label: 'Buyer Protection', icon: ShieldCheck },
-        { id: 'cashback-program', label: 'Cashback Program', icon: Gift },
-        { id: 'cookie-policy', label: 'Cookie Policy', icon: Cookie }
+        { id: 'cashback-program', label: 'Cashback Program', icon: Gift }
       ].map((tab) => {
         const IconComponent = tab.icon;
         return (
@@ -327,6 +326,90 @@ export default function TermsOfService() {
                 </div>
               </div>
 
+              {/* Cookie Policy */}
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center mb-4">
+                    <Cookie className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Cookie Policy</h2>
+                  </div>
+                  
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">What Are Cookies</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Cookies are small text files that are stored on your device when you visit our website. They help us provide you with a better user experience by remembering your preferences and analyzing how you use our platform.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Types of Cookies We Use</h3>
+                    <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                      <li className="flex items-start">
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <strong>Essential Cookies:</strong> Required for basic site functionality including login, shopping cart, and security features
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <strong>Performance Cookies:</strong> Help us analyze site performance and usage patterns to improve our services
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <strong>Preference Cookies:</strong> Remember your settings, language preferences, and customization choices
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <strong>Marketing Cookies:</strong> Used to deliver relevant advertisements and track marketing campaign effectiveness
+                      </li>
+                    </ul>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Managing Your Cookie Preferences</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      You have full control over how cookies are used on our platform. You can manage your preferences through:
+                    </p>
+                    <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                      <li className="flex items-start">
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        Your browser settings to block or allow cookies
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        Our cookie preference center to customize your experience
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        Account settings to manage personalization preferences
+                      </li>
+                    </ul>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">
+                      Note: Essential cookies cannot be disabled as they're required for basic site functionality and security.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Subscription Terms (If Applicable)</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      If you subscribe to any recurring services (e.g., SaaS), you agree to pay for your subscription on a recurring basis. You may cancel your subscription at any time, but no refunds will be issued for partial periods. Please refer to our Subscription Policy for details.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Changes to the Terms</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Aveenix reserves the right to modify or revise these Terms at any time. Any changes will be posted on this page, and we will notify users of significant changes via email or website notification. You agree to review these Terms regularly to stay informed of updates.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Dispute Resolution and Governing Law</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Any disputes arising from the use of our Services will be governed by the laws of New Zealand. All disputes will be resolved through binding arbitration, unless otherwise specified.
+                    </p>
+                  </section>
+                </div>
+              </div>
+
               {/* Contact Us */}
               <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
                 <div className="space-y-6">
@@ -572,95 +655,7 @@ export default function TermsOfService() {
             </div>
           )}
 
-          {/* Cookie Policy Tab */}
-          {activeTab === 'cookie-policy' && (
-            <div className="space-y-6">
-              {/* Cookie Policy */}
-              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-                <div className="space-y-6">
-                  <div className="flex items-center mb-4">
-                    <Cookie className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Cookie Policy</h2>
-                  </div>
-                  
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">What Are Cookies</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      Cookies are small text files that are stored on your device when you visit our website. They help us provide you with a better user experience by remembering your preferences and analyzing how you use our platform.
-                    </p>
-                  </section>
 
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Types of Cookies We Use</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                        <div className="flex items-start space-x-3">
-                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                            <Settings className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold mb-1">Essential Cookies</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-300">Required for basic site functionality</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                        <div className="flex items-start space-x-3">
-                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                            <FileText className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold mb-1">Performance Cookies</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-300">Help us analyze site performance</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                        <div className="flex items-start space-x-3">
-                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                            <User className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold mb-1">Preference Cookies</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-300">Remember your settings and preferences</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                        <div className="flex items-start space-x-3">
-                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                            <Shield className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold mb-1">Marketing Cookies</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-300">Deliver relevant advertisements</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </section>
-
-                  <section>
-                    <h3 className="text-lg font-semibold mb-3">Managing Your Cookie Preferences</h3>
-                    <div className="space-y-3">
-                      <div className="flex items-start space-x-3">
-                        <CheckCircle className="w-5 h-5 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        <p className="text-gray-600 dark:text-gray-300">You can manage cookies through your browser settings</p>
-                      </div>
-                      <div className="flex items-start space-x-3">
-                        <CheckCircle className="w-5 h-5 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        <p className="text-gray-600 dark:text-gray-300">Use our cookie preference center to customize your experience</p>
-                      </div>
-                      <div className="flex items-start space-x-3">
-                        <CheckCircle className="w-5 h-5 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        <p className="text-gray-600 dark:text-gray-300">Essential cookies cannot be disabled as they're required for site functionality</p>
-                      </div>
-                    </div>
-                  </section>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </MainEcommerceLayout>
