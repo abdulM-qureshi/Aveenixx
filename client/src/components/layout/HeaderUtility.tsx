@@ -215,18 +215,14 @@ export default function HeaderUtility() {
                   </div>
                 </div>
                 <div className="p-3 border-t border-gray-200 dark:border-gray-600">
-                  <button 
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      console.log('View all notifications clicked - navigating to /notifications');
-                      setOpenDropdown(null);
-                      setLocation('/notifications');
-                    }}
-                    className="w-full text-center text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 py-2 hover:underline cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 rounded bg-transparent border-0"
-                  >
-                    View all notifications
-                  </button>
+                  <Link href="/notifications">
+                    <a 
+                      onClick={() => setOpenDropdown(null)}
+                      className="block w-full text-center text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 py-2 hover:underline cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 rounded no-underline"
+                    >
+                      View all notifications
+                    </a>
+                  </Link>
                 </div>
               </div>
             )}
