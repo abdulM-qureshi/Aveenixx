@@ -391,15 +391,21 @@ export default function Contact() {
                 backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, white)',
                 borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
               }}>
-                <MessageSquare className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+                {activeTab === 'contact' && <MessageSquare className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />}
+                {activeTab === 'form' && <Send className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />}
+                {activeTab === 'faq' && <HelpCircle className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />}
               </div>
             </div>
             
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-3">
-              We're Here to Help
+              {activeTab === 'contact' && "We're Here to Help"}
+              {activeTab === 'form' && "Send Message"}
+              {activeTab === 'faq' && "FAQ"}
             </h1>
             <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
-              Get instant support from our expert team. We're available 24/7 to assist you with any questions or concerns.
+              {activeTab === 'contact' && "Get instant support from our expert team. We're available 24/7 to assist you with any questions or concerns."}
+              {activeTab === 'form' && "Have a question or need assistance? Send us a message and we'll get back to you as soon as possible."}
+              {activeTab === 'faq' && "Find answers to commonly asked questions about our services, policies, and support options."}
             </p>
           </div>
         </div>
