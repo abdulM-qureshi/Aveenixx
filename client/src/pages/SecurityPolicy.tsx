@@ -92,9 +92,12 @@ export default function SecurityPolicy() {
               </div>
               
               <section>
-                <h3 className="text-lg font-semibold mb-3">Multi-Layer Security</h3>
+                <h3 className="text-lg font-semibold mb-3">Security and Privacy</h3>
                 <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  At Aveenix, we implement a comprehensive multi-layer security approach to protect your data and transactions. Our security infrastructure includes enterprise-grade encryption, secure authentication, and continuous monitoring to ensure your information remains safe.
+                  At Aveenix, we take the security and privacy of your personal information very seriously. To protect your data, we employ robust encryption measures. When you provide your personal information online, it is encrypted before being transmitted over the internet between your browser and our server. This encryption ensures that your data remains unreadable to any third party that may attempt to intercept or access it during transit.
+                </p>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  To further enhance the security of your information, we use a 128-bit Secure Socket Layer (SSL) connection for transmitting encrypted data. Our SSL connection is verified by a signed certificate from PayPal, certifying our authenticity and ensuring the integrity of your information.
                 </p>
               </section>
 
@@ -258,6 +261,115 @@ export default function SecurityPolicy() {
             </div>
           </div>
 
+          {/* Payment Methods */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <div className="space-y-6">
+              <div className="flex items-center mb-4">
+                <Lock className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Payment Methods</h2>
+              </div>
+              
+              <section>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  At Aveenix, we offer a variety of payment methods to ensure a convenient, secure, and seamless shopping experience. We accept payments through PayPal, Stripe, and major credit cards (Visa, MasterCard, Discover, and American Express). Additionally, we accept cash payments, cheque payments, and internet banking.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Credit Card Payments via PayPal</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  For credit card payments, we utilize PayPal, an internationally recognized and secure payment system. When you select PayPal, you will be directed to PayPal's secure website to enter your payment details. This ensures your credit card information remains safe, as Aveenix never stores or directly handles your credit card numbers.
+                </p>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  With PayPal, you also have the option to pay using your debit card or e-check (via your bank account), allowing for secure transfers and protecting your credit card details.
+                </p>
+                
+                <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 mb-4">
+                  <h4 className="font-semibold mb-3">How to Pay with PayPal:</h4>
+                  <ol className="list-decimal list-inside space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                    <li>Review your items in your shopping cart and proceed to checkout.</li>
+                    <li>Choose PayPal as your payment method.</li>
+                    <li>You will be redirected to PayPal's website.</li>
+                    <li>Sign in to your PayPal account or create a new one if you don't have one.</li>
+                    <li>Follow PayPal's on-screen instructions to complete your payment.</li>
+                    <li>Once your transaction is accepted, you will be redirected back to the Aveenix website, where you will receive an order confirmation.</li>
+                  </ol>
+                </div>
+              </section>
+
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Credit Card Payments via Stripe</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  We also offer secure payment processing through Stripe, another trusted and reliable payment gateway. When you select Stripe, your credit card information is encrypted and processed securely, in compliance with the highest data security standards.
+                </p>
+                
+                <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 mb-4">
+                  <h4 className="font-semibold mb-3">How to Pay with Stripe:</h4>
+                  <ol className="list-decimal list-inside space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                    <li>Review your items in your shopping cart and proceed to checkout.</li>
+                    <li>Choose Stripe as your payment method.</li>
+                    <li>Enter your credit card details directly on our website.</li>
+                    <li>Your payment will be securely processed through Stripe's encrypted system.</li>
+                    <li>Once your transaction is accepted, you will receive an order confirmation.</li>
+                  </ol>
+                </div>
+              </section>
+
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Why Choose PayPal or Stripe?</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  Both PayPal and Stripe offer traceable and secure transactions, providing you with added peace of mind. You can check the status of your payment at any time through your PayPal or Stripe account, ensuring transparency and an extra layer of security.
+                </p>
+                <p className="text-gray-600 dark:text-gray-300">
+                  We prioritize your security and aim to provide a safe and easy checkout process. Thank you for choosing Aveenix!
+                </p>
+              </section>
+            </div>
+          </div>
+
+          {/* Company Details */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <div className="space-y-6">
+              <div className="flex items-center mb-4">
+                <FileText className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Company Details</h2>
+              </div>
+              
+              <section>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <div>
+                      <h4 className="font-semibold text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wider">Account Name</h4>
+                      <p className="text-gray-900 dark:text-white font-medium">AVEENIX GLOBAL LTD</p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wider">NZBN</h4>
+                      <p className="text-gray-900 dark:text-white font-medium">9429051284299</p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wider">GST Number</h4>
+                      <p className="text-gray-900 dark:text-white font-medium">139-002-016</p>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <div>
+                      <h4 className="font-semibold text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wider">Incorporation Date</h4>
+                      <p className="text-gray-900 dark:text-white font-medium">27th April 2023</p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wider">Account Number</h4>
+                      <p className="text-gray-900 dark:text-white font-medium">02-1244-0211757-000</p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wider">Payment Options</h4>
+                      <p className="text-gray-900 dark:text-white font-medium">Credit Card / Internet Payments / Paypal / Stripe</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
           {/* Compliance */}
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
             <div className="space-y-6">
@@ -270,6 +382,12 @@ export default function SecurityPolicy() {
                 <h3 className="text-lg font-semibold mb-3">Regulatory Compliance</h3>
                 <p className="text-gray-600 dark:text-gray-300 mb-4">
                   We maintain compliance with applicable data protection regulations including GDPR, CCPA, and other regional privacy laws. Our compliance program includes regular audits and updates to policies and procedures.
+                </p>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  We understand you may have questions or concerns about how we protect your personal information. Therefore, we encourage you to review our Terms and Conditions and Privacy Policy, which provide detailed information on our data protection procedures.
+                </p>
+                <p className="text-gray-600 dark:text-gray-300">
+                  If you have any questions or concerns about our payment methods or security measures, please do not hesitate to contact us. We are always available to provide you with additional information and assistance. Thank you for shopping with Aveenix!
                 </p>
               </section>
 
