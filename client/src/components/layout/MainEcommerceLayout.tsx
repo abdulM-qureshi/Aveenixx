@@ -52,7 +52,7 @@ export default function MainEcommerceLayout({
       
       {/* Main Content Area with consistent background */}
       <div className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
-        <div className={`mx-auto px-3 md:px-4 max-w-full md:max-w-[1500px] ${isActualMobile ? 'pt-[86px] pb-20 py-3' : 'py-6'}`}>
+        <div className={`mx-auto px-3 md:px-4 max-w-full md:max-w-[1500px] ${isActualMobile ? 'pt-[86px] pb-6 py-3' : 'py-6'}`}>
           {children}
         </div>
       </div>
