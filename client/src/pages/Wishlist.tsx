@@ -182,12 +182,12 @@ export default function Wishlist() {
         
         {/* Wishlist Selector */}
         <div className="mb-4">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="flex items-center gap-2 flex-1">
               <select
                 value={activeWishlistId}
                 onChange={(e) => setActiveWishlistId(e.target.value)}
-                className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm min-w-0"
               >
                 {wishlists.map(wishlist => (
                   <option key={wishlist.id} value={wishlist.id}>
@@ -199,9 +199,10 @@ export default function Wishlist() {
                 variant="outline"
                 size="sm"
                 onClick={() => setShowCreateModal(true)}
+                className="px-3 py-2 text-xs whitespace-nowrap"
               >
-                <Plus className="w-4 h-4 mr-2" />
-                New List
+                <Plus className="w-3 h-3 mr-1" />
+                New
               </Button>
             </div>
             <div className="flex items-center gap-2">
@@ -209,8 +210,9 @@ export default function Wishlist() {
                 variant="outline"
                 size="sm"
                 onClick={() => setShowAnalytics(!showAnalytics)}
+                className="px-3 py-2 text-xs"
               >
-                <BarChart3 className="w-4 h-4 mr-2" />
+                <BarChart3 className="w-3 h-3 mr-1" />
                 Analytics
               </Button>
             </div>

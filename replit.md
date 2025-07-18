@@ -659,6 +659,14 @@ Preferred communication style: Simple, everyday language.
 - ✅ **Newsletter Button Text Change**: Updated mobile newsletter section button from "Get My $20 Coupon" to "Get it Now"
 - ✅ **Mobile Footer Enhancement**: Modified Footer.tsx mobile layout newsletter form button text for better user experience
 - ✅ **Consistent Mobile Branding**: Newsletter button now uses shorter, more action-oriented text for mobile optimization
+
+### July 18, 2025 - Wishlist Mobile Layout Enhancement
+- ✅ **Wishlist Selector Mobile Fix**: Fixed horizontal spacing to prevent "New List" button text cutoff on mobile devices
+- ✅ **Mobile-First Layout**: Changed wishlist selector from horizontal flex-wrap to vertical stacking (flex-col sm:flex-row)
+- ✅ **Button Text Optimization**: Shortened "New List" to "New" for better mobile horizontal fit
+- ✅ **Responsive Flex Layout**: Select dropdown now uses flex-1 for available space, button maintains minimum size
+- ✅ **Mobile Spacing Optimization**: Reduced padding (px-3 py-2), text size (text-xs), and icon sizes (w-3 h-3) for mobile
+- ✅ **Text Prevention**: Added whitespace-nowrap and min-w-0 classes to prevent text wrapping and cutting issues
 - ✅ **Mobile Navigation Updates**: Fixed MobileBottomNav to navigate to /account instead of /dashboard for logged-in users
 - ✅ **Register Page Updates**: Updated Register page "Sign in" button to navigate to home page instead of login page
 - ✅ **Enhanced Dashboard Updates**: Updated EnhancedDashboard login button to navigate to home page
