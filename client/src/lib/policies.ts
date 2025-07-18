@@ -1,4 +1,4 @@
-import { FileText, Shield, Lock, Store, Map, ScrollText, RotateCcw, Truck } from "lucide-react";
+import { FileText, Shield, Lock, Store, Map, ScrollText, RotateCcw, Truck, ShieldCheck, Gift, Cookie } from "lucide-react";
 
 export interface PolicyItem {
   id: string;
@@ -50,6 +50,27 @@ export const legalPolicies: PolicyItem[] = [
     icon: Truck,
     href: '/shipping-info',
     description: 'Information about shipping options and delivery'
+  },
+  {
+    id: 'buyer-protection',
+    name: 'Buyer Protection',
+    icon: ShieldCheck,
+    href: '/buyer-protection',
+    description: 'Learn about our buyer protection and guarantee policies'
+  },
+  {
+    id: 'cashback-program',
+    name: 'Cashback Program',
+    icon: Gift,
+    href: '/cashback-program',
+    description: 'Discover our cashback rewards and loyalty program'
+  },
+  {
+    id: 'cookie-policy',
+    name: 'Cookie Policy',
+    icon: Cookie,
+    href: '/cookie-policy',
+    description: 'Understand how we use cookies and tracking technologies'
   }
 ];
 
