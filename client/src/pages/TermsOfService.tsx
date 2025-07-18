@@ -674,54 +674,185 @@ export default function TermsOfService() {
                 <div className="space-y-6">
                   <div className="flex items-center mb-4">
                     <Gift className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Cashback Rewards Program</h2>
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Aveenix Cashback Program</h2>
                   </div>
                   
+                  <p className="text-gray-600 dark:text-gray-300 mb-6">
+                    Welcome to Aveenix! By participating in our Cashback Program, you agree to the following terms and conditions. Please read them carefully.
+                  </p>
+
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">Program Overview</h3>
+                    <h3 className="text-lg font-semibold mb-3">Eligibility</h3>
+                    <div className="space-y-3">
+                      <div className="flex items-start space-x-3">
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <p className="text-gray-600 dark:text-gray-300">To be eligible for cashback, you must be a registered user of Aveenix.</p>
+                      </div>
+                      <div className="flex items-start space-x-3">
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <p className="text-gray-600 dark:text-gray-300">Cashback is only available for purchases made through valid affiliate links provided by Aveenix.</p>
+                      </div>
+                      <div className="flex items-start space-x-3">
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <p className="text-gray-600 dark:text-gray-300">Cashback is not available for purchases made with gift cards, coupons, or other discounts unless explicitly stated.</p>
+                      </div>
+                      <div className="flex items-start space-x-3">
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <p className="text-gray-600 dark:text-gray-300">You must be in good standing with Aveenix, and your account should not be involved in any fraudulent activities.</p>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Qualifying Purchases</h3>
                     <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      Earn cashback on every purchase with our rewards program. The more you shop, the more you earn back. Join millions of satisfied customers who are already earning rewards on their purchases.
+                      Only purchases that result in a successful sale and are not returned, canceled, or refunded will be considered qualifying purchases. The transaction must be completed through a valid affiliate link provided by Aveenix. Certain product categories or specific items may be excluded from the cashback program.
+                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <h4 className="font-semibold mb-2">Affiliate Products</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Cashback applies to purchases made through Aveenix's affiliate links.</p>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <h4 className="font-semibold mb-2">Dropshipping Products</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Cashback may apply to dropshipping products, subject to the policies of the individual suppliers.</p>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <h4 className="font-semibold mb-2">Branded Products</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Some branded items may be excluded due to manufacturer restrictions.</p>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <h4 className="font-semibold mb-2">Multi Vendor Products</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Each vendor may have their own cashback eligibility criteria, listed at checkout.</p>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Cashback Calculation</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      The cashback amount is based on a portion of the commission earned from the sale of the qualifying product. The exact percentage varies depending on factors like retailer, product category, and promotional terms. Aveenix reserves the right to adjust the cashback percentage at any time.
                     </p>
                   </section>
 
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">Cashback Rates</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg text-center">
-                        <div className="text-2xl font-bold mb-2" style={{ color: 'var(--primary-color)' }}>2%</div>
-                        <div className="font-semibold mb-1">Standard Rate</div>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">On all purchases</p>
+                    <h3 className="text-lg font-semibold mb-3">Cashback Processing</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Cashback will be processed within 30-60 days from the date of the qualifying purchase. This period allows for verification of the sale and completion of any return or refund windows. If there are delays beyond this timeframe, Aveenix will notify you via email or your account dashboard.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Use and Withdrawal of Cashback</h3>
+                    <div className="space-y-3">
+                      <div className="flex items-start space-x-3">
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <p className="text-gray-600 dark:text-gray-300"><strong>Use of Cashback:</strong> Cashback can be used toward future purchases on Aveenix.</p>
                       </div>
-                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg text-center">
-                        <div className="text-2xl font-bold mb-2" style={{ color: 'var(--primary-color)' }}>5%</div>
-                        <div className="font-semibold mb-1">Featured Categories</div>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Electronics, Fashion, Home</p>
+                      <div className="flex items-start space-x-3">
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <p className="text-gray-600 dark:text-gray-300"><strong>Withdrawal of Cashback:</strong> Cashback can also be withdrawn to your bank account. You must provide valid bank account details in your Aveenix account settings.</p>
                       </div>
-                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg text-center">
-                        <div className="text-2xl font-bold mb-2" style={{ color: 'var(--primary-color)' }}>10%</div>
-                        <div className="font-semibold mb-1">Special Promotions</div>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Limited time offers</p>
+                      <div className="flex items-start space-x-3">
+                        <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <p className="text-gray-600 dark:text-gray-300">For security purposes, the redemption of cashback is limited to NZD$300 per 24-hour period.</p>
                       </div>
                     </div>
                   </section>
 
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">How It Works</h3>
-                    <div className="space-y-3">
-                      <div className="flex items-start space-x-3">
-                        <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>1</div>
-                        <p className="text-gray-600 dark:text-gray-300">Make a purchase on any eligible item</p>
-                      </div>
-                      <div className="flex items-start space-x-3">
-                        <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>2</div>
-                        <p className="text-gray-600 dark:text-gray-300">Cashback is automatically calculated and credited to your account</p>
-                      </div>
-                      <div className="flex items-start space-x-3">
-                        <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>3</div>
-                        <p className="text-gray-600 dark:text-gray-300">Use cashback for future purchases or request payout</p>
-                      </div>
-                    </div>
+                    <h3 className="text-lg font-semibold mb-3">Fraudulent Activity</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Aveenix reserves the right to monitor all transactions and suspend or terminate accounts involved in fraudulent activities. This includes multiple account abuse, false transactions, or any manipulation of the Cashback Program. If fraudulent activity is detected, Aveenix may forfeit all cashback and close the involved accounts.
+                    </p>
                   </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Changes to the Cashback Program</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Aveenix reserves the right to modify, suspend, or terminate the Cashback Program at any time. Any changes to the program will be effective immediately upon posting on the Aveenix website or upon communication through email or your account dashboard.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Responsibility and Account Maintenance</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      You are responsible for regularly checking your account to ensure cashback has been properly credited. Any discrepancies or missing cashback must be reported to Aveenix within 30 days of the qualifying transaction date.
+                    </p>
+                  </section>
+                </div>
+              </div>
+
+              {/* Contact Us */}
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                <div className="flex items-center mb-4">
+                  <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Contact Us</h2>
+                </div>
+                <p className="text-gray-600 dark:text-gray-300 mb-6">
+                  If you have any questions or concerns regarding the Cashback Program, please contact our customer support team:
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center hover:shadow-md transition-all duration-200">
+                    <div className="w-12 h-12 mx-auto mb-4 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                      <Mail className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Email Support</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">Get help via email</p>
+                    <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                      Contact us by email
+                    </p>
+                    <div className="flex items-center justify-center mt-2 text-xs text-gray-500 dark:text-gray-400">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Within 24 hours
+                    </div>
+                  </div>
+
+                  <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center hover:shadow-md transition-all duration-200">
+                    <div className="w-12 h-12 mx-auto mb-4 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                      <Phone className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Phone Support</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">Speak with our team</p>
+                    <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                      Call us directly
+                    </p>
+                    <div className="flex items-center justify-center mt-2 text-xs text-gray-500 dark:text-gray-400">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Mon-Fri 9AM-6PM EST
+                    </div>
+                  </div>
+
+                  <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center hover:shadow-md transition-all duration-200">
+                    <div className="w-12 h-12 mx-auto mb-4 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                      <Settings className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Live Chat</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">Chat with support</p>
+                    <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                      Available on our platform
+                    </p>
+                    <div className="flex items-center justify-center mt-2 text-xs text-gray-500 dark:text-gray-400">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Real-time assistance
+                    </div>
+                  </div>
+
+                  <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center hover:shadow-md transition-all duration-200">
+                    <div className="w-12 h-12 mx-auto mb-4 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                      <Gift className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Cashback Support</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">Cashback inquiries</p>
+                    <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                      Cashback assistance
+                    </p>
+                    <div className="flex items-center justify-center mt-2 text-xs text-gray-500 dark:text-gray-400">
+                      <Clock className="w-3 h-3 mr-1" />
+                      24/7 monitoring
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
