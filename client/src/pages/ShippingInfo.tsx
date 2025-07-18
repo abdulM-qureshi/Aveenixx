@@ -471,54 +471,87 @@ export default function ShippingInfo() {
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
             <div className="space-y-6">
               <div className="flex items-center mb-4">
-                <Phone className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                 <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Contact Us</h2>
               </div>
               
               <section>
-                <h3 className="text-lg font-semibold mb-3">Customer Service</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  If you have any questions or concerns about your shipment, please contact our customer service team. We're here to assist you with all your shipping inquiries.
+                <p className="text-gray-600 dark:text-gray-300 mb-6">
+                  If you have questions about shipping or need help with your order, please contact us:
                 </p>
-              </section>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {/* Email Support */}
+                  <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center">
+                    <div className="flex justify-center mb-4">
+                      <div className="w-14 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <Mail className="w-7 h-7 text-white" />
+                      </div>
+                    </div>
+                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Email Support</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Get help via email</p>
+                    <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                      Contact us by email
+                    </p>
+                    <div className="flex items-center justify-center text-xs text-gray-500">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Within 24 hours
+                    </div>
+                  </div>
 
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Get in Touch</h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                    <div className="flex items-start space-x-3">
-                      <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                        <Phone className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold mb-1">Phone Support</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">+64 21 494 881</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Mon-Fri 9am-6pm NZST</p>
+                  {/* Phone Support */}
+                  <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center">
+                    <div className="flex justify-center mb-4">
+                      <div className="w-14 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <Phone className="w-7 h-7 text-white" />
                       </div>
                     </div>
-                  </div>
-                  <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                    <div className="flex items-start space-x-3">
-                      <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                        <Mail className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold mb-1">Email Support</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">shipping@aveenix.com</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">24/7 support available</p>
-                      </div>
+                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Phone Support</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Speak with our team</p>
+                    <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                      Call us directly
+                    </p>
+                    <div className="flex items-center justify-center text-xs text-gray-500">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Mon-Fri 9AM-6PM EST
                     </div>
                   </div>
-                  <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                    <div className="flex items-start space-x-3">
-                      <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                        <MapPin className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+
+                  {/* Live Chat */}
+                  <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center">
+                    <div className="flex justify-center mb-4">
+                      <div className="w-14 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <div className="w-7 h-7 bg-white rounded flex items-center justify-center">
+                          <div className="w-4 h-4 border-2 border-current rounded" style={{ color: 'var(--primary-color)' }}></div>
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="font-semibold mb-1">Visit Us</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">401 Ellerslie Panmure Highway</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Mount Wellington, Auckland 1060, NZ</p>
+                    </div>
+                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Live Chat</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Chat with support</p>
+                    <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                      Available on our platform
+                    </p>
+                    <div className="flex items-center justify-center text-xs text-gray-500">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Real-time assistance
+                    </div>
+                  </div>
+
+                  {/* Technical Support */}
+                  <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center">
+                    <div className="flex justify-center mb-4">
+                      <div className="w-14 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <Settings className="w-7 h-7 text-white" />
                       </div>
+                    </div>
+                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Technical Support</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">For platform issues</p>
+                    <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                      Technical assistance
+                    </p>
+                    <div className="flex items-center justify-center text-xs text-gray-500">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Within 12 hours
                     </div>
                   </div>
                 </div>
