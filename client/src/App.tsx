@@ -30,7 +30,6 @@ import EnhancedDashboard from "@/pages/EnhancedDashboard";
 import NotFound from "@/pages/NotFound";
 
 // Authentication Pages
-import Login from "@/pages/Login";
 import Register from "@/pages/Register";
 
 // User Account Pages
@@ -98,7 +97,6 @@ function Router() {
       <Route path="/shop" component={ShopPage} />
       
       {/* Authentication Routes */}
-      <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       
       {/* User Account Routes */}

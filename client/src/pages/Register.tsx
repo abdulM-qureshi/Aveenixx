@@ -218,9 +218,9 @@ export default function Register() {
               <button
                 type="button"
                 className="text-blue-600 hover:text-blue-500 dark:text-blue-400 font-medium"
-                onClick={() => setLocation('/login')}
+                onClick={() => setLocation('/')}
               >
-                Sign in
+                Back to Home
               </button>
             </p>
           </div>

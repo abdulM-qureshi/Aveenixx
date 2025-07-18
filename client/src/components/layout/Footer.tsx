@@ -3,12 +3,14 @@ import { ChevronDown, ChevronUp, ChevronRight, FileText, Shield, Lock, Store, Ma
 import { useTheme } from '@/components/providers/ThemeProvider';
 import { legalPolicies } from '@/lib/policies';
 import { Link, useLocation } from 'wouter';
+import LoginModal from '../auth/LoginModal';
 
 export default function Footer() {
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [emailError, setEmailError] = useState('');
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
   const { colorTheme, theme, setTheme, setColorTheme } = useTheme();
   const [location, setLocation] = useLocation();
   
@@ -377,7 +379,7 @@ export default function Footer() {
                     ) : (
                       <>
                         <button 
-                          onClick={() => { setLocation('/login'); closeMenu(); }}
+                          onClick={() => { setIsLoginOpen(true); closeMenu(); }}
                           className="flex items-center text-gray-600 dark:text-gray-300 hover-theme-color transition-colors py-1.5 px-2 rounded-lg w-full text-left text-sm"
                         >
                           <User className="w-4 h-4 mr-2 theme-color" />
@@ -912,6 +914,12 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      
+      {/* Login Modal */}
+      <LoginModal 
+        isOpen={isLoginOpen}
+        onClose={() => setIsLoginOpen(false)}
+      />
     </footer>
   );
 }

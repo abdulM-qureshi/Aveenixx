@@ -25,7 +25,7 @@ export default function MobileBottomNav() {
     
     if (isLoggedIn) {
       setActiveTab('account');
-      setLocation('/dashboard');
+      setLocation('/account');
     } else {
       setIsLoginOpen(true);
     }

@@ -106,7 +106,7 @@ export default function EnhancedDashboard() {
               <CardDescription>Please login to access the enhanced dashboard</CardDescription>
             </CardHeader>
             <CardContent>
-              <Button className="w-full" onClick={() => window.location.href = '/login'}>
+              <Button className="w-full" onClick={() => window.location.href = '/'}>
                 Login
               </Button>
             </CardContent>
