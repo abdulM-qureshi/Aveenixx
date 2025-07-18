@@ -20,7 +20,7 @@ const legalDocuments = [
     description: 'Our terms and conditions for using AVEENIX services',
     icon: FileText,
     color: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400',
-    route: '/terms-of-service',
+    route: '/legal',
     lastUpdated: 'January 1, 2024'
   },
   {

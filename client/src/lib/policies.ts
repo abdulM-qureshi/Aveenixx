@@ -13,7 +13,7 @@ export const legalPolicies: PolicyItem[] = [
     id: 'legal-policy',
     name: 'Legal Policy',
     icon: FileText,
-    href: '/terms-of-service',
+    href: '/legal',
     description: 'Legal information and terms for using our platform'
   },
   {

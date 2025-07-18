@@ -7639,7 +7639,7 @@ export default function EnterpriseDashboard() {
               {/* Left side - Legal Links */}
               <div className="flex flex-wrap items-center gap-6 text-sm">
                 <button 
-                  onClick={() => setLocation('/terms-of-service')}
+                  onClick={() => setLocation('/legal')}
                   className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <FileText className="w-3 h-3" />
