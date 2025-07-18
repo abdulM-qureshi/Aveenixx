@@ -259,9 +259,9 @@ export default function Compare() {
 
   const getAvailabilityColor = (availability: string) => {
     switch (availability) {
-      case 'in-stock': return 'text-green-600';
-      case 'low-stock': return 'text-yellow-600';
-      case 'out-of-stock': return 'text-red-600';
+      case 'in-stock': return '';
+      case 'low-stock': return '';
+      case 'out-of-stock': return '';
       default: return 'text-gray-600';
     }
   };
@@ -278,9 +278,9 @@ export default function Compare() {
   const renderFeatureValue = (value: string | number | boolean) => {
     if (typeof value === 'boolean') {
       return value ? (
-        <Check className="w-5 h-5 text-green-600 mx-auto" />
+        <Check className="w-5 h-5 mx-auto" style={{ color: 'var(--primary-color)' }} />
       ) : (
-        <X className="w-5 h-5 text-red-600 mx-auto" />
+        <X className="w-5 h-5 mx-auto" style={{ color: 'var(--primary-color)' }} />
       );
     }
     return <span className="text-center">{value}</span>;
@@ -549,7 +549,7 @@ export default function Compare() {
                         <td className="p-4 font-semibold bg-gray-50 dark:bg-gray-800">Availability</td>
                         {selectedProducts.map((product) => (
                           <td key={product.id} className="p-4 text-center">
-                            <div className={`font-semibold mb-1 ${getAvailabilityColor(product.availability)}`}>
+                            <div className={`font-semibold mb-1 ${getAvailabilityColor(product.availability)}`} style={{ color: product.availability === 'in-stock' || product.availability === 'low-stock' || product.availability === 'out-of-stock' ? 'var(--primary-color)' : undefined }}>
                               {getAvailabilityText(product.availability)}
                             </div>
                             <div className="text-sm text-gray-500">
@@ -740,7 +740,7 @@ export default function Compare() {
 
         {/* Comparison Analytics */}
         {selectedProducts.length >= 2 && (
-          <Card className="mt-6 bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900 dark:to-blue-900">
+          <Card className="mt-6" style={{ background: 'linear-gradient(to right, color-mix(in srgb, var(--primary-color) 8%, transparent), color-mix(in srgb, var(--primary-color) 12%, transparent))' }}>
             <CardContent className="p-4">
               <h3 className="text-lg font-semibold mb-3 flex items-center">
                 <BarChart3 className="w-5 h-5 mr-2" />
@@ -748,22 +748,22 @@ export default function Compare() {
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <DollarSign className="w-5 h-5 mx-auto text-green-500 mb-1" />
+                  <DollarSign className="w-5 h-5 mx-auto mb-1" style={{ color: 'var(--primary-color)' }} />
                   <p className="text-lg font-bold">${Math.min(...selectedProducts.map(p => p.price)).toFixed(0)}</p>
                   <p className="text-xs text-gray-600 dark:text-gray-400">Lowest Price</p>
                 </div>
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <Star className="w-5 h-5 mx-auto text-yellow-500 mb-1" />
+                  <Star className="w-5 h-5 mx-auto mb-1" style={{ color: 'var(--primary-color)' }} />
                   <p className="text-lg font-bold">{Math.max(...selectedProducts.map(p => p.rating)).toFixed(1)}</p>
                   <p className="text-xs text-gray-600 dark:text-gray-400">Highest Rated</p>
                 </div>
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <TrendingDown className="w-5 h-5 mx-auto text-red-500 mb-1" />
+                  <TrendingDown className="w-5 h-5 mx-auto mb-1" style={{ color: 'var(--primary-color)' }} />
                   <p className="text-lg font-bold">{Math.round((Math.max(...selectedProducts.map(p => p.price)) - Math.min(...selectedProducts.map(p => p.price))) / Math.min(...selectedProducts.map(p => p.price)) * 100)}%</p>
                   <p className="text-xs text-gray-600 dark:text-gray-400">Price Difference</p>
                 </div>
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <AlertCircle className="w-5 h-5 mx-auto text-blue-500 mb-1" />
+                  <AlertCircle className="w-5 h-5 mx-auto mb-1" style={{ color: 'var(--primary-color)' }} />
                   <p className="text-lg font-bold">{selectedProducts.filter(p => p.availability === 'in-stock').length}</p>
                   <p className="text-xs text-gray-600 dark:text-gray-400">In Stock</p>
                 </div>

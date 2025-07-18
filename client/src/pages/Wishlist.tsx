@@ -158,10 +158,10 @@ export default function Wishlist() {
 
   const getPriorityColor = (priority?: string) => {
     switch (priority) {
-      case 'high': return 'bg-red-100 text-red-800 border-red-200';
-      case 'medium': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'low': return 'bg-green-100 text-green-800 border-green-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case 'high': return 'text-xs';
+      case 'medium': return 'text-xs';
+      case 'low': return 'text-xs';
+      default: return 'bg-gray-100 text-gray-800 border-gray-200 text-xs';
     }
   };
 
@@ -274,12 +274,12 @@ export default function Wishlist() {
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <DollarSign className="w-5 h-5 mx-auto text-green-500 mb-1" />
+                  <DollarSign className="w-5 h-5 mx-auto mb-1" style={{ color: 'var(--primary-color)' }} />
                   <p className="text-xl font-bold">${totalValue.toFixed(0)}</p>
                   <p className="text-xs text-gray-600 dark:text-gray-400">Total Value</p>
                 </div>
                 <div className="text-center p-3 bg-white dark:bg-gray-800 rounded-lg">
-                  <TrendingDown className="w-5 h-5 mx-auto text-red-500 mb-1" />
+                  <TrendingDown className="w-5 h-5 mx-auto mb-1" style={{ color: 'var(--primary-color)' }} />
                   <p className="text-xl font-bold">{avgDiscount.toFixed(0)}%</p>
                   <p className="text-xs text-gray-600 dark:text-gray-400">Avg Discount</p>
                 </div>
@@ -314,7 +314,7 @@ export default function Wishlist() {
               </div>
               
               <div className="flex flex-wrap items-center gap-2">
-                <Filter className="w-4 h-4 text-gray-400" />
+                <Filter className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
@@ -355,7 +355,7 @@ export default function Wishlist() {
         {/* Wishlist Items */}
         {filteredItems.length === 0 ? (
           <div className="text-center py-8">
-            <Heart className="w-12 h-12 mx-auto text-gray-400 mb-3" />
+            <Heart className="w-12 h-12 mx-auto mb-3" style={{ color: 'var(--primary-color)' }} />
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
               {searchTerm || selectedCategory !== 'all' ? 'No items found' : 'Your wishlist is empty'}
             </h3>
@@ -382,17 +382,17 @@ export default function Wishlist() {
                     />
                     <div className="absolute top-2 left-2 flex flex-col gap-1">
                       {item.discount && (
-                        <Badge className="bg-red-500 text-white">
+                        <Badge style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}>
                           -{item.discount}%
                         </Badge>
                       )}
                       {item.priority && (
-                        <Badge className={`${getPriorityColor(item.priority)} text-xs`}>
+                        <Badge className={getPriorityColor(item.priority)} style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 15%, transparent)', color: 'var(--primary-color)', borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)' }}>
                           {item.priority}
                         </Badge>
                       )}
                       {item.isGift && (
-                        <Badge className="bg-purple-100 text-purple-800 border-purple-200">
+                        <Badge style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 15%, transparent)', color: 'var(--primary-color)', borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)' }}>
                           <Gift className="w-3 h-3 mr-1" />
                           Gift
                         </Badge>
@@ -541,7 +541,7 @@ export default function Wishlist() {
                   <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-lg p-3 hover:shadow-sm transition-shadow">
                     <img src={item.image} alt={item.name} className="w-full h-24 sm:h-32 object-cover rounded mb-2" />
                     <h4 className="font-medium text-sm mb-1">{item.name}</h4>
-                    <p className="text-sm font-bold text-green-600 mb-1">${item.price}</p>
+                    <p className="text-sm font-bold mb-1" style={{ color: 'var(--primary-color)' }}>${item.price}</p>
                     <p className="text-xs text-gray-500 mb-2">{item.reason}</p>
                     <Button size="sm" className="w-full text-xs">
                       <Heart className="w-3 h-3 mr-1" />
@@ -556,10 +556,10 @@ export default function Wishlist() {
 
         {/* Price Drop Alerts */}
         {wishlistItems.some(item => item.priceHistory && item.priceHistory.length > 1) && (
-          <Card className="mt-6 border-yellow-200 bg-yellow-50 dark:bg-yellow-900 dark:border-yellow-800">
+          <Card className="mt-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)', backgroundColor: 'color-mix(in srgb, var(--primary-color) 8%, transparent)' }}>
             <CardContent className="p-4">
-              <h3 className="text-lg font-semibold mb-3 flex items-center text-yellow-800 dark:text-yellow-200">
-                <TrendingDown className="w-5 h-5 mr-2" />
+              <h3 className="text-lg font-semibold mb-3 flex items-center text-gray-900 dark:text-white">
+                <TrendingDown className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                 Price Drop Alerts
               </h3>
               <div className="space-y-2">
