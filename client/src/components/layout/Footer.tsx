@@ -297,6 +297,7 @@ export default function Footer() {
               {openSections.support && (
                 <div className="bg-gray-50 dark:bg-gray-700 p-4">
                   <ul className="space-y-3">
+                    <li><Link href="/account" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm" onClick={closeMenu}><span className="hover-color-text mr-2">»</span>My Orders</Link></li>
                     <li><Link href="/shop" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm" onClick={closeMenu}><span className="hover-color-text mr-2">»</span>Sellers</Link></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Site Map</a></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Store Locator</a></li>
