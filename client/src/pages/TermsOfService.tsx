@@ -11,21 +11,56 @@ import {
   Phone,
   Settings,
   Gavel,
-  Building
+  Building,
+  ShieldCheck,
+  Gift,
+  Cookie
 } from 'lucide-react';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
+import { useState } from 'react';
 
 export default function TermsOfService() {
   const lastUpdated = "January 1, 2024";
+  const [activeTab, setActiveTab] = useState('terms');
 
   // Sub-navigation component
   const termsNavigation = (
     <>
       <button
-        className="flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap text-white"
+        onClick={() => setActiveTab('terms')}
+        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
+          activeTab === 'terms' ? 'text-white bg-white bg-opacity-20' : 'text-white hover:bg-white hover:bg-opacity-10'
+        }`}
       >
         <Scale className="w-4 h-4" />
         <span>Terms of Service</span>
+      </button>
+      <button
+        onClick={() => setActiveTab('buyer-protection')}
+        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
+          activeTab === 'buyer-protection' ? 'text-white bg-white bg-opacity-20' : 'text-white hover:bg-white hover:bg-opacity-10'
+        }`}
+      >
+        <ShieldCheck className="w-4 h-4" />
+        <span>Buyer Protection</span>
+      </button>
+      <button
+        onClick={() => setActiveTab('cashback-program')}
+        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
+          activeTab === 'cashback-program' ? 'text-white bg-white bg-opacity-20' : 'text-white hover:bg-white hover:bg-opacity-10'
+        }`}
+      >
+        <Gift className="w-4 h-4" />
+        <span>Cashback Program</span>
+      </button>
+      <button
+        onClick={() => setActiveTab('cookie-policy')}
+        className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
+          activeTab === 'cookie-policy' ? 'text-white bg-white bg-opacity-20' : 'text-white hover:bg-white hover:bg-opacity-10'
+        }`}
+      >
+        <Cookie className="w-4 h-4" />
+        <span>Cookie Policy</span>
       </button>
     </>
   );
@@ -82,364 +117,303 @@ export default function TermsOfService() {
             </div>
           </div>
 
-          {/* Terms of Service */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+          {/* Terms of Service Tab */}
+          {activeTab === 'terms' && (
             <div className="space-y-6">
-              <div className="flex items-center mb-4">
-                <Scale className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Terms of Service Agreement</h2>
-              </div>
-              
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Agreement Overview</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  These Terms of Service ("Terms") govern your use of the Aveenix platform and services. By accessing or using our services, you agree to be bound by these Terms and our Privacy Policy.
-                </p>
-              </section>
-
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Service Description</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  Aveenix provides an e-commerce platform that connects buyers and sellers, facilitating transactions and providing various business tools and services. Our platform includes marketplace functionality, payment processing, and business management tools.
-                </p>
-              </section>
-
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Acceptance of Terms</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                    <div className="flex items-start space-x-3">
-                      <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                        <CheckCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold mb-1">Binding Agreement</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">By using our services, you agree to these terms</p>
-                      </div>
-                    </div>
+              {/* Terms of Service */}
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center mb-4">
+                    <Scale className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Terms of Service Agreement</h2>
                   </div>
-                  <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                    <div className="flex items-start space-x-3">
-                      <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                        <User className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold mb-1">Legal Capacity</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">You must be legally able to enter into contracts</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
-            </div>
-          </div>
-
-          {/* Account Terms */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-            <div className="space-y-6">
-              <div className="flex items-center mb-4">
-                <User className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Account Terms</h2>
-              </div>
-              
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Account Creation</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  To use certain features of our platform, you must create an account. You are responsible for maintaining the security of your account and for all activities that occur under your account.
-                </p>
-              </section>
-
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Account Requirements</h3>
-                <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                  <li className="flex items-start">
-                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    You must be at least 18 years old to create an account
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    You must provide accurate and complete information
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    You must maintain the security of your login credentials
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    You must comply with all applicable laws and regulations
-                  </li>
-                </ul>
-              </section>
-
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Account Responsibilities</h3>
-                <p className="text-gray-600 dark:text-gray-300">
-                  You are responsible for all activities that occur under your account. You must notify us immediately of any unauthorized use of your account or any security breaches.
-                </p>
-              </section>
-            </div>
-          </div>
-
-          {/* Payment Terms */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-            <div className="space-y-6">
-              <div className="flex items-center mb-4">
-                <CreditCard className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Payment Terms</h2>
-              </div>
-              
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Payment Processing</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  We use secure third-party payment processors to handle transactions. By making a purchase, you agree to the payment terms of our payment processors in addition to these Terms.
-                </p>
-              </section>
-
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Pricing and Fees</h3>
-                <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                  <li className="flex items-start">
-                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    All prices are displayed in USD unless otherwise specified
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Prices may change without notice, but will not affect pending orders
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Additional fees may apply for certain services
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Taxes and duties are calculated at checkout where applicable
-                  </li>
-                </ul>
-              </section>
-
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Refunds and Returns</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  Our refund and return policies are detailed in our Returns Policy. By making a purchase, you acknowledge that you have read and agree to our return and refund terms.
-                </p>
-              </section>
-            </div>
-          </div>
-
-          {/* Usage Policy */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-            <div className="space-y-6">
-              <div className="flex items-center mb-4">
-                <FileText className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Usage Policy</h2>
-              </div>
-              
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Acceptable Use</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  You may use our services only for lawful purposes and in accordance with these Terms. You agree not to use our services in any way that could damage, disable, or impair our platform.
-                </p>
-              </section>
-
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Prohibited Activities</h3>
-                <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                  <li className="flex items-start">
-                    <AlertTriangle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Violating any applicable laws or regulations
-                  </li>
-                  <li className="flex items-start">
-                    <AlertTriangle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Infringing on intellectual property rights
-                  </li>
-                  <li className="flex items-start">
-                    <AlertTriangle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Transmitting harmful or malicious content
-                  </li>
-                  <li className="flex items-start">
-                    <AlertTriangle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Attempting to gain unauthorized access to our systems
-                  </li>
-                </ul>
-              </section>
-
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Content Guidelines</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  Any content you submit to our platform must comply with our content guidelines. We reserve the right to remove any content that violates these guidelines or our community standards.
-                </p>
-              </section>
-            </div>
-          </div>
-
-          {/* Liability */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-            <div className="space-y-6">
-              <div className="flex items-center mb-4">
-                <Shield className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Liability & Disclaimers</h2>
-              </div>
-              
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Limitation of Liability</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  To the fullest extent permitted by law, Aveenix shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our services.
-                </p>
-              </section>
-
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Service Disclaimers</h3>
-                <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                  <li className="flex items-start">
-                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Services are provided "as is" without warranties
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    We do not guarantee uninterrupted service availability
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Third-party content and services are not under our control
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Users are responsible for their own actions and content
-                  </li>
-                </ul>
-              </section>
-
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Indemnification</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  You agree to indemnify and hold harmless Aveenix from any claims, damages, or expenses arising from your use of our services or violation of these Terms.
-                </p>
-              </section>
-
-              <section>
-                <h3 className="text-lg font-semibold mb-3">Dispute Resolution</h3>
-                <p className="text-gray-600 dark:text-gray-300">
-                  Any disputes arising from these Terms or your use of our services will be resolved through binding arbitration in accordance with the rules of the American Arbitration Association.
-                </p>
-              </section>
-            </div>
-          </div>
-
-          {/* Contact Us Options */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-            <div className="space-y-6">
-              <div className="flex items-center mb-4">
-                <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Contact Us</h2>
-              </div>
-              <div className="space-y-4">
-                <p className="text-gray-600 dark:text-gray-300">
-                  If you have questions about these Terms of Service or need legal assistance, please contact us:
-                </p>
-                
-                {/* Contact Method Tiles */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {/* Email Support */}
-                  <div 
-                    className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 cursor-pointer hover:shadow-md transition-all duration-200 hover:border-opacity-50 text-center"
-                    style={{ 
-                      borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
-                    }}
-                    onClick={() => window.location.href = '/contact'}
-                  >
-                    <div className="flex justify-center mb-4">
-                      <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
-                        <Mail className="w-7 h-7 text-white" />
-                      </div>
-                    </div>
-                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Email Support</h4>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Get help via email</p>
-                    <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
-                      Contact us by email
+                  
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Agreement Overview</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      These Terms of Service ("Terms") govern your use of the Aveenix platform and services. By accessing or using our services, you agree to be bound by these Terms and our Privacy Policy.
                     </p>
-                    <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
-                      <Clock className="w-3 h-3 mr-1" />
-                      Within 24 hours
-                    </div>
-                  </div>
+                  </section>
 
-                  {/* Phone Support */}
-                  <div 
-                    className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 cursor-pointer hover:shadow-md transition-all duration-200 hover:border-opacity-50 text-center"
-                    style={{ 
-                      borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
-                    }}
-                    onClick={() => window.location.href = '/contact'}
-                  >
-                    <div className="flex justify-center mb-4">
-                      <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
-                        <Phone className="w-7 h-7 text-white" />
-                      </div>
-                    </div>
-                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Phone Support</h4>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Speak with our team</p>
-                    <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
-                      Call us directly
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Service Description</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Aveenix provides an e-commerce platform that connects buyers and sellers, facilitating transactions and providing various business tools and services. Our platform includes marketplace functionality, payment processing, and business management tools.
                     </p>
-                    <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
-                      <Clock className="w-3 h-3 mr-1" />
-                      Mon-Fri 9AM-6PM EST
-                    </div>
-                  </div>
+                  </section>
 
-                  {/* Live Chat */}
-                  <div 
-                    className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 cursor-pointer hover:shadow-md transition-all duration-200 hover:border-opacity-50 text-center"
-                    style={{ 
-                      borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
-                    }}
-                    onClick={() => window.location.href = '/contact'}
-                  >
-                    <div className="flex justify-center mb-4">
-                      <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
-                        <div className="w-7 h-7 bg-white rounded flex items-center justify-center">
-                          <div className="w-4 h-4 border-2 border-current rounded" style={{ color: 'var(--primary-color)' }}></div>
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Acceptance of Terms</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <CheckCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold mb-1">Binding Agreement</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">By using our services, you agree to these terms</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <User className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold mb-1">Legal Capacity</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">You must be legally able to enter into contracts</p>
+                          </div>
                         </div>
                       </div>
                     </div>
-                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Live Chat</h4>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Chat with support</p>
-                    <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
-                      Available on our platform
-                    </p>
-                    <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
-                      <Clock className="w-3 h-3 mr-1" />
-                      Real-time assistance
-                    </div>
-                  </div>
-
-                  {/* Legal Team */}
-                  <div 
-                    className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 cursor-pointer hover:shadow-md transition-all duration-200 hover:border-opacity-50 text-center"
-                    style={{ 
-                      borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
-                    }}
-                    onClick={() => window.location.href = '/contact'}
-                  >
-                    <div className="flex justify-center mb-4">
-                      <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
-                        <Gavel className="w-7 h-7 text-white" />
-                      </div>
-                    </div>
-                    <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Legal Team</h4>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Legal questions</p>
-                    <p className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>
-                      Legal department
-                    </p>
-                    <div className="flex items-center justify-center mt-3 text-xs text-gray-500">
-                      <Clock className="w-3 h-3 mr-1" />
-                      Business hours
-                    </div>
-                  </div>
+                  </section>
                 </div>
               </div>
             </div>
-          </div>
+          )}
+
+          {/* Buyer Protection Tab */}
+          {activeTab === 'buyer-protection' && (
+            <div className="space-y-6">
+              {/* Buyer Protection */}
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center mb-4">
+                    <ShieldCheck className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Buyer Protection Program</h2>
+                  </div>
+                  
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Protection Overview</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Our Buyer Protection Program ensures that every purchase on the Aveenix platform is covered by comprehensive guarantees. We're committed to providing you with a safe, secure, and satisfactory shopping experience.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">What's Covered</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <CheckCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold mb-1">Item Not Received</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Full refund if your item doesn't arrive</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <CheckCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold mb-1">Item Not As Described</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Protection if item differs from description</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <CheckCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold mb-1">Damaged Items</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Coverage for items damaged during shipping</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <CheckCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold mb-1">Fraudulent Sellers</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Protection against unauthorized sellers</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">How to File a Claim</h3>
+                    <div className="space-y-3">
+                      <div className="flex items-start space-x-3">
+                        <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>1</div>
+                        <p className="text-gray-600 dark:text-gray-300">Contact the seller within 7 days of receiving your item</p>
+                      </div>
+                      <div className="flex items-start space-x-3">
+                        <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>2</div>
+                        <p className="text-gray-600 dark:text-gray-300">If unresolved, file a claim through your order history</p>
+                      </div>
+                      <div className="flex items-start space-x-3">
+                        <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>3</div>
+                        <p className="text-gray-600 dark:text-gray-300">Our team will investigate and resolve within 5-7 business days</p>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Cashback Program Tab */}
+          {activeTab === 'cashback-program' && (
+            <div className="space-y-6">
+              {/* Cashback Program */}
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center mb-4">
+                    <Gift className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Cashback Rewards Program</h2>
+                  </div>
+                  
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Program Overview</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Earn cashback on every purchase with our rewards program. The more you shop, the more you earn back. Join millions of satisfied customers who are already earning rewards on their purchases.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Cashback Rates</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg text-center">
+                        <div className="text-2xl font-bold mb-2" style={{ color: 'var(--primary-color)' }}>2%</div>
+                        <div className="font-semibold mb-1">Standard Rate</div>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">On all purchases</p>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg text-center">
+                        <div className="text-2xl font-bold mb-2" style={{ color: 'var(--primary-color)' }}>5%</div>
+                        <div className="font-semibold mb-1">Featured Categories</div>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Electronics, Fashion, Home</p>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg text-center">
+                        <div className="text-2xl font-bold mb-2" style={{ color: 'var(--primary-color)' }}>10%</div>
+                        <div className="font-semibold mb-1">Special Promotions</div>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Limited time offers</p>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">How It Works</h3>
+                    <div className="space-y-3">
+                      <div className="flex items-start space-x-3">
+                        <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>1</div>
+                        <p className="text-gray-600 dark:text-gray-300">Make a purchase on any eligible item</p>
+                      </div>
+                      <div className="flex items-start space-x-3">
+                        <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>2</div>
+                        <p className="text-gray-600 dark:text-gray-300">Cashback is automatically calculated and credited to your account</p>
+                      </div>
+                      <div className="flex items-start space-x-3">
+                        <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>3</div>
+                        <p className="text-gray-600 dark:text-gray-300">Use cashback for future purchases or request payout</p>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Cookie Policy Tab */}
+          {activeTab === 'cookie-policy' && (
+            <div className="space-y-6">
+              {/* Cookie Policy */}
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center mb-4">
+                    <Cookie className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Cookie Policy</h2>
+                  </div>
+                  
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">What Are Cookies</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Cookies are small text files that are stored on your device when you visit our website. They help us provide you with a better user experience by remembering your preferences and analyzing how you use our platform.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Types of Cookies We Use</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Settings className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold mb-1">Essential Cookies</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Required for basic site functionality</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <FileText className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold mb-1">Performance Cookies</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Help us analyze site performance</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <User className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold mb-1">Preference Cookies</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Remember your settings and preferences</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Shield className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold mb-1">Marketing Cookies</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Deliver relevant advertisements</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Managing Your Cookie Preferences</h3>
+                    <div className="space-y-3">
+                      <div className="flex items-start space-x-3">
+                        <CheckCircle className="w-5 h-5 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <p className="text-gray-600 dark:text-gray-300">You can manage cookies through your browser settings</p>
+                      </div>
+                      <div className="flex items-start space-x-3">
+                        <CheckCircle className="w-5 h-5 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <p className="text-gray-600 dark:text-gray-300">Use our cookie preference center to customize your experience</p>
+                      </div>
+                      <div className="flex items-start space-x-3">
+                        <CheckCircle className="w-5 h-5 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <p className="text-gray-600 dark:text-gray-300">Essential cookies cannot be disabled as they're required for site functionality</p>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </MainEcommerceLayout>
