@@ -15,6 +15,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
 interface Product {
   id: string;
@@ -233,23 +234,24 @@ export default function Compare() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Hero Section */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="text-center">
-            <Filter className="w-16 h-16 mx-auto text-blue-600 mb-6" />
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Compare Products
-            </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Select multiple products to compare their features, pricing, and specifications side-by-side.
-            </p>
+    <MainEcommerceLayout>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        {/* Hero Section */}
+        <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div className="text-center">
+              <Filter className="w-16 h-16 mx-auto text-blue-600 mb-6" />
+              <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                Compare Products
+              </h1>
+              <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                Select multiple products to compare their features, pricing, and specifications side-by-side.
+              </p>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Search and Add Products */}
         {(selectedProducts.length < 4 || showSearch) && (
           <Card className="mb-8">
@@ -511,7 +513,8 @@ export default function Compare() {
             </CardContent>
           </Card>
         )}
+        </div>
       </div>
-    </div>
+    </MainEcommerceLayout>
   );
 }

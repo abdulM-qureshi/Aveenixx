@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
 interface WishlistItem {
   id: string;
@@ -86,8 +87,9 @@ export default function Wishlist() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <MainEcommerceLayout>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
             My Wishlist
@@ -251,7 +253,8 @@ export default function Wishlist() {
             ))}
           </div>
         )}
+        </div>
       </div>
-    </div>
+    </MainEcommerceLayout>
   );
 }
