@@ -92,9 +92,9 @@ export default function SellerPolicy() {
               </div>
               
               <section>
-                <h3 className="text-lg font-semibold mb-3">Welcome to Aveenix Marketplace</h3>
+                <h3 className="text-lg font-semibold mb-3">Guide for New Sellers on Aveenix</h3>
                 <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  As a seller on the Aveenix marketplace, you have the opportunity to reach millions of customers worldwide. Our platform is designed to help you succeed while maintaining the highest standards of customer service and product quality.
+                  Welcome to Aveenix! As a new seller, you'll have access to powerful tools to build and grow your business on our marketplace. This comprehensive guide will walk you through everything you need to know to get started and succeed on our platform.
                 </p>
               </section>
 
@@ -159,18 +159,26 @@ export default function SellerPolicy() {
               </div>
               
               <section>
-                <h3 className="text-lg font-semibold mb-3">Getting Started</h3>
+                <h3 className="text-lg font-semibold mb-3">Create Your Aveenix Account</h3>
                 <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  The registration process is designed to be simple and efficient. You'll need to provide basic business information, verify your identity, and set up your seller account.
+                  Sign Up: Register for a new seller account on Aveenix by visiting the Seller Registration page. Provide essential details such as your company name, contact information, and tax ID number.
                 </p>
               </section>
 
               <section>
-                <h3 className="text-lg font-semibold mb-3">Required Documentation</h3>
+                <h3 className="text-lg font-semibold mb-3">Set Up Your Store on Aveenix</h3>
                 <ul className="space-y-2 text-gray-600 dark:text-gray-300">
                   <li className="flex items-start">
                     <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Government-issued photo ID
+                    Store Name and Branding: Choose a unique store name and upload your logo
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Customize your store's design using Aveenix's branding tools
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Enter business hours, return policies, and shipping information
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
@@ -205,30 +213,30 @@ export default function SellerPolicy() {
               </div>
               
               <section>
-                <h3 className="text-lg font-semibold mb-3">Listing Requirements</h3>
+                <h3 className="text-lg font-semibold mb-3">List Your Products</h3>
                 <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  All product listings must be accurate, complete, and comply with our content policies. Products must be legally available for sale and meet all safety and quality standards.
+                  Create detailed product listings with high-quality images, clear descriptions, and accurate pricing. Include relevant shipping fees and any promotional offers to attract buyers.
                 </p>
               </section>
 
               <section>
-                <h3 className="text-lg font-semibold mb-3">Product Information</h3>
+                <h3 className="text-lg font-semibold mb-3">Product Listing Options</h3>
                 <ul className="space-y-2 text-gray-600 dark:text-gray-300">
                   <li className="flex items-start">
                     <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Clear, high-quality product images
+                    Product Listings: Create detailed listings with high-quality images and descriptions
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Detailed product descriptions and specifications
+                    Auction Listings: Set fair start price, reserve price, and finish time
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Accurate pricing and availability information
+                    Buy Now Option: Enable immediate purchases for fixed prices
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                    Proper categorization and search keywords
+                    Mobile Management: Use Aveenix mobile apps to manage listings on the go
                   </li>
                 </ul>
               </section>

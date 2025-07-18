@@ -91,16 +91,19 @@ export default function ShippingInfo() {
               </div>
               
               <section>
-                <h3 className="text-lg font-semibold mb-3">Our Shipping Promise</h3>
+                <h3 className="text-lg font-semibold mb-3">Shipping and Delivery Policy</h3>
                 <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  At Aveenix, we're committed to delivering your orders quickly and safely. We offer multiple shipping options to meet your needs, from standard ground shipping to express overnight delivery.
+                  We are committed to delivering your purchases in a timely and reliable manner. Our shipping options are designed to meet your needs, depending on whether your order is from an Affiliate, Dropshipping, Branded, or Multivendor product.
                 </p>
               </section>
 
               <section>
-                <h3 className="text-lg font-semibold mb-3">Processing Time</h3>
+                <h3 className="text-lg font-semibold mb-3">Order Processing Time</h3>
                 <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  Most orders are processed within 1-2 business days. Orders placed on weekends or holidays will be processed on the next business day. You'll receive an email confirmation with tracking information once your order ships.
+                  Orders are typically processed within 1-2 business days. During peak periods, processing may take up to 3 business days. Affiliate and Dropshipping products are processed by our suppliers, so processing times may vary based on their warehouse. Branded products are processed directly from Aveenix's warehouse. Multi Vendor products may require different processing times depending on the vendor's location and processing times.
+                </p>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  You will receive a confirmation email with tracking information once your order has shipped.
                 </p>
               </section>
 
@@ -137,45 +140,396 @@ export default function ShippingInfo() {
               </div>
               
               <section>
-                <h3 className="text-lg font-semibold mb-3">Available Shipping Methods</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <h3 className="text-lg font-semibold mb-3">Shipping Methods and Costs</h3>
+                
+                <div className="space-y-6">
+                  {/* Affiliate Products */}
+                  <div className="border-l-4 border-blue-500 pl-4">
+                    <h4 className="font-semibold mb-3 text-blue-600 dark:text-blue-400">Affiliate Products</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Truck className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">Free Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Available for selected products via ePacket (China) or USPS (USA)</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">Standard Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">7-10 business days • Based on weight and destination</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Zap className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">Expedited Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">3-5 business days • Additional charges apply</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Globe className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">International Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Ship to 200+ countries • Calculated at checkout</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Dropshipping Products */}
+                  <div className="border-l-4 border-green-500 pl-4">
+                    <h4 className="font-semibold mb-3 text-green-600 dark:text-green-400">Dropshipping Products</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Truck className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">Free Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Select products via ePacket (China) or EMS</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">Standard Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">12-15 business days • Based on destination and size</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Zap className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">Expedited Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">7-10 business days • Additional charges apply</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Globe className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">International Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Available to 200+ countries • Calculated at checkout</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Branded Products */}
+                  <div className="border-l-4 border-purple-500 pl-4">
+                    <h4 className="font-semibold mb-3 text-purple-600 dark:text-purple-400">Branded Products</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Truck className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">Free Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">From Aveenix warehouse in USA and authorized regions</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">Standard Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">5-7 business days • Based on weight, size, and destination</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Zap className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">Expedited Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">2-3 business days • Additional charges apply</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Globe className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">International Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Available worldwide • Calculated at checkout</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Multi Vendor Products */}
+                  <div className="border-l-4 border-red-500 pl-4">
+                    <h4 className="font-semibold mb-3 text-red-600 dark:text-red-400">Multi Vendor Products</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Truck className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">Free Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Select items from different sellers • Methods vary by vendor</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">Standard Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">7-14 business days • Depends on vendor location</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Zap className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">Expedited Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">3-5 business days • Based on vendor availability</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <div className="flex items-start space-x-3">
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                            <Globe className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold mb-1">International Shipping</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">Ship to 200+ countries • Each vendor's policy applies</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          {/* Order Tracking */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <div className="space-y-6">
+              <div className="flex items-center mb-4">
+                <MapPin className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Order Tracking</h2>
+              </div>
+              
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Order Tracking</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  Once your order has shipped, you will receive an email with tracking details. You can track your order status and view estimated delivery times through our Order Tracking page.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Tracking Features</h3>
+                <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Real-time package location updates
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Estimated delivery date and time
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Email notifications with tracking updates
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Delivery confirmation with signature
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          {/* Shipping Rates and Restrictions */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <div className="space-y-6">
+              <div className="flex items-center mb-4">
+                <CreditCard className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Shipping Rates & Restrictions</h2>
+              </div>
+              
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Shipping Rates</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  While we offer free shipping for certain shipping methods, additional charges may apply for expedited shipping or when products are shipped directly from suppliers. Shipping rates are determined based on the size, weight, and destination of your order. These charges will be displayed at checkout before completing your purchase.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Shipping Restrictions</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  We currently ship to over 200 countries, but some locations may not be eligible for shipping. If your location falls into one of these areas, we will contact you directly to discuss alternative solutions. Affiliate and Dropshipping products may have specific restrictions depending on the supplier's policy.
+                </p>
+                <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                  <li className="flex items-start">
+                    <AlertTriangle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Some remote areas may have limited shipping options
+                  </li>
+                  <li className="flex items-start">
+                    <AlertTriangle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Certain products may have shipping restrictions
+                  </li>
+                  <li className="flex items-start">
+                    <AlertTriangle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    International shipping may have customs delays
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          {/* Customs and Duties */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <div className="space-y-6">
+              <div className="flex items-center mb-4">
+                <Globe className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Customs and Duties</h2>
+              </div>
+              
+              <section>
+                <h3 className="text-lg font-semibold mb-3">International Orders</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  For international orders, customs duties, taxes, and fees may apply depending on the destination country's regulations. These charges are the responsibility of the recipient and are not included in the shipping cost at checkout. By purchasing from Aveenix, you consent to the possibility of customs fees when your package arrives in your country.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Important Notes</h3>
+                <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Customs duties are separate from shipping costs
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Fees vary by country and product type
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Customer is responsible for all customs charges
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                    Customs declarations are automatically handled
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          {/* Contact Us */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <div className="space-y-6">
+              <div className="flex items-center mb-4">
+                <Phone className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Contact Us</h2>
+              </div>
+              
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Customer Service</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                  If you have any questions or concerns about your shipment, please contact our customer service team. We're here to assist you with all your shipping inquiries.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="text-lg font-semibold mb-3">Get in Touch</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
                     <div className="flex items-start space-x-3">
                       <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                        <Truck className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                        <Phone className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                       </div>
                       <div>
-                        <h4 className="font-semibold mb-1">Standard Shipping</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">Free on orders over $50</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Delivery: 5-7 business days</p>
+                        <h4 className="font-semibold mb-1">Phone Support</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">+64 21 494 881</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Mon-Fri 9am-6pm NZST</p>
                       </div>
                     </div>
                   </div>
                   <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
                     <div className="flex items-start space-x-3">
                       <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                        <Zap className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                        <Mail className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                       </div>
                       <div>
-                        <h4 className="font-semibold mb-1">Express Shipping</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">$9.99 flat rate</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Delivery: 2-3 business days</p>
+                        <h4 className="font-semibold mb-1">Email Support</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">shipping@aveenix.com</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">24/7 support available</p>
                       </div>
                     </div>
                   </div>
                   <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
                     <div className="flex items-start space-x-3">
                       <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                        <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                        <MapPin className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                       </div>
                       <div>
-                        <h4 className="font-semibold mb-1">Overnight Shipping</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">$19.99 flat rate</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Delivery: Next business day</p>
+                        <h4 className="font-semibold mb-1">Visit Us</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">401 Ellerslie Panmure Highway</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Mount Wellington, Auckland 1060, NZ</p>
                       </div>
                     </div>
                   </div>
-                  <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </MainEcommerceLayout>
+  );
+}
                     <div className="flex items-start space-x-3">
                       <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
                         <Shield className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
