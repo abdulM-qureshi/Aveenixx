@@ -512,83 +512,155 @@ export default function TermsOfService() {
                 <div className="space-y-6">
                   <div className="flex items-center mb-4">
                     <ShieldCheck className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Buyer Protection Program</h2>
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Aveenix Express Buyer Protection Program</h2>
                   </div>
                   
+                  <p className="text-gray-600 dark:text-gray-300 mb-6">
+                    Your satisfaction and security are our top priority at Aveenix Express. Our Buyer Protection Program is designed to ensure your shopping experience is safe, secure, and hassle-free. Here's how we protect you:
+                  </p>
+
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">Protection Overview</h3>
+                    <h3 className="text-lg font-semibold mb-3">Secure Transactions</h3>
                     <p className="text-gray-600 dark:text-gray-300 mb-4">
-                      Our Buyer Protection Program ensures that every purchase on the Aveenix platform is covered by comprehensive guarantees. We're committed to providing you with a safe, secure, and satisfactory shopping experience.
+                      We use advanced encryption and trusted payment gateways to ensure your financial information is safe throughout the checkout process.
                     </p>
                   </section>
 
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">What's Covered</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                        <div className="flex items-start space-x-3">
-                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                            <CheckCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold mb-1">Item Not Received</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-300">Full refund if your item doesn't arrive</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                        <div className="flex items-start space-x-3">
-                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                            <CheckCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold mb-1">Item Not As Described</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-300">Protection if item differs from description</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                        <div className="flex items-start space-x-3">
-                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                            <CheckCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold mb-1">Damaged Items</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-300">Coverage for items damaged during shipping</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                        <div className="flex items-start space-x-3">
-                          <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                            <CheckCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold mb-1">Fraudulent Sellers</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-300">Protection against unauthorized sellers</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                    <h3 className="text-lg font-semibold mb-3">Order Tracking</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Stay in the loop! Track your order in real-time and receive status updates until it arrives at your door.
+                    </p>
                   </section>
 
                   <section>
-                    <h3 className="text-lg font-semibold mb-3">How to File a Claim</h3>
-                    <div className="space-y-3">
-                      <div className="flex items-start space-x-3">
-                        <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>1</div>
-                        <p className="text-gray-600 dark:text-gray-300">Contact the seller within 7 days of receiving your item</p>
-                      </div>
-                      <div className="flex items-start space-x-3">
-                        <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>2</div>
-                        <p className="text-gray-600 dark:text-gray-300">If unresolved, file a claim through your order history</p>
-                      </div>
-                      <div className="flex items-start space-x-3">
-                        <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>3</div>
-                        <p className="text-gray-600 dark:text-gray-300">Our team will investigate and resolve within 5-7 business days</p>
-                      </div>
-                    </div>
+                    <h3 className="text-lg font-semibold mb-3">Refund Guarantee</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      If your order doesn't arrive, is defective, or doesn't match the description, you can request a full refund. We will review your request and resolve it within 30 days of delivery, alongside your statutory rights under applicable consumer laws.
+                    </p>
                   </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Easy Returns</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Not satisfied with your purchase? Initiate a return easily and get either a replacement or a refund — whichever you prefer.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Dispute Resolution</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      If issues arise with your order, our dedicated customer support team is here to help. If direct resolution with the seller isn't possible, open a dispute within 15 days of delivery. We'll work with you and the seller to resolve the matter quickly.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Product Quality Assurance</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      We only feature quality-assured products. If anything doesn't meet your expectations, reach out to us — we'll resolve the issue promptly.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Privacy Protection</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Your personal information is safe with us. We adhere to strict privacy policies to ensure your data is always protected.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Cashback Eligibility</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Purchases made through our Cashback Program may offer you cashback, which you can redeem for future purchases or credits. Refer to our Cashback Terms of Use for more details on how returns or disputes may affect cashback eligibility.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Customer Support</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      Our support team is here for you. If you need assistance with your order or have any questions about the Buyer Protection Program, we're just a message away.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h3 className="text-lg font-semibold mb-3">Your Trust is Our Priority</h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">
+                      At Aveenix Express, we're committed to providing a secure, transparent, and reliable shopping experience. We value your trust and are here to ensure your complete satisfaction.
+                    </p>
+                  </section>
+                </div>
+              </div>
+
+              {/* Contact Us */}
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                <div className="flex items-center mb-4">
+                  <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Contact Us</h2>
+                </div>
+                <p className="text-gray-600 dark:text-gray-300 mb-6">
+                  If you have buyer protection concerns or questions about our protection program, please contact us:
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center hover:shadow-md transition-all duration-200">
+                    <div className="w-12 h-12 mx-auto mb-4 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                      <Mail className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Email Support</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">Get help via email</p>
+                    <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                      Contact us by email
+                    </p>
+                    <div className="flex items-center justify-center mt-2 text-xs text-gray-500 dark:text-gray-400">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Within 24 hours
+                    </div>
+                  </div>
+
+                  <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center hover:shadow-md transition-all duration-200">
+                    <div className="w-12 h-12 mx-auto mb-4 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                      <Phone className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Phone Support</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">Speak with our team</p>
+                    <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                      Call us directly
+                    </p>
+                    <div className="flex items-center justify-center mt-2 text-xs text-gray-500 dark:text-gray-400">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Mon-Fri 9AM-6PM EST
+                    </div>
+                  </div>
+
+                  <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center hover:shadow-md transition-all duration-200">
+                    <div className="w-12 h-12 mx-auto mb-4 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                      <Settings className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Live Chat</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">Chat with support</p>
+                    <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                      Available on our platform
+                    </p>
+                    <div className="flex items-center justify-center mt-2 text-xs text-gray-500 dark:text-gray-400">
+                      <Clock className="w-3 h-3 mr-1" />
+                      Real-time assistance
+                    </div>
+                  </div>
+
+                  <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center hover:shadow-md transition-all duration-200">
+                    <div className="w-12 h-12 mx-auto mb-4 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                      <Shield className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Buyer Protection Team</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">Protection concerns</p>
+                    <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                      Report protection issues
+                    </p>
+                    <div className="flex items-center justify-center mt-2 text-xs text-gray-500 dark:text-gray-400">
+                      <Clock className="w-3 h-3 mr-1" />
+                      24/7 monitoring
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
