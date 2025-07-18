@@ -56,6 +56,13 @@ import GiftCards from "@/pages/GiftCards";
 import Compare from "@/pages/Compare";
 import DesignLayoutTests from "@/pages/DesignLayoutTests";
 
+// E-commerce Service Pages
+import MyOrders from "@/pages/MyOrders";
+import Sellers from "@/pages/Sellers";
+import SiteMap from "@/pages/SiteMap";
+import StoreLocator from "@/pages/StoreLocator";
+import TrackOrder from "@/pages/TrackOrder";
+
 // Admin Pages
 import AdminHome from "@/pages/admin/AdminHome";
 
@@ -128,6 +135,13 @@ function Router() {
       <Route path="/gift-cards" component={GiftCards} />
       <Route path="/compare" component={Compare} />
       <Route path="/design-tests" component={DesignLayoutTests} />
+      
+      {/* E-commerce Service Routes */}
+      <Route path="/my-orders" component={MyOrders} />
+      <Route path="/sellers" component={Sellers} />
+      <Route path="/sitemap" component={SiteMap} />
+      <Route path="/store-locator" component={StoreLocator} />
+      <Route path="/track-order" component={TrackOrder} />
       
       {/* Admin Routes */}
       <Route path="/admin" component={AdminHome} />
