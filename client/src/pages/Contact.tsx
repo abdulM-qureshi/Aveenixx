@@ -411,6 +411,52 @@ export default function Contact() {
         <div className="absolute top-1/3 right-1/3 w-8 h-8 rounded-full animate-ping delay-700" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
       </div>
 
+      {/* Mobile Navigation Buttons - Only visible on mobile */}
+      <div className="md:hidden bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-3 gap-3">
+            <Button 
+              onClick={() => setActiveTab('contact')}
+              className={`flex items-center justify-center space-x-2 py-3 px-4 text-sm font-semibold transition-all duration-200 rounded-lg ${
+                activeTab === 'contact'
+                  ? 'text-white'
+                  : 'text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600'
+              }`}
+              style={activeTab === 'contact' ? { backgroundColor: 'var(--primary-color)' } : {}}
+            >
+              <Phone className="w-4 h-4" />
+              <span>Contact & Offices</span>
+            </Button>
+            
+            <Button 
+              onClick={() => setActiveTab('form')}
+              className={`flex items-center justify-center space-x-2 py-3 px-4 text-sm font-semibold transition-all duration-200 rounded-lg ${
+                activeTab === 'form'
+                  ? 'text-white'
+                  : 'text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600'
+              }`}
+              style={activeTab === 'form' ? { backgroundColor: 'var(--primary-color)' } : {}}
+            >
+              <Send className="w-4 h-4" />
+              <span>Send Message</span>
+            </Button>
+            
+            <Button 
+              onClick={() => setActiveTab('faq')}
+              className={`flex items-center justify-center space-x-2 py-3 px-4 text-sm font-semibold transition-all duration-200 rounded-lg ${
+                activeTab === 'faq'
+                  ? 'text-white'
+                  : 'text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600'
+              }`}
+              style={activeTab === 'faq' ? { backgroundColor: 'var(--primary-color)' } : {}}
+            >
+              <MessageSquare className="w-4 h-4" />
+              <span>FAQ</span>
+            </Button>
+          </div>
+        </div>
+      </div>
+
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-10">
         {/* Contact & Offices Tab */}
