@@ -7646,7 +7646,7 @@ export default function EnterpriseDashboard() {
                   Legal Policy
                 </button>
                 <button 
-                  onClick={() => setLocation('/privacy-policy')}
+                  onClick={() => setLocation('/privacy')}
                   className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <Shield className="w-3 h-3" />

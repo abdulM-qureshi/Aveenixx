@@ -11,7 +11,7 @@ const legalDocuments = [
     description: 'Learn how we collect, use, and protect your personal information',
     icon: Shield,
     color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400',
-    route: '/privacy-policy',
+    route: '/privacy',
     lastUpdated: 'January 1, 2024'
   },
   {

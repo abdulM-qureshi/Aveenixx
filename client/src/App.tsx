@@ -115,7 +115,7 @@ function Router() {
       {/* Legal & Information Routes */}
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
-      <Route path="/privacy-policy" component={PrivacyPolicy} />
+      <Route path="/privacy" component={PrivacyPolicy} />
       <Route path="/terms-of-service" component={TermsOfService} />
       <Route path="/returns" component={ReturnsPolicy} />
       <Route path="/seller-policy" component={SellerPolicy} />

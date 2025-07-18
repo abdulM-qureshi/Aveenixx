@@ -20,7 +20,7 @@ export const legalPolicies: PolicyItem[] = [
     id: 'privacy-policy',
     name: 'Privacy Policy',
     icon: Shield,
-    href: '/privacy-policy',
+    href: '/privacy',
     description: 'Understand how we protect and use your personal information'
   },
   {

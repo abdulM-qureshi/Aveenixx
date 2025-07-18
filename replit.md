@@ -216,7 +216,7 @@ Preferred communication style: Simple, everyday language.
 - ✓ **Vertical Spacing Improvements**: Reduced padding from py-6 pb-20 to py-5 pb-16 and space-y-8 to space-y-6 for better proportions
 - ✓ **Content Density**: Optimized all section spacing from p-6 to p-5 and reduced margins throughout for professional layout
 - ✓ **Footer Navigation Links**: Added About Us link to footer Company section with proper hover effects
-- ✓ **Legal Policy Links**: Updated Privacy Policy to `/privacy-policy`, Terms of Service to `/terms-of-service`
+- ✓ **Legal Policy Links**: Updated Privacy Policy to `/privacy`, Terms of Service to `/terms-of-service`
 - ✓ **Returns & Shipping Links**: Added Returns Policy link to `/returns` and Shipping Policy link to `/shipping-info`
 - ✓ **Consistent Design Pattern**: Maintained same MainEcommerceLayout structure with matching visual hierarchy
 - ✓ **Professional Enhancement**: Enhanced team cards, statistics display, and timeline with improved spacing and animations
