@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { 
   Users, 
   Target, 
@@ -10,416 +9,367 @@ import {
   TrendingUp, 
   Zap,
   Clock,
-  Calendar,
   Mail,
   Phone,
-  MapPin,
-  ExternalLink
+  CheckCircle,
+  ArrowRight
 } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Link } from 'wouter';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
 export default function About() {
-  const [activeTab, setActiveTab] = useState('about');
-
   const values = [
     {
       icon: Target,
       title: "Innovation First",
-      description: "We continuously evolve our platform to meet the changing needs of modern businesses and consumers.",
-      color: "blue"
+      description: "We continuously evolve our platform to meet the changing needs of modern businesses and consumers."
     },
     {
       icon: Users,
       title: "Customer Focused", 
-      description: "Every decision we make prioritizes our users' success and satisfaction above all else.",
-      color: "green"
+      description: "Every decision we make prioritizes our users' success and satisfaction above all else."
     },
     {
       icon: Shield,
       title: "Trust & Security",
-      description: "We maintain the highest standards of data protection and platform security for all users.",
-      color: "purple"
+      description: "We maintain the highest standards of data protection and platform security for all users."
     },
     {
       icon: Globe,
       title: "Global Reach",
-      description: "Our platform connects businesses and customers across borders, enabling worldwide commerce.",
-      color: "orange"
+      description: "Our platform connects businesses and customers across borders, enabling worldwide commerce."
     }
   ];
 
   const stats = [
-    { icon: Users, number: "500K+", label: "Active Users", color: "blue" },
-    { icon: Globe, number: "50+", label: "Countries Served", color: "green" },
-    { icon: TrendingUp, number: "1M+", label: "Transactions", color: "purple" },
-    { icon: Zap, number: "99.9%", label: "Uptime", color: "orange" }
-  ];
-
-  const team = [
-    {
-      name: "Sarah Johnson",
-      role: "CEO & Founder",
-      description: "Former e-commerce executive with 15+ years of experience building scalable platforms.",
-      image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
-      linkedin: "#",
-      email: "sarah@aveenix.com"
-    },
-    {
-      name: "Michael Chen",
-      role: "CTO",
-      description: "Technology leader specializing in distributed systems and platform architecture.",
-      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
-      linkedin: "#",
-      email: "michael@aveenix.com"
-    },
-    {
-      name: "Emily Rodriguez",
-      role: "VP of Product",
-      description: "Product strategist focused on user experience and business growth solutions.",
-      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
-      linkedin: "#",
-      email: "emily@aveenix.com"
-    }
+    { icon: Users, number: "500K+", label: "Active Users" },
+    { icon: Globe, number: "50+", label: "Countries Served" },
+    { icon: TrendingUp, number: "1M+", label: "Transactions" },
+    { icon: Zap, number: "99.9%", label: "Uptime" }
   ];
 
   const milestones = [
     {
-      year: "2024",
+      year: "2020",
       title: "Company Founded",
-      description: "Aveenix was founded with a vision to unify e-commerce and business management tools."
+      description: "Started with a vision to create a unified platform for businesses and consumers."
     },
     {
-      year: "2024",
+      year: "2021",
       title: "Platform Launch",
-      description: "Launched our comprehensive SaaS and e-commerce platform with core features."
+      description: "Launched our first e-commerce platform with basic marketplace functionality."
     },
     {
-      year: "2024",
-      title: "AI Integration",
-      description: "Introduced Jarvis AI assistant for intelligent business automation and insights."
+      year: "2022",
+      title: "SaaS Integration",
+      description: "Expanded to include comprehensive business management tools and analytics."
+    },
+    {
+      year: "2023",
+      title: "AI Implementation",
+      description: "Introduced AI-powered features including Jarvis assistant and intelligent recommendations."
     },
     {
       year: "2024",
       title: "Global Expansion",
-      description: "Expanded operations across 50+ countries with localized support."
+      description: "Reached 50+ countries with localized services and multi-currency support."
     }
   ];
 
   return (
     <MainEcommerceLayout subtitle="About">
-      {/* Hero Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="space-y-8">
-          <div className="relative bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg py-16 px-8 text-center overflow-hidden">
-            <div className="absolute inset-0 bg-black/20"></div>
-            <div className="relative z-10">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-6">
-                <Building className="w-8 h-8" />
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        {/* Hero Section */}
+        <div className="relative bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20">
+          <div className="absolute inset-0 bg-black/20"></div>
+          <div className="relative container mx-auto px-4">
+            <div className="text-center space-y-4">
+              <div className="flex justify-center mb-6">
+                <div className="p-3 rounded-full backdrop-blur-sm border" style={{
+                  backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, white)',
+                  borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+                }}>
+                  <Building className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+                </div>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">
+              
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
                 About Aveenix
               </h1>
-              <p className="text-xl opacity-90 max-w-2xl mx-auto">
-                Revolutionizing commerce through unified SaaS and e-commerce solutions that empower businesses to thrive in the digital economy.
+              <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
+                We're building the future of unified e-commerce and business management platforms, empowering businesses and consumers worldwide.
               </p>
-              <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-                <Button 
-                  className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold"
-                  onClick={() => window.location.href = '/contact'}
-                >
-                  <Mail className="w-5 h-5 mr-2" />
-                  Get in Touch
-                </Button>
-                <Button 
-                  variant="outline" 
-                  className="border-white text-white hover:bg-white/10 px-8 py-3 text-lg font-semibold"
-                  onClick={() => window.location.href = '/register'}
-                >
-                  <ExternalLink className="w-5 h-5 mr-2" />
-                  Start Your Journey
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          {/* Navigation Tabs */}
-          <div className="flex justify-center">
-            <div className="flex bg-white dark:bg-gray-800 rounded-lg shadow-lg p-2 gap-2 overflow-x-auto">
-              {[
-                { id: 'about', label: 'About Us', icon: Building },
-                { id: 'mission', label: 'Our Mission', icon: Target },
-                { id: 'team', label: 'Our Team', icon: Users },
-                { id: 'values', label: 'Our Values', icon: Heart },
-                { id: 'story', label: 'Our Story', icon: Calendar }
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center px-6 py-3 rounded-lg font-medium transition-all whitespace-nowrap ${
-                    activeTab === tab.id
-                      ? 'bg-blue-600 text-white shadow-md'
-                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-                  }`}
-                >
-                  <tab.icon className="w-5 h-5 mr-2" />
-                  {tab.label}
-                </button>
-              ))}
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-16">
-        {/* About Tab */}
-        {activeTab === 'about' && (
+        {/* Main Content */}
+        <div className="container mx-auto px-4 py-6 pb-16">
           <div className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
-              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
-                  Our Platform
-                </h2>
-                <p className="text-gray-600 dark:text-gray-400 mb-3">
-                  At Aveenix, we believe that every business deserves access to powerful, integrated tools that can scale with their growth. Our mission is to democratize enterprise-level technology by providing a unified platform that combines e-commerce, business management, and AI-powered automation.
-                </p>
-                <p className="text-gray-600 dark:text-gray-400">
-                  We're building the future of digital commerce, where businesses can focus on what they do best while our platform handles the complexity of modern online operations.
-                </p>
-              </div>
-              <div className="relative">
-                <img
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop"
-                  alt="Team collaboration"
-                  className="rounded-lg shadow-lg"
-                />
+            
+            {/* Company Overview */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <div className="space-y-6">
+                <div className="flex items-center mb-4">
+                  <Building className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Our Story</h2>
+                </div>
+                
+                <section>
+                  <p className="text-gray-600 dark:text-gray-300 mb-4">
+                    Aveenix was founded with a simple yet ambitious vision: to create a unified platform that bridges the gap between e-commerce and comprehensive business management. We recognized that businesses needed more than just a marketplace—they needed an integrated ecosystem that could handle everything from product sales to customer relationship management, analytics, and beyond.
+                  </p>
+                  <p className="text-gray-600 dark:text-gray-300 mb-4">
+                    Our platform serves as a one-stop solution for businesses of all sizes, from individual entrepreneurs to large enterprises. We combine the power of e-commerce with advanced SaaS tools, AI-driven insights, and comprehensive business management features to create an unparalleled user experience.
+                  </p>
+                </section>
               </div>
             </div>
 
-            <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-5">
-              <h3 className="text-2xl font-bold text-center text-gray-900 dark:text-white mb-5">
-                Our Impact
-              </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-                {stats.map((stat, index) => (
-                  <div key={index} className="text-center group">
-                    <div className={`w-16 h-16 bg-gradient-to-br from-${stat.color}-500 to-${stat.color}-600 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform shadow-lg`}>
-                      <stat.icon className="w-8 h-8 text-white" />
-                    </div>
-                    <div className="text-3xl font-bold text-gray-900 dark:text-white mb-1">{stat.number}</div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">{stat.label}</div>
+            {/* Company Statistics */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <div className="space-y-6">
+                <div className="flex items-center mb-4">
+                  <TrendingUp className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Key Achievements</h2>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {stats.map((stat, index) => {
+                    const IconComponent = stat.icon;
+                    return (
+                      <div key={index} className="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div className="flex justify-center mb-3">
+                          <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                            <IconComponent className="w-6 h-6 text-white" />
+                          </div>
+                        </div>
+                        <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">{stat.number}</div>
+                        <div className="text-sm text-gray-600 dark:text-gray-300">{stat.label}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Mission & Values */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <div className="space-y-6">
+                <div className="flex items-center mb-4">
+                  <Heart className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Our Mission & Values</h2>
+                </div>
+                
+                <section>
+                  <h3 className="text-lg font-semibold mb-3">Our Mission</h3>
+                  <p className="text-gray-600 dark:text-gray-300 mb-6">
+                    To empower businesses and consumers by providing a unified, intelligent platform that seamlessly integrates e-commerce, business management, and AI-driven insights. We strive to eliminate the complexity of managing multiple tools and platforms, enabling our users to focus on what they do best—growing their businesses and serving their customers.
+                  </p>
+                </section>
+
+                <section>
+                  <h3 className="text-lg font-semibold mb-3">Core Values</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {values.map((value, index) => {
+                      const IconComponent = value.icon;
+                      return (
+                        <div key={index} className="flex items-start space-x-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                          <div className="flex-shrink-0">
+                            <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                              <IconComponent className="w-5 h-5 text-white" />
+                            </div>
+                          </div>
+                          <div>
+                            <h4 className="font-semibold text-gray-900 dark:text-white mb-1">{value.title}</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-300">{value.description}</p>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
-                ))}
+                </section>
               </div>
             </div>
-          </div>
-        )}
 
-        {/* Mission Tab */}
-        {activeTab === 'mission' && (
-          <div className="space-y-5">
-            <div className="text-center mb-5">
-              <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full w-fit mx-auto mb-3">
-                <Target className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-              </div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                Our Mission
-              </h2>
-              <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                Democratizing enterprise-level technology for businesses of all sizes
-              </p>
-            </div>
-
-            <div className="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-              <div className="prose prose-lg max-w-none text-gray-600 dark:text-gray-400">
-                <p className="text-lg mb-4">
-                  At Aveenix, we believe that every business deserves access to powerful, integrated tools that can scale with their growth. Our mission is to democratize enterprise-level technology by providing a unified platform that combines e-commerce, business management, and AI-powered automation.
-                </p>
-                <p className="text-lg mb-4">
-                  We're building the future of digital commerce, where businesses can focus on what they do best while our platform handles the complexity of modern online operations.
-                </p>
-                <p className="text-lg">
-                  Our commitment is to provide businesses with the tools they need to succeed in an increasingly digital world, while maintaining the flexibility and simplicity that made us successful in the first place.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Team Tab */}
-        {activeTab === 'team' && (
-          <div className="space-y-5">
-            <div className="text-center mb-5">
-              <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full w-fit mx-auto mb-3">
-                <Users className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-              </div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                Our Leadership Team
-              </h2>
-              <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                Meet the experienced leaders driving Aveenix's vision forward
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {team.map((member, index) => (
-                <Card key={index} className="hover:shadow-xl transition-all duration-300 group">
-                  <CardContent className="p-5 text-center">
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      className="w-24 h-24 rounded-full mx-auto mb-3 object-cover group-hover:scale-105 transition-transform"
-                    />
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">
-                      {member.name}
-                    </h3>
-                    <p className="text-blue-600 font-medium mb-2">
-                      {member.role}
-                    </p>
-                    <p className="text-gray-600 dark:text-gray-400 text-sm mb-3">
-                      {member.description}
-                    </p>
-                    <div className="flex justify-center gap-2">
-                      <Button size="sm" variant="outline">
-                        <Mail className="w-4 h-4 mr-1" />
-                        Email
-                      </Button>
-                      <Button size="sm" variant="outline">
-                        <ExternalLink className="w-4 h-4 mr-1" />
-                        LinkedIn
-                      </Button>
+            {/* Company Timeline */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <div className="space-y-6">
+                <div className="flex items-center mb-4">
+                  <Clock className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Our Journey</h2>
+                </div>
+                
+                <div className="space-y-4">
+                  {milestones.map((milestone, index) => (
+                    <div key={index} className="flex items-start space-x-4">
+                      <div className="flex-shrink-0">
+                        <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          {milestone.year.slice(-2)}
+                        </div>
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center space-x-2 mb-1">
+                          <h3 className="font-semibold text-gray-900 dark:text-white">{milestone.title}</h3>
+                          <span className="text-sm text-gray-500">({milestone.year})</span>
+                        </div>
+                        <p className="text-gray-600 dark:text-gray-300">{milestone.description}</p>
+                      </div>
                     </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Values Tab */}
-        {activeTab === 'values' && (
-          <div className="space-y-5">
-            <div className="text-center mb-5">
-              <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full w-fit mx-auto mb-3">
-                <Heart className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+                  ))}
+                </div>
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                Our Values
-              </h2>
-              <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                The core principles that guide everything we do
-              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {values.map((value, index) => (
-                <Card key={index} className="hover:shadow-xl transition-all duration-300 group">
-                  <CardContent className="p-5">
+            {/* Why Choose Us */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <div className="space-y-6">
+                <div className="flex items-center mb-4">
+                  <Award className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Why Choose Aveenix</h2>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-3">
                     <div className="flex items-start space-x-3">
-                      <div className={`w-16 h-16 bg-gradient-to-br from-${value.color}-500 to-${value.color}-600 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform shadow-lg`}>
-                        <value.icon className="w-8 h-8 text-white" />
-                      </div>
+                      <CheckCircle className="w-5 h-5 mt-0.5" style={{ color: 'var(--primary-color)' }} />
                       <div>
-                        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">
-                          {value.title}
-                        </h3>
-                        <p className="text-gray-600 dark:text-gray-400">
-                          {value.description}
-                        </p>
+                        <h4 className="font-semibold text-gray-900 dark:text-white">All-in-One Platform</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Combine e-commerce, business management, and AI tools in one unified platform</p>
                       </div>
                     </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Story Tab */}
-        {activeTab === 'story' && (
-          <div className="space-y-5">
-            <div className="text-center mb-5">
-              <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full w-fit mx-auto mb-3">
-                <Calendar className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-              </div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                Our Story
-              </h2>
-              <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                The journey of how Aveenix came to be
-              </p>
-            </div>
-
-            <div className="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-              <div className="prose prose-lg max-w-none text-gray-600 dark:text-gray-400">
-                <p className="text-lg mb-4">
-                  Founded in 2024, Aveenix emerged from a simple observation: businesses were struggling with fragmented tools and complex integrations that hindered their growth. Our founders, experienced in both e-commerce and enterprise software, recognized the need for a unified platform that could serve businesses of all sizes.
-                </p>
-                <p className="text-lg mb-4">
-                  What started as a vision to simplify digital commerce has evolved into a comprehensive ecosystem that includes e-commerce capabilities, business management tools, AI-powered automation, and industry-specific solutions. Today, Aveenix serves thousands of businesses across multiple industries and continents.
-                </p>
-                <p className="text-lg">
-                  As we continue to grow, our commitment remains unchanged: to provide businesses with the tools they need to succeed in an increasingly digital world, while maintaining the flexibility and simplicity that made us successful in the first place.
-                </p>
-              </div>
-            </div>
-
-            <div className="max-w-4xl mx-auto">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-5 text-center">
-                Our Journey
-              </h3>
-              <div className="space-y-4">
-                {milestones.map((milestone, index) => (
-                  <div key={index} className="flex items-start space-x-3">
-                    <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold">
-                      {milestone.year}
+                    <div className="flex items-start space-x-3">
+                      <CheckCircle className="w-5 h-5 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <div>
+                        <h4 className="font-semibold text-gray-900 dark:text-white">AI-Powered Insights</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Leverage Jarvis AI for intelligent business automation and analytics</p>
+                      </div>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4 flex-1">
-                      <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
-                        {milestone.title}
-                      </h4>
-                      <p className="text-gray-600 dark:text-gray-400">
-                        {milestone.description}
-                      </p>
+                    <div className="flex items-start space-x-3">
+                      <CheckCircle className="w-5 h-5 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <div>
+                        <h4 className="font-semibold text-gray-900 dark:text-white">Scalable Solutions</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Grow from startup to enterprise with our flexible platform architecture</p>
+                      </div>
                     </div>
                   </div>
-                ))}
+                  <div className="space-y-3">
+                    <div className="flex items-start space-x-3">
+                      <CheckCircle className="w-5 h-5 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <div>
+                        <h4 className="font-semibold text-gray-900 dark:text-white">Global Reach</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Serve customers worldwide with multi-currency and localization support</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start space-x-3">
+                      <CheckCircle className="w-5 h-5 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <div>
+                        <h4 className="font-semibold text-gray-900 dark:text-white">24/7 Support</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Get help whenever you need it with our comprehensive support system</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start space-x-3">
+                      <CheckCircle className="w-5 h-5 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                      <div>
+                        <h4 className="font-semibold text-gray-900 dark:text-white">Continuous Innovation</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Stay ahead with regular updates and cutting-edge features</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        )}
-      </div>
 
-      {/* Footer CTA Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-        <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-8 text-center text-white">
-          <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Heart className="w-8 h-8" />
-          </div>
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">
-            Ready to Transform Your Business?
-          </h2>
-          <p className="text-lg md:text-xl mb-8 max-w-2xl mx-auto opacity-90">
-            Join thousands of businesses already using Aveenix to streamline their operations and boost growth.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold"
-              onClick={() => window.location.href = '/contact'}
-            >
-              <Mail className="w-5 h-5 mr-2" />
-              Contact Sales
-            </Button>
-            <Button 
-              variant="outline" 
-              className="border-white text-white hover:bg-white/10 px-8 py-3 text-lg font-semibold"
-              onClick={() => window.location.href = '/register'}
-            >
-              <ExternalLink className="w-5 h-5 mr-2" />
-              Start Free Trial
-            </Button>
+            {/* Contact CTA */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <div className="space-y-6">
+                <div className="flex items-center mb-4">
+                  <Mail className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Get in Touch</h2>
+                </div>
+                
+                <section>
+                  <p className="text-gray-600 dark:text-gray-300 mb-6">
+                    Ready to transform your business with Aveenix? We'd love to hear from you and discuss how our platform can help you achieve your goals.
+                  </p>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {/* Email Support */}
+                    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center">
+                      <div className="flex justify-center mb-4">
+                        <div className="w-14 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          <Mail className="w-7 h-7 text-white" />
+                        </div>
+                      </div>
+                      <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Email Support</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Quick response time</p>
+                      <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                        Send us an email
+                      </p>
+                      <div className="flex items-center justify-center text-xs text-gray-500">
+                        <Clock className="w-3 h-3 mr-1" />
+                        Within 24 hours
+                      </div>
+                    </div>
+
+                    {/* Phone Support */}
+                    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center">
+                      <div className="flex justify-center mb-4">
+                        <div className="w-14 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          <Phone className="w-7 h-7 text-white" />
+                        </div>
+                      </div>
+                      <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Phone Support</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Speak with our team</p>
+                      <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                        Call us directly
+                      </p>
+                      <div className="flex items-center justify-center text-xs text-gray-500">
+                        <Clock className="w-3 h-3 mr-1" />
+                        Mon-Fri 9AM-6PM EST
+                      </div>
+                    </div>
+
+                    {/* Live Chat */}
+                    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center">
+                      <div className="flex justify-center mb-4">
+                        <div className="w-14 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          <div className="w-7 h-7 bg-white rounded flex items-center justify-center">
+                            <div className="w-4 h-4 border-2 border-current rounded" style={{ color: 'var(--primary-color)' }}></div>
+                          </div>
+                        </div>
+                      </div>
+                      <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Live Chat</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Chat with support</p>
+                      <p className="text-sm font-medium mb-2" style={{ color: 'var(--primary-color)' }}>
+                        Available on our platform
+                      </p>
+                      <div className="flex items-center justify-center text-xs text-gray-500">
+                        <Clock className="w-3 h-3 mr-1" />
+                        Real-time assistance
+                      </div>
+                    </div>
+
+                    {/* Contact Page */}
+                    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center">
+                      <div className="flex justify-center mb-4">
+                        <div className="w-14 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          <ArrowRight className="w-7 h-7 text-white" />
+                        </div>
+                      </div>
+                      <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">Contact Page</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Full contact options</p>
+                      <Link href="/contact">
+                        <Button className="w-full text-sm" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          Visit Contact Page
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
           </div>
         </div>
       </div>
