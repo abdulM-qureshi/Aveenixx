@@ -22,23 +22,23 @@ export default function About() {
   const values = [
     {
       icon: Target,
-      title: "Innovation First",
-      description: "We continuously evolve our platform to meet the changing needs of modern businesses and consumers."
+      title: "Top-Rated, Always",
+      description: "We automatically source products rated 4 stars and above — so you're not guessing what's good. Then we handpick 2–3 trending products from every category."
     },
     {
       icon: Users,
-      title: "Customer Focused", 
-      description: "Every decision we make prioritizes our users' success and satisfaction above all else."
+      title: "Real Cashback on Every Purchase", 
+      description: "Every time you shop, we share a portion of our affiliate or vendor commission with you — tracked transparently in your rewards dashboard."
     },
     {
       icon: Shield,
-      title: "Trust & Security",
-      description: "We maintain the highest standards of data protection and platform security for all users."
+      title: "Support That Works Both Ways",
+      description: "We reinvest a portion of sales into rewarding our trusted suppliers and small businesses — because better partnerships build better products."
     },
     {
       icon: Globe,
-      title: "Global Reach",
-      description: "Our platform connects businesses and customers across borders, enabling worldwide commerce."
+      title: "Sustainability, Built-In",
+      description: "We prioritize eco-conscious vendors and encourage circular practices, from packaging to supply chain. Every action counts toward a greener future."
     }
   ];
 
@@ -100,8 +100,11 @@ export default function About() {
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
                 About Aveenix
               </h1>
-              <p className="text-base md:text-lg text-gray-700 max-w-2xl mx-auto">
-                We're building the future of unified e-commerce and business management platforms, empowering businesses and consumers worldwide.
+              <p className="text-base md:text-lg text-gray-700 max-w-2xl mx-auto mb-2">
+                Shop Smarter. Earn More. Give Back.
+              </p>
+              <p className="text-sm text-gray-600 max-w-3xl mx-auto">
+                We're building more than just another online store — we're creating a smarter way to shop.
               </p>
             </div>
           </div>
@@ -127,10 +130,13 @@ export default function About() {
                 
                 <section>
                   <p className="text-gray-600 dark:text-gray-300 mb-4">
-                    Aveenix was founded with a simple yet ambitious vision: to create a unified platform that bridges the gap between e-commerce and comprehensive business management. We recognized that businesses needed more than just a marketplace—they needed an integrated ecosystem that could handle everything from product sales to customer relationship management, analytics, and beyond.
+                    At Aveenix, we're building more than just another online store — we're creating a smarter way to shop. Powered by automation, curated by insight, and driven by community values, Aveenix connects you with top-rated global products while rewarding every purchase you make.
                   </p>
                   <p className="text-gray-600 dark:text-gray-300 mb-4">
-                    Our platform serves as a one-stop solution for businesses of all sizes, from individual entrepreneurs to large enterprises. We combine the power of e-commerce with advanced SaaS tools, AI-driven insights, and comprehensive business management features to create an unparalleled user experience.
+                    Our platform combines affiliate, dropshipping, branded, and multivendor models to offer a wide product range — from trending tech and everyday essentials to unique niche finds. We focus on what's popular, what's proven, and what gives back.
+                  </p>
+                  <p className="text-gray-600 dark:text-gray-300 mb-4">
+                    We believe shopping should do more than just fill your cart. At the heart of Aveenix is a simple idea: When we share the value we create, everyone wins — customers, sellers, and communities alike.
                   </p>
                 </section>
               </div>
@@ -172,9 +178,9 @@ export default function About() {
                 </div>
                 
                 <section>
-                  <h3 className="text-lg font-semibold mb-3">Our Mission</h3>
+                  <h3 className="text-lg font-semibold mb-3">Why Shop With Us?</h3>
                   <p className="text-gray-600 dark:text-gray-300 mb-6">
-                    To empower businesses and consumers by providing a unified, intelligent platform that seamlessly integrates e-commerce, business management, and AI-driven insights. We strive to eliminate the complexity of managing multiple tools and platforms, enabling our users to focus on what they do best—growing their businesses and serving their customers.
+                    By shopping at Aveenix, you're not just getting better products — you're joining a smarter, more meaningful way to shop. Let's build a platform that's good for people, good for business, and good for the planet.
                   </p>
                 </section>
 
@@ -202,31 +208,191 @@ export default function About() {
               </div>
             </div>
 
-            {/* Company Timeline */}
+            {/* Giving Back */}
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
               <div className="space-y-6">
                 <div className="flex items-center mb-4">
-                  <Clock className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Our Journey</h2>
+                  <Heart className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Giving Back Matters</h2>
                 </div>
                 
-                <div className="space-y-3">
-                  {milestones.map((milestone, index) => (
-                    <div key={index} className="flex items-start space-x-3">
-                      <div className="flex-shrink-0">
-                        <div className="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ backgroundColor: 'var(--primary-color)' }}>
-                          {milestone.year.slice(-2)}
-                        </div>
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center space-x-2 mb-1">
-                          <h3 className="font-semibold text-gray-900 dark:text-white">{milestone.title}</h3>
-                          <span className="text-sm text-gray-500">({milestone.year})</span>
-                        </div>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">{milestone.description}</p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="text-center">
+                    <div className="flex justify-center mb-4">
+                      <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <Heart className="w-8 h-8 text-white" />
                       </div>
                     </div>
-                  ))}
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Community Support</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">
+                      A percentage of profits goes to local community initiatives and children's charities like Starship.
+                    </p>
+                  </div>
+                  
+                  <div className="text-center">
+                    <div className="flex justify-center mb-4">
+                      <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <Globe className="w-8 h-8 text-white" />
+                      </div>
+                    </div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Meaningful Impact</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">
+                      When you shop with us, you're helping more than just yourself — you're contributing to positive change.
+                    </p>
+                  </div>
+                  
+                  <div className="text-center">
+                    <div className="flex justify-center mb-4">
+                      <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <Users className="w-8 h-8 text-white" />
+                      </div>
+                    </div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Cycle That Lifts Everyone</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">
+                      Our simple idea: when we share the value we create, everyone wins — customers, sellers, and communities.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Awards & Certifications */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <div className="space-y-6">
+                <div className="flex items-center mb-4">
+                  <Award className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Awards & Certifications</h2>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <div className="flex justify-center mb-3">
+                      <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <Shield className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
+                    <div className="text-sm font-semibold text-gray-900 dark:text-white mb-1">SOC 2 Certified</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-300">Security Compliance</div>
+                  </div>
+                  
+                  <div className="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <div className="flex justify-center mb-3">
+                      <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <Globe className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
+                    <div className="text-sm font-semibold text-gray-900 dark:text-white mb-1">GDPR Compliant</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-300">Data Protection</div>
+                  </div>
+                  
+                  <div className="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <div className="flex justify-center mb-3">
+                      <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <TrendingUp className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
+                    <div className="text-sm font-semibold text-gray-900 dark:text-white mb-1">Tech Innovation</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-300">Industry Award 2024</div>
+                  </div>
+                  
+                  <div className="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <div className="flex justify-center mb-3">
+                      <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <Users className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
+                    <div className="text-sm font-semibold text-gray-900 dark:text-white mb-1">Best UX Design</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-300">Platform Excellence</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Company Timeline & Technology Stack */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Company Timeline */}
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center mb-4">
+                    <Clock className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Our Journey</h2>
+                  </div>
+                  
+                  <div className="space-y-3">
+                    {milestones.map((milestone, index) => (
+                      <div key={index} className="flex items-start space-x-3">
+                        <div className="flex-shrink-0">
+                          <div className="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ backgroundColor: 'var(--primary-color)' }}>
+                            {milestone.year.slice(-2)}
+                          </div>
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex items-center space-x-2 mb-1">
+                            <h3 className="font-semibold text-gray-900 dark:text-white">{milestone.title}</h3>
+                            <span className="text-sm text-gray-500">({milestone.year})</span>
+                          </div>
+                          <p className="text-sm text-gray-600 dark:text-gray-300">{milestone.description}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Technology Stack */}
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center mb-4">
+                    <Zap className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Technology Stack</h2>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="flex items-center space-x-2 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div className="w-6 h-6 rounded flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          R
+                        </div>
+                        <span className="text-sm font-medium text-gray-900 dark:text-white">React</span>
+                      </div>
+                      <div className="flex items-center space-x-2 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div className="w-6 h-6 rounded flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          N
+                        </div>
+                        <span className="text-sm font-medium text-gray-900 dark:text-white">Node.js</span>
+                      </div>
+                      <div className="flex items-center space-x-2 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div className="w-6 h-6 rounded flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          AI
+                        </div>
+                        <span className="text-sm font-medium text-gray-900 dark:text-white">AI/ML</span>
+                      </div>
+                      <div className="flex items-center space-x-2 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div className="w-6 h-6 rounded flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          ☁
+                        </div>
+                        <span className="text-sm font-medium text-gray-900 dark:text-white">Cloud</span>
+                      </div>
+                      <div className="flex items-center space-x-2 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div className="w-6 h-6 rounded flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          DB
+                        </div>
+                        <span className="text-sm font-medium text-gray-900 dark:text-white">PostgreSQL</span>
+                      </div>
+                      <div className="flex items-center space-x-2 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div className="w-6 h-6 rounded flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          TS
+                        </div>
+                        <span className="text-sm font-medium text-gray-900 dark:text-white">TypeScript</span>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-4 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                      <p className="text-sm text-gray-600 dark:text-gray-300">
+                        Built with modern, scalable technologies to ensure reliability, performance, and security across all platform modules.
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
