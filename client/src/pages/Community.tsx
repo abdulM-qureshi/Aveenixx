@@ -587,7 +587,7 @@ export default function Community() {
               <CardHeader className="pb-4">
                 <CardTitle className="flex items-center gap-2">
                   <Globe className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                  Follow & Grow AVEENIX Together
+                  Follow Like & Share AVEENIX, and Lets grow together
                 </CardTitle>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
                   Connect with AVEENIX on social media and help us grow! Engage with our content, share your thoughts, and be part of our expanding community.
