@@ -79,12 +79,10 @@ export default function About() {
   ];
 
   const aboutUsSubNav = (
-    <div className="flex items-center space-x-4">
-      <div className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-3 py-1.5 transform hover:scale-105 bg-black/10 rounded-md">
-        <Info className="w-4 h-4 mr-2" />
-        <span className="text-sm font-medium">About Us</span>
-      </div>
-    </div>
+    <button className="flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap text-white">
+      <Info className="w-4 h-4" />
+      <span>About Us</span>
+    </button>
   );
 
   return (
