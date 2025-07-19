@@ -314,7 +314,7 @@ export default function UniversalSearch({
           </div>
           
           {/* Action Buttons Area - Still on white background */}
-          <div className="flex items-center pr-6 mr-2 space-x-1 h-full">
+          <div className="flex items-center pr-8 mr-3 space-x-1 h-full">
             {/* Loading Indicator */}
             {isLoading && (
               <div className="flex items-center justify-center w-5 h-5">
@@ -398,7 +398,7 @@ export default function UniversalSearch({
       {/* Enhanced Search Dropdown */}
       {isOpen && (
         <Card 
-          className="absolute top-full left-0 right-0 mt-3 z-50 max-h-96 overflow-hidden shadow-2xl border backdrop-blur-sm rounded-2xl"
+          className="absolute top-full left-0 right-0 mt-3 z-50 max-h-96 shadow-2xl border backdrop-blur-sm rounded-2xl"
           style={{ 
             background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 5%, rgba(255,255,255,0.95)) 0%, color-mix(in srgb, var(--primary-color) 8%, rgba(255,255,255,0.9)) 100%)',
             borderColor: 'color-mix(in srgb, var(--primary-color) 30%, #d1d5db)',
@@ -416,7 +416,7 @@ export default function UniversalSearch({
             </button>
           </div>
           
-          <CardContent className="p-0">
+          <CardContent className="p-0 overflow-y-auto max-h-96 scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600" style={{ scrollbarWidth: 'thin' }}>
             {/* Real-Time Autocomplete */}
             {query.trim() && autocompleteSuggestions.length > 0 && (
               <div className="p-4 border-b border-gray-200 dark:border-gray-700">
