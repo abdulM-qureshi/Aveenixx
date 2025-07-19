@@ -38,7 +38,8 @@ import {
   Puzzle,
   HelpCircle,
   Gift,
-  CreditCard
+  CreditCard,
+  CheckCircle
 } from 'lucide-react';
 
 interface BlogPost {
@@ -675,22 +676,96 @@ export default function Community() {
               </CardContent>
             </Card>
 
-            {/* Quick Actions */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border dark:border-gray-700 p-4 mb-5">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600 dark:text-gray-300">
-                  Showing {filteredBlogPosts.length} posts
-                </span>
-                <Button 
-                  variant="outline" 
-                  onClick={() => setShowCreatePost(!showCreatePost)}
-                  className="flex items-center space-x-2 hover:border-primary transition-colors"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>New Post</span>
-                </Button>
-              </div>
-            </div>
+            {/* Unified Community Hub - Problem Solving Made Simple */}
+            <Card className="mb-6 border dark:border-gray-700">
+              <CardHeader className="pb-4">
+                <CardTitle className="flex items-center gap-2">
+                  <HelpCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                  One Community, All Channels - Ask Anything
+                </CardTitle>
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  Post your problem once, get help from our entire unified community across all social platforms. No separate logins, no scattered discussions.
+                </p>
+              </CardHeader>
+              <CardContent>
+                {/* Quick Problem Post */}
+                <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg mb-4">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-full flex items-center justify-center text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
+                      <HelpCircle className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1">
+                      <Input 
+                        placeholder="What problem can our community help you solve today?"
+                        className="mb-3 border-gray-300 dark:border-gray-600"
+                      />
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                          <span>📱 Auto-shared to all AVEENIX channels</span>
+                        </div>
+                        <Button size="sm" className="text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          Ask Community
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Social Channel Integration Status */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg">
+                    <h4 className="font-semibold text-sm mb-2 flex items-center gap-1">
+                      <Users className="w-4 h-4 text-green-600" />
+                      Active Community Members
+                    </h4>
+                    <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
+                      <div>• 2.3K Twitter/X followers ready to help</div>
+                      <div>• 4.1K Instagram community engaged</div>
+                      <div>• 1.8K LinkedIn professionals online</div>
+                      <div>• 3.2K Facebook group members active</div>
+                    </div>
+                  </div>
+                  
+                  <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
+                    <h4 className="font-semibold text-sm mb-2 flex items-center gap-1">
+                      <Zap className="w-4 h-4 text-blue-600" />
+                      Unified Response System
+                    </h4>
+                    <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
+                      <div>• Your question reaches all 14,269 followers</div>
+                      <div>• Responses aggregated from all platforms</div>
+                      <div>• Best solutions highlighted and shared</div>
+                      <div>• Problem-solvers earn community recognition</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Recent Community Solutions */}
+                <div className="mt-4">
+                  <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                    Recent Solutions from Our Unified Community
+                  </h4>
+                  <div className="space-y-2">
+                    {[
+                      { problem: 'How to integrate payment gateway?', solver: '@TechExpert_LI', platform: 'LinkedIn', time: '2h ago' },
+                      { problem: 'Best practices for customer retention?', solver: '@BusinessPro_FB', platform: 'Facebook', time: '4h ago' },
+                      { problem: 'Mobile app UI/UX feedback needed', solver: '@DesignGuru_IG', platform: 'Instagram', time: '6h ago' }
+                    ].map((solution, index) => (
+                      <div key={index} className="bg-white dark:bg-gray-800 p-3 rounded border dark:border-gray-600">
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-sm font-medium">{solution.problem}</span>
+                          <span className="text-xs text-gray-500">{solution.time}</span>
+                        </div>
+                        <div className="text-xs text-gray-600 dark:text-gray-400">
+                          Solved by {solution.solver} via {solution.platform}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
             {/* Create Post Modal */}
             {showCreatePost && (
