@@ -404,6 +404,18 @@ export default function UniversalSearch({
             borderColor: 'color-mix(in srgb, var(--primary-color) 30%, #d1d5db)',
             boxShadow: '0 25px 50px -12px rgba(0,0,0,0.15), 0 0 0 1px color-mix(in srgb, var(--primary-color) 10%, transparent)'
           }}>
+          {/* Close Button - Top Right */}
+          <div className="absolute top-2 right-2 z-10 flex items-center space-x-1">
+            <button
+              onClick={() => setIsOpen(false)}
+              className="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 flex items-center space-x-1"
+              title="Close search (Esc)"
+            >
+              <span className="text-xs text-gray-500 dark:text-gray-400 hidden sm:block">Close</span>
+              <X className="w-4 h-4 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" />
+            </button>
+          </div>
+          
           <CardContent className="p-0">
             {/* Real-Time Autocomplete */}
             {query.trim() && autocompleteSuggestions.length > 0 && (
@@ -761,12 +773,20 @@ export default function UniversalSearch({
                 </>
               )}
 
-              {/* Quick Actions */}
+              {/* Quick Actions & Help */}
               <div className="border-t border-gray-200 dark:border-gray-700 p-3 bg-gray-50 dark:bg-gray-800">
                 <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
-                  <div className="flex items-center space-x-2">
-                    <TrendingUp className="w-3 h-3" />
-                    <span>Press Ctrl+K to focus search</span>
+                  <div className="flex items-center space-x-4">
+                    <div className="flex items-center space-x-1">
+                      <TrendingUp className="w-3 h-3" />
+                      <span className="hidden sm:inline">Press Ctrl+K to focus</span>
+                      <span className="sm:hidden">Ctrl+K</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <X className="w-3 h-3" />
+                      <span className="hidden sm:inline">Press Esc to close</span>
+                      <span className="sm:hidden">Esc to close</span>
+                    </div>
                   </div>
                   <span>{results.length} results</span>
                 </div>
