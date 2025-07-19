@@ -417,6 +417,61 @@ export default function UniversalSearch({
           </div>
           
           <CardContent className="p-0 overflow-y-auto max-h-96 scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600" style={{ scrollbarWidth: 'thin' }}>
+            {/* Advanced Multi-Criteria Filtering - Moved to Top for Better UX */}
+            <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center space-x-2">
+                  <Filter className="w-4 h-4 text-gray-500" />
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Advanced Filters</span>
+                </div>
+                {activeFilters.length > 0 && (
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    onClick={clearFilters}
+                    className="text-xs h-6 px-2"
+                  >
+                    Clear
+                  </Button>
+                )}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {searchCategories.map((category) => {
+                  const isActive = activeFilters.includes(category.id);
+                  const IconComponent = category.icon;
+                  return (
+                    <Button
+                      key={category.id}
+                      variant={isActive ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => toggleFilter(category.id)}
+                      className={`h-7 text-xs ${isActive ? 'text-white' : category.color}`}
+                      style={isActive ? { backgroundColor: 'var(--primary-color)' } : {}}
+                    >
+                      <IconComponent className="w-3 h-3 mr-1" />
+                      {category.name}
+                    </Button>
+                  );
+                })}
+              </div>
+              
+              {/* Instant Results Analytics */}
+              <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mt-3">
+                <span className="flex items-center space-x-2">
+                  <span>{results.length} instant results</span>
+                  {searchFacets && searchFacets.categories.length > 0 && (
+                    <span className="px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700">
+                      {searchFacets.categories.length} categories
+                    </span>
+                  )}
+                </span>
+                <div className="flex items-center space-x-1">
+                  <Sparkles className="w-3 h-3" />
+                  <span>Real-time</span>
+                </div>
+              </div>
+            </div>
+
             {/* Real-Time Autocomplete */}
             {query.trim() && autocompleteSuggestions.length > 0 && (
               <div className="p-4 border-b border-gray-200 dark:border-gray-700">
@@ -477,62 +532,7 @@ export default function UniversalSearch({
               </div>
             )}
 
-            {/* Advanced Multi-Criteria Filtering */}
-            <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center space-x-2">
-                  <Filter className="w-4 h-4 text-gray-500" />
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Advanced Filters</span>
-                </div>
-                {activeFilters.length > 0 && (
-                  <Button 
-                    variant="ghost" 
-                    size="sm" 
-                    onClick={clearFilters}
-                    className="text-xs h-6 px-2"
-                  >
-                    Clear
-                  </Button>
-                )}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {searchCategories.map((category) => {
-                  const isActive = activeFilters.includes(category.id);
-                  const IconComponent = category.icon;
-                  return (
-                    <Button
-                      key={category.id}
-                      variant={isActive ? "default" : "outline"}
-                      size="sm"
-                      onClick={() => toggleFilter(category.id)}
-                      className={`h-7 text-xs ${isActive ? 'text-white' : category.color}`}
-                      style={isActive ? { backgroundColor: 'var(--primary-color)' } : {}}
-                    >
-                      <IconComponent className="w-3 h-3 mr-1" />
-                      {category.name}
-                    </Button>
-                  );
-                })}
-              </div>
-              
-              {/* Instant Results Analytics */}
-              <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mt-3">
-                <span className="flex items-center space-x-2">
-                  <span>{results.length} instant results</span>
-                  {searchFacets && searchFacets.categories.length > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700">
-                      {searchFacets.categories.length} categories
-                    </span>
-                  )}
-                </span>
-                {query && (
-                  <span className="flex items-center space-x-1">
-                    <Zap className="w-3 h-3" style={{ color: 'var(--primary-color)' }} />
-                    <span>Real-time</span>
-                  </span>
-                )}
-              </div>
-            </div>
+
 
             <div className="max-h-80 overflow-y-auto">
               {/* Loading State */}
