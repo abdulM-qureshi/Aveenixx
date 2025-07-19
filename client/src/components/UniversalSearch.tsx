@@ -701,6 +701,7 @@ export default function UniversalSearch({
                       size="sm" 
                       className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:opacity-90"
                       onClick={() => {
+                        console.log('Dispatching openJarvisChat event with query:', query);
                         setIsOpen(false);
                         window.dispatchEvent(new CustomEvent('openJarvisChat', { 
                           detail: { question: query } 
