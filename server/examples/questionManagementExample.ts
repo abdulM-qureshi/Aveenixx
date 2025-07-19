@@ -55,20 +55,36 @@ console.log(`   • Complexity: ${technicalResult.complexity}`);
 console.log(`   • Reason: ${technicalResult.reason}`);
 console.log('');
 
-// Example 4: Hair loss question (your example)
+// Example 4: Hair loss question - Health category with extended retention
 const hairQuestion = "What are the best natural remedies for hair loss and how long does it take to see results?";
 const hairResult = questionClassifier.classifyQuestion(hairQuestion);
 
-console.log('💇‍♂️ HAIR LOSS QUESTION:', hairQuestion);
+console.log('💇‍♂️ HAIR LOSS QUESTION (Health Category):', hairQuestion);
 console.log('📊 Classification Result:');
 console.log(`   • Problem Solving Score: ${hairResult.problemSolvingScore}/100`);
 console.log(`   • Business Value: ${hairResult.businessValue}/100`);
 console.log(`   • Community Impact: ${hairResult.communityImpact}/100`);
 console.log(`   • Storage Level: ${hairResult.storageLevel.toUpperCase()}`);
-console.log(`   • Retention Period: ${hairResult.retentionPeriod} days`);
+console.log(`   • Retention Period: ${hairResult.retentionPeriod} days (${Math.round(hairResult.retentionPeriod/365*10)/10} years)`);
 console.log(`   • Category: ${hairResult.category}`);
 console.log(`   • Complexity: ${hairResult.complexity}`);
 console.log(`   • Reason: ${hairResult.reason}`);
+console.log('');
+
+// Example 5: Mental health question - Special retention category
+const mentalHealthQuestion = "How can I manage work stress and anxiety naturally without medication?";
+const mentalHealthResult = questionClassifier.classifyQuestion(mentalHealthQuestion);
+
+console.log('🧠 MENTAL HEALTH QUESTION (Special Retention):', mentalHealthQuestion);
+console.log('📊 Classification Result:');
+console.log(`   • Problem Solving Score: ${mentalHealthResult.problemSolvingScore}/100`);
+console.log(`   • Business Value: ${mentalHealthResult.businessValue}/100`);
+console.log(`   • Community Impact: ${mentalHealthResult.communityImpact}/100`);
+console.log(`   • Storage Level: ${mentalHealthResult.storageLevel.toUpperCase()}`);
+console.log(`   • Retention Period: ${mentalHealthResult.retentionPeriod} days (${Math.round(mentalHealthResult.retentionPeriod/365*10)/10} years)`);
+console.log(`   • Category: ${mentalHealthResult.category}`);
+console.log(`   • Complexity: ${mentalHealthResult.complexity}`);
+console.log(`   • Reason: ${mentalHealthResult.reason}`);
 console.log('');
 
 console.log('=== STORAGE STRATEGY SUMMARY ===');

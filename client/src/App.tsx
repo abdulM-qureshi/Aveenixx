@@ -29,6 +29,7 @@ import EnterpriseDashboard from "@/pages/EnterpriseDashboard";
 import TestAPI from "@/pages/TestAPI";
 import SearchDesignTest from "@/pages/SearchDesignTest";
 import EnhancedDashboard from "@/pages/EnhancedDashboard";
+import CommunityHub from "@/pages/CommunityHub";
 import NotFound from "@/pages/NotFound";
 
 // Authentication Pages
@@ -124,6 +125,7 @@ function Router() {
       <Route path="/test-api" component={TestAPI} />
       <Route path="/search-test" component={SearchDesignTest} />
       <Route path="/enhanced-dashboard" component={EnhancedDashboard} />
+      <Route path="/community-hub" component={CommunityHub} />
       
       {/* Legal & Information Routes */}
       <Route path="/about" component={About} />

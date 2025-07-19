@@ -27,6 +27,19 @@ export class QuestionClassificationService {
     'data-management', 'user-experience', 'conversion-optimization'
   ];
 
+  // Special retention categories with custom policies
+  private specialRetentionCategories = {
+    'health-wellness': { days: 1825, reason: 'Health information has long-term value' }, // 5 years
+    'medical-natural-remedies': { days: 1825, reason: 'Natural remedies maintain relevance' }, // 5 years
+    'legal-compliance': { days: 2555, reason: 'Legal information needs extended retention' }, // 7 years
+    'financial-advice': { days: 1095, reason: 'Financial guidance has medium-term value' }, // 3 years
+    'educational-learning': { days: 1460, reason: 'Educational content has enduring value' }, // 4 years
+    'mental-health': { days: 1825, reason: 'Mental health resources need long retention' }, // 5 years
+    'parenting-family': { days: 1095, reason: 'Family guidance has multi-year relevance' }, // 3 years
+    'career-development': { days: 1095, reason: 'Career advice maintains relevance' }, // 3 years
+    'safety-emergency': { days: 2190, reason: 'Safety information is critical long-term' }, // 6 years
+  };
+
   // Low-value categories that get minimal storage
   private lowValueCategories = [
     'personal-preferences', 'subjective-opinions', 'casual-chat', 
@@ -187,33 +200,77 @@ export class QuestionClassificationService {
   }
 
   private categorizeQuestion(question: string): string {
+    const questionLower = question.toLowerCase();
+    
+    // Health & Wellness (high retention value)
+    if (/\b(health|wellness|natural|remedy|remedies|cure|treatment|diet|nutrition|fitness|exercise|weight|medical|symptoms|pain|healing|herbs|supplements|vitamins|mental health|stress|anxiety|depression)\b/i.test(question)) {
+      // More specific health categorization
+      if (/\b(natural|remedy|remedies|herbs|supplements|alternative|holistic)\b/i.test(question)) {
+        return 'medical-natural-remedies';
+      }
+      if (/\b(mental|stress|anxiety|depression|therapy|counseling)\b/i.test(question)) {
+        return 'mental-health';
+      }
+      return 'health-wellness';
+    }
+    
+    // Legal & Compliance
+    if (/\b(legal|law|compliance|regulation|gdpr|privacy|terms|policy|contract|license|copyright|trademark)\b/i.test(question)) {
+      return 'legal-compliance';
+    }
+    
+    // Financial & Investment
+    if (/\b(finance|financial|money|investment|budget|tax|accounting|profit|loss|revenue|roi|income|salary|credit|debt|loan|insurance)\b/i.test(question)) {
+      return 'financial-advice';
+    }
+    
+    // Education & Learning
+    if (/\b(learn|learning|education|study|course|tutorial|training|skill|knowledge|teach|explain|understand)\b/i.test(question)) {
+      return 'educational-learning';
+    }
+    
+    // Parenting & Family
+    if (/\b(parent|parenting|child|children|family|baby|toddler|teenager|discipline|development|growth)\b/i.test(question)) {
+      return 'parenting-family';
+    }
+    
+    // Career & Development
+    if (/\b(career|job|work|employment|resume|interview|professional|development|promotion|leadership|management)\b/i.test(question)) {
+      return 'career-development';
+    }
+    
+    // Safety & Emergency
+    if (/\b(safety|emergency|danger|risk|security|protection|accident|injury|first aid|disaster|evacuation)\b/i.test(question)) {
+      return 'safety-emergency';
+    }
+    
     // E-commerce related
-    if (/\b(payment|checkout|cart|order|product|shipping|inventory)\b/i.test(question)) {
+    if (/\b(payment|checkout|cart|order|product|shipping|inventory|ecommerce|store|shop)\b/i.test(question)) {
       return 'ecommerce';
     }
     
     // Technical integration
-    if (/\b(api|integration|webhook|database|server)\b/i.test(question)) {
+    if (/\b(api|integration|webhook|database|server|code|programming|software|development)\b/i.test(question)) {
       return 'technical-integration';
     }
     
     // Business operations
-    if (/\b(business|strategy|marketing|sales|customer|revenue)\b/i.test(question)) {
+    if (/\b(business|strategy|marketing|sales|customer|revenue|operations|process|workflow)\b/i.test(question)) {
       return 'business-operations';
     }
     
     // UI/UX related
-    if (/\b(design|interface|user|experience|layout|theme)\b/i.test(question)) {
+    if (/\b(design|interface|user|experience|layout|theme|ui|ux|usability)\b/i.test(question)) {
       return 'user-experience';
     }
     
     // Security related
-    if (/\b(security|authentication|permission|access|login)\b/i.test(question)) {
+    if (/\b(security|authentication|permission|access|login|password|encryption|cybersecurity)\b/i.test(question)) {
       return 'security';
     }
     
-    // Personal/subjective
-    if (/\b(favorite|prefer|like|opinion|think|feel)\b/i.test(question)) {
+    // Personal/subjective (low value)
+    if (/\b(favorite|prefer|like|opinion|think|feel|taste|personal|subjective)\b/i.test(question)) {
       return 'personal-preference';
     }
     
@@ -246,7 +303,29 @@ export class QuestionClassificationService {
       metrics.searchability * 0.1
     );
 
-    // High-value content: Full storage with rich metadata
+    // Check for special retention categories first (health, legal, etc.)
+    if (metrics.category in this.specialRetentionCategories) {
+      const specialCategory = this.specialRetentionCategories[metrics.category as keyof typeof this.specialRetentionCategories];
+      
+      // Determine storage level based on retention period and content value
+      let storageLevel: 'full' | 'summary' | 'reference' | 'discard';
+      if (specialCategory.days >= 1825 || totalScore >= 50) { // 5+ years or decent score
+        storageLevel = 'full';
+      } else if (specialCategory.days >= 1095) { // 3+ years
+        storageLevel = 'summary';
+      } else {
+        storageLevel = totalScore >= 30 ? 'summary' : 'reference';
+      }
+      
+      return {
+        storageLevel,
+        retentionPeriod: specialCategory.days,
+        indexPriority: specialCategory.days >= 1825 ? 'high' : 'medium',
+        reason: `Special retention category: ${specialCategory.reason} (${specialCategory.days} days)`
+      };
+    }
+
+    // Standard storage decision logic for other categories
     if (totalScore >= 70 || this.highValueCategories.includes(metrics.category)) {
       return {
         storageLevel: 'full',
