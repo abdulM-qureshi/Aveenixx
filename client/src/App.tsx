@@ -31,6 +31,7 @@ import SearchDesignTest from "@/pages/SearchDesignTest";
 import EnhancedDashboard from "@/pages/EnhancedDashboard";
 import CommunityHub from "@/pages/CommunityHub";
 import CreatorDashboard from "@/pages/CreatorDashboard";
+import CommunityRewards from "@/pages/CommunityRewards";
 import NotFound from "@/pages/NotFound";
 
 // Authentication Pages
@@ -128,6 +129,7 @@ function Router() {
       <Route path="/enhanced-dashboard" component={EnhancedDashboard} />
       <Route path="/community-hub" component={CommunityHub} />
       <Route path="/creator-dashboard" component={CreatorDashboard} />
+      <Route path="/community-rewards" component={CommunityRewards} />
       
       {/* Legal & Information Routes */}
       <Route path="/about" component={About} />

@@ -594,3 +594,65 @@ export type CreatorProfile = typeof creatorProfiles.$inferSelect;
 export type InsertCreatorProfile = z.infer<typeof insertCreatorProfileSchema>;
 export type CreatorSolution = typeof creatorSolutions.$inferSelect;
 export type InsertCreatorSolution = z.infer<typeof insertCreatorSolutionSchema>;
+
+// Community Rewards & Referral System
+export const communityRewards = pgTable("community_rewards", {
+  id: varchar("id").primaryKey().notNull(),
+  userId: varchar("user_id").notNull(),
+  rewardType: varchar("reward_type").notNull(), // question_bonus, review_reward, referral_commission, challenge_prize, etc.
+  amount: decimal("amount").notNull(),
+  credits: integer("credits").default(0),
+  sourceId: varchar("source_id"), // Question ID, Review ID, Referral ID, etc.
+  description: text("description"),
+  status: varchar("status").default("pending"), // pending, approved, paid
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const referralTracking = pgTable("referral_tracking", {
+  id: varchar("id").primaryKey().notNull(),
+  referrerId: varchar("referrer_id").notNull(), // User who made the referral
+  referredId: varchar("referred_id").notNull(), // User who was referred
+  referralCode: varchar("referral_code").notNull(),
+  status: varchar("status").default("pending"), // pending, active, completed
+  totalEarnings: decimal("total_earnings").default("0"),
+  commissionsEarned: decimal("commissions_earned").default("0"),
+  createdAt: timestamp("created_at").defaultNow(),
+  completedAt: timestamp("completed_at"),
+});
+
+export const communityActivities = pgTable("community_activities", {
+  id: varchar("id").primaryKey().notNull(),
+  userId: varchar("user_id").notNull(),
+  activityType: varchar("activity_type").notNull(), // question_asked, solution_provided, review_given, vote_cast, etc.
+  targetId: varchar("target_id"), // ID of the question, solution, review, etc.
+  points: integer("points").default(0),
+  metadata: jsonb("metadata"), // Additional activity-specific data
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const challengeParticipation = pgTable("challenge_participation", {
+  id: varchar("id").primaryKey().notNull(),
+  userId: varchar("user_id").notNull(),
+  challengeId: varchar("challenge_id").notNull(),
+  submissionId: varchar("submission_id"), // Link to their solution/entry
+  rank: integer("rank"),
+  prizeAmount: decimal("prize_amount").default("0"),
+  status: varchar("status").default("participating"), // participating, winner, completed
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Insert schemas for rewards system
+export const insertCommunityRewardSchema = createInsertSchema(communityRewards);
+export const insertReferralTrackingSchema = createInsertSchema(referralTracking);
+export const insertCommunityActivitySchema = createInsertSchema(communityActivities);
+export const insertChallengeParticipationSchema = createInsertSchema(challengeParticipation);
+
+// Types for rewards system
+export type CommunityReward = typeof communityRewards.$inferSelect;
+export type InsertCommunityReward = z.infer<typeof insertCommunityRewardSchema>;
+export type ReferralTracking = typeof referralTracking.$inferSelect;
+export type InsertReferralTracking = z.infer<typeof insertReferralTrackingSchema>;
+export type CommunityActivity = typeof communityActivities.$inferSelect;
+export type InsertCommunityActivity = z.infer<typeof insertCommunityActivitySchema>;
+export type ChallengeParticipation = typeof challengeParticipation.$inferSelect;
+export type InsertChallengeParticipation = z.infer<typeof insertChallengeParticipationSchema>;
