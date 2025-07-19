@@ -12,7 +12,8 @@ import {
   Mail,
   Phone,
   CheckCircle,
-  ArrowRight
+  ArrowRight,
+  Info
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
@@ -77,8 +78,17 @@ export default function About() {
     }
   ];
 
+  const aboutUsSubNav = (
+    <div className="flex items-center space-x-4">
+      <div className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-3 py-1.5 transform hover:scale-105 bg-black/10 rounded-md">
+        <Info className="w-4 h-4 mr-2" />
+        <span className="text-sm font-medium">About Us</span>
+      </div>
+    </div>
+  );
+
   return (
-    <MainEcommerceLayout subtitle="About" showProductCategories={false}>
+    <MainEcommerceLayout subtitle="About" showProductCategories={false} customSubNavContent={aboutUsSubNav}>
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Hero Section */}
         <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden">
