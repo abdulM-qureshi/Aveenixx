@@ -416,7 +416,7 @@ export default function UniversalSearch({
             </button>
           </div>
           
-          <CardContent className="p-0 overflow-y-auto max-h-96 scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600" style={{ scrollbarWidth: 'thin' }}>
+          <CardContent className="p-0 max-h-96 overflow-y-auto">
             {/* Advanced Multi-Criteria Filtering - Moved to Top for Better UX */}
             <div className="p-4 border-b border-gray-200 dark:border-gray-700">
               <div className="flex items-center justify-between mb-3">
@@ -554,14 +554,13 @@ export default function UniversalSearch({
 
 
 
-            <div className="max-h-80 overflow-y-auto">
-              {/* Loading State */}
-              {isLoading && (
-                <div className="p-4 text-center">
-                  <div className="animate-spin w-6 h-6 border-2 border-gray-300 border-t-blue-600 rounded-full mx-auto"></div>
-                  <p className="text-sm text-gray-500 mt-2">Searching...</p>
-                </div>
-              )}
+            {/* Loading State */}
+            {isLoading && (
+              <div className="p-4 text-center">
+                <div className="animate-spin w-6 h-6 border-2 border-gray-300 border-t-blue-600 rounded-full mx-auto"></div>
+                <p className="text-sm text-gray-500 mt-2">Searching...</p>
+              </div>
+            )}
 
               {/* Advanced Options Panel */}
               {showAdvancedOptions && (
@@ -791,7 +790,6 @@ export default function UniversalSearch({
                   <span>{results.length} results</span>
                 </div>
               </div>
-            </div>
           </CardContent>
         </Card>
       )}
