@@ -364,7 +364,6 @@ export default function Blog() {
   ];
 
   const categories = [
-    { name: 'All Categories', icon: Layers },
     { name: 'Platform Updates', icon: TrendingUp },
     { name: 'Business Intelligence', icon: BarChart3 }, 
     { name: 'Success Stories', icon: Trophy },
@@ -502,11 +501,19 @@ export default function Blog() {
             {/* Categories */}
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
               <button
-                onClick={() => setCategoriesExpanded(!categoriesExpanded)}
-                className="flex items-center justify-between w-full mb-4 py-1.5 px-2 rounded-lg text-lg font-bold text-white transition-all duration-200"
+                onClick={() => {
+                  setCategoriesExpanded(!categoriesExpanded);
+                  setSelectedCategory('all');
+                }}
+                className={`flex items-center justify-between w-full mb-4 py-1.5 px-2 rounded-lg text-lg font-bold transition-all duration-200 ${
+                  selectedCategory === 'all' ? 'text-white' : 'text-white'
+                }`}
                 style={{ backgroundColor: 'var(--primary-color)' }}
               >
-                <span>Categories</span>
+                <div className="flex items-center space-x-2">
+                  <Layers className="w-4 h-4 flex-shrink-0" />
+                  <span>All Categories</span>
+                </div>
                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 text-white ${categoriesExpanded ? 'rotate-180' : ''}`} />
               </button>
               
@@ -514,12 +521,12 @@ export default function Blog() {
                 <div className="space-y-2">
                   {categories.map(category => {
                     const IconComponent = category.icon;
-                    const isSelected = (selectedCategory === 'all' && category.name === 'All Categories') || selectedCategory === category.name;
+                    const isSelected = selectedCategory === category.name;
                     
                     return (
                       <button
                         key={category.name}
-                        onClick={() => setSelectedCategory(category.name === 'All Categories' ? 'all' : category.name)}
+                        onClick={() => setSelectedCategory(category.name)}
                         className={`w-full text-left py-1.5 px-2 rounded-lg text-sm transition-all duration-200 flex items-center space-x-2 ${
                           isSelected
                             ? 'text-white'
