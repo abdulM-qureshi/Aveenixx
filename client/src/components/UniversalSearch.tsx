@@ -285,11 +285,10 @@ export default function UniversalSearch({
       <div className="relative w-full">
         {/* Single Unified Pill-Shaped Container */}
         <div 
-          className="relative flex items-center shadow-lg transition-all duration-300 hover:shadow-xl w-full h-10"
+          className="relative flex items-center shadow-lg transition-all duration-300 hover:shadow-xl w-full h-10 bg-white dark:bg-gray-800"
           style={{
             borderRadius: '20px', // Reduced pill shape to match circle
             border: `2px solid var(--primary-color)`,
-            backgroundColor: '#ffffff',
             boxShadow: isOpen 
               ? `0 0 0 3px color-mix(in srgb, var(--primary-color) 25%, transparent), 0 10px 30px -5px rgba(0,0,0,0.15)` 
               : `0 6px 20px -5px color-mix(in srgb, var(--primary-color) 40%, rgba(0,0,0,0.2))`
