@@ -424,69 +424,138 @@ export default function Blog() {
       {renderBanner()}
 
       <div className="container mx-auto px-4 py-6">
-        {/* Category Filter Section */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-8">
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex gap-2">
-              <select
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700"
-              >
+        <div className="flex flex-col lg:flex-row gap-8">
+          {/* Left Sidebar */}
+          <div className="lg:w-1/4 space-y-6">
+            {/* Categories */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Categories</h3>
+              <div className="space-y-2">
                 {categories.map(category => (
-                  <option key={category} value={category === 'All Categories' ? 'all' : category}>
+                  <button
+                    key={category}
+                    onClick={() => setSelectedCategory(category === 'All Categories' ? 'all' : category)}
+                    className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
+                      (selectedCategory === 'all' && category === 'All Categories') || selectedCategory === category
+                        ? 'text-white'
+                        : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                    }`}
+                    style={
+                      (selectedCategory === 'all' && category === 'All Categories') || selectedCategory === category
+                        ? { backgroundColor: 'var(--primary-color)' }
+                        : {}
+                    }
+                  >
                     {category}
-                  </option>
+                  </button>
                 ))}
-              </select>
-              <Button 
-                variant="outline" 
-                onClick={() => setShowCreatePost(!showCreatePost)}
-                className="flex items-center space-x-2"
-              >
-                <Plus className="w-4 h-4" />
-                <span>New Post</span>
-              </Button>
+              </div>
+            </div>
+
+            {/* Recent Posts */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Recent Posts</h3>
+              <div className="space-y-4">
+                {blogPosts.slice(0, 5).map((post) => (
+                  <div key={post.id} className="flex space-x-3">
+                    <div className="w-16 h-12 bg-gray-200 dark:bg-gray-700 rounded-md flex items-center justify-center">
+                      <BookOpen className="w-4 h-4 text-gray-500" />
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="text-sm font-medium text-gray-900 dark:text-white line-clamp-2 mb-1">
+                        {post.title}
+                      </h4>
+                      <p className="text-xs text-gray-500">{post.readTime} min read</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Popular Tags */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Popular Tags</h3>
+              <div className="flex flex-wrap gap-2">
+                {['SaaS', 'E-Commerce', 'AI', 'Business', 'Platform', 'Integration', 'Analytics', 'Security'].map((tag) => (
+                  <Badge key={tag} variant="secondary" className="text-xs cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600">
+                    {tag}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+
+            {/* Newsletter Signup */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Stay Updated</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
+                Get the latest insights and updates delivered to your inbox.
+              </p>
+              <div className="space-y-3">
+                <Input placeholder="Enter your email" className="text-sm" />
+                <Button className="w-full text-sm" style={{ backgroundColor: 'var(--primary-color)' }}>
+                  Subscribe
+                </Button>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Create Post Modal */}
-        {showCreatePost && (
-          <Card className="mb-8">
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2">
-                <Plus className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                <span>Create Community Post</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <Input
-                  placeholder="Post title..."
-                  value={newPost.title}
-                  onChange={(e) => setNewPost({...newPost, title: e.target.value})}
-                />
-                <Textarea
-                  placeholder="Share your question, insight, or experience..."
-                  value={newPost.content}
-                  onChange={(e) => setNewPost({...newPost, content: e.target.value})}
-                  rows={4}
-                />
-                <div className="flex justify-end space-x-2">
-                  <Button variant="outline" onClick={() => setShowCreatePost(false)}>
-                    Cancel
-                  </Button>
-                  <Button onClick={handleCreatePost} style={{ backgroundColor: 'var(--primary-color)' }}>
-                    Post to Community
-                  </Button>
+          {/* Main Content */}
+          <div className="lg:w-3/4">
+            {/* Quick Actions */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4 mb-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  <span className="text-sm text-gray-600 dark:text-gray-300">
+                    Showing {filteredBlogPosts.length} posts
+                  </span>
                 </div>
+                <Button 
+                  variant="outline" 
+                  onClick={() => setShowCreatePost(!showCreatePost)}
+                  className="flex items-center space-x-2"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>New Post</span>
+                </Button>
               </div>
-            </CardContent>
-          </Card>
-        )}
+            </div>
 
-        {activeTab === 'blog' && (
+            {/* Create Post Modal */}
+            {showCreatePost && (
+              <Card className="mb-8">
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <Plus className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    <span>Create Community Post</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <Input
+                      placeholder="Post title..."
+                      value={newPost.title}
+                      onChange={(e) => setNewPost({...newPost, title: e.target.value})}
+                    />
+                    <Textarea
+                      placeholder="Share your question, insight, or experience..."
+                      value={newPost.content}
+                      onChange={(e) => setNewPost({...newPost, content: e.target.value})}
+                      rows={4}
+                    />
+                    <div className="flex justify-end space-x-2">
+                      <Button variant="outline" onClick={() => setShowCreatePost(false)}>
+                        Cancel
+                      </Button>
+                      <Button onClick={handleCreatePost} style={{ backgroundColor: 'var(--primary-color)' }}>
+                        Post to Community
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {activeTab === 'blog' && (
           <div className="space-y-8">
             {/* Featured Posts */}
             {featuredPosts.length > 0 && (
@@ -697,6 +766,8 @@ export default function Blog() {
             </p>
           </div>
         )}
+          </div>
+        </div>
       </div>
     </MainEcommerceLayout>
   );
