@@ -141,26 +141,29 @@ export default function UniversalSearch({
 
   return (
     <div className={`relative ${className}`} ref={searchRef}>
-      {/* Yellow-Orange Gradient Search Bar */}
-      <div className="relative">
-        {/* Gradient Container matching the image */}
+      {/* Enhanced Wide Search Bar with Theme Colors */}
+      <div className="relative w-full">
+        {/* Theme-Based Gradient Container */}
         <div 
-          className="relative rounded-full shadow-lg transition-all duration-300 hover:shadow-xl overflow-hidden"
+          className="relative rounded-full shadow-lg transition-all duration-300 hover:shadow-xl overflow-hidden w-full"
           style={{
-            background: 'linear-gradient(90deg, #FCD34D 0%, #F59E0B 50%, #D97706 100%)',
+            background: `linear-gradient(90deg, 
+              color-mix(in srgb, var(--primary-color) 60%, #FFF3CD) 0%, 
+              var(--primary-color) 50%, 
+              color-mix(in srgb, var(--primary-color) 80%, #D97706) 100%)`,
             boxShadow: isOpen 
-              ? '0 0 0 3px rgba(251, 191, 36, 0.3), 0 10px 30px -5px rgba(0,0,0,0.15)' 
-              : '0 6px 20px -5px rgba(217, 119, 6, 0.3)'
+              ? `0 0 0 3px color-mix(in srgb, var(--primary-color) 25%, transparent), 0 10px 30px -5px rgba(0,0,0,0.15)` 
+              : `0 6px 20px -5px color-mix(in srgb, var(--primary-color) 40%, rgba(0,0,0,0.2))`
           }}
         >
-          {/* White Inner Container */}
-          <div className="flex items-center bg-white dark:bg-gray-800 rounded-full m-1 transition-all duration-200">
-            {/* Search Icon */}
-            <div className="pl-4 pr-2">
-              <Search className="w-5 h-5 text-gray-400" />
+          {/* White Inner Container with Better Spacing */}
+          <div className="flex items-center bg-white dark:bg-gray-800 rounded-full m-1.5 transition-all duration-200 min-h-[48px]">
+            {/* Search Icon with More Space */}
+            <div className="pl-6 pr-3">
+              <Search className="w-5 h-5 text-gray-500 dark:text-gray-400" />
             </div>
             
-            {/* Input Field */}
+            {/* Expanded Input Field */}
             <Input
               ref={inputRef}
               type="text"
@@ -168,19 +171,22 @@ export default function UniversalSearch({
               value={query}
               onChange={handleInputChange}
               onFocus={handleInputFocus}
-              className="flex-1 h-11 text-base font-medium bg-transparent border-0 focus:ring-0 focus:border-0 placeholder:text-gray-400 text-gray-700 dark:text-gray-200 px-0"
+              className="flex-1 h-12 text-base font-medium bg-transparent border-0 focus:ring-0 focus:border-0 placeholder:text-gray-500 dark:placeholder:text-gray-400 text-gray-700 dark:text-gray-200 px-0"
               style={{ 
                 boxShadow: 'none',
                 outline: 'none'
               }}
             />
             
-            {/* Right Side Actions */}
-            <div className="flex items-center pr-2">
+            {/* Right Side Actions with Better Spacing */}
+            <div className="flex items-center pr-3 space-x-2">
               {/* Loading Indicator */}
               {isLoading && (
-                <div className="mr-2">
-                  <div className="w-4 h-4 border-2 border-orange-500 border-t-transparent rounded-full animate-spin"></div>
+                <div className="flex items-center justify-center w-6 h-6">
+                  <div 
+                    className="w-4 h-4 border-2 border-t-transparent rounded-full animate-spin"
+                    style={{ borderColor: 'var(--primary-color)', borderTopColor: 'transparent' }}
+                  ></div>
                 </div>
               )}
               
@@ -188,25 +194,32 @@ export default function UniversalSearch({
               {query && (
                 <button
                   onClick={clearQuery}
-                  className="mr-2 p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
+                  className="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
                 >
-                  <X className="w-4 h-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300" />
+                  <X className="w-4 h-4 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" />
                 </button>
               )}
               
-              {/* Search Button */}
+              {/* Enhanced Search Button */}
               <button 
-                className="flex items-center justify-center w-8 h-8 rounded-full transition-all duration-200 hover:scale-105"
-                style={{ backgroundColor: '#F59E0B' }}
+                className="flex items-center justify-center w-10 h-10 rounded-full transition-all duration-200 hover:scale-105 shadow-md"
+                style={{ backgroundColor: 'var(--primary-color)' }}
                 onClick={() => inputRef.current?.focus()}
               >
-                <Search className="w-4 h-4 text-white" />
+                <Search className="w-5 h-5 text-white" />
               </button>
               
-              {/* Keyboard Shortcut - Only show when not focused */}
+              {/* Keyboard Shortcut - Better positioned */}
               {!query && !isOpen && (
-                <div className="ml-2 mr-2">
-                  <div className="px-2 py-1 text-xs font-medium rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-500 dark:text-gray-400">
+                <div className="ml-2">
+                  <div 
+                    className="px-3 py-1.5 text-xs font-medium rounded-md border transition-colors"
+                    style={{
+                      borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)',
+                      backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, #f9fafb)',
+                      color: 'color-mix(in srgb, var(--primary-color) 70%, #6b7280)'
+                    }}
+                  >
                     ⌘K
                   </div>
                 </div>

@@ -80,39 +80,42 @@ export default function SearchDesignTest() {
             </CardHeader>
             <CardContent className="p-6">
               <div className="flex justify-center">
-                <div className="relative w-full max-w-2xl">
+                <div className="relative w-full">
                   <div 
-                    className="relative rounded-full shadow-lg transition-all duration-300 hover:shadow-xl overflow-hidden"
+                    className="relative rounded-full shadow-lg transition-all duration-300 hover:shadow-xl overflow-hidden w-full"
                     style={{
-                      background: 'linear-gradient(90deg, #FCD34D 0%, #F59E0B 50%, #D97706 100%)',
-                      boxShadow: '0 6px 20px -5px rgba(217, 119, 6, 0.3)'
+                      background: `linear-gradient(90deg, 
+                        color-mix(in srgb, var(--primary-color) 60%, #FFF3CD) 0%, 
+                        var(--primary-color) 50%, 
+                        color-mix(in srgb, var(--primary-color) 80%, #D97706) 100%)`,
+                      boxShadow: `0 6px 20px -5px color-mix(in srgb, var(--primary-color) 40%, rgba(0,0,0,0.2))`
                     }}
                   >
-                    <div className="flex items-center bg-white dark:bg-gray-800 rounded-full m-1">
-                      <div className="pl-4 pr-2">
-                        <Search className="w-5 h-5 text-gray-400" />
+                    <div className="flex items-center bg-white dark:bg-gray-800 rounded-full m-1.5 min-h-[48px]">
+                      <div className="pl-6 pr-3">
+                        <Search className="w-5 h-5 text-gray-500 dark:text-gray-400" />
                       </div>
                       <Input
                         type="text"
                         placeholder="Search for Products"
                         value={query1}
                         onChange={(e) => setQuery1(e.target.value)}
-                        className="flex-1 h-11 text-base font-medium bg-transparent border-0 focus:ring-0 focus:border-0 placeholder:text-gray-400 px-0"
+                        className="flex-1 h-12 text-base font-medium bg-transparent border-0 focus:ring-0 focus:border-0 placeholder:text-gray-500 dark:placeholder:text-gray-400 px-0"
                       />
-                      <div className="flex items-center pr-2">
+                      <div className="flex items-center pr-3 space-x-2">
                         {query1 && (
                           <button
                             onClick={() => setQuery1('')}
-                            className="mr-2 p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
+                            className="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
                           >
-                            <X className="w-4 h-4 text-gray-400" />
+                            <X className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                           </button>
                         )}
                         <button 
-                          className="flex items-center justify-center w-8 h-8 rounded-full"
-                          style={{ backgroundColor: '#F59E0B' }}
+                          className="flex items-center justify-center w-10 h-10 rounded-full shadow-md"
+                          style={{ backgroundColor: 'var(--primary-color)' }}
                         >
-                          <Search className="w-4 h-4 text-white" />
+                          <Search className="w-5 h-5 text-white" />
                         </button>
                       </div>
                     </div>
@@ -120,7 +123,7 @@ export default function SearchDesignTest() {
                 </div>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-4 text-center">
-                Features: Yellow-orange gradient border, white inner container, orange search button
+                Features: Full-width theme-adaptive gradient, enhanced spacing, larger search button, better proportions
               </p>
             </CardContent>
           </Card>
