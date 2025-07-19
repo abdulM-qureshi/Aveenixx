@@ -62,6 +62,7 @@ import Sellers from "@/pages/Sellers";
 import SiteMap from "@/pages/SiteMap";
 import StoreLocator from "@/pages/StoreLocator";
 import TrackOrder from "@/pages/TrackOrder";
+import Blog from "@/pages/Blog";
 
 // Admin Pages
 import AdminHome from "@/pages/admin/AdminHome";
@@ -142,6 +143,7 @@ function Router() {
       <Route path="/sitemap" component={SiteMap} />
       <Route path="/store-locator" component={StoreLocator} />
       <Route path="/track-order" component={TrackOrder} />
+      <Route path="/blog" component={Blog} />
       
       {/* Admin Routes */}
       <Route path="/admin" component={AdminHome} />
