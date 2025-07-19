@@ -189,7 +189,7 @@ export default function Wishlist() {
                   backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, white)',
                   borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
                 }}>
-                  <Heart className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+                  <Star className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
                 </div>
               </div>
               
@@ -358,7 +358,7 @@ export default function Wishlist() {
         {/* Wishlist Items */}
         {filteredItems.length === 0 ? (
           <div className="text-center py-8">
-            <Heart className="w-12 h-12 mx-auto mb-3" style={{ color: 'var(--primary-color)' }} />
+            <Star className="w-12 h-12 mx-auto mb-3" style={{ color: 'var(--primary-color)' }} />
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
               {selectedCategory !== 'all' ? 'No items found' : 'Your wishlist is empty'}
             </h3>
