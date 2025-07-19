@@ -5,7 +5,7 @@ import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
 import LoginModal from "../auth/LoginModal";
 import { useAuth } from "../providers/AuthProvider";
-import UniversalSearch from "../search/UniversalSearch";
+import UniversalSearch from "../UniversalSearch";
 
 interface MainNavbarProps {
   showSearch?: boolean;
