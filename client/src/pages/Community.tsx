@@ -39,7 +39,9 @@ import {
   HelpCircle,
   Gift,
   CreditCard,
-  CheckCircle
+  CheckCircle,
+  Database,
+  Bell
 } from 'lucide-react';
 
 interface BlogPost {
@@ -654,31 +656,67 @@ export default function Community() {
                   </div>
                 </div>
 
-                {/* Social Channel Integration Status */}
+                {/* Question Processing & Storage System */}
+                <div className="bg-gradient-to-r from-indigo-50 to-cyan-50 dark:from-indigo-900/20 dark:to-cyan-900/20 p-4 rounded-lg border border-indigo-200 dark:border-indigo-700 mb-4">
+                  <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
+                    <Database className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                    How Your Questions Are Processed & Stored
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    {/* Private AI Flow */}
+                    <div className="bg-white dark:bg-gray-800 p-3 rounded border dark:border-gray-600">
+                      <h5 className="font-semibold mb-2 text-purple-600 dark:text-purple-400">Private AI Flow (Jarvis)</h5>
+                      <div className="space-y-1 text-gray-600 dark:text-gray-400">
+                        <div>1. Question encrypted & sent to Jarvis AI</div>
+                        <div>2. AI processes using business intelligence</div>
+                        <div>3. Instant response generated privately</div>
+                        <div>4. Conversation stored in your secure profile</div>
+                        <div>5. Zero public visibility or sharing</div>
+                        <div className="text-purple-600 dark:text-purple-400 font-medium">✓ 100% Private & Confidential</div>
+                      </div>
+                    </div>
+
+                    {/* Public Community Flow */}
+                    <div className="bg-white dark:bg-gray-800 p-3 rounded border dark:border-gray-600">
+                      <h5 className="font-semibold mb-2" style={{ color: 'var(--primary-color)' }}>Public Community Flow</h5>
+                      <div className="space-y-1 text-gray-600 dark:text-gray-400">
+                        <div>1. Question posted to unified community hub</div>
+                        <div>2. Auto-shared across all 7 social platforms</div>
+                        <div>3. Community members respond on their platform</div>
+                        <div>4. Responses aggregated back to your dashboard</div>
+                        <div>5. Best solutions highlighted & shared publicly</div>
+                        <div style={{ color: 'var(--primary-color)' }} className="font-medium">✓ Maximum Reach & Collaboration</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Data Storage & Answer Delivery */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg">
                     <h4 className="font-semibold text-sm mb-2 flex items-center gap-1">
-                      <Users className="w-4 h-4 text-green-600" />
-                      Active Community Members
+                      <Shield className="w-4 h-4 text-green-600" />
+                      Data Storage & Privacy
                     </h4>
                     <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
-                      <div>• 2.3K Twitter/X followers ready to help</div>
-                      <div>• 4.1K Instagram community engaged</div>
-                      <div>• 1.8K LinkedIn professionals online</div>
-                      <div>• 3.2K Facebook group members active</div>
+                      <div>• Private AI: Encrypted in your profile only</div>
+                      <div>• Public: Stored in community knowledge base</div>
+                      <div>• All data: GDPR compliant & user-controlled</div>
+                      <div>• Responses: Real-time notifications + dashboard</div>
                     </div>
                   </div>
                   
                   <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
                     <h4 className="font-semibold text-sm mb-2 flex items-center gap-1">
-                      <Zap className="w-4 h-4 text-blue-600" />
-                      Unified Response System
+                      <Bell className="w-4 h-4 text-blue-600" />
+                      Answer Delivery System
                     </h4>
                     <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
-                      <div>• Your question reaches all 14,269 followers</div>
-                      <div>• Responses aggregated from all platforms</div>
-                      <div>• Best solutions highlighted and shared</div>
-                      <div>• Problem-solvers earn community recognition</div>
+                      <div>• Instant push notifications to your devices</div>
+                      <div>• Email summaries of community responses</div>
+                      <div>• Dashboard aggregation with response quality scoring</div>
+                      <div>• Mobile app alerts for urgent solutions</div>
                     </div>
                   </div>
                 </div>
