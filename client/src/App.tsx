@@ -26,6 +26,7 @@ import ShopPage from "@/pages/ShopPage";
 // Platform Pages
 import EnterpriseDashboard from "@/pages/EnterpriseDashboard";
 import TestAPI from "@/pages/TestAPI";
+import SearchDesignTest from "@/pages/SearchDesignTest";
 import EnhancedDashboard from "@/pages/EnhancedDashboard";
 import NotFound from "@/pages/NotFound";
 
@@ -118,7 +119,7 @@ function Router() {
       
       {/* Developer Tools */}
       <Route path="/test-api" component={TestAPI} />
-      <Route path="/search-test" component={lazy(() => import("./pages/SearchDesignTest"))} />
+      <Route path="/search-test" component={SearchDesignTest} />
       <Route path="/enhanced-dashboard" component={EnhancedDashboard} />
       
       {/* Legal & Information Routes */}
