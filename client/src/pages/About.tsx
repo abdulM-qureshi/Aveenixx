@@ -89,7 +89,7 @@ export default function About() {
   return (
     <MainEcommerceLayout 
       subtitle="About" 
-      showSearch={false}
+      showSearch={true}
       showEcommerceActions={false}
       showProductCategories={false} 
       customSubNavContent={aboutUsSubNav}
