@@ -220,14 +220,18 @@ export default function UniversalSearch({
             )}
           </div>
           
-          {/* Integrated Search Button - Blends with container */}
-          <button 
-            className="flex items-center justify-center w-12 h-12 rounded-full transition-all duration-200 hover:scale-105 -mr-0.5"
+          {/* Integrated Search Button - Maintains pill shape */}
+          <div 
+            className="flex items-center justify-center rounded-full transition-all duration-200 hover:scale-105 p-3"
             style={{ backgroundColor: 'var(--primary-color)' }}
-            onClick={() => inputRef.current?.focus()}
           >
-            <Search className="w-5 h-5 text-white" />
-          </button>
+            <button 
+              className="flex items-center justify-center w-6 h-6 transition-all duration-200"
+              onClick={() => inputRef.current?.focus()}
+            >
+              <Search className="w-5 h-5 text-white" />
+            </button>
+          </div>
         </div>
       </div>
 
