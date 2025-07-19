@@ -141,26 +141,28 @@ export default function UniversalSearch({
 
   return (
     <div className={`relative ${className}`} ref={searchRef}>
-      {/* Enhanced Wide Search Bar with Theme Colors */}
+      {/* Unified Search Bar Design */}
       <div className="relative w-full">
-        {/* Theme-Based Gradient Container */}
+        {/* Single Unified Container */}
         <div 
-          className="relative rounded-full shadow-lg transition-all duration-300 hover:shadow-xl overflow-hidden w-full"
+          className="relative flex items-center rounded-full shadow-lg transition-all duration-300 hover:shadow-xl overflow-hidden w-full min-h-[48px]"
           style={{
             background: `linear-gradient(90deg, 
-              color-mix(in srgb, var(--primary-color) 60%, #FFF3CD) 0%, 
-              var(--primary-color) 50%, 
-              color-mix(in srgb, var(--primary-color) 80%, #D97706) 100%)`,
+              #ffffff 0%, 
+              #ffffff 85%, 
+              var(--primary-color) 85%, 
+              var(--primary-color) 100%)`,
+            border: `2px solid var(--primary-color)`,
             boxShadow: isOpen 
               ? `0 0 0 3px color-mix(in srgb, var(--primary-color) 25%, transparent), 0 10px 30px -5px rgba(0,0,0,0.15)` 
               : `0 6px 20px -5px color-mix(in srgb, var(--primary-color) 40%, rgba(0,0,0,0.2))`
           }}
         >
-          {/* White Inner Container with Tighter Spacing */}
-          <div className="flex items-center bg-white dark:bg-gray-800 rounded-full m-0.5 transition-all duration-200 min-h-[40px]">
-            {/* Keyboard Shortcut - Moved to left of search icon */}
+          {/* Left Content Area */}
+          <div className="flex items-center flex-1 pl-4">
+            {/* Keyboard Shortcut */}
             {!query && !isOpen && (
-              <div className="pl-2.5 pr-1.5">
+              <div className="mr-3">
                 <div 
                   className="px-2.5 py-1 text-xs font-medium rounded border transition-colors"
                   style={{
@@ -174,12 +176,12 @@ export default function UniversalSearch({
               </div>
             )}
             
-            {/* Search Icon with Conditional Spacing */}
-            <div className={`pr-2.5 ${!query && !isOpen ? 'pl-1.5' : 'pl-4'}`}>
+            {/* Search Icon */}
+            <div className="mr-3">
               <Search className="w-5 h-5 text-gray-500 dark:text-gray-400" />
             </div>
             
-            {/* Expanded Input Field */}
+            {/* Input Field */}
             <Input
               ref={inputRef}
               type="text"
@@ -187,45 +189,45 @@ export default function UniversalSearch({
               value={query}
               onChange={handleInputChange}
               onFocus={handleInputFocus}
-              className="flex-1 h-10 text-base font-medium bg-transparent border-0 focus:ring-0 focus:border-0 placeholder:text-gray-500 dark:placeholder:text-gray-400 text-gray-700 dark:text-gray-200 px-0"
+              className="flex-1 h-11 text-base font-medium bg-transparent border-0 focus:ring-0 focus:border-0 placeholder:text-gray-500 dark:placeholder:text-gray-400 text-gray-700 dark:text-gray-200 px-0 pr-4"
               style={{ 
                 boxShadow: 'none',
                 outline: 'none'
               }}
             />
-            
-            {/* Right Side Actions with Tighter Spacing */}
-            <div className="flex items-center pr-2 space-x-1.5">
-              {/* Loading Indicator */}
-              {isLoading && (
-                <div className="flex items-center justify-center w-5 h-5">
-                  <div 
-                    className="w-3.5 h-3.5 border-2 border-t-transparent rounded-full animate-spin"
-                    style={{ borderColor: 'var(--primary-color)', borderTopColor: 'transparent' }}
-                  ></div>
-                </div>
-              )}
-              
-              {/* Clear Button */}
-              {query && (
-                <button
-                  onClick={clearQuery}
-                  className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
-                >
-                  <X className="w-4 h-4 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" />
-                </button>
-              )}
-              
-              {/* Enhanced Search Button - More Compact */}
-              <button 
-                className="flex items-center justify-center w-8 h-8 rounded-full transition-all duration-200 hover:scale-105 shadow-md"
-                style={{ backgroundColor: 'var(--primary-color)' }}
-                onClick={() => inputRef.current?.focus()}
-              >
-                <Search className="w-4 h-4 text-white" />
-              </button>
-            </div>
           </div>
+          
+          {/* Action Buttons Area */}
+          <div className="flex items-center pr-2 space-x-2">
+            {/* Loading Indicator */}
+            {isLoading && (
+              <div className="flex items-center justify-center w-5 h-5">
+                <div 
+                  className="w-3.5 h-3.5 border-2 border-t-transparent rounded-full animate-spin"
+                  style={{ borderColor: 'var(--primary-color)', borderTopColor: 'transparent' }}
+                ></div>
+              </div>
+            )}
+            
+            {/* Clear Button */}
+            {query && (
+              <button
+                onClick={clearQuery}
+                className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
+              >
+                <X className="w-4 h-4 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" />
+              </button>
+            )}
+          </div>
+          
+          {/* Integrated Search Button - Blends with container */}
+          <button 
+            className="flex items-center justify-center w-12 h-12 rounded-full transition-all duration-200 hover:scale-105 -mr-0.5"
+            style={{ backgroundColor: 'var(--primary-color)' }}
+            onClick={() => inputRef.current?.focus()}
+          >
+            <Search className="w-5 h-5 text-white" />
+          </button>
         </div>
       </div>
 
