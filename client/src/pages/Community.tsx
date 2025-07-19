@@ -594,12 +594,15 @@ export default function Community() {
                 </p>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-6">
                   {[
                     { platform: 'Twitter/X', handle: '@AVEENIX', followers: '2.3K', icon: '🐦', color: '#1DA1F2', engagement: '+15%' },
                     { platform: 'LinkedIn', handle: 'AVEENIX', followers: '1.8K', icon: '💼', color: '#0077B5', engagement: '+22%' },
                     { platform: 'Instagram', handle: '@aveenix_official', followers: '4.1K', icon: '📸', color: '#E4405F', engagement: '+18%' },
-                    { platform: 'YouTube', handle: 'AVEENIX Hub', followers: '892', icon: '📺', color: '#FF0000', engagement: '+12%' }
+                    { platform: 'YouTube', handle: 'AVEENIX Hub', followers: '892', icon: '📺', color: '#FF0000', engagement: '+12%' },
+                    { platform: 'Facebook', handle: 'AVEENIX', followers: '3.2K', icon: '👥', color: '#1877F2', engagement: '+20%' },
+                    { platform: 'Pinterest', handle: 'aveenix_pins', followers: '1.5K', icon: '📌', color: '#E60023', engagement: '+8%' },
+                    { platform: 'TikTok', handle: '@aveenix_official', followers: '687', icon: '🎵', color: '#000000', engagement: '+35%' }
                   ].map((social) => (
                     <div key={social.platform} className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg hover:shadow-md transition-shadow cursor-pointer">
                       <div className="flex items-center justify-between mb-2">
@@ -633,16 +636,16 @@ export default function Community() {
                     Community Growth Challenge
                   </h4>
                   <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                    Help us reach 10K followers across all platforms! Share our content, tag friends, and earn community points.
+                    Help us reach 20K followers across all 7 platforms! Share our content, tag friends, and earn community points.
                   </p>
                   <div className="flex items-center gap-4 text-sm">
                     <div className="flex items-center gap-1">
                       <Target className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-                      <span>Goal: 10,000 total followers</span>
+                      <span>Goal: 20,000 total followers</span>
                     </div>
                     <div className="flex items-center gap-1">
                       <TrendingUp className="w-4 h-4 text-green-600" />
-                      <span>Progress: 8,791 (87.9%)</span>
+                      <span>Progress: 14,269 (71.3%)</span>
                     </div>
                   </div>
                 </div>
