@@ -426,10 +426,10 @@ export default function Blog() {
       {/* Action Buttons Section */}
       <div className="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 py-8">
         <div className="container mx-auto px-4">
-          <div className="flex justify-center items-center gap-3 max-w-2xl mx-auto">
+          <div className="flex justify-center items-center gap-2 max-w-lg mx-auto">
             <button
               onClick={() => setActiveTab('blog')}
-              className={`flex items-center justify-center space-x-2 px-4 py-3 rounded-lg font-semibold text-sm transition-all duration-200 flex-1 max-w-[140px] ${
+              className={`flex items-center justify-center space-x-1.5 px-3 py-2.5 rounded-lg font-semibold text-xs transition-all duration-200 flex-1 min-w-0 ${
                 activeTab === 'blog'
                   ? 'text-white shadow-lg'
                   : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:shadow-md border border-gray-200 dark:border-gray-600'
@@ -440,13 +440,13 @@ export default function Blog() {
                   : {}
               }
             >
-              <BookOpen className="w-4 h-4" />
-              <span>Blog</span>
+              <BookOpen className="w-3.5 h-3.5 flex-shrink-0" />
+              <span className="truncate">Blog</span>
             </button>
             
             <button
               onClick={() => setActiveTab('community')}
-              className={`flex items-center justify-center space-x-2 px-4 py-3 rounded-lg font-semibold text-sm transition-all duration-200 flex-1 max-w-[140px] ${
+              className={`flex items-center justify-center space-x-1.5 px-3 py-2.5 rounded-lg font-semibold text-xs transition-all duration-200 flex-1 min-w-0 ${
                 activeTab === 'community'
                   ? 'text-white shadow-lg'
                   : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:shadow-md border border-gray-200 dark:border-gray-600'
@@ -457,13 +457,13 @@ export default function Blog() {
                   : {}
               }
             >
-              <Users className="w-4 h-4" />
-              <span>Community</span>
+              <Users className="w-3.5 h-3.5 flex-shrink-0" />
+              <span className="truncate">Community</span>
             </button>
             
             <button
               onClick={() => setActiveTab('discussions')}
-              className={`flex items-center justify-center space-x-2 px-4 py-3 rounded-lg font-semibold text-sm transition-all duration-200 flex-1 max-w-[140px] ${
+              className={`flex items-center justify-center space-x-1.5 px-3 py-2.5 rounded-lg font-semibold text-xs transition-all duration-200 flex-1 min-w-0 ${
                 activeTab === 'discussions'
                   ? 'text-white shadow-lg'
                   : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:shadow-md border border-gray-200 dark:border-gray-600'
@@ -474,8 +474,8 @@ export default function Blog() {
                   : {}
               }
             >
-              <MessageSquare className="w-4 h-4" />
-              <span>Discussions</span>
+              <MessageSquare className="w-3.5 h-3.5 flex-shrink-0" />
+              <span className="truncate">Discussions</span>
             </button>
           </div>
         </div>
