@@ -423,6 +423,43 @@ export default function Blog() {
       {/* Dynamic Banner based on active tab */}
       {renderBanner()}
 
+      {/* Mobile Tab Navigation */}
+      <div className="lg:hidden bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+        <div className="container mx-auto px-4">
+          <div className="flex space-x-0 overflow-x-auto">
+            {[
+              { id: 'blog', label: 'Blog Posts', icon: BookOpen },
+              { id: 'community', label: 'Community', icon: Users },
+              { id: 'discussions', label: 'Discussions', icon: MessageSquare }
+            ].map((tab) => {
+              const IconComponent = tab.icon;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex items-center space-x-2 py-4 px-6 text-sm font-semibold transition-all duration-200 whitespace-nowrap border-b-2 ${
+                    activeTab === tab.id
+                      ? 'border-current text-white'
+                      : 'border-transparent text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                  }`}
+                  style={
+                    activeTab === tab.id
+                      ? { 
+                          color: 'var(--primary-color)',
+                          borderBottomColor: 'var(--primary-color)'
+                        }
+                      : {}
+                  }
+                >
+                  <IconComponent className="w-4 h-4" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
       <div className="container mx-auto px-4 py-6">
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Left Sidebar */}
