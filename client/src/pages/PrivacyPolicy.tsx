@@ -261,6 +261,114 @@ export default function PrivacyPolicy() {
                 </div>
               </div>
 
+              {/* Community Questions & AI Processing */}
+              <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
+                <div className="flex items-center mb-4">
+                  <Database className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Community Questions & AI Processing</h2>
+                </div>
+                <div className="space-y-6">
+                  <p className="text-gray-600 dark:text-gray-300">
+                    Our platform offers two ways to get help: private AI assistance through Jarvis and public community engagement. Here's how your data is processed for each:
+                  </p>
+                  
+                  {/* Private AI Flow */}
+                  <div className="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg p-4">
+                    <h3 className="font-semibold text-purple-900 dark:text-purple-100 mb-3 flex items-center gap-2">
+                      <Shield className="w-4 h-4" />
+                      Private AI Flow (Jarvis)
+                    </h3>
+                    <ul className="space-y-2 text-sm text-purple-800 dark:text-purple-200">
+                      <li className="flex items-start gap-2">
+                        <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                        <span>Questions are encrypted end-to-end before being sent to our AI system</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                        <span>AI processes using business intelligence while maintaining privacy</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                        <span>Responses are generated instantly and delivered privately to you</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                        <span>Conversations are stored securely in your encrypted user profile</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                        <span>Zero public visibility - your private questions remain confidential</span>
+                      </li>
+                    </ul>
+                    <div className="mt-3 p-2 bg-purple-100 dark:bg-purple-800 rounded text-sm font-medium text-purple-900 dark:text-purple-100">
+                      ✓ 100% Private & Confidential - GDPR Compliant
+                    </div>
+                  </div>
+
+                  {/* Public Community Flow */}
+                  <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
+                    <h3 className="font-semibold text-yellow-900 dark:text-yellow-100 mb-3 flex items-center gap-2">
+                      <Globe className="w-4 h-4" />
+                      Public Community Flow
+                    </h3>
+                    <ul className="space-y-2 text-sm text-yellow-800 dark:text-yellow-200">
+                      <li className="flex items-start gap-2">
+                        <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                        <span>Questions are posted to our unified community hub</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                        <span>Content is auto-shared across our 7 social media platforms</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                        <span>Community members respond on their preferred platforms</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                        <span>Responses are aggregated back to your dashboard</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                        <span>Best solutions are highlighted and shared publicly for learning</span>
+                      </li>
+                    </ul>
+                    <div className="mt-3 p-2 bg-yellow-100 dark:bg-yellow-800 rounded text-sm font-medium text-yellow-900 dark:text-yellow-100">
+                      ✓ Maximum Reach & Collaboration - Public Knowledge Base
+                    </div>
+                  </div>
+
+                  {/* Data Storage & Delivery */}
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
+                      <h4 className="font-semibold text-green-900 dark:text-green-100 mb-2 flex items-center gap-2">
+                        <Database className="w-4 h-4" />
+                        Data Storage
+                      </h4>
+                      <ul className="space-y-1 text-sm text-green-800 dark:text-green-200">
+                        <li>• Private AI: Encrypted in your profile only</li>
+                        <li>• Public: Stored in community knowledge base</li>
+                        <li>• All data: GDPR compliant & user-controlled</li>
+                        <li>• Retention: Based on your account preferences</li>
+                      </ul>
+                    </div>
+                    
+                    <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+                      <h4 className="font-semibold text-blue-900 dark:text-blue-100 mb-2 flex items-center gap-2">
+                        <Bell className="w-4 h-4" />
+                        Answer Delivery
+                      </h4>
+                      <ul className="space-y-1 text-sm text-blue-800 dark:text-blue-200">
+                        <li>• Instant push notifications to your devices</li>
+                        <li>• Email summaries of community responses</li>
+                        <li>• Dashboard aggregation with quality scoring</li>
+                        <li>• Mobile app alerts for urgent solutions</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               {/* Your Privacy Rights */}
               <div className="border-b pb-6" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #e5e7eb)' }}>
                 <div className="flex items-center mb-4">
