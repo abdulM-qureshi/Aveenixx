@@ -41,7 +41,8 @@ import {
   CreditCard,
   CheckCircle,
   Database,
-  Bell
+  Bell,
+  ExternalLink
 } from 'lucide-react';
 
 interface BlogPost {
@@ -662,68 +663,31 @@ export default function Community() {
                   </div>
                 </div>
 
-                {/* Question Processing & Storage System */}
-                <div className="bg-gradient-to-r from-indigo-50 to-cyan-50 dark:from-indigo-900/20 dark:to-cyan-900/20 p-4 rounded-lg border border-indigo-200 dark:border-indigo-700 mb-4">
-                  <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
-                    <Database className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-                    How Your Questions Are Processed & Stored
-                  </h4>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                    {/* Private AI Flow */}
-                    <div className="bg-white dark:bg-gray-800 p-3 rounded border dark:border-gray-600">
-                      <h5 className="font-semibold mb-2 text-purple-600 dark:text-purple-400">Private AI Flow (Jarvis)</h5>
-                      <div className="space-y-1 text-gray-600 dark:text-gray-400">
-                        <div>1. Question encrypted & sent to Jarvis AI</div>
-                        <div>2. AI processes using business intelligence</div>
-                        <div>3. Instant response generated privately</div>
-                        <div>4. Conversation stored in your secure profile</div>
-                        <div>5. Zero public visibility or sharing</div>
-                        <div className="text-purple-600 dark:text-purple-400 font-medium">✓ 100% Private & Confidential</div>
+                {/* Privacy & Data Processing Link */}
+                <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-4 rounded-lg border border-blue-200 dark:border-blue-700 mb-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="flex items-center justify-center w-10 h-10 bg-blue-100 dark:bg-blue-800 rounded-lg">
+                        <Shield className="w-5 h-5 text-blue-600" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-sm text-gray-900 dark:text-white mb-1">
+                          Privacy & Data Processing
+                        </h4>
+                        <p className="text-xs text-gray-600 dark:text-gray-400">
+                          Learn how your questions are processed, stored, and protected
+                        </p>
                       </div>
                     </div>
-
-                    {/* Public Community Flow */}
-                    <div className="bg-white dark:bg-gray-800 p-3 rounded border dark:border-gray-600">
-                      <h5 className="font-semibold mb-2" style={{ color: 'var(--primary-color)' }}>Public Community Flow</h5>
-                      <div className="space-y-1 text-gray-600 dark:text-gray-400">
-                        <div>1. Question posted to unified community hub</div>
-                        <div>2. Auto-shared across all 7 social platforms</div>
-                        <div>3. Community members respond on their platform</div>
-                        <div>4. Responses aggregated back to your dashboard</div>
-                        <div>5. Best solutions highlighted & shared publicly</div>
-                        <div style={{ color: 'var(--primary-color)' }} className="font-medium">✓ Maximum Reach & Collaboration</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Data Storage & Answer Delivery */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg">
-                    <h4 className="font-semibold text-sm mb-2 flex items-center gap-1">
-                      <Shield className="w-4 h-4 text-green-600" />
-                      Data Storage & Privacy
-                    </h4>
-                    <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
-                      <div>• Private AI: Encrypted in your profile only</div>
-                      <div>• Public: Stored in community knowledge base</div>
-                      <div>• All data: GDPR compliant & user-controlled</div>
-                      <div>• Responses: Real-time notifications + dashboard</div>
-                    </div>
-                  </div>
-                  
-                  <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
-                    <h4 className="font-semibold text-sm mb-2 flex items-center gap-1">
-                      <Bell className="w-4 h-4 text-blue-600" />
-                      Answer Delivery System
-                    </h4>
-                    <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
-                      <div>• Instant push notifications to your devices</div>
-                      <div>• Email summaries of community responses</div>
-                      <div>• Dashboard aggregation with response quality scoring</div>
-                      <div>• Mobile app alerts for urgent solutions</div>
-                    </div>
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => window.open('/privacy', '_blank')}
+                      className="flex items-center gap-2 text-xs"
+                    >
+                      <ExternalLink className="w-3 h-3" />
+                      View Details
+                    </Button>
                   </div>
                 </div>
 
