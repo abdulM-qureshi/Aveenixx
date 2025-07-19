@@ -315,9 +315,9 @@ export default function UniversalSearch({
             </div>
           </div>
           
-          {/* Yellow Search Circle - Perfect Circle */}
+          {/* Yellow Search Circle - Properly Contained */}
           <div 
-            className="absolute -right-0.5 flex items-center justify-center w-10 h-10 transition-all duration-200 hover:scale-105"
+            className="absolute right-0.5 top-1/2 -translate-y-1/2 flex items-center justify-center w-9 h-9 transition-all duration-200 hover:scale-95"
             style={{ 
               backgroundColor: 'var(--primary-color)',
               borderRadius: '50%'
@@ -327,7 +327,7 @@ export default function UniversalSearch({
               className="flex items-center justify-center w-full h-full transition-all duration-200"
               onClick={() => inputRef.current?.focus()}
             >
-              <Search className="w-5 h-5 text-white" />
+              <Search className="w-4 h-4 text-white" />
             </button>
           </div>
         </div>
