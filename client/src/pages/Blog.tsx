@@ -82,29 +82,25 @@ export default function Blog() {
         return {
           title: 'Platform Insights & Updates',
           subtitle: 'Stay informed with the latest Aveenix platform developments, industry trends, and expert insights',
-          icon: BookOpen,
-          gradient: 'from-blue-600 to-purple-600'
+          icon: BookOpen
         };
       case 'community':
         return {
           title: 'Community Discussions',
           subtitle: 'Connect with fellow users, share experiences, and get help from our vibrant community',
-          icon: Users,
-          gradient: 'from-green-600 to-blue-600'
+          icon: Users
         };
       case 'discussions':
         return {
           title: 'Technical Discussions',
           subtitle: 'Ask questions, share solutions, and collaborate on technical challenges with experts',
-          icon: MessageSquare,
-          gradient: 'from-purple-600 to-pink-600'
+          icon: MessageSquare
         };
       default:
         return {
           title: 'Blog & Community',
           subtitle: 'Insights, discussions, and community collaboration',
-          icon: BookOpen,
-          gradient: 'from-blue-600 to-purple-600'
+          icon: BookOpen
         };
     }
   };
@@ -114,27 +110,36 @@ export default function Blog() {
     const IconComponent = config.icon;
     
     return (
-      <div className={`relative bg-gradient-to-r ${config.gradient} overflow-hidden`}>
-        {/* Animated background elements */}
-        <div className="absolute inset-0">
-          <div className="absolute top-10 left-10 w-20 h-20 bg-white/10 rounded-full animate-pulse"></div>
-          <div className="absolute top-32 right-20 w-16 h-16 bg-white/5 rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
-          <div className="absolute bottom-20 left-1/4 w-24 h-24 bg-white/5 rounded-full animate-pulse" style={{ animationDelay: '2s' }}></div>
-        </div>
+      <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden">
+        <div className="absolute inset-0" style={{
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
+        }}></div>
         
-        <div className="relative py-20 px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full mb-6">
-              <IconComponent className="w-8 h-8 text-white" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="text-center">
+            <div className="flex items-center justify-center mb-3">
+              <div className="p-3 rounded-full backdrop-blur-sm border" style={{
+                backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, white)',
+                borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+              }}>
+                <IconComponent className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+              </div>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-3">
               {config.title}
             </h1>
-            <p className="text-xl text-white/90 max-w-2xl mx-auto">
+            <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
               {config.subtitle}
             </p>
           </div>
         </div>
+        
+        {/* Decorative Elements */}
+        <div className="absolute top-0 left-0 w-24 h-24 rounded-full -translate-x-12 -translate-y-12 animate-pulse" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+        <div className="absolute bottom-0 right-0 w-32 h-32 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+        <div className="absolute top-1/2 left-1/4 w-16 h-16 rounded-full animate-bounce delay-500" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
+        <div className="absolute top-1/3 right-1/3 w-8 h-8 rounded-full animate-ping delay-700" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
       </div>
     );
   };
