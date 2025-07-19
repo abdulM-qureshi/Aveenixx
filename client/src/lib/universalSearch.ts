@@ -230,6 +230,12 @@ export interface SearchFilters {
   dateRange?: { start: Date; end: Date };
   rating?: number;
   inStock?: boolean;
+  availability?: 'in-stock' | 'out-of-stock' | 'pre-order' | 'all';
+  sortBy?: 'relevance' | 'price-low' | 'price-high' | 'rating' | 'newest' | 'popularity';
+  location?: string;
+  brand?: string[];
+  discount?: boolean;
+  freeShipping?: boolean;
 }
 
 export interface SearchAnalytics {
@@ -513,5 +519,284 @@ export class UniversalSearchService {
 
   getSearchTrends(): Array<{ term: string; count: number; change: number }> {
     return this.searchAnalytics.searchTrends;
+  }
+
+  // Real-time Autocomplete
+  getAutocomplete(query: string): string[] {
+    if (!query.trim()) return [];
+    
+    const queryLower = query.toLowerCase();
+    const autocompletes = new Set<string>();
+    
+    // Product-based autocomplete
+    this.searchData
+      .filter(item => item.type === 'product')
+      .forEach(item => {
+        const words = [item.title, item.description, item.category].join(' ').toLowerCase();
+        const wordsList = words.split(' ');
+        
+        wordsList.forEach(word => {
+          if (word.startsWith(queryLower) && word.length > queryLower.length) {
+            autocompletes.add(word);
+          }
+        });
+        
+        // Add full title if it starts with query
+        if (item.title.toLowerCase().startsWith(queryLower)) {
+          autocompletes.add(item.title);
+        }
+      });
+
+    // Add common search patterns
+    const patterns = [
+      `${query} deals`,
+      `${query} reviews`,
+      `${query} price`,
+      `${query} comparison`,
+      `best ${query}`,
+      `cheap ${query}`,
+      `${query} for sale`
+    ];
+    
+    patterns.forEach(pattern => autocompletes.add(pattern));
+    
+    return Array.from(autocompletes).slice(0, 8);
+  }
+
+  // Enhanced AI Contextual Recommendations
+  getContextualRecommendations(query: string, userContext?: {
+    recentSearches?: string[];
+    purchaseHistory?: string[];
+    preferences?: string[];
+    location?: string;
+    timeOfDay?: 'morning' | 'afternoon' | 'evening' | 'night';
+  }): string[] {
+    const recommendations = new Set<string>();
+    const queryLower = query.toLowerCase();
+    
+    // Context-based recommendations
+    if (userContext) {
+      // Time-based recommendations
+      if (userContext.timeOfDay === 'morning') {
+        recommendations.add(`${query} breakfast`);
+        recommendations.add(`${query} coffee`);
+      } else if (userContext.timeOfDay === 'evening') {
+        recommendations.add(`${query} dinner`);
+        recommendations.add(`${query} entertainment`);
+      }
+      
+      // Location-based recommendations
+      if (userContext.location) {
+        recommendations.add(`${query} near ${userContext.location}`);
+        recommendations.add(`${query} delivery ${userContext.location}`);
+      }
+      
+      // Purchase history based
+      if (userContext.purchaseHistory) {
+        userContext.purchaseHistory.forEach(item => {
+          if (item.toLowerCase().includes(queryLower)) {
+            recommendations.add(`${query} like ${item}`);
+            recommendations.add(`${query} similar to ${item}`);
+          }
+        });
+      }
+    }
+    
+    // Category-specific intelligent suggestions
+    const categoryKeywords = {
+      electronics: ['warranty', 'specs', 'comparison', 'reviews', 'latest model'],
+      clothing: ['size guide', 'reviews', 'style', 'color options', 'on sale'],
+      food: ['nutrition', 'ingredients', 'organic', 'gluten free', 'fresh'],
+      books: ['author', 'reviews', 'similar books', 'bestseller', 'genre'],
+      home: ['dimensions', 'assembly', 'reviews', 'warranty', 'installation']
+    };
+    
+    Object.entries(categoryKeywords).forEach(([category, keywords]) => {
+      if (queryLower.includes(category)) {
+        keywords.forEach(keyword => {
+          recommendations.add(`${query} ${keyword}`);
+        });
+      }
+    });
+    
+    // Intent-based recommendations
+    const intents = {
+      buy: ['best price', 'deals', 'discount', 'coupon', 'sale'],
+      compare: ['vs', 'comparison', 'reviews', 'pros and cons', 'alternatives'],
+      learn: ['how to', 'tutorial', 'guide', 'tips', 'instructions'],
+      local: ['near me', 'store hours', 'directions', 'pickup', 'delivery']
+    };
+    
+    Object.entries(intents).forEach(([intent, suggestions]) => {
+      if (queryLower.includes(intent)) {
+        suggestions.forEach(suggestion => {
+          recommendations.add(`${query} ${suggestion}`);
+        });
+      }
+    });
+    
+    return Array.from(recommendations).slice(0, 6);
+  }
+
+  // Advanced Multi-Criteria Search with Instant Results
+  searchAdvanced(query: string, filters: SearchFilters = {}, options: {
+    limit?: number;
+    offset?: number;
+    realTime?: boolean;
+  } = {}): {
+    results: SearchResult[];
+    total: number;
+    facets: {
+      categories: { name: string; count: number }[];
+      priceRanges: { min: number; max: number; count: number }[];
+      ratings: { rating: number; count: number }[];
+      brands: { name: string; count: number }[];
+    };
+    suggestions: string[];
+  } {
+    let results = this.search(query, {
+      types: filters.categories,
+      limit: options.limit || 50
+    });
+
+    // Apply advanced filters
+    if (filters.priceRange) {
+      results = results.filter(item => {
+        if (item.metadata?.price) {
+          const price = parseFloat(item.metadata.price.replace('$', ''));
+          return price >= filters.priceRange!.min && price <= filters.priceRange!.max;
+        }
+        return true;
+      });
+    }
+
+    if (filters.rating) {
+      results = results.filter(item => 
+        item.metadata?.rating && item.metadata.rating >= filters.rating!
+      );
+    }
+
+    if (filters.availability) {
+      results = results.filter(item => {
+        if (filters.availability === 'in-stock') return !item.metadata?.status || item.metadata.status !== 'Out of Stock';
+        if (filters.availability === 'out-of-stock') return item.metadata?.status === 'Out of Stock';
+        return true;
+      });
+    }
+
+    if (filters.discount) {
+      results = results.filter(item => 
+        item.metadata?.price && item.metadata.price.includes('$') && item.description.toLowerCase().includes('sale')
+      );
+    }
+
+    if (filters.freeShipping) {
+      results = results.filter(item => 
+        item.description.toLowerCase().includes('free shipping')
+      );
+    }
+
+    // Apply sorting
+    if (filters.sortBy) {
+      results = this.sortResults(results, filters.sortBy);
+    }
+
+    // Generate facets for filtering UI
+    const facets = this.generateFacets(results);
+    
+    // Generate smart suggestions based on results
+    const suggestions = this.getContextualRecommendations(query, {
+      recentSearches: this.getRecentSearches(),
+      timeOfDay: this.getTimeOfDay()
+    });
+
+    return {
+      results: results.slice(options.offset || 0, (options.offset || 0) + (options.limit || 20)),
+      total: results.length,
+      facets,
+      suggestions
+    };
+  }
+
+  private sortResults(results: SearchResult[], sortBy: string): SearchResult[] {
+    switch (sortBy) {
+      case 'price-low':
+        return results.sort((a, b) => {
+          const priceA = parseFloat(a.metadata?.price?.replace('$', '') || '0');
+          const priceB = parseFloat(b.metadata?.price?.replace('$', '') || '0');
+          return priceA - priceB;
+        });
+      case 'price-high':
+        return results.sort((a, b) => {
+          const priceA = parseFloat(a.metadata?.price?.replace('$', '') || '0');
+          const priceB = parseFloat(b.metadata?.price?.replace('$', '') || '0');
+          return priceB - priceA;
+        });
+      case 'rating':
+        return results.sort((a, b) => (b.metadata?.rating || 0) - (a.metadata?.rating || 0));
+      case 'popularity':
+        return results.sort((a, b) => b.priority - a.priority);
+      case 'newest':
+        return results.sort((a, b) => {
+          const dateA = new Date(a.metadata?.date || '2024-01-01');
+          const dateB = new Date(b.metadata?.date || '2024-01-01');
+          return dateB.getTime() - dateA.getTime();
+        });
+      default: // relevance
+        return results.sort((a, b) => b.priority - a.priority);
+    }
+  }
+
+  private generateFacets(results: SearchResult[]) {
+    const categories = new Map<string, number>();
+    const brands = new Map<string, number>();
+    const ratings = new Map<number, number>();
+    const priceRanges = [
+      { min: 0, max: 50, count: 0 },
+      { min: 50, max: 100, count: 0 },
+      { min: 100, max: 250, count: 0 },
+      { min: 250, max: 500, count: 0 },
+      { min: 500, max: 999999, count: 0 }
+    ];
+
+    results.forEach(result => {
+      // Categories
+      categories.set(result.category, (categories.get(result.category) || 0) + 1);
+      
+      // Brands (extract from title)
+      const brand = result.title.split(' ')[0];
+      brands.set(brand, (brands.get(brand) || 0) + 1);
+      
+      // Ratings
+      if (result.metadata?.rating) {
+        const rating = Math.floor(result.metadata.rating);
+        ratings.set(rating, (ratings.get(rating) || 0) + 1);
+      }
+      
+      // Price ranges
+      if (result.metadata?.price) {
+        const price = parseFloat(result.metadata.price.replace('$', ''));
+        priceRanges.forEach(range => {
+          if (price >= range.min && price <= range.max) {
+            range.count++;
+          }
+        });
+      }
+    });
+
+    return {
+      categories: Array.from(categories.entries()).map(([name, count]) => ({ name, count })),
+      brands: Array.from(brands.entries()).map(([name, count]) => ({ name, count })),
+      ratings: Array.from(ratings.entries()).map(([rating, count]) => ({ rating, count })),
+      priceRanges: priceRanges.filter(range => range.count > 0)
+    };
+  }
+
+  private getTimeOfDay(): 'morning' | 'afternoon' | 'evening' | 'night' {
+    const hour = new Date().getHours();
+    if (hour < 12) return 'morning';
+    if (hour < 17) return 'afternoon';
+    if (hour < 21) return 'evening';
+    return 'night';
   }
 }

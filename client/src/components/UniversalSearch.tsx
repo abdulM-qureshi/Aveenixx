@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Search, Clock, TrendingUp, Filter, X, ArrowRight, Star, Mic, MicOff, Camera, QrCode, Brain, BarChart3, Sparkles } from 'lucide-react';
+import { Search, Clock, TrendingUp, Filter, X, ArrowRight, Star, Mic, MicOff, Camera, QrCode, Brain, BarChart3, Sparkles, Zap } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -30,6 +30,10 @@ export default function UniversalSearch({
   const [popularSearches, setPopularSearches] = useState<string[]>([]);
   const [aiSuggestions, setAiSuggestions] = useState<string[]>([]);
   const [searchAnalytics, setSearchAnalytics] = useState<any>(null);
+  const [autocompleteSuggestions, setAutocompleteSuggestions] = useState<string[]>([]);
+  const [contextualRecommendations, setContextualRecommendations] = useState<string[]>([]);
+  const [advancedFilters, setAdvancedFilters] = useState({});
+  const [searchFacets, setSearchFacets] = useState<any>(null);
   const [, navigate] = useLocation();
   
   const searchRef = useRef<HTMLDivElement>(null);
@@ -77,23 +81,53 @@ export default function UniversalSearch({
   }, []);
 
   useEffect(() => {
-    // Perform search when query changes
-    if (query.trim()) {
-      setIsLoading(true);
-      const searchResults = searchService.search(query, {
-        types: activeFilters.length > 0 ? activeFilters : undefined,
-        limit: 20
-      });
-      setResults(searchResults);
-      setSuggestions(searchService.getSearchSuggestions(query));
-      setAiSuggestions(searchService.getAISuggestions(query));
-      setIsLoading(false);
-    } else {
-      setResults([]);
-      setSuggestions(searchService.getPopularSearches());
-      setAiSuggestions([]);
-    }
-  }, [query, activeFilters]);
+    // Real-time search and autocomplete
+    const searchTimeout = setTimeout(() => {
+      if (query.trim()) {
+        setIsLoading(true);
+        
+        // Advanced search with filters and facets
+        const searchResults = searchService.searchAdvanced(query, {
+          categories: activeFilters.length > 0 ? activeFilters : undefined,
+          ...advancedFilters
+        }, { limit: 20, realTime: true });
+        
+        setResults(searchResults.results);
+        setSearchFacets(searchResults.facets);
+        setSuggestions(searchResults.suggestions);
+        
+        // Real-time autocomplete
+        setAutocompleteSuggestions(searchService.getAutocomplete(query));
+        
+        // Enhanced AI contextual recommendations
+        setContextualRecommendations(searchService.getContextualRecommendations(query, {
+          recentSearches: searchService.getRecentSearches(),
+          timeOfDay: getCurrentTimeOfDay(),
+          location: 'Auckland' // In production, this would come from user location
+        }));
+        
+        setAiSuggestions(searchService.getAISuggestions(query));
+        setIsLoading(false);
+      } else {
+        setResults([]);
+        setSuggestions(searchService.getPopularSearches());
+        setAutocompleteSuggestions([]);
+        setContextualRecommendations([]);
+        setAiSuggestions([]);
+        setSearchFacets(null);
+      }
+    }, 200); // 200ms debounce for real-time feel
+    
+    return () => clearTimeout(searchTimeout);
+  }, [query, activeFilters, advancedFilters]);
+
+  const getCurrentTimeOfDay = (): 'morning' | 'afternoon' | 'evening' | 'night' => {
+    const hour = new Date().getHours();
+    if (hour < 12) return 'morning';
+    if (hour < 17) return 'afternoon';
+    if (hour < 21) return 'evening';
+    return 'night';
+  };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setQuery(e.target.value);
@@ -343,12 +377,72 @@ export default function UniversalSearch({
             boxShadow: '0 25px 50px -12px rgba(0,0,0,0.15), 0 0 0 1px color-mix(in srgb, var(--primary-color) 10%, transparent)'
           }}>
           <CardContent className="p-0">
-            {/* Filter Buttons */}
+            {/* Real-Time Autocomplete */}
+            {query.trim() && autocompleteSuggestions.length > 0 && (
+              <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+                <div className="flex items-center space-x-2 mb-2">
+                  <Zap className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Real-time Suggestions</span>
+                </div>
+                <div className="grid grid-cols-2 gap-1">
+                  {autocompleteSuggestions.slice(0, 4).map((suggestion, index) => (
+                    <button
+                      key={index}
+                      onClick={() => {
+                        setQuery(suggestion);
+                        setIsOpen(false);
+                      }}
+                      className="text-left px-3 py-1.5 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-gray-700/50 transition-colors duration-200 border border-transparent hover:border-gray-200 dark:hover:border-gray-600"
+                    >
+                      {suggestion}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* AI Contextual Recommendations */}
+            {contextualRecommendations.length > 0 && (
+              <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+                <div className="flex items-center space-x-2 mb-2">
+                  <Brain className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">AI Recommendations</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {contextualRecommendations.map((recommendation, index) => (
+                    <button
+                      key={index}
+                      onClick={() => {
+                        setQuery(recommendation);
+                        setIsOpen(false);
+                      }}
+                      className="px-2.5 py-1 rounded-full text-xs border-2 text-gray-600 dark:text-gray-300 hover:text-white transition-all duration-200"
+                      style={{
+                        borderColor: 'color-mix(in srgb, var(--primary-color) 30%, #d1d5db)',
+                        backgroundColor: 'transparent'
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.backgroundColor = 'var(--primary-color)';
+                        e.currentTarget.style.borderColor = 'var(--primary-color)';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.backgroundColor = 'transparent';
+                        e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--primary-color) 30%, #d1d5db)';
+                      }}
+                    >
+                      {recommendation}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Advanced Multi-Criteria Filtering */}
             <div className="p-4 border-b border-gray-200 dark:border-gray-700">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center space-x-2">
                   <Filter className="w-4 h-4 text-gray-500" />
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Filters</span>
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Advanced Filters</span>
                 </div>
                 {activeFilters.length > 0 && (
                   <Button 
@@ -379,6 +473,24 @@ export default function UniversalSearch({
                     </Button>
                   );
                 })}
+              </div>
+              
+              {/* Instant Results Analytics */}
+              <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mt-3">
+                <span className="flex items-center space-x-2">
+                  <span>{results.length} instant results</span>
+                  {searchFacets && searchFacets.categories.length > 0 && (
+                    <span className="px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700">
+                      {searchFacets.categories.length} categories
+                    </span>
+                  )}
+                </span>
+                {query && (
+                  <span className="flex items-center space-x-1">
+                    <Zap className="w-3 h-3" style={{ color: 'var(--primary-color)' }} />
+                    <span>Real-time</span>
+                  </span>
+                )}
               </div>
             </div>
 
