@@ -250,7 +250,7 @@ export default function Footer() {
                 <div className="bg-gray-50 dark:bg-gray-700 p-4">
                   <ul className="space-y-3">
                     <li><Link href="/about" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>About Us</Link></li>
-                    <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Blogs</a></li>
+                    <li><Link href="/blog" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Blogs</Link></li>
                     <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Community</a></li>
                     <li><Link href="/contact" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span>Contact</Link></li>
                   </ul>
@@ -708,7 +708,7 @@ export default function Footer() {
               <h3 className="text-base font-bold underline mb-4 text-gray-800 dark:text-white">Company</h3>
               <ul className="space-y-2">
                 <li><Link href="/about" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">About Us</span></Link></li>
-                <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Blogs</span></a></li>
+                <li><Link href="/blog" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Blogs</span></Link></li>
                 <li><a href="#" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Community</span></a></li>
                 <li><Link href="/contact" className="text-gray-600 dark:text-gray-300 hover-theme-color transition-colors flex items-center text-sm"><span className="hover-color-text mr-2">»</span><span className="hover:underline">Contact</span></Link></li>
               </ul>
