@@ -79,19 +79,19 @@ export default function Blog() {
     switch (tab) {
       case 'blog':
         return {
-          title: 'Platform Insights & Updates',
+          title: 'Blog Posts',
           subtitle: 'Stay informed with the latest Aveenix platform developments, industry trends, and expert insights',
           icon: BookOpen
         };
       case 'community':
         return {
-          title: 'Community Discussions',
+          title: 'Community',
           subtitle: 'Connect with fellow users, share experiences, and get help from our vibrant community',
           icon: Users
         };
       case 'discussions':
         return {
-          title: 'Technical Discussions',
+          title: 'Discussions',
           subtitle: 'Ask questions, share solutions, and collaborate on technical challenges with experts',
           icon: MessageSquare
         };
