@@ -417,54 +417,62 @@ export default function UniversalSearch({
           </div>
           
           <CardContent className="p-0 max-h-96 overflow-y-auto">
-            {/* Advanced Filters - Clean Layout */}
+            {/* Advanced Multi-Criteria Filtering - Moved to Top for Better UX */}
             <div className="p-4 border-b border-gray-200 dark:border-gray-700">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center space-x-2">
-                  <Filter className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                  <Filter className="w-4 h-4 text-gray-500" />
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Advanced Filters</span>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <div className="flex items-center space-x-1">
-                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                    <span className="text-xs text-gray-500 dark:text-gray-400">Real-time</span>
-                  </div>
-                  {activeFilters.length > 0 && (
-                    <button onClick={clearFilters} className="text-xs text-gray-500 hover:text-gray-700 underline">
-                      Close
-                    </button>
-                  )}
-                </div>
+                {activeFilters.length > 0 && (
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    onClick={clearFilters}
+                    className="text-xs h-6 px-2"
+                  >
+                    Clear
+                  </Button>
+                )}
               </div>
-              
-              {/* Category Filters - Matching Image Style */}
-              <div className="flex flex-wrap gap-2 mb-3">
+              <div className="flex flex-wrap gap-2">
                 {searchCategories.map((category) => {
                   const isActive = activeFilters.includes(category.id);
                   const IconComponent = category.icon;
                   return (
-                    <button
+                    <Button
                       key={category.id}
+                      variant={isActive ? "default" : "outline"}
+                      size="sm"
                       onClick={() => toggleFilter(category.id)}
-                      className={`flex items-center space-x-2 px-3 py-1.5 rounded-full text-xs border transition-all duration-200 ${
-                        isActive 
-                          ? 'bg-blue-500 text-white border-blue-500' 
-                          : 'text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 hover:border-blue-500 hover:text-blue-500'
-                      }`}
+                      className={`h-7 text-xs ${isActive ? 'text-white' : category.color}`}
+                      style={isActive ? { backgroundColor: 'var(--primary-color)' } : {}}
                     >
-                      <IconComponent className="w-3 h-3" />
-                      <span>{category.name}</span>
-                    </button>
+                      <IconComponent className="w-3 h-3 mr-1" />
+                      {category.name}
+                    </Button>
                   );
                 })}
               </div>
               
-              <div className="text-xs text-gray-500 dark:text-gray-400">
-                {results.length} instant results
+              {/* Instant Results Analytics */}
+              <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mt-3">
+                <span className="flex items-center space-x-2">
+                  <span>{results.length} instant results</span>
+                  {searchFacets && searchFacets.categories.length > 0 && (
+                    <span className="px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700">
+                      {searchFacets.categories.length} categories
+                    </span>
+                  )}
+                </span>
+                <div className="flex items-center space-x-1">
+                  <Sparkles className="w-3 h-3" />
+                  <span>Real-time</span>
+                </div>
               </div>
             </div>
 
-            {/* Real-Time Suggestions */}
+            {/* Real-Time Autocomplete */}
             {query.trim() && autocompleteSuggestions.length > 0 && (
               <div className="p-4 border-b border-gray-200 dark:border-gray-700">
                 <div className="flex items-center space-x-2 mb-2">
@@ -488,7 +496,7 @@ export default function UniversalSearch({
               </div>
             )}
 
-            {/* Smart Suggestions - Hybrid Section */}
+            {/* Smart AI Suggestions - Hybrid Section */}
             {(contextualRecommendations.length > 0 || aiSuggestions.length > 0) && query.trim() && (
               <div className="p-4 border-b border-gray-200 dark:border-gray-700">
                 <div className="flex items-center space-x-2 mb-3">
