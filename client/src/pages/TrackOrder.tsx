@@ -44,13 +44,6 @@ export default function TrackOrder() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const trackOrderSubNav = (
-    <button className="flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap text-white">
-      <Package className="w-4 h-4" />
-      <span>Track Order</span>
-    </button>
-  );
-
   // Mock tracking data - in real app, this would come from API
   const mockTrackingData: { [key: string]: TrackingInfo } = {
     'TRK123456789': {
@@ -249,13 +242,7 @@ export default function TrackOrder() {
   };
 
   return (
-    <MainEcommerceLayout
-      subtitle="Track Order"
-      showSearch={false}
-      showEcommerceActions={false}
-      showProductCategories={false}
-      customSubNavContent={trackOrderSubNav}
-    >
+    <MainEcommerceLayout subtitle="Track Order">
       <div className="container mx-auto px-4 py-8">
         {/* Hero Section */}
         <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-8">

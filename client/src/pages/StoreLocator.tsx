@@ -35,13 +35,6 @@ export default function StoreLocator() {
   const [storeTypeFilter, setStoreTypeFilter] = useState('all');
   const [serviceFilter, setServiceFilter] = useState('all');
 
-  const storeLocatorSubNav = (
-    <button className="flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap text-white">
-      <MapPin className="w-4 h-4" />
-      <span>Store Locator</span>
-    </button>
-  );
-
   // Mock store data - in real app, this would come from API
   const stores: Store[] = [
     {
@@ -193,13 +186,7 @@ export default function StoreLocator() {
   });
 
   return (
-    <MainEcommerceLayout
-      subtitle="Store Locator"
-      showSearch={false}
-      showEcommerceActions={false}
-      showProductCategories={false}
-      customSubNavContent={storeLocatorSubNav}
-    >
+    <MainEcommerceLayout subtitle="Store Locator">
       <div className="container mx-auto px-4 py-8">
         {/* Hero Section */}
         <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-8">
