@@ -78,7 +78,7 @@ export default function About() {
   ];
 
   return (
-    <MainEcommerceLayout subtitle="About">
+    <MainEcommerceLayout subtitle="About" showProductCategories={false}>
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Hero Section */}
         <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden">
