@@ -582,6 +582,96 @@ export default function Community() {
 
           {/* Main Content */}
           <div className="lg:w-3/4">
+            {/* AVEENIX Social Media Growth Hub */}
+            <Card className="mb-6 border dark:border-gray-700">
+              <CardHeader className="pb-4">
+                <CardTitle className="flex items-center gap-2">
+                  <Globe className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                  Follow & Grow AVEENIX Together
+                </CardTitle>
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  Connect with AVEENIX on social media and help us grow! Engage with our content, share your thoughts, and be part of our expanding community.
+                </p>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                  {[
+                    { platform: 'Twitter/X', handle: '@AVEENIX', followers: '2.3K', icon: '🐦', color: '#1DA1F2', engagement: '+15%' },
+                    { platform: 'LinkedIn', handle: 'AVEENIX', followers: '1.8K', icon: '💼', color: '#0077B5', engagement: '+22%' },
+                    { platform: 'Instagram', handle: '@aveenix_official', followers: '4.1K', icon: '📸', color: '#E4405F', engagement: '+18%' },
+                    { platform: 'YouTube', handle: 'AVEENIX Hub', followers: '892', icon: '📺', color: '#FF0000', engagement: '+12%' }
+                  ].map((social) => (
+                    <div key={social.platform} className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg hover:shadow-md transition-shadow cursor-pointer">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center gap-2">
+                          <span className="text-lg">{social.icon}</span>
+                          <div>
+                            <h4 className="font-semibold text-sm">{social.platform}</h4>
+                            <p className="text-xs text-gray-500">{social.handle}</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold text-sm" style={{ color: social.color }}>{social.followers}</p>
+                          <p className="text-xs text-green-600">{social.engagement}</p>
+                        </div>
+                      </div>
+                      <Button 
+                        size="sm" 
+                        className="w-full text-white" 
+                        style={{ backgroundColor: social.color }}
+                      >
+                        Follow & Engage
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+                
+                {/* Social Growth Challenge */}
+                <div className="bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 p-4 rounded-lg mb-4">
+                  <h4 className="font-semibold mb-2 flex items-center gap-2">
+                    <Trophy className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                    Community Growth Challenge
+                  </h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                    Help us reach 10K followers across all platforms! Share our content, tag friends, and earn community points.
+                  </p>
+                  <div className="flex items-center gap-4 text-sm">
+                    <div className="flex items-center gap-1">
+                      <Target className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                      <span>Goal: 10,000 total followers</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <TrendingUp className="w-4 h-4 text-green-600" />
+                      <span>Progress: 8,791 (87.9%)</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Quick Social Actions */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {[
+                    { action: 'Share AVEENIX Post', points: '+10 pts', icon: Share2 },
+                    { action: 'Tag @AVEENIX', points: '+15 pts', icon: Users },
+                    { action: 'Create UGC', points: '+25 pts', icon: Plus },
+                    { action: 'Refer Friend', points: '+50 pts', icon: Heart }
+                  ].map((item) => {
+                    const IconComponent = item.icon;
+                    return (
+                      <Button key={item.action} variant="outline" className="h-auto p-3 flex-col items-center gap-2">
+                        <IconComponent className="w-4 h-4" />
+                        <div className="text-center">
+                          <div className="text-xs font-medium">{item.action}</div>
+                          <div className="text-xs" style={{ color: 'var(--primary-color)' }}>
+                            {item.points}
+                          </div>
+                        </div>
+                      </Button>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Quick Actions */}
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border dark:border-gray-700 p-4 mb-5">
               <div className="flex items-center justify-between">
