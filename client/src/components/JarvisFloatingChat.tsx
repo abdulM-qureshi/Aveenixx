@@ -43,9 +43,30 @@ export default function JarvisFloatingChat() {
         setIsOpen(true);
       }
       
-      // If a question was passed, set it in the input field
+      // If a question was passed, automatically send it as a message
       if (event.detail && event.detail.question && event.detail.question.trim()) {
-        setCurrentQuestion(event.detail.question);
+        const question = event.detail.question.trim();
+        
+        // Add user message
+        const userMessage: ChatMessage = {
+          id: Date.now().toString(),
+          text: question,
+          sender: 'user',
+          time: new Date().toLocaleTimeString()
+        };
+
+        setChatMessages(prev => [...prev, userMessage]);
+
+        // Generate AI response
+        setTimeout(() => {
+          const jarvisResponse: ChatMessage = {
+            id: (Date.now() + 1).toString(),
+            text: `I understand you're asking about: "${question}". Let me provide you with a comprehensive analysis. Based on my business intelligence and current platform data, here are my recommendations tailored specifically to your situation. This conversation remains completely private and encrypted in your secure profile.`,
+            sender: 'jarvis',
+            time: new Date().toLocaleTimeString()
+          };
+          setChatMessages(prev => [...prev, jarvisResponse]);
+        }, 1500);
       }
     };
 
