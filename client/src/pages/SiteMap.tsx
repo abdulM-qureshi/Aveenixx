@@ -13,6 +13,13 @@ interface SiteMapSection {
 }
 
 export default function SiteMap() {
+  const siteMapSubNav = (
+    <button className="flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap text-white">
+      <MapPin className="w-4 h-4" />
+      <span>Site Map</span>
+    </button>
+  );
+
   const siteMapSections: SiteMapSection[] = [
     {
       title: 'Main Pages',
@@ -99,7 +106,13 @@ export default function SiteMap() {
   ];
 
   return (
-    <MainEcommerceLayout>
+    <MainEcommerceLayout
+      subtitle="Site Map"
+      showSearch={false}
+      showEcommerceActions={false}
+      showProductCategories={false}
+      customSubNavContent={siteMapSubNav}
+    >
       <div className="container mx-auto px-4 py-8">
         {/* Hero Section */}
         <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-8">

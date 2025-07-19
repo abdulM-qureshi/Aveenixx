@@ -110,8 +110,21 @@ export default function MyOrders() {
     return matchesSearch && matchesStatus;
   });
 
+  const myOrdersSubNav = (
+    <button className="flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap text-white">
+      <Package className="w-4 h-4" />
+      <span>My Orders</span>
+    </button>
+  );
+
   return (
-    <MainEcommerceLayout>
+    <MainEcommerceLayout 
+      subtitle="My Orders"
+      showSearch={false}
+      showEcommerceActions={false}
+      showProductCategories={false}
+      customSubNavContent={myOrdersSubNav}
+    >
       <div className="container mx-auto px-4 py-8">
         {/* Hero Section */}
         <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-8">

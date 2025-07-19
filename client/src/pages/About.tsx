@@ -101,9 +101,9 @@ export default function About() {
             background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
           }}></div>
           
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div className="text-center">
-              <div className="flex items-center justify-center mb-4">
+              <div className="flex items-center justify-center mb-3">
                 <div className="p-3 rounded-full backdrop-blur-sm border" style={{
                   backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, white)',
                   borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
@@ -112,32 +112,29 @@ export default function About() {
                 </div>
               </div>
               
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-3">
                 About Aveenix
               </h1>
-              <p className="text-base md:text-lg text-gray-700 max-w-2xl mx-auto mb-2">
+              <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
                 Shop Smarter. Earn More. Give Back.
-              </p>
-              <p className="text-sm text-gray-600 max-w-3xl mx-auto">
-                We're building more than just another online store — we're creating a smarter way to shop.
               </p>
             </div>
           </div>
           
           {/* Decorative Elements */}
-          <div className="absolute top-0 left-0 w-24 h-24 bg-white/20 rounded-full -translate-x-12 -translate-y-12 animate-pulse"></div>
-          <div className="absolute bottom-0 right-0 w-32 h-32 bg-white/20 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000"></div>
-          <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/25 rounded-full animate-bounce delay-500"></div>
-          <div className="absolute top-1/3 right-1/3 w-8 h-8 bg-white/25 rounded-full animate-ping delay-700"></div>
+          <div className="absolute top-0 left-0 w-24 h-24 rounded-full -translate-x-12 -translate-y-12 animate-pulse" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+          <div className="absolute bottom-0 right-0 w-32 h-32 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+          <div className="absolute top-1/2 left-1/4 w-16 h-16 rounded-full animate-bounce delay-500" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
+          <div className="absolute top-1/3 right-1/3 w-8 h-8 rounded-full animate-ping delay-700" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
         </div>
 
         {/* Main Content */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16">
-          <div className="space-y-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-16">
+          <div className="space-y-5">
             
             {/* Company Overview */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-              <div className="space-y-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
+              <div className="space-y-5">
                 <div className="flex items-center mb-4">
                   <Building className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Our Story</h2>

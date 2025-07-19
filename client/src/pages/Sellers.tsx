@@ -173,8 +173,21 @@ export default function Sellers() {
   const featuredSellers = filteredSellers.filter(seller => seller.featured);
   const regularSellers = filteredSellers.filter(seller => !seller.featured);
 
+  const sellersSubNav = (
+    <button className="flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap text-white">
+      <Store className="w-4 h-4" />
+      <span>Our Sellers</span>
+    </button>
+  );
+
   return (
-    <MainEcommerceLayout>
+    <MainEcommerceLayout
+      subtitle="Sellers"
+      showSearch={false}
+      showEcommerceActions={false}
+      showProductCategories={false}
+      customSubNavContent={sellersSubNav}
+    >
       <div className="container mx-auto px-4 py-8">
         {/* Hero Section */}
         <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-8">
