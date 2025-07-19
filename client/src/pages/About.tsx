@@ -13,7 +13,8 @@ import {
   Phone,
   CheckCircle,
   ArrowRight,
-  Info
+  Info,
+  Building2
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
@@ -80,7 +81,7 @@ export default function About() {
 
   const aboutUsSubNav = (
     <button className="flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap text-white">
-      <Info className="w-4 h-4" />
+      <Building2 className="w-4 h-4" />
       <span>About Us</span>
     </button>
   );
