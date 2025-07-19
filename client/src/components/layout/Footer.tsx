@@ -217,7 +217,7 @@ export default function Footer() {
                       Success!
                     </>
                   ) : (
-                    'Get My $20 Coupon'
+                    'Get it Now'
                   )}
                 </button>
               </div>
