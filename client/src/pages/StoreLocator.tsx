@@ -187,9 +187,8 @@ export default function StoreLocator() {
 
   return (
     <MainEcommerceLayout subtitle="Store Locator">
-      <div className="container mx-auto px-4 py-6">
-        {/* Hero Section */}
-        <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-6">
+      {/* Hero Section */}
+      <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden">
           <div className="absolute inset-0" style={{
             background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
           }}></div>
@@ -219,6 +218,7 @@ export default function StoreLocator() {
           <div className="absolute top-1/3 right-1/3 w-8 h-8 rounded-full animate-ping delay-700" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
         </div>
 
+      <div className="container mx-auto px-4 py-6">
         {/* Store Overview Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
