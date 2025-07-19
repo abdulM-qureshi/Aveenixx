@@ -10,7 +10,8 @@ import {
   Clock,
   Mail,
   Phone,
-  Globe
+  Globe,
+  Bell
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
