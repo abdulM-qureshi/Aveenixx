@@ -16,9 +16,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
-import MainNavbar from '@/components/layout/MainNavbar';
-import SubNavbar from '@/components/layout/SubNavbar';
-import Footer from '@/components/layout/Footer';
+import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
 export default function About() {
   const values = [
@@ -80,23 +78,7 @@ export default function About() {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900">
-      <MainNavbar />
-      <SubNavbar>
-        <div className="flex items-center space-x-4">
-          <Button 
-            variant="outline" 
-            size="sm" 
-            className="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700"
-            style={{ 
-              borderColor: 'var(--primary-color)',
-              color: 'var(--primary-color)'
-            }}
-          >
-            About Us
-          </Button>
-        </div>
-      </SubNavbar>
+    <MainEcommerceLayout subtitle="About">
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Hero Section */}
         <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden">
@@ -566,7 +548,6 @@ export default function About() {
           </div>
         </div>
       </div>
-      <Footer />
-    </div>
+    </MainEcommerceLayout>
   );
 }
