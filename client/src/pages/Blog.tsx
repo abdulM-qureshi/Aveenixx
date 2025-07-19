@@ -571,19 +571,7 @@ export default function Blog() {
               </div>
             </div>
 
-            {/* Newsletter Signup */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Stay Updated</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
-                Get the latest insights and updates delivered to your inbox.
-              </p>
-              <div className="space-y-3">
-                <Input placeholder="Enter your email" className="text-sm" />
-                <Button className="w-full text-sm" style={{ backgroundColor: 'var(--primary-color)' }}>
-                  Subscribe
-                </Button>
-              </div>
-            </div>
+
           </div>
 
           {/* Main Content */}
