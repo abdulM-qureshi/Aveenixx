@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MapPin, Phone, Clock, Navigation, Search, Filter, Star, Car, Truck, Store as StoreIcon } from 'lucide-react';
+import { MapPin, Phone, Clock, Navigation, Search, Filter, Star, Car, Truck, Store as StoreIcon, Mail } from 'lucide-react';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
