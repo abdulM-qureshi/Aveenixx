@@ -126,7 +126,7 @@ export default function Blog() {
           background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
         }}></div>
         
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="text-center">
             <div className="flex items-center justify-center mb-3">
               <div className="p-3 rounded-full backdrop-blur-sm border" style={{
@@ -435,7 +435,7 @@ export default function Blog() {
       {renderBanner()}
 
       {/* Action Buttons Section - Mobile Only */}
-      <div className="lg:hidden bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 py-8">
+      <div className="lg:hidden bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 py-6">
         <div className="container mx-auto px-4">
           <div className="flex justify-center items-center gap-2 max-w-lg mx-auto">
             <button
@@ -494,20 +494,18 @@ export default function Blog() {
 
 
 
-      <div className="container mx-auto px-4 py-6">
-        <div className="flex flex-col lg:flex-row gap-8">
+      <div className="container mx-auto px-4 py-5">
+        <div className="flex flex-col lg:flex-row gap-6">
           {/* Left Sidebar */}
-          <div className="lg:w-1/4 space-y-6">
+          <div className="lg:w-1/4 space-y-5">
             {/* Categories */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border dark:border-gray-700 p-5">
               <button
                 onClick={() => {
                   setCategoriesExpanded(!categoriesExpanded);
                   setSelectedCategory('all');
                 }}
-                className={`flex items-center justify-between w-full mb-4 py-1.5 px-2 rounded-lg text-lg font-bold transition-all duration-200 ${
-                  selectedCategory === 'all' ? 'text-white' : 'text-white'
-                }`}
+                className="flex items-center justify-between w-full mb-4 py-1.5 px-2 rounded-lg text-lg font-bold transition-all duration-200 text-white"
                 style={{ backgroundColor: 'var(--primary-color)' }}
               >
                 <div className="flex items-center space-x-2">
@@ -518,7 +516,7 @@ export default function Blog() {
               </button>
               
               {categoriesExpanded && (
-                <div className="space-y-2">
+                <div className="space-y-1">
                   {categories.map(category => {
                     const IconComponent = category.icon;
                     const isSelected = selectedCategory === category.name;
@@ -548,19 +546,19 @@ export default function Blog() {
             </div>
 
             {/* Recent Posts */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border dark:border-gray-700 p-5">
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Recent Posts</h3>
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {blogPosts.slice(0, 5).map((post) => (
                   <div key={post.id} className="flex space-x-3">
                     <div className="w-16 h-12 bg-gray-200 dark:bg-gray-700 rounded-md flex items-center justify-center">
-                      <BookOpen className="w-4 h-4 text-gray-500" />
+                      <BookOpen className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                     </div>
                     <div className="flex-1">
                       <h4 className="text-sm font-medium text-gray-900 dark:text-white line-clamp-2 mb-1">
                         {post.title}
                       </h4>
-                      <p className="text-xs text-gray-500">{post.readTime} min read</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{post.readTime} min read</p>
                     </div>
                   </div>
                 ))}
@@ -568,11 +566,11 @@ export default function Blog() {
             </div>
 
             {/* Popular Tags */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border dark:border-gray-700 p-5">
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Popular Tags</h3>
               <div className="flex flex-wrap gap-2">
                 {['SaaS', 'E-Commerce', 'AI', 'Business', 'Platform', 'Integration', 'Analytics', 'Security'].map((tag) => (
-                  <Badge key={tag} variant="secondary" className="text-xs cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600">
+                  <Badge key={tag} variant="secondary" className="text-xs cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
                     {tag}
                   </Badge>
                 ))}
@@ -585,17 +583,15 @@ export default function Blog() {
           {/* Main Content */}
           <div className="lg:w-3/4">
             {/* Quick Actions */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4 mb-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border dark:border-gray-700 p-4 mb-5">
               <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-4">
-                  <span className="text-sm text-gray-600 dark:text-gray-300">
-                    Showing {filteredBlogPosts.length} posts
-                  </span>
-                </div>
+                <span className="text-sm text-gray-600 dark:text-gray-300">
+                  Showing {filteredBlogPosts.length} posts
+                </span>
                 <Button 
                   variant="outline" 
                   onClick={() => setShowCreatePost(!showCreatePost)}
-                  className="flex items-center space-x-2"
+                  className="flex items-center space-x-2 hover:border-primary transition-colors"
                 >
                   <Plus className="w-4 h-4" />
                   <span>New Post</span>
@@ -605,8 +601,8 @@ export default function Blog() {
 
             {/* Create Post Modal */}
             {showCreatePost && (
-              <Card className="mb-8">
-                <CardHeader>
+              <Card className="mb-6 border dark:border-gray-700">
+                <CardHeader className="pb-4">
                   <CardTitle className="flex items-center space-x-2">
                     <Plus className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                     <span>Create Community Post</span>
@@ -618,18 +614,20 @@ export default function Blog() {
                       placeholder="Post title..."
                       value={newPost.title}
                       onChange={(e) => setNewPost({...newPost, title: e.target.value})}
+                      className="border-gray-300 dark:border-gray-600"
                     />
                     <Textarea
                       placeholder="Share your question, insight, or experience..."
                       value={newPost.content}
                       onChange={(e) => setNewPost({...newPost, content: e.target.value})}
                       rows={4}
+                      className="border-gray-300 dark:border-gray-600"
                     />
                     <div className="flex justify-end space-x-2">
                       <Button variant="outline" onClick={() => setShowCreatePost(false)}>
                         Cancel
                       </Button>
-                      <Button onClick={handleCreatePost} style={{ backgroundColor: 'var(--primary-color)' }}>
+                      <Button onClick={handleCreatePost} className="text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
                         Post to Community
                       </Button>
                     </div>
@@ -637,122 +635,118 @@ export default function Blog() {
                 </CardContent>
               </Card>
             )}
-
             {activeTab === 'blog' && (
-          <div className="space-y-8">
-            {/* Featured Posts */}
-            {featuredPosts.length > 0 && (
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center space-x-2">
-                  <Star className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
-                  <span>Featured Posts</span>
-                </h2>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-                  {featuredPosts.map((post) => (
-                    <Card key={post.id} className="overflow-hidden hover:shadow-lg transition-shadow">
-                      <div className="aspect-video bg-gray-200 dark:bg-gray-700 relative">
-                        <div className="absolute inset-0 bg-gradient-to-br from-gray-300 to-gray-400 dark:from-gray-600 dark:to-gray-700 flex items-center justify-center">
-                          <BookOpen className="w-16 h-16 text-gray-500" />
-                        </div>
-                        <Badge className="absolute top-4 left-4" style={{ backgroundColor: 'var(--primary-color)' }}>
-                          Featured
-                        </Badge>
-                      </div>
-                      <CardContent className="p-6">
-                        <div className="flex items-center space-x-2 mb-3">
-                          <Badge variant="secondary">{post.category}</Badge>
-                          <span className="text-sm text-gray-500">{post.readTime} min read</span>
-                        </div>
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
-                          {post.title}
-                        </h3>
-                        <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">
-                          {post.excerpt}
-                        </p>
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center space-x-3">
-                            <div className="w-8 h-8 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center">
-                              <User className="w-4 h-4 text-gray-600 dark:text-gray-300" />
+              <div className="space-y-6">
+                {/* Featured Posts */}
+                {featuredPosts.length > 0 && (
+                  <div>
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-5 flex items-center space-x-2">
+                      <Star className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                      <span>Featured Posts</span>
+                    </h2>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                      {featuredPosts.map((post) => (
+                        <Card key={post.id} className="overflow-hidden hover:shadow-lg transition-shadow border dark:border-gray-700">
+                          <div className="aspect-video bg-gray-200 dark:bg-gray-700 relative">
+                            <div className="absolute inset-0 bg-gradient-to-br from-gray-300 to-gray-400 dark:from-gray-600 dark:to-gray-700 flex items-center justify-center">
+                              <BookOpen className="w-16 h-16 text-gray-500 dark:text-gray-400" />
                             </div>
-                            <div>
-                              <p className="text-sm font-medium text-gray-900 dark:text-white">{post.author.name}</p>
-                              <p className="text-xs text-gray-500">{post.author.role}</p>
+                            <Badge className="absolute top-4 left-4 text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
+                              Featured
+                            </Badge>
+                          </div>
+                          <CardContent className="p-5">
+                            <div className="flex items-center space-x-2 mb-3">
+                              <Badge variant="secondary" className="text-xs">{post.category}</Badge>
+                              <span className="text-sm text-gray-500 dark:text-gray-400">{post.readTime} min read</span>
+                            </div>
+                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
+                              {post.title}
+                            </h3>
+                            <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">
+                              {post.excerpt}
+                            </p>
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center">
+                                  <User className="w-4 h-4 text-gray-600 dark:text-gray-300" />
+                                </div>
+                                <div>
+                                  <p className="text-sm font-medium text-gray-900 dark:text-white">{post.author.name}</p>
+                                  <p className="text-xs text-gray-500 dark:text-gray-400">{post.author.role}</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3 text-sm text-gray-500 dark:text-gray-400">
+                                <span className="flex items-center space-x-1">
+                                  <Eye className="w-4 h-4" />
+                                  <span>{post.views}</span>
+                                </span>
+                                <span className="flex items-center space-x-1">
+                                  <Heart className="w-4 h-4" />
+                                  <span>{post.likes}</span>
+                                </span>
+                                <span className="flex items-center space-x-1">
+                                  <MessageSquare className="w-4 h-4" />
+                                  <span>{post.comments}</span>
+                                </span>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {/* All Blog Posts */}
+                <div>
+                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-5 flex items-center space-x-2">
+                    <TrendingUp className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                    <span>Latest Posts</span>
+                  </h2>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {filteredBlogPosts.map((post) => (
+                      <Card key={post.id} className="overflow-hidden hover:shadow-lg transition-shadow border dark:border-gray-700">
+                        <div className="aspect-video bg-gray-200 dark:bg-gray-700 relative">
+                          <div className="absolute inset-0 bg-gradient-to-br from-gray-300 to-gray-400 dark:from-gray-600 dark:to-gray-700 flex items-center justify-center">
+                            <BookOpen className="w-12 h-12 text-gray-500 dark:text-gray-400" />
+                          </div>
+                        </div>
+                        <CardContent className="p-4">
+                          <div className="flex items-center space-x-2 mb-3">
+                            <Badge variant="secondary" className="text-xs">{post.category}</Badge>
+                            <span className="text-xs text-gray-500 dark:text-gray-400">{post.readTime} min read</span>
+                          </div>
+                          <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
+                            {post.title}
+                          </h3>
+                          <p className="text-gray-600 dark:text-gray-300 mb-3 text-sm line-clamp-3">
+                            {post.excerpt}
+                          </p>
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-2">
+                              <div className="w-6 h-6 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center">
+                                <User className="w-3 h-3 text-gray-600 dark:text-gray-300" />
+                              </div>
+                              <p className="text-xs font-medium text-gray-900 dark:text-white">{post.author.name}</p>
+                            </div>
+                            <div className="flex items-center space-x-3 text-xs text-gray-500 dark:text-gray-400">
+                              <span className="flex items-center space-x-1">
+                                <Heart className="w-3 h-3" />
+                                <span>{post.likes}</span>
+                              </span>
+                              <span className="flex items-center space-x-1">
+                                <MessageSquare className="w-3 h-3" />
+                                <span>{post.comments}</span>
+                              </span>
                             </div>
                           </div>
-                          <div className="flex items-center space-x-4 text-sm text-gray-500">
-                            <span className="flex items-center space-x-1">
-                              <Eye className="w-4 h-4" />
-                              <span>{post.views}</span>
-                            </span>
-                            <span className="flex items-center space-x-1">
-                              <Heart className="w-4 h-4" />
-                              <span>{post.likes}</span>
-                            </span>
-                            <span className="flex items-center space-x-1">
-                              <MessageSquare className="w-4 h-4" />
-                              <span>{post.comments}</span>
-                            </span>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
-
-            {/* All Blog Posts */}
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center space-x-2">
-                <TrendingUp className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
-                <span>Latest Posts</span>
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredBlogPosts.map((post) => (
-                  <Card key={post.id} className="overflow-hidden hover:shadow-lg transition-shadow">
-                    <div className="aspect-video bg-gray-200 dark:bg-gray-700 relative">
-                      <div className="absolute inset-0 bg-gradient-to-br from-gray-300 to-gray-400 dark:from-gray-600 dark:to-gray-700 flex items-center justify-center">
-                        <BookOpen className="w-12 h-12 text-gray-500" />
-                      </div>
-                    </div>
-                    <CardContent className="p-5">
-                      <div className="flex items-center space-x-2 mb-3">
-                        <Badge variant="secondary" className="text-xs">{post.category}</Badge>
-                        <span className="text-xs text-gray-500">{post.readTime} min read</span>
-                      </div>
-                      <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
-                        {post.title}
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm line-clamp-3">
-                        {post.excerpt}
-                      </p>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-2">
-                          <div className="w-6 h-6 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center">
-                            <User className="w-3 h-3 text-gray-600 dark:text-gray-300" />
-                          </div>
-                          <div>
-                            <p className="text-xs font-medium text-gray-900 dark:text-white">{post.author.name}</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center space-x-3 text-xs text-gray-500">
-                          <span className="flex items-center space-x-1">
-                            <Heart className="w-3 h-3" />
-                            <span>{post.likes}</span>
-                          </span>
-                          <span className="flex items-center space-x-1">
-                            <MessageSquare className="w-3 h-3" />
-                            <span>{post.comments}</span>
-                          </span>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
 
         {(activeTab === 'community' || activeTab === 'discussions') && (
           <div className="space-y-6">
@@ -770,14 +764,14 @@ export default function Blog() {
 
             <div className="space-y-4">
               {filteredCommunityPosts.map((post) => (
-                <Card key={post.id} className="hover:shadow-md transition-shadow">
-                  <CardContent className="p-6">
+                <Card key={post.id} className="hover:shadow-md transition-shadow border dark:border-gray-700">
+                  <CardContent className="p-5">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <div className="flex items-center space-x-3 mb-3">
-                          <Badge variant="outline">{post.category}</Badge>
+                          <Badge variant="outline" className="border-gray-300 dark:border-gray-600">{post.category}</Badge>
                           {post.solved && (
-                            <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                            <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 border-0">
                               <Award className="w-3 h-3 mr-1" />
                               Solved
                             </Badge>
@@ -799,7 +793,7 @@ export default function Blog() {
                           {post.content}
                         </p>
                         
-                        <div className="flex items-center space-x-6 text-sm text-gray-500">
+                        <div className="flex items-center space-x-6 text-sm text-gray-500 dark:text-gray-400">
                           <div className="flex items-center space-x-2">
                             <div className="w-6 h-6 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center">
                               <User className="w-3 h-3 text-gray-600 dark:text-gray-300" />
