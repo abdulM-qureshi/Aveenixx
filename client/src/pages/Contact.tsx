@@ -371,7 +371,7 @@ export default function Contact() {
 
   return (
     <MainEcommerceLayout 
-      showSearch={false} 
+      showSearch={true} 
       showEcommerceActions={false} 
       showProductCategories={false}
       subtitle="Contact"
