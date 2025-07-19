@@ -618,22 +618,27 @@ export default function UniversalSearch({
                 </div>
               )}
 
-              {/* No Query - Show Suggestions */}
+              {/* AI Suggestions - When no query */}
               {!query.trim() && !isLoading && (
                 <div className="p-4">
                   <div className="flex items-center space-x-2 mb-3">
-                    <Clock className="w-4 h-4 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                      {recentSearches.length > 0 ? 'Recent Searches' : 'Popular Searches'}
-                    </span>
+                    <Brain className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">AI Suggestions</span>
                   </div>
-                  <div className="space-y-1">
-                    {suggestions.map((suggestion, index) => (
+                  <div className="space-y-2">
+                    {[
+                      "Best deals on wireless headphones",
+                      "Top rated running shoes for beginners", 
+                      "Affordable gaming laptops under $1000",
+                      "Smart home devices for energy saving",
+                      "Premium skincare products for dry skin"
+                    ].map((suggestion, index) => (
                       <button
                         key={index}
                         onClick={() => handleSuggestionClick(suggestion)}
-                        className="w-full text-left px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-sm text-gray-700 dark:text-gray-300"
+                        className="w-full text-left px-3 py-2 rounded-md hover:bg-purple-50 dark:hover:bg-purple-900/20 text-sm text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 transition-all duration-200"
                       >
+                        <Sparkles className="w-3 h-3 inline mr-2" />
                         {suggestion}
                       </button>
                     ))}
