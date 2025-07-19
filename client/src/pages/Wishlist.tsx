@@ -105,16 +105,14 @@ export default function Wishlist() {
   const [showAnalytics, setShowAnalytics] = useState(false);
   const [sortBy, setSortBy] = useState<'date' | 'price' | 'priority'>('date');
 
-  const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
 
   const activeWishlist = wishlists.find(w => w.id === activeWishlistId) || wishlists[0];
   const wishlistItems = activeWishlist.items;
 
   const filteredItems = wishlistItems.filter(item => {
-    const matchesSearch = item.name.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
-    return matchesSearch && matchesCategory;
+    return matchesCategory;
   }).sort((a, b) => {
     switch (sortBy) {
       case 'price':
@@ -298,21 +296,10 @@ export default function Wishlist() {
           </Card>
         )}
 
-        {/* Enhanced Search and Filter Bar */}
+        {/* Enhanced Filter Bar */}
         <Card className="mb-3">
           <CardContent className="p-3">
             <div className="flex flex-col gap-2">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <Input
-                  type="text"
-                  placeholder="Search wishlist items..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 h-9"
-                />
-              </div>
-              
               <div className="flex flex-wrap items-center gap-2">
                 <Filter className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                 <select
@@ -357,11 +344,11 @@ export default function Wishlist() {
           <div className="text-center py-8">
             <Heart className="w-12 h-12 mx-auto mb-3" style={{ color: 'var(--primary-color)' }} />
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-              {searchTerm || selectedCategory !== 'all' ? 'No items found' : 'Your wishlist is empty'}
+              {selectedCategory !== 'all' ? 'No items found' : 'Your wishlist is empty'}
             </h3>
             <p className="text-gray-600 dark:text-gray-400 mb-4 text-sm">
-              {searchTerm || selectedCategory !== 'all' 
-                ? 'Try adjusting your search or filter criteria'
+              {selectedCategory !== 'all' 
+                ? 'Try adjusting your filter criteria'
                 : 'Add items to your wishlist to see them here'
               }
             </p>
