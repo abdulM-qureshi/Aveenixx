@@ -426,10 +426,10 @@ export default function Blog() {
       {/* Action Buttons Section */}
       <div className="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 py-8">
         <div className="container mx-auto px-4">
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex justify-center items-center gap-3 max-w-2xl mx-auto">
             <button
               onClick={() => setActiveTab('blog')}
-              className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 ${
+              className={`flex items-center justify-center space-x-2 px-4 py-3 rounded-lg font-semibold text-sm transition-all duration-200 flex-1 max-w-[140px] ${
                 activeTab === 'blog'
                   ? 'text-white shadow-lg'
                   : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:shadow-md border border-gray-200 dark:border-gray-600'
@@ -446,7 +446,7 @@ export default function Blog() {
             
             <button
               onClick={() => setActiveTab('community')}
-              className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 ${
+              className={`flex items-center justify-center space-x-2 px-4 py-3 rounded-lg font-semibold text-sm transition-all duration-200 flex-1 max-w-[140px] ${
                 activeTab === 'community'
                   ? 'text-white shadow-lg'
                   : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:shadow-md border border-gray-200 dark:border-gray-600'
@@ -463,7 +463,7 @@ export default function Blog() {
             
             <button
               onClick={() => setActiveTab('discussions')}
-              className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 ${
+              className={`flex items-center justify-center space-x-2 px-4 py-3 rounded-lg font-semibold text-sm transition-all duration-200 flex-1 max-w-[140px] ${
                 activeTab === 'discussions'
                   ? 'text-white shadow-lg'
                   : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:shadow-md border border-gray-200 dark:border-gray-600'
