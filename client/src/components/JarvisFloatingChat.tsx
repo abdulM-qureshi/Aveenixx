@@ -37,8 +37,13 @@ export default function JarvisFloatingChat() {
 
   // Listen for global events to open chat
   useEffect(() => {
+    console.log('JarvisFloatingChat: Setting up event listener for openJarvisChat');
+    
     const handleOpenJarvis = (event: CustomEvent) => {
       console.log('Jarvis received openJarvisChat event:', event.detail);
+      console.log('Current isOpen state:', isOpen);
+      console.log('Current isInitialized state:', isInitialized);
+      
       // If a question was passed, handle it immediately
       if (event.detail && event.detail.question && event.detail.question.trim()) {
         const question = event.detail.question.trim();
