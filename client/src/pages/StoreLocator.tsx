@@ -31,7 +31,6 @@ interface Store {
 }
 
 export default function StoreLocator() {
-  const [searchLocation, setSearchLocation] = useState('');
   const [storeTypeFilter, setStoreTypeFilter] = useState('all');
   const [serviceFilter, setServiceFilter] = useState('all');
 
@@ -172,17 +171,12 @@ export default function StoreLocator() {
   };
 
   const filteredStores = stores.filter(store => {
-    const matchesLocation = searchLocation === '' || 
-      store.city.toLowerCase().includes(searchLocation.toLowerCase()) ||
-      store.region.toLowerCase().includes(searchLocation.toLowerCase()) ||
-      store.address.toLowerCase().includes(searchLocation.toLowerCase());
-    
     const matchesType = storeTypeFilter === 'all' || store.type === storeTypeFilter;
     
     const matchesService = serviceFilter === 'all' || 
       store.services.some(service => service.toLowerCase().includes(serviceFilter.toLowerCase()));
     
-    return matchesLocation && matchesType && matchesService;
+    return matchesType && matchesService;
   });
 
   return (
@@ -272,20 +266,9 @@ export default function StoreLocator() {
           </div>
         </div>
 
-        {/* Search and Filters */}
+        {/* Filters */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
           <div className="flex flex-col lg:flex-row gap-4">
-            <div className="flex-1">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                <Input
-                  placeholder="Search by city, region, or address..."
-                  value={searchLocation}
-                  onChange={(e) => setSearchLocation(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
-            </div>
             <div className="flex flex-col sm:flex-row gap-4">
               <Select value={storeTypeFilter} onValueChange={setStoreTypeFilter}>
                 <SelectTrigger className="w-full sm:w-48">
