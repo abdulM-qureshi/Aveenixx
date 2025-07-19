@@ -121,6 +121,25 @@ export default function UniversalSearch({
     return () => clearTimeout(searchTimeout);
   }, [query, activeFilters, advancedFilters]);
 
+  // Helper function to detect if query is a question
+  const isQuestionLike = (text: string): boolean => {
+    const questionWords = ['how', 'what', 'when', 'where', 'why', 'who', 'which', 'can', 'should', 'would', 'could', 'is', 'are', 'do', 'does', 'will'];
+    const questionPunctuation = ['?'];
+    const lowerText = text.toLowerCase().trim();
+    
+    // Check for question words at the start
+    const startsWithQuestion = questionWords.some(word => lowerText.startsWith(word + ' '));
+    
+    // Check for question punctuation
+    const hasQuestionMark = questionPunctuation.some(punct => text.includes(punct));
+    
+    // Check for help-seeking phrases
+    const helpPhrases = ['help me', 'i need', 'problem with', 'issue with', 'trouble with', 'how to'];
+    const hasHelpPhrase = helpPhrases.some(phrase => lowerText.includes(phrase));
+    
+    return startsWithQuestion || hasQuestionMark || hasHelpPhrase;
+  };
+
   const getCurrentTimeOfDay = (): 'morning' | 'afternoon' | 'evening' | 'night' => {
     const hour = new Date().getHours();
     if (hour < 12) return 'morning';
@@ -587,6 +606,42 @@ export default function UniversalSearch({
                         {suggestion}
                       </button>
                     ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Ask Jarvis AI Option - Appears for question-like queries */}
+              {query.trim() && isQuestionLike(query) && (
+                <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+                  <div className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 p-4 rounded-lg border border-purple-200 dark:border-purple-700">
+                    <div className="flex items-start gap-3 mb-3">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 flex items-center justify-center">
+                        <span className="text-white font-bold text-sm">AI</span>
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-semibold text-sm mb-1">Ask Jarvis AI - Private</h4>
+                        <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
+                          Your question looks like something Jarvis AI can help with privately. Get instant, confidential assistance.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400 mb-3">
+                      <div>✓ Completely private conversation</div>
+                      <div>✓ Instant AI-powered responses</div>
+                      <div>✓ Business intelligence & analysis</div>
+                    </div>
+                    <Button 
+                      size="sm" 
+                      className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:opacity-90"
+                      onClick={() => {
+                        setIsOpen(false);
+                        window.dispatchEvent(new CustomEvent('openJarvisChat', { 
+                          detail: { question: query } 
+                        }));
+                      }}
+                    >
+                      Ask Jarvis: "{query.length > 30 ? query.substring(0, 30) + '...' : query}"
+                    </Button>
                   </div>
                 </div>
               )}
