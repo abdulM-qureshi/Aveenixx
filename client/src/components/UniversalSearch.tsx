@@ -145,9 +145,9 @@ export default function UniversalSearch({
       <div className="relative w-full">
         {/* Single Unified Pill-Shaped Container */}
         <div 
-          className="relative flex items-center shadow-lg transition-all duration-300 hover:shadow-xl w-full h-12"
+          className="relative flex items-center shadow-lg transition-all duration-300 hover:shadow-xl w-full h-10"
           style={{
-            borderRadius: '24px', // Perfect pill shape
+            borderRadius: '20px', // Reduced pill shape to match circle
             border: `2px solid var(--primary-color)`,
             backgroundColor: '#ffffff',
             boxShadow: isOpen 
@@ -186,7 +186,7 @@ export default function UniversalSearch({
               value={query}
               onChange={handleInputChange}
               onFocus={handleInputFocus}
-              className="flex-1 h-8 text-base font-medium bg-transparent border-0 focus:ring-0 focus:border-0 placeholder:text-gray-500 dark:placeholder:text-gray-400 text-gray-700 dark:text-gray-200 px-0"
+              className="flex-1 h-6 text-sm font-medium bg-transparent border-0 focus:ring-0 focus:border-0 placeholder:text-gray-500 dark:placeholder:text-gray-400 text-gray-700 dark:text-gray-200 px-0"
               style={{ 
                 boxShadow: 'none',
                 outline: 'none'
@@ -219,7 +219,7 @@ export default function UniversalSearch({
           
           {/* Yellow Search Circle - Perfect Circle */}
           <div 
-            className="absolute right-1 flex items-center justify-center w-10 h-10 transition-all duration-200 hover:scale-105"
+            className="absolute right-0.5 flex items-center justify-center w-9 h-9 transition-all duration-200 hover:scale-105"
             style={{ 
               backgroundColor: 'var(--primary-color)',
               borderRadius: '50%'
