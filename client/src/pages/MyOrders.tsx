@@ -112,9 +112,9 @@ export default function MyOrders() {
 
   return (
     <MainEcommerceLayout subtitle="My Orders">
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-6">
         {/* Hero Section */}
-        <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-8">
+        <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-6">
           <div className="absolute inset-0" style={{
             background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
           }}></div>
@@ -145,7 +145,7 @@ export default function MyOrders() {
         </div>
 
         {/* Orders Summary */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
             <div className="flex items-center">
               <div className="flex-shrink-0">
@@ -158,10 +158,10 @@ export default function MyOrders() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <CheckCircle className="w-8 h-8 text-green-500" />
+                <CheckCircle className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
               <div className="ml-4">
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">1</div>
@@ -170,10 +170,10 @@ export default function MyOrders() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <Truck className="w-8 h-8 text-blue-500" />
+                <Truck className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
               <div className="ml-4">
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">1</div>
@@ -182,10 +182,10 @@ export default function MyOrders() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <Clock className="w-8 h-8 text-yellow-500" />
+                <Clock className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
               <div className="ml-4">
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">1</div>
@@ -196,7 +196,7 @@ export default function MyOrders() {
         </div>
 
         {/* Search and Filter */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-8">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-1">
               <Input
@@ -223,11 +223,11 @@ export default function MyOrders() {
         </div>
 
         {/* Orders List */}
-        <div className="space-y-6">
+        <div className="space-y-5">
           {filteredOrders.map((order) => (
             <div key={order.id} className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
               {/* Order Header */}
-              <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+              <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-700">
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between">
                   <div className="flex items-center space-x-4">
                     <div>
@@ -257,7 +257,7 @@ export default function MyOrders() {
               </div>
 
               {/* Order Items */}
-              <div className="px-6 py-4">
+              <div className="px-5 py-4">
                 <div className="space-y-4">
                   {order.items.map((item) => (
                     <div key={item.id} className="flex items-center space-x-4">
@@ -278,7 +278,7 @@ export default function MyOrders() {
               </div>
 
               {/* Order Actions */}
-              <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 rounded-b-lg">
+              <div className="px-5 py-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 rounded-b-lg">
                 <div className="flex flex-wrap gap-2">
                   {order.trackingNumber && (
                     <Button variant="outline" size="sm" className="flex items-center space-x-1">

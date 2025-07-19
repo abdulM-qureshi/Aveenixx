@@ -175,9 +175,9 @@ export default function Sellers() {
 
   return (
     <MainEcommerceLayout subtitle="Sellers">
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-6">
         {/* Hero Section */}
-        <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-8">
+        <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-6">
           <div className="absolute inset-0" style={{
             background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
           }}></div>
@@ -208,8 +208,8 @@ export default function Sellers() {
         </div>
 
         {/* Platform Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
             <div className="flex items-center">
               <div className="flex-shrink-0">
                 <Store className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
@@ -221,10 +221,10 @@ export default function Sellers() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <CheckCircle className="w-8 h-8 text-green-500" />
+                <CheckCircle className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
               <div className="ml-4">
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">{sellers.filter(s => s.verified).length}</div>
@@ -233,10 +233,10 @@ export default function Sellers() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <Package className="w-8 h-8 text-blue-500" />
+                <Package className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
               <div className="ml-4">
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">
@@ -247,10 +247,10 @@ export default function Sellers() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <Star className="w-8 h-8 text-yellow-500" />
+                <Star className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
               <div className="ml-4">
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">
@@ -263,7 +263,7 @@ export default function Sellers() {
         </div>
 
         {/* Search and Filters */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-8">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
           <div className="flex flex-col lg:flex-row gap-4">
             <div className="flex-1">
               <div className="relative">

@@ -100,9 +100,9 @@ export default function SiteMap() {
 
   return (
     <MainEcommerceLayout subtitle="Site Map">
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-6">
         {/* Hero Section */}
-        <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-8">
+        <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-6">
           <div className="absolute inset-0" style={{
             background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
           }}></div>
@@ -133,8 +133,8 @@ export default function SiteMap() {
         </div>
 
         {/* Quick Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 text-center">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 text-center">
             <div className="flex justify-center mb-3">
               <Home className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
             </div>
@@ -168,7 +168,7 @@ export default function SiteMap() {
         </div>
 
         {/* Site Map Sections */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {siteMapSections.map((section, index) => (
             <div key={index} className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
               <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
@@ -182,7 +182,7 @@ export default function SiteMap() {
                 </div>
               </div>
               
-              <div className="p-6">
+              <div className="p-5">
                 <div className="space-y-3">
                   {section.links.map((link, linkIndex) => (
                     <Link key={linkIndex} href={link.path}>

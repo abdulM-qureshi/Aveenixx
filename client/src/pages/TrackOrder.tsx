@@ -243,9 +243,9 @@ export default function TrackOrder() {
 
   return (
     <MainEcommerceLayout subtitle="Track Order">
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-6">
         {/* Hero Section */}
-        <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-8">
+        <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-6">
           <div className="absolute inset-0" style={{
             background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
           }}></div>
@@ -276,7 +276,7 @@ export default function TrackOrder() {
         </div>
 
         {/* Tracking Input */}
-        <Card className="mb-8">
+        <Card className="mb-6">
           <CardHeader>
             <CardTitle className="flex items-center space-x-2">
               <Search className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />

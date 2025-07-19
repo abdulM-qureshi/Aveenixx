@@ -187,9 +187,9 @@ export default function StoreLocator() {
 
   return (
     <MainEcommerceLayout subtitle="Store Locator">
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-6">
         {/* Hero Section */}
-        <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-8">
+        <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden mb-6">
           <div className="absolute inset-0" style={{
             background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
           }}></div>
@@ -220,8 +220,8 @@ export default function StoreLocator() {
         </div>
 
         {/* Store Overview Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
             <div className="flex items-center">
               <div className="flex-shrink-0">
                 <StoreIcon className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
@@ -233,10 +233,10 @@ export default function StoreLocator() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <MapPin className="w-8 h-8 text-purple-500" />
+                <MapPin className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
               <div className="ml-4">
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">{stores.filter(s => s.type === 'flagship').length}</div>
@@ -245,10 +245,10 @@ export default function StoreLocator() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <Truck className="w-8 h-8 text-blue-500" />
+                <Truck className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
               <div className="ml-4">
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">{stores.filter(s => s.type === 'pickup').length}</div>
@@ -257,10 +257,10 @@ export default function StoreLocator() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <Star className="w-8 h-8 text-yellow-500" />
+                <Star className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
               </div>
               <div className="ml-4">
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">
@@ -273,7 +273,7 @@ export default function StoreLocator() {
         </div>
 
         {/* Search and Filters */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-8">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
           <div className="flex flex-col lg:flex-row gap-4">
             <div className="flex-1">
               <div className="relative">
