@@ -158,8 +158,24 @@ export default function UniversalSearch({
         >
           {/* White Inner Container with Better Spacing */}
           <div className="flex items-center bg-white dark:bg-gray-800 rounded-full m-1.5 transition-all duration-200 min-h-[48px]">
-            {/* Search Icon with More Space */}
-            <div className="pl-6 pr-3">
+            {/* Keyboard Shortcut - Moved to left of search icon */}
+            {!query && !isOpen && (
+              <div className="pl-3 pr-2">
+                <div 
+                  className="px-3 py-1.5 text-xs font-medium rounded-md border transition-colors"
+                  style={{
+                    borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)',
+                    backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, #f9fafb)',
+                    color: 'color-mix(in srgb, var(--primary-color) 70%, #6b7280)'
+                  }}
+                >
+                  ⌘K
+                </div>
+              </div>
+            )}
+            
+            {/* Search Icon with Conditional Spacing */}
+            <div className={`pr-3 ${!query && !isOpen ? 'pl-2' : 'pl-6'}`}>
               <Search className="w-5 h-5 text-gray-500 dark:text-gray-400" />
             </div>
             
@@ -208,22 +224,6 @@ export default function UniversalSearch({
               >
                 <Search className="w-5 h-5 text-white" />
               </button>
-              
-              {/* Keyboard Shortcut - Better positioned */}
-              {!query && !isOpen && (
-                <div className="ml-2">
-                  <div 
-                    className="px-3 py-1.5 text-xs font-medium rounded-md border transition-colors"
-                    style={{
-                      borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)',
-                      backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, #f9fafb)',
-                      color: 'color-mix(in srgb, var(--primary-color) 70%, #6b7280)'
-                    }}
-                  >
-                    ⌘K
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </div>
