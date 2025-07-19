@@ -72,20 +72,27 @@ export default function CommunityHub() {
   });
 
   // Fetch recent questions
-  const { data: recentQuestions, isLoading: loadingQuestions } = useQuery({
+  const { data: recentQuestionsData, isLoading: loadingQuestions } = useQuery({
     queryKey: ["/api/community/questions", { limit: 10, status: "recent" }],
   });
 
   // Fetch trending questions
-  const { data: trendingQuestions } = useQuery({
+  const { data: trendingQuestionsData } = useQuery({
     queryKey: ["/api/community/questions", { limit: 5, status: "trending" }],
   });
 
+  // Extract questions arrays from API responses
+  const recentQuestions = recentQuestionsData?.questions || [];
+  const trendingQuestions = trendingQuestionsData?.questions || [];
+
   // Search knowledge base
-  const { data: searchResults, isLoading: searchLoading } = useQuery({
+  const { data: searchResultsData, isLoading: searchLoading } = useQuery({
     queryKey: ["/api/community/search", searchQuery],
     enabled: searchQuery.length > 2,
   });
+
+  // Extract search results from API response
+  const searchResults = searchResultsData?.results || [];
 
   // Submit question mutation
   const submitQuestionMutation = useMutation({
@@ -395,6 +402,19 @@ export default function CommunityHub() {
                         </div>
                       ))}
                     </div>
+                  ) : recentQuestions.length === 0 ? (
+                    <div className="text-center py-12">
+                      <MessageCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                      <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+                        No questions yet
+                      </h3>
+                      <p className="text-gray-500 mb-4">
+                        Be the first to ask a question and start building our community knowledge base!
+                      </p>
+                      <Button onClick={() => setActiveTab("ask")}>
+                        Ask First Question
+                      </Button>
+                    </div>
                   ) : (
                     <div className="space-y-4">
                       {recentQuestions?.map((question: any) => (
@@ -580,8 +600,22 @@ export default function CommunityHub() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  {trendingQuestions?.map((question: any, index: number) => (
+                {trendingQuestions.length === 0 ? (
+                  <div className="text-center py-12">
+                    <TrendingUp className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                    <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+                      No trending questions yet
+                    </h3>
+                    <p className="text-gray-500 mb-4">
+                      Questions with high engagement will appear here. Ask a great question to get started!
+                    </p>
+                    <Button onClick={() => setActiveTab("ask")}>
+                      Ask a Question
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {trendingQuestions.map((question: any, index: number) => (
                     <Card key={question.id} className="hover:shadow-md transition-shadow">
                       <CardContent className="p-4">
                         <div className="flex items-start gap-4">
@@ -612,8 +646,9 @@ export default function CommunityHub() {
                         </div>
                       </CardContent>
                     </Card>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </CardContent>
             </Card>
           </TabsContent>
