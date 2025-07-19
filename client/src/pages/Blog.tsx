@@ -434,8 +434,8 @@ export default function Blog() {
       {/* Dynamic Banner based on active tab */}
       {renderBanner()}
 
-      {/* Action Buttons Section */}
-      <div className="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 py-8">
+      {/* Action Buttons Section - Mobile Only */}
+      <div className="lg:hidden bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 py-8">
         <div className="container mx-auto px-4">
           <div className="flex justify-center items-center gap-2 max-w-lg mx-auto">
             <button

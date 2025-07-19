@@ -632,6 +632,7 @@ Preferred communication style: Simple, everyday language.
 - ✅ **Categories Header Styling**: Updated Categories header to match mobile menu Settings button with primary color background and white text
 - ✅ **Duplicate Categories Fix**: Removed duplicate "All Categories" option and made header button serve as "All Categories" function
 - ✅ **All Categories Icon Addition**: Added Layers icon to "All Categories" header button for visual consistency with other category options
+- ✅ **Mobile-Only Action Buttons**: Made action buttons below hero banner mobile-only (lg:hidden) to prevent duplication with sub-navigation bar on desktop
 - ✅ **Search Logic Optimization**: Removed search dependency from filter logic while maintaining category filtering functionality
 - ✅ **Navigation Standardization**: Blog page now follows platform navigation standards with universal search integration
 
