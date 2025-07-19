@@ -29,7 +29,6 @@ interface Seller {
 }
 
 export default function Sellers() {
-  const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [locationFilter, setLocationFilter] = useState('all');
   const [ratingFilter, setRatingFilter] = useState('all');
@@ -159,15 +158,13 @@ export default function Sellers() {
   const locations = ['All Locations', 'Auckland', 'Wellington', 'Christchurch', 'Hamilton', 'Dunedin'];
 
   const filteredSellers = sellers.filter(seller => {
-    const matchesSearch = seller.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         seller.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = categoryFilter === 'all' || seller.categories.some(cat => 
       cat.toLowerCase().includes(categoryFilter.toLowerCase())
     );
     const matchesLocation = locationFilter === 'all' || seller.location.toLowerCase().includes(locationFilter.toLowerCase());
     const matchesRating = ratingFilter === 'all' || seller.rating >= parseFloat(ratingFilter);
     
-    return matchesSearch && matchesCategory && matchesLocation && matchesRating;
+    return matchesCategory && matchesLocation && matchesRating;
   });
 
   const featuredSellers = filteredSellers.filter(seller => seller.featured);
@@ -262,20 +259,9 @@ export default function Sellers() {
           </div>
         </div>
 
-        {/* Search and Filters */}
+        {/* Filters */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
           <div className="flex flex-col lg:flex-row gap-4">
-            <div className="flex-1">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                <Input
-                  placeholder="Search sellers by name or description..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
-            </div>
             <div className="flex flex-col sm:flex-row gap-4">
               <Select value={categoryFilter} onValueChange={setCategoryFilter}>
                 <SelectTrigger className="w-full sm:w-48">
