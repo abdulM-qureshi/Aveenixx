@@ -24,7 +24,6 @@ interface Order {
 }
 
 export default function MyOrders() {
-  const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
 
   // Mock orders data - in real app, this would come from API
@@ -104,10 +103,8 @@ export default function MyOrders() {
   };
 
   const filteredOrders = orders.filter(order => {
-    const matchesSearch = order.orderNumber.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         order.items.some(item => item.name.toLowerCase().includes(searchTerm.toLowerCase()));
     const matchesStatus = statusFilter === 'all' || order.status === statusFilter;
-    return matchesSearch && matchesStatus;
+    return matchesStatus;
   });
 
   return (
@@ -195,16 +192,9 @@ export default function MyOrders() {
           </div>
         </div>
 
-        {/* Search and Filter */}
+        {/* Filter */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
           <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex-1">
-              <Input
-                placeholder="Search orders by order number or product name..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
             <div className="w-full md:w-48">
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger>
