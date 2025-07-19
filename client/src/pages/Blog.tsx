@@ -27,7 +27,18 @@ import {
   Plus,
   Filter,
   Clock,
-  ChevronDown
+  ChevronDown,
+  Layers,
+  BarChart3,
+  Trophy,
+  Code,
+  Smartphone,
+  Shield,
+  ShoppingCart,
+  Puzzle,
+  HelpCircle,
+  Gift,
+  CreditCard
 } from 'lucide-react';
 
 interface BlogPost {
@@ -353,18 +364,18 @@ export default function Blog() {
   ];
 
   const categories = [
-    'All Categories',
-    'Platform Updates',
-    'Business Intelligence', 
-    'Success Stories',
-    'Technical Insights',
-    'User Experience',
-    'Security',
-    'E-Commerce',
-    'Integration',
-    'Technical Support',
-    'Feature Requests',
-    'Payments'
+    { name: 'All Categories', icon: Layers },
+    { name: 'Platform Updates', icon: TrendingUp },
+    { name: 'Business Intelligence', icon: BarChart3 }, 
+    { name: 'Success Stories', icon: Trophy },
+    { name: 'Technical Insights', icon: Code },
+    { name: 'User Experience', icon: Smartphone },
+    { name: 'Security', icon: Shield },
+    { name: 'E-Commerce', icon: ShoppingCart },
+    { name: 'Integration', icon: Puzzle },
+    { name: 'Technical Support', icon: HelpCircle },
+    { name: 'Feature Requests', icon: Gift },
+    { name: 'Payments', icon: CreditCard }
   ];
 
   const filteredBlogPosts = blogPosts.filter(post => {
@@ -500,24 +511,30 @@ export default function Blog() {
               
               {categoriesExpanded && (
                 <div className="space-y-2">
-                  {categories.map(category => (
-                    <button
-                      key={category}
-                      onClick={() => setSelectedCategory(category === 'All Categories' ? 'all' : category)}
-                      className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
-                        (selectedCategory === 'all' && category === 'All Categories') || selectedCategory === category
-                          ? 'text-white'
-                          : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-                      }`}
-                      style={
-                        (selectedCategory === 'all' && category === 'All Categories') || selectedCategory === category
-                          ? { backgroundColor: 'var(--primary-color)' }
-                          : {}
-                      }
-                    >
-                      {category}
-                    </button>
-                  ))}
+                  {categories.map(category => {
+                    const IconComponent = category.icon;
+                    const isSelected = (selectedCategory === 'all' && category.name === 'All Categories') || selectedCategory === category.name;
+                    
+                    return (
+                      <button
+                        key={category.name}
+                        onClick={() => setSelectedCategory(category.name === 'All Categories' ? 'all' : category.name)}
+                        className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center space-x-2 ${
+                          isSelected
+                            ? 'text-white'
+                            : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                        }`}
+                        style={
+                          isSelected
+                            ? { backgroundColor: 'var(--primary-color)' }
+                            : {}
+                        }
+                      >
+                        <IconComponent className="w-4 h-4 flex-shrink-0" />
+                        <span>{category.name}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>
