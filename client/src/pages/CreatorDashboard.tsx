@@ -491,57 +491,193 @@ export default function CreatorDashboard() {
                   />
                 </div>
 
-                {/* Affiliate Links */}
-                <div>
-                  <div className="flex items-center justify-between">
-                    <Label>Monetization Links</Label>
-                    <Button onClick={addAffiliateLink} size="sm" variant="outline">
-                      <Plus className="h-4 w-4 mr-1" />
-                      Add Link
-                    </Button>
+                {/* Monetization Strategy */}
+                <div className="space-y-6">
+                  <div>
+                    <Label className="text-lg font-semibold">How do you want to monetize this solution?</Label>
+                    <p className="text-sm text-gray-600 mt-1">Choose how you want to earn money from helping the community solve their problems</p>
                   </div>
-                  
-                  <div className="space-y-3 mt-2">
-                    {newSolution.affiliateLinks.map((link, index) => (
-                      <div key={index} className="grid md:grid-cols-4 gap-3 p-3 border border-gray-200 rounded-lg">
-                        <Input
-                          placeholder="Platform (e.g., Amazon)"
-                          value={link.platform}
-                          onChange={(e) => updateAffiliateLink(index, "platform", e.target.value)}
-                        />
-                        <Input
-                          placeholder="Product description"
-                          value={link.description}
-                          onChange={(e) => updateAffiliateLink(index, "description", e.target.value)}
-                        />
-                        <Input
-                          placeholder="Affiliate URL"
-                          value={link.url}
-                          onChange={(e) => updateAffiliateLink(index, "url", e.target.value)}
-                        />
-                        <div className="flex gap-2">
-                          <Input
-                            placeholder="5%"
-                            type="number"
-                            value={link.commission}
-                            onChange={(e) => updateAffiliateLink(index, "commission", Number(e.target.value))}
-                            className="w-20"
-                          />
-                          <Button 
-                            onClick={() => removeAffiliateLink(index)}
-                            size="sm"
-                            variant="destructive"
-                          >
-                            ×
-                          </Button>
+
+                  {/* Option 1: External Platform Links */}
+                  <Card className="p-4 border-2 border-blue-200 bg-blue-50/30">
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                          <ExternalLink className="h-4 w-4 text-white" />
+                        </div>
+                        <div>
+                          <h3 className="font-medium">Link to Your External Platforms</h3>
+                          <p className="text-sm text-gray-600">Direct users to your TikTok, YouTube, website, Amazon store, etc.</p>
                         </div>
                       </div>
-                    ))}
+                      <Button onClick={addAffiliateLink} size="sm" variant="outline">
+                        <Plus className="h-4 w-4 mr-1" />
+                        Add Link
+                      </Button>
+                    </div>
+                    
+                    <div className="space-y-3">
+                      {newSolution.affiliateLinks.map((link, index) => (
+                        <div key={index} className="grid md:grid-cols-4 gap-3 p-3 border border-gray-200 rounded-lg bg-white">
+                          <Select value={link.platform} onValueChange={(value) => updateAffiliateLink(index, "platform", value)}>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Select Platform" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="TikTok Shop">TikTok Shop</SelectItem>
+                              <SelectItem value="Amazon">Amazon Store</SelectItem>
+                              <SelectItem value="Your Website">Your Website</SelectItem>
+                              <SelectItem value="YouTube">YouTube Channel</SelectItem>
+                              <SelectItem value="Instagram">Instagram</SelectItem>
+                              <SelectItem value="Shopify">Shopify Store</SelectItem>
+                              <SelectItem value="Etsy">Etsy Shop</SelectItem>
+                              <SelectItem value="Sephora">Sephora Affiliate</SelectItem>
+                              <SelectItem value="iHerb">iHerb Affiliate</SelectItem>
+                              <SelectItem value="Other">Other Platform</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <Input
+                            placeholder="Product/content description"
+                            value={link.description}
+                            onChange={(e) => updateAffiliateLink(index, "description", e.target.value)}
+                          />
+                          <Input
+                            placeholder="https://your-link.com"
+                            value={link.url}
+                            onChange={(e) => updateAffiliateLink(index, "url", e.target.value)}
+                          />
+                          <div className="flex gap-2">
+                            <div className="flex items-center gap-1">
+                              <Input
+                                placeholder="5"
+                                type="number"
+                                value={link.commission}
+                                onChange={(e) => updateAffiliateLink(index, "commission", Number(e.target.value))}
+                                className="w-16"
+                              />
+                              <span className="text-sm text-gray-500">%</span>
+                            </div>
+                            <Button 
+                              onClick={() => removeAffiliateLink(index)}
+                              size="sm"
+                              variant="destructive"
+                            >
+                              ×
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                      
+                      {newSolution.affiliateLinks.length === 0 && (
+                        <div className="text-center py-6 text-gray-500">
+                          <ExternalLink className="h-8 w-8 mx-auto mb-2 opacity-50" />
+                          <p className="text-sm font-medium">No external links added yet</p>
+                          <p className="text-xs">Add links to drive traffic to your existing platforms</p>
+                        </div>
+                      )}
+                    </div>
+                    
+                    <div className="mt-3 p-3 bg-blue-100/50 rounded-lg">
+                      <div className="flex items-start gap-2">
+                        <DollarSign className="h-4 w-4 text-blue-600 mt-0.5" />
+                        <div className="text-sm">
+                          <p className="font-medium text-blue-800">External Platform Benefits:</p>
+                          <ul className="text-blue-700 mt-1 space-y-1 text-xs">
+                            <li>• Keep 100% of your external sales revenue (no AVEENIX commission)</li>
+                            <li>• Build your personal brand and social media following</li>
+                            <li>• Drive traffic to your existing content, products, and services</li>
+                            <li>• Perfect for TikTok creators, YouTubers, and influencers</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </Card>
+
+                  {/* OR Divider */}
+                  <div className="text-center">
+                    <div className="relative">
+                      <div className="absolute inset-0 flex items-center">
+                        <div className="w-full border-t border-gray-300"></div>
+                      </div>
+                      <div className="relative flex justify-center text-sm">
+                        <span className="px-3 bg-white text-gray-500 font-medium">OR</span>
+                      </div>
+                    </div>
                   </div>
-                  
-                  <p className="text-sm text-gray-500 mt-2">
-                    Add affiliate links to products you recommend. You'll earn commission on sales generated.
-                  </p>
+
+                  {/* Option 2: Sell on AVEENIX Marketplace */}
+                  <Card className="p-4 border-2 border-green-200 bg-green-50/30">
+                    <div className="flex items-start gap-3 mb-4">
+                      <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                        <Zap className="h-4 w-4 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="font-medium">Sell Directly on AVEENIX Marketplace</h3>
+                        <p className="text-sm text-gray-600">Create and sell your own products/services through our platform</p>
+                      </div>
+                    </div>
+                    
+                    <div className="grid md:grid-cols-2 gap-4 mb-4">
+                      <div className="space-y-3">
+                        <Input placeholder="Product/Service Name (e.g., 'Ultimate Skincare Kit')" />
+                        <Input placeholder="Price ($29.99)" type="number" step="0.01" />
+                        <Select>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Product Type" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="digital">Digital Product (PDF, Video)</SelectItem>
+                            <SelectItem value="physical">Physical Product</SelectItem>
+                            <SelectItem value="service">Service/Consultation</SelectItem>
+                            <SelectItem value="course">Online Course</SelectItem>
+                            <SelectItem value="template">Template/Guide</SelectItem>
+                            <SelectItem value="kit">Product Kit/Bundle</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-3">
+                        <Textarea 
+                          placeholder="Describe your product and its benefits. What problem does it solve? What results can customers expect?" 
+                          rows={4} 
+                        />
+                        <Input placeholder="Upload product images" type="file" accept="image/*" multiple />
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-green-100/50 rounded-lg">
+                      <div className="flex items-start gap-2">
+                        <Trophy className="h-4 w-4 text-green-600 mt-0.5" />
+                        <div className="text-sm">
+                          <p className="font-medium text-green-800">AVEENIX Marketplace Benefits:</p>
+                          <ul className="text-green-700 mt-1 space-y-1 text-xs">
+                            <li>• Built-in payment processing, shipping, and customer support</li>
+                            <li>• Access to AVEENIX's entire customer base for immediate exposure</li>
+                            <li>• Professional product listings with reviews, ratings, and SEO optimization</li>
+                            <li>• Low platform fee: Only {creatorProfile.creatorLevel === "legend" ? "5%" : 
+                                                     creatorProfile.creatorLevel === "master" ? "8%" :
+                                                     creatorProfile.creatorLevel === "expert" ? "10%" :
+                                                     creatorProfile.creatorLevel === "rising" ? "12%" : "15%"} commission</li>
+                            <li>• Inventory management, analytics, and marketing tools included</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </Card>
+
+                  {/* Hybrid Strategy Recommendation */}
+                  <div className="text-center p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
+                    <div className="flex items-center justify-center gap-2 mb-2">
+                      <Gem className="h-5 w-5 text-purple-600" />
+                      <span className="font-medium text-purple-800">💡 Pro Creator Strategy</span>
+                    </div>
+                    <p className="text-sm text-purple-700 mb-2">
+                      <strong>Use Both Approaches for Maximum Impact:</strong> Link to your TikTok/YouTube for brand building 
+                      while also selling premium products directly on AVEENIX for higher revenue per customer.
+                    </p>
+                    <div className="text-xs text-purple-600 bg-white/50 rounded px-3 py-1 inline-block">
+                      Example: TikTok skincare tutorial → Link to free tips + sell $39 "Complete Skincare System" on AVEENIX
+                    </div>
+                  </div>
                 </div>
 
                 {/* Submit Button */}
