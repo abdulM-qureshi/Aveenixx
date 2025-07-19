@@ -37,15 +37,20 @@ export default function JarvisFloatingChat() {
 
   // Listen for global events to open chat
   useEffect(() => {
-    const handleOpenJarvis = () => {
+    const handleOpenJarvis = (event: CustomEvent) => {
       if (!isOpen) {
         initializeChat();
         setIsOpen(true);
       }
+      
+      // If a question was passed, set it in the input field
+      if (event.detail && event.detail.question && event.detail.question.trim()) {
+        setCurrentQuestion(event.detail.question);
+      }
     };
 
-    window.addEventListener('openJarvisChat', handleOpenJarvis);
-    return () => window.removeEventListener('openJarvisChat', handleOpenJarvis);
+    window.addEventListener('openJarvisChat', handleOpenJarvis as EventListener);
+    return () => window.removeEventListener('openJarvisChat', handleOpenJarvis as EventListener);
   }, [isOpen, isInitialized]);
 
   const handleSendMessage = async () => {

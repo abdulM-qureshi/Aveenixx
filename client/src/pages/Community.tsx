@@ -89,6 +89,7 @@ export default function Community() {
   const [newPost, setNewPost] = useState({ title: '', content: '' });
   const [showCreatePost, setShowCreatePost] = useState(false);
   const [categoriesExpanded, setCategoriesExpanded] = useState(true);
+  const [currentQuestion, setCurrentQuestion] = useState('');
 
   // Banner configurations for each tab - Contact page style
   const getBannerConfig = (tab: string) => {
@@ -605,6 +606,8 @@ export default function Community() {
                   <Input 
                     placeholder="What problem can we help you solve today?"
                     className="text-base border-gray-300 dark:border-gray-600 h-12"
+                    value={currentQuestion}
+                    onChange={(e) => setCurrentQuestion(e.target.value)}
                   />
                 </div>
 
@@ -632,7 +635,11 @@ export default function Community() {
                     <Button 
                       size="sm" 
                       className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:opacity-90"
-                      onClick={() => window.dispatchEvent(new Event('openJarvisChat'))}
+                      onClick={() => {
+                        window.dispatchEvent(new CustomEvent('openJarvisChat', { 
+                          detail: { question: currentQuestion } 
+                        }));
+                      }}
                     >
                       Ask Jarvis Privately
                     </Button>
