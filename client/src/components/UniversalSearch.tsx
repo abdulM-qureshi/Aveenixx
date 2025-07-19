@@ -143,23 +143,20 @@ export default function UniversalSearch({
     <div className={`relative ${className}`} ref={searchRef}>
       {/* Unified Search Bar Design */}
       <div className="relative w-full">
-        {/* Single Unified Container */}
+        {/* Single Unified Pill-Shaped Container */}
         <div 
-          className="relative flex items-center rounded-full shadow-lg transition-all duration-300 hover:shadow-xl overflow-hidden w-full min-h-[48px]"
+          className="relative flex items-center shadow-lg transition-all duration-300 hover:shadow-xl w-full h-12"
           style={{
-            background: `linear-gradient(90deg, 
-              #ffffff 0%, 
-              #ffffff 85%, 
-              var(--primary-color) 85%, 
-              var(--primary-color) 100%)`,
+            borderRadius: '24px', // Perfect pill shape
             border: `2px solid var(--primary-color)`,
+            backgroundColor: '#ffffff',
             boxShadow: isOpen 
               ? `0 0 0 3px color-mix(in srgb, var(--primary-color) 25%, transparent), 0 10px 30px -5px rgba(0,0,0,0.15)` 
               : `0 6px 20px -5px color-mix(in srgb, var(--primary-color) 40%, rgba(0,0,0,0.2))`
           }}
         >
-          {/* Left Content Area */}
-          <div className="flex items-center flex-1 pl-4">
+          {/* Left Content Area - White Background */}
+          <div className="flex items-center flex-1 pl-4 h-full">
             {/* Keyboard Shortcut */}
             {!query && !isOpen && (
               <div className="mr-3">
@@ -189,7 +186,7 @@ export default function UniversalSearch({
               value={query}
               onChange={handleInputChange}
               onFocus={handleInputFocus}
-              className="flex-1 h-11 text-base font-medium bg-transparent border-0 focus:ring-0 focus:border-0 placeholder:text-gray-500 dark:placeholder:text-gray-400 text-gray-700 dark:text-gray-200 px-0 pr-4"
+              className="flex-1 h-8 text-base font-medium bg-transparent border-0 focus:ring-0 focus:border-0 placeholder:text-gray-500 dark:placeholder:text-gray-400 text-gray-700 dark:text-gray-200 px-0"
               style={{ 
                 boxShadow: 'none',
                 outline: 'none'
@@ -197,8 +194,8 @@ export default function UniversalSearch({
             />
           </div>
           
-          {/* Action Buttons Area */}
-          <div className="flex items-center pr-2 space-x-2">
+          {/* Action Buttons Area - Still on white background */}
+          <div className="flex items-center pr-2 space-x-2 h-full">
             {/* Loading Indicator */}
             {isLoading && (
               <div className="flex items-center justify-center w-5 h-5">
@@ -220,13 +217,16 @@ export default function UniversalSearch({
             )}
           </div>
           
-          {/* Integrated Search Button - Maintains pill shape */}
+          {/* Yellow Search Circle - Perfect Circle */}
           <div 
-            className="flex items-center justify-center rounded-full transition-all duration-200 hover:scale-105 p-3"
-            style={{ backgroundColor: 'var(--primary-color)' }}
+            className="absolute right-1 flex items-center justify-center w-10 h-10 transition-all duration-200 hover:scale-105"
+            style={{ 
+              backgroundColor: 'var(--primary-color)',
+              borderRadius: '50%'
+            }}
           >
             <button 
-              className="flex items-center justify-center w-6 h-6 transition-all duration-200"
+              className="flex items-center justify-center w-full h-full transition-all duration-200"
               onClick={() => inputRef.current?.focus()}
             >
               <Search className="w-5 h-5 text-white" />
