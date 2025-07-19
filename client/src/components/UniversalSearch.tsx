@@ -496,39 +496,59 @@ export default function UniversalSearch({
               </div>
             )}
 
-            {/* AI Contextual Recommendations */}
-            {contextualRecommendations.length > 0 && (
+            {/* Smart AI Suggestions - Hybrid Section */}
+            {(contextualRecommendations.length > 0 || aiSuggestions.length > 0) && query.trim() && (
               <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-                <div className="flex items-center space-x-2 mb-2">
+                <div className="flex items-center space-x-2 mb-3">
                   <Brain className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">AI Recommendations</span>
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Smart Suggestions</span>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {contextualRecommendations.map((recommendation, index) => (
-                    <button
-                      key={index}
-                      onClick={() => {
-                        setQuery(recommendation);
-                        setIsOpen(false);
-                      }}
-                      className="px-2.5 py-1 rounded-full text-xs border-2 text-gray-600 dark:text-gray-300 hover:text-white transition-all duration-200"
-                      style={{
-                        borderColor: 'color-mix(in srgb, var(--primary-color) 30%, #d1d5db)',
-                        backgroundColor: 'transparent'
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = 'var(--primary-color)';
-                        e.currentTarget.style.borderColor = 'var(--primary-color)';
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.backgroundColor = 'transparent';
-                        e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--primary-color) 30%, #d1d5db)';
-                      }}
-                    >
-                      {recommendation}
-                    </button>
-                  ))}
-                </div>
+                
+                {/* Enhanced Search Suggestions (more specific) */}
+                {aiSuggestions.length > 0 && (
+                  <div className="space-y-2 mb-3">
+                    {aiSuggestions.slice(0, 3).map((suggestion, index) => (
+                      <button
+                        key={`enhanced-${index}`}
+                        onClick={() => handleSuggestionClick(suggestion)}
+                        className="w-full text-left px-3 py-2 rounded-md hover:bg-purple-50 dark:hover:bg-purple-900/20 text-sm text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 transition-all duration-200"
+                      >
+                        <Sparkles className="w-3 h-3 inline mr-2" />
+                        {suggestion}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Quick Related Topics (contextual pills) */}
+                {contextualRecommendations.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {contextualRecommendations.slice(0, 4).map((recommendation, index) => (
+                      <button
+                        key={`context-${index}`}
+                        onClick={() => {
+                          setQuery(recommendation);
+                          setIsOpen(false);
+                        }}
+                        className="px-2.5 py-1 rounded-full text-xs border-2 text-gray-600 dark:text-gray-300 hover:text-white transition-all duration-200"
+                        style={{
+                          borderColor: 'color-mix(in srgb, var(--primary-color) 30%, #d1d5db)',
+                          backgroundColor: 'transparent'
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.backgroundColor = 'var(--primary-color)';
+                          e.currentTarget.style.borderColor = 'var(--primary-color)';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.backgroundColor = 'transparent';
+                          e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--primary-color) 30%, #d1d5db)';
+                        }}
+                      >
+                        {recommendation}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
@@ -658,27 +678,7 @@ export default function UniversalSearch({
                 </div>
               )}
 
-              {/* AI Suggestions */}
-              {aiSuggestions.length > 0 && query.trim() && (
-                <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-                  <div className="flex items-center space-x-2 mb-3">
-                    <Brain className="w-4 h-4 text-purple-500" />
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">AI Suggestions</span>
-                  </div>
-                  <div className="space-y-1">
-                    {aiSuggestions.map((suggestion, index) => (
-                      <button
-                        key={index}
-                        onClick={() => handleSuggestionClick(suggestion)}
-                        className="w-full text-left px-3 py-2 rounded-md hover:bg-purple-50 dark:hover:bg-purple-900/20 text-sm text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800"
-                      >
-                        <Sparkles className="w-3 h-3 inline mr-2" />
-                        {suggestion}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
+
 
               {/* Search Results */}
               {query.trim() && !isLoading && (
