@@ -415,7 +415,7 @@ export default function UniversalSearch({
             </button>
           </div>
           
-          <CardContent className="p-0 max-h-80 overflow-y-auto">
+          <CardContent className="p-0 max-h-80 overflow-y-auto custom-scrollbar">
             {/* Advanced Multi-Criteria Filtering */}
             <div className="p-3 border-b border-gray-200 dark:border-gray-700">
               <div className="flex items-center justify-between mb-2">
