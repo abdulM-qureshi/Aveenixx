@@ -315,9 +315,9 @@ export default function UniversalSearch({
             </div>
           </div>
           
-          {/* Yellow Search Circle - Properly Contained */}
+          {/* Yellow Search Circle - No White Space */}
           <div 
-            className="absolute right-0.5 top-1/2 -translate-y-1/2 flex items-center justify-center w-9 h-9 transition-all duration-200 hover:scale-95"
+            className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center justify-center w-10 h-10 transition-all duration-200 hover:scale-95"
             style={{ 
               backgroundColor: 'var(--primary-color)',
               borderRadius: '50%'
