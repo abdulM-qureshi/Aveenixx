@@ -82,48 +82,49 @@ export default function SearchDesignTest() {
               <div className="flex justify-center">
                 <div className="relative w-full">
                   <div 
-                    className="relative rounded-full shadow-lg transition-all duration-300 hover:shadow-xl overflow-hidden w-full"
+                    className="relative flex items-center shadow-lg transition-all duration-300 hover:shadow-xl w-full h-10"
                     style={{
-                      background: `linear-gradient(90deg, 
-                        color-mix(in srgb, var(--primary-color) 60%, #FFF3CD) 0%, 
-                        var(--primary-color) 50%, 
-                        color-mix(in srgb, var(--primary-color) 80%, #D97706) 100%)`,
+                      borderRadius: '20px',
+                      border: `2px solid var(--primary-color)`,
+                      backgroundColor: '#ffffff',
                       boxShadow: `0 6px 20px -5px color-mix(in srgb, var(--primary-color) 40%, rgba(0,0,0,0.2))`
                     }}
                   >
-                    <div className="flex items-center bg-white dark:bg-gray-800 rounded-full m-1.5 min-h-[48px]">
-                      <div className="pl-6 pr-3">
-                        <Search className="w-5 h-5 text-gray-500 dark:text-gray-400" />
-                      </div>
+                    <div className="flex items-center flex-1 pl-4 h-full">
                       <Input
                         type="text"
                         placeholder="Search for Products"
                         value={query1}
                         onChange={(e) => setQuery1(e.target.value)}
-                        className="flex-1 h-12 text-base font-medium bg-transparent border-0 focus:ring-0 focus:border-0 placeholder:text-gray-500 dark:placeholder:text-gray-400 px-0"
+                        className="flex-1 h-6 text-sm font-medium bg-transparent border-0 focus:ring-0 focus:border-0 placeholder:text-gray-500 dark:placeholder:text-gray-400 px-0"
                       />
-                      <div className="flex items-center pr-3 space-x-2">
-                        {query1 && (
-                          <button
-                            onClick={() => setQuery1('')}
-                            className="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
-                          >
-                            <X className="w-4 h-4 text-gray-500 dark:text-gray-400" />
-                          </button>
-                        )}
-                        <button 
-                          className="flex items-center justify-center w-10 h-10 rounded-full shadow-md"
-                          style={{ backgroundColor: 'var(--primary-color)' }}
+                    </div>
+                    <div className="flex items-center pr-2 space-x-2 h-full">
+                      {query1 && (
+                        <button
+                          onClick={() => setQuery1('')}
+                          className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
                         >
-                          <Search className="w-5 h-5 text-white" />
+                          <X className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                         </button>
-                      </div>
+                      )}
+                    </div>
+                    <div 
+                      className="absolute -right-0.5 flex items-center justify-center w-10 h-10 transition-all duration-200 hover:scale-105"
+                      style={{ 
+                        backgroundColor: 'var(--primary-color)',
+                        borderRadius: '50%'
+                      }}
+                    >
+                      <button className="flex items-center justify-center w-full h-full">
+                        <Search className="w-5 h-5 text-white" />
+                      </button>
                     </div>
                   </div>
                 </div>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-4 text-center">
-                Features: Full-width theme-adaptive gradient, enhanced spacing, larger search button, better proportions
+                Features: Final unified pill design, seamlessly integrated yellow circle, minimal clean interface
               </p>
             </CardContent>
           </Card>
