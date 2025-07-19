@@ -321,6 +321,15 @@ export default function UniversalSearch({
                 {isVoiceRecording ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
               </button>
 
+              {/* Barcode Scanner */}
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 transition-colors duration-200"
+                title="Scan barcode"
+              >
+                <QrCode className="w-4 h-4" />
+              </button>
+
               {/* Advanced Options */}
               <button
                 onClick={() => setShowAdvancedOptions(!showAdvancedOptions)}
