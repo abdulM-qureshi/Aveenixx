@@ -519,7 +519,7 @@ export default function Blog() {
                       <button
                         key={category.name}
                         onClick={() => setSelectedCategory(category.name === 'All Categories' ? 'all' : category.name)}
-                        className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center space-x-2 ${
+                        className={`w-full text-left py-1.5 px-2 rounded-lg text-sm transition-all duration-200 flex items-center space-x-2 ${
                           isSelected
                             ? 'text-white'
                             : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
