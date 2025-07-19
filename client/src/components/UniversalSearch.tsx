@@ -157,28 +157,7 @@ export default function UniversalSearch({
         >
           {/* Left Content Area - White Background */}
           <div className="flex items-center flex-1 pl-4 h-full">
-            {/* Keyboard Shortcut */}
-            {!query && !isOpen && (
-              <div className="mr-3">
-                <div 
-                  className="px-2.5 py-1 text-xs font-medium rounded border transition-colors"
-                  style={{
-                    borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)',
-                    backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, #f9fafb)',
-                    color: 'color-mix(in srgb, var(--primary-color) 70%, #6b7280)'
-                  }}
-                >
-                  ⌘K
-                </div>
-              </div>
-            )}
-            
-            {/* Search Icon */}
-            <div className="mr-3">
-              <Search className="w-5 h-5 text-gray-500 dark:text-gray-400" />
-            </div>
-            
-            {/* Input Field */}
+            {/* Input Field - Clean minimal design */}
             <Input
               ref={inputRef}
               type="text"
