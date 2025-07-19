@@ -86,7 +86,13 @@ export default function About() {
   );
 
   return (
-    <MainEcommerceLayout subtitle="About" showProductCategories={false} customSubNavContent={aboutUsSubNav}>
+    <MainEcommerceLayout 
+      subtitle="About" 
+      showSearch={false}
+      showEcommerceActions={false}
+      showProductCategories={false} 
+      customSubNavContent={aboutUsSubNav}
+    >
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Hero Section */}
         <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden">
