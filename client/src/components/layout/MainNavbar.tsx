@@ -45,6 +45,10 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
                 <Scale className="w-4 h-4 mr-2" />
                 <span>Compare</span>
               </Link>
+              <Link href="/favourites" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
+                <i className="fas fa-star mr-2 text-sm"></i>
+                <span>Favourites</span>
+              </Link>
               <Link href="/wishlist" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
                 <i className="far fa-heart mr-2 text-sm"></i>
                 <span>Wishlist</span>

@@ -1,0 +1,313 @@
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { 
+  Star, 
+  ShoppingCart, 
+  Grid3X3, 
+  X,
+  Heart,
+  ArrowLeft
+} from 'lucide-react';
+import { Link } from 'wouter';
+
+export default function Favourites() {
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+
+  const favouriteItems = [
+    {
+      id: 1,
+      name: 'Premium Coffee Beans - Dark Roast',
+      price: '$24.99',
+      originalPrice: '$29.99',
+      discount: '17% OFF',
+      image: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=300&h=300&fit=crop',
+      rating: 4.8,
+      reviews: 892,
+      inStock: true,
+      purchaseCount: 8,
+      lastPurchased: '2 weeks ago',
+      category: 'Food & Beverages'
+    },
+    {
+      id: 2,
+      name: 'Wireless Charging Station',
+      price: '$49.99',
+      originalPrice: '$69.99',
+      discount: '29% OFF',
+      image: 'https://images.unsplash.com/photo-1609592308106-6c21ed6c0ebd?w=300&h=300&fit=crop',
+      rating: 4.6,
+      reviews: 456,
+      inStock: true,
+      purchaseCount: 3,
+      lastPurchased: '3 months ago',
+      category: 'Electronics'
+    },
+    {
+      id: 3,
+      name: 'Organic Skincare Set',
+      price: '$89.99',
+      originalPrice: '$119.99',
+      discount: '25% OFF',
+      image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&h=300&fit=crop',
+      rating: 4.9,
+      reviews: 234,
+      inStock: true,
+      purchaseCount: 5,
+      lastPurchased: '1 month ago',
+      category: 'Beauty & Health'
+    },
+    {
+      id: 4,
+      name: 'Bluetooth Noise-Cancelling Headphones',
+      price: '$159.99',
+      originalPrice: '$199.99',
+      discount: '20% OFF',
+      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop',
+      rating: 4.7,
+      reviews: 1243,
+      inStock: true,
+      purchaseCount: 2,
+      lastPurchased: '6 months ago',
+      category: 'Electronics'
+    },
+    {
+      id: 5,
+      name: 'Yoga Mat Premium',
+      price: '$35.99',
+      originalPrice: '$49.99',
+      discount: '28% OFF',
+      image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=300&h=300&fit=crop',
+      rating: 4.5,
+      reviews: 567,
+      inStock: false,
+      purchaseCount: 1,
+      lastPurchased: '8 months ago',
+      category: 'Sports & Fitness'
+    },
+    {
+      id: 6,
+      name: 'Smart Home Security Camera',
+      price: '$129.99',
+      originalPrice: '$179.99',
+      discount: '28% OFF',
+      image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=300&fit=crop',
+      rating: 4.4,
+      reviews: 789,
+      inStock: true,
+      purchaseCount: 1,
+      lastPurchased: '4 months ago',
+      category: 'Smart Home'
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <div className="max-w-7xl mx-auto p-6">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center space-x-4">
+            <Link href="/">
+              <Button variant="outline" size="sm">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to Home
+              </Button>
+            </Link>
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">My Favourites</h1>
+              <p className="text-gray-600 dark:text-gray-400">Items you frequently purchase or access</p>
+            </div>
+          </div>
+          
+          <div className="flex items-center space-x-3">
+            <select className="px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm">
+              <option>All Items</option>
+              <option>Recently Added</option>
+              <option>Most Purchased</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+            </select>
+            
+            <Button 
+              variant="outline" 
+              size="sm"
+              onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}
+            >
+              <Grid3X3 className="w-4 h-4 mr-2" />
+              {viewMode === 'grid' ? 'List View' : 'Grid View'}
+            </Button>
+          </div>
+        </div>
+
+        {/* Summary Stats */}
+        <Card className="mb-6">
+          <CardContent className="p-6">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-gray-900 dark:text-white">18</div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">Total Favourites</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold" style={{ color: 'var(--primary-color)' }}>$2,847</div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">Total Value</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-green-600">12</div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">Times Repurchased</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-600">6</div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">Added This Month</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Bulk Actions */}
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center space-x-3">
+            <Button 
+              variant="outline"
+              style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+            >
+              <ShoppingCart className="w-4 h-4 mr-2" />
+              Add All to Cart
+            </Button>
+            <Button variant="outline" className="text-red-600 hover:text-red-700">
+              <X className="w-4 h-4 mr-2" />
+              Clear Favourites
+            </Button>
+          </div>
+          
+          <div className="flex items-center space-x-2">
+            <span className="text-sm text-gray-600 dark:text-gray-400">
+              {favouriteItems.length} items
+            </span>
+          </div>
+        </div>
+
+        {/* Favourites Grid */}
+        <div className={`grid ${
+          viewMode === 'grid' 
+            ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' 
+            : 'grid-cols-1'
+        } gap-6`}>
+          {favouriteItems.map((item) => (
+            <Card key={item.id} className="hover:shadow-lg transition-shadow">
+              <CardContent className="p-4">
+                <div className={`${viewMode === 'list' ? 'flex space-x-4' : ''}`}>
+                  <div className={`relative ${viewMode === 'list' ? 'w-32 h-32 flex-shrink-0' : ''}`}>
+                    <img 
+                      src={item.image} 
+                      alt={item.name}
+                      className={`object-cover rounded-lg mb-4 ${
+                        viewMode === 'list' ? 'w-full h-full' : 'w-full h-48'
+                      }`}
+                    />
+                    {item.discount && (
+                      <Badge 
+                        className="absolute top-2 left-2 text-white"
+                        style={{ backgroundColor: 'var(--primary-color)' }}
+                      >
+                        {item.discount}
+                      </Badge>
+                    )}
+                    {!item.inStock && (
+                      <div className="absolute inset-0 bg-black bg-opacity-50 rounded-lg flex items-center justify-center">
+                        <span className="text-white font-medium text-sm">Out of Stock</span>
+                      </div>
+                    )}
+                  </div>
+                  
+                  <div className={`space-y-3 ${viewMode === 'list' ? 'flex-1' : ''}`}>
+                    <div>
+                      <h3 className="font-semibold text-gray-900 dark:text-white leading-tight">
+                        {item.name}
+                      </h3>
+                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                        {item.category}
+                      </p>
+                    </div>
+                    
+                    <div className="flex items-center space-x-1">
+                      <div className="flex items-center">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`w-4 h-4 ${
+                              i < Math.floor(item.rating) 
+                                ? 'fill-yellow-400 text-yellow-400' 
+                                : 'text-gray-300'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-sm text-gray-600 dark:text-gray-400">
+                        {item.rating} ({item.reviews})
+                      </span>
+                    </div>
+                    
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-2">
+                        <span className="font-bold text-gray-900 dark:text-white">{item.price}</span>
+                        {item.originalPrice && (
+                          <span className="text-sm text-gray-500 line-through">{item.originalPrice}</span>
+                        )}
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                      <p>Purchased {item.purchaseCount} time{item.purchaseCount > 1 ? 's' : ''}</p>
+                      <p>Last: {item.lastPurchased}</p>
+                    </div>
+                    
+                    <div className="flex space-x-2">
+                      <Button 
+                        size="sm" 
+                        className="flex-1"
+                        disabled={!item.inStock}
+                        style={{ 
+                          backgroundColor: item.inStock ? 'var(--primary-color)' : undefined,
+                          borderColor: item.inStock ? 'var(--primary-color)' : undefined
+                        }}
+                      >
+                        <ShoppingCart className="w-4 h-4 mr-1" />
+                        {item.inStock ? 'Quick Buy' : 'Out of Stock'}
+                      </Button>
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-red-600 hover:text-red-700"
+                      >
+                        <X className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* Empty State (if no favourites) */}
+        {favouriteItems.length === 0 && (
+          <div className="text-center py-16">
+            <Heart className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+            <h3 className="text-xl font-medium text-gray-900 dark:text-white mb-2">
+              No favourites yet
+            </h3>
+            <p className="text-gray-600 dark:text-gray-400 mb-6">
+              Start adding items you frequently purchase to quickly reorder them
+            </p>
+            <Link href="/">
+              <Button style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
+                Browse Products
+              </Button>
+            </Link>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

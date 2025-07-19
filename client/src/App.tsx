@@ -35,6 +35,7 @@ import Register from "@/pages/Register";
 
 // User Account Pages
 import Addresses from "@/pages/Addresses";
+import Favourites from "@/pages/Favourites";
 import Wishlist from "@/pages/Wishlist";
 import OrderHistory from "@/pages/OrderHistory";
 import ProfileSettings from "@/pages/ProfileSettings";
@@ -115,6 +116,7 @@ function Router() {
       <Route path="/notifications" component={Notifications} />
       <Route path="/settings" component={ProfileSettings} />
       <Route path="/addresses" component={Addresses} />
+      <Route path="/favourites" component={Favourites} />
       <Route path="/wishlist" component={Wishlist} />
       
       {/* Developer Tools */}

@@ -397,6 +397,7 @@ export default function EnterpriseDashboard() {
         icon: ShoppingCart,
         items: [
           { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'customer'] },
+          { icon: Star, label: 'Favourites', key: 'favourites', roles: ['superadmin', 'admin', 'customer'] },
           { icon: Heart, label: 'Wishlist', key: 'wishlist', roles: ['superadmin', 'admin', 'customer'] },
           { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
           { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'customer'] }
@@ -1836,6 +1837,7 @@ export default function EnterpriseDashboard() {
       case 'orders': return renderOrders();
       case 'products': return renderProducts();
       case 'customers': return renderCustomers();
+      case 'favourites': return renderFavourites();
       case 'wishlist': return renderWishlist();
       case 'reviews': return renderReviews();
       case 'payments': return renderPayments();
@@ -2281,6 +2283,251 @@ export default function EnterpriseDashboard() {
 
   // Placeholder render functions for other sections
   const renderCustomers = () => <div className="p-8 text-center text-gray-500">Customer management interface</div>;
+  
+  const renderFavourites = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">My Favourites</h2>
+          <p className="text-sm text-gray-600 dark:text-gray-400">Items you frequently purchase or access</p>
+        </div>
+        <div className="flex items-center space-x-2">
+          <select className="px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm">
+            <option>All Items</option>
+            <option>Recently Added</option>
+            <option>Most Purchased</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+          </select>
+          <Button variant="outline" size="sm">
+            <Grid3X3 className="w-4 h-4 mr-1" />
+            Grid View
+          </Button>
+        </div>
+      </div>
+
+      {/* Favourites Summary */}
+      <Card>
+        <CardContent className="p-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-gray-900 dark:text-white">18</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Total Favourites</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>$2,847</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Total Value</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-green-600">12</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Times Repurchased</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-blue-600">6</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Added This Month</div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Bulk Actions */}
+      <div className="flex items-center space-x-2">
+        <Button 
+          variant="outline" 
+          size="sm"
+          style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+        >
+          <ShoppingCart className="w-4 h-4 mr-1" />
+          Add All to Cart
+        </Button>
+        <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
+          <X className="w-4 h-4 mr-1" />
+          Clear Favourites
+        </Button>
+      </div>
+
+      {/* Favourites Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[
+          {
+            id: 1,
+            name: 'Premium Coffee Beans - Dark Roast',
+            price: '$24.99',
+            originalPrice: '$29.99',
+            discount: '17% OFF',
+            image: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=300&h=300&fit=crop',
+            rating: 4.8,
+            reviews: 892,
+            inStock: true,
+            purchaseCount: 8,
+            lastPurchased: '2 weeks ago',
+            category: 'Food & Beverages'
+          },
+          {
+            id: 2,
+            name: 'Wireless Charging Station',
+            price: '$49.99',
+            originalPrice: '$69.99',
+            discount: '29% OFF',
+            image: 'https://images.unsplash.com/photo-1609592308106-6c21ed6c0ebd?w=300&h=300&fit=crop',
+            rating: 4.6,
+            reviews: 456,
+            inStock: true,
+            purchaseCount: 3,
+            lastPurchased: '3 months ago',
+            category: 'Electronics'
+          },
+          {
+            id: 3,
+            name: 'Organic Skincare Set',
+            price: '$89.99',
+            originalPrice: '$119.99',
+            discount: '25% OFF',
+            image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&h=300&fit=crop',
+            rating: 4.9,
+            reviews: 234,
+            inStock: true,
+            purchaseCount: 5,
+            lastPurchased: '1 month ago',
+            category: 'Beauty & Health'
+          },
+          {
+            id: 4,
+            name: 'Bluetooth Noise-Cancelling Headphones',
+            price: '$159.99',
+            originalPrice: '$199.99',
+            discount: '20% OFF',
+            image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop',
+            rating: 4.7,
+            reviews: 1243,
+            inStock: true,
+            purchaseCount: 2,
+            lastPurchased: '6 months ago',
+            category: 'Electronics'
+          },
+          {
+            id: 5,
+            name: 'Yoga Mat Premium',
+            price: '$35.99',
+            originalPrice: '$49.99',
+            discount: '28% OFF',
+            image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=300&h=300&fit=crop',
+            rating: 4.5,
+            reviews: 567,
+            inStock: false,
+            purchaseCount: 1,
+            lastPurchased: '8 months ago',
+            category: 'Sports & Fitness'
+          },
+          {
+            id: 6,
+            name: 'Smart Home Security Camera',
+            price: '$129.99',
+            originalPrice: '$179.99',
+            discount: '28% OFF',
+            image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=300&fit=crop',
+            rating: 4.4,
+            reviews: 789,
+            inStock: true,
+            purchaseCount: 1,
+            lastPurchased: '4 months ago',
+            category: 'Smart Home'
+          }
+        ].map((item) => (
+          <Card key={item.id} className="hover:shadow-lg transition-shadow">
+            <CardContent className="p-4">
+              <div className="relative">
+                <img 
+                  src={item.image} 
+                  alt={item.name}
+                  className="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                {item.discount && (
+                  <Badge 
+                    className="absolute top-2 left-2 text-white"
+                    style={{ backgroundColor: 'var(--primary-color)' }}
+                  >
+                    {item.discount}
+                  </Badge>
+                )}
+                {!item.inStock && (
+                  <div className="absolute inset-0 bg-black bg-opacity-50 rounded-lg flex items-center justify-center">
+                    <span className="text-white font-medium">Out of Stock</span>
+                  </div>
+                )}
+              </div>
+              
+              <div className="space-y-3">
+                <div>
+                  <h3 className="font-semibold text-gray-900 dark:text-white text-sm leading-tight">
+                    {item.name}
+                  </h3>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    {item.category}
+                  </p>
+                </div>
+                
+                <div className="flex items-center space-x-1">
+                  <div className="flex items-center">
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        className={`w-3 h-3 ${
+                          i < Math.floor(item.rating) 
+                            ? 'fill-yellow-400 text-yellow-400' 
+                            : 'text-gray-300'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-xs text-gray-600 dark:text-gray-400">
+                    {item.rating} ({item.reviews})
+                  </span>
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-1">
+                    <span className="font-bold text-gray-900 dark:text-white">{item.price}</span>
+                    {item.originalPrice && (
+                      <span className="text-sm text-gray-500 line-through">{item.originalPrice}</span>
+                    )}
+                  </div>
+                </div>
+                
+                <div className="space-y-1 text-xs text-gray-600 dark:text-gray-400">
+                  <p>Purchased {item.purchaseCount} time{item.purchaseCount > 1 ? 's' : ''}</p>
+                  <p>Last: {item.lastPurchased}</p>
+                </div>
+                
+                <div className="flex space-x-2">
+                  <Button 
+                    size="sm" 
+                    className="flex-1"
+                    disabled={!item.inStock}
+                    style={{ 
+                      backgroundColor: item.inStock ? 'var(--primary-color)' : undefined,
+                      borderColor: item.inStock ? 'var(--primary-color)' : undefined
+                    }}
+                  >
+                    <ShoppingCart className="w-4 h-4 mr-1" />
+                    {item.inStock ? 'Quick Buy' : 'Out of Stock'}
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="text-red-600 hover:text-red-700"
+                  >
+                    <X className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+  
   const renderWishlist = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
