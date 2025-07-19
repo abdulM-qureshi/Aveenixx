@@ -468,7 +468,129 @@ export const insertCommunityQuestionSchema = createInsertSchema(communityQuestio
   }).optional(),
 });
 
+// Creator Economy Tables (imported from server schema)
+export const creatorProfiles = pgTable(
+  "creator_profiles",
+  {
+    id: varchar("id").primaryKey(), // cr_12345
+    userId: varchar("user_id").notNull(), // Links to main users table
+    
+    // Creator Identity
+    displayName: varchar("display_name", { length: 100 }).notNull(),
+    bio: text("bio"),
+    profileImageUrl: varchar("profile_image_url"),
+    
+    // Creator Stats
+    totalSolutions: integer("total_solutions").default(0),
+    totalViews: integer("total_views").default(0),
+    totalEarnings: decimal("total_earnings", { precision: 10, scale: 2 }).default("0.00"),
+    averageRating: decimal("average_rating", { precision: 3, scale: 2 }).default("0.00"),
+    
+    // Creator Level & Status
+    creatorLevel: varchar("creator_level", { length: 20 }).default("rookie"), // rookie|rising|expert|master|legend
+    isVerified: boolean("is_verified").default(false),
+    isActive: boolean("is_active").default(true),
+    
+    // Social Media Links
+    socialLinks: jsonb("social_links").$type<{
+      tiktok?: string;
+      youtube?: string;
+      instagram?: string;
+      twitter?: string;
+      linkedin?: string;
+      website?: string;
+    }>().default({}),
+    
+    // Specialization Tags
+    expertiseTags: jsonb("expertise_tags").$type<string[]>().default([]),
+    
+    createdAt: timestamp("created_at").defaultNow(),
+    updatedAt: timestamp("updated_at").defaultNow(),
+  },
+  (table) => [
+    index("idx_creator_level").on(table.creatorLevel),
+    index("idx_verified").on(table.isVerified),
+    index("idx_expertise").on(table.expertiseTags),
+  ]
+);
+
+export const creatorSolutions = pgTable(
+  "creator_solutions",
+  {
+    id: varchar("id").primaryKey(), // cs_12345
+    questionId: varchar("question_id").notNull(),
+    creatorId: varchar("creator_id").notNull(),
+    
+    // Solution Content
+    solutionTitle: varchar("solution_title", { length: 200 }).notNull(),
+    solutionContent: text("solution_content").notNull(),
+    solutionType: varchar("solution_type", { length: 30 }).notNull(), // video|article|tutorial|recipe|guide|code
+    
+    // Media Content
+    mediaUrls: jsonb("media_urls").$type<{
+      mainVideo?: string; // TikTok, YouTube, etc.
+      images?: string[];
+      attachments?: string[];
+      codeSnippets?: string[];
+    }>().default({}),
+    
+    // Monetization Links
+    monetizationLinks: jsonb("monetization_links").$type<{
+      affiliateLinks?: Array<{
+        platform: string; // "amazon" | "tiktok_shop" | "shopify" | etc.
+        url: string;
+        description: string;
+        commission: number; // Expected commission percentage
+      }>;
+      directSales?: Array<{
+        platform: string;
+        url: string;
+        price: number;
+        description: string;
+      }>;
+      sponsoredContent?: Array<{
+        brand: string;
+        url: string;
+        description: string;
+        fee: number;
+      }>;
+    }>().default({}),
+    
+    // Performance Metrics
+    views: integer("views").default(0),
+    likes: integer("likes").default(0),
+    saves: integer("saves").default(0),
+    clickThroughs: integer("click_throughs").default(0), // Clicks on monetization links
+    revenue: decimal("revenue", { precision: 10, scale: 2 }).default("0.00"), // Creator's earnings from this solution
+    
+    // Quality Metrics
+    rating: decimal("rating", { precision: 3, scale: 2 }),
+    ratingCount: integer("rating_count").default(0),
+    isVerifiedSolution: boolean("is_verified_solution").default(false),
+    
+    // Status
+    status: varchar("status", { length: 20 }).default("active"), // active|featured|archived|flagged
+    
+    createdAt: timestamp("created_at").defaultNow(),
+    updatedAt: timestamp("updated_at").defaultNow(),
+  },
+  (table) => [
+    index("idx_question_creator").on(table.questionId, table.creatorId),
+    index("idx_solution_type").on(table.solutionType),
+    index("idx_performance").on(table.views, table.revenue),
+    index("idx_status").on(table.status),
+  ]
+);
+
+// Schema types
+export const insertCreatorProfileSchema = createInsertSchema(creatorProfiles);
+export const insertCreatorSolutionSchema = createInsertSchema(creatorSolutions);
+
 export type CommunityQuestion = typeof communityQuestions.$inferSelect;
 export type InsertCommunityQuestion = z.infer<typeof insertCommunityQuestionSchema>;
 export type CommunityAnswer = typeof communityAnswers.$inferSelect;
 export type KnowledgeBaseEntry = typeof knowledgeBase.$inferSelect;
+export type CreatorProfile = typeof creatorProfiles.$inferSelect;
+export type InsertCreatorProfile = z.infer<typeof insertCreatorProfileSchema>;
+export type CreatorSolution = typeof creatorSolutions.$inferSelect;
+export type InsertCreatorSolution = z.infer<typeof insertCreatorSolutionSchema>;

@@ -9,6 +9,7 @@ import { createPaymentIntent, retrievePaymentIntent, confirmPaymentIntent, creat
 import vendorRoutes from "./routes/vendorRoutes";
 import userPreferencesRoutes from "./user-preferences-routes";
 import communityRoutes from "./routes/communityRoutes";
+import creatorEconomyRoutes from "./routes/creatorEconomyRoutes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize database with sample data
@@ -262,6 +263,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Register community routes for intelligent question management
   app.use('/api/community', communityRoutes);
+
+  // Register creator economy routes
+  app.use('/api/creator', creatorEconomyRoutes);
 
   const httpServer = createServer(app);
 
