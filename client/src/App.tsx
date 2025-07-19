@@ -118,6 +118,7 @@ function Router() {
       
       {/* Developer Tools */}
       <Route path="/test-api" component={TestAPI} />
+      <Route path="/search-test" component={lazy(() => import("./pages/SearchDesignTest"))} />
       <Route path="/enhanced-dashboard" component={EnhancedDashboard} />
       
       {/* Legal & Information Routes */}
