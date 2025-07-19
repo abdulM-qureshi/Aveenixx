@@ -642,7 +642,7 @@ export default function Blog() {
                   <div>
                     <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-5 flex items-center space-x-2">
                       <Star className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
-                      <span>Featured Posts</span>
+                      <span>Featured Articles</span>
                     </h2>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
                       {featuredPosts.map((post) => (
@@ -748,7 +748,7 @@ export default function Blog() {
               </div>
             )}
 
-        {(activeTab === 'community' || activeTab === 'discussions') && (
+        {activeTab === 'community' && (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center space-x-2">
@@ -758,6 +758,82 @@ export default function Blog() {
               <div className="flex items-center space-x-2">
                 <Badge variant="outline">
                   {filteredCommunityPosts.length} discussions
+                </Badge>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              {filteredCommunityPosts.map((post) => (
+                <Card key={post.id} className="hover:shadow-md transition-shadow border dark:border-gray-700">
+                  <CardContent className="p-5">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <div className="flex items-center space-x-3 mb-3">
+                          <Badge variant="outline" className="border-gray-300 dark:border-gray-600">{post.category}</Badge>
+                          {post.solved && (
+                            <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 border-0">
+                              <Award className="w-3 h-3 mr-1" />
+                              Solved
+                            </Badge>
+                          )}
+                          <div className="flex flex-wrap gap-1">
+                            {post.tags.map((tag) => (
+                              <Badge key={tag} variant="secondary" className="text-xs">
+                                {tag}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                        
+                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                          {post.title}
+                        </h3>
+                        
+                        <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-2">
+                          {post.content}
+                        </p>
+                        
+                        <div className="flex items-center space-x-6 text-sm text-gray-500 dark:text-gray-400">
+                          <div className="flex items-center space-x-2">
+                            <div className="w-6 h-6 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center">
+                              <User className="w-3 h-3 text-gray-600 dark:text-gray-300" />
+                            </div>
+                            <span className="font-medium">{post.author.name}</span>
+                            <span>•</span>
+                            <span>{post.author.reputation} reputation</span>
+                          </div>
+                          <span className="flex items-center space-x-1">
+                            <MessageSquare className="w-4 h-4" />
+                            <span>{post.replies} replies</span>
+                          </span>
+                          <span className="flex items-center space-x-1">
+                            <Eye className="w-4 h-4" />
+                            <span>{post.views} views</span>
+                          </span>
+                          <span className="flex items-center space-x-1">
+                            <Clock className="w-4 h-4" />
+                            <span>{post.lastActivity}</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'discussions' && (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center space-x-2">
+                <MessageSquare className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                <span>Technical Discussions</span>
+              </h2>
+              <div className="flex items-center space-x-2">
+                <Badge variant="outline">
+                  {filteredCommunityPosts.filter(post => post.category === 'Technical' || post.category === 'Development').length} technical posts
                 </Badge>
               </div>
             </div>
