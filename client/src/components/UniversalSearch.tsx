@@ -398,11 +398,10 @@ export default function UniversalSearch({
       {/* Enhanced Search Dropdown */}
       {isOpen && (
         <Card 
-          className="absolute top-full left-0 right-0 mt-3 z-50 max-h-96 shadow-2xl border backdrop-blur-sm rounded-2xl"
+          className="absolute top-full left-0 right-0 mt-2 z-50 max-h-80 shadow-2xl border backdrop-blur-sm rounded-xl bg-white dark:bg-gray-900"
           style={{ 
-            background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 5%, rgba(255,255,255,0.95)) 0%, color-mix(in srgb, var(--primary-color) 8%, rgba(255,255,255,0.9)) 100%)',
-            borderColor: 'color-mix(in srgb, var(--primary-color) 30%, #d1d5db)',
-            boxShadow: '0 25px 50px -12px rgba(0,0,0,0.15), 0 0 0 1px color-mix(in srgb, var(--primary-color) 10%, transparent)'
+            borderColor: 'color-mix(in srgb, var(--primary-color) 20%, color-mix(in srgb, currentColor 20%, transparent))',
+            boxShadow: '0 20px 40px -12px rgba(0,0,0,0.12), 0 0 0 1px color-mix(in srgb, var(--primary-color) 8%, transparent)'
           }}>
           {/* Close Button - Top Right */}
           <div className="absolute top-2 right-2 z-10 flex items-center space-x-1">
@@ -416,12 +415,12 @@ export default function UniversalSearch({
             </button>
           </div>
           
-          <CardContent className="p-0 max-h-96 overflow-y-auto">
-            {/* Advanced Multi-Criteria Filtering - Moved to Top for Better UX */}
-            <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-              <div className="flex items-center justify-between mb-3">
+          <CardContent className="p-0 max-h-80 overflow-y-auto">
+            {/* Advanced Multi-Criteria Filtering */}
+            <div className="p-3 border-b border-gray-200 dark:border-gray-700">
+              <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center space-x-2">
-                  <Filter className="w-4 h-4 text-gray-500" />
+                  <Filter className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Advanced Filters</span>
                 </div>
                 {activeFilters.length > 0 && (
@@ -429,13 +428,13 @@ export default function UniversalSearch({
                     variant="ghost" 
                     size="sm" 
                     onClick={clearFilters}
-                    className="text-xs h-6 px-2"
+                    className="text-xs h-6 px-2 hover:bg-gray-100 dark:hover:bg-gray-700"
                   >
                     Clear
                   </Button>
                 )}
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {searchCategories.map((category) => {
                   const isActive = activeFilters.includes(category.id);
                   const IconComponent = category.icon;
@@ -445,8 +444,17 @@ export default function UniversalSearch({
                       variant={isActive ? "default" : "outline"}
                       size="sm"
                       onClick={() => toggleFilter(category.id)}
-                      className={`h-7 text-xs ${isActive ? 'text-white' : category.color}`}
-                      style={isActive ? { backgroundColor: 'var(--primary-color)' } : {}}
+                      className={`h-7 text-xs transition-all duration-200 ${
+                        isActive 
+                          ? 'text-white shadow-sm' 
+                          : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
+                      }`}
+                      style={isActive ? { 
+                        backgroundColor: 'var(--primary-color)',
+                        borderColor: 'var(--primary-color)'
+                      } : {
+                        borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)'
+                      }}
                     >
                       <IconComponent className="w-3 h-3 mr-1" />
                       {category.name}
@@ -455,18 +463,11 @@ export default function UniversalSearch({
                 })}
               </div>
               
-              {/* Instant Results Analytics */}
-              <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mt-3">
-                <span className="flex items-center space-x-2">
-                  <span>{results.length} instant results</span>
-                  {searchFacets && searchFacets.categories.length > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700">
-                      {searchFacets.categories.length} categories
-                    </span>
-                  )}
-                </span>
+              {/* Results Analytics - Simplified */}
+              <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mt-2">
+                <span>{results.length} results</span>
                 <div className="flex items-center space-x-1">
-                  <Sparkles className="w-3 h-3" />
+                  <Sparkles className="w-3 h-3" style={{ color: 'var(--primary-color)' }} />
                   <span>Real-time</span>
                 </div>
               </div>
@@ -474,12 +475,12 @@ export default function UniversalSearch({
 
             {/* Real-Time Autocomplete */}
             {query.trim() && autocompleteSuggestions.length > 0 && (
-              <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+              <div className="p-3 border-b border-gray-200 dark:border-gray-700">
                 <div className="flex items-center space-x-2 mb-2">
                   <Zap className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Real-time Suggestions</span>
                 </div>
-                <div className="grid grid-cols-2 gap-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
                   {autocompleteSuggestions.slice(0, 4).map((suggestion, index) => (
                     <button
                       key={index}
@@ -487,7 +488,7 @@ export default function UniversalSearch({
                         setQuery(suggestion);
                         setIsOpen(false);
                       }}
-                      className="text-left px-3 py-1.5 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-gray-700/50 transition-colors duration-200 border border-transparent hover:border-gray-200 dark:hover:border-gray-600"
+                      className="text-left px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 border border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600"
                     >
                       {suggestion}
                     </button>
@@ -498,29 +499,42 @@ export default function UniversalSearch({
 
             {/* Smart AI Suggestions - Hybrid Section */}
             {(contextualRecommendations.length > 0 || aiSuggestions.length > 0) && query.trim() && (
-              <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-                <div className="flex items-center space-x-2 mb-3">
+              <div className="p-3 border-b border-gray-200 dark:border-gray-700">
+                <div className="flex items-center space-x-2 mb-2">
                   <Brain className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Smart Suggestions</span>
                 </div>
                 
-                {/* Enhanced Search Suggestions (more specific) */}
+                {/* Enhanced Search Suggestions */}
                 {aiSuggestions.length > 0 && (
-                  <div className="space-y-2 mb-3">
+                  <div className="space-y-1.5 mb-2">
                     {aiSuggestions.slice(0, 3).map((suggestion, index) => (
                       <button
                         key={`enhanced-${index}`}
                         onClick={() => handleSuggestionClick(suggestion)}
-                        className="w-full text-left px-3 py-2 rounded-md hover:bg-purple-50 dark:hover:bg-purple-900/20 text-sm text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 transition-all duration-200"
+                        className="w-full text-left px-3 py-2 rounded-lg text-sm transition-all duration-200 border"
+                        style={{
+                          color: 'var(--primary-color)',
+                          borderColor: 'color-mix(in srgb, var(--primary-color) 20%, transparent)',
+                          backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)'
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.backgroundColor = 'color-mix(in srgb, var(--primary-color) 10%, transparent)';
+                          e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--primary-color) 40%, transparent)';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.backgroundColor = 'color-mix(in srgb, var(--primary-color) 5%, transparent)';
+                          e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--primary-color) 20%, transparent)';
+                        }}
                       >
-                        <Sparkles className="w-3 h-3 inline mr-2" />
+                        <Sparkles className="w-3 h-3 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         {suggestion}
                       </button>
                     ))}
                   </div>
                 )}
 
-                {/* Quick Related Topics (contextual pills) */}
+                {/* Quick Related Topics */}
                 {contextualRecommendations.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {contextualRecommendations.slice(0, 4).map((recommendation, index) => (
@@ -530,9 +544,9 @@ export default function UniversalSearch({
                           setQuery(recommendation);
                           setIsOpen(false);
                         }}
-                        className="px-2.5 py-1 rounded-full text-xs border-2 text-gray-600 dark:text-gray-300 hover:text-white transition-all duration-200"
+                        className="px-2.5 py-1 rounded-full text-xs border transition-all duration-200 text-gray-600 dark:text-gray-300 hover:text-white"
                         style={{
-                          borderColor: 'color-mix(in srgb, var(--primary-color) 30%, #d1d5db)',
+                          borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)',
                           backgroundColor: 'transparent'
                         }}
                         onMouseEnter={(e) => {
@@ -541,7 +555,7 @@ export default function UniversalSearch({
                         }}
                         onMouseLeave={(e) => {
                           e.currentTarget.style.backgroundColor = 'transparent';
-                          e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--primary-color) 30%, #d1d5db)';
+                          e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--primary-color) 30%, transparent)';
                         }}
                       >
                         {recommendation}
@@ -552,39 +566,40 @@ export default function UniversalSearch({
               </div>
             )}
 
-
-
             {/* Loading State */}
             {isLoading && (
               <div className="p-4 text-center">
-                <div className="animate-spin w-6 h-6 border-2 border-gray-300 border-t-blue-600 rounded-full mx-auto"></div>
-                <p className="text-sm text-gray-500 mt-2">Searching...</p>
+                <div 
+                  className="animate-spin w-6 h-6 border-2 border-gray-300 rounded-full mx-auto"
+                  style={{ borderTopColor: 'var(--primary-color)' }}
+                ></div>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">Searching...</p>
               </div>
             )}
 
               {/* Advanced Options Panel */}
               {showAdvancedOptions && (
-                <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-                  <div className="flex items-center space-x-2 mb-3">
-                    <Brain className="w-4 h-4 text-purple-500" />
+                <div className="p-3 border-b border-gray-200 dark:border-gray-700">
+                  <div className="flex items-center space-x-2 mb-2">
+                    <Brain className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Advanced Search</span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {/* Image Search */}
                     <button
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex items-center space-x-2 p-2 rounded-md border border-gray-200 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800 text-sm"
+                      className="flex items-center space-x-2 p-2.5 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-sm transition-colors duration-200"
                     >
-                      <Camera className="w-4 h-4 text-blue-500" />
+                      <Camera className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                       <span>Image Search</span>
                     </button>
                     
                     {/* Barcode Search */}
                     <button
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex items-center space-x-2 p-2 rounded-md border border-gray-200 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800 text-sm"
+                      className="flex items-center space-x-2 p-2.5 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-sm transition-colors duration-200"
                     >
-                      <QrCode className="w-4 h-4 text-green-500" />
+                      <QrCode className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                       <span>Barcode Scan</span>
                     </button>
                   </div>
@@ -593,23 +608,27 @@ export default function UniversalSearch({
 
               {/* Search Analytics */}
               {searchAnalytics && !query.trim() && (
-                <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-                  <div className="flex items-center space-x-2 mb-3">
-                    <BarChart3 className="w-4 h-4 text-indigo-500" />
+                <div className="p-3 border-b border-gray-200 dark:border-gray-700">
+                  <div className="flex items-center space-x-2 mb-2">
+                    <BarChart3 className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Search Trends</span>
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     {searchAnalytics.searchTrends.slice(0, 3).map((trend, index) => (
                       <button
                         key={index}
                         onClick={() => handleSuggestionClick(trend.term)}
-                        className="w-full flex items-center justify-between px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700"
+                        className="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 border border-gray-200 dark:border-gray-700"
                       >
                         <div className="flex items-center space-x-2">
-                          <TrendingUp className="w-3 h-3 text-gray-400" />
+                          <TrendingUp className="w-3 h-3" style={{ color: 'var(--primary-color)' }} />
                           <span className="text-sm text-gray-700 dark:text-gray-300">{trend.term}</span>
                         </div>
-                        <div className={`text-xs px-2 py-1 rounded ${trend.change > 0 ? 'text-green-600 bg-green-100' : 'text-red-600 bg-red-100'}`}>
+                        <div className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                          trend.change > 0 
+                            ? 'text-green-700 bg-green-100 dark:text-green-400 dark:bg-green-900/30' 
+                            : 'text-red-700 bg-red-100 dark:text-red-400 dark:bg-red-900/30'
+                        }`}>
                           {trend.change > 0 ? '+' : ''}{trend.change}%
                         </div>
                       </button>
@@ -620,12 +639,12 @@ export default function UniversalSearch({
 
               {/* AI Suggestions - When no query */}
               {!query.trim() && !isLoading && (
-                <div className="p-4">
-                  <div className="flex items-center space-x-2 mb-3">
+                <div className="p-3">
+                  <div className="flex items-center space-x-2 mb-2">
                     <Brain className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">AI Suggestions</span>
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     {[
                       "Best deals on wireless headphones",
                       "Top rated running shoes for beginners", 
@@ -636,9 +655,22 @@ export default function UniversalSearch({
                       <button
                         key={index}
                         onClick={() => handleSuggestionClick(suggestion)}
-                        className="w-full text-left px-3 py-2 rounded-md hover:bg-purple-50 dark:hover:bg-purple-900/20 text-sm text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 transition-all duration-200"
+                        className="w-full text-left px-3 py-2 rounded-lg text-sm transition-all duration-200 border"
+                        style={{
+                          color: 'var(--primary-color)',
+                          borderColor: 'color-mix(in srgb, var(--primary-color) 20%, transparent)',
+                          backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)'
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.backgroundColor = 'color-mix(in srgb, var(--primary-color) 10%, transparent)';
+                          e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--primary-color) 40%, transparent)';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.backgroundColor = 'color-mix(in srgb, var(--primary-color) 5%, transparent)';
+                          e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--primary-color) 20%, transparent)';
+                        }}
                       >
-                        <Sparkles className="w-3 h-3 inline mr-2" />
+                        <Sparkles className="w-3 h-3 inline mr-2" style={{ color: 'var(--primary-color)' }} />
                         {suggestion}
                       </button>
                     ))}
@@ -778,21 +810,24 @@ export default function UniversalSearch({
               )}
 
               {/* Quick Actions & Help */}
-              <div className="border-t border-gray-200 dark:border-gray-700 p-3 bg-gray-50 dark:bg-gray-800">
+              <div className="border-t border-gray-200 dark:border-gray-700 p-2.5 bg-gray-50/80 dark:bg-gray-800/80">
                 <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
-                  <div className="flex items-center space-x-4">
+                  <div className="flex items-center space-x-3 sm:space-x-4">
                     <div className="flex items-center space-x-1">
-                      <TrendingUp className="w-3 h-3" />
+                      <TrendingUp className="w-3 h-3" style={{ color: 'var(--primary-color)' }} />
                       <span className="hidden sm:inline">Press Ctrl+K to focus</span>
                       <span className="sm:hidden">Ctrl+K</span>
                     </div>
                     <div className="flex items-center space-x-1">
                       <X className="w-3 h-3" />
                       <span className="hidden sm:inline">Press Esc to close</span>
-                      <span className="sm:hidden">Esc to close</span>
+                      <span className="sm:hidden">Esc</span>
                     </div>
                   </div>
-                  <span>{results.length} results</span>
+                  <div className="flex items-center space-x-1">
+                    <span>{results.length}</span>
+                    <span className="hidden sm:inline">results</span>
+                  </div>
                 </div>
               </div>
           </CardContent>
