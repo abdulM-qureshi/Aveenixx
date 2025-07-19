@@ -219,7 +219,7 @@ export default function UniversalSearch({
           
           {/* Yellow Search Circle - Perfect Circle */}
           <div 
-            className="absolute right-0.5 flex items-center justify-center w-9 h-9 transition-all duration-200 hover:scale-105"
+            className="absolute -right-0.5 flex items-center justify-center w-10 h-10 transition-all duration-200 hover:scale-105"
             style={{ 
               backgroundColor: 'var(--primary-color)',
               borderRadius: '50%'
