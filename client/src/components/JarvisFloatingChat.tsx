@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Shield, MessageCircle, X, Send } from 'lucide-react';
@@ -34,6 +34,19 @@ export default function JarvisFloatingChat() {
     }
     setIsOpen(!isOpen);
   };
+
+  // Listen for global events to open chat
+  useEffect(() => {
+    const handleOpenJarvis = () => {
+      if (!isOpen) {
+        initializeChat();
+        setIsOpen(true);
+      }
+    };
+
+    window.addEventListener('openJarvisChat', handleOpenJarvis);
+    return () => window.removeEventListener('openJarvisChat', handleOpenJarvis);
+  }, [isOpen, isInitialized]);
 
   const handleSendMessage = async () => {
     if (!currentQuestion.trim()) return;
