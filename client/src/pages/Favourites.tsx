@@ -104,8 +104,43 @@ export default function Favourites() {
   ];
 
   return (
-    <MainEcommerceLayout>
-      <div className="max-w-7xl mx-auto p-6">
+    <MainEcommerceLayout subtitle="Favourites">
+      <div className="bg-gray-50 dark:bg-gray-900">
+        {/* Hero Section */}
+        <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden">
+          <div className="absolute inset-0" style={{
+            background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
+          }}></div>
+          
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div className="text-center">
+              <div className="flex items-center justify-center mb-3">
+                <div className="p-3 rounded-full backdrop-blur-sm border" style={{
+                  backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, white)',
+                  borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+                }}>
+                  <Heart className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+                </div>
+              </div>
+              
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-3">
+                My Favourites
+              </h1>
+              <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
+                Items you frequently purchase or access. Quick reorder your most loved products and track your shopping habits.
+              </p>
+            </div>
+          </div>
+          
+          {/* Decorative Elements */}
+          <div className="absolute top-0 left-0 w-24 h-24 rounded-full -translate-x-12 -translate-y-12 animate-pulse" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+          <div className="absolute bottom-0 right-0 w-32 h-32 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+          <div className="absolute top-1/2 left-1/4 w-16 h-16 rounded-full animate-bounce delay-500" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
+          <div className="absolute top-1/3 right-1/3 w-8 h-8 rounded-full animate-ping delay-700" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
+        </div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center space-x-4">
@@ -308,6 +343,7 @@ export default function Favourites() {
             </Link>
           </div>
         )}
+        </div>
       </div>
     </MainEcommerceLayout>
   );
