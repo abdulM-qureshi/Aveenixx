@@ -26,7 +26,8 @@ import {
   Star,
   Plus,
   Filter,
-  Clock
+  Clock,
+  ChevronDown
 } from 'lucide-react';
 
 interface BlogPost {
@@ -69,10 +70,10 @@ interface CommunityPost {
 
 export default function Blog() {
   const [activeTab, setActiveTab] = useState('blog');
-
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [newPost, setNewPost] = useState({ title: '', content: '' });
   const [showCreatePost, setShowCreatePost] = useState(false);
+  const [categoriesExpanded, setCategoriesExpanded] = useState(true);
 
   // Banner configurations for each tab - Contact page style
   const getBannerConfig = (tab: string) => {
@@ -489,27 +490,36 @@ export default function Blog() {
           <div className="lg:w-1/4 space-y-6">
             {/* Categories */}
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Categories</h3>
-              <div className="space-y-2">
-                {categories.map(category => (
-                  <button
-                    key={category}
-                    onClick={() => setSelectedCategory(category === 'All Categories' ? 'all' : category)}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
-                      (selectedCategory === 'all' && category === 'All Categories') || selectedCategory === category
-                        ? 'text-white'
-                        : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-                    }`}
-                    style={
-                      (selectedCategory === 'all' && category === 'All Categories') || selectedCategory === category
-                        ? { backgroundColor: 'var(--primary-color)' }
-                        : {}
-                    }
-                  >
-                    {category}
-                  </button>
-                ))}
-              </div>
+              <button
+                onClick={() => setCategoriesExpanded(!categoriesExpanded)}
+                className="flex items-center justify-between w-full mb-4 text-lg font-bold text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+              >
+                <span>Categories</span>
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${categoriesExpanded ? 'rotate-180' : ''}`} />
+              </button>
+              
+              {categoriesExpanded && (
+                <div className="space-y-2">
+                  {categories.map(category => (
+                    <button
+                      key={category}
+                      onClick={() => setSelectedCategory(category === 'All Categories' ? 'all' : category)}
+                      className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
+                        (selectedCategory === 'all' && category === 'All Categories') || selectedCategory === category
+                          ? 'text-white'
+                          : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                      }`}
+                      style={
+                        (selectedCategory === 'all' && category === 'All Categories') || selectedCategory === category
+                          ? { backgroundColor: 'var(--primary-color)' }
+                          : {}
+                      }
+                    >
+                      {category}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Recent Posts */}
