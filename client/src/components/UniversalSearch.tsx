@@ -141,83 +141,79 @@ export default function UniversalSearch({
 
   return (
     <div className={`relative ${className}`} ref={searchRef}>
-      {/* Enhanced Search Input with Glass Effect */}
+      {/* Yellow-Orange Gradient Search Bar */}
       <div className="relative">
-        {/* Glass Effect Container */}
+        {/* Gradient Container matching the image */}
         <div 
-          className="relative rounded-full backdrop-blur-sm border-2 shadow-lg transition-all duration-300 hover:shadow-xl"
+          className="relative rounded-full shadow-lg transition-all duration-300 hover:shadow-xl overflow-hidden"
           style={{
-            background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 8%, rgba(255,255,255,0.9)) 0%, color-mix(in srgb, var(--primary-color) 12%, rgba(255,255,255,0.7)) 100%)',
-            borderColor: 'color-mix(in srgb, var(--primary-color) 25%, #d1d5db)',
-            boxShadow: isOpen ? '0 0 0 3px color-mix(in srgb, var(--primary-color) 15%, transparent)' : '0 10px 25px -5px rgba(0,0,0,0.1)'
+            background: 'linear-gradient(90deg, #FCD34D 0%, #F59E0B 50%, #D97706 100%)',
+            boxShadow: isOpen 
+              ? '0 0 0 3px rgba(251, 191, 36, 0.3), 0 10px 30px -5px rgba(0,0,0,0.15)' 
+              : '0 6px 20px -5px rgba(217, 119, 6, 0.3)'
           }}
         >
-          {/* Animated Search Icon */}
-          <div className="absolute left-4 top-1/2 transform -translate-y-1/2 transition-all duration-200">
-            <Search 
-              className={`w-5 h-5 transition-colors duration-200 ${isOpen ? 'scale-110' : ''}`} 
-              style={{ color: isOpen ? 'var(--primary-color)' : '#9CA3AF' }} 
-            />
-          </div>
-          
-          {/* Enhanced Input */}
-          <Input
-            ref={inputRef}
-            type="text"
-            placeholder={placeholder}
-            value={query}
-            onChange={handleInputChange}
-            onFocus={handleInputFocus}
-            className="pl-12 pr-12 h-12 text-base font-medium bg-transparent border-0 rounded-full focus:ring-0 focus:border-0 placeholder:text-gray-500 dark:placeholder:text-gray-400 text-gray-900 dark:text-white"
-            style={{ 
-              boxShadow: 'none',
-              outline: 'none'
-            }}
-          />
-          
-          {/* Enhanced Clear Button */}
-          {query && (
-            <button
-              onClick={clearQuery}
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 p-1 rounded-full transition-all duration-200 hover:scale-110"
-              style={{
-                backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)',
-                color: 'var(--primary-color)'
+          {/* White Inner Container */}
+          <div className="flex items-center bg-white dark:bg-gray-800 rounded-full m-1 transition-all duration-200">
+            {/* Search Icon */}
+            <div className="pl-4 pr-2">
+              <Search className="w-5 h-5 text-gray-400" />
+            </div>
+            
+            {/* Input Field */}
+            <Input
+              ref={inputRef}
+              type="text"
+              placeholder={placeholder}
+              value={query}
+              onChange={handleInputChange}
+              onFocus={handleInputFocus}
+              className="flex-1 h-11 text-base font-medium bg-transparent border-0 focus:ring-0 focus:border-0 placeholder:text-gray-400 text-gray-700 dark:text-gray-200 px-0"
+              style={{ 
+                boxShadow: 'none',
+                outline: 'none'
               }}
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
-          
-          {/* Keyboard Shortcut Indicator */}
-          {!query && !isOpen && (
-            <div className="absolute right-4 top-1/2 transform -translate-y-1/2 flex items-center space-x-1">
-              <div className="px-2 py-1 text-xs font-medium rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-500 dark:text-gray-400">
-                ⌘K
-              </div>
+            />
+            
+            {/* Right Side Actions */}
+            <div className="flex items-center pr-2">
+              {/* Loading Indicator */}
+              {isLoading && (
+                <div className="mr-2">
+                  <div className="w-4 h-4 border-2 border-orange-500 border-t-transparent rounded-full animate-spin"></div>
+                </div>
+              )}
+              
+              {/* Clear Button */}
+              {query && (
+                <button
+                  onClick={clearQuery}
+                  className="mr-2 p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
+                >
+                  <X className="w-4 h-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300" />
+                </button>
+              )}
+              
+              {/* Search Button */}
+              <button 
+                className="flex items-center justify-center w-8 h-8 rounded-full transition-all duration-200 hover:scale-105"
+                style={{ backgroundColor: '#F59E0B' }}
+                onClick={() => inputRef.current?.focus()}
+              >
+                <Search className="w-4 h-4 text-white" />
+              </button>
+              
+              {/* Keyboard Shortcut - Only show when not focused */}
+              {!query && !isOpen && (
+                <div className="ml-2 mr-2">
+                  <div className="px-2 py-1 text-xs font-medium rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-500 dark:text-gray-400">
+                    ⌘K
+                  </div>
+                </div>
+              )}
             </div>
-          )}
-          
-          {/* Loading Indicator */}
-          {isLoading && (
-            <div className="absolute right-12 top-1/2 transform -translate-y-1/2">
-              <div 
-                className="w-4 h-4 border-2 border-t-transparent rounded-full animate-spin"
-                style={{ borderColor: 'var(--primary-color)', borderTopColor: 'transparent' }}
-              ></div>
-            </div>
-          )}
+          </div>
         </div>
-        
-        {/* Decorative Elements */}
-        <div 
-          className="absolute -top-1 -left-1 w-3 h-3 rounded-full animate-pulse opacity-60"
-          style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 20%, transparent)' }}
-        ></div>
-        <div 
-          className="absolute -bottom-1 -right-1 w-2 h-2 rounded-full animate-ping opacity-40 delay-500"
-          style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent)' }}
-        ></div>
       </div>
 
       {/* Enhanced Search Dropdown */}

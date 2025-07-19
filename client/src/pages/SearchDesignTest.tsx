@@ -70,46 +70,57 @@ export default function SearchDesignTest() {
             </CardContent>
           </Card>
 
-          {/* Design Option 1: Gradient Border */}
+          {/* Design Option 1: Yellow-Orange Gradient (Like the image) */}
           <Card className="shadow-lg">
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
                 <TrendingUp className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                <span>Gradient Border Design</span>
+                <span>Yellow-Orange Gradient Design (Like Your Image)</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
               <div className="flex justify-center">
                 <div className="relative w-full max-w-2xl">
                   <div 
-                    className="relative rounded-full border-2 shadow-lg transition-all duration-300 hover:shadow-xl"
+                    className="relative rounded-full shadow-lg transition-all duration-300 hover:shadow-xl overflow-hidden"
                     style={{
-                      background: 'linear-gradient(45deg, color-mix(in srgb, var(--primary-color) 15%, white) 0%, color-mix(in srgb, var(--primary-color) 25%, white) 50%, color-mix(in srgb, var(--primary-color) 15%, white) 100%)',
-                      border: `2px solid var(--primary-color)`
+                      background: 'linear-gradient(90deg, #FCD34D 0%, #F59E0B 50%, #D97706 100%)',
+                      boxShadow: '0 6px 20px -5px rgba(217, 119, 6, 0.3)'
                     }}
                   >
-                    <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                    <Input
-                      type="text"
-                      placeholder="Search with gradient magic..."
-                      value={query1}
-                      onChange={(e) => setQuery1(e.target.value)}
-                      className="pl-12 pr-12 h-12 text-base font-medium bg-transparent border-0 rounded-full focus:ring-0 focus:border-0"
-                    />
-                    {query1 && (
-                      <button
-                        onClick={() => setQuery1('')}
-                        className="absolute right-4 top-1/2 transform -translate-y-1/2 p-1 rounded-full"
-                        style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 15%, transparent)' }}
-                      >
-                        <X className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-                      </button>
-                    )}
+                    <div className="flex items-center bg-white dark:bg-gray-800 rounded-full m-1">
+                      <div className="pl-4 pr-2">
+                        <Search className="w-5 h-5 text-gray-400" />
+                      </div>
+                      <Input
+                        type="text"
+                        placeholder="Search for Products"
+                        value={query1}
+                        onChange={(e) => setQuery1(e.target.value)}
+                        className="flex-1 h-11 text-base font-medium bg-transparent border-0 focus:ring-0 focus:border-0 placeholder:text-gray-400 px-0"
+                      />
+                      <div className="flex items-center pr-2">
+                        {query1 && (
+                          <button
+                            onClick={() => setQuery1('')}
+                            className="mr-2 p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
+                          >
+                            <X className="w-4 h-4 text-gray-400" />
+                          </button>
+                        )}
+                        <button 
+                          className="flex items-center justify-center w-8 h-8 rounded-full"
+                          style={{ backgroundColor: '#F59E0B' }}
+                        >
+                          <Search className="w-4 h-4 text-white" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-4 text-center">
-                Features: Animated gradient borders, colorful design, smooth transitions
+                Features: Yellow-orange gradient border, white inner container, orange search button
               </p>
             </CardContent>
           </Card>
