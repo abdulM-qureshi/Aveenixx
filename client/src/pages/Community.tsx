@@ -428,7 +428,7 @@ export default function Community() {
       showSearch={true} 
       showEcommerceActions={false} 
       showProductCategories={false}
-      subtitle="Blog"
+      subtitle="Community"
       customSubNavContent={blogNavigation}
     >
       {/* Dynamic Banner based on active tab */}
