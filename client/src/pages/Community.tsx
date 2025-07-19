@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import UniversalSearch from '@/components/UniversalSearch';
 import { 
   BookOpen, 
   Users, 
@@ -89,7 +90,7 @@ export default function Community() {
   const [newPost, setNewPost] = useState({ title: '', content: '' });
   const [showCreatePost, setShowCreatePost] = useState(false);
   const [categoriesExpanded, setCategoriesExpanded] = useState(true);
-  const [currentQuestion, setCurrentQuestion] = useState('');
+
 
   // Banner configurations for each tab - Contact page style
   const getBannerConfig = (tab: string) => {
@@ -601,72 +602,30 @@ export default function Community() {
                 </p>
               </CardHeader>
               <CardContent>
-                {/* Question Input */}
+                {/* Universal Search - Contextual Help Search */}
                 <div className="mb-4">
-                  <Input 
+                  <UniversalSearch 
+                    className="w-full"
                     placeholder="What problem can we help you solve today?"
-                    className="text-base border-gray-300 dark:border-gray-600 h-12"
-                    value={currentQuestion}
-                    onChange={(e) => setCurrentQuestion(e.target.value)}
                   />
                 </div>
 
-                {/* Help Options */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                  {/* Private Jarvis AI Option */}
-                  <div className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 p-4 rounded-lg border border-purple-200 dark:border-purple-700">
-                    <div className="flex items-start gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 flex items-center justify-center">
-                        <span className="text-white font-bold text-sm">AI</span>
+                {/* Help Information */}
+                <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-4 rounded-lg border border-blue-200 dark:border-blue-700 mb-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="flex items-center justify-center w-10 h-10 bg-blue-100 dark:bg-blue-800 rounded-lg">
+                        <HelpCircle className="w-5 h-5 text-blue-600" />
                       </div>
-                      <div className="flex-1">
-                        <h4 className="font-semibold text-sm mb-1">Ask Jarvis AI - Private</h4>
-                        <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
-                          Get instant AI assistance privately. Perfect for sensitive business questions or personal guidance.
+                      <div>
+                        <h4 className="font-semibold text-sm text-gray-900 dark:text-white mb-1">
+                          Smart Help Detection
+                        </h4>
+                        <p className="text-xs text-gray-600 dark:text-gray-400">
+                          Type questions above and we'll automatically suggest the best help option - private AI or community
                         </p>
                       </div>
                     </div>
-                    <div className="text-xs text-gray-600 dark:text-gray-400 mb-3">
-                      <div>✓ Completely private conversation</div>
-                      <div>✓ Instant AI-powered responses</div>
-                      <div>✓ Business intelligence & analysis</div>
-                      <div>✓ No public visibility</div>
-                    </div>
-                    <Button 
-                      size="sm" 
-                      className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:opacity-90"
-                      onClick={() => {
-                        window.dispatchEvent(new CustomEvent('openJarvisChat', { 
-                          detail: { question: currentQuestion } 
-                        }));
-                      }}
-                    >
-                      Ask Jarvis Privately
-                    </Button>
-                  </div>
-
-                  {/* Public Community Option */}
-                  <div className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-4 rounded-lg border border-green-200 dark:border-green-700">
-                    <div className="flex items-start gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-full flex items-center justify-center text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
-                        <Users className="w-5 h-5" />
-                      </div>
-                      <div className="flex-1">
-                        <h4 className="font-semibold text-sm mb-1">Ask Community - Public</h4>
-                        <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
-                          Get help from our 14,269 members across all platforms. Great for collaboration and diverse perspectives.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="text-xs text-gray-600 dark:text-gray-400 mb-3">
-                      <div>✓ Reaches 14,269 followers</div>
-                      <div>✓ Multiple expert perspectives</div>
-                      <div>✓ Public visibility for learning</div>
-                      <div>✓ Cross-platform community help</div>
-                    </div>
-                    <Button size="sm" className="w-full text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
-                      Ask Community Publicly
-                    </Button>
                   </div>
                 </div>
 
