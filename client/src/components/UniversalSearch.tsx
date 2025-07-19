@@ -314,7 +314,7 @@ export default function UniversalSearch({
           </div>
           
           {/* Action Buttons Area - Still on white background */}
-          <div className="flex items-center pr-2 space-x-2 h-full">
+          <div className="flex items-center pr-5 mr-1 space-x-1 h-full">
             {/* Loading Indicator */}
             {isLoading && (
               <div className="flex items-center justify-center w-5 h-5">
@@ -326,7 +326,7 @@ export default function UniversalSearch({
             )}
             
             {/* Advanced Search Features */}
-            <div className="flex items-center space-x-1">
+            <div className="flex items-center space-x-0.5">
               {/* Voice Search */}
               <button
                 onClick={handleVoiceSearch}
