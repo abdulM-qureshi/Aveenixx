@@ -10,7 +10,6 @@ import {
   BookOpen, 
   Users, 
   MessageSquare, 
-  Search, 
   Calendar, 
   User, 
   Heart, 
@@ -70,7 +69,7 @@ interface CommunityPost {
 
 export default function Blog() {
   const [activeTab, setActiveTab] = useState('blog');
-  const [searchQuery, setSearchQuery] = useState('');
+
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [newPost, setNewPost] = useState({ title: '', content: '' });
   const [showCreatePost, setShowCreatePost] = useState(false);
@@ -368,17 +367,13 @@ export default function Blog() {
   ];
 
   const filteredBlogPosts = blogPosts.filter(post => {
-    const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         post.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = selectedCategory === 'all' || post.category === selectedCategory;
-    return matchesSearch && matchesCategory;
+    return matchesCategory;
   });
 
   const filteredCommunityPosts = communityPosts.filter(post => {
-    const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         post.content.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = selectedCategory === 'all' || post.category === selectedCategory;
-    return matchesSearch && matchesCategory;
+    return matchesCategory;
   });
 
   const featuredPosts = blogPosts.filter(post => post.featured);
@@ -419,7 +414,7 @@ export default function Blog() {
 
   return (
     <MainEcommerceLayout 
-      showSearch={false} 
+      showSearch={true} 
       showEcommerceActions={false} 
       showProductCategories={false}
       subtitle="Blog & Community"
@@ -429,18 +424,9 @@ export default function Blog() {
       {renderBanner()}
 
       <div className="container mx-auto px-4 py-6">
-        {/* Search and Filter Section */}
+        {/* Category Filter Section */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-8">
           <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-              <Input
-                placeholder="Search blog posts and discussions..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10"
-              />
-            </div>
             <div className="flex gap-2">
               <select
                 value={selectedCategory}
