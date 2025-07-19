@@ -12,8 +12,11 @@ export default function EcommerceFooter() {
                 <a className="hover:text-gray-300 transition-colors">About Us</a>
               </Link>
             </li>
-            <li>Blogs</li>
-            <li>Community</li>
+            <li>
+              <Link href="/community">
+                <a className="hover:text-gray-300 transition-colors">Community</a>
+              </Link>
+            </li>
           </ul>
         </div>
         <div>

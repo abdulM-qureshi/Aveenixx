@@ -1,0 +1,927 @@
+import { useState } from 'react';
+import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { 
+  BookOpen, 
+  Users, 
+  MessageSquare, 
+  Calendar, 
+  User, 
+  Heart, 
+  Share2, 
+  Eye,
+  TrendingUp,
+  Award,
+  Coffee,
+  Lightbulb,
+  Rocket,
+  Target,
+  Zap,
+  Globe,
+  Star,
+  Plus,
+  Filter,
+  Clock,
+  ChevronDown,
+  Layers,
+  BarChart3,
+  Trophy,
+  Code,
+  Smartphone,
+  Shield,
+  ShoppingCart,
+  Puzzle,
+  HelpCircle,
+  Gift,
+  CreditCard
+} from 'lucide-react';
+
+interface BlogPost {
+  id: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  author: {
+    name: string;
+    avatar: string;
+    role: string;
+  };
+  category: string;
+  tags: string[];
+  publishedAt: string;
+  readTime: number;
+  views: number;
+  likes: number;
+  comments: number;
+  featured: boolean;
+  image: string;
+}
+
+interface CommunityPost {
+  id: string;
+  title: string;
+  content: string;
+  author: {
+    name: string;
+    avatar: string;
+    reputation: number;
+  };
+  category: string;
+  replies: number;
+  views: number;
+  lastActivity: string;
+  solved: boolean;
+  tags: string[];
+}
+
+export default function Community() {
+  const [activeTab, setActiveTab] = useState('blog');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [newPost, setNewPost] = useState({ title: '', content: '' });
+  const [showCreatePost, setShowCreatePost] = useState(false);
+  const [categoriesExpanded, setCategoriesExpanded] = useState(true);
+
+  // Banner configurations for each tab - Contact page style
+  const getBannerConfig = (tab: string) => {
+    switch (tab) {
+      case 'blog':
+        return {
+          title: 'Blog Posts',
+          subtitle: 'Stay informed with the latest Aveenix platform developments, industry trends, and expert insights',
+          icon: BookOpen
+        };
+      case 'community':
+        return {
+          title: 'Community',
+          subtitle: 'Connect with fellow users, share experiences, and get help from our vibrant community',
+          icon: Users
+        };
+      case 'discussions':
+        return {
+          title: 'Discussions',
+          subtitle: 'Ask questions, share solutions, and collaborate on technical challenges with experts',
+          icon: MessageSquare
+        };
+      default:
+        return {
+          title: 'Blog & Community',
+          subtitle: 'Insights, discussions, and community collaboration',
+          icon: BookOpen
+        };
+    }
+  };
+
+  const renderBanner = () => {
+    const config = getBannerConfig(activeTab);
+    const IconComponent = config.icon;
+    
+    return (
+      <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden">
+        <div className="absolute inset-0" style={{
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
+        }}></div>
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="text-center">
+            <div className="flex items-center justify-center mb-3">
+              <div className="p-3 rounded-full backdrop-blur-sm border" style={{
+                backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, white)',
+                borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+              }}>
+                <IconComponent className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+              </div>
+            </div>
+            
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-3">
+              {config.title}
+            </h1>
+            <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
+              {config.subtitle}
+            </p>
+          </div>
+        </div>
+        
+        {/* Decorative Elements */}
+        <div className="absolute top-0 left-0 w-24 h-24 rounded-full -translate-x-12 -translate-y-12 animate-pulse" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+        <div className="absolute bottom-0 right-0 w-32 h-32 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+        <div className="absolute top-1/2 left-1/4 w-16 h-16 rounded-full animate-bounce delay-500" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
+        <div className="absolute top-1/3 right-1/3 w-8 h-8 rounded-full animate-ping delay-700" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
+      </div>
+    );
+  };
+
+  // Mock blog posts data focused on Aveenix platform themes
+  const blogPosts: BlogPost[] = [
+    {
+      id: '1',
+      title: 'Building the Future of Unified SaaS + E-Commerce Platforms',
+      excerpt: 'Explore how Aveenix Hub is revolutionizing business operations by combining e-commerce, business SaaS, and AI tools in one comprehensive platform.',
+      content: 'The future of business platforms lies in unification...',
+      author: {
+        name: 'Sarah Chen',
+        avatar: '/api/placeholder/40/40',
+        role: 'Platform Architect'
+      },
+      category: 'Platform Updates',
+      tags: ['SaaS', 'E-Commerce', 'Platform Strategy'],
+      publishedAt: '2024-07-18',
+      readTime: 8,
+      views: 2847,
+      likes: 156,
+      comments: 23,
+      featured: true,
+      image: '/api/placeholder/600/300'
+    },
+    {
+      id: '2',
+      title: 'Maximizing ROI with Jarvis AI Business Suite',
+      excerpt: 'Learn how businesses are achieving 40% efficiency gains using Jarvis AI for CRM, invoicing, and analytics automation.',
+      content: 'AI-powered business automation is no longer a luxury...',
+      author: {
+        name: 'Marcus Thompson',
+        avatar: '/api/placeholder/40/40',
+        role: 'AI Solutions Expert'
+      },
+      category: 'Business Intelligence',
+      tags: ['AI', 'ROI', 'Automation', 'Business Intelligence'],
+      publishedAt: '2024-07-17',
+      readTime: 6,
+      views: 1923,
+      likes: 98,
+      comments: 17,
+      featured: true,
+      image: '/api/placeholder/600/300'
+    },
+    {
+      id: '3',
+      title: 'E-Commerce Success: From Zero to Six Figures with Aveenix',
+      excerpt: 'Real success stories from vendors who built thriving marketplace businesses using Aveenix\'s comprehensive e-commerce tools.',
+      content: 'Starting an e-commerce business has never been easier...',
+      author: {
+        name: 'Emily Rodriguez',
+        avatar: '/api/placeholder/40/40',
+        role: 'E-Commerce Strategist'
+      },
+      category: 'Success Stories',
+      tags: ['E-Commerce', 'Vendor Success', 'Marketplace'],
+      publishedAt: '2024-07-16',
+      readTime: 5,
+      views: 3156,
+      likes: 203,
+      comments: 34,
+      featured: false,
+      image: '/api/placeholder/600/300'
+    },
+    {
+      id: '4',
+      title: 'Modular Architecture: Why Odoo-Style Platforms Win',
+      excerpt: 'Deep dive into the architectural advantages of modular platform design and how it benefits growing businesses.',
+      content: 'Modular architecture provides unprecedented flexibility...',
+      author: {
+        name: 'David Kumar',
+        avatar: '/api/placeholder/40/40',
+        role: 'Technical Lead'
+      },
+      category: 'Technical Insights',
+      tags: ['Architecture', 'Scalability', 'Development'],
+      publishedAt: '2024-07-15',
+      readTime: 10,
+      views: 1567,
+      likes: 87,
+      comments: 12,
+      featured: false,
+      image: '/api/placeholder/600/300'
+    },
+    {
+      id: '5',
+      title: 'Customer Portal Revolution: Unified Experience Across All Modules',
+      excerpt: 'How the universal customer portal creates seamless experiences whether customers are shopping, managing services, or accessing support.',
+      content: 'Customer experience consistency across multiple business modules...',
+      author: {
+        name: 'Lisa Wang',
+        avatar: '/api/placeholder/40/40',
+        role: 'UX Director'
+      },
+      category: 'User Experience',
+      tags: ['Customer Portal', 'UX', 'Integration'],
+      publishedAt: '2024-07-14',
+      readTime: 7,
+      views: 2234,
+      likes: 134,
+      comments: 19,
+      featured: false,
+      image: '/api/placeholder/600/300'
+    },
+    {
+      id: '6',
+      title: 'Security First: Enterprise-Grade Protection for Growing Businesses',
+      excerpt: 'Understanding Aveenix\'s multi-layered security approach that protects your business data while maintaining user-friendly interfaces.',
+      content: 'Security doesn\'t have to compromise usability...',
+      author: {
+        name: 'Robert Kim',
+        avatar: '/api/placeholder/40/40',
+        role: 'Security Engineer'
+      },
+      category: 'Security',
+      tags: ['Security', 'Enterprise', 'Data Protection'],
+      publishedAt: '2024-07-13',
+      readTime: 9,
+      views: 1789,
+      likes: 76,
+      comments: 8,
+      featured: false,
+      image: '/api/placeholder/600/300'
+    }
+  ];
+
+  // Mock community posts data
+  const communityPosts: CommunityPost[] = [
+    {
+      id: '1',
+      title: 'Best practices for setting up multi-vendor marketplace?',
+      content: 'I\'m planning to launch a marketplace with 50+ vendors. What are the key configuration steps in Aveenix to ensure smooth operations?',
+      author: {
+        name: 'Jennifer Adams',
+        avatar: '/api/placeholder/40/40',
+        reputation: 487
+      },
+      category: 'E-Commerce',
+      replies: 12,
+      views: 234,
+      lastActivity: '2 hours ago',
+      solved: true,
+      tags: ['Marketplace', 'Vendors', 'Setup']
+    },
+    {
+      id: '2',
+      title: 'Jarvis AI Analytics integration with external CRM?',
+      content: 'Has anyone successfully integrated Jarvis AI with Salesforce? Looking for documentation or examples.',
+      author: {
+        name: 'Michael Brown',
+        avatar: '/api/placeholder/40/40',
+        reputation: 623
+      },
+      category: 'Integration',
+      replies: 8,
+      views: 156,
+      lastActivity: '4 hours ago',
+      solved: false,
+      tags: ['Jarvis AI', 'CRM', 'Integration']
+    },
+    {
+      id: '3',
+      title: 'Custom domain setup for automotive workshop module',
+      content: 'Need help configuring custom domain for the workshop booking system. DNS settings seem correct but still getting errors.',
+      author: {
+        name: 'Carlos Rodriguez',
+        avatar: '/api/placeholder/40/40',
+        reputation: 298
+      },
+      category: 'Technical Support',
+      replies: 15,
+      views: 387,
+      lastActivity: '1 day ago',
+      solved: true,
+      tags: ['Custom Domain', 'Workshop', 'DNS']
+    },
+    {
+      id: '4',
+      title: 'Feature Request: Bulk product import via CSV',
+      content: 'Would love to see CSV import functionality for products. Currently managing 1000+ products and manual entry is time-consuming.',
+      author: {
+        name: 'Emma Wilson',
+        avatar: '/api/placeholder/40/40',
+        reputation: 445
+      },
+      category: 'Feature Requests',
+      replies: 23,
+      views: 567,
+      lastActivity: '2 days ago',
+      solved: false,
+      tags: ['CSV Import', 'Products', 'Feature Request']
+    },
+    {
+      id: '5',
+      title: 'Payment gateway configuration for New Zealand businesses',
+      content: 'What payment gateways work best for NZ-based businesses? Looking for recommendations and setup guides.',
+      author: {
+        name: 'Sophie Taylor',
+        avatar: '/api/placeholder/40/40',
+        reputation: 356
+      },
+      category: 'Payments',
+      replies: 19,
+      views: 445,
+      lastActivity: '3 days ago',
+      solved: true,
+      tags: ['Payments', 'New Zealand', 'Setup']
+    }
+  ];
+
+  const categories = [
+    { name: 'Platform Updates', icon: TrendingUp },
+    { name: 'Business Intelligence', icon: BarChart3 }, 
+    { name: 'Success Stories', icon: Trophy },
+    { name: 'Technical Insights', icon: Code },
+    { name: 'User Experience', icon: Smartphone },
+    { name: 'Security', icon: Shield },
+    { name: 'E-Commerce', icon: ShoppingCart },
+    { name: 'Integration', icon: Puzzle },
+    { name: 'Technical Support', icon: HelpCircle },
+    { name: 'Feature Requests', icon: Gift },
+    { name: 'Payments', icon: CreditCard }
+  ];
+
+  const filteredBlogPosts = blogPosts.filter(post => {
+    const matchesCategory = selectedCategory === 'all' || post.category === selectedCategory;
+    return matchesCategory;
+  });
+
+  const filteredCommunityPosts = communityPosts.filter(post => {
+    const matchesCategory = selectedCategory === 'all' || post.category === selectedCategory;
+    return matchesCategory;
+  });
+
+  const featuredPosts = blogPosts.filter(post => post.featured);
+
+  const handleCreatePost = () => {
+    if (newPost.title && newPost.content) {
+      console.log('Creating community post:', newPost);
+      setNewPost({ title: '', content: '' });
+      setShowCreatePost(false);
+    }
+  };
+
+  const blogNavigation = (
+    <>
+      {[
+        { id: 'blog', label: 'Blog Posts', icon: BookOpen },
+        { id: 'community', label: 'Community', icon: Users },
+        { id: 'discussions', label: 'Discussions', icon: MessageSquare }
+      ].map((tab) => {
+        const IconComponent = tab.icon;
+        return (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`flex items-center space-x-2 py-2 px-4 text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
+              activeTab === tab.id
+                ? 'text-white'
+                : 'text-black hover:text-white'
+            }`}
+          >
+            <IconComponent className="w-4 h-4" />
+            <span>{tab.label}</span>
+          </button>
+        );
+      })}
+    </>
+  );
+
+  return (
+    <MainEcommerceLayout 
+      showSearch={true} 
+      showEcommerceActions={false} 
+      showProductCategories={false}
+      subtitle="Blog"
+      customSubNavContent={blogNavigation}
+    >
+      {/* Dynamic Banner based on active tab */}
+      {renderBanner()}
+
+      {/* Action Buttons Section - Mobile Only */}
+      <div className="lg:hidden bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 py-6">
+        <div className="container mx-auto px-4">
+          <div className="flex justify-center items-center gap-2 max-w-lg mx-auto">
+            <button
+              onClick={() => setActiveTab('blog')}
+              className={`flex items-center justify-center space-x-1.5 px-3 py-2.5 rounded-lg font-semibold text-xs transition-all duration-200 flex-1 min-w-0 ${
+                activeTab === 'blog'
+                  ? 'text-white shadow-lg'
+                  : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:shadow-md border border-gray-200 dark:border-gray-600'
+              }`}
+              style={
+                activeTab === 'blog'
+                  ? { backgroundColor: 'var(--primary-color)' }
+                  : {}
+              }
+            >
+              <BookOpen className="w-3.5 h-3.5 flex-shrink-0" />
+              <span className="truncate">Blog</span>
+            </button>
+            
+            <button
+              onClick={() => setActiveTab('community')}
+              className={`flex items-center justify-center space-x-1.5 px-3 py-2.5 rounded-lg font-semibold text-xs transition-all duration-200 flex-1 min-w-0 ${
+                activeTab === 'community'
+                  ? 'text-white shadow-lg'
+                  : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:shadow-md border border-gray-200 dark:border-gray-600'
+              }`}
+              style={
+                activeTab === 'community'
+                  ? { backgroundColor: 'var(--primary-color)' }
+                  : {}
+              }
+            >
+              <Users className="w-3.5 h-3.5 flex-shrink-0" />
+              <span className="truncate">Community</span>
+            </button>
+            
+            <button
+              onClick={() => setActiveTab('discussions')}
+              className={`flex items-center justify-center space-x-1.5 px-3 py-2.5 rounded-lg font-semibold text-xs transition-all duration-200 flex-1 min-w-0 ${
+                activeTab === 'discussions'
+                  ? 'text-white shadow-lg'
+                  : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:shadow-md border border-gray-200 dark:border-gray-600'
+              }`}
+              style={
+                activeTab === 'discussions'
+                  ? { backgroundColor: 'var(--primary-color)' }
+                  : {}
+              }
+            >
+              <MessageSquare className="w-3.5 h-3.5 flex-shrink-0" />
+              <span className="truncate">Discussions</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div className="container mx-auto px-4 py-5">
+        <div className="flex flex-col lg:flex-row gap-6">
+          {/* Left Sidebar */}
+          <div className="lg:w-1/4 space-y-5">
+            {/* Categories */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border dark:border-gray-700 p-5">
+              <button
+                onClick={() => {
+                  setCategoriesExpanded(!categoriesExpanded);
+                  setSelectedCategory('all');
+                }}
+                className="flex items-center justify-between w-full mb-4 py-1.5 px-2 rounded-lg text-lg font-bold transition-all duration-200 text-white"
+                style={{ backgroundColor: 'var(--primary-color)' }}
+              >
+                <div className="flex items-center space-x-2">
+                  <Layers className="w-4 h-4 flex-shrink-0" />
+                  <span>All Categories</span>
+                </div>
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 text-white ${categoriesExpanded ? 'rotate-180' : ''}`} />
+              </button>
+              
+              {categoriesExpanded && (
+                <div className="space-y-1">
+                  {categories.map(category => {
+                    const IconComponent = category.icon;
+                    const isSelected = selectedCategory === category.name;
+                    
+                    return (
+                      <button
+                        key={category.name}
+                        onClick={() => setSelectedCategory(category.name)}
+                        className={`w-full text-left py-1.5 px-2 rounded-lg text-sm transition-all duration-200 flex items-center space-x-2 ${
+                          isSelected
+                            ? 'text-white'
+                            : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                        }`}
+                        style={
+                          isSelected
+                            ? { backgroundColor: 'var(--primary-color)' }
+                            : {}
+                        }
+                      >
+                        <IconComponent className="w-4 h-4 flex-shrink-0" />
+                        <span>{category.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Recent Posts */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border dark:border-gray-700 p-5">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Recent Posts</h3>
+              <div className="space-y-3">
+                {blogPosts.slice(0, 5).map((post) => (
+                  <div key={post.id} className="flex space-x-3">
+                    <div className="w-16 h-12 bg-gray-200 dark:bg-gray-700 rounded-md flex items-center justify-center">
+                      <BookOpen className="w-4 h-4 text-gray-500 dark:text-gray-400" />
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="text-sm font-medium text-gray-900 dark:text-white line-clamp-2 mb-1">
+                        {post.title}
+                      </h4>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{post.readTime} min read</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Popular Tags */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border dark:border-gray-700 p-5">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Popular Tags</h3>
+              <div className="flex flex-wrap gap-2">
+                {['SaaS', 'E-Commerce', 'AI', 'Business', 'Platform', 'Integration', 'Analytics', 'Security'].map((tag) => (
+                  <Badge key={tag} variant="secondary" className="text-xs cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+                    {tag}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+
+
+          </div>
+
+          {/* Main Content */}
+          <div className="lg:w-3/4">
+            {/* Quick Actions */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border dark:border-gray-700 p-4 mb-5">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-600 dark:text-gray-300">
+                  Showing {filteredBlogPosts.length} posts
+                </span>
+                <Button 
+                  variant="outline" 
+                  onClick={() => setShowCreatePost(!showCreatePost)}
+                  className="flex items-center space-x-2 hover:border-primary transition-colors"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>New Post</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Create Post Modal */}
+            {showCreatePost && (
+              <Card className="mb-6 border dark:border-gray-700">
+                <CardHeader className="pb-4">
+                  <CardTitle className="flex items-center space-x-2">
+                    <Plus className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    <span>Create Community Post</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <Input
+                      placeholder="Post title..."
+                      value={newPost.title}
+                      onChange={(e) => setNewPost({...newPost, title: e.target.value})}
+                      className="border-gray-300 dark:border-gray-600"
+                    />
+                    <Textarea
+                      placeholder="Share your question, insight, or experience..."
+                      value={newPost.content}
+                      onChange={(e) => setNewPost({...newPost, content: e.target.value})}
+                      rows={4}
+                      className="border-gray-300 dark:border-gray-600"
+                    />
+                    <div className="flex justify-end space-x-2">
+                      <Button variant="outline" onClick={() => setShowCreatePost(false)}>
+                        Cancel
+                      </Button>
+                      <Button onClick={handleCreatePost} className="text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        Post to Community
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+            {activeTab === 'blog' && (
+              <div className="space-y-6">
+                {/* Featured Posts */}
+                {featuredPosts.length > 0 && (
+                  <div>
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-5 flex items-center space-x-2">
+                      <Star className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                      <span>Featured Articles</span>
+                    </h2>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                      {featuredPosts.map((post) => (
+                        <Card key={post.id} className="overflow-hidden hover:shadow-lg transition-shadow border dark:border-gray-700">
+                          <div className="aspect-video bg-gray-200 dark:bg-gray-700 relative">
+                            <div className="absolute inset-0 bg-gradient-to-br from-gray-300 to-gray-400 dark:from-gray-600 dark:to-gray-700 flex items-center justify-center">
+                              <BookOpen className="w-16 h-16 text-gray-500 dark:text-gray-400" />
+                            </div>
+                            <Badge className="absolute top-4 left-4 text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
+                              Featured
+                            </Badge>
+                          </div>
+                          <CardContent className="p-5">
+                            <div className="flex items-center space-x-2 mb-3">
+                              <Badge variant="secondary" className="text-xs">{post.category}</Badge>
+                              <span className="text-sm text-gray-500 dark:text-gray-400">{post.readTime} min read</span>
+                            </div>
+                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
+                              {post.title}
+                            </h3>
+                            <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">
+                              {post.excerpt}
+                            </p>
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center">
+                                  <User className="w-4 h-4 text-gray-600 dark:text-gray-300" />
+                                </div>
+                                <div>
+                                  <p className="text-sm font-medium text-gray-900 dark:text-white">{post.author.name}</p>
+                                  <p className="text-xs text-gray-500 dark:text-gray-400">{post.author.role}</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3 text-sm text-gray-500 dark:text-gray-400">
+                                <span className="flex items-center space-x-1">
+                                  <Eye className="w-4 h-4" />
+                                  <span>{post.views}</span>
+                                </span>
+                                <span className="flex items-center space-x-1">
+                                  <Heart className="w-4 h-4" />
+                                  <span>{post.likes}</span>
+                                </span>
+                                <span className="flex items-center space-x-1">
+                                  <MessageSquare className="w-4 h-4" />
+                                  <span>{post.comments}</span>
+                                </span>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {/* All Blog Posts */}
+                <div>
+                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-5 flex items-center space-x-2">
+                    <TrendingUp className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                    <span>Latest Posts</span>
+                  </h2>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {filteredBlogPosts.map((post) => (
+                      <Card key={post.id} className="overflow-hidden hover:shadow-lg transition-shadow border dark:border-gray-700">
+                        <div className="aspect-video bg-gray-200 dark:bg-gray-700 relative">
+                          <div className="absolute inset-0 bg-gradient-to-br from-gray-300 to-gray-400 dark:from-gray-600 dark:to-gray-700 flex items-center justify-center">
+                            <BookOpen className="w-12 h-12 text-gray-500 dark:text-gray-400" />
+                          </div>
+                        </div>
+                        <CardContent className="p-4">
+                          <div className="flex items-center space-x-2 mb-3">
+                            <Badge variant="secondary" className="text-xs">{post.category}</Badge>
+                            <span className="text-xs text-gray-500 dark:text-gray-400">{post.readTime} min read</span>
+                          </div>
+                          <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
+                            {post.title}
+                          </h3>
+                          <p className="text-gray-600 dark:text-gray-300 mb-3 text-sm line-clamp-3">
+                            {post.excerpt}
+                          </p>
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-2">
+                              <div className="w-6 h-6 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center">
+                                <User className="w-3 h-3 text-gray-600 dark:text-gray-300" />
+                              </div>
+                              <p className="text-xs font-medium text-gray-900 dark:text-white">{post.author.name}</p>
+                            </div>
+                            <div className="flex items-center space-x-3 text-xs text-gray-500 dark:text-gray-400">
+                              <span className="flex items-center space-x-1">
+                                <Heart className="w-3 h-3" />
+                                <span>{post.likes}</span>
+                              </span>
+                              <span className="flex items-center space-x-1">
+                                <MessageSquare className="w-3 h-3" />
+                                <span>{post.comments}</span>
+                              </span>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+        {activeTab === 'community' && (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center space-x-2">
+                <Users className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                <span>Community Discussions</span>
+              </h2>
+              <div className="flex items-center space-x-2">
+                <Badge variant="outline">
+                  {filteredCommunityPosts.length} discussions
+                </Badge>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              {filteredCommunityPosts.map((post) => (
+                <Card key={post.id} className="hover:shadow-md transition-shadow border dark:border-gray-700">
+                  <CardContent className="p-5">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <div className="flex items-center space-x-3 mb-3">
+                          <Badge variant="outline" className="border-gray-300 dark:border-gray-600">{post.category}</Badge>
+                          {post.solved && (
+                            <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 border-0">
+                              <Award className="w-3 h-3 mr-1" />
+                              Solved
+                            </Badge>
+                          )}
+                          <div className="flex flex-wrap gap-1">
+                            {post.tags.map((tag) => (
+                              <Badge key={tag} variant="secondary" className="text-xs">
+                                {tag}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                        
+                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                          {post.title}
+                        </h3>
+                        
+                        <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-2">
+                          {post.content}
+                        </p>
+                        
+                        <div className="flex items-center space-x-6 text-sm text-gray-500 dark:text-gray-400">
+                          <div className="flex items-center space-x-2">
+                            <div className="w-6 h-6 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center">
+                              <User className="w-3 h-3 text-gray-600 dark:text-gray-300" />
+                            </div>
+                            <span className="font-medium">{post.author.name}</span>
+                            <span>•</span>
+                            <span>{post.author.reputation} reputation</span>
+                          </div>
+                          <span className="flex items-center space-x-1">
+                            <MessageSquare className="w-4 h-4" />
+                            <span>{post.replies} replies</span>
+                          </span>
+                          <span className="flex items-center space-x-1">
+                            <Eye className="w-4 h-4" />
+                            <span>{post.views} views</span>
+                          </span>
+                          <span className="flex items-center space-x-1">
+                            <Clock className="w-4 h-4" />
+                            <span>{post.lastActivity}</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'discussions' && (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center space-x-2">
+                <MessageSquare className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                <span>Technical Discussions</span>
+              </h2>
+              <div className="flex items-center space-x-2">
+                <Badge variant="outline">
+                  {filteredCommunityPosts.filter(post => post.category === 'Technical' || post.category === 'Development').length} technical posts
+                </Badge>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              {filteredCommunityPosts.map((post) => (
+                <Card key={post.id} className="hover:shadow-md transition-shadow border dark:border-gray-700">
+                  <CardContent className="p-5">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <div className="flex items-center space-x-3 mb-3">
+                          <Badge variant="outline" className="border-gray-300 dark:border-gray-600">{post.category}</Badge>
+                          {post.solved && (
+                            <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 border-0">
+                              <Award className="w-3 h-3 mr-1" />
+                              Solved
+                            </Badge>
+                          )}
+                          <div className="flex flex-wrap gap-1">
+                            {post.tags.map((tag) => (
+                              <Badge key={tag} variant="secondary" className="text-xs">
+                                {tag}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                        
+                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                          {post.title}
+                        </h3>
+                        
+                        <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-2">
+                          {post.content}
+                        </p>
+                        
+                        <div className="flex items-center space-x-6 text-sm text-gray-500 dark:text-gray-400">
+                          <div className="flex items-center space-x-2">
+                            <div className="w-6 h-6 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center">
+                              <User className="w-3 h-3 text-gray-600 dark:text-gray-300" />
+                            </div>
+                            <span className="font-medium">{post.author.name}</span>
+                            <span>•</span>
+                            <span>{post.author.reputation} reputation</span>
+                          </div>
+                          <span className="flex items-center space-x-1">
+                            <MessageSquare className="w-4 h-4" />
+                            <span>{post.replies} replies</span>
+                          </span>
+                          <span className="flex items-center space-x-1">
+                            <Eye className="w-4 h-4" />
+                            <span>{post.views} views</span>
+                          </span>
+                          <span className="flex items-center space-x-1">
+                            <Clock className="w-4 h-4" />
+                            <span>{post.lastActivity}</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Empty State */}
+        {((activeTab === 'blog' && filteredBlogPosts.length === 0) || 
+          ((activeTab === 'community' || activeTab === 'discussions') && filteredCommunityPosts.length === 0)) && (
+          <div className="text-center py-12">
+            <div className="flex justify-center mb-4">
+              {activeTab === 'blog' ? (
+                <BookOpen className="w-16 h-16 text-gray-400" />
+              ) : (
+                <Users className="w-16 h-16 text-gray-400" />
+              )}
+            </div>
+            <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+              No {activeTab === 'blog' ? 'blog posts' : 'discussions'} found
+            </h3>
+            <p className="text-gray-600 dark:text-gray-300">
+              Try adjusting your search terms or category filter.
+            </p>
+          </div>
+        )}
+          </div>
+        </div>
+      </div>
+    </MainEcommerceLayout>
+  );
+}
