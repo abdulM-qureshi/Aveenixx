@@ -33,7 +33,7 @@ export default function ReturnsPolicy() {
   return (
     <MainEcommerceLayout 
       subtitle="Returns Policy"
-      showSearch={false}
+      showSearch={true}
       showEcommerceActions={false}
       showProductCategories={false}
       customSubNavContent={returnsNavigation}

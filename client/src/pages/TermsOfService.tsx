@@ -55,7 +55,7 @@ export default function TermsOfService() {
   return (
     <MainEcommerceLayout 
       subtitle="Legal Policy"
-      showSearch={false}
+      showSearch={true}
       showEcommerceActions={false}
       showProductCategories={false}
       customSubNavContent={termsNavigation}

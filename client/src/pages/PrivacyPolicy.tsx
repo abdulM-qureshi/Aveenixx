@@ -51,7 +51,7 @@ export default function PrivacyPolicy() {
   return (
     <MainEcommerceLayout 
       subtitle="Privacy Policy"
-      showSearch={false}
+      showSearch={true}
       showEcommerceActions={false}
       showProductCategories={false}
       customSubNavContent={privacyNavigation}

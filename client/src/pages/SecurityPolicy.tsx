@@ -34,7 +34,7 @@ export default function SecurityPolicy() {
   return (
     <MainEcommerceLayout 
       subtitle="Security Policy"
-      showSearch={false}
+      showSearch={true}
       showEcommerceActions={false}
       showProductCategories={false}
       customSubNavContent={securityNavigation}

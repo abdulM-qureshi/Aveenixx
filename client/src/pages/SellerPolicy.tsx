@@ -34,7 +34,7 @@ export default function SellerPolicy() {
   return (
     <MainEcommerceLayout 
       subtitle="Seller Policy"
-      showSearch={false}
+      showSearch={true}
       showEcommerceActions={false}
       showProductCategories={false}
       customSubNavContent={sellerNavigation}
