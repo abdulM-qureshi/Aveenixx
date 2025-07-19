@@ -423,6 +423,64 @@ export default function Blog() {
       {/* Dynamic Banner based on active tab */}
       {renderBanner()}
 
+      {/* Action Buttons Section */}
+      <div className="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 py-8">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-wrap justify-center gap-4">
+            <button
+              onClick={() => setActiveTab('blog')}
+              className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 ${
+                activeTab === 'blog'
+                  ? 'text-white shadow-lg'
+                  : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:shadow-md border border-gray-200 dark:border-gray-600'
+              }`}
+              style={
+                activeTab === 'blog'
+                  ? { backgroundColor: 'var(--primary-color)' }
+                  : {}
+              }
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>Blog Posts</span>
+            </button>
+            
+            <button
+              onClick={() => setActiveTab('community')}
+              className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 ${
+                activeTab === 'community'
+                  ? 'text-white shadow-lg'
+                  : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:shadow-md border border-gray-200 dark:border-gray-600'
+              }`}
+              style={
+                activeTab === 'community'
+                  ? { backgroundColor: 'var(--primary-color)' }
+                  : {}
+              }
+            >
+              <Users className="w-4 h-4" />
+              <span>Community</span>
+            </button>
+            
+            <button
+              onClick={() => setActiveTab('discussions')}
+              className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 ${
+                activeTab === 'discussions'
+                  ? 'text-white shadow-lg'
+                  : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:shadow-md border border-gray-200 dark:border-gray-600'
+              }`}
+              style={
+                activeTab === 'discussions'
+                  ? { backgroundColor: 'var(--primary-color)' }
+                  : {}
+              }
+            >
+              <MessageSquare className="w-4 h-4" />
+              <span>Discussions</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
       {/* Mobile Tab Navigation */}
       <div className="lg:hidden bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
         <div className="container mx-auto px-4">
