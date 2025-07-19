@@ -38,35 +38,41 @@ export default function JarvisFloatingChat() {
   // Listen for global events to open chat
   useEffect(() => {
     const handleOpenJarvis = (event: CustomEvent) => {
-      if (!isOpen) {
-        initializeChat();
-        setIsOpen(true);
-      }
-      
-      // If a question was passed, automatically send it as a message
+      // If a question was passed, handle it immediately
       if (event.detail && event.detail.question && event.detail.question.trim()) {
         const question = event.detail.question.trim();
         
-        // Add user message
-        const userMessage: ChatMessage = {
-          id: Date.now().toString(),
+        // Always open chat first
+        if (!isOpen) {
+          setIsOpen(true);
+        }
+        
+        // Initialize with the question instead of the welcome message
+        setChatMessages([{
+          id: 'user-question',
           text: question,
           sender: 'user',
           time: new Date().toLocaleTimeString()
-        };
-
-        setChatMessages(prev => [...prev, userMessage]);
-
+        }]);
+        
         // Generate AI response
         setTimeout(() => {
           const jarvisResponse: ChatMessage = {
-            id: (Date.now() + 1).toString(),
+            id: 'jarvis-response',
             text: `I understand you're asking about: "${question}". Let me provide you with a comprehensive analysis. Based on my business intelligence and current platform data, here are my recommendations tailored specifically to your situation. This conversation remains completely private and encrypted in your secure profile.`,
             sender: 'jarvis',
             time: new Date().toLocaleTimeString()
           };
           setChatMessages(prev => [...prev, jarvisResponse]);
         }, 1500);
+        
+        setIsInitialized(true);
+      } else {
+        // No question - just open with welcome message
+        if (!isOpen) {
+          initializeChat();
+          setIsOpen(true);
+        }
       }
     };
 
