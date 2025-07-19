@@ -314,7 +314,7 @@ export default function UniversalSearch({
           </div>
           
           {/* Action Buttons Area - Still on white background */}
-          <div className="flex items-center pr-5 mr-1 space-x-1 h-full">
+          <div className="flex items-center pr-6 mr-2 space-x-1 h-full">
             {/* Loading Indicator */}
             {isLoading && (
               <div className="flex items-center justify-center w-5 h-5">
