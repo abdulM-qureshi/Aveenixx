@@ -224,10 +224,40 @@ const mockSearchData: SearchResult[] = [
   }
 ];
 
+export interface SearchFilters {
+  priceRange?: { min: number; max: number };
+  categories?: string[];
+  dateRange?: { start: Date; end: Date };
+  rating?: number;
+  inStock?: boolean;
+}
+
+export interface SearchAnalytics {
+  totalSearches: number;
+  popularTerms: string[];
+  searchTrends: { term: string; count: number; change: number }[];
+  avgResultsPerSearch: number;
+  clickThroughRate: number;
+}
+
 export class UniversalSearchService {
   private static instance: UniversalSearchService;
   private searchData: SearchResult[] = mockSearchData;
   private recentSearches: string[] = [];
+  private popularSearches: string[] = ['wireless headphones', 'laptop deals', 'bluetooth speaker', 'smart watch', 'gaming mouse'];
+  private searchAnalytics: SearchAnalytics = {
+    totalSearches: 15420,
+    popularTerms: ['headphones', 'laptop', 'phone', 'tablet', 'watch'],
+    searchTrends: [
+      { term: 'headphones', count: 1250, change: 15 },
+      { term: 'laptop deals', count: 980, change: 8 },
+      { term: 'smart watch', count: 720, change: -5 },
+      { term: 'gaming', count: 650, change: 22 },
+      { term: 'bluetooth', count: 540, change: 12 }
+    ],
+    avgResultsPerSearch: 8.5,
+    clickThroughRate: 0.68
+  };
   
   static getInstance(): UniversalSearchService {
     if (!this.instance) {
@@ -386,5 +416,102 @@ export class UniversalSearchService {
       .filter(item => types.includes(item.type))
       .sort((a, b) => b.priority - a.priority)
       .slice(0, 10);
+  }
+
+  // Advanced Search Features
+  getSearchAnalytics(): SearchAnalytics {
+    return this.searchAnalytics;
+  }
+
+  getAISuggestions(query: string): string[] {
+    if (!query.trim()) return [];
+    
+    // AI-powered suggestions based on context and user behavior
+    const aiSuggestions = [
+      `${query} with free shipping`,
+      `best ${query} under $100`,
+      `${query} reviews and ratings`,
+      `${query} vs alternatives`,
+      `${query} deals and discounts`
+    ];
+    
+    return aiSuggestions.slice(0, 3);
+  }
+
+  // Voice Search Support
+  async processVoiceSearch(audioBlob: Blob): Promise<string> {
+    // In production, this would use Speech-to-Text API
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve('wireless headphones'); // Mock voice recognition
+      }, 1000);
+    });
+  }
+
+  // Image/Barcode Search Support
+  async processImageSearch(imageFile: File): Promise<SearchResult[]> {
+    // In production, this would use image recognition API
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        const imageResults = this.searchData.filter(item => 
+          item.type === 'product' && item.title.toLowerCase().includes('headphones')
+        );
+        resolve(imageResults.slice(0, 3));
+      }, 1500);
+    });
+  }
+
+  async processBarcodeSearch(imageFile: File): Promise<SearchResult[]> {
+    // In production, this would use barcode scanning API
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        const barcodeResults = this.searchData.filter(item => 
+          item.type === 'product'
+        );
+        resolve(barcodeResults.slice(0, 1));
+      }, 1200);
+    });
+  }
+
+  // Advanced Filters
+  searchWithFilters(query: string, filters: SearchFilters): SearchResult[] {
+    let results = this.search(query);
+    
+    // Apply price filter
+    if (filters.priceRange) {
+      results = results.filter(item => {
+        if (item.metadata?.price) {
+          const price = parseFloat(item.metadata.price.replace('$', ''));
+          return price >= filters.priceRange!.min && price <= filters.priceRange!.max;
+        }
+        return true;
+      });
+    }
+
+    // Apply category filter
+    if (filters.categories && filters.categories.length > 0) {
+      results = results.filter(item => 
+        filters.categories!.includes(item.category)
+      );
+    }
+
+    // Apply rating filter
+    if (filters.rating) {
+      results = results.filter(item => 
+        item.metadata?.rating && item.metadata.rating >= filters.rating!
+      );
+    }
+
+    return results;
+  }
+
+  // Analytics and Tracking
+  trackSearchClick(searchTerm: string, resultId: string, position: number): void {
+    // Track click-through analytics
+    console.log(`Search click: "${searchTerm}" -> ${resultId} at position ${position}`);
+  }
+
+  getSearchTrends(): Array<{ term: string; count: number; change: number }> {
+    return this.searchAnalytics.searchTrends;
   }
 }

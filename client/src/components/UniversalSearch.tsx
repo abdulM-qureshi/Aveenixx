@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
-import { Search, Clock, TrendingUp, Filter, X, ArrowRight, Star } from 'lucide-react';
+import { Search, Clock, TrendingUp, Filter, X, ArrowRight, Star, Mic, MicOff, Camera, QrCode, Brain, BarChart3, Sparkles } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
 import { UniversalSearchService, SearchResult, searchCategories } from '@/lib/universalSearch';
 import { useLocation } from 'wouter';
 
@@ -22,15 +23,27 @@ export default function UniversalSearch({
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
+  const [isVoiceRecording, setIsVoiceRecording] = useState(false);
+  const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  const [popularSearches, setPopularSearches] = useState<string[]>([]);
+  const [aiSuggestions, setAiSuggestions] = useState<string[]>([]);
+  const [searchAnalytics, setSearchAnalytics] = useState<any>(null);
   const [, navigate] = useLocation();
   
   const searchRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const searchService = UniversalSearchService.getInstance();
 
   useEffect(() => {
-    // Load recent searches on component mount
+    // Load recent searches, popular searches, and analytics on component mount
     searchService.loadRecentSearches();
+    setRecentSearches(searchService.getRecentSearches());
+    setPopularSearches(searchService.getPopularSearches());
+    setSearchAnalytics(searchService.getSearchAnalytics());
   }, []);
 
   useEffect(() => {
@@ -73,10 +86,12 @@ export default function UniversalSearch({
       });
       setResults(searchResults);
       setSuggestions(searchService.getSearchSuggestions(query));
+      setAiSuggestions(searchService.getAISuggestions(query));
       setIsLoading(false);
     } else {
       setResults([]);
       setSuggestions(searchService.getPopularSearches());
+      setAiSuggestions([]);
     }
   }, [query, activeFilters]);
 
@@ -93,6 +108,7 @@ export default function UniversalSearch({
   };
 
   const handleResultClick = (result: SearchResult) => {
+    searchService.trackSearchClick(query, result.id, results.indexOf(result));
     navigate(result.url);
     setIsOpen(false);
     setQuery('');
@@ -119,6 +135,77 @@ export default function UniversalSearch({
     setQuery('');
     setResults([]);
     inputRef.current?.focus();
+  };
+
+  // Advanced Feature Handlers
+  const handleVoiceSearch = async () => {
+    if (!navigator.mediaDevices) {
+      alert('Voice search not supported in this browser');
+      return;
+    }
+
+    try {
+      if (isVoiceRecording) {
+        if (mediaRecorderRef.current) {
+          mediaRecorderRef.current.stop();
+          setIsVoiceRecording(false);
+        }
+      } else {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mediaRecorder = new MediaRecorder(stream);
+        mediaRecorderRef.current = mediaRecorder;
+        
+        const audioChunks: Blob[] = [];
+        mediaRecorder.addEventListener('dataavailable', (event) => {
+          audioChunks.push(event.data);
+        });
+        
+        mediaRecorder.addEventListener('stop', async () => {
+          const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+          const transcription = await searchService.processVoiceSearch(audioBlob);
+          setQuery(transcription);
+          stream.getTracks().forEach(track => track.stop());
+        });
+        
+        mediaRecorder.start();
+        setIsVoiceRecording(true);
+      }
+    } catch (error) {
+      console.error('Voice search error:', error);
+      alert('Unable to access microphone');
+    }
+  };
+
+  const handleImageSearch = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    
+    setIsLoading(true);
+    try {
+      const results = await searchService.processImageSearch(file);
+      setResults(results);
+      setQuery('Image search results');
+      setIsOpen(true);
+    } catch (error) {
+      console.error('Image search error:', error);
+    }
+    setIsLoading(false);
+  };
+
+  const handleBarcodeSearch = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    
+    setIsLoading(true);
+    try {
+      const results = await searchService.processBarcodeSearch(file);
+      setResults(results);
+      setQuery('Barcode search results');
+      setIsOpen(true);
+    } catch (error) {
+      console.error('Barcode search error:', error);
+    }
+    setIsLoading(false);
   };
 
   const groupedResults = results.reduce((groups, result) => {
@@ -185,15 +272,47 @@ export default function UniversalSearch({
               </div>
             )}
             
-            {/* Clear Button */}
-            {query && (
+            {/* Advanced Search Features */}
+            <div className="flex items-center space-x-1">
+              {/* Voice Search */}
               <button
-                onClick={clearQuery}
-                className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
+                onClick={handleVoiceSearch}
+                className={`p-1 rounded-full transition-all duration-200 ${
+                  isVoiceRecording 
+                    ? 'text-red-500 bg-red-50 dark:bg-red-900/20 animate-pulse' 
+                    : 'hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400'
+                }`}
+                title={isVoiceRecording ? 'Stop recording' : 'Voice search'}
               >
-                <X className="w-4 h-4 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" />
+                {isVoiceRecording ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
               </button>
-            )}
+
+              {/* Advanced Options */}
+              <button
+                onClick={() => setShowAdvancedOptions(!showAdvancedOptions)}
+                className={`p-1 rounded-full transition-colors ${
+                  showAdvancedOptions
+                    ? 'text-white'
+                    : 'hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400'
+                }`}
+                style={{
+                  backgroundColor: showAdvancedOptions ? 'var(--primary-color)' : 'transparent'
+                }}
+                title="Advanced options"
+              >
+                <Sparkles className="w-4 h-4" />
+              </button>
+
+              {/* Clear Button */}
+              {query && (
+                <button
+                  onClick={clearQuery}
+                  className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
+                >
+                  <X className="w-4 h-4 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" />
+                </button>
+              )}
+            </div>
           </div>
           
           {/* Yellow Search Circle - Perfect Circle */}
@@ -272,13 +391,69 @@ export default function UniversalSearch({
                 </div>
               )}
 
+              {/* Advanced Options Panel */}
+              {showAdvancedOptions && (
+                <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+                  <div className="flex items-center space-x-2 mb-3">
+                    <Brain className="w-4 h-4 text-purple-500" />
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Advanced Search</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {/* Image Search */}
+                    <button
+                      onClick={() => fileInputRef.current?.click()}
+                      className="flex items-center space-x-2 p-2 rounded-md border border-gray-200 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800 text-sm"
+                    >
+                      <Camera className="w-4 h-4 text-blue-500" />
+                      <span>Image Search</span>
+                    </button>
+                    
+                    {/* Barcode Search */}
+                    <button
+                      onClick={() => fileInputRef.current?.click()}
+                      className="flex items-center space-x-2 p-2 rounded-md border border-gray-200 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800 text-sm"
+                    >
+                      <QrCode className="w-4 h-4 text-green-500" />
+                      <span>Barcode Scan</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Search Analytics */}
+              {searchAnalytics && !query.trim() && (
+                <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+                  <div className="flex items-center space-x-2 mb-3">
+                    <BarChart3 className="w-4 h-4 text-indigo-500" />
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Search Trends</span>
+                  </div>
+                  <div className="space-y-2">
+                    {searchAnalytics.searchTrends.slice(0, 3).map((trend, index) => (
+                      <button
+                        key={index}
+                        onClick={() => handleSuggestionClick(trend.term)}
+                        className="w-full flex items-center justify-between px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700"
+                      >
+                        <div className="flex items-center space-x-2">
+                          <TrendingUp className="w-3 h-3 text-gray-400" />
+                          <span className="text-sm text-gray-700 dark:text-gray-300">{trend.term}</span>
+                        </div>
+                        <div className={`text-xs px-2 py-1 rounded ${trend.change > 0 ? 'text-green-600 bg-green-100' : 'text-red-600 bg-red-100'}`}>
+                          {trend.change > 0 ? '+' : ''}{trend.change}%
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* No Query - Show Suggestions */}
               {!query.trim() && !isLoading && (
                 <div className="p-4">
                   <div className="flex items-center space-x-2 mb-3">
                     <Clock className="w-4 h-4 text-gray-400" />
                     <span className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                      {searchService.getRecentSearches().length > 0 ? 'Recent Searches' : 'Popular Searches'}
+                      {recentSearches.length > 0 ? 'Recent Searches' : 'Popular Searches'}
                     </span>
                   </div>
                   <div className="space-y-1">
@@ -288,6 +463,28 @@ export default function UniversalSearch({
                         onClick={() => handleSuggestionClick(suggestion)}
                         className="w-full text-left px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-sm text-gray-700 dark:text-gray-300"
                       >
+                        {suggestion}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* AI Suggestions */}
+              {aiSuggestions.length > 0 && query.trim() && (
+                <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+                  <div className="flex items-center space-x-2 mb-3">
+                    <Brain className="w-4 h-4 text-purple-500" />
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">AI Suggestions</span>
+                  </div>
+                  <div className="space-y-1">
+                    {aiSuggestions.map((suggestion, index) => (
+                      <button
+                        key={index}
+                        onClick={() => handleSuggestionClick(suggestion)}
+                        className="w-full text-left px-3 py-2 rounded-md hover:bg-purple-50 dark:hover:bg-purple-900/20 text-sm text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800"
+                      >
+                        <Sparkles className="w-3 h-3 inline mr-2" />
                         {suggestion}
                       </button>
                     ))}
@@ -402,6 +599,15 @@ export default function UniversalSearch({
           </CardContent>
         </Card>
       )}
+
+      {/* Hidden File Inputs */}
+      <input
+        type="file"
+        ref={fileInputRef}
+        accept="image/*"
+        style={{ display: 'none' }}
+        onChange={handleImageSearch}
+      />
     </div>
   );
 }
