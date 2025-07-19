@@ -503,10 +503,11 @@ export default function Blog() {
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
               <button
                 onClick={() => setCategoriesExpanded(!categoriesExpanded)}
-                className="flex items-center justify-between w-full mb-4 text-lg font-bold text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+                className="flex items-center justify-between w-full mb-4 py-1.5 px-2 rounded-lg text-lg font-bold text-white transition-all duration-200"
+                style={{ backgroundColor: 'var(--primary-color)' }}
               >
                 <span>Categories</span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${categoriesExpanded ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 text-white ${categoriesExpanded ? 'rotate-180' : ''}`} />
               </button>
               
               {categoriesExpanded && (
