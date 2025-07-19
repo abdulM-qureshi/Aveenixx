@@ -11,6 +11,7 @@ import {
   ArrowLeft
 } from 'lucide-react';
 import { Link } from 'wouter';
+import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
 export default function Favourites() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -103,7 +104,7 @@ export default function Favourites() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <MainEcommerceLayout>
       <div className="max-w-7xl mx-auto p-6">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
@@ -308,6 +309,6 @@ export default function Favourites() {
           </div>
         )}
       </div>
-    </div>
+    </MainEcommerceLayout>
   );
 }
