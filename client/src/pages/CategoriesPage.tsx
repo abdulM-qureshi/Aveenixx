@@ -1285,18 +1285,7 @@ function CategoriesPage() {
                   )}
                 </div>
                 
-                {/* Current Selection Breadcrumb */}
-                {(selectedCategory || selectedSubcategory) && (
-                  <div className="mb-3 p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
-                    <div className="text-sm text-muted-foreground">Currently viewing:</div>
-                    <div className="font-medium text-sm">
-                      {selectedSubcategory 
-                        ? `${categories.find(cat => cat.id === selectedCategory)?.name} → ${categories.find(cat => cat.id === selectedCategory)?.subcategories.find(sub => sub.id === selectedSubcategory)?.name}`
-                        : categories.find(cat => cat.id === selectedCategory)?.name
-                      }
-                    </div>
-                  </div>
-                )}
+
                 
                 <CategoryTree />
               </CardContent>
