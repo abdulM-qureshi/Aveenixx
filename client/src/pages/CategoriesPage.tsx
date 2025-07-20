@@ -1026,36 +1026,40 @@ export default function CategoriesPage() {
           </div>
           
           {/* Quick Filters - Always Visible */}
-          <div className="flex items-center gap-3 mb-3">
-            <Button
-              variant={showOnSaleOnly ? "default" : "outline"}
-              size="sm"
-              onClick={() => setShowOnSaleOnly(!showOnSaleOnly)}
-            >
-              On Sale
-            </Button>
+          <div className="space-y-3 mb-3">
+            {/* First Row - On Sale Button */}
+            <div className="flex items-center">
+              <Button
+                variant={showOnSaleOnly ? "default" : "outline"}
+                size="sm"
+                onClick={() => setShowOnSaleOnly(!showOnSaleOnly)}
+              >
+                On Sale
+              </Button>
+            </div>
             
-            {/* Star Rating Dropdown - shows selected rating */}
-            <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
-              <SelectTrigger className="w-36 h-9">
-                <div className="flex items-center gap-2">
-                  {ratingFilter === 0 ? (
-                    <>
-                      <Star className="h-4 w-4" style={{ color: 'var(--primary-color)' }} />
-                      <span>Any Rating</span>
-                    </>
-                  ) : (
-                    <>
-                      <div className="flex">
-                        {[...Array(ratingFilter)].map((_, i) => (
-                          <Star key={i} className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                        ))}
-                      </div>
-                      <span>{ratingFilter}+ Stars</span>
-                    </>
-                  )}
-                </div>
-              </SelectTrigger>
+            {/* Second Row - Star Rating Dropdown */}
+            <div className="flex items-center">
+              <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
+                <SelectTrigger className="w-36 h-9">
+                  <div className="flex items-center gap-2">
+                    {ratingFilter === 0 ? (
+                      <>
+                        <Star className="h-4 w-4" style={{ color: 'var(--primary-color)' }} />
+                        <span>Any Rating</span>
+                      </>
+                    ) : (
+                      <>
+                        <div className="flex">
+                          {[...Array(ratingFilter)].map((_, i) => (
+                            <Star key={i} className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                          ))}
+                        </div>
+                        <span>{ratingFilter}+ Stars</span>
+                      </>
+                    )}
+                  </div>
+                </SelectTrigger>
               <SelectContent>
                 <SelectItem value="0">
                   <div className="flex items-center gap-2">
@@ -1113,6 +1117,7 @@ export default function CategoriesPage() {
                 </SelectItem>
               </SelectContent>
             </Select>
+            </div>
           </div>
         
           {showAdvancedFilters && (
