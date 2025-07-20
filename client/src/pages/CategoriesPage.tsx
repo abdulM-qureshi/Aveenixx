@@ -528,12 +528,12 @@ export default function CategoriesPage() {
             />
           </div>
           
-          {/* Action Icons - Clean Display Without Background */}
-          <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10">
-            <div className="flex flex-col gap-1">
+          {/* Action Icons - Properly Spaced in Right Side Area */}
+          <div className="absolute inset-y-3 right-1 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 flex flex-col justify-center">
+            <div className="flex flex-col gap-3">
               {/* Compare */}
               <button 
-                className="p-1.5 rounded-full hover:scale-105 transition-all duration-200" 
+                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
                 title="Compare"
                 onClick={() => toggleCompare(product.id)}
               >
@@ -543,7 +543,7 @@ export default function CategoriesPage() {
               
               {/* Favourite */}
               <button 
-                className="p-1.5 rounded-full hover:scale-105 transition-all duration-200" 
+                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
                 title="Add to Favourites"
                 onClick={() => toggleWishlist(product.id)}
               >
@@ -553,7 +553,7 @@ export default function CategoriesPage() {
               
               {/* Notification */}
               <button 
-                className="p-1.5 rounded-full hover:scale-105 transition-all duration-200" 
+                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
                 title={notificationProducts.includes(product.id) ? "Remove Price Alert" : "Set Price Alert"}
                 onClick={() => {
                   toggleNotification(product.id);
@@ -567,7 +567,7 @@ export default function CategoriesPage() {
               
               {/* Quick View */}
               <button 
-                className="p-1.5 rounded-full hover:scale-105 transition-all duration-200" 
+                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
                 title="Quick View"
                 onClick={() => {
                   console.log('Quick view for:', product.name);
@@ -585,7 +585,7 @@ export default function CategoriesPage() {
               
               {/* Wishlist */}
               <button 
-                className="p-1.5 rounded-full hover:scale-105 transition-all duration-200" 
+                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
                 title={actualWishlistProducts.includes(product.id) ? "Remove from Wishlist" : "Add to Wishlist"}
                 onClick={() => {
                   toggleActualWishlist(product.id);
