@@ -155,15 +155,19 @@ export default function CategoryNavigation() {
           sidebarOpen ? "w-80" : "w-16"
         )}>
           <div className="p-2 border-b">
-            <div className="flex items-center gap-2 mb-3">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setSidebarOpen(!sidebarOpen)}
+            <div className="mb-3">
+              <button
+                onClick={() => {
+                  if (sidebarOpen) {
+                    handleCategorySelect('all');
+                  } else {
+                    setSidebarOpen(true);
+                  }
+                }}
                 className={cn(
-                  "p-2 rounded-lg transition-colors",
+                  "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors",
                   selectedCategory === 'all' 
-                    ? "text-black" 
+                    ? "text-black font-semibold" 
                     : "text-foreground hover:bg-muted"
                 )}
                 style={{
@@ -171,23 +175,12 @@ export default function CategoryNavigation() {
                 }}
               >
                 <Menu className="h-4 w-4" />
-              </Button>
-              {sidebarOpen && (
-                <button
-                  onClick={() => handleCategorySelect('all')}
-                  className={cn(
-                    "flex-1 text-left font-semibold px-3 py-2 rounded-lg transition-colors",
-                    selectedCategory === 'all' 
-                      ? "text-black" 
-                      : "text-foreground hover:bg-muted"
-                  )}
-                  style={{
-                    backgroundColor: selectedCategory === 'all' ? 'var(--primary-color)' : 'transparent'
-                  }}
-                >
-                  Categories
-                </button>
-              )}
+                {sidebarOpen && (
+                  <span className="flex-1 font-semibold">
+                    Categories
+                  </span>
+                )}
+              </button>
             </div>
           </div>
 
