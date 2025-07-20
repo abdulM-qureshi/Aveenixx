@@ -760,13 +760,107 @@ function CategoriesPage() {
 
 
 
+    // For Sony WH-1000XM5 and MacBook Pro 16" - use Daily Deals card structure
+    if (product.name === "Sony WH-1000XM5" || product.name === "MacBook Pro 16\"") {
+      const discountPercentage = product.originalPrice > product.price 
+        ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+        : 0;
+
+      return (
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-1">
+          {/* Bell icon for price alerts - top left */}
+          <div className="absolute top-3 left-3 z-10">
+            <button 
+              className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+              title="Price Alert"
+              onClick={() => togglePriceAlert(product.id)}
+            >
+              <Bell className={`w-3.5 h-3.5 ${priceAlerts.includes(product.id) ? 'fill-current' : ''}`}
+                    style={{color: priceAlerts.includes(product.id) ? 'var(--primary-color)' : '#6b7280'}} />
+            </button>
+          </div>
+          
+          {/* Product Image */}
+          <div className="relative overflow-hidden">
+            <img 
+              src={product.images?.[currentImageIndex] || product.image} 
+              alt={product.name} 
+              className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" 
+            />
+            
+            {/* Action Icons - Hidden by default, show on hover */}
+            <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+              <div className="flex flex-col gap-1">
+                <button 
+                  className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                  title="Add to Wishlist"
+                  onClick={() => toggleWishlist(product.id)}
+                >
+                  <Heart className={`w-3.5 h-3.5 ${wishlistProducts.includes(product.id) ? 'fill-current' : ''}`}
+                         style={{color: wishlistProducts.includes(product.id) ? 'var(--primary-color)' : '#6b7280'}} />
+                </button>
+                <button 
+                  className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                  title="Quick View"
+                  onClick={() => setQuickViewProduct(product)}
+                >
+                  <Eye className="w-3.5 h-3.5" style={{color: '#6b7280'}} />
+                </button>
+                <button 
+                  className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                  title="Compare"
+                  onClick={() => toggleCompare(product.id)}
+                >
+                  <Scale className={`w-3.5 h-3.5 ${compareProducts.includes(product.id) ? 'fill-current' : ''}`}
+                         style={{color: compareProducts.includes(product.id) ? 'var(--primary-color)' : '#6b7280'}} />
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          {/* Product Details */}
+          <div className="p-4">
+            {/* Product Name */}
+            <h3 className="font-semibold text-sm mb-2 text-gray-900 dark:text-white line-clamp-2">
+              {product.name}
+            </h3>
+            
+            {/* Rating */}
+            <div className="flex items-center space-x-1 mb-3">
+              <div className="flex text-yellow-400 text-xs">
+                {[...Array(5)].map((_, i) => (
+                  <i key={i} className={`fas fa-star ${i < Math.floor(product.rating) ? '' : 'opacity-30'}`} style={{ fontSize: '10px' }}></i>
+                ))}
+              </div>
+              <span className="text-xs text-gray-500 ml-1">({product.reviewCount || 0})</span>
+            </div>
+            
+            {/* Pricing */}
+            <div className="mb-4">
+              <div className="flex items-center space-x-2">
+                <span className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>${product.price.toLocaleString()}</span>
+                {product.originalPrice > product.price && (
+                  <span className="text-sm text-gray-500 line-through">${product.originalPrice.toLocaleString()}</span>
+                )}
+              </div>
+            </div>
+            
+            {/* Add to Cart Button */}
+            <button 
+              className="w-full mt-2 py-1.5 rounded text-sm font-semibold transition-colors text-white hover-color-bg" 
+              style={{ backgroundColor: 'var(--primary-color)' }}
+              onClick={() => addToCart(product)}
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      );
+    }
+
     // Default card styling for all other products
     return (
-      <div className={`group bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden border border-gray-200 dark:border-gray-700 ${
-        product.name === "Sony WH-1000XM5" || product.name === "MacBook Pro 16\"" 
-          ? 'product-card-hover' 
-          : ''
-      }`}>
+      <div className="group bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden border border-gray-200 dark:border-gray-700">
         <div className="p-2">
           {/* Enhanced Image Section */}
           <div className="relative mb-2">
@@ -796,12 +890,8 @@ function CategoriesPage() {
               </div>
             )}
 
-            {/* Action Buttons - Show on hover for Sony WH-1000XM5 and MacBook Pro 16", always visible for others */}
-            <div className={`absolute top-2 right-2 flex flex-col gap-1 ${
-              product.name === "Sony WH-1000XM5" || product.name === "MacBook Pro 16\""
-                ? 'opacity-0 group-hover:opacity-100 transition-opacity' 
-                : ''
-            }`}>
+            {/* Action Buttons - Always visible for regular products */}
+            <div className="absolute top-2 right-2 flex flex-col gap-1">
               <Button
                 size="sm"
                 variant="outline"
@@ -845,20 +935,7 @@ function CategoriesPage() {
 
 
 
-            {/* Bell icon for Sony WH-1000XM5 and MacBook Pro 16" */}
-            {(product.name === "Sony WH-1000XM5" || product.name === "MacBook Pro 16\"") && (
-              <div className="absolute top-2 left-2">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="w-8 h-8 p-0 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm shadow-lg border-gray-200 dark:border-gray-600"
-                  onClick={() => togglePriceAlert(product.id)}
-                >
-                  <Bell className={`h-4 w-4 ${priceAlerts.includes(product.id) ? 'fill-current' : 'text-gray-600 dark:text-gray-300'}`}
-                        style={{color: priceAlerts.includes(product.id) ? 'var(--primary-color)' : undefined}} />
-                </Button>
-              </div>
-            )}
+
 
             {/* Badges - Hide all badges for Sony WH-1000XM5 and MacBook Pro 16" */}
             {product.name !== "Sony WH-1000XM5" && product.name !== "MacBook Pro 16\"" && (
