@@ -165,7 +165,20 @@ export default function CategoryNavigation() {
                 <Menu className="h-4 w-4" />
               </Button>
               {sidebarOpen && (
-                <h2 className="font-semibold text-foreground">Categories</h2>
+                <button
+                  onClick={() => handleCategorySelect('all')}
+                  className={cn(
+                    "flex-1 text-left font-semibold px-3 py-2 rounded-lg transition-colors",
+                    selectedCategory === 'all' 
+                      ? "text-black" 
+                      : "text-foreground hover:bg-muted"
+                  )}
+                  style={{
+                    backgroundColor: selectedCategory === 'all' ? 'var(--primary-color)' : 'transparent'
+                  }}
+                >
+                  Categories
+                </button>
               )}
             </div>
             
