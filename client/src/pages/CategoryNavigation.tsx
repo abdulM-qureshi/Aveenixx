@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
-import { Search, Menu, Star, ShoppingCart, ExternalLink, Home, Grid, List, Filter, Check, Clock, X } from "lucide-react";
+import { Star, ShoppingCart, ExternalLink, Home, Grid, List, Filter, Check, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Unified categories matching the database structure
@@ -159,63 +159,65 @@ export default function CategoryNavigation() {
   return (
     <MainEcommerceLayout showSearch={true} searchValue={searchTerm} onSearchChange={setSearchTerm}>
       {/* Breadcrumb Navigation */}
-      <div className="bg-background border-b px-6 py-3">
-        <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-foreground transition-colors">
+      <div className="bg-background dark:bg-background border-b border-border dark:border-border px-6 py-3">
+        <div className="flex items-center space-x-2 text-sm text-muted-foreground dark:text-muted-foreground">
+          <Link href="/" className="hover:text-foreground dark:hover:text-foreground transition-colors">
             <Home className="h-4 w-4" />
           </Link>
           <span>›</span>
-          <Link href="/shop" className="hover:text-foreground transition-colors">
+          <Link href="/shop" className="hover:text-foreground dark:hover:text-foreground transition-colors">
             Shop
           </Link>
           <span>›</span>
-          <span className="text-foreground font-medium">All Categories</span>
+          <span className="text-foreground dark:text-foreground font-medium">All Categories</span>
         </div>
       </div>
       
       {/* Sorting and View Controls */}
-      <div className="bg-background border-b px-6 py-4">
-        <div className="flex items-center justify-between">
-          {/* Quick Filters on the left */}
-          <div className="flex items-center gap-4">
-            <span className="text-sm font-medium text-foreground">Quick Filters:</span>
+      <div className="bg-background dark:bg-background border-b border-border dark:border-border px-4 md:px-6 py-3">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          {/* Quick Filters */}
+          <div className="flex flex-wrap items-center gap-2 md:gap-3">
+            <span className="text-sm font-medium text-foreground dark:text-foreground hidden md:inline">Quick Filters:</span>
             
             <button
               onClick={() => setQuickFilters(prev => ({ ...prev, inStock: !prev.inStock }))}
               className={cn(
-                "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
+                "flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-sm border transition-colors",
                 quickFilters.inStock 
-                  ? "bg-green-100 border-green-300 text-green-800"
-                  : "bg-background border-gray-300 text-foreground hover:bg-muted"
+                  ? "bg-green-100 dark:bg-green-900 border-green-300 dark:border-green-600 text-green-800 dark:text-green-200"
+                  : "bg-background dark:bg-background border-border dark:border-border text-foreground dark:text-foreground hover:bg-muted dark:hover:bg-muted"
               )}
             >
               <Check className="h-3 w-3" />
-              In Stock
+              <span className="hidden sm:inline">In Stock</span>
+              <span className="sm:hidden">Stock</span>
             </button>
             
             <button
               onClick={() => setQuickFilters(prev => ({ ...prev, onSale: !prev.onSale }))}
               className={cn(
-                "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
+                "flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-sm border transition-colors",
                 quickFilters.onSale 
                   ? "text-black border-transparent" 
-                  : "bg-background border-gray-300 text-foreground hover:bg-muted"
+                  : "bg-background dark:bg-background border-border dark:border-border text-foreground dark:text-foreground hover:bg-muted dark:hover:bg-muted"
               )}
               style={{
                 backgroundColor: quickFilters.onSale ? 'var(--primary-color)' : 'transparent'
               }}
             >
               <span className="w-3 h-3 rounded-full" style={{ backgroundColor: quickFilters.onSale ? 'black' : 'var(--primary-color)' }}></span>
-              On Sale
+              <span className="hidden sm:inline">On Sale</span>
+              <span className="sm:hidden">Sale</span>
             </button>
             
             <button
               onClick={() => setQuickFilters(prev => ({ ...prev, new: !prev.new }))}
               className={cn(
-                "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
+                "flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-sm border transition-colors",
                 quickFilters.new 
-                  ? "bg-blue-100 border-blue-300 text-blue-800"
-                  : "bg-background border-gray-300 text-foreground hover:bg-muted"
+                  ? "bg-blue-100 dark:bg-blue-900 border-blue-300 dark:border-blue-600 text-blue-800 dark:text-blue-200"
+                  : "bg-background dark:bg-background border-border dark:border-border text-foreground dark:text-foreground hover:bg-muted dark:hover:bg-muted"
               )}
             >
               <Clock className="h-3 w-3" />
@@ -225,20 +227,21 @@ export default function CategoryNavigation() {
             <button
               onClick={() => setQuickFilters(prev => ({ ...prev, fourStars: !prev.fourStars }))}
               className={cn(
-                "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
+                "flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-sm border transition-colors",
                 quickFilters.fourStars 
-                  ? "bg-yellow-100 border-yellow-300 text-yellow-800"
-                  : "bg-background border-gray-300 text-foreground hover:bg-muted"
+                  ? "bg-yellow-100 dark:bg-yellow-900 border-yellow-300 dark:border-yellow-600 text-yellow-800 dark:text-yellow-200"
+                  : "bg-background dark:bg-background border-border dark:border-border text-foreground dark:text-foreground hover:bg-muted dark:hover:bg-muted"
               )}
             >
               <Star className="h-3 w-3" />
-              4+ Stars
+              <span className="hidden sm:inline">4+ Stars</span>
+              <span className="sm:hidden">4+★</span>
             </button>
           </div>
           
-          {/* Sorting and view controls on the right */}
-          <div className="flex items-center gap-4">
-            <select className="border rounded-lg px-4 py-2 text-sm bg-background">
+          {/* Sorting and view controls */}
+          <div className="flex items-center gap-2">
+            <select className="border border-border dark:border-border rounded-lg px-3 py-1.5 text-sm bg-background dark:bg-background text-foreground dark:text-foreground">
               <option value="featured">Featured</option>
               <option value="price-low">Price: Low to High</option>
               <option value="price-high">Price: High to Low</option>
@@ -250,10 +253,10 @@ export default function CategoryNavigation() {
               variant="outline"
               size="sm"
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-2 px-3"
+              className="flex items-center gap-1.5 px-2.5"
             >
               <Filter className="h-4 w-4" />
-              Filters
+              <span className="hidden sm:inline">Filters</span>
             </Button>
             <Button
               variant="outline"
@@ -281,29 +284,29 @@ export default function CategoryNavigation() {
       <div className="flex min-h-screen bg-background">
         {/* Advanced Filters Panel */}
         {showFilters && (
-          <div className="w-80 bg-card border-r p-4">
+          <div className="w-full md:w-80 bg-card dark:bg-card border-r border-border dark:border-border p-4">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Filter className="h-4 w-4" />
-                <span className="font-semibold">Filters</span>
+                <span className="font-semibold text-foreground dark:text-foreground">Filters</span>
               </div>
               <button
                 onClick={() => setShowFilters(false)}
-                className="text-muted-foreground hover:text-foreground"
+                className="text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground transition-colors"
               >
                 Clear All
               </button>
             </div>
             
             {/* Filter Tabs */}
-            <div className="flex bg-muted rounded-lg p-1 mb-6">
+            <div className="flex bg-muted dark:bg-muted rounded-lg p-1 mb-4">
               <button
                 onClick={() => setFilterTab('main')}
                 className={cn(
-                  "flex-1 py-2 px-4 rounded-md text-sm font-medium transition-colors",
+                  "flex-1 py-2 px-3 rounded-md text-sm font-medium transition-colors",
                   filterTab === 'main' 
-                    ? "bg-background text-foreground shadow-sm" 
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-background dark:bg-background text-foreground dark:text-foreground shadow-sm" 
+                    : "text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground"
                 )}
               >
                 Main
@@ -311,10 +314,10 @@ export default function CategoryNavigation() {
               <button
                 onClick={() => setFilterTab('advanced')}
                 className={cn(
-                  "flex-1 py-2 px-4 rounded-md text-sm font-medium transition-colors",
+                  "flex-1 py-2 px-3 rounded-md text-sm font-medium transition-colors",
                   filterTab === 'advanced' 
-                    ? "bg-background text-foreground shadow-sm" 
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-background dark:bg-background text-foreground dark:text-foreground shadow-sm" 
+                    : "text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground"
                 )}
               >
                 Advanced
@@ -322,11 +325,11 @@ export default function CategoryNavigation() {
             </div>
             
             {/* Price Range */}
-            <div className="mb-6">
-              <h3 className="font-medium mb-3">Price Range</h3>
-              <div className="space-y-3">
+            <div className="mb-4">
+              <h3 className="font-medium mb-3 text-foreground dark:text-foreground">Price Range</h3>
+              <div className="space-y-2">
                 <div className="relative">
-                  <div className="h-2 bg-muted rounded-full">
+                  <div className="h-2 bg-muted dark:bg-muted rounded-full">
                     <div 
                       className="h-2 rounded-full"
                       style={{ 
@@ -336,7 +339,7 @@ export default function CategoryNavigation() {
                     ></div>
                   </div>
                 </div>
-                <div className="flex justify-between text-sm text-muted-foreground">
+                <div className="flex justify-between text-sm text-muted-foreground dark:text-muted-foreground">
                   <span>$0</span>
                   <span>$1000</span>
                 </div>
@@ -344,9 +347,9 @@ export default function CategoryNavigation() {
             </div>
             
             {/* Brands */}
-            <div className="mb-6">
-              <h3 className="font-medium mb-3">Brands</h3>
-              <div className="space-y-2 max-h-64 overflow-y-auto">
+            <div className="mb-4">
+              <h3 className="font-medium mb-3 text-foreground dark:text-foreground">Brands</h3>
+              <div className="space-y-2 max-h-48 overflow-y-auto">
                 {[
                   { name: 'All Brands', count: 20 },
                   { name: 'TechSound', count: 1 },
@@ -368,11 +371,11 @@ export default function CategoryNavigation() {
                             setSelectedBrands(selectedBrands.filter(b => b !== brand.name));
                           }
                         }}
-                        className="rounded border-gray-300"
+                        className="rounded border-border dark:border-border accent-[var(--primary-color)]"
                       />
-                      <span className="text-sm">{brand.name}</span>
+                      <span className="text-sm text-foreground dark:text-foreground">{brand.name}</span>
                     </label>
-                    <span className="text-xs text-muted-foreground">{brand.count}</span>
+                    <span className="text-xs text-muted-foreground dark:text-muted-foreground">{brand.count}</span>
                   </div>
                 ))}
               </div>
@@ -382,49 +385,52 @@ export default function CategoryNavigation() {
         
         {/* Sidebar Navigation */}
         <div className={cn(
-          "bg-card border-r transition-all duration-300",
-          sidebarOpen ? "w-80" : "w-16"
+          "bg-card dark:bg-card border-r border-border dark:border-border transition-all duration-300 hidden md:block",
+          sidebarOpen ? "w-64" : "w-16"
         )}>
-          <div className="p-2 border-b">
-            <div className="mb-3">
-              <button
-                onClick={() => {
-                  if (sidebarOpen) {
-                    handleCategorySelect('all');
-                  } else {
-                    setSidebarOpen(true);
-                  }
-                }}
-                className={cn(
-                  "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors",
-                  selectedCategory === 'all' 
-                    ? "text-black font-semibold" 
-                    : "text-foreground hover:bg-muted"
-                )}
-                style={{
-                  backgroundColor: selectedCategory === 'all' ? 'var(--primary-color)' : 'transparent'
-                }}
-              >
-                <Menu className="h-4 w-4" />
-                {sidebarOpen && (
-                  <span className="flex-1 font-semibold">
-                    Categories
-                  </span>
-                )}
-              </button>
-            </div>
+          <div className="p-2 border-b border-border dark:border-border">
+            <button
+              onClick={() => {
+                if (sidebarOpen) {
+                  handleCategorySelect('all');
+                } else {
+                  setSidebarOpen(true);
+                }
+              }}
+              className={cn(
+                "w-full flex items-center gap-2 p-2.5 rounded-lg text-left transition-colors",
+                selectedCategory === 'all' 
+                  ? "text-black font-semibold" 
+                  : "text-foreground dark:text-foreground hover:bg-muted dark:hover:bg-muted"
+              )}
+              style={{
+                backgroundColor: selectedCategory === 'all' ? 'var(--primary-color)' : 'transparent'
+              }}
+            >
+              <span className="text-lg">📋</span>
+              {sidebarOpen && (
+                <span className="flex-1 font-semibold text-sm">
+                  Categories
+                </span>
+              )}
+            </button>
           </div>
 
-          <div className="h-[calc(100vh-180px)] overflow-y-auto">
-            <div className="p-2">
+          <div className="h-[calc(100vh-200px)] overflow-y-auto">
+            <div className="p-2 space-y-1">
               {unifiedCategories.filter(category => category.slug !== 'all' && category.name !== 'All Categories').map((category) => (
                 <button
                   key={category.slug}
                   onClick={() => handleCategorySelect(category.slug)}
                   className={cn(
-                    "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors hover:bg-muted",
-                    selectedCategory === category.slug ? "bg-primary text-primary-foreground" : "text-foreground"
+                    "w-full flex items-center gap-2 p-2.5 rounded-lg text-left transition-colors hover:bg-muted dark:hover:bg-muted",
+                    selectedCategory === category.slug 
+                      ? "text-black font-medium" 
+                      : "text-foreground dark:text-foreground"
                   )}
+                  style={{
+                    backgroundColor: selectedCategory === category.slug ? 'var(--primary-color)' : 'transparent'
+                  }}
                 >
                   <span className="text-lg">{category.icon}</span>
                   {sidebarOpen && (
@@ -433,7 +439,11 @@ export default function CategoryNavigation() {
                         {category.name}
                       </span>
                       {category.isHot && (
-                        <Badge variant="destructive" className="text-xs">
+                        <Badge 
+                          variant="destructive" 
+                          className="text-xs px-1.5 py-0.5"
+                          style={{ backgroundColor: 'var(--primary-color)', color: 'black' }}
+                        >
                           Hot
                         </Badge>
                       )}
@@ -448,46 +458,60 @@ export default function CategoryNavigation() {
         {/* Main Content */}
         <div className="flex-1 flex flex-col">
           {/* Header */}
-          <div className="border-b bg-card p-4">
-            <div className="flex items-center justify-between">
+          <div className="border-b border-border dark:border-border bg-card dark:bg-card p-4">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               <div>
-                <h1 className="text-2xl font-bold text-foreground">{selectedCategoryName}</h1>
-                <p className="text-sm text-muted-foreground">
+                <h1 className="text-xl md:text-2xl font-bold text-foreground dark:text-foreground">{selectedCategoryName}</h1>
+                <p className="text-sm text-muted-foreground dark:text-muted-foreground">
                   {products.length} products from Amazon, AliExpress, Walmart, and AVEENIX
                 </p>
               </div>
               
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <span>Amazon: {products.filter(p => p.sourcePlatform === 'amazon').length}</span>
-                  <span>•</span>
-                  <span>AliExpress: {products.filter(p => p.sourcePlatform === 'aliexpress').length}</span>
-                  <span>•</span>
-                  <span>Walmart: {products.filter(p => p.sourcePlatform === 'walmart').length}</span>
-                  <span>•</span>
-                  <span>AVEENIX: {products.filter(p => p.sourcePlatform === 'aveenix').length}</span>
-                </div>
+              <div className="flex items-center gap-2 text-xs md:text-sm text-muted-foreground dark:text-muted-foreground">
+                <span>Amazon: {products.filter(p => p.sourcePlatform === 'amazon').length}</span>
+                <span>•</span>
+                <span>AliExpress: {products.filter(p => p.sourcePlatform === 'aliexpress').length}</span>
+                <span>•</span>
+                <span>Walmart: {products.filter(p => p.sourcePlatform === 'walmart').length}</span>
+                <span>•</span>
+                <span>AVEENIX: {products.filter(p => p.sourcePlatform === 'aveenix').length}</span>
               </div>
             </div>
           </div>
 
+          {/* Mobile Category Selector */}
+          <div className="md:hidden border-b border-border dark:border-border p-4">
+            <select 
+              value={selectedCategory}
+              onChange={(e) => handleCategorySelect(e.target.value)}
+              className="w-full border border-border dark:border-border rounded-lg px-3 py-2 text-sm bg-background dark:bg-background text-foreground dark:text-foreground"
+            >
+              <option value="all">All Categories</option>
+              {unifiedCategories.filter(cat => cat.slug !== 'all').map((category) => (
+                <option key={category.slug} value={category.slug}>
+                  {category.icon} {category.name} {category.isHot ? '🔥' : ''}
+                </option>
+              ))}
+            </select>
+          </div>
+
           {/* Products Grid */}
-          <div className="flex-1 p-6">
+          <div className="flex-1 p-4 md:p-6">
             {isLoading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-6">
                 {Array.from({ length: 8 }).map((_, i) => (
                   <Card key={i} className="animate-pulse">
-                    <div className="aspect-square bg-muted"></div>
-                    <CardContent className="p-4">
-                      <div className="h-4 bg-muted rounded mb-2"></div>
-                      <div className="h-3 bg-muted rounded mb-2"></div>
-                      <div className="h-3 bg-muted rounded w-1/2"></div>
+                    <div className="aspect-square bg-muted dark:bg-muted"></div>
+                    <CardContent className="p-3 md:p-4">
+                      <div className="h-3 md:h-4 bg-muted dark:bg-muted rounded mb-2"></div>
+                      <div className="h-2 md:h-3 bg-muted dark:bg-muted rounded mb-2"></div>
+                      <div className="h-2 md:h-3 bg-muted dark:bg-muted rounded w-1/2"></div>
                     </CardContent>
                   </Card>
                 ))}
               </div>
             ) : products.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-6">
                 {products.map((product) => {
                   const platformBadge = getPlatformBadge(product.sourcePlatform);
                   const isAffiliate = product.productType === 'affiliate';
@@ -495,7 +519,7 @@ export default function CategoryNavigation() {
                   return (
                     <Card 
                       key={product.id} 
-                      className="group cursor-pointer hover:shadow-lg transition-all duration-200"
+                      className="group cursor-pointer hover:shadow-lg dark:hover:shadow-xl transition-all duration-200 bg-card dark:bg-card border-border dark:border-border"
                       onClick={() => handleProductClick(product)}
                     >
                       <div className="aspect-square relative overflow-hidden">
@@ -505,24 +529,24 @@ export default function CategoryNavigation() {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                         />
                         {product.isOnSale && (
-                          <Badge className="absolute top-2 left-2 bg-red-500">
+                          <Badge className="absolute top-1.5 left-1.5 md:top-2 md:left-2 bg-red-500 text-white text-xs px-1.5 py-0.5">
                             -{product.discountPercentage}%
                           </Badge>
                         )}
                         <Badge 
-                          className={cn("absolute top-2 right-2 text-white", platformBadge.color)}
+                          className={cn("absolute top-1.5 right-1.5 md:top-2 md:right-2 text-white text-xs px-1.5 py-0.5", platformBadge.color)}
                         >
                           {platformBadge.name}
                         </Badge>
                         {isAffiliate && (
-                          <div className="absolute bottom-2 right-2">
-                            <ExternalLink className="h-4 w-4 text-white bg-black/50 rounded p-1" />
+                          <div className="absolute bottom-1.5 right-1.5 md:bottom-2 md:right-2">
+                            <ExternalLink className="h-3 w-3 md:h-4 md:w-4 text-white bg-black/50 rounded p-0.5 md:p-1" />
                           </div>
                         )}
                       </div>
                       
-                      <CardContent className="p-4">
-                        <h3 className="font-medium text-sm text-foreground line-clamp-2 mb-2">
+                      <CardContent className="p-3 md:p-4">
+                        <h3 className="font-medium text-xs md:text-sm text-foreground dark:text-foreground line-clamp-2 mb-2">
                           {product.name}
                         </h3>
                         
@@ -532,39 +556,48 @@ export default function CategoryNavigation() {
                               <Star
                                 key={i}
                                 className={cn(
-                                  "h-3 w-3",
+                                  "h-2.5 w-2.5 md:h-3 md:w-3",
                                   i < Math.floor(product.rating) 
                                     ? "fill-yellow-400 text-yellow-400" 
-                                    : "text-gray-300"
+                                    : "text-gray-300 dark:text-gray-600"
                                 )}
                               />
                             ))}
                           </div>
-                          <span className="text-xs text-muted-foreground">
+                          <span className="text-xs text-muted-foreground dark:text-muted-foreground">
                             ({product.reviewCount})
                           </span>
                         </div>
 
                         <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-foreground">
+                          <div className="flex flex-col md:flex-row md:items-center gap-1 md:gap-2">
+                            <span className="font-bold text-xs md:text-sm text-foreground dark:text-foreground">
                               ${product.price}
                             </span>
                             {product.originalPrice && (
-                              <span className="text-sm text-muted-foreground line-through">
+                              <span className="text-xs text-muted-foreground dark:text-muted-foreground line-through">
                                 ${product.originalPrice}
                               </span>
                             )}
                           </div>
                           
                           {!isAffiliate && product.isInStock && (
-                            <Button size="sm" variant="outline">
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              style={{
+                                backgroundColor: 'var(--primary-color)',
+                                color: 'black',
+                                borderColor: 'var(--primary-color)'
+                              }}
+                              className="p-1.5 md:p-2"
+                            >
                               <ShoppingCart className="h-3 w-3" />
                             </Button>
                           )}
                         </div>
 
-                        <div className="mt-2 text-xs text-muted-foreground">
+                        <div className="mt-1.5 md:mt-2 text-xs text-muted-foreground dark:text-muted-foreground">
                           {product.brand} • {product.productType}
                         </div>
                       </CardContent>
@@ -573,10 +606,10 @@ export default function CategoryNavigation() {
                 })}
               </div>
             ) : (
-              <div className="text-center py-12">
-                <div className="text-6xl mb-4">📦</div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">No products found</h3>
-                <p className="text-muted-foreground">
+              <div className="text-center py-16 md:py-24">
+                <div className="text-4xl md:text-6xl mb-4">📦</div>
+                <h3 className="text-lg md:text-xl font-semibold text-foreground dark:text-foreground mb-2">No products found</h3>
+                <p className="text-muted-foreground dark:text-muted-foreground max-w-md mx-auto">
                   {searchTerm 
                     ? `No products match "${searchTerm}" in ${selectedCategoryName}`
                     : `No products available in ${selectedCategoryName}`
@@ -587,6 +620,11 @@ export default function CategoryNavigation() {
                     variant="outline" 
                     className="mt-4"
                     onClick={() => setSearchTerm("")}
+                    style={{
+                      backgroundColor: 'var(--primary-color)',
+                      color: 'black',
+                      borderColor: 'var(--primary-color)'
+                    }}
                   >
                     Clear search
                   </Button>
