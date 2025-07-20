@@ -71,60 +71,25 @@ export default function CategoryNavigation() {
     setSelectedCategory(categoryFromUrl);
   }, [location]);
 
-  // Mock products data for now
-  const mockProducts: UnifiedProduct[] = [
-    {
-      id: "1",
-      name: "iPhone 15 Pro Max",
-      description: "Latest Apple smartphone with advanced features",
-      price: 1199,
-      originalPrice: 1299,
-      category: "Electronics",
-      brand: "Apple",
-      imageUrl: "https://images.unsplash.com/photo-1592921870789-04563d55041c?w=400",
-      rating: 4.8,
-      reviewCount: 2456,
-      isOnSale: true,
-      discountPercentage: 8,
-      sourcePlatform: 'amazon',
-      productType: 'affiliate',
-      affiliateUrl: "https://amazon.com/iphone15",
-      isInStock: true
-    },
-    {
-      id: "2", 
-      name: "Samsung Galaxy S24 Ultra",
-      description: "Premium Android smartphone with S Pen",
-      price: 999,
-      category: "Electronics",
-      brand: "Samsung", 
-      imageUrl: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400",
-      rating: 4.7,
-      reviewCount: 1876,
-      isOnSale: false,
-      discountPercentage: 0,
-      sourcePlatform: 'aveenix',
-      productType: 'native',
-      isInStock: true
+  // Fetch real products from API
+  const { data: apiProducts, isLoading } = useQuery({
+    queryKey: ['/api/products', selectedCategory, searchTerm],
+    select: (data) => {
+      let filtered = data || [];
+      if (selectedCategory !== 'all') {
+        filtered = filtered.filter((p: any) => p.category.toLowerCase() === selectedCategory.toLowerCase());
+      }
+      if (searchTerm) {
+        filtered = filtered.filter((p: any) => 
+          p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          p.description?.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+      }
+      return filtered;
     }
-  ];
+  });
 
-  // Filter products by category and search term
-  const products = (() => {
-    let filtered = mockProducts;
-    if (selectedCategory !== 'all') {
-      filtered = filtered.filter(p => p.category.toLowerCase() === selectedCategory.toLowerCase());
-    }
-    if (searchTerm) {
-      filtered = filtered.filter(p => 
-        p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        p.description?.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-    }
-    return filtered;
-  })();
-
-  const isLoading = false;
+  const products = apiProducts || [];
 
   const handleCategorySelect = (categorySlug: string) => {
     setSelectedCategory(categorySlug);
