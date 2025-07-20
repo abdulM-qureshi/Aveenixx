@@ -176,6 +176,8 @@ export default function CategoryNavigation() {
       {/* Sorting and View Controls */}
       <div className="bg-background border-b px-6 py-4">
         <div className="flex items-center justify-between">
+          <div></div>
+          
           <div className="flex items-center gap-4">
             <select className="border rounded-lg px-4 py-2 text-sm bg-background">
               <option value="featured">Featured</option>
@@ -184,9 +186,7 @@ export default function CategoryNavigation() {
               <option value="rating">Customer Rating</option>
               <option value="newest">Newest</option>
             </select>
-          </div>
-          
-          <div className="flex items-center gap-2">
+            
             <Button
               variant="outline"
               size="sm"
