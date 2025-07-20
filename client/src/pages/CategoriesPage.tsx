@@ -1150,7 +1150,7 @@ export default function CategoriesPage() {
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 {/* Enhanced Products Count - Now on LEFT */}
                 <div className="text-base font-semibold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-700 px-4 py-2 rounded-lg">
-                  Showing <span style={{ color: 'var(--primary-color)' }}>{getCurrentPageProducts().length}</span> of <span style={{ color: 'var(--primary-color)' }}>{filteredProducts.length}</span> products
+                  Showing <span style={{ color: 'var(--primary-color)' }}>{getDisplayedProducts().length}</span> of <span style={{ color: 'var(--primary-color)' }}>{filteredProducts.length}</span> products
                 </div>
                 
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
