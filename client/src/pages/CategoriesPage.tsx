@@ -901,13 +901,13 @@ function CategoriesPage() {
               </div>
             )}
 
-            {/* Price Alert Bell - Top left for Sony WH-1000XM5 only */}
+            {/* Price Alert Bell - Top left for Sony WH-1000XM5 only - Show on hover */}
             {product.name === "Sony WH-1000XM5" && (
-              <div className="absolute top-2 left-2">
+              <div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <Button
                   size="sm"
                   variant="outline"
-                  className="w-8 h-8 p-0 bg-white/90"
+                  className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
                   onClick={() => togglePriceAlert(product.id)}
                 >
                   <Bell className={`h-4 w-4 ${priceAlerts.includes(product.id) ? 'text-blue-500' : 'text-gray-400'}`} />
@@ -915,14 +915,14 @@ function CategoriesPage() {
               </div>
             )}
 
-            {/* Action Buttons - Special handling for Sony WH-1000XM5 */}
+            {/* Action Buttons - Special handling for Sony WH-1000XM5 - Show on hover */}
             {product.name === "Sony WH-1000XM5" ? (
-              <div className="absolute top-2 right-2 flex flex-col gap-1">
+              <div className="absolute top-2 right-2 flex flex-col gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 {/* 1. Compare */}
                 <Button
                   size="sm"
                   variant="outline"
-                  className="w-8 h-8 p-0 bg-white/90"
+                  className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
                   onClick={() => toggleCompare(product.id)}
                   disabled={compareProducts.length >= 3 && !compareProducts.includes(product.id)}
                 >
@@ -933,7 +933,7 @@ function CategoriesPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="w-8 h-8 p-0 bg-white/90"
+                  className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
                   onClick={() => toggleFavorite(product.id)}
                 >
                   <Heart className={`h-4 w-4 ${favorites.includes(product.id) ? 'fill-red-500 text-red-500' : ''}`} />
@@ -943,7 +943,7 @@ function CategoriesPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="w-8 h-8 p-0 bg-white/90"
+                  className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
                   onClick={() => setQuickViewProduct(product)}
                 >
                   <Eye className="h-4 w-4" />
@@ -953,7 +953,7 @@ function CategoriesPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="w-8 h-8 p-0 bg-white/90"
+                  className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
                   onClick={() => toggleWishlist(product.id)}
                 >
                   <Star className={`h-4 w-4 ${wishlistProducts.includes(product.id) ? 'fill-yellow-500 text-yellow-500' : ''}`} />
