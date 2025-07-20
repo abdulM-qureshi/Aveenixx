@@ -885,36 +885,49 @@ function CategoriesPage() {
               </div>
             )}
 
-            {/* Action Buttons */}
-            <div className="absolute top-2 right-2 flex flex-col gap-1">
-              <Button
-                size="sm"
-                variant="outline"
-                className="w-8 h-8 p-0 bg-white/90"
-                onClick={() => toggleFavorite(product.id)}
-              >
-                <Heart className={`h-4 w-4 ${favorites.includes(product.id) ? 'fill-red-500 text-red-500' : ''}`} />
-              </Button>
-              
-              <Button
-                size="sm"
-                variant="outline"
-                className="w-8 h-8 p-0 bg-white/90"
-                onClick={() => setQuickViewProduct(product)}
-              >
-                <Eye className="h-4 w-4" />
-              </Button>
-              
-              <Button
-                size="sm"
-                variant="outline"
-                className="w-8 h-8 p-0 bg-white/90"
-                onClick={() => toggleCompare(product.id)}
-                disabled={compareProducts.length >= 3 && !compareProducts.includes(product.id)}
-              >
-                <Scale className={`h-4 w-4 ${compareProducts.includes(product.id) ? 'text-blue-500' : ''}`} />
-              </Button>
-            </div>
+            {/* Action Buttons - Special handling for Sony WH-1000XM5 */}
+            {product.name === "Sony WH-1000XM5" ? (
+              <div className="absolute top-2 right-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-8 h-8 p-0 bg-white/90"
+                  onClick={() => toggleFavorite(product.id)}
+                >
+                  <Heart className={`h-4 w-4 ${favorites.includes(product.id) ? 'fill-red-500 text-red-500' : ''}`} />
+                </Button>
+              </div>
+            ) : (
+              <div className="absolute top-2 right-2 flex flex-col gap-1">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-8 h-8 p-0 bg-white/90"
+                  onClick={() => toggleFavorite(product.id)}
+                >
+                  <Heart className={`h-4 w-4 ${favorites.includes(product.id) ? 'fill-red-500 text-red-500' : ''}`} />
+                </Button>
+                
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-8 h-8 p-0 bg-white/90"
+                  onClick={() => setQuickViewProduct(product)}
+                >
+                  <Eye className="h-4 w-4" />
+                </Button>
+                
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-8 h-8 p-0 bg-white/90"
+                  onClick={() => toggleCompare(product.id)}
+                  disabled={compareProducts.length >= 3 && !compareProducts.includes(product.id)}
+                >
+                  <Scale className={`h-4 w-4 ${compareProducts.includes(product.id) ? 'text-blue-500' : ''}`} />
+                </Button>
+              </div>
+            )}
 
             {/* Badges - Hide all badges for Sony WH-1000XM5 */}
             {product.name !== "Sony WH-1000XM5" && (
