@@ -41,6 +41,13 @@ export default function CategoriesPage() {
   const [notificationProducts, setNotificationProducts] = useState<string[]>([]);
   const [actualWishlistProducts, setActualWishlistProducts] = useState<string[]>([]);
   const [quickViewClicked, setQuickViewClicked] = useState<string | null>(null);
+  
+  // Advanced filter features
+  const [savedFilters, setSavedFilters] = useState<any[]>([]);
+  const [recentlyViewed, setRecentlyViewed] = useState<string[]>([]);
+  const [showSaveFilterModal, setShowSaveFilterModal] = useState(false);
+  const [filterName, setFilterName] = useState('');
+  const [showFilterHistory, setShowFilterHistory] = useState(false);
 
   // Mock categories data
   const categories = [
@@ -374,6 +381,79 @@ export default function CategoriesPage() {
     setCurrentPage(1);
   };
 
+  // Load saved filters and recently viewed from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem('aveenix-saved-filters');
+    const recent = localStorage.getItem('aveenix-recently-viewed');
+    
+    if (saved) {
+      setSavedFilters(JSON.parse(saved));
+    }
+    if (recent) {
+      setRecentlyViewed(JSON.parse(recent));
+    }
+  }, []);
+
+  // Save current filter combination
+  const saveCurrentFilter = () => {
+    if (!filterName.trim()) return;
+    
+    const filterCombination = {
+      id: Date.now().toString(),
+      name: filterName,
+      filters: {
+        category: selectedCategory,
+        subcategory: selectedSubcategory,
+        priceRange,
+        brands: selectedBrands,
+        rating: ratingFilter,
+        inStockOnly: showInStockOnly,
+        onSaleOnly: showOnSaleOnly
+      },
+      savedAt: new Date().toISOString(),
+      productCount: filteredProducts.length
+    };
+    
+    const newSavedFilters = [...savedFilters, filterCombination];
+    setSavedFilters(newSavedFilters);
+    localStorage.setItem('aveenix-saved-filters', JSON.stringify(newSavedFilters));
+    setFilterName('');
+    setShowSaveFilterModal(false);
+  };
+
+  // Apply saved filter
+  const applySavedFilter = (savedFilter: any) => {
+    const { filters } = savedFilter;
+    setSelectedCategory(filters.category);
+    setSelectedSubcategory(filters.subcategory);
+    setPriceRange(filters.priceRange);
+    setSelectedBrands(filters.brands);
+    setRatingFilter(filters.rating);
+    setShowInStockOnly(filters.inStockOnly);
+    setShowOnSaleOnly(filters.onSaleOnly);
+    setCurrentPage(1);
+    setShowFilterHistory(false);
+  };
+
+  // Delete saved filter
+  const deleteSavedFilter = (filterId: string) => {
+    const updatedFilters = savedFilters.filter(f => f.id !== filterId);
+    setSavedFilters(updatedFilters);
+    localStorage.setItem('aveenix-saved-filters', JSON.stringify(updatedFilters));
+  };
+
+  // Add product to recently viewed
+  const addToRecentlyViewed = (productId: string) => {
+    const updated = [productId, ...recentlyViewed.filter(id => id !== productId)].slice(0, 10);
+    setRecentlyViewed(updated);
+    localStorage.setItem('aveenix-recently-viewed', JSON.stringify(updated));
+  };
+
+  // Get recently viewed products
+  const getRecentlyViewedProducts = () => {
+    return recentlyViewed.map(id => products.find(p => p.id === id)).filter(Boolean);
+  };
+
   const getAllBrands = () => {
     return Array.from(new Set(products.map(p => p.brand)));
   };
@@ -668,6 +748,7 @@ export default function CategoriesPage() {
                 className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
                 title="Quick View"
                 onClick={() => {
+                  addToRecentlyViewed(product.id);
                   console.log('Quick view for:', product.name);
                   setQuickViewClicked(product.id);
                   // Show alert after a brief delay to allow color change to show
@@ -919,6 +1000,40 @@ export default function CategoriesPage() {
         <div className="grid lg:grid-cols-[300px_1fr] gap-4">
           {/* Left Sidebar */}
           <div className="space-y-3">
+            {/* Recently Viewed Products */}
+            {getRecentlyViewedProducts().length > 0 && (
+              <Card>
+                <CardContent className="p-4">
+                  <h3 className="font-semibold text-lg mb-3 flex items-center gap-2" style={{ color: 'var(--primary-color)' }}>
+                    <Eye className="h-5 w-5" />
+                    Recently Viewed
+                  </h3>
+                  <div className="space-y-3">
+                    {getRecentlyViewedProducts().slice(0, 3).map(product => (
+                      <div key={product.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer"
+                           onClick={() => addToRecentlyViewed(product.id)}>
+                        <img src={product.image} alt={product.name} className="w-12 h-12 object-cover rounded border" />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{product.name}</p>
+                          <p className="text-sm font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  {getRecentlyViewedProducts().length > 3 && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="w-full mt-2 text-xs"
+                      onClick={() => alert(`All Recently Viewed (${getRecentlyViewedProducts().length}):\n${getRecentlyViewedProducts().map((p, i) => `${i+1}. ${p.name} - $${p.price}`).join('\n')}`)}
+                    >
+                      View All ({getRecentlyViewedProducts().length})
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            )}
+
             {/* Categories Tree */}
             <Card>
               <CardContent className="p-0">
@@ -981,26 +1096,54 @@ export default function CategoriesPage() {
                     </Button>
                   </div>
 
-                  {/* Active Filters Indicator with Clear Button - Now on RIGHT */}
-                  {activeFiltersCount > 0 && (
-                    <div className="flex items-center gap-2">
-                      <Badge 
-                        variant="secondary" 
-                        className="text-sm px-3 py-1 font-medium"
-                        style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
-                      >
-                        {activeFiltersCount} filter{activeFiltersCount > 1 ? 's' : ''} active
-                      </Badge>
+                  {/* Advanced Filter Controls */}
+                  <div className="flex items-center gap-2">
+                    {/* Filter History Button */}
+                    {savedFilters.length > 0 && (
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={clearAllFilters}
-                        className="text-xs h-8 px-3 border-red-300 text-red-600 hover:bg-red-50 hover:border-red-400 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-950"
+                        onClick={() => setShowFilterHistory(!showFilterHistory)}
+                        className="text-xs h-8 px-3 border-blue-300 text-blue-600 hover:bg-blue-50 hover:border-blue-400 dark:border-blue-700 dark:text-blue-400 dark:hover:bg-blue-950"
                       >
-                        Clear All
+                        <BarChart3 className="h-3 w-3 mr-1" />
+                        History ({savedFilters.length})
                       </Button>
-                    </div>
-                  )}
+                    )}
+                    
+                    {/* Save Filter Button */}
+                    {activeFiltersCount > 0 && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setShowSaveFilterModal(true)}
+                        className="text-xs h-8 px-3 border-green-300 text-green-600 hover:bg-green-50 hover:border-green-400 dark:border-green-700 dark:text-green-400 dark:hover:bg-green-950"
+                      >
+                        Save Filter
+                      </Button>
+                    )}
+                    
+                    {/* Active Filters Indicator with Clear Button */}
+                    {activeFiltersCount > 0 && (
+                      <div className="flex items-center gap-2">
+                        <Badge 
+                          variant="secondary" 
+                          className="text-sm px-3 py-1 font-medium"
+                          style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
+                        >
+                          {activeFiltersCount} filter{activeFiltersCount > 1 ? 's' : ''} active
+                        </Badge>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={clearAllFilters}
+                          className="text-xs h-8 px-3 border-red-300 text-red-600 hover:bg-red-50 hover:border-red-400 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-950"
+                        >
+                          Clear All
+                        </Button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -1083,6 +1226,104 @@ export default function CategoriesPage() {
             )}
           </div>
         </div>
+
+        {/* Save Filter Modal */}
+        {showSaveFilterModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl max-w-md w-full mx-4">
+              <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Save Filter Combination</h3>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Filter Name</label>
+                  <input
+                    type="text"
+                    value={filterName}
+                    onChange={(e) => setFilterName(e.target.value)}
+                    placeholder="e.g., Gaming Headsets Under $100"
+                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-700 dark:text-white"
+                  />
+                </div>
+                <div className="text-sm text-gray-500 dark:text-gray-400">
+                  Current filters: {activeFiltersCount} active • {filteredProducts.length} products found
+                </div>
+                <div className="flex justify-end gap-2">
+                  <Button
+                    variant="outline"
+                    onClick={() => setShowSaveFilterModal(false)}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    onClick={saveCurrentFilter}
+                    disabled={!filterName.trim()}
+                    className="text-white"
+                    style={{ backgroundColor: 'var(--primary-color)' }}
+                  >
+                    Save Filter
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Filter History Modal */}
+        {showFilterHistory && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[80vh] overflow-auto">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Saved Filter Combinations</h3>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowFilterHistory(false)}
+                >
+                  ✕
+                </Button>
+              </div>
+              <div className="space-y-3">
+                {savedFilters.map(filter => (
+                  <div key={filter.id} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                    <div className="flex items-start justify-between mb-2">
+                      <div className="flex-1">
+                        <h4 className="font-medium text-gray-900 dark:text-white">{filter.name}</h4>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">
+                          {filter.productCount} products • Saved {new Date(filter.savedAt).toLocaleDateString()}
+                        </p>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => applySavedFilter(filter)}
+                          className="text-xs"
+                        >
+                          Apply
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => deleteSavedFilter(filter.id)}
+                          className="text-xs text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
+                        >
+                          Delete
+                        </Button>
+                      </div>
+                    </div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400">
+                      {filter.filters.category !== 'all' && `Category: ${categories.find(c => c.id === filter.filters.category)?.name || filter.filters.category}`}
+                      {filter.filters.brands.length > 0 && ` • Brands: ${filter.filters.brands.join(', ')}`}
+                      {filter.filters.priceRange[0] > 0 || filter.filters.priceRange[1] < 5000 && ` • Price: $${filter.filters.priceRange[0]} - $${filter.filters.priceRange[1]}`}
+                      {filter.filters.rating > 0 && ` • Rating: ${filter.filters.rating}+ stars`}
+                      {filter.filters.inStockOnly && ` • In stock only`}
+                      {filter.filters.onSaleOnly && ` • On sale only`}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </MainEcommerceLayout>
   );
