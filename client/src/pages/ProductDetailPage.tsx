@@ -147,13 +147,48 @@ export default function ProductDetailPage() {
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [isBuyingNow, setIsBuyingNow] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  
+  // Social proof and urgency states
+  const [currentViewers, setCurrentViewers] = useState(12);
+  const [recentPurchases, setRecentPurchases] = useState<Array<{name: string, time: string, location: string}>>([]);
+  const [showRecentPurchase, setShowRecentPurchase] = useState(false);
 
   useEffect(() => {
     // Simulate loading
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 500);
-    return () => clearTimeout(timer);
+    
+    // Social proof data simulation
+    const purchases = [
+      { name: "Sarah M.", time: "2 minutes ago", location: "Auckland" },
+      { name: "James K.", time: "8 minutes ago", location: "Wellington" },
+      { name: "Lisa P.", time: "15 minutes ago", location: "Christchurch" },
+      { name: "Mike R.", time: "23 minutes ago", location: "Hamilton" },
+      { name: "Emma W.", time: "31 minutes ago", location: "Tauranga" }
+    ];
+    setRecentPurchases(purchases);
+    
+    // Simulate live viewer count changes
+    const viewerInterval = setInterval(() => {
+      setCurrentViewers(prev => {
+        const change = Math.floor(Math.random() * 5) - 2; // -2 to +2 change
+        const newCount = Math.max(8, Math.min(25, prev + change));
+        return newCount;
+      });
+    }, 8000); // Update every 8 seconds
+    
+    // Show recent purchase notifications periodically
+    const purchaseInterval = setInterval(() => {
+      setShowRecentPurchase(true);
+      setTimeout(() => setShowRecentPurchase(false), 4000);
+    }, 12000); // Show every 12 seconds, hide after 4 seconds
+    
+    return () => {
+      clearTimeout(timer);
+      clearInterval(viewerInterval);
+      clearInterval(purchaseInterval);
+    };
   }, []);
 
   const handleQuantityChange = (change: number) => {
@@ -355,6 +390,43 @@ export default function ProductDetailPage() {
                     </div>
                     <span className="text-sm text-gray-500">SKU: {mockProduct.sku}</span>
                   </div>
+                </div>
+
+                {/* Social Proof & Urgency Features */}
+                <div className="space-y-3 border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-800">
+                  {/* Live Viewer Count */}
+                  <div className="flex items-center space-x-2 text-sm">
+                    <Eye className="w-4 h-4 text-blue-500" />
+                    <span className="text-gray-700 dark:text-gray-300">
+                      <span className="font-semibold text-blue-600 dark:text-blue-400">{currentViewers}</span> people viewing this right now
+                    </span>
+                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                  </div>
+
+                  {/* Stock Level Warning */}
+                  {mockProduct.stockCount <= 5 && mockProduct.inStock && (
+                    <div className="flex items-center space-x-2 text-sm">
+                      <div className="w-4 h-4 rounded-full bg-red-500 animate-pulse"></div>
+                      <span className="text-red-600 dark:text-red-400 font-semibold">
+                        Only {mockProduct.stockCount} left in stock - Order soon!
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Recent Purchase Social Proof */}
+                  {recentPurchases.length > 0 && (
+                    <div className="space-y-1">
+                      <div className="text-xs text-gray-600 dark:text-gray-400 font-medium">Recent purchases:</div>
+                      {recentPurchases.slice(0, 3).map((purchase, index) => (
+                        <div key={index} className="flex items-center justify-between text-xs text-gray-600 dark:text-gray-400">
+                          <span>
+                            <span className="font-semibold">{purchase.name}</span> from {purchase.location}
+                          </span>
+                          <span className="text-gray-500">{purchase.time}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Price */}

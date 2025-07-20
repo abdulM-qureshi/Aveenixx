@@ -22,9 +22,11 @@ export default function CategoriesPage() {
   const [expandedCategories, setExpandedCategories] = useState<string[]>(['electronics']);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [sortBy, setSortBy] = useState('relevance');
-  const [currentPage, setCurrentPage] = useState(1);
+  const [displayedProducts, setDisplayedProducts] = useState(12); // How many products to show
   const [productsPerPage] = useState(12);
   const [isLoading, setIsLoading] = useState(false);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [isSwitchingCategory, setIsSwitchingCategory] = useState(false);
   
   // Filter states
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 5000]);
@@ -388,12 +390,14 @@ export default function CategoriesPage() {
   };
 
   const selectCategory = (categoryId: string, subcategoryId?: string) => {
+    setIsSwitchingCategory(true);
     setIsLoading(true);
     setTimeout(() => {
       setSelectedCategory(categoryId);
       setSelectedSubcategory(subcategoryId || '');
-      setCurrentPage(1);
+      setDisplayedProducts(12); // Reset to initial amount
       setIsLoading(false);
+      setIsSwitchingCategory(false);
     }, 300);
   };
 
@@ -583,11 +587,21 @@ export default function CategoriesPage() {
     return filtered;
   }, [selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, showInStockOnly, showOnSaleOnly, sortBy]);
 
-  const getCurrentPageProducts = () => {
-    const startIndex = (currentPage - 1) * productsPerPage;
-    const endIndex = startIndex + productsPerPage;
-    return filteredProducts.slice(startIndex, endIndex);
+  // Load More functionality (replaces pagination)
+  const loadMoreProducts = async () => {
+    setIsLoadingMore(true);
+    // Simulate loading delay for better UX
+    await new Promise(resolve => setTimeout(resolve, 500));
+    setDisplayedProducts(prev => Math.min(prev + productsPerPage, filteredProducts.length));
+    setIsLoadingMore(false);
   };
+
+  // Get products to display (for Load More)
+  const getDisplayedProducts = () => {
+    return filteredProducts.slice(0, displayedProducts);
+  };
+
+  const hasMoreProducts = displayedProducts < filteredProducts.length;
 
   // Calculate active filters count
   const activeFiltersCount = useMemo(() => {
@@ -759,13 +773,26 @@ export default function CategoriesPage() {
           )}
         </div>
         
-        {/* Product Image */}
+        {/* Product Image with Skeleton Loading */}
         <div className="relative overflow-hidden p-3 flex-shrink-0">
-          <div className="relative overflow-hidden rounded-lg">
+          <div className="relative overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-700 animate-pulse">
             <img 
               src={product.images?.[0] || product.image} 
               alt={product.name} 
-              className="w-full h-48 object-cover border-2 border-gray-200 dark:border-gray-600 group-hover:scale-110 transition-transform duration-500" 
+              className="w-full h-48 object-cover border-2 border-gray-200 dark:border-gray-600 group-hover:scale-110 transition-transform duration-500"
+              loading="lazy"
+              onLoad={(e) => {
+                const img = e.target as HTMLImageElement;
+                img.style.opacity = '1';
+                img.parentElement?.classList.remove('animate-pulse');
+              }}
+              onError={(e) => {
+                const img = e.target as HTMLImageElement;
+                img.src = '/api/placeholder/300/200';
+                img.style.opacity = '1';
+                img.parentElement?.classList.remove('animate-pulse');
+              }}
+              style={{ opacity: '0', transition: 'opacity 0.3s ease-in-out' }} 
             />
           </div>
           
@@ -1218,14 +1245,26 @@ export default function CategoriesPage() {
               </div>
             </div>
             
-            {/* Products Display */}
-            {isLoading ? (
-              /* Loading State */
+            {/* Products Display with Smooth Transitions */}
+            {(isLoading || isSwitchingCategory) ? (
+              /* Enhanced Loading State */
               <div className="flex items-center justify-center py-20">
-                <div className="text-center space-y-4">
-                  <div className="w-16 h-16 mx-auto border-4 border-gray-200 border-t-primary rounded-full animate-spin" style={{ borderTopColor: 'var(--primary-color)' }}></div>
-                  <div className="text-lg font-medium text-gray-600 dark:text-gray-400">Loading products...</div>
-                  <div className="text-sm text-gray-500 dark:text-gray-500">Please wait while we fetch the latest products</div>
+                <div className="text-center space-y-6">
+                  <div className="w-20 h-20 mx-auto border-4 border-gray-200 border-t-primary rounded-full animate-spin" style={{ borderTopColor: 'var(--primary-color)' }}></div>
+                  <div className="space-y-2">
+                    <div className="text-lg font-medium text-gray-600 dark:text-gray-400">
+                      {isSwitchingCategory ? 'Switching category...' : 'Loading products...'}
+                    </div>
+                    <div className="text-sm text-gray-500 dark:text-gray-500">
+                      {isSwitchingCategory ? 'Preparing your new product selection' : 'Please wait while we fetch the latest products'}
+                    </div>
+                  </div>
+                  {/* Progress dots animation */}
+                  <div className="flex justify-center space-x-1">
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                  </div>
                 </div>
               </div>
             ) : filteredProducts.length === 0 ? (
@@ -1263,35 +1302,64 @@ export default function CategoriesPage() {
                 )}
               </div>
             ) : (
-              /* Products Grid */
-              <div className={viewMode === 'grid' ? 
+              /* Products Grid with Fade-in Animation */
+              <div className={`${viewMode === 'grid' ? 
                 "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5" :
                 "space-y-3"
-              }>
-                {getCurrentPageProducts().map(product => (
-                  <ProductCard key={product.id} product={product} />
+              } animate-in fade-in-50 duration-500`}>
+                {(isSwitchingCategory ? [] : getDisplayedProducts()).map((product, index) => (
+                  <div 
+                    key={product.id}
+                    className="animate-in fade-in-50 slide-in-from-bottom-4"
+                    style={{ animationDelay: `${index * 50}ms`, animationDuration: '400ms' }}
+                  >
+                    <ProductCard product={product} />
+                  </div>
                 ))}
               </div>
             )}
             
-            {/* Load More Button */}
-            {!isLoading && filteredProducts.length > currentPage * productsPerPage && (
-              <div className="flex justify-center mt-6">
-                <Button
-                  onClick={() => {
-                    setIsLoading(true);
-                    setTimeout(() => {
-                      setCurrentPage(prev => prev + 1);
-                      setIsLoading(false);
-                    }, 500);
-                  }}
-                  disabled={isLoading}
-                  className="px-8 py-2 bg-primary hover:bg-primary/90 text-white flex items-center gap-2"
-                  style={{ backgroundColor: 'var(--primary-color)' }}
-                >
-                  {isLoading && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>}
-                  {isLoading ? 'Loading more products...' : 'Load More Products'}
-                </Button>
+            {/* Load More Section with Progress */}
+            {!isLoading && !isSwitchingCategory && hasMoreProducts && (
+              <div className="mt-8 space-y-4">
+                {/* Progress Bar */}
+                <div className="max-w-md mx-auto">
+                  <div className="flex justify-between text-sm text-gray-500 dark:text-gray-400 mb-2">
+                    <span>Showing {displayedProducts} of {filteredProducts.length}</span>
+                    <span>{Math.round((displayedProducts / filteredProducts.length) * 100)}%</span>
+                  </div>
+                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                    <div 
+                      className="h-2 rounded-full transition-all duration-500 ease-out"
+                      style={{ 
+                        backgroundColor: 'var(--primary-color)',
+                        width: `${(displayedProducts / filteredProducts.length) * 100}%`
+                      }}
+                    ></div>
+                  </div>
+                </div>
+                
+                {/* Load More Button */}
+                <div className="flex justify-center">
+                  <Button
+                    onClick={loadMoreProducts}
+                    disabled={isLoadingMore}
+                    className="px-8 py-3 bg-primary hover:bg-primary/90 text-white flex items-center gap-2 text-base font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-200 min-w-[250px]"
+                    style={{ backgroundColor: 'var(--primary-color)' }}
+                  >
+                    {isLoadingMore && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>}
+                    {isLoadingMore ? 'Loading more products...' : `Load More Products (${filteredProducts.length - displayedProducts} remaining)`}
+                  </Button>
+                </div>
+              </div>
+            )}
+            
+            {/* Show when all products are loaded */}
+            {!isLoading && !isSwitchingCategory && displayedProducts >= filteredProducts.length && filteredProducts.length > 12 && (
+              <div className="text-center mt-8 py-4">
+                <p className="text-gray-500 dark:text-gray-400 text-sm">
+                  Showing all {filteredProducts.length} products
+                </p>
               </div>
             )}
           </div>
