@@ -975,7 +975,7 @@ export default function CategoriesPage() {
           </div>
           
           {/* Quick Filters - Always Visible */}
-          <div className="flex flex-wrap items-center gap-2 mb-3">
+          <div className="flex items-center gap-2 mb-3">
             <Button
               variant={showInStockOnly ? "default" : "outline"}
               size="sm"
@@ -994,10 +994,10 @@ export default function CategoriesPage() {
             
             {/* Star Rating Dropdown - inline with other buttons */}
             <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
-              <SelectTrigger className="w-36 h-9 text-sm">
-                <div className="flex items-center gap-2">
+              <SelectTrigger className="w-28 h-9 text-sm flex-shrink-0">
+                <div className="flex items-center gap-1">
                   <Star className="h-4 w-4" style={{ color: 'var(--primary-color)' }} />
-                  <SelectValue placeholder="Any Rating" />
+                  <SelectValue placeholder="Rating" />
                 </div>
               </SelectTrigger>
               <SelectContent>
