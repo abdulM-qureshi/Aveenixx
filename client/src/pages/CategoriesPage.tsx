@@ -851,14 +851,14 @@ export default function CategoriesPage() {
             className="h-4 w-4 cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors" 
             onClick={() => {
               selectCategory('all');
-              setSelectedSubcategory(null);
+              setSelectedSubcategory('');
             }}
           />
           <span 
             className="cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
             onClick={() => {
               selectCategory('all');
-              setSelectedSubcategory(null);
+              setSelectedSubcategory('');
             }}
           >
             Home
@@ -869,7 +869,7 @@ export default function CategoriesPage() {
             className="cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
             onClick={() => {
               selectCategory('all');
-              setSelectedSubcategory(null);
+              setSelectedSubcategory('');
             }}
           >
             Shop
@@ -880,7 +880,7 @@ export default function CategoriesPage() {
               <ChevronRight className="h-4 w-4" />
               <span 
                 className={`cursor-pointer transition-colors ${!selectedSubcategory ? 'text-gray-900 dark:text-white font-medium' : 'hover:text-gray-800 dark:hover:text-gray-200'}`}
-                onClick={() => setSelectedSubcategory(null)}
+                onClick={() => setSelectedSubcategory('')}
               >
                 {categories.find(cat => cat.id === selectedCategory)?.name}
               </span>
