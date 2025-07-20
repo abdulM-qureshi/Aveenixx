@@ -1278,13 +1278,13 @@ export default function ProductDetailPage() {
             </Tabs>
           </div>
 
-          {/* Smart Recommendations */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Smart Recommendations - Horizontal Layout on Desktop */}
+          <div className="space-y-6">
             {/* Related Products */}
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
               <h3 className="text-xl font-semibold mb-4">Related Products</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {relatedProducts.slice(0, 4).map((product) => (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                {relatedProducts.slice(0, 6).map((product) => (
                   <Link
                     key={product.id}
                     to={`/product/${product.id}`}
@@ -1297,7 +1297,7 @@ export default function ProductDetailPage() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                       />
                     </div>
-                    <h4 className="font-medium text-sm text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    <h4 className="font-medium text-sm text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
                       {product.name}
                     </h4>
                     <div className="flex items-center space-x-2 mt-1">
@@ -1333,12 +1333,12 @@ export default function ProductDetailPage() {
             {/* Recently Viewed */}
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
               <h3 className="text-xl font-semibold mb-4">Recently Viewed</h3>
-              <div className="space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 {mockProduct.recentlyViewed?.map((product, index) => (
                   <Link
                     key={index}
                     to={`/product/${product.id}`}
-                    className="flex items-center space-x-3 group"
+                    className="flex items-center space-x-3 group p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                   >
                     <div className="w-16 h-16 bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden flex-shrink-0">
                       <img
@@ -1373,66 +1373,66 @@ export default function ProductDetailPage() {
                 ))}
               </div>
             </div>
-          </div>
 
-          {/* Frequently Bought Together */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
-            <h3 className="text-xl font-semibold mb-4">Frequently Bought Together</h3>
-            <div className="flex items-center space-x-4 overflow-x-auto pb-3">
-              {/* Current Product */}
-              <div className="flex-shrink-0 text-center">
-                <div className="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-2">
-                  <img
-                    src={mockProduct.images[0]}
-                    alt={mockProduct.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <p className="text-xs text-gray-600 dark:text-gray-400 truncate max-w-20">
-                  This item
-                </p>
-                <p className="text-sm font-semibold">${mockProduct.price}</p>
-              </div>
-
-              <Plus className="w-4 h-4 text-gray-400 flex-shrink-0" />
-
-              {/* Bundle Products */}
-              {mockProduct.bundleProducts?.map((product, index) => (
-                <div key={index}>
-                  <div className="flex-shrink-0 text-center">
-                    <div className="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-2">
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <p className="text-xs text-gray-600 dark:text-gray-400 truncate max-w-20">
-                      {product.name}
-                    </p>
-                    <p className="text-sm font-semibold">${product.price}</p>
+            {/* Frequently Bought Together */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
+              <h3 className="text-xl font-semibold mb-4">Frequently Bought Together</h3>
+              <div className="flex items-center justify-center space-x-4 overflow-x-auto pb-3">
+                {/* Current Product */}
+                <div className="flex-shrink-0 text-center">
+                  <div className="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-2">
+                    <img
+                      src={mockProduct.images[0]}
+                      alt={mockProduct.name}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                  {index < mockProduct.bundleProducts.length - 1 && (
-                    <Plus className="w-4 h-4 text-gray-400 mx-2 flex-shrink-0" />
-                  )}
+                  <p className="text-xs text-gray-600 dark:text-gray-400 truncate max-w-20">
+                    This item
+                  </p>
+                  <p className="text-sm font-semibold">${mockProduct.price}</p>
                 </div>
-              ))}
 
-              <div className="flex-shrink-0 text-center ml-4">
-                <div className="text-sm text-gray-600 dark:text-gray-400">Total:</div>
-                <div className="text-lg font-semibold text-green-600">
-                  ${(mockProduct.price + (mockProduct.bundleProducts?.reduce((sum, p) => sum + p.price, 0) || 0)).toFixed(2)}
+                <Plus className="w-4 h-4 text-gray-400 flex-shrink-0" />
+
+                {/* Bundle Products */}
+                {mockProduct.bundleProducts?.map((product, index) => (
+                  <div key={index} className="flex items-center">
+                    <div className="flex-shrink-0 text-center">
+                      <div className="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-2">
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <p className="text-xs text-gray-600 dark:text-gray-400 truncate max-w-20">
+                        {product.name}
+                      </p>
+                      <p className="text-sm font-semibold">${product.price}</p>
+                    </div>
+                    {index < mockProduct.bundleProducts.length - 1 && (
+                      <Plus className="w-4 h-4 text-gray-400 mx-2 flex-shrink-0" />
+                    )}
+                  </div>
+                ))}
+
+                <div className="flex-shrink-0 text-center ml-6 pl-6 border-l border-gray-200 dark:border-gray-700">
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Total:</div>
+                  <div className="text-lg font-semibold text-green-600">
+                    ${(mockProduct.price + (mockProduct.bundleProducts?.reduce((sum, p) => sum + p.price, 0) || 0)).toFixed(2)}
+                  </div>
+                  <Button
+                    className="mt-2 text-xs px-3 py-1"
+                    style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
+                    onClick={() => {
+                      // Add bundle to cart
+                      console.log('Adding bundle to cart');
+                    }}
+                  >
+                    Add Bundle
+                  </Button>
                 </div>
-                <Button
-                  className="mt-2 text-xs px-3 py-1"
-                  style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
-                  onClick={() => {
-                    // Add bundle to cart
-                    console.log('Adding bundle to cart');
-                  }}
-                >
-                  Add Bundle
-                </Button>
               </div>
             </div>
           </div>
