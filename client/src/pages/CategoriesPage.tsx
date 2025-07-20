@@ -1288,9 +1288,6 @@ function CategoriesPage() {
 
           {/* Right Content - Products */}
           <div className="flex-1">
-            {/* Recently Viewed */}
-            <RecentlyViewedSection />
-
             {/* Search and Controls */}
             <div className="mb-6 space-y-4">
               <div className="flex items-center gap-4 flex-wrap">
@@ -1481,6 +1478,9 @@ function CategoriesPage() {
                 </div>
               </div>
             )}
+
+            {/* Recently Viewed */}
+            <RecentlyViewedSection />
           </div>
         </div>
 
