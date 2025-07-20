@@ -1320,38 +1320,18 @@ export default function CategoriesPage() {
               </div>
             )}
             
-            {/* Load More Section with Progress */}
+            {/* Load More Button - Clean and Simple */}
             {!isLoading && !isSwitchingCategory && hasMoreProducts && (
-              <div className="mt-8 space-y-4">
-                {/* Progress Bar */}
-                <div className="max-w-md mx-auto">
-                  <div className="flex justify-between text-sm text-gray-500 dark:text-gray-400 mb-2">
-                    <span>Showing {displayedProducts} of {filteredProducts.length}</span>
-                    <span>{Math.round((displayedProducts / filteredProducts.length) * 100)}%</span>
-                  </div>
-                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                    <div 
-                      className="h-2 rounded-full transition-all duration-500 ease-out"
-                      style={{ 
-                        backgroundColor: 'var(--primary-color)',
-                        width: `${(displayedProducts / filteredProducts.length) * 100}%`
-                      }}
-                    ></div>
-                  </div>
-                </div>
-                
-                {/* Load More Button */}
-                <div className="flex justify-center">
-                  <Button
-                    onClick={loadMoreProducts}
-                    disabled={isLoadingMore}
-                    className="px-8 py-3 bg-primary hover:bg-primary/90 text-white flex items-center gap-2 text-base font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-200 min-w-[250px]"
-                    style={{ backgroundColor: 'var(--primary-color)' }}
-                  >
-                    {isLoadingMore && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>}
-                    {isLoadingMore ? 'Loading more products...' : `Load More Products (${filteredProducts.length - displayedProducts} remaining)`}
-                  </Button>
-                </div>
+              <div className="flex justify-center mt-8">
+                <Button
+                  onClick={loadMoreProducts}
+                  disabled={isLoadingMore}
+                  className="px-8 py-3 bg-primary hover:bg-primary/90 text-white flex items-center gap-2 text-base font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-200"
+                  style={{ backgroundColor: 'var(--primary-color)' }}
+                >
+                  {isLoadingMore && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>}
+                  {isLoadingMore ? 'Loading more products...' : `Load More Products (${filteredProducts.length - displayedProducts} remaining)`}
+                </Button>
               </div>
             )}
             
