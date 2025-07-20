@@ -784,113 +784,7 @@ function CategoriesPage() {
       );
     };
 
-    // Special Sony WH-1000XM5 styling with hover effects
-    if (product.name === "Sony WH-1000XM5") {
-      return (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-1">
-          {/* Product Image */}
-          <div className="relative overflow-hidden">
-            <img 
-              src={product.image || `https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop&crop=center`}
-              alt={product.name} 
-              className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-              onLoad={() => addToRecentlyViewed(product.id)}
-            />
-            
-            {/* Price Alert Bell - Top left - Show on hover */}
-            <div className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
-              <Button
-                size="sm"
-                variant="outline"
-                className="w-8 h-8 p-0 bg-white/95 backdrop-blur-sm shadow-lg hover:bg-white"
-                onClick={() => togglePriceAlert(product.id)}
-              >
-                <Bell className={`h-4 w-4 ${priceAlerts.includes(product.id) ? 'text-blue-500' : 'text-gray-600'}`} />
-              </Button>
-            </div>
-            
-            {/* Action Buttons - Top right vertical stack - Show on hover */}
-            <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
-              <div className="flex flex-col gap-1">
-                {/* 1. Compare */}
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="w-8 h-8 p-0 bg-white/95 backdrop-blur-sm shadow-lg hover:bg-white"
-                  onClick={() => toggleCompare(product.id)}
-                  disabled={compareProducts.length >= 3 && !compareProducts.includes(product.id)}
-                >
-                  <Scale className={`h-4 w-4 ${compareProducts.includes(product.id) ? 'text-blue-500' : 'text-gray-600'}`} />
-                </Button>
-                
-                {/* 2. Favourites */}
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="w-8 h-8 p-0 bg-white/95 backdrop-blur-sm shadow-lg hover:bg-white"
-                  onClick={() => toggleFavorite(product.id)}
-                >
-                  <Heart className={`h-4 w-4 ${favorites.includes(product.id) ? 'fill-red-500 text-red-500' : 'text-gray-600'}`} />
-                </Button>
-                
-                {/* 3. Quick View */}
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="w-8 h-8 p-0 bg-white/95 backdrop-blur-sm shadow-lg hover:bg-white"
-                  onClick={() => setQuickViewProduct(product)}
-                >
-                  <Eye className="h-4 w-4 text-gray-600" />
-                </Button>
-                
-                {/* 4. Wishlist */}
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="w-8 h-8 p-0 bg-white/95 backdrop-blur-sm shadow-lg hover:bg-white"
-                  onClick={() => toggleWishlist(product.id)}
-                >
-                  <Star className={`h-4 w-4 ${wishlistProducts.includes(product.id) ? 'fill-yellow-500 text-yellow-500' : 'text-gray-600'}`} />
-                </Button>
-              </div>
-            </div>
-          </div>
-          
-          {/* Product Details */}
-          <div className="p-4">
-            {/* Product Name */}
-            <h3 className="font-semibold text-sm mb-2 text-gray-900 dark:text-white line-clamp-2">
-              {product.name}
-            </h3>
-            
-            {/* Rating */}
-            <div className="flex items-center space-x-1 mb-3">
-              {renderStars(product.rating)}
-              <span className="text-xs text-gray-500 ml-1">({product.reviews})</span>
-            </div>
-            
-            {/* Pricing */}
-            <div className="mb-4">
-              <div className="flex items-center space-x-2">
-                <span className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</span>
-                {product.originalPrice > product.price && (
-                  <span className="text-sm text-gray-500 line-through">${product.originalPrice}</span>
-                )}
-              </div>
-            </div>
-            
-            {/* Add to Cart Button */}
-            <button 
-              className="w-full mt-2 py-1.5 rounded text-sm font-semibold transition-colors text-white hover-color-bg"
-              style={{ backgroundColor: 'var(--primary-color)' }}
-              onClick={() => addToCart(product)}
-            >
-              Add to Cart
-            </button>
-          </div>
-        </div>
-      );
-    }
+
 
     // Special iPad Air 11" styling
     if (product.name === "iPad Air 11\"") {
@@ -1009,12 +903,26 @@ function CategoriesPage() {
               </div>
             )}
 
-            {/* Action Buttons for other products (not Sony) */}
-            <div className="absolute top-2 right-2 flex flex-col gap-1">
+            {/* Action Buttons - Show on hover for Sony WH-1000XM5, always visible for others */}
+            <div className={`absolute top-2 right-2 flex flex-col gap-1 ${
+              product.name === "Sony WH-1000XM5" 
+                ? 'opacity-0 group-hover:opacity-100 transition-opacity duration-300' 
+                : ''
+            }`}>
               <Button
                 size="sm"
                 variant="outline"
-                className="w-8 h-8 p-0 bg-white/90"
+                className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
+                onClick={() => toggleCompare(product.id)}
+                disabled={compareProducts.length >= 3 && !compareProducts.includes(product.id)}
+              >
+                <Scale className={`h-4 w-4 ${compareProducts.includes(product.id) ? 'text-blue-500' : ''}`} />
+              </Button>
+              
+              <Button
+                size="sm"
+                variant="outline"
+                className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
                 onClick={() => toggleFavorite(product.id)}
               >
                 <Heart className={`h-4 w-4 ${favorites.includes(product.id) ? 'fill-red-500 text-red-500' : ''}`} />
@@ -1023,7 +931,7 @@ function CategoriesPage() {
               <Button
                 size="sm"
                 variant="outline"
-                className="w-8 h-8 p-0 bg-white/90"
+                className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
                 onClick={() => setQuickViewProduct(product)}
               >
                 <Eye className="h-4 w-4" />
@@ -1032,13 +940,26 @@ function CategoriesPage() {
               <Button
                 size="sm"
                 variant="outline"
-                className="w-8 h-8 p-0 bg-white/90"
-                onClick={() => toggleCompare(product.id)}
-                disabled={compareProducts.length >= 3 && !compareProducts.includes(product.id)}
+                className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
+                onClick={() => toggleWishlist(product.id)}
               >
-                <Scale className={`h-4 w-4 ${compareProducts.includes(product.id) ? 'text-blue-500' : ''}`} />
+                <Star className={`h-4 w-4 ${wishlistProducts.includes(product.id) ? 'fill-yellow-500 text-yellow-500' : ''}`} />
               </Button>
             </div>
+
+            {/* Price Alert Bell for Sony WH-1000XM5 - Show on hover */}
+            {product.name === "Sony WH-1000XM5" && (
+              <div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
+                  onClick={() => togglePriceAlert(product.id)}
+                >
+                  <Bell className={`h-4 w-4 ${priceAlerts.includes(product.id) ? 'text-blue-500' : 'text-gray-400'}`} />
+                </Button>
+              </div>
+            )}
 
             {/* Badges - Hide all badges for Sony WH-1000XM5 */}
             {product.name !== "Sony WH-1000XM5" && (
