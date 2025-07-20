@@ -916,38 +916,40 @@ function CategoriesPage() {
               </Button>
             </div>
 
-            {/* Badges */}
-            <div className="absolute top-2 left-2 flex flex-col gap-1">
-              {product.trending && (
-                <Badge className="bg-red-500 text-white">
-                  <TrendingUp className="h-3 w-3 mr-1" />
-                  Trending
-                </Badge>
-              )}
-              
-              {product.isPopularInArea && (
-                <Badge className="bg-green-500 text-white">
-                  <MapPin className="h-3 w-3 mr-1" />
-                  Popular Here
-                </Badge>
-              )}
-              
-              {discountPercentage > 0 && (
-                <Badge className="bg-orange-500 text-white">
-                  -{discountPercentage}%
-                </Badge>
-              )}
-              
-              {product.stockLevel <= 5 && product.inStock && (
-                <Badge className="bg-yellow-500 text-white">
-                  <AlertTriangle className="h-3 w-3 mr-1" />
-                  Only {product.stockLevel} left!
-                </Badge>
-              )}
-            </div>
+            {/* Badges - Hide all badges for Sony WH-1000XM5 */}
+            {product.name !== "Sony WH-1000XM5" && (
+              <div className="absolute top-2 left-2 flex flex-col gap-1">
+                {product.trending && (
+                  <Badge className="bg-red-500 text-white">
+                    <TrendingUp className="h-3 w-3 mr-1" />
+                    Trending
+                  </Badge>
+                )}
+                
+                {product.isPopularInArea && (
+                  <Badge className="bg-green-500 text-white">
+                    <MapPin className="h-3 w-3 mr-1" />
+                    Popular Here
+                  </Badge>
+                )}
+                
+                {discountPercentage > 0 && (
+                  <Badge className="bg-orange-500 text-white">
+                    -{discountPercentage}%
+                  </Badge>
+                )}
+                
+                {product.stockLevel <= 5 && product.inStock && (
+                  <Badge className="bg-yellow-500 text-white">
+                    <AlertTriangle className="h-3 w-3 mr-1" />
+                    Only {product.stockLevel} left!
+                  </Badge>
+                )}
+              </div>
+            )}
 
-            {/* Sale Countdown */}
-            {timeUntilSaleEnd && timeUntilSaleEnd > 0 && (
+            {/* Sale Countdown - Hide for Sony WH-1000XM5 */}
+            {product.name !== "Sony WH-1000XM5" && timeUntilSaleEnd && timeUntilSaleEnd > 0 && (
               <div className="absolute bottom-2 right-2 bg-red-500 text-white px-2 py-1 rounded text-xs flex items-center">
                 <Timer className="h-3 w-3 mr-1" />
                 {formatTimeLeft(timeUntilSaleEnd)}
