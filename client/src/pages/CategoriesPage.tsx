@@ -34,6 +34,8 @@ export default function CategoriesPage() {
   // Interactive states
   const [wishlistProducts, setWishlistProducts] = useState<string[]>([]);
   const [compareProducts, setCompareProducts] = useState<string[]>([]);
+  const [notificationProducts, setNotificationProducts] = useState<string[]>([]);
+  const [actualWishlistProducts, setActualWishlistProducts] = useState<string[]>([]);
 
   // Mock categories data
   const categories = [
@@ -338,6 +340,22 @@ export default function CategoriesPage() {
     );
   };
 
+  const toggleNotification = (productId: string) => {
+    setNotificationProducts(prev => 
+      prev.includes(productId) 
+        ? prev.filter(id => id !== productId)
+        : [...prev, productId]
+    );
+  };
+
+  const toggleActualWishlist = (productId: string) => {
+    setActualWishlistProducts(prev => 
+      prev.includes(productId) 
+        ? prev.filter(id => id !== productId)
+        : [...prev, productId]
+    );
+  };
+
   const addToCart = (product: any) => {
     console.log('Added to cart:', product);
   };
@@ -533,15 +551,25 @@ export default function CategoriesPage() {
               {/* Notification */}
               <button 
                 className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
-                title="Price Alert Notification"
+                title={notificationProducts.includes(product.id) ? "Remove Price Alert" : "Set Price Alert"}
+                onClick={() => {
+                  toggleNotification(product.id);
+                  const isAdding = !notificationProducts.includes(product.id);
+                  console.log(`Price alert ${isAdding ? 'set' : 'removed'} for:`, product.name);
+                }}
               >
-                <Bell className="w-4 h-4" style={{color: '#6b7280'}} />
+                <Bell className={`w-4 h-4 ${notificationProducts.includes(product.id) ? 'fill-current' : ''}`}
+                       style={{color: notificationProducts.includes(product.id) ? 'var(--primary-color)' : '#6b7280'}} />
               </button>
               
               {/* Quick View */}
               <button 
                 className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
                 title="Quick View"
+                onClick={() => {
+                  console.log('Quick view for:', product.name);
+                  alert(`🔍 Quick View: ${product.name}\n💰 Price: $${product.price.toFixed(2)}${product.originalPrice ? ` (was $${product.originalPrice.toFixed(2)})` : ''}\n⭐ Rating: ${product.rating}/5 (${product.reviewCount} reviews)\n📦 In Stock: ${product.inStock ? 'Yes' : 'No'}\n🏷️ Brand: ${product.brand}`);
+                }}
               >
                 <Eye className="w-4 h-4" style={{color: '#6b7280'}} />
               </button>
@@ -549,9 +577,15 @@ export default function CategoriesPage() {
               {/* Wishlist */}
               <button 
                 className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
-                title="Add to Wishlist"
+                title={actualWishlistProducts.includes(product.id) ? "Remove from Wishlist" : "Add to Wishlist"}
+                onClick={() => {
+                  toggleActualWishlist(product.id);
+                  const isAdding = !actualWishlistProducts.includes(product.id);
+                  console.log(`${isAdding ? 'Added to' : 'Removed from'} wishlist:`, product.name);
+                }}
               >
-                <Star className="w-4 h-4" style={{color: '#6b7280'}} />
+                <Star className={`w-4 h-4 ${actualWishlistProducts.includes(product.id) ? 'fill-current' : ''}`}
+                       style={{color: actualWishlistProducts.includes(product.id) ? 'var(--primary-color)' : '#6b7280'}} />
               </button>
             </div>
           </div>
