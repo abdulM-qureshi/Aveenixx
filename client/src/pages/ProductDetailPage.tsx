@@ -1411,7 +1411,7 @@ export default function ProductDetailPage() {
                       </p>
                       <p className="text-sm font-semibold">${product.price}</p>
                     </div>
-                    {index < mockProduct.bundleProducts.length - 1 && (
+                    {index < (mockProduct.bundleProducts?.length ?? 0) - 1 && (
                       <Plus className="w-4 h-4 text-gray-400 mx-2 flex-shrink-0" />
                     )}
                   </div>
