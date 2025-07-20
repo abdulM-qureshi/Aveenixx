@@ -112,7 +112,7 @@ function Router() {
       <Route path="/thank-you" component={ThankYouPage} />
       <Route path="/search" component={SearchPage} />
       <Route path="/categories" component={CategoriesPage} />
-      <Route path="/categories/:category" component={CategoryNavigation} />
+      <Route path="/category-nav" component={CategoryNavigation} />
       <Route path="/category/:category" component={CategoryPage} />
       <Route path="/shop" component={ShopPage} />
       
