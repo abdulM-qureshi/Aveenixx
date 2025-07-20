@@ -876,12 +876,8 @@ function CategoriesPage() {
             </div>
             
             {/* Actions */}
-            <div className="flex items-center justify-between pt-1">
-              <span className={`text-xs ${product.inStock ? 'text-green-600' : 'text-red-600'}`}>
-                {product.inStock ? `${product.stockLevel} in stock` : 'Out of stock'}
-              </span>
-              
-              <Button size="sm" disabled={!product.inStock} className="h-8 text-xs px-2">
+            <div className="flex justify-end pt-1">
+              <Button size="sm" className="h-8 text-xs px-2">
                 <ShoppingCart className="h-3 w-3 mr-1" />
                 Add
               </Button>
