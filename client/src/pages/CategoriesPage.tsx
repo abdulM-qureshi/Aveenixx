@@ -12,7 +12,7 @@ import {
   ShoppingCart, ChevronUp, Bell, Smartphone, Laptop,
   Headphones, Camera, Shirt, Home, Utensils, Dumbbell,
   Car, Book, Baby, Zap, Flame, Expand, Minimize,
-  BarChart3
+  BarChart3, Trophy
 } from 'lucide-react';
 
 export default function CategoriesPage() {
@@ -122,6 +122,10 @@ export default function CategoriesPage() {
       brand: 'TechGear',
       categoryId: 'headphones',
       inStock: true,
+      isNew: true,
+      isHot: false,
+      lowStock: false,
+      isBestseller: false,
       images: [
         'https://images.unsplash.com/photo-1599669454699-248893623440?w=300&h=300&fit=crop&crop=center',
         'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=300&h=300&fit=crop&crop=center'
@@ -138,6 +142,10 @@ export default function CategoriesPage() {
       brand: 'SoundWave',
       categoryId: 'electronics',
       inStock: true,
+      isNew: false,
+      isHot: true,
+      lowStock: false,
+      isBestseller: false,
       images: [
         'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300&h=300&fit=crop&crop=center'
       ]
@@ -153,6 +161,10 @@ export default function CategoriesPage() {
       brand: 'FitTech',
       categoryId: 'electronics',
       inStock: true,
+      isNew: false,
+      isHot: false,
+      lowStock: false,
+      isBestseller: true,
       images: [
         'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop&crop=center'
       ]
@@ -168,6 +180,10 @@ export default function CategoriesPage() {
       brand: 'AudioMax',
       categoryId: 'headphones',
       inStock: true,
+      isNew: false,
+      isHot: false,
+      lowStock: true,
+      isBestseller: false,
       images: [
         'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300&h=300&fit=crop&crop=center'
       ]
@@ -183,6 +199,10 @@ export default function CategoriesPage() {
       brand: 'DisplayTech',
       categoryId: 'electronics',
       inStock: true,
+      isNew: false,
+      isHot: false,
+      lowStock: false,
+      isBestseller: true,
       images: [
         'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=300&h=300&fit=crop&crop=center'
       ]
@@ -198,6 +218,10 @@ export default function CategoriesPage() {
       brand: 'BrewMaster',
       categoryId: 'kitchen',
       inStock: true,
+      isNew: true,
+      isHot: true,
+      lowStock: false,
+      isBestseller: false,
       images: [
         'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300&h=300&fit=crop&crop=center'
       ]
@@ -213,6 +237,10 @@ export default function CategoriesPage() {
       brand: 'ComfortSeating',
       categoryId: 'furniture',
       inStock: true,
+      isNew: false,
+      isHot: false,
+      lowStock: true,
+      isBestseller: true,
       images: [
         'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=300&fit=crop&crop=center'
       ]
@@ -492,6 +520,10 @@ export default function CategoriesPage() {
 
   const addToCart = (product: any) => {
     console.log('Added to cart:', product);
+    // You can add actual cart functionality here
+    // For now, show a success message
+    const message = `✅ Added to cart!\n\n${product.name}\n$${product.price}\n\nCart functionality can be connected to your cart system here.`;
+    alert(message);
   };
 
   // Filter and sort products
@@ -687,14 +719,45 @@ export default function CategoriesPage() {
     // Enhanced card structure with consistent heights and improved hover effects
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-2xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-2 hover:scale-105 flex flex-col h-full">
-        {/* Discount Badge - perfectly positioned */}
-        {discountPercentage > 0 && (
-          <div className="absolute top-4 left-4 z-20">
-            <span className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg">
+        {/* Product Badges - Enhanced with multiple badge types */}
+        <div className="absolute top-4 left-4 z-20 space-y-1">
+          {/* Discount Badge */}
+          {discountPercentage > 0 && (
+            <div className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg">
               -{discountPercentage}%
-            </span>
-          </div>
-        )}
+            </div>
+          )}
+          
+          {/* New Product Badge */}
+          {product.isNew && (
+            <div className="bg-green-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg">
+              NEW
+            </div>
+          )}
+          
+          {/* Hot/Trending Badge */}
+          {product.isHot && (
+            <div className="bg-orange-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg flex items-center gap-1">
+              <Flame className="w-3 h-3" />
+              HOT
+            </div>
+          )}
+          
+          {/* Limited Stock Badge */}
+          {product.lowStock && (
+            <div className="bg-amber-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg">
+              LOW STOCK
+            </div>
+          )}
+          
+          {/* Best Seller Badge */}
+          {product.isBestseller && (
+            <div className="bg-purple-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg flex items-center gap-1">
+              <Trophy className="w-3 h-3" />
+              BESTSELLER
+            </div>
+          )}
+        </div>
         
         {/* Product Image */}
         <div className="relative overflow-hidden p-3 flex-shrink-0">
@@ -786,10 +849,17 @@ export default function CategoriesPage() {
             {product.name}
           </h3>
           
-          {/* Rating */}
-          <div className="flex items-center space-x-1 mb-1.5">
-            {renderStars(product.rating)}
-            <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
+          {/* Enhanced Rating - More Prominent */}
+          <div className="flex items-center justify-between mb-2 bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
+            <div className="flex items-center space-x-1">
+              {renderStars(product.rating)}
+              <span className="text-sm font-bold ml-1" style={{ color: 'var(--primary-color)' }}>
+                {product.rating}
+              </span>
+            </div>
+            <div className="text-xs text-gray-600 dark:text-gray-400 font-medium">
+              ({product.reviewCount} reviews)
+            </div>
           </div>
           
           {/* Pricing - Optimized Spacing */}
