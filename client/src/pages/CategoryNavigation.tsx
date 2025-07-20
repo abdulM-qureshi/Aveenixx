@@ -411,11 +411,8 @@ export default function CategoryNavigation() {
               </div>
             </div>
           )}
-        </div>
-        
-        {/* Separate Filters Container - Adjacent to Categories */}
-        <div className="w-64 bg-card dark:bg-card border-r border-border dark:border-border hidden md:block">
-          {/* Filters Section */}
+          
+          {/* Filters Section - BELOW categories in same sidebar */}
           <div className="p-4 border-b border-border dark:border-border">
             {/* Filters Header */}
             <div className="flex items-center justify-between mb-4">
