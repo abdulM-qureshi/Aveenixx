@@ -477,7 +477,7 @@ export default function CategoriesPage() {
   // Category Tree Component
   const CategoryTree = () => (
     <div className="space-y-1">
-      <div className="p-4 border-b bg-gradient-to-r from-primary/5 to-primary/10 rounded-t-lg">
+      <div className="p-3 border-b bg-gradient-to-r from-primary/5 to-primary/10 rounded-t-lg">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--primary-color)' }}>
@@ -513,7 +513,7 @@ export default function CategoriesPage() {
       {categories.map(category => (
         <div key={category.id} className="space-y-1">
           <div 
-            className={`flex items-center p-2 mx-2 rounded-lg cursor-pointer transition-colors hover:bg-muted ${
+            className={`flex items-center p-1.5 mx-2 rounded-lg cursor-pointer transition-colors hover:bg-muted ${
               selectedCategory === category.id ? 'bg-primary/10 text-primary' : ''
             }`}
             onClick={() => {
@@ -542,7 +542,7 @@ export default function CategoriesPage() {
               {category.subcategories.map(subcategory => (
                 <div
                   key={subcategory.id}
-                  className={`flex items-center p-2 rounded cursor-pointer transition-colors hover:bg-muted ${
+                  className={`flex items-center p-1.5 rounded cursor-pointer transition-colors hover:bg-muted ${
                     selectedSubcategory === subcategory.id ? 'bg-primary/10 text-primary' : ''
                   }`}
                   onClick={() => selectCategory(category.id, subcategory.id)}
@@ -729,9 +729,9 @@ export default function CategoriesPage() {
   const FilterPanel = () => {
 
     return (
-      <Card className="mb-4">
-        <CardContent className="p-4">
-          <div className="flex items-center justify-between mb-4">
+      <Card className="mb-3">
+        <CardContent className="p-3">
+          <div className="flex items-center justify-between mb-3">
             <h3 className="font-medium flex items-center gap-2">
               <Filter className="h-4 w-4" />
               Filters
@@ -771,7 +771,7 @@ export default function CategoriesPage() {
           </div>
           
           {/* Quick Filters - Always Visible */}
-          <div className="flex flex-wrap gap-2 mb-4">
+          <div className="flex flex-wrap gap-2 mb-3">
             <Button
               variant={showInStockOnly ? "default" : "outline"}
               size="sm"
@@ -846,9 +846,9 @@ export default function CategoriesPage() {
 
   return (
     <MainEcommerceLayout>
-      <div className="max-w-[1500px] mx-auto p-4">
+      <div className="max-w-[1500px] mx-auto p-2">
         {/* Simple Breadcrumb Navigation - Above Everything */}
-        <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 px-4 py-3 rounded-lg mb-6">
+        <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 px-3 py-2 rounded-lg mb-3">
           <Home 
             className="h-4 w-4 cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors" 
             onClick={() => {
@@ -902,9 +902,9 @@ export default function CategoriesPage() {
           )}
         </div>
         
-        <div className="grid lg:grid-cols-[300px_1fr] gap-6">
+        <div className="grid lg:grid-cols-[300px_1fr] gap-4">
           {/* Left Sidebar */}
-          <div className="space-y-4">
+          <div className="space-y-3">
             {/* Categories Tree */}
             <Card>
               <CardContent className="p-0">
@@ -917,10 +917,10 @@ export default function CategoriesPage() {
           </div>
           
           {/* Right Content Area */}
-          <div className="space-y-4">
+          <div className="space-y-3">
 
             {/* Enhanced View and Sort Controls */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-4">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-3">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                   {/* Enhanced View Toggle */}
