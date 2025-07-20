@@ -601,20 +601,20 @@ export default function CategoriesPage() {
         </div>
         
         {/* Product Details */}
-        <div className="p-3 flex flex-col flex-grow">
-          {/* Product Name - Fixed Height */}
-          <h3 className="font-semibold text-sm mb-1.5 text-gray-900 dark:text-white line-clamp-2 min-h-[2.5rem] flex items-start">
+        <div className="p-2.5 flex flex-col flex-grow">
+          {/* Product Name - Optimized Height */}
+          <h3 className="font-semibold text-sm mb-1 text-gray-900 dark:text-white line-clamp-2 min-h-[2.25rem] flex items-start">
             {product.name}
           </h3>
           
           {/* Rating */}
-          <div className="flex items-center space-x-1 mb-2">
+          <div className="flex items-center space-x-1 mb-1.5">
             {renderStars(product.rating)}
             <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
           </div>
           
-          {/* Pricing - Consistent Alignment */}
-          <div className="mb-3 flex-grow flex items-end">
+          {/* Pricing - Optimized Spacing */}
+          <div className="mb-2 flex-grow flex items-end">
             <div className="flex items-baseline space-x-2">
               <span className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>
                 ${product.price.toFixed(2)}
@@ -627,9 +627,9 @@ export default function CategoriesPage() {
             </div>
           </div>
           
-          {/* Add to Cart Button - Uniform Size */}
+          {/* Add to Cart Button - Optimized Size */}
           <button 
-            className="w-full py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-white hover:brightness-110 active:scale-95 shadow-sm flex items-center justify-center gap-2" 
+            className="w-full py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-white hover:brightness-110 active:scale-95 shadow-sm flex items-center justify-center gap-2" 
             style={{ backgroundColor: 'var(--primary-color)' }}
             onClick={() => addToCart(product)}
           >
