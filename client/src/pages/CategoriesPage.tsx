@@ -9,7 +9,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { 
   Layers, ChevronRight, ChevronDown, Filter, 
   Grid3x3, List, Star, Heart, Eye, Scale,
-  ShoppingCart, ChevronUp, Bell
+  ShoppingCart, ChevronUp, Bell, Smartphone, Laptop,
+  Headphones, Camera, Shirt, Home, Utensils, Dumbbell,
+  Car, Book, Baby, Zap, Flame, Expand, Minimize
 } from 'lucide-react';
 
 export default function CategoriesPage() {
@@ -30,6 +32,7 @@ export default function CategoriesPage() {
   const [showInStockOnly, setShowInStockOnly] = useState(false);
   const [showOnSaleOnly, setShowOnSaleOnly] = useState(false);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
+  const [allExpanded, setAllExpanded] = useState(false);
   
   // Interactive states
   const [wishlistProducts, setWishlistProducts] = useState<string[]>([]);
@@ -43,35 +46,57 @@ export default function CategoriesPage() {
     {
       id: 'electronics',
       name: 'Electronics',
-      icon: Layers,
+      icon: Zap,
       productCount: 1245,
       subcategories: [
-        { id: 'laptops', name: 'Laptops', productCount: 89, trending: false },
-        { id: 'smartphones', name: 'Smartphones', productCount: 156, trending: true },
-        { id: 'headphones', name: 'Headphones', productCount: 203, trending: false },
-        { id: 'cameras', name: 'Cameras', productCount: 74, trending: false },
+        { id: 'laptops', name: 'Laptops', icon: Laptop, productCount: 89, trending: false },
+        { id: 'smartphones', name: 'Smartphones', icon: Smartphone, productCount: 156, trending: true },
+        { id: 'headphones', name: 'Headphones', icon: Headphones, productCount: 203, trending: false },
+        { id: 'cameras', name: 'Cameras', icon: Camera, productCount: 74, trending: false },
       ]
     },
     {
       id: 'fashion',
       name: 'Fashion',
-      icon: Layers,
+      icon: Shirt,
       productCount: 892,
       subcategories: [
-        { id: 'mens', name: 'Men\'s Clothing', productCount: 234, trending: false },
-        { id: 'womens', name: 'Women\'s Clothing', productCount: 445, trending: true },
-        { id: 'shoes', name: 'Shoes', productCount: 213, trending: false },
+        { id: 'mens', name: 'Men\'s Clothing', icon: Shirt, productCount: 234, trending: false },
+        { id: 'womens', name: 'Women\'s Clothing', icon: Shirt, productCount: 445, trending: true },
+        { id: 'shoes', name: 'Shoes', icon: Layers, productCount: 213, trending: false },
       ]
     },
     {
       id: 'home',
       name: 'Home & Garden',
-      icon: Layers,
+      icon: Home,
       productCount: 567,
       subcategories: [
-        { id: 'furniture', name: 'Furniture', productCount: 123, trending: false },
-        { id: 'decor', name: 'Home Decor', productCount: 234, trending: false },
-        { id: 'kitchen', name: 'Kitchen', productCount: 210, trending: true },
+        { id: 'furniture', name: 'Furniture', icon: Home, productCount: 123, trending: false },
+        { id: 'decor', name: 'Home Decor', icon: Home, productCount: 234, trending: false },
+        { id: 'kitchen', name: 'Kitchen', icon: Utensils, productCount: 210, trending: true },
+      ]
+    },
+    {
+      id: 'sports',
+      name: 'Sports & Fitness',
+      icon: Dumbbell,
+      productCount: 389,
+      subcategories: [
+        { id: 'gym', name: 'Gym Equipment', icon: Dumbbell, productCount: 67, trending: false },
+        { id: 'outdoor', name: 'Outdoor Sports', icon: Layers, productCount: 145, trending: true },
+        { id: 'activewear', name: 'Activewear', icon: Shirt, productCount: 177, trending: false },
+      ]
+    },
+    {
+      id: 'automotive',
+      name: 'Automotive',
+      icon: Car,
+      productCount: 234,
+      subcategories: [
+        { id: 'parts', name: 'Auto Parts', icon: Car, productCount: 123, trending: false },
+        { id: 'accessories', name: 'Accessories', icon: Layers, productCount: 89, trending: false },
+        { id: 'tools', name: 'Tools', icon: Layers, productCount: 22, trending: false },
       ]
     }
   ];
@@ -315,6 +340,17 @@ export default function CategoriesPage() {
     );
   };
 
+  // Expand/Collapse All Categories
+  const toggleAllCategories = () => {
+    if (allExpanded) {
+      setExpandedCategories([]);
+      setAllExpanded(false);
+    } else {
+      setExpandedCategories(categories.map(cat => cat.id));
+      setAllExpanded(true);
+    }
+  };
+
   const selectCategory = (categoryId: string, subcategoryId?: string) => {
     setSelectedCategory(categoryId);
     setSelectedSubcategory(subcategoryId || '');
@@ -428,14 +464,34 @@ export default function CategoriesPage() {
   const CategoryTree = () => (
     <div className="space-y-1">
       <div className="p-4 border-b bg-gradient-to-r from-primary/5 to-primary/10 rounded-t-lg">
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-primary/10 rounded-lg">
-            <Layers className="h-5 w-5 text-primary" />
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-primary/10 rounded-lg">
+              <Layers className="h-5 w-5 text-primary" />
+            </div>
+            <div>
+              <h3 className="font-semibold text-lg text-primary">All Categories</h3>
+              <p className="text-sm text-muted-foreground">Browse our product categories</p>
+            </div>
           </div>
-          <div>
-            <h3 className="font-semibold text-lg text-primary">All Categories</h3>
-            <p className="text-sm text-muted-foreground">Browse our product categories</p>
-          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={toggleAllCategories}
+            className="text-xs h-8 px-3 gap-1 border-primary/20 hover:border-primary/40 text-primary hover:text-primary"
+          >
+            {allExpanded ? (
+              <>
+                <Minimize className="h-3 w-3" />
+                Collapse
+              </>
+            ) : (
+              <>
+                <Expand className="h-3 w-3" />
+                Expand
+              </>
+            )}
+          </Button>
         </div>
       </div>
       
@@ -455,9 +511,13 @@ export default function CategoriesPage() {
             ) : (
               <ChevronRight className="h-4 w-4 mr-2" />
             )}
-            <category.icon className="h-4 w-4 mr-2" />
+            <category.icon className="h-4 w-4 mr-2" style={{ color: 'var(--primary-color)' }} />
             <span className="flex-1 text-sm font-medium">{category.name}</span>
-            <Badge variant="secondary" className="text-xs">
+            <Badge 
+              variant="secondary" 
+              className="text-xs font-semibold px-2 py-1"
+              style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
+            >
               {category.productCount.toLocaleString()}
             </Badge>
           </div>
@@ -472,12 +532,21 @@ export default function CategoriesPage() {
                   }`}
                   onClick={() => selectCategory(category.id, subcategory.id)}
                 >
+                  <subcategory.icon className="h-3 w-3 mr-2 text-gray-400" />
                   <span className="flex-1 text-sm">{subcategory.name}</span>
                   <div className="flex items-center gap-2">
                     {subcategory.trending && (
-                      <Badge variant="destructive" className="text-xs">Trending</Badge>
+                      <div className="flex items-center gap-1">
+                        <Flame className="h-3 w-3 text-orange-500" />
+                        <Badge variant="destructive" className="text-xs bg-orange-500 hover:bg-orange-600">
+                          Hot
+                        </Badge>
+                      </div>
                     )}
-                    <Badge variant="outline" className="text-xs">
+                    <Badge 
+                      variant="outline" 
+                      className="text-xs border-primary/20 text-primary"
+                    >
                       {subcategory.productCount.toLocaleString()}
                     </Badge>
                   </div>
