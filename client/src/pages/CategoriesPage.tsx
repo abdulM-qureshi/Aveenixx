@@ -975,93 +975,88 @@ export default function CategoriesPage() {
           </div>
           
           {/* Quick Filters - Always Visible */}
-          <div className="space-y-2 mb-3">
-            {/* First row - main filter buttons */}
-            <div className="flex flex-wrap gap-2">
-              <Button
-                variant={showInStockOnly ? "default" : "outline"}
-                size="sm"
-                onClick={() => setShowInStockOnly(!showInStockOnly)}
-              >
-                In Stock Only
-              </Button>
-              
-              <Button
-                variant={showOnSaleOnly ? "default" : "outline"}
-                size="sm"
-                onClick={() => setShowOnSaleOnly(!showOnSaleOnly)}
-              >
-                On Sale
-              </Button>
-            </div>
-
-            {/* Second row - compact star rating */}
-            <div className="flex items-center">
-              <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
-                <SelectTrigger className="w-28 h-8 text-xs">
-                  <div className="flex items-center gap-1">
-                    <Star className="h-3 w-3" style={{ color: 'var(--primary-color)' }} />
-                    <SelectValue placeholder="Rating" />
+          <div className="flex flex-wrap items-center gap-2 mb-3">
+            <Button
+              variant={showInStockOnly ? "default" : "outline"}
+              size="sm"
+              onClick={() => setShowInStockOnly(!showInStockOnly)}
+            >
+              In Stock Only
+            </Button>
+            
+            <Button
+              variant={showOnSaleOnly ? "default" : "outline"}
+              size="sm"
+              onClick={() => setShowOnSaleOnly(!showOnSaleOnly)}
+            >
+              On Sale
+            </Button>
+            
+            {/* Star Rating Dropdown - inline with other buttons */}
+            <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
+              <SelectTrigger className="w-32">
+                <div className="flex items-center gap-1">
+                  <Star className="h-3 w-3" style={{ color: 'var(--primary-color)' }} />
+                  <SelectValue placeholder="Any Rating" />
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="0">
+                  <div className="flex items-center gap-2">
+                    <span className="w-3 h-3 flex items-center justify-center text-xs" style={{ color: 'var(--primary-color)' }}>✓</span>
+                    <span className="text-xs">Any Rating</span>
                   </div>
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="0">
-                    <div className="flex items-center gap-2">
-                      <span className="w-3 h-3 flex items-center justify-center text-xs" style={{ color: 'var(--primary-color)' }}>✓</span>
-                      <span className="text-xs">Any Rating</span>
+                </SelectItem>
+                <SelectItem value="1">
+                  <div className="flex items-center gap-2">
+                    <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                    <span className="text-xs">1+ Stars</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="2">
+                  <div className="flex items-center gap-2">
+                    <div className="flex">
+                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
                     </div>
-                  </SelectItem>
-                  <SelectItem value="1">
-                    <div className="flex items-center gap-2">
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <span className="text-xs">1+ Stars</span>
+                    <span className="text-xs">2+ Stars</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="3">
+                  <div className="flex items-center gap-2">
+                    <div className="flex">
+                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
                     </div>
-                  </SelectItem>
-                  <SelectItem value="2">
-                    <div className="flex items-center gap-2">
-                      <div className="flex">
-                        <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                        <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      </div>
-                      <span className="text-xs">2+ Stars</span>
+                    <span className="text-xs">3+ Stars</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="4">
+                  <div className="flex items-center gap-2">
+                    <div className="flex">
+                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
                     </div>
-                  </SelectItem>
-                  <SelectItem value="3">
-                    <div className="flex items-center gap-2">
-                      <div className="flex">
-                        <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                        <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                        <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      </div>
-                      <span className="text-xs">3+ Stars</span>
+                    <span className="text-xs">4+ Stars</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="5">
+                  <div className="flex items-center gap-2">
+                    <div className="flex">
+                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
                     </div>
-                  </SelectItem>
-                  <SelectItem value="4">
-                    <div className="flex items-center gap-2">
-                      <div className="flex">
-                        <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                        <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                        <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                        <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      </div>
-                      <span className="text-xs">4+ Stars</span>
-                    </div>
-                  </SelectItem>
-                  <SelectItem value="5">
-                    <div className="flex items-center gap-2">
-                      <div className="flex">
-                        <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                        <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                        <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                        <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                        <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      </div>
-                      <span className="text-xs">5 Stars</span>
-                    </div>
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+                    <span className="text-xs">5 Stars</span>
+                  </div>
+                </SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         
           {showAdvancedFilters && (
