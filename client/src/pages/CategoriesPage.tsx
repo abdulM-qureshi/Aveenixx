@@ -1343,6 +1343,52 @@ export default function CategoriesPage() {
                 </p>
               </div>
             )}
+
+            {/* Recently Viewed Section - Below Load More */}
+            {!isLoading && !isSwitchingCategory && getRecentlyViewedProducts().length > 0 && (
+              <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
+                <div className="mb-6">
+                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                    Recently Viewed Products
+                  </h3>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                    Products you've viewed recently - pick up where you left off
+                  </p>
+                </div>
+                
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
+                  {getRecentlyViewedProducts().slice(0, 5).map((product, index) => (
+                    <div 
+                      key={product.id}
+                      className="animate-in fade-in-50 slide-in-from-bottom-4"
+                      style={{ animationDelay: `${index * 100}ms`, animationDuration: '500ms' }}
+                    >
+                      <ProductCard product={product} />
+                    </div>
+                  ))}
+                </div>
+
+                {getRecentlyViewedProducts().length > 5 && (
+                  <div className="text-center mt-6">
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        const allRecent = getRecentlyViewedProducts();
+                        const message = `All Recently Viewed (${allRecent.length}):\n\n${allRecent.map((p, i) => `${i+1}. ${p.name} - $${p.price}`).join('\n')}`;
+                        alert(message);
+                      }}
+                      className="px-6 py-2 border-2"
+                      style={{ 
+                        borderColor: 'var(--primary-color)', 
+                        color: 'var(--primary-color)' 
+                      }}
+                    >
+                      View All Recently Viewed ({getRecentlyViewedProducts().length})
+                    </Button>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
 
