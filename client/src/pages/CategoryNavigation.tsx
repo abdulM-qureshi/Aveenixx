@@ -384,7 +384,7 @@ export default function CategoryNavigation() {
             </div>
           </div>
 
-          <div className="h-[calc(100vh-200px)] overflow-y-auto" style={{ backgroundColor: 'var(--primary-color)' }}>
+          <div className="h-[calc(100vh-200px)] overflow-y-auto bg-background dark:bg-background">
             <div className="p-2 space-y-1">
               {/* Show only first 5 categories by default, all when expanded */}
               {unifiedCategories
@@ -395,11 +395,14 @@ export default function CategoryNavigation() {
                     key={category.slug}
                     onClick={() => handleCategorySelect(category.slug)}
                     className={cn(
-                      "w-full flex items-center gap-2 p-2.5 rounded-lg text-left transition-colors",
+                      "w-full flex items-center gap-2 p-2.5 rounded-lg text-left transition-colors hover:bg-muted dark:hover:bg-muted",
                       selectedCategory === category.slug 
-                        ? "text-black font-medium bg-white shadow-sm" 
-                        : "text-black hover:bg-white/20"
+                        ? "text-black font-medium" 
+                        : "text-foreground dark:text-foreground"
                     )}
+                    style={{
+                      backgroundColor: selectedCategory === category.slug ? 'var(--primary-color)' : 'transparent'
+                    }}
                   >
                     <span className="text-lg">{category.icon}</span>
                     <span className="flex-1 text-sm font-medium">
@@ -421,7 +424,7 @@ export default function CategoryNavigation() {
               {unifiedCategories.filter(category => category.slug !== 'all' && category.name !== 'All Categories').length > 5 && (
                 <button
                   onClick={() => setCategoriesExpanded(!categoriesExpanded)}
-                  className="w-full flex items-center justify-center gap-2 p-2.5 rounded-lg text-left transition-colors hover:bg-white/20 text-black"
+                  className="w-full flex items-center justify-center gap-2 p-2.5 rounded-lg text-left transition-colors hover:bg-muted dark:hover:bg-muted text-muted-foreground dark:text-muted-foreground"
                 >
                   {categoriesExpanded ? (
                     <>
