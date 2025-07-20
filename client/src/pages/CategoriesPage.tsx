@@ -460,6 +460,17 @@ export default function CategoriesPage() {
     return filteredProducts.slice(startIndex, endIndex);
   };
 
+  // Calculate active filters count
+  const activeFiltersCount = useMemo(() => {
+    let count = 0;
+    if (priceRange[0] > 0 || priceRange[1] < 5000) count++;
+    if (selectedBrands.length > 0) count++;
+    if (ratingFilter > 0) count++;
+    if (showInStockOnly) count++;
+    if (showOnSaleOnly) count++;
+    return count;
+  }, [priceRange, selectedBrands, ratingFilter, showInStockOnly, showOnSaleOnly]);
+
   // Category Tree Component
   const CategoryTree = () => (
     <div className="space-y-1">
@@ -597,32 +608,32 @@ export default function CategoriesPage() {
             />
           </div>
           
-          {/* Action Icons - Properly Spaced in Right Side Area */}
+          {/* Action Icons - Enhanced for Mobile Touch */}
           <div className="absolute top-4 bottom-4 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 flex flex-col justify-between">
             <div className="flex flex-col justify-between h-full">
               {/* Compare */}
               <button 
-                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
+                className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
                 title="Compare"
                 onClick={() => toggleCompare(product.id)}
               >
-                <Scale className={`w-5 h-5 ${compareProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
+                <Scale className={`w-4 h-4 sm:w-5 sm:h-5 md:w-4 md:h-4 ${compareProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
                        style={{color: 'var(--primary-color)'}} />
               </button>
               
               {/* Favourite */}
               <button 
-                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
+                className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
                 title="Add to Favourites"
                 onClick={() => toggleWishlist(product.id)}
               >
-                <Heart className={`w-5 h-5 ${wishlistProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
+                <Heart className={`w-4 h-4 sm:w-5 sm:h-5 md:w-4 md:h-4 ${wishlistProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
                        style={{color: 'var(--primary-color)'}} />
               </button>
               
               {/* Notification */}
               <button 
-                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
+                className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
                 title={notificationProducts.includes(product.id) ? "Remove Price Alert" : "Set Price Alert"}
                 onClick={() => {
                   toggleNotification(product.id);
@@ -630,13 +641,13 @@ export default function CategoriesPage() {
                   console.log(`Price alert ${isAdding ? 'set' : 'removed'} for:`, product.name);
                 }}
               >
-                <Bell className={`w-5 h-5 ${notificationProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
+                <Bell className={`w-4 h-4 sm:w-5 sm:h-5 md:w-4 md:h-4 ${notificationProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
                        style={{color: 'var(--primary-color)'}} />
               </button>
               
               {/* Quick View */}
               <button 
-                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
+                className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
                 title="Quick View"
                 onClick={() => {
                   console.log('Quick view for:', product.name);
@@ -648,13 +659,13 @@ export default function CategoriesPage() {
                   }, 200);
                 }}
               >
-                <Eye className="w-5 h-5 drop-shadow-lg" 
+                <Eye className="w-4 h-4 sm:w-5 sm:h-5 md:w-4 md:h-4 drop-shadow-lg" 
                      style={{color: quickViewClicked === product.id ? '#ff6b35' : 'var(--primary-color)'}} />
               </button>
               
               {/* Wishlist */}
               <button 
-                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
+                className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
                 title={actualWishlistProducts.includes(product.id) ? "Remove from Wishlist" : "Add to Wishlist"}
                 onClick={() => {
                   toggleActualWishlist(product.id);
@@ -662,7 +673,7 @@ export default function CategoriesPage() {
                   console.log(`${isAdding ? 'Added to' : 'Removed from'} wishlist:`, product.name);
                 }}
               >
-                <Star className={`w-5 h-5 ${actualWishlistProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
+                <Star className={`w-4 h-4 sm:w-5 sm:h-5 md:w-4 md:h-4 ${actualWishlistProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
                        style={{color: 'var(--primary-color)'}} />
               </button>
             </div>
@@ -712,13 +723,6 @@ export default function CategoriesPage() {
 
   // Filter Panel Component
   const FilterPanel = () => {
-    const activeFiltersCount = [
-      priceRange[0] > 0 || priceRange[1] < 5000,
-      selectedBrands.length > 0,
-      ratingFilter > 0,
-      showInStockOnly,
-      showOnSaleOnly
-    ].filter(Boolean).length;
 
     return (
       <Card className="mb-4">
@@ -855,49 +859,101 @@ export default function CategoriesPage() {
           
           {/* Right Content Area */}
           <div className="space-y-4">
-            {/* View and Sort Controls */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant={viewMode === 'grid' ? 'default' : 'outline'}
-                    size="sm"
-                    onClick={() => setViewMode('grid')}
+            {/* Breadcrumb & Active Category */}
+            <div className="flex items-center gap-2 text-sm">
+              <span 
+                className="cursor-pointer hover:text-primary transition-colors"
+                onClick={() => selectCategory('all')}
+              >
+                All Categories
+              </span>
+              {selectedCategory !== 'all' && (
+                <>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                  <span 
+                    className="font-medium px-3 py-1 rounded-full text-white"
+                    style={{ backgroundColor: 'var(--primary-color)' }}
                   >
-                    <Grid3x3 className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    variant={viewMode === 'list' ? 'default' : 'outline'}
-                    size="sm"
-                    onClick={() => setViewMode('list')}
-                  >
-                    <List className="h-4 w-4" />
-                  </Button>
+                    {categories.find(cat => cat.id === selectedCategory)?.name}
+                  </span>
+                  {selectedSubcategory && (
+                    <>
+                      <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                      <span className="text-primary font-medium">
+                        {categories
+                          .find(cat => cat.id === selectedCategory)
+                          ?.subcategories.find(sub => sub.id === selectedSubcategory)?.name
+                        }
+                      </span>
+                    </>
+                  )}
+                </>
+              )}
+            </div>
+
+            {/* Enhanced View and Sort Controls */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                  {/* Enhanced View Toggle */}
+                  <div className="flex items-center gap-1 p-1 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                    <Button
+                      variant={viewMode === 'grid' ? 'default' : 'ghost'}
+                      size="sm"
+                      onClick={() => setViewMode('grid')}
+                      className={`px-4 py-2 ${viewMode === 'grid' ? 'shadow-sm' : ''}`}
+                    >
+                      <Grid3x3 className="h-4 w-4 mr-2" />
+                      Grid
+                    </Button>
+                    <Button
+                      variant={viewMode === 'list' ? 'default' : 'ghost'}
+                      size="sm"
+                      onClick={() => setViewMode('list')}
+                      className={`px-4 py-2 ${viewMode === 'list' ? 'shadow-sm' : ''}`}
+                    >
+                      <List className="h-4 w-4 mr-2" />
+                      List
+                    </Button>
+                  </div>
+                  
+                  {/* Sort Selector */}
+                  <Select value={sortBy} onValueChange={setSortBy}>
+                    <SelectTrigger className="w-48">
+                      <SelectValue placeholder="Sort by" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="relevance">Most Relevant</SelectItem>
+                      <SelectItem value="price-low">Price: Low to High</SelectItem>
+                      <SelectItem value="price-high">Price: High to Low</SelectItem>
+                      <SelectItem value="rating">Highest Rated</SelectItem>
+                      <SelectItem value="newest">Newest First</SelectItem>
+                      <SelectItem value="bestselling">Best Selling</SelectItem>
+                    </SelectContent>
+                  </Select>
+
+                  {/* Active Filters Indicator */}
+                  {activeFiltersCount > 0 && (
+                    <Badge 
+                      variant="secondary" 
+                      className="text-sm px-3 py-1 font-medium"
+                      style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
+                    >
+                      {activeFiltersCount} filter{activeFiltersCount > 1 ? 's' : ''} active
+                    </Badge>
+                  )}
                 </div>
                 
-                <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="w-48">
-                    <SelectValue placeholder="Sort by" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="relevance">Most Relevant</SelectItem>
-                    <SelectItem value="price-low">Price: Low to High</SelectItem>
-                    <SelectItem value="price-high">Price: High to Low</SelectItem>
-                    <SelectItem value="rating">Highest Rated</SelectItem>
-                    <SelectItem value="newest">Newest First</SelectItem>
-                    <SelectItem value="bestselling">Best Selling</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              
-              <div className="text-sm text-muted-foreground">
-                Showing {getCurrentPageProducts().length} of {filteredProducts.length} products
+                {/* Enhanced Products Count */}
+                <div className="text-base font-semibold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-700 px-4 py-2 rounded-lg">
+                  Showing <span style={{ color: 'var(--primary-color)' }}>{getCurrentPageProducts().length}</span> of <span style={{ color: 'var(--primary-color)' }}>{filteredProducts.length}</span> products
+                </div>
               </div>
             </div>
             
             {/* Products Display */}
             <div className={viewMode === 'grid' ? 
-              "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6" :
+              "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-4 md:gap-6" :
               "space-y-4"
             }>
               {getCurrentPageProducts().map(product => (
