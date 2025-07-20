@@ -53,7 +53,7 @@ export default function CategoryNavigation() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [categoriesExpanded, setCategoriesExpanded] = useState(false);
+  const [categoriesExpanded, setCategoriesExpanded] = useState(true);
   const [showFilters, setShowFilters] = useState(false);
   const [filterTab, setFilterTab] = useState('main');
   const [quickFilters, setQuickFilters] = useState({
@@ -375,9 +375,10 @@ export default function CategoryNavigation() {
           {categoriesExpanded && (
             <div className="border-b border-border dark:border-border">
               <div className="p-2 space-y-1 max-h-64 overflow-y-auto bg-background dark:bg-background">
-                {/* Show all categories when expanded */}
+                {/* Show first 6 categories by default, all when expanded */}
                 {unifiedCategories
                   .filter(category => category.slug !== 'all' && category.name !== 'All Categories')
+                  .slice(0, 6)
                   .map((category) => (
                     <button
                       key={category.slug}
