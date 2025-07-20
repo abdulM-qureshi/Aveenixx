@@ -992,33 +992,23 @@ export default function CategoriesPage() {
               On Sale
             </Button>
             
-            {/* Star Rating Filter */}
-            <div className="flex items-center gap-1">
-              <span className="text-sm text-gray-600 dark:text-gray-400 mr-2">Min Rating:</span>
-              {[1, 2, 3, 4, 5].map(rating => (
-                <Button
-                  key={rating}
-                  variant={ratingFilter === rating ? "default" : "outline"}
-                  size="sm"
-                  className="px-2 py-1 min-w-0"
-                  onClick={() => setRatingFilter(ratingFilter === rating ? 0 : rating)}
-                  title={`${rating}+ Stars`}
-                >
-                  <Star className={`h-3 w-3 ${ratingFilter >= rating ? 'fill-current' : ''}`} />
-                  <span className="ml-1 text-xs">{rating}</span>
-                </Button>
-              ))}
-              {ratingFilter > 0 && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="px-2 py-1 text-xs"
-                  onClick={() => setRatingFilter(0)}
-                >
-                  Clear
-                </Button>
-              )}
-            </div>
+            {/* Star Rating Dropdown */}
+            <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
+              <SelectTrigger className="w-32">
+                <div className="flex items-center gap-1">
+                  <Star className="h-3 w-3" />
+                  <SelectValue placeholder="Any Rating" />
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="0">Any Rating</SelectItem>
+                <SelectItem value="1">1+ Stars</SelectItem>
+                <SelectItem value="2">2+ Stars</SelectItem>
+                <SelectItem value="3">3+ Stars</SelectItem>
+                <SelectItem value="4">4+ Stars</SelectItem>
+                <SelectItem value="5">5 Stars</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         
           {showAdvancedFilters && (
