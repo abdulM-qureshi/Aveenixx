@@ -154,20 +154,19 @@ export default function CategoryNavigation() {
           "bg-card border-r transition-all duration-300",
           sidebarOpen ? "w-80" : "w-16"
         )}>
-          <div className="p-4 border-b">
-            <div className="flex items-center justify-between">
-              {sidebarOpen && (
-                <div>
-                  <h2 className="font-semibold text-foreground">Categories</h2>
-                </div>
-              )}
+          <div className="p-2 border-b">
+            <div className="flex items-center gap-2">
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setSidebarOpen(!sidebarOpen)}
+                className="p-2"
               >
                 <Menu className="h-4 w-4" />
               </Button>
+              {sidebarOpen && (
+                <h2 className="font-semibold text-foreground">Categories</h2>
+              )}
             </div>
           </div>
 
