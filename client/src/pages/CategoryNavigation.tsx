@@ -181,27 +181,6 @@ export default function CategoryNavigation() {
                 </button>
               )}
             </div>
-            
-            {/* All Categories Button - Fixed at top */}
-            <button
-              onClick={() => handleCategorySelect('all')}
-              className={cn(
-                "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors hover:bg-muted",
-                selectedCategory === 'all' 
-                  ? "text-black font-medium" 
-                  : "text-foreground"
-              )}
-              style={{
-                backgroundColor: selectedCategory === 'all' ? 'var(--primary-color)' : 'transparent'
-              }}
-            >
-              <span className="text-lg">📂</span>
-              {sidebarOpen && (
-                <span className="flex-1 text-sm font-medium">
-                  All Categories
-                </span>
-              )}
-            </button>
           </div>
 
           <div className="h-[calc(100vh-180px)] overflow-y-auto">
