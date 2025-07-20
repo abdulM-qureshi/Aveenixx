@@ -437,21 +437,6 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
           <div className="grid lg:grid-cols-4 gap-6">
             {/* Left Sidebar */}
             <div className="lg:col-span-1 space-y-6">
-              {/* Search */}
-              <Card>
-                <CardContent className="p-4">
-                  <div className="relative">
-                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      placeholder="Search categories..."
-                      className="pl-10"
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                    />
-                  </div>
-                </CardContent>
-              </Card>
-
               {/* All Categories */}
               <Card>
                 <CardHeader>
