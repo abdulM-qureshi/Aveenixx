@@ -75,6 +75,9 @@ import Community from "@/pages/Community";
 // Admin Pages
 import AdminHome from "@/pages/admin/AdminHome";
 
+// Test Pages
+import CategoriesEnterprise from "@/pages/test/CategoriesEnterprise";
+
 // Jarvis Business Suite Pages
 import JarvisDashboard from "@/pages/jarvis/JarvisDashboard";
 import Helpdesk from "@/pages/Helpdesk";
@@ -133,6 +136,9 @@ function Router() {
       <Route path="/community-hub" component={CommunityHub} />
       <Route path="/creator-dashboard" component={CreatorDashboard} />
       <Route path="/community-rewards" component={CommunityRewards} />
+      
+      {/* Test Pages */}
+      <Route path="/test/categories" component={CategoriesEnterprise} />
       
       {/* Legal & Information Routes */}
       <Route path="/about" component={About} />
