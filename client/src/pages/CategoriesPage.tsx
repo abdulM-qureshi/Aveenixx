@@ -980,22 +980,40 @@ export default function CategoriesPage() {
               variant={showInStockOnly ? "default" : "outline"}
               size="sm"
               onClick={() => setShowInStockOnly(!showInStockOnly)}
+              className="px-3 text-xs"
             >
-              In Stock Only
+              In Stock
             </Button>
             
             <Button
               variant={showOnSaleOnly ? "default" : "outline"}
               size="sm"
               onClick={() => setShowOnSaleOnly(!showOnSaleOnly)}
+              className="px-3 text-xs"
             >
               On Sale
             </Button>
             
-            {/* Star Rating Dropdown - compact inline */}
+            {/* Star Rating Dropdown - shows selected rating */}
             <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
-              <SelectTrigger className="w-20 h-9 text-sm">
-                <Star className="h-4 w-4" style={{ color: 'var(--primary-color)' }} />
+              <SelectTrigger className="w-32 h-9 text-sm">
+                <div className="flex items-center gap-1">
+                  {ratingFilter === 0 ? (
+                    <>
+                      <Star className="h-4 w-4" style={{ color: 'var(--primary-color)' }} />
+                      <span>Any Rating</span>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex">
+                        {[...Array(ratingFilter)].map((_, i) => (
+                          <Star key={i} className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                        ))}
+                      </div>
+                      <span>{ratingFilter}+ Stars</span>
+                    </>
+                  )}
+                </div>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="0">
