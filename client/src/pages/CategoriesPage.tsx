@@ -735,184 +735,102 @@ function CategoriesPage() {
     </div>
   );
 
-  // Enhanced Product Card with all features
+  // Gaming Headset Pro RGB Style Product Card
   const ProductCard = ({ product }: { product: any }) => {
-    const [currentImageIndex, setCurrentImageIndex] = useState(0);
-    const [showImageHover, setShowImageHover] = useState(false);
-    
     const discountPercentage = product.originalPrice 
       ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
       : 0;
 
-    const timeUntilSaleEnd = product.saleEndTime 
-      ? new Date(product.saleEndTime).getTime() - Date.now()
-      : null;
-
-    const formatTimeLeft = (time: number) => {
-      const days = Math.floor(time / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((time % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((time % (1000 * 60 * 60)) / (1000 * 60));
-      
-      if (days > 0) return `${days}d ${hours}h`;
-      if (hours > 0) return `${hours}h ${minutes}m`;
-      return `${minutes}m`;
+    const renderStars = (rating: number) => {
+      return (
+        <div className="flex text-yellow-400 text-sm">
+          {[...Array(5)].map((_, i) => (
+            <i key={i} className={`fas fa-star ${i < Math.floor(rating) ? '' : 'opacity-30'}`}></i>
+          ))}
+        </div>
+      );
     };
 
     return (
-      <Card className="group hover:shadow-lg transition-all duration-300 relative">
-        <CardContent className="p-2">
-          {/* Enhanced Image Section */}
-          <div 
-            className="relative mb-2"
-            onMouseEnter={() => setShowImageHover(true)}
-            onMouseLeave={() => setShowImageHover(false)}
-          >
-            <img
-              src={product.images?.[currentImageIndex] || product.image}
-              alt={product.name}
-              className="w-full h-36 object-cover rounded-lg transition-transform group-hover:scale-105"
-              onLoad={() => addToRecentlyViewed(product.id)}
-            />
-            
-            {/* Image Navigation Dots */}
-            {product.images && product.images.length > 1 && showImageHover && (
-              <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1">
-                {product.images.map((_: any, index: number) => (
-                  <button
-                    key={index}
-                    className={`w-2 h-2 rounded-full transition-colors ${
-                      index === currentImageIndex ? 'bg-white' : 'bg-white/50'
-                    }`}
-                    onClick={() => setCurrentImageIndex(index)}
-                  />
-                ))}
-              </div>
-            )}
-
-            {/* Action Buttons */}
-            <div className="absolute top-2 right-2 flex flex-col gap-1">
-              <Button
-                size="sm"
-                variant="outline"
-                className="w-8 h-8 p-0 bg-white/90"
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-1">
+        {/* Discount Badge */}
+        {discountPercentage > 0 && (
+          <div className="absolute top-3 left-3 z-10">
+            <span className="bg-red-500 text-white text-sm font-bold px-2 py-1 rounded">
+              -{discountPercentage}%
+            </span>
+          </div>
+        )}
+        
+        {/* Product Image */}
+        <div className="relative overflow-hidden">
+          <img 
+            src={product.image} 
+            alt={product.name} 
+            className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+            onLoad={() => addToRecentlyViewed(product.id)}
+          />
+          
+          {/* All Icons in Vertical Stack */}
+          <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+            <div className="flex flex-col gap-1">
+              <button 
+                className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                title="Add to Wishlist"
                 onClick={() => toggleFavorite(product.id)}
               >
-                <Heart className={`h-4 w-4 ${favorites.includes(product.id) ? 'fill-red-500 text-red-500' : ''}`} />
-              </Button>
-              
-              <Button
-                size="sm"
-                variant="outline"
-                className="w-8 h-8 p-0 bg-white/90"
+                <Heart className={`w-3.5 h-3.5 ${favorites.includes(product.id) ? 'fill-red-500 text-red-500' : ''}`} style={{ color: favorites.includes(product.id) ? '#ef4444' : 'var(--primary-color)' }} />
+              </button>
+              <button 
+                className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                title="Quick View"
                 onClick={() => setQuickViewProduct(product)}
               >
-                <Eye className="h-4 w-4" />
-              </Button>
-              
-              <Button
-                size="sm"
-                variant="outline"
-                className="w-8 h-8 p-0 bg-white/90"
+                <Eye className="w-3.5 h-3.5" style={{ color: 'var(--primary-color)' }} />
+              </button>
+              <button 
+                className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                title="Compare"
                 onClick={() => toggleCompare(product.id)}
-                disabled={compareProducts.length >= 3 && !compareProducts.includes(product.id)}
               >
-                <Scale className={`h-4 w-4 ${compareProducts.includes(product.id) ? 'text-blue-500' : ''}`} />
-              </Button>
+                <Scale className={`w-3.5 h-3.5 ${compareProducts.includes(product.id) ? 'text-blue-500' : ''}`} style={{ color: compareProducts.includes(product.id) ? '#3b82f6' : 'var(--primary-color)' }} />
+              </button>
             </div>
-
-            {/* Badges */}
-            <div className="absolute top-2 left-2 flex flex-col gap-1">
-              {product.trending && (
-                <Badge className="bg-red-500 text-white">
-                  <TrendingUp className="h-3 w-3 mr-1" />
-                  Trending
-                </Badge>
-              )}
-              
-              {product.isPopularInArea && (
-                <Badge className="bg-green-500 text-white">
-                  <MapPin className="h-3 w-3 mr-1" />
-                  Popular Here
-                </Badge>
-              )}
-              
-              {discountPercentage > 0 && (
-                <Badge className="bg-orange-500 text-white">
-                  -{discountPercentage}%
-                </Badge>
-              )}
-              
-              {product.stockLevel <= 5 && product.inStock && (
-                <Badge className="bg-yellow-500 text-white">
-                  <AlertTriangle className="h-3 w-3 mr-1" />
-                  Only {product.stockLevel} left!
-                </Badge>
-              )}
-            </div>
-
-            {/* Sale Countdown */}
-            {timeUntilSaleEnd && timeUntilSaleEnd > 0 && (
-              <div className="absolute bottom-2 right-2 bg-red-500 text-white px-2 py-1 rounded text-xs flex items-center">
-                <Timer className="h-3 w-3 mr-1" />
-                {formatTimeLeft(timeUntilSaleEnd)}
-              </div>
-            )}
+          </div>
+        </div>
+        
+        {/* Product Details */}
+        <div className="p-4">
+          {/* Product Name */}
+          <h3 className="font-semibold text-sm mb-2 text-gray-900 dark:text-white line-clamp-2">
+            {product.name}
+          </h3>
+          
+          {/* Rating */}
+          <div className="flex items-center space-x-1 mb-3">
+            {renderStars(product.rating)}
+            <span className="text-xs text-gray-500 ml-1">({product.reviews})</span>
           </div>
           
-          {/* Product Info */}
-          <div className="space-y-1">
-            <div className="flex items-start justify-between">
-              <h3 className="font-medium text-sm line-clamp-2 flex-1">{product.name}</h3>
-              <Button
-                size="sm"
-                variant="ghost"
-                className="w-6 h-6 p-0 ml-2"
-                onClick={() => togglePriceAlert(product.id)}
-              >
-                <Bell className={`h-3 w-3 ${priceAlerts.includes(product.id) ? 'text-blue-500' : 'text-gray-400'}`} />
-              </Button>
-            </div>
-            
-            {/* Rating & Price */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1">
-                <div className="flex items-center">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`h-3 w-3 ${
-                        i < Math.floor(product.rating) ? 'text-yellow-400 fill-current' : 'text-gray-300'
-                      }`}
-                    />
-                  ))}
-                </div>
-                <span className="text-xs text-muted-foreground">
-                  {product.rating}
-                </span>
-              </div>
-              <span className="text-xs text-muted-foreground">by {product.brand}</span>
-            </div>
-            
-            {/* Price */}
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-base">${product.price.toLocaleString()}</span>
+          {/* Pricing */}
+          <div className="mb-4">
+            <div className="flex items-center space-x-2">
+              <span className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</span>
               {product.originalPrice > product.price && (
-                <span className="text-sm text-muted-foreground line-through">
-                  ${product.originalPrice.toLocaleString()}
-                </span>
+                <span className="text-sm text-gray-500 line-through">${product.originalPrice}</span>
               )}
             </div>
-            
-            {/* Actions */}
-            <div className="pt-2">
-              <Button size="sm" className="w-full h-8 text-xs" style={{backgroundColor: 'var(--primary-color)', color: 'white'}}>
-                <ShoppingCart className="h-3 w-3 mr-1" />
-                Add to Cart
-              </Button>
-            </div>
           </div>
-        </CardContent>
-      </Card>
+          
+          {/* Add to Cart Button */}
+          <button 
+            className="w-full mt-2 py-1.5 rounded text-sm font-semibold transition-colors text-white hover-color-bg" 
+            style={{ backgroundColor: 'var(--primary-color)' }}
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
     );
   };
 
