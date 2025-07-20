@@ -433,8 +433,8 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 py-6">
-          <div className="grid lg:grid-cols-4 gap-6">
+        <div className="max-w-[1500px] mx-auto px-6 py-6">
+          <div className="grid lg:grid-cols-5 gap-6">
             {/* Left Sidebar */}
             <div className="lg:col-span-1 space-y-6">
               {/* All Categories */}
@@ -591,7 +591,7 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
             </div>
 
             {/* Main Content */}
-            <div className="lg:col-span-3">
+            <div className="lg:col-span-4">
               {/* Tabs and View Controls */}
               <div className="flex items-center justify-between mb-6">
                 <Tabs value={activeTab} onValueChange={setActiveTab}>
