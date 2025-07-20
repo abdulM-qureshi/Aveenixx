@@ -428,18 +428,8 @@ export default function CategoryNavigation() {
               <div>
                 <h1 className="text-xl md:text-2xl font-bold text-foreground dark:text-foreground">{selectedCategoryName}</h1>
                 <p className="text-sm text-muted-foreground dark:text-muted-foreground">
-                  {products.length} products from Amazon, AliExpress, Walmart, and AVEENIX
+                  {products.length} products
                 </p>
-              </div>
-              
-              <div className="flex items-center gap-2 text-xs md:text-sm text-muted-foreground dark:text-muted-foreground">
-                <span>Amazon: {products.filter(p => p.sourcePlatform === 'amazon').length}</span>
-                <span>•</span>
-                <span>AliExpress: {products.filter(p => p.sourcePlatform === 'aliexpress').length}</span>
-                <span>•</span>
-                <span>Walmart: {products.filter(p => p.sourcePlatform === 'walmart').length}</span>
-                <span>•</span>
-                <span>AVEENIX: {products.filter(p => p.sourcePlatform === 'aveenix').length}</span>
               </div>
             </div>
           </div>
