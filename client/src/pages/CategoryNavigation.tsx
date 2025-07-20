@@ -440,7 +440,6 @@ export default function CategoryNavigation() {
             )}
           </div>
         </div>
-      </div>
     </MainEcommerceLayout>
   );
 }
