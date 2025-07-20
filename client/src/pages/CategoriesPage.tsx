@@ -947,19 +947,7 @@ function CategoriesPage() {
               </Button>
             </div>
 
-            {/* Price Alert Bell for Sony WH-1000XM5 - Show on hover */}
-            {product.name === "Sony WH-1000XM5" && (
-              <div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
-                  onClick={() => togglePriceAlert(product.id)}
-                >
-                  <Bell className={`h-4 w-4 ${priceAlerts.includes(product.id) ? 'text-blue-500' : 'text-gray-400'}`} />
-                </Button>
-              </div>
-            )}
+
 
             {/* Badges - Hide all badges for Sony WH-1000XM5 */}
             {product.name !== "Sony WH-1000XM5" && (
