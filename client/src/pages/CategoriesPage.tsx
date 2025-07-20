@@ -392,6 +392,7 @@ function CategoriesPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [sortBy, setSortBy] = useState('featured');
   const [favorites, setFavorites] = useState<string[]>([]);
+  const [wishlistProducts, setWishlistProducts] = useState<string[]>([]);
 
   // Advanced filtering state
   const [priceRange, setPriceRange] = useState([0, 5000]);
@@ -511,6 +512,20 @@ function CategoriesPage() {
         ? prev.filter(id => id !== productId)
         : [...prev, productId]
     );
+  };
+
+  const toggleWishlist = (productId: string) => {
+    setWishlistProducts(prev => 
+      prev.includes(productId) 
+        ? prev.filter(id => id !== productId)
+        : [...prev, productId]
+    );
+  };
+
+  const addToCart = (product: any) => {
+    // Mock add to cart functionality
+    console.log('Added to cart:', product.name);
+    // In a real app, this would integrate with cart state/API
   };
 
   // Advanced features
@@ -903,24 +918,7 @@ function CategoriesPage() {
             {/* Action Buttons - Special handling for Sony WH-1000XM5 */}
             {product.name === "Sony WH-1000XM5" ? (
               <div className="absolute top-2 right-2 flex flex-col gap-1">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="w-8 h-8 p-0 bg-white/90"
-                  onClick={() => toggleFavorite(product.id)}
-                >
-                  <Heart className={`h-4 w-4 ${favorites.includes(product.id) ? 'fill-red-500 text-red-500' : ''}`} />
-                </Button>
-                
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="w-8 h-8 p-0 bg-white/90"
-                  onClick={() => setQuickViewProduct(product)}
-                >
-                  <Eye className="h-4 w-4" />
-                </Button>
-                
+                {/* 1. Compare */}
                 <Button
                   size="sm"
                   variant="outline"
@@ -931,13 +929,34 @@ function CategoriesPage() {
                   <Scale className={`h-4 w-4 ${compareProducts.includes(product.id) ? 'text-blue-500' : ''}`} />
                 </Button>
                 
+                {/* 2. Favourites */}
                 <Button
                   size="sm"
                   variant="outline"
                   className="w-8 h-8 p-0 bg-white/90"
-                  onClick={() => addToCart(product)}
+                  onClick={() => toggleFavorite(product.id)}
                 >
-                  <Plus className="h-4 w-4" />
+                  <Heart className={`h-4 w-4 ${favorites.includes(product.id) ? 'fill-red-500 text-red-500' : ''}`} />
+                </Button>
+                
+                {/* 3. Quick View */}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-8 h-8 p-0 bg-white/90"
+                  onClick={() => setQuickViewProduct(product)}
+                >
+                  <Eye className="h-4 w-4" />
+                </Button>
+                
+                {/* 4. Wishlist */}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-8 h-8 p-0 bg-white/90"
+                  onClick={() => toggleWishlist(product.id)}
+                >
+                  <Star className={`h-4 w-4 ${wishlistProducts.includes(product.id) ? 'fill-yellow-500 text-yellow-500' : ''}`} />
                 </Button>
               </div>
             ) : (
