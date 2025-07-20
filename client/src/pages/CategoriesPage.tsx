@@ -319,7 +319,7 @@ export default function CategoriesPage() {
   };
 
   const getAllBrands = () => {
-    return [...new Set(products.map(p => p.brand))];
+    return Array.from(new Set(products.map(p => p.brand)));
   };
 
   const toggleWishlist = (productId: string) => {
@@ -510,20 +510,7 @@ export default function CategoriesPage() {
           {/* Action Icons - Hidden by default, show on hover */}
           <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-10">
             <div className="flex flex-col gap-1">
-              <button 
-                className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
-                title="Add to Wishlist"
-                onClick={() => toggleWishlist(product.id)}
-              >
-                <Heart className={`w-3.5 h-3.5 ${wishlistProducts.includes(product.id) ? 'fill-current' : ''}`}
-                       style={{color: wishlistProducts.includes(product.id) ? 'var(--primary-color)' : '#6b7280'}} />
-              </button>
-              <button 
-                className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
-                title="Quick View"
-              >
-                <Eye className="w-3.5 h-3.5" style={{color: '#6b7280'}} />
-              </button>
+              {/* Compare */}
               <button 
                 className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
                 title="Compare"
@@ -531,6 +518,32 @@ export default function CategoriesPage() {
               >
                 <Scale className={`w-3.5 h-3.5 ${compareProducts.includes(product.id) ? 'fill-current' : ''}`}
                        style={{color: compareProducts.includes(product.id) ? 'var(--primary-color)' : '#6b7280'}} />
+              </button>
+              
+              {/* Favourite */}
+              <button 
+                className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                title="Add to Favourites"
+                onClick={() => toggleWishlist(product.id)}
+              >
+                <Heart className={`w-3.5 h-3.5 ${wishlistProducts.includes(product.id) ? 'fill-current' : ''}`}
+                       style={{color: wishlistProducts.includes(product.id) ? 'var(--primary-color)' : '#6b7280'}} />
+              </button>
+              
+              {/* Quick View */}
+              <button 
+                className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                title="Quick View"
+              >
+                <Eye className="w-3.5 h-3.5" style={{color: '#6b7280'}} />
+              </button>
+              
+              {/* Wishlist */}
+              <button 
+                className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                title="Add to Wishlist"
+              >
+                <Star className="w-3.5 h-3.5" style={{color: '#6b7280'}} />
               </button>
             </div>
           </div>
@@ -665,7 +678,7 @@ export default function CategoriesPage() {
                 </label>
                 <Slider
                   value={priceRange}
-                  onValueChange={setPriceRange}
+                  onValueChange={(value) => setPriceRange(value as [number, number])}
                   max={5000}
                   min={0}
                   step={50}
