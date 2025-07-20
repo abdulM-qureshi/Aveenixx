@@ -996,28 +996,28 @@ export default function CategoriesPage() {
             <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
               <SelectTrigger className="w-36">
                 <div className="flex items-center gap-2">
-                  <Star className="h-4 w-4" />
+                  <Star className="h-4 w-4" style={{ color: 'var(--primary-color)' }} />
                   <SelectValue placeholder="Any Rating" />
                 </div>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="0">
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-4 flex items-center justify-center text-xs">✓</span>
+                    <span className="w-4 h-4 flex items-center justify-center text-xs" style={{ color: 'var(--primary-color)' }}>✓</span>
                     <span>Any Rating</span>
                   </div>
                 </SelectItem>
                 <SelectItem value="1">
                   <div className="flex items-center gap-2">
-                    <Star className="h-4 w-4 fill-current" />
+                    <Star className="h-4 w-4 fill-current" style={{ color: 'var(--primary-color)' }} />
                     <span>1+ Stars</span>
                   </div>
                 </SelectItem>
                 <SelectItem value="2">
                   <div className="flex items-center gap-2">
                     <div className="flex">
-                      <Star className="h-3 w-3 fill-current" />
-                      <Star className="h-3 w-3 fill-current" />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
                     </div>
                     <span>2+ Stars</span>
                   </div>
@@ -1025,9 +1025,9 @@ export default function CategoriesPage() {
                 <SelectItem value="3">
                   <div className="flex items-center gap-2">
                     <div className="flex">
-                      <Star className="h-3 w-3 fill-current" />
-                      <Star className="h-3 w-3 fill-current" />
-                      <Star className="h-3 w-3 fill-current" />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
                     </div>
                     <span>3+ Stars</span>
                   </div>
@@ -1035,10 +1035,10 @@ export default function CategoriesPage() {
                 <SelectItem value="4">
                   <div className="flex items-center gap-2">
                     <div className="flex">
-                      <Star className="h-3 w-3 fill-current" />
-                      <Star className="h-3 w-3 fill-current" />
-                      <Star className="h-3 w-3 fill-current" />
-                      <Star className="h-3 w-3 fill-current" />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
                     </div>
                     <span>4+ Stars</span>
                   </div>
@@ -1046,11 +1046,11 @@ export default function CategoriesPage() {
                 <SelectItem value="5">
                   <div className="flex items-center gap-2">
                     <div className="flex">
-                      <Star className="h-3 w-3 fill-current" />
-                      <Star className="h-3 w-3 fill-current" />
-                      <Star className="h-3 w-3 fill-current" />
-                      <Star className="h-3 w-3 fill-current" />
-                      <Star className="h-3 w-3 fill-current" />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
                     </div>
                     <span>5 Stars</span>
                   </div>
