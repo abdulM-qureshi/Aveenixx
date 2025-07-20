@@ -352,36 +352,24 @@ export default function CategoryNavigation() {
         {/* Sidebar Navigation */}
         <div className="w-64 bg-card dark:bg-card border-r border-border dark:border-border hidden md:block">
           <div className="p-2 border-b border-border dark:border-border">
-            <div className="flex items-center justify-between">
-              <button
-                onClick={() => handleCategorySelect('all')}
-                className={cn(
-                  "flex items-center gap-2 p-2.5 rounded-lg text-left transition-colors flex-1",
-                  selectedCategory === 'all' 
-                    ? "text-black font-semibold" 
-                    : "text-foreground dark:text-foreground hover:bg-muted dark:hover:bg-muted"
-                )}
-                style={{
-                  backgroundColor: selectedCategory === 'all' ? 'var(--primary-color)' : 'transparent'
-                }}
-              >
+            <button
+              onClick={() => setCategoriesExpanded(!categoriesExpanded)}
+              className="w-full flex items-center justify-between gap-2 p-3 rounded-lg text-left transition-colors text-black font-semibold"
+              style={{ backgroundColor: 'var(--primary-color)' }}
+              title={categoriesExpanded ? "Collapse categories" : "Expand categories"}
+            >
+              <div className="flex items-center gap-2">
                 <Menu className="h-4 w-4" />
-                <span className="flex-1 font-semibold text-sm">
+                <span className="font-semibold text-sm">
                   All Categories
                 </span>
-              </button>
-              <button
-                onClick={() => setCategoriesExpanded(!categoriesExpanded)}
-                className="p-2 text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground transition-colors"
-                title={categoriesExpanded ? "Collapse categories" : "Expand categories"}
-              >
-                {categoriesExpanded ? (
-                  <ChevronUp className="h-4 w-4" />
-                ) : (
-                  <ChevronDown className="h-4 w-4" />
-                )}
-              </button>
-            </div>
+              </div>
+              {categoriesExpanded ? (
+                <ChevronUp className="h-4 w-4" />
+              ) : (
+                <ChevronDown className="h-4 w-4" />
+              )}
+            </button>
           </div>
 
           <div className="h-[calc(100vh-200px)] overflow-y-auto bg-background dark:bg-background">
