@@ -992,31 +992,71 @@ export default function CategoriesPage() {
               On Sale
             </Button>
             
-            {/* Star Rating Filter */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm text-gray-600 dark:text-gray-400">Rating:</span>
-              <Button
-                variant={ratingFilter === 0 ? "default" : "outline"}
-                size="sm"
-                onClick={() => setRatingFilter(0)}
-                className="px-3"
-              >
-                All
-              </Button>
-              {[1, 2, 3, 4, 5].map(rating => (
-                <Button
-                  key={rating}
-                  variant={ratingFilter === rating ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setRatingFilter(rating)}
-                  className="px-2 flex items-center gap-1"
-                  title={`${rating}+ Stars`}
-                >
-                  <Star className={`h-3 w-3 ${ratingFilter === rating ? 'fill-current' : ''}`} />
-                  <span>{rating}+</span>
-                </Button>
-              ))}
-            </div>
+            {/* Star Rating Dropdown */}
+            <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
+              <SelectTrigger className="w-36">
+                <div className="flex items-center gap-2">
+                  <Star className="h-4 w-4" />
+                  <SelectValue placeholder="Any Rating" />
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="0">
+                  <div className="flex items-center gap-2">
+                    <span className="w-4 h-4 flex items-center justify-center text-xs">✓</span>
+                    <span>Any Rating</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="1">
+                  <div className="flex items-center gap-2">
+                    <Star className="h-4 w-4 fill-current" />
+                    <span>1+ Stars</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="2">
+                  <div className="flex items-center gap-2">
+                    <div className="flex">
+                      <Star className="h-3 w-3 fill-current" />
+                      <Star className="h-3 w-3 fill-current" />
+                    </div>
+                    <span>2+ Stars</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="3">
+                  <div className="flex items-center gap-2">
+                    <div className="flex">
+                      <Star className="h-3 w-3 fill-current" />
+                      <Star className="h-3 w-3 fill-current" />
+                      <Star className="h-3 w-3 fill-current" />
+                    </div>
+                    <span>3+ Stars</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="4">
+                  <div className="flex items-center gap-2">
+                    <div className="flex">
+                      <Star className="h-3 w-3 fill-current" />
+                      <Star className="h-3 w-3 fill-current" />
+                      <Star className="h-3 w-3 fill-current" />
+                      <Star className="h-3 w-3 fill-current" />
+                    </div>
+                    <span>4+ Stars</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="5">
+                  <div className="flex items-center gap-2">
+                    <div className="flex">
+                      <Star className="h-3 w-3 fill-current" />
+                      <Star className="h-3 w-3 fill-current" />
+                      <Star className="h-3 w-3 fill-current" />
+                      <Star className="h-3 w-3 fill-current" />
+                      <Star className="h-3 w-3 fill-current" />
+                    </div>
+                    <span>5 Stars</span>
+                  </div>
+                </SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         
           {showAdvancedFilters && (
