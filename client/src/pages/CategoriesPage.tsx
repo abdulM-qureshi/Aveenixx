@@ -795,7 +795,7 @@ function CategoriesPage() {
             {/* Action Buttons - Show on hover for Sony WH-1000XM5 and MacBook Pro 16", always visible for others */}
             <div className={`absolute top-2 right-2 flex flex-col gap-1 ${
               product.name === "Sony WH-1000XM5" || product.name === "MacBook Pro 16\""
-                ? 'opacity-100 transition-opacity duration-300' 
+                ? 'opacity-0 group-hover:opacity-100 transition-opacity duration-300' 
                 : ''
             }`}>
               <Button
