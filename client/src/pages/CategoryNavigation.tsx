@@ -155,7 +155,7 @@ export default function CategoryNavigation() {
           sidebarOpen ? "w-80" : "w-16"
         )}>
           <div className="p-2 border-b">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 mb-3">
               <Button
                 variant="ghost"
                 size="sm"
@@ -168,31 +168,31 @@ export default function CategoryNavigation() {
                 <h2 className="font-semibold text-foreground">Categories</h2>
               )}
             </div>
+            
+            {/* All Categories Button - Fixed at top */}
+            <button
+              onClick={() => handleCategorySelect('all')}
+              className={cn(
+                "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors",
+                selectedCategory === 'all' 
+                  ? "text-black font-medium" 
+                  : "text-foreground hover:bg-muted"
+              )}
+              style={{
+                backgroundColor: selectedCategory === 'all' ? 'var(--primary-color)' : 'transparent'
+              }}
+            >
+              <span className="text-lg">📂</span>
+              {sidebarOpen && (
+                <span className="flex-1 text-sm font-medium">
+                  All Categories
+                </span>
+              )}
+            </button>
           </div>
 
-          <div className="h-[calc(100vh-120px)] overflow-y-auto">
+          <div className="h-[calc(100vh-180px)] overflow-y-auto">
             <div className="p-2">
-              {/* All Categories Button */}
-              <button
-                onClick={() => handleCategorySelect('all')}
-                className={cn(
-                  "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors mb-2",
-                  selectedCategory === 'all' 
-                    ? "text-black font-medium" 
-                    : "text-foreground hover:bg-muted"
-                )}
-                style={{
-                  backgroundColor: selectedCategory === 'all' ? 'var(--primary-color)' : 'transparent'
-                }}
-              >
-                <span className="text-lg">📂</span>
-                {sidebarOpen && (
-                  <span className="flex-1 text-sm font-medium">
-                    All Categories
-                  </span>
-                )}
-              </button>
-              
               {unifiedCategories.filter(category => category.slug !== 'all' && category.name !== 'All Categories').map((category) => (
                 <button
                   key={category.slug}
