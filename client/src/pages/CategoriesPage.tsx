@@ -529,8 +529,8 @@ export default function CategoriesPage() {
           </div>
           
           {/* Action Icons - Properly Spaced in Right Side Area */}
-          <div className="absolute inset-y-6 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 flex flex-col justify-center">
-            <div className="flex flex-col gap-4">
+          <div className="absolute top-4 bottom-4 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 flex flex-col justify-between">
+            <div className="flex flex-col justify-between h-full">
               {/* Compare */}
               <button 
                 className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
