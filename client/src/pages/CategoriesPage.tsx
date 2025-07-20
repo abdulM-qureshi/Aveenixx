@@ -923,6 +923,64 @@ export default function CategoriesPage() {
     );
   };
 
+  // Generate active filter labels
+  const getActiveFilterLabels = () => {
+    const labels: Array<{type: string, label: string, clear: () => void}> = [];
+    
+    // Category filter
+    if (selectedCategory !== 'all') {
+      const categoryName = categories.find(cat => cat.id === selectedCategory)?.name || 'Category';
+      labels.push({
+        type: 'category',
+        label: selectedSubcategory ? 
+          `${categoryName} > ${categories.find(cat => cat.id === selectedCategory)?.subcategories.find(sub => sub.id === selectedSubcategory)?.name}` :
+          categoryName,
+        clear: () => {
+          setSelectedCategory('all');
+          setSelectedSubcategory('');
+        }
+      });
+    }
+    
+    // On Sale filter
+    if (showOnSaleOnly) {
+      labels.push({
+        type: 'sale',
+        label: 'On Sale',
+        clear: () => setShowOnSaleOnly(false)
+      });
+    }
+    
+    // Rating filter
+    if (ratingFilter > 0) {
+      labels.push({
+        type: 'rating',
+        label: `${ratingFilter}+ Stars`,
+        clear: () => setRatingFilter(0)
+      });
+    }
+    
+    // Price range filter (only if not default)
+    if (priceRange[0] !== 0 || priceRange[1] !== 5000) {
+      labels.push({
+        type: 'price',
+        label: `$${priceRange[0]} - $${priceRange[1]}`,
+        clear: () => setPriceRange([0, 5000])
+      });
+    }
+    
+    // Brand filters
+    selectedBrands.forEach(brand => {
+      labels.push({
+        type: 'brand',
+        label: brand,
+        clear: () => setSelectedBrands(prev => prev.filter(b => b !== brand))
+      });
+    });
+    
+    return labels;
+  };
+
   // Filter Panel Component
   const FilterPanel = () => {
 
@@ -1181,10 +1239,44 @@ export default function CategoriesPage() {
 
             {/* Enhanced View and Sort Controls */}
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-3">
+              {/* Active Filter Badges Row */}
+              {getActiveFilterLabels().length > 0 && (
+                <div className="mb-4 pb-4 border-b border-gray-200 dark:border-gray-700">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Active Filters:</span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {getActiveFilterLabels().map((filter, index) => (
+                      <Badge 
+                        key={`${filter.type}-${index}`}
+                        variant="secondary" 
+                        className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 border border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-600"
+                      >
+                        {filter.label}
+                        <button
+                          onClick={filter.clear}
+                          className="ml-2 text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                        >
+                          ×
+                        </button>
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              )}
+              
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                {/* Enhanced Products Count - Now on LEFT */}
+                {/* Enhanced Products Count with Filter Feedback - Now on LEFT */}
                 <div className="text-base font-semibold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-700 px-4 py-2 rounded-lg">
-                  Showing <span style={{ color: 'var(--primary-color)' }}>{getDisplayedProducts().length}</span> of <span style={{ color: 'var(--primary-color)' }}>{filteredProducts.length}</span> products
+                  {activeFiltersCount > 0 ? (
+                    <span>
+                      Showing <span style={{ color: 'var(--primary-color)' }}>{getDisplayedProducts().length}</span> of <span style={{ color: 'var(--primary-color)' }}>{filteredProducts.length}</span> products matching your filters
+                    </span>
+                  ) : (
+                    <span>
+                      Showing <span style={{ color: 'var(--primary-color)' }}>{getDisplayedProducts().length}</span> of <span style={{ color: 'var(--primary-color)' }}>{filteredProducts.length}</span> products
+                    </span>
+                  )}
                 </div>
                 
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
