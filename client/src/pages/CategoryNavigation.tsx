@@ -373,8 +373,8 @@ export default function CategoryNavigation() {
           </div>
 
           {categoriesExpanded && (
-            <div className="h-[calc(100vh-400px)] overflow-y-auto bg-background dark:bg-background">
-              <div className="p-2 space-y-1">
+            <div className="border-b border-border dark:border-border">
+              <div className="p-2 space-y-1 max-h-64 overflow-y-auto bg-background dark:bg-background">
                 {/* Show all categories when expanded */}
                 {unifiedCategories
                   .filter(category => category.slug !== 'all' && category.name !== 'All Categories')
@@ -411,11 +411,10 @@ export default function CategoryNavigation() {
             </div>
           )}
           
-          {/* Filters Section - Only show when categories are expanded */}
-          {categoriesExpanded && (
-            <div className="p-4 border-b border-border dark:border-border">
-              {/* Filters Header */}
-              <div className="flex items-center justify-between mb-4">
+          {/* Filters Section - Always visible, position adjusts based on categories */}
+          <div className="p-4 border-b border-border dark:border-border">
+            {/* Filters Header */}
+            <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Filter className="h-4 w-4 text-foreground dark:text-foreground" />
                 <span className="text-sm font-medium text-foreground dark:text-foreground">Filters</span>
@@ -521,12 +520,82 @@ export default function CategoryNavigation() {
                 </div>
               </div>
             )}
-            </div>
-          )}
+          </div>
         </div>
 
         {/* Main Content */}
         <div className="flex-1 flex flex-col">
+          {/* Quick Filters - Always visible at top */}
+          <div className="border-b border-border dark:border-border bg-card dark:bg-card p-4">
+            <div className="flex items-center gap-4 flex-wrap">
+              <span className="text-sm font-medium text-foreground dark:text-foreground">Quick Filters:</span>
+              
+              <button
+                onClick={() => setQuickFilters(prev => ({ ...prev, inStock: !prev.inStock }))}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors border",
+                  quickFilters.inStock
+                    ? "bg-green-100 dark:bg-green-900/30 border-green-300 dark:border-green-700 text-green-800 dark:text-green-300"
+                    : "bg-background dark:bg-background border-border dark:border-border text-muted-foreground dark:text-muted-foreground hover:bg-muted dark:hover:bg-muted"
+                )}
+              >
+                {quickFilters.inStock ? (
+                  <Check className="h-3 w-3" />
+                ) : (
+                  <div className="h-3 w-3 rounded-full border border-current" />
+                )}
+                In Stock
+              </button>
+              
+              <button
+                onClick={() => setQuickFilters(prev => ({ ...prev, onSale: !prev.onSale }))}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors border",
+                  quickFilters.onSale
+                    ? "border-orange-300 dark:border-orange-700 text-black"
+                    : "bg-background dark:bg-background border-border dark:border-border text-muted-foreground dark:text-muted-foreground hover:bg-muted dark:hover:bg-muted"
+                )}
+                style={{
+                  backgroundColor: quickFilters.onSale ? 'var(--primary-color)' : '',
+                  color: quickFilters.onSale ? 'black' : ''
+                }}
+              >
+                {quickFilters.onSale ? (
+                  <div className="h-3 w-3 rounded-full bg-current" />
+                ) : (
+                  <div className="h-3 w-3 rounded-full border border-current" />
+                )}
+                On Sale
+              </button>
+              
+              <button
+                onClick={() => setQuickFilters(prev => ({ ...prev, new: !prev.new }))}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors border",
+                  quickFilters.new
+                    ? "bg-blue-100 dark:bg-blue-900/30 border-blue-300 dark:border-blue-700 text-blue-800 dark:text-blue-300"
+                    : "bg-background dark:bg-background border-border dark:border-border text-muted-foreground dark:text-muted-foreground hover:bg-muted dark:hover:bg-muted"
+                )}
+              >
+                <div className="h-3 w-3 rounded-full border border-current" />
+                New
+              </button>
+              
+              <button
+                onClick={() => setQuickFilters(prev => ({ ...prev, fourStars: !prev.fourStars }))}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors border",
+                  quickFilters.fourStars
+                    ? "bg-yellow-100 dark:bg-yellow-900/30 border-yellow-300 dark:border-yellow-700 text-yellow-800 dark:text-yellow-300"
+                    : "bg-background dark:bg-background border-border dark:border-border text-muted-foreground dark:text-muted-foreground hover:bg-muted dark:hover:bg-muted"
+                )}
+              >
+                <Star className="h-3 w-3" fill={quickFilters.fourStars ? "currentColor" : "none"} />
+                4+ Stars
+              </button>
+            </div>
+          </div>
+          
           {/* Header */}
           <div className="border-b border-border dark:border-border bg-card dark:bg-card p-4">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
