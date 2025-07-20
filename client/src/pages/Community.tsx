@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 // Avatar component will be added later
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { MainEcommerceLayout } from "@/components/layout/MainEcommerceLayout";
+import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 import { 
   Search, 
   Plus, 
