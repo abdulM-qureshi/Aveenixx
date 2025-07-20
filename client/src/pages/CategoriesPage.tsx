@@ -886,6 +886,20 @@ function CategoriesPage() {
               </div>
             )}
 
+            {/* Price Alert Bell - Top left for Sony WH-1000XM5 only */}
+            {product.name === "Sony WH-1000XM5" && (
+              <div className="absolute top-2 left-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-8 h-8 p-0 bg-white/90"
+                  onClick={() => togglePriceAlert(product.id)}
+                >
+                  <Bell className={`h-4 w-4 ${priceAlerts.includes(product.id) ? 'text-blue-500' : 'text-gray-400'}`} />
+                </Button>
+              </div>
+            )}
+
             {/* Action Buttons - Special handling for Sony WH-1000XM5 */}
             {product.name === "Sony WH-1000XM5" ? (
               <div className="absolute top-2 right-2 flex flex-col gap-1">
@@ -1003,14 +1017,17 @@ function CategoriesPage() {
           <div className="space-y-1">
             <div className="flex items-start justify-between">
               <h3 className="font-medium text-sm line-clamp-2 flex-1">{product.name}</h3>
-              <Button
-                size="sm"
-                variant="ghost"
-                className="w-6 h-6 p-0 ml-2"
-                onClick={() => togglePriceAlert(product.id)}
-              >
-                <Bell className={`h-3 w-3 ${priceAlerts.includes(product.id) ? 'text-blue-500' : 'text-gray-400'}`} />
-              </Button>
+              {/* Bell icon moved to top-left for Sony WH-1000XM5, keep here for other products */}
+              {product.name !== "Sony WH-1000XM5" && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="w-6 h-6 p-0 ml-2"
+                  onClick={() => togglePriceAlert(product.id)}
+                >
+                  <Bell className={`h-3 w-3 ${priceAlerts.includes(product.id) ? 'text-blue-500' : 'text-gray-400'}`} />
+                </Button>
+              )}
             </div>
             
             {/* Rating & Price */}
