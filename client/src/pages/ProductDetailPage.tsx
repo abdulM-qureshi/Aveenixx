@@ -1,6 +1,6 @@
 import { useParams, useLocation, Link } from "wouter";
 import { useState, useEffect } from "react";
-import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, BarChart3, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle } from "lucide-react";
+import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, BarChart3, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -878,10 +878,105 @@ export default function ProductDetailPage() {
                   </div>
                 </div>
 
+                {/* Price History Chart */}
+                <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="text-sm font-medium text-gray-900 dark:text-white">
+                      Price History (Last 6 Months)
+                    </h4>
+                    <div className="flex items-center text-xs text-blue-600 dark:text-blue-400">
+                      <TrendingDown className="w-3 h-3 mr-1" />
+                      Lowest price in 60 days
+                    </div>
+                  </div>
+                  <div className="h-20 bg-white dark:bg-gray-700 rounded p-2 relative">
+                    {/* Simple price trend visualization */}
+                    <svg width="100%" height="100%" viewBox="0 0 300 60" className="text-red-500">
+                      <polyline
+                        points="0,45 50,35 100,40 150,30 200,25 250,20 300,15"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      />
+                      <circle cx="300" cy="15" r="3" fill="currentColor" />
+                    </svg>
+                    <div className="absolute bottom-1 left-2 text-xs text-gray-500">6 months ago</div>
+                    <div className="absolute bottom-1 right-2 text-xs text-green-600 font-semibold">Today</div>
+                  </div>
+                  <div className="flex justify-between mt-2 text-xs text-gray-600 dark:text-gray-400">
+                    <span>Highest: $1,899.00</span>
+                    <span>Average: $1,549.00</span>
+                    <button 
+                      className="hover:underline"
+                      style={{ color: 'var(--primary-color)' }}
+                      onClick={() => console.log('Set Price Alert')}
+                    >
+                      Set Price Alert
+                    </button>
+                  </div>
+                </div>
+
+                {/* Delivery Options */}
+                <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                  <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-3">Delivery Options</h4>
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded">
+                      <div className="flex items-center">
+                        <Truck className="w-4 h-4 text-green-600 mr-2" />
+                        <span className="text-sm">Standard Shipping (5-7 days)</span>
+                      </div>
+                      <span className="text-sm font-semibold text-green-600">FREE</span>
+                    </div>
+                    <div className="flex items-center justify-between p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded">
+                      <div className="flex items-center">
+                        <Zap className="w-4 h-4 text-orange-600 mr-2" />
+                        <span className="text-sm">Express Shipping (2-3 days)</span>
+                      </div>
+                      <span className="text-sm font-semibold">$19.99</span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-2">
+                    Order by 2 PM for same-day delivery • Ships within 2-3 business days
+                  </p>
+                </div>
+
+                {/* Payment Options */}
+                <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="text-sm font-medium text-gray-900 dark:text-white">Payment Options</h4>
+                    <button 
+                      className="text-xs hover:underline"
+                      style={{ color: 'var(--primary-color)' }}
+                    >
+                      See All Plans
+                    </button>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium">Pay in Full</span>
+                        <span className="text-lg font-bold">${(currentPrice * quantity).toFixed(2)}</span>
+                      </div>
+                      <p className="text-xs text-gray-600 dark:text-gray-400">One-time payment</p>
+                    </div>
+                    <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <span className="text-sm font-medium">Pay in 4</span>
+                          <span className="text-xs text-green-600 ml-2 bg-green-100 dark:bg-green-900/40 px-1.5 py-0.5 rounded">Interest-free</span>
+                        </div>
+                        <span className="text-lg font-bold">${(currentPrice * quantity / 4).toFixed(2)}</span>
+                      </div>
+                      <p className="text-xs text-gray-600 dark:text-gray-400">Every 2 weeks</p>
+                    </div>
+                  </div>
+                </div>
+
                 {/* Add to Cart */}
                 <div className="space-y-2">
                   <Button
-                    className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-medium py-3"
+                    className="w-full h-12 text-base font-semibold"
+                    style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
                     onClick={handleAddToCart}
                     disabled={!mockProduct.inStock || isAddingToCart}
                   >
@@ -897,25 +992,31 @@ export default function ProductDetailPage() {
                       </>
                     )}
                   </Button>
-                  
-                  <Button
-                    variant="outline"
-                    className="w-full"
-                    onClick={handleBuyNow}
-                    disabled={!mockProduct.inStock || isBuyingNow}
-                  >
-                    {isBuyingNow ? (
-                      <>
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                        Processing...
-                      </>
-                    ) : (
-                      <>
-                        <CreditCard className="w-4 h-4 mr-2" />
-                        Buy Now - ${(mockProduct.price * quantity).toFixed(2)}
-                      </>
-                    )}
-                  </Button>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <Button
+                      className="h-11 bg-black text-white hover:bg-gray-800"
+                      onClick={() => console.log('Buy with GPay')}
+                      disabled={!mockProduct.inStock}
+                    >
+                      Buy with GPay
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-11 border-blue-200 text-blue-600 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-400 dark:hover:bg-blue-900/20"
+                      onClick={handleBuyNow}
+                      disabled={!mockProduct.inStock || isBuyingNow}
+                    >
+                      {isBuyingNow ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          Processing...
+                        </>
+                      ) : (
+                        'Buy Now'
+                      )}
+                    </Button>
+                  </div>
                 </div>
 
                 {/* Enhanced Shipping Information */}
@@ -1005,13 +1106,171 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
+          {/* Why Choose This Product & Customer Confidence */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            {/* Why Choose This Product */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
+              <h3 className="text-xl font-semibold mb-4">Why Choose This Product?</h3>
+              <div className="space-y-4">
+                <div className="flex items-start space-x-3">
+                  <div className="w-2 h-2 rounded-full mt-2 bg-green-500"></div>
+                  <div>
+                    <h4 className="font-semibold text-green-700 dark:text-green-400">Premium Build Quality</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Aluminum & magnesium construction</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <div className="w-2 h-2 rounded-full mt-2 bg-blue-500"></div>
+                  <div>
+                    <h4 className="font-semibold text-blue-700 dark:text-blue-400">All-Day Battery</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">12+ hours continuous usage</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <div className="w-2 h-2 rounded-full mt-2 bg-purple-500"></div>
+                  <div>
+                    <h4 className="font-semibold text-purple-700 dark:text-purple-400">Business Ready</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">TPM 2.0 & Knox security</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <div className="w-2 h-2 rounded-full mt-2 bg-orange-500"></div>
+                  <div>
+                    <h4 className="font-semibold text-orange-700 dark:text-orange-400">Versatile Design</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">360° convertible hinge</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Customer Confidence */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
+              <h3 className="text-xl font-semibold mb-4">Customer Confidence</h3>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600 dark:text-gray-400">Customer Rating</span>
+                  <div className="flex items-center space-x-2">
+                    <div className="flex">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`w-4 h-4 ${
+                            i < 4 ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <span className="font-semibold">4.8/5</span>
+                  </div>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600 dark:text-gray-400">Total Reviews</span>
+                  <span className="font-semibold">{mockProduct.reviews} reviews</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600 dark:text-gray-400">Would Buy Again</span>
+                  <span className="font-semibold text-green-600">94%</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600 dark:text-gray-400">Recommend Rate</span>
+                  <span className="font-semibold text-green-600">96%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* AR & 3D Experience */}
+          <div className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 rounded-lg p-6 mb-6">
+            <div className="flex items-center space-x-2 mb-4">
+              <Eye className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+              <h3 className="text-xl font-semibold">AR & 3D Experience</h3>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+              <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+                <Eye className="w-4 h-4 mr-2" />
+                View in AR
+              </Button>
+              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+                <Box className="w-4 h-4 mr-2" />
+                3D Model
+              </Button>
+              <Button className="bg-green-600 hover:bg-green-700 text-white">
+                <Ruler className="w-4 h-4 mr-2" />
+                Size Guide
+              </Button>
+              <Button className="bg-yellow-600 hover:bg-yellow-700 text-white">
+                <Smartphone className="w-4 h-4 mr-2" />
+                Try On
+              </Button>
+            </div>
+            <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+              <p>• Works with iPhone 12+ & Android AR</p>
+              <p>• 360° rotation with zoom controls</p>
+              <p>• Real-time wrist size detection</p>
+            </div>
+            
+            {/* Quick Size Compare */}
+            <div className="mt-4 pt-4 border-t border-purple-200 dark:border-purple-800">
+              <h4 className="font-semibold mb-3">Quick Size Compare:</h4>
+              <div className="flex space-x-4">
+                <Button variant="outline" size="sm" className="flex items-center space-x-2">
+                  <Smartphone className="w-4 h-4" />
+                  <span>vs iPhone</span>
+                </Button>
+                <Button variant="outline" size="sm" className="flex items-center space-x-2">
+                  <Hand className="w-4 h-4" />
+                  <span>vs Hand</span>
+                </Button>
+                <Button variant="outline" size="sm" className="flex items-center space-x-2">
+                  <Watch className="w-4 h-4" />
+                  <span>vs Watch</span>
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          {/* Recent Activity */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
+            <h3 className="text-xl font-semibold mb-4">Recent Activity</h3>
+            <div className="space-y-3">
+              <div className="flex items-center space-x-3 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                <div className="flex-1">
+                  <p className="text-sm">
+                    <span className="font-semibold">Sarah from New York</span> just bought this product
+                  </p>
+                  <p className="text-xs text-gray-500">2 min ago</p>
+                </div>
+              </div>
+              <div className="flex items-center space-x-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                <div className="w-2 h-2 rounded-full bg-blue-500"></div>
+                <div className="flex-1">
+                  <p className="text-sm">
+                    <span className="font-semibold">Michael from California</span> added this to wishlist
+                  </p>
+                  <p className="text-xs text-gray-500">5 min ago</p>
+                </div>
+              </div>
+              <div className="flex items-center space-x-3 p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
+                <div className="flex-1">
+                  <p className="text-sm">
+                    <span className="font-semibold">Emma from Texas</span> left a 5-star review
+                  </p>
+                  <p className="text-xs text-gray-500">8 min ago</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Product Details Tabs */}
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
             <Tabs value={activeTab} onValueChange={setActiveTab}>
-              <TabsList className="grid grid-cols-4 w-full max-w-2xl">
+              <TabsList className="grid grid-cols-5 w-full max-w-4xl">
                 <TabsTrigger value="description">Description</TabsTrigger>
                 <TabsTrigger value="specifications">Specifications</TabsTrigger>
                 <TabsTrigger value="reviews">Reviews ({mockProduct.reviews})</TabsTrigger>
+                <TabsTrigger value="additional">Additional Info</TabsTrigger>
                 <TabsTrigger value="shipping">Shipping</TabsTrigger>
               </TabsList>
 
@@ -1218,6 +1477,97 @@ export default function ProductDetailPage() {
                 </div>
               </TabsContent>
 
+              <TabsContent value="additional" className="mt-6">
+                <div className="max-w-4xl space-y-6">
+                  <h3 className="text-xl font-semibold mb-4">Additional Information</h3>
+                  
+                  {/* What's in the Box */}
+                  <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5">
+                    <div className="flex items-center space-x-2 mb-4">
+                      <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                      <h4 className="text-lg font-semibold">What's in the Box</h4>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <div className="flex items-center space-x-3">
+                        <Monitor className="w-4 h-4 text-gray-500" />
+                        <span>1x Tablet Thin EliteBook Revolve 810 G6</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Zap className="w-4 h-4 text-gray-500" />
+                        <span>1x USB-C Power Adapter (45W)</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Cable className="w-4 h-4 text-gray-500" />
+                        <span>1x USB-C to USB-A Adapter</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <BookOpen className="w-4 h-4 text-gray-500" />
+                        <span>1x Quick Start Guide</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <CreditCard className="w-4 h-4 text-gray-500" />
+                        <span>1x Warranty Card</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Edit className="w-4 h-4 text-gray-500" />
+                        <span>1x Premium Stylus Pen</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Trust & Security Badges */}
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                      <Shield className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                      <span className="font-semibold">Secure Payment</span>
+                    </div>
+                    <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                      <RotateCcw className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                      <span className="font-semibold">30-Day Returns</span>
+                    </div>
+                    <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                      <Award className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                      <span className="font-semibold">2-Year Warranty</span>
+                    </div>
+                    <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                      <Headphones className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                      <span className="font-semibold">24/7 Support</span>
+                    </div>
+                  </div>
+
+                  {/* Social Sharing */}
+                  <div className="bg-white dark:bg-gray-800 rounded-lg p-5 border">
+                    <h4 className="text-lg font-semibold mb-3">Share this product:</h4>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                      <Button variant="outline" className="flex items-center justify-center space-x-2">
+                        <Facebook className="w-4 h-4 text-blue-600" />
+                        <span>Facebook</span>
+                      </Button>
+                      <Button variant="outline" className="flex items-center justify-center space-x-2">
+                        <Twitter className="w-4 h-4 text-blue-400" />
+                        <span>Twitter</span>
+                      </Button>
+                      <Button variant="outline" className="flex items-center justify-center space-x-2">
+                        <Instagram className="w-4 h-4 text-pink-600" />
+                        <span>Instagram</span>
+                      </Button>
+                      <Button variant="outline" className="flex items-center justify-center space-x-2">
+                        <MessageCircle className="w-4 h-4 text-green-600" />
+                        <span>WhatsApp</span>
+                      </Button>
+                      <Button variant="outline" className="flex items-center justify-center space-x-2">
+                        <Mail className="w-4 h-4 text-gray-600" />
+                        <span>Email</span>
+                      </Button>
+                      <Button variant="outline" className="flex items-center justify-center space-x-2">
+                        <Copy className="w-4 h-4 text-gray-600" />
+                        <span>Copy</span>
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </TabsContent>
+
               <TabsContent value="shipping" className="mt-6">
                 <div className="max-w-4xl">
                   <h3 className="text-xl font-semibold mb-4">Shipping Information</h3>
@@ -1290,12 +1640,17 @@ export default function ProductDetailPage() {
                     to={`/product/${product.id}`}
                     className="group"
                   >
-                    <div className="aspect-square bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-2">
+                    <div className="relative aspect-square bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-2">
                       <img
                         src={product.image}
                         alt={product.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                       />
+                      {product.originalPrice && (
+                        <div className="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">
+                          -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
+                        </div>
+                      )}
                     </div>
                     <h4 className="font-medium text-sm text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
                       {product.name}
@@ -1310,20 +1665,29 @@ export default function ProductDetailPage() {
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center mt-1">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className={`w-3 h-3 ${
-                            i < Math.floor(product.rating)
-                              ? 'fill-yellow-400 text-yellow-400'
-                              : 'text-gray-300'
-                          }`}
-                        />
-                      ))}
-                      <span className="text-xs text-gray-500 ml-1">
-                        ({product.reviews})
-                      </span>
+                    <div className="flex items-center justify-between mt-1">
+                      <div className="flex items-center">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`w-3 h-3 ${
+                              i < Math.floor(product.rating)
+                                ? 'fill-yellow-400 text-yellow-400'
+                                : 'text-gray-300'
+                            }`}
+                          />
+                        ))}
+                        <span className="text-xs text-gray-500 ml-1">
+                          ({product.reviews})
+                        </span>
+                      </div>
+                      <Button
+                        size="sm"
+                        className="h-6 px-2 text-xs"
+                        style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
+                      >
+                        <Plus className="w-3 h-3" />
+                      </Button>
                     </div>
                   </Link>
                 ))}
