@@ -470,8 +470,8 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
       <div className="min-h-screen bg-background">
         {/* Breadcrumb Navigation */}
         <div className="bg-white dark:bg-gray-800 border-b">
-          <div className="max-w-7xl mx-auto px-4 py-3">
-            <div className="flex flex-col space-y-2">
+          <div className="max-w-[1500px] mx-auto px-6 py-3">
+            <div className="flex flex-col space-y-3">
               <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
                 <Link href="/" className="hover:text-primary flex items-center transition-colors">
                   <HomeIcon className="w-4 h-4 mr-1" />
@@ -489,9 +489,9 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
 
               {/* Recently Viewed Categories */}
               {recentlyViewed.length > 0 && (
-                <div className="flex items-center space-x-2 text-xs">
-                  <span className="text-muted-foreground">Recently viewed:</span>
-                  <div className="flex items-center space-x-1">
+                <div className="flex items-center space-x-2 text-xs text-muted-foreground">
+                  <span>Recently viewed:</span>
+                  <div className="flex items-center space-x-1 flex-wrap">
                     {recentlyViewed.slice(0, 5).map((categoryId, index) => {
                       const category = mockCategories.find(cat => cat.id === categoryId);
                       return category ? (
@@ -499,7 +499,7 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
                           {index > 0 && <ChevronRight className="w-3 h-3 mx-1 text-muted-foreground" />}
                           <Button 
                             variant="link" 
-                            className="p-0 h-auto text-xs text-primary hover:underline"
+                            className="p-0 h-auto text-xs text-primary hover:underline font-normal"
                             onClick={() => visitCategory(categoryId)}
                           >
                             {category.name}
@@ -516,7 +516,7 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
 
         {/* Header */}
         <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-background border-b">
-          <div className="max-w-7xl mx-auto px-4 py-6">
+          <div className="max-w-[1500px] mx-auto px-6 py-6">
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="text-3xl font-bold text-foreground">Categories Management</h1>
