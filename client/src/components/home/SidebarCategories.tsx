@@ -46,7 +46,7 @@ export default function SidebarCategories() {
             All Categories
           </h3>
           <a 
-            href="/categories/all" 
+            href="/categories" 
             className="text-xs px-3 py-1 rounded-full border-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
             style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
           >
