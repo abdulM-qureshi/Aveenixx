@@ -353,8 +353,24 @@ export default function CategoriesPage() {
   };
 
   const selectCategory = (categoryId: string, subcategoryId?: string) => {
-    setSelectedCategory(categoryId);
-    setSelectedSubcategory(subcategoryId || '');
+    setIsLoading(true);
+    setTimeout(() => {
+      setSelectedCategory(categoryId);
+      setSelectedSubcategory(subcategoryId || '');
+      setCurrentPage(1);
+      setIsLoading(false);
+    }, 300);
+  };
+
+  // Clear all filters function
+  const clearAllFilters = () => {
+    setPriceRange([0, 5000]);
+    setSelectedBrands([]);
+    setRatingFilter(0);
+    setShowInStockOnly(false);
+    setShowOnSaleOnly(false);
+    setSelectedCategory('all');
+    setSelectedSubcategory('');
     setCurrentPage(1);
   };
 
@@ -965,40 +981,103 @@ export default function CategoriesPage() {
                     </Button>
                   </div>
 
-                  {/* Active Filters Indicator - Now on RIGHT */}
+                  {/* Active Filters Indicator with Clear Button - Now on RIGHT */}
                   {activeFiltersCount > 0 && (
-                    <Badge 
-                      variant="secondary" 
-                      className="text-sm px-3 py-1 font-medium"
-                      style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
-                    >
-                      {activeFiltersCount} filter{activeFiltersCount > 1 ? 's' : ''} active
-                    </Badge>
+                    <div className="flex items-center gap-2">
+                      <Badge 
+                        variant="secondary" 
+                        className="text-sm px-3 py-1 font-medium"
+                        style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
+                      >
+                        {activeFiltersCount} filter{activeFiltersCount > 1 ? 's' : ''} active
+                      </Badge>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={clearAllFilters}
+                        className="text-xs h-8 px-3 border-red-300 text-red-600 hover:bg-red-50 hover:border-red-400 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-950"
+                      >
+                        Clear All
+                      </Button>
+                    </div>
                   )}
                 </div>
               </div>
             </div>
             
             {/* Products Display */}
-            <div className={viewMode === 'grid' ? 
-              "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5" :
-              "space-y-3"
-            }>
-              {getCurrentPageProducts().map(product => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            {isLoading ? (
+              /* Loading State */
+              <div className="flex items-center justify-center py-20">
+                <div className="text-center space-y-4">
+                  <div className="w-16 h-16 mx-auto border-4 border-gray-200 border-t-primary rounded-full animate-spin" style={{ borderTopColor: 'var(--primary-color)' }}></div>
+                  <div className="text-lg font-medium text-gray-600 dark:text-gray-400">Loading products...</div>
+                  <div className="text-sm text-gray-500 dark:text-gray-500">Please wait while we fetch the latest products</div>
+                </div>
+              </div>
+            ) : filteredProducts.length === 0 ? (
+              /* Empty State */
+              <div className="flex flex-col items-center justify-center py-20 text-center space-y-6">
+                <div className="w-24 h-24 mx-auto rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                  <Filter className="h-12 w-12 text-gray-400" />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white">No products found</h3>
+                  <p className="text-gray-500 dark:text-gray-400 max-w-md">
+                    {activeFiltersCount > 0 
+                      ? "We couldn't find any products matching your current filters. Try adjusting your search criteria."
+                      : "No products available in this category at the moment."
+                    }
+                  </p>
+                </div>
+                {activeFiltersCount > 0 && (
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Button
+                      onClick={clearAllFilters}
+                      className="px-6 py-2 text-white"
+                      style={{ backgroundColor: 'var(--primary-color)' }}
+                    >
+                      Clear All Filters
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => setSelectedCategory('all')}
+                      className="px-6 py-2"
+                    >
+                      Browse All Categories
+                    </Button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              /* Products Grid */
+              <div className={viewMode === 'grid' ? 
+                "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5" :
+                "space-y-3"
+              }>
+                {getCurrentPageProducts().map(product => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            )}
             
             {/* Load More Button */}
-            {filteredProducts.length > currentPage * productsPerPage && (
+            {!isLoading && filteredProducts.length > currentPage * productsPerPage && (
               <div className="flex justify-center mt-6">
                 <Button
-                  onClick={() => setCurrentPage(prev => prev + 1)}
+                  onClick={() => {
+                    setIsLoading(true);
+                    setTimeout(() => {
+                      setCurrentPage(prev => prev + 1);
+                      setIsLoading(false);
+                    }, 500);
+                  }}
                   disabled={isLoading}
-                  className="px-8 py-2 bg-primary hover:bg-primary/90 text-white"
+                  className="px-8 py-2 bg-primary hover:bg-primary/90 text-white flex items-center gap-2"
                   style={{ backgroundColor: 'var(--primary-color)' }}
                 >
-                  {isLoading ? 'Loading...' : 'Load More Products'}
+                  {isLoading && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>}
+                  {isLoading ? 'Loading more products...' : 'Load More Products'}
                 </Button>
               </div>
             )}
