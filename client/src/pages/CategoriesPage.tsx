@@ -762,8 +762,8 @@ function CategoriesPage() {
 
     // Default card styling for all other products
     return (
-      <Card className="group hover:shadow-lg transition-all duration-300 relative bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
-        <CardContent className="p-2">
+      <div className="group bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden border border-gray-200 dark:border-gray-700">
+        <div className="p-2">
           {/* Enhanced Image Section */}
           <div className="relative mb-2">
             <img
@@ -793,9 +793,9 @@ function CategoriesPage() {
             )}
 
             {/* Action Buttons - Show on hover for Sony WH-1000XM5 and MacBook Pro 16", always visible for others */}
-            <div className={`absolute top-2 right-2 flex flex-col gap-1 transition-opacity duration-300 ${
+            <div className={`absolute top-2 right-2 flex flex-col gap-1 ${
               product.name === "Sony WH-1000XM5" || product.name === "MacBook Pro 16\""
-                ? 'opacity-0 group-hover:opacity-100' 
+                ? 'opacity-0 group-hover:opacity-100 transition-opacity duration-300' 
                 : ''
             }`}>
               <Button
@@ -959,8 +959,8 @@ function CategoriesPage() {
               </Button>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     );
   };
 
