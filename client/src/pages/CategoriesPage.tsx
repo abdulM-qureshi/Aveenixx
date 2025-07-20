@@ -42,8 +42,6 @@ export default function CategoriesPage() {
   const [actualWishlistProducts, setActualWishlistProducts] = useState<string[]>([]);
   const [quickViewClicked, setQuickViewClicked] = useState<string | null>(null);
 
-
-
   // Mock categories data
   const categories = [
     {
@@ -799,10 +797,10 @@ export default function CategoriesPage() {
           </div>
         
           {showAdvancedFilters && (
-            <div className="space-y-4">
+            <div className="space-y-3 border-t border-gray-200 dark:border-gray-700 pt-3">
               {/* Price Range */}
               <div>
-                <label className="text-sm font-medium mb-2 block">
+                <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">
                   Price Range: ${priceRange[0]} - ${priceRange[1]}
                 </label>
                 <Slider
@@ -817,7 +815,7 @@ export default function CategoriesPage() {
               
               {/* Brand Filter */}
               <div>
-                <label className="text-sm font-medium mb-2 block">Brands</label>
+                <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Brands</label>
                 <div className="grid grid-cols-1 gap-2">
                   {getAllBrands().map(brand => (
                     <div key={brand} className="flex items-center space-x-2">
@@ -832,7 +830,7 @@ export default function CategoriesPage() {
                           }
                         }}
                       />
-                      <label htmlFor={brand} className="text-sm">{brand}</label>
+                      <label htmlFor={brand} className="text-sm text-gray-700 dark:text-gray-300 cursor-pointer">{brand}</label>
                     </div>
                   ))}
                 </div>
@@ -981,8 +979,8 @@ export default function CategoriesPage() {
             
             {/* Products Display */}
             <div className={viewMode === 'grid' ? 
-              "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-4 md:gap-6" :
-              "space-y-4"
+              "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5" :
+              "space-y-3"
             }>
               {getCurrentPageProducts().map(product => (
                 <ProductCard key={product.id} product={product} />
@@ -991,11 +989,12 @@ export default function CategoriesPage() {
             
             {/* Load More Button */}
             {filteredProducts.length > currentPage * productsPerPage && (
-              <div className="flex justify-center mt-8">
+              <div className="flex justify-center mt-6">
                 <Button
                   onClick={() => setCurrentPage(prev => prev + 1)}
                   disabled={isLoading}
-                  className="px-8 py-2"
+                  className="px-8 py-2 bg-primary hover:bg-primary/90 text-white"
+                  style={{ backgroundColor: 'var(--primary-color)' }}
                 >
                   {isLoading ? 'Loading...' : 'Load More Products'}
                 </Button>
