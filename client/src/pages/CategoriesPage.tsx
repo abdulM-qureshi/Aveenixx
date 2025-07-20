@@ -558,26 +558,26 @@ export default function CategoriesPage() {
         </div>
         
         {/* Product Details */}
-        <div className="p-4">
+        <div className="p-3">
           {/* Product Name */}
-          <h3 className="font-semibold text-sm mb-2 text-gray-900 dark:text-white line-clamp-2">
+          <h3 className="font-semibold text-sm mb-1.5 text-gray-900 dark:text-white line-clamp-2">
             {product.name}
           </h3>
           
           {/* Rating */}
-          <div className="flex items-center space-x-1 mb-3">
+          <div className="flex items-center space-x-1 mb-2">
             {renderStars(product.rating)}
             <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
           </div>
           
           {/* Pricing */}
-          <div className="mb-4">
+          <div className="mb-2.5">
             <div className="flex items-center space-x-2">
               <span className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>
                 ${product.price.toFixed(2)}
               </span>
               {product.originalPrice && product.originalPrice > product.price && (
-                <span className="text-sm text-gray-500 line-through">
+                <span className="text-xs text-gray-500 line-through">
                   ${product.originalPrice.toFixed(2)}
                 </span>
               )}
@@ -586,7 +586,7 @@ export default function CategoriesPage() {
           
           {/* Add to Cart Button */}
           <button 
-            className="w-full mt-2 py-1.5 rounded text-sm font-semibold transition-colors text-white hover-color-bg" 
+            className="w-full py-1.5 rounded text-sm font-semibold transition-colors text-white hover-color-bg" 
             style={{ backgroundColor: 'var(--primary-color)' }}
             onClick={() => addToCart(product)}
           >
