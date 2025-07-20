@@ -140,7 +140,7 @@ const products = [
     brand: 'Gaming Pro',
     image: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=300&h=300&fit=crop&crop=center',
     images: ['https://images.unsplash.com/photo-1484704849700-f032a568e944?w=300&h=300&fit=crop&crop=center'],
-    categoryId: 'electronics',
+    categoryId: 'headphones',
     trending: true,
     inStock: true,
     stockLevel: 25,
