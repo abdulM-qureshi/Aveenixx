@@ -412,115 +412,52 @@ export default function CategoryNavigation() {
             </div>
           )}
           
-          {/* Filters Section - BELOW categories in same sidebar */}
-          <div className="p-4 border-b border-border dark:border-border">
-            {/* Filters Header */}
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                <Filter className="h-4 w-4 text-foreground dark:text-foreground" />
-                <span className="text-sm font-medium text-foreground dark:text-foreground">Filters</span>
+          {/* Gap/Space between categories and best sellers */}
+          <div className="h-4"></div>
+          
+          {/* Best Sellers Section - Like in your image */}
+          <div className="mx-2 mb-4">
+            <div className="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-4 text-white">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-lg">🏆</span>
+                <h3 className="font-semibold">Best Sellers</h3>
+                <span className="text-xs bg-white/20 px-2 py-1 rounded">Popular</span>
               </div>
-              <button 
-                onClick={() => {
-                  setQuickFilters({ inStock: false, onSale: false, new: false, fourStars: false });
-                  setPriceRange([0, 1000]);
-                  setSelectedBrands([]);
-                }}
-                className="text-xs text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground"
-              >
-                Clear All
-              </button>
-            </div>
-
-            {/* Filter Tabs */}
-            <div className="flex rounded-lg bg-muted dark:bg-muted p-1 mb-4">
-              <button
-                onClick={() => setFilterTab('main')}
-                className={cn(
-                  "flex-1 px-3 py-1.5 text-xs font-medium rounded-md transition-colors",
-                  filterTab === 'main'
-                    ? "bg-background dark:bg-background text-foreground dark:text-foreground shadow-sm"
-                    : "text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground"
-                )}
-              >
-                Main
-              </button>
-              <button
-                onClick={() => setFilterTab('advanced')}
-                className={cn(
-                  "flex-1 px-3 py-1.5 text-xs font-medium rounded-md transition-colors",
-                  filterTab === 'advanced'
-                    ? "bg-background dark:bg-background text-foreground dark:text-foreground shadow-sm"
-                    : "text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground"
-                )}
-              >
-                Advanced
-              </button>
-            </div>
-
-            {/* Filter Content */}
-            {filterTab === 'main' && (
-              <div className="space-y-4">
-                {/* Price Range */}
-                <div>
-                  <h3 className="text-sm font-medium text-foreground dark:text-foreground mb-2">Price Range</h3>
-                  <div className="px-1">
-                    <div className="relative">
-                      <div className="h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-                      <div className="absolute left-0 top-0 h-2 w-4 rounded-full bg-white dark:bg-gray-800 border-2" style={{ borderColor: 'var(--primary-color)' }}></div>
-                      <div className="absolute right-0 top-0 h-2 w-4 rounded-full bg-white dark:bg-gray-800 border-2" style={{ borderColor: 'var(--primary-color)' }}></div>
+              <p className="text-sm text-blue-100 mb-3">Top-rated customer favorites!</p>
+              
+              {/* Sample best seller product */}
+              <div className="bg-white/10 rounded p-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-white/20 rounded flex items-center justify-center">
+                    <span className="text-sm">📱</span>
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-1 mb-1">
+                      <span className="bg-yellow-400 text-black text-xs px-1 rounded">#1</span>
+                      <span className="bg-red-500 text-white text-xs px-1 rounded">Hot</span>
                     </div>
-                    <div className="flex justify-between mt-2 text-xs text-muted-foreground dark:text-muted-foreground">
-                      <span>${priceRange[0]}</span>
-                      <span>${priceRange[1]}</span>
+                    <h4 className="text-sm font-medium text-white">Gaming Mouse</h4>
+                    <div className="flex items-center gap-1">
+                      {[1,2,3,4,5].map(i => (
+                        <Star key={i} className="h-3 w-3 fill-yellow-400 text-yellow-400" />
+                      ))}
+                      <span className="text-xs text-blue-100">(50)</span>
+                    </div>
+                    <div className="mt-1">
+                      <span className="text-white font-bold">$79.99</span>
+                    </div>
+                    <div className="flex items-center gap-2 mt-2 text-xs">
+                      <span className="text-green-300">✓ In Stock</span>
+                      <span className="text-blue-200">Only 3 left!</span>
+                    </div>
+                    <div className="mt-2 text-xs">
+                      <span className="text-blue-200">135 sold today</span>
+                      <span className="ml-2 text-green-300">Best Seller</span>
                     </div>
                   </div>
                 </div>
-
-                {/* Brands */}
-                <div>
-                  <h3 className="text-sm font-medium text-foreground dark:text-foreground mb-2">Brands</h3>
-                  <div className="space-y-2">
-                    {[
-                      { name: 'All Brands', count: 20 },
-                      { name: 'TechSound', count: 1 },
-                      { name: 'FitTech', count: 1 },
-                      { name: 'ComfortSeating', count: 1 },
-                      { name: 'BrewMaster', count: 1 },
-                      { name: 'ChefPro', count: 1 },
-                      { name: 'CottonCraft', count: 1 }
-                    ].map((brand) => (
-                      <div key={brand.name} className="flex items-center justify-between">
-                        <label className="flex items-center gap-2 cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={selectedBrands.includes(brand.name)}
-                            onChange={(e) => {
-                              if (e.target.checked) {
-                                setSelectedBrands([...selectedBrands, brand.name]);
-                              } else {
-                                setSelectedBrands(selectedBrands.filter(b => b !== brand.name));
-                              }
-                            }}
-                            className="rounded border-border dark:border-border accent-[var(--primary-color)]"
-                          />
-                          <span className="text-sm text-foreground dark:text-foreground">{brand.name}</span>
-                        </label>
-                        <span className="text-xs text-muted-foreground dark:text-muted-foreground">{brand.count}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </div>
-            )}
-
-            {filterTab === 'advanced' && (
-              <div className="space-y-4">
-                <div className="text-sm text-muted-foreground dark:text-muted-foreground">
-                  Advanced filtering options coming soon...
-                </div>
-              </div>
-            )}
+            </div>
           </div>
         </div>
 
