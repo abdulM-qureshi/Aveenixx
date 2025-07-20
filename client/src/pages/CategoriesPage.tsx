@@ -533,27 +533,27 @@ export default function CategoriesPage() {
             <div className="flex flex-col justify-between h-full">
               {/* Compare */}
               <button 
-                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
+                className="p-1.5 rounded-full bg-black/20 backdrop-blur-sm hover:scale-110 hover:bg-black/30 transition-all duration-200" 
                 title="Compare"
                 onClick={() => toggleCompare(product.id)}
               >
-                <Scale className={`w-5 h-5 ${compareProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
+                <Scale className={`w-5 h-5 ${compareProducts.includes(product.id) ? 'fill-current' : ''}`}
                        style={{color: compareProducts.includes(product.id) ? 'var(--primary-color)' : '#ffffff'}} />
               </button>
               
               {/* Favourite */}
               <button 
-                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
+                className="p-1.5 rounded-full bg-black/20 backdrop-blur-sm hover:scale-110 hover:bg-black/30 transition-all duration-200" 
                 title="Add to Favourites"
                 onClick={() => toggleWishlist(product.id)}
               >
-                <Heart className={`w-5 h-5 ${wishlistProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
+                <Heart className={`w-5 h-5 ${wishlistProducts.includes(product.id) ? 'fill-current' : ''}`}
                        style={{color: wishlistProducts.includes(product.id) ? 'var(--primary-color)' : '#ffffff'}} />
               </button>
               
               {/* Notification */}
               <button 
-                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
+                className="p-1.5 rounded-full bg-black/20 backdrop-blur-sm hover:scale-110 hover:bg-black/30 transition-all duration-200" 
                 title={notificationProducts.includes(product.id) ? "Remove Price Alert" : "Set Price Alert"}
                 onClick={() => {
                   toggleNotification(product.id);
@@ -561,13 +561,13 @@ export default function CategoriesPage() {
                   console.log(`Price alert ${isAdding ? 'set' : 'removed'} for:`, product.name);
                 }}
               >
-                <Bell className={`w-5 h-5 ${notificationProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
+                <Bell className={`w-5 h-5 ${notificationProducts.includes(product.id) ? 'fill-current' : ''}`}
                        style={{color: notificationProducts.includes(product.id) ? 'var(--primary-color)' : '#ffffff'}} />
               </button>
               
               {/* Quick View */}
               <button 
-                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
+                className="p-1.5 rounded-full bg-black/20 backdrop-blur-sm hover:scale-110 hover:bg-black/30 transition-all duration-200" 
                 title="Quick View"
                 onClick={() => {
                   console.log('Quick view for:', product.name);
@@ -579,13 +579,13 @@ export default function CategoriesPage() {
                   }, 200);
                 }}
               >
-                <Eye className={`w-5 h-5 drop-shadow-md`} 
+                <Eye className="w-5 h-5" 
                      style={{color: quickViewClicked === product.id ? 'var(--primary-color)' : '#ffffff'}} />
               </button>
               
               {/* Wishlist */}
               <button 
-                className="p-2 rounded-full hover:scale-110 transition-all duration-200" 
+                className="p-1.5 rounded-full bg-black/20 backdrop-blur-sm hover:scale-110 hover:bg-black/30 transition-all duration-200" 
                 title={actualWishlistProducts.includes(product.id) ? "Remove from Wishlist" : "Add to Wishlist"}
                 onClick={() => {
                   toggleActualWishlist(product.id);
@@ -593,7 +593,7 @@ export default function CategoriesPage() {
                   console.log(`${isAdding ? 'Added to' : 'Removed from'} wishlist:`, product.name);
                 }}
               >
-                <Star className={`w-5 h-5 ${actualWishlistProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
+                <Star className={`w-5 h-5 ${actualWishlistProducts.includes(product.id) ? 'fill-current' : ''}`}
                        style={{color: actualWishlistProducts.includes(product.id) ? 'var(--primary-color)' : '#ffffff'}} />
               </button>
             </div>
