@@ -631,10 +631,11 @@ export default function CategoriesPage() {
           
           {/* Add to Cart Button - Uniform Size */}
           <button 
-            className="w-full py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-white hover:brightness-110 active:scale-95 shadow-sm" 
+            className="w-full py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-white hover:brightness-110 active:scale-95 shadow-sm flex items-center justify-center gap-2" 
             style={{ backgroundColor: 'var(--primary-color)' }}
             onClick={() => addToCart(product)}
           >
+            <ShoppingCart className="w-4 h-4" />
             Add to Cart
           </button>
         </div>
