@@ -1208,7 +1208,7 @@ function CategoriesPage() {
     const recentProducts = recentlyViewed.map(id => products.find(p => p.id === id)).filter(Boolean);
     
     return (
-      <div className="mb-6">
+      <div className="mt-12 mb-6">
         <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
           <Clock className="h-5 w-5" />
           Recently Viewed
