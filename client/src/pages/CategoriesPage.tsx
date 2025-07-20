@@ -254,7 +254,7 @@ const products = [
       'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=300&h=300&fit=crop',
       'https://images.unsplash.com/photo-1561154464-82e9adf32764?w=300&h=300&fit=crop'
     ],
-    categoryId: 'tablets',
+    categoryId: 'laptops',
     trending: false,
     inStock: true,
     stockLevel: 18,
@@ -411,7 +411,7 @@ function CategoriesPage() {
   const [stickyCategories, setStickyCategories] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [productsPerPage] = useState(12);
+  const [productsPerPage] = useState(10);
 
   // Voice and AI features
   const [isListening, setIsListening] = useState(false);
