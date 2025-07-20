@@ -48,8 +48,10 @@ import {
   ChevronRight,
   ChevronDown,
   GripVertical,
+  HomeIcon,
 } from 'lucide-react';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
+import { Link } from 'wouter';
 
 // Types
 interface Category {
@@ -383,6 +385,26 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
   return (
     <MainEcommerceLayout>
       <div className="min-h-screen bg-background">
+        {/* Breadcrumb Navigation */}
+        <div className="bg-white dark:bg-gray-800 border-b">
+          <div className="max-w-7xl mx-auto px-4 py-3">
+            <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
+              <Link href="/" className="hover:text-primary flex items-center transition-colors">
+                <HomeIcon className="w-4 h-4 mr-1" />
+                Home
+              </Link>
+              <ChevronRight className="w-4 h-4" />
+              <Link href="/test-api" className="hover:text-primary transition-colors">
+                Test Tools
+              </Link>
+              <ChevronRight className="w-4 h-4" />
+              <span className="text-foreground font-medium">
+                Categories Enterprise
+              </span>
+            </nav>
+          </div>
+        </div>
+
         {/* Header */}
         <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-background border-b">
           <div className="max-w-7xl mx-auto px-4 py-6">
