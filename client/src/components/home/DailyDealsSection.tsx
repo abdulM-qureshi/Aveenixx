@@ -150,12 +150,8 @@ export default function DailyDealsSection() {
                 className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" 
               />
               
-              {/* All Icons in Vertical Stack - Hide by default for Gaming Headset Pro RGB */}
-              <div className={`absolute top-3 right-3 transition-opacity z-10 ${
-                product.name === "Gaming Headset Pro RGB" 
-                  ? 'opacity-0 group-hover:opacity-100' 
-                  : 'opacity-0 group-hover:opacity-100'
-              }`}>
+              {/* All Icons in Vertical Stack */}
+              <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-10">
                 <div className="flex flex-col gap-1">
                   <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" title="Add to Wishlist">
                     <Heart className="w-3.5 h-3.5 theme-color" />

@@ -75,6 +75,16 @@ body {
   transition: none !important;
 }
 
+/* Custom hover effect for product cards */
+.product-card-hover .hover-actions {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.product-card-hover:hover .hover-actions {
+  opacity: 1;
+}
+
 /* Custom scrollbar styling */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;

@@ -762,7 +762,11 @@ function CategoriesPage() {
 
     // Default card styling for all other products
     return (
-      <div className="group bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden border border-gray-200 dark:border-gray-700">
+      <div className={`group bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden border border-gray-200 dark:border-gray-700 ${
+        product.name === "Sony WH-1000XM5" || product.name === "MacBook Pro 16\"" 
+          ? 'product-card-hover' 
+          : ''
+      }`}>
         <div className="p-2">
           {/* Enhanced Image Section */}
           <div className="relative mb-2">
@@ -795,7 +799,7 @@ function CategoriesPage() {
             {/* Action Buttons - Show on hover for Sony WH-1000XM5 and MacBook Pro 16", always visible for others */}
             <div className={`absolute top-2 right-2 flex flex-col gap-1 ${
               product.name === "Sony WH-1000XM5" || product.name === "MacBook Pro 16\""
-                ? 'opacity-0 group-hover:opacity-100 transition-opacity duration-300' 
+                ? 'hover-actions' 
                 : ''
             }`}>
               <Button
