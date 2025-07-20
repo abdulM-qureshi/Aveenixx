@@ -271,6 +271,99 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Register community rewards routes
   app.use('/api/rewards', rewardsRoutes);
 
+  // Unified Import System Routes
+  const { unifiedImportService } = await import('./services/unifiedImportService');
+
+  // Get unified categories with stats
+  app.get('/api/unified/categories', async (req, res) => {
+    try {
+      const categories = await unifiedImportService.getUnifiedCategoriesWithStats();
+      res.json(categories);
+    } catch (error) {
+      console.error('Error fetching unified categories:', error);
+      res.status(500).json({ error: 'Failed to fetch categories' });
+    }
+  });
+
+  // Search unified products across platforms
+  app.get('/api/unified/products/search', async (req, res) => {
+    try {
+      const { q, category, platforms, limit = 20, offset = 0 } = req.query;
+      const platformArray = typeof platforms === 'string' ? platforms.split(',') : [];
+      
+      const products = await unifiedImportService.searchUnifiedProducts(
+        q as string,
+        category as string,
+        platformArray,
+        Number(limit),
+        Number(offset)
+      );
+      
+      res.json(products);
+    } catch (error) {
+      console.error('Error searching unified products:', error);
+      res.status(500).json({ error: 'Failed to search products' });
+    }
+  });
+
+  // Start WooCommerce import session
+  app.post('/api/unified/import/start', async (req, res) => {
+    try {
+      const importConfig = req.body;
+      const sessionId = await unifiedImportService.startImportSession(importConfig);
+      res.json({ sessionId, status: 'started' });
+    } catch (error) {
+      console.error('Error starting import session:', error);
+      res.status(500).json({ error: 'Failed to start import session' });
+    }
+  });
+
+  // Process single WooCommerce product (for webhook integration)
+  app.post('/api/unified/import/product', async (req, res) => {
+    try {
+      const { wooProduct, config, sessionId } = req.body;
+      const result = await unifiedImportService.processWooCommerceProduct(
+        wooProduct,
+        config,
+        sessionId
+      );
+      
+      if (result) {
+        res.json({ success: true, product: result });
+      } else {
+        res.status(400).json({ success: false, error: 'Product processing failed' });
+      }
+    } catch (error) {
+      console.error('Error processing WooCommerce product:', error);
+      res.status(500).json({ error: 'Failed to process product' });
+    }
+  });
+
+  // Complete import session
+  app.post('/api/unified/import/complete/:sessionId', async (req, res) => {
+    try {
+      const { sessionId } = req.params;
+      const { stats } = req.body;
+      await unifiedImportService.completeImportSession(Number(sessionId), stats);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error completing import session:', error);
+      res.status(500).json({ error: 'Failed to complete import session' });
+    }
+  });
+
+  // Seed unified categories (for development)
+  app.post('/api/unified/seed-categories', async (req, res) => {
+    try {
+      const { seedUnifiedCategories } = await import('./seedUnifiedCategories');
+      await seedUnifiedCategories();
+      res.json({ success: true, message: 'Unified categories seeded successfully' });
+    } catch (error) {
+      console.error('Error seeding unified categories:', error);
+      res.status(500).json({ error: 'Failed to seed categories' });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;

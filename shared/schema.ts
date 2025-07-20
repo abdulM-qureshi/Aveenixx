@@ -7,6 +7,8 @@ export const userRoleEnum = pgEnum("user_role", ["customer", "admin", "manager",
 export const orderStatusEnum = pgEnum("order_status", ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"]);
 export const paymentStatusEnum = pgEnum("payment_status", ["pending", "paid", "failed", "refunded"]);
 export const vendorStatusEnum = pgEnum("vendor_status", ["pending", "approved", "rejected", "suspended"]);
+export const sourcePlatformEnum = pgEnum("source_platform", ["aveenix", "amazon", "aliexpress", "walmart", "woocommerce"]);
+export const productTypeEnum = pgEnum("product_type", ["native", "affiliate", "dropship", "multivendor"]);
 
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
@@ -45,18 +47,67 @@ export const products = pgTable("products", {
   isBestseller: boolean("is_bestseller").default(false),
   isOnSale: boolean("is_on_sale").default(false),
   discountPercentage: integer("discount_percentage").default(0),
-});
+  
+  // Unified Import System Fields
+  sourcePlatform: sourcePlatformEnum("source_platform").default("aveenix"),
+  productType: productTypeEnum("product_type").default("native"),
+  externalId: text("external_id"), // Original product ID from source platform
+  affiliateUrl: text("affiliate_url"), // Direct link to external platform
+  categoryMapping: jsonb("category_mapping").$type<string[]>(), // Array of unified categories
+  platformSpecificData: jsonb("platform_specific_data").$type<Record<string, any>>(), // Store platform-specific fields
+  
+  // Inventory & Sync Management
+  stockQuantity: integer("stock_quantity").default(0),
+  isInStock: boolean("is_in_stock").default(true),
+  lastSyncedAt: timestamp("last_synced_at"),
+  syncStatus: text("sync_status").default("active"), // 'active', 'paused', 'error'
+  
+  // Multi-currency support
+  originalCurrency: text("original_currency").default("USD"),
+  exchangeRate: decimal("exchange_rate", { precision: 10, scale: 6 }).default("1.0"),
+  
+  // Vendor/Creator fields
+  vendorId: integer("vendor_id"), // For multivendor products
+  creatorId: integer("creator_id"), // For creator-made products
+  commissionRate: decimal("commission_rate", { precision: 5, scale: 2 }).default("0"), // For affiliate products
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  // Indexes for performance
+  sourcePlatformIdx: index("products_source_platform_idx").on(table.sourcePlatform),
+  productTypeIdx: index("products_product_type_idx").on(table.productType),
+  categoryIdx: index("products_category_idx").on(table.category),
+  externalIdIdx: index("products_external_id_idx").on(table.externalId),
+  vendorIdIdx: index("products_vendor_id_idx").on(table.vendorId),
+}));
 
 export const categories = pgTable("categories", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
+  slug: text("slug").notNull().unique(), // URL-friendly category identifier
   icon: text("icon").notNull(),
   isHot: boolean("is_hot").default(false),
   parentId: integer("parent_id"),
   sortOrder: integer("sort_order").default(0),
   isActive: boolean("is_active").default(true),
+  
+  // Unified category system fields
+  productCount: integer("product_count").default(0), // Auto-calculated
+  platformMapping: jsonb("platform_mapping").$type<Record<string, string[]>>(), // Maps to external platform categories
+  isAutoCreated: boolean("is_auto_created").default(false), // Created during import
+  
+  // SEO and display
+  description: text("description"),
+  metaTitle: text("meta_title"),
+  metaDescription: text("meta_description"),
+  
   createdAt: timestamp("created_at").defaultNow(),
-});
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  slugIdx: index("categories_slug_idx").on(table.slug),
+  parentIdIdx: index("categories_parent_id_idx").on(table.parentId),
+}));
 
 export const addresses = pgTable("addresses", {
   id: serial("id").primaryKey(),
@@ -178,6 +229,49 @@ export const vendors = pgTable("vendors", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Unified Import System Tables
+export const importSessions = pgTable("import_sessions", {
+  id: serial("id").primaryKey(),
+  sourcePlatform: sourcePlatformEnum("source_platform").notNull(),
+  status: text("status").notNull().default("pending"), // 'pending', 'running', 'completed', 'failed'
+  totalProducts: integer("total_products").default(0),
+  processedProducts: integer("processed_products").default(0),
+  successfulImports: integer("successful_imports").default(0),
+  failedImports: integer("failed_imports").default(0),
+  errorLog: jsonb("error_log").$type<Record<string, any>[]>(),
+  importConfig: jsonb("import_config").$type<Record<string, any>>(),
+  startedAt: timestamp("started_at").defaultNow(),
+  completedAt: timestamp("completed_at"),
+  createdBy: integer("created_by"), // User who initiated the import
+});
+
+export const platformSyncLogs = pgTable("platform_sync_logs", {
+  id: serial("id").primaryKey(),
+  productId: text("product_id").notNull(),
+  sourcePlatform: sourcePlatformEnum("source_platform").notNull(),
+  syncType: text("sync_type").notNull(), // 'price', 'stock', 'metadata', 'full'
+  oldValue: jsonb("old_value").$type<Record<string, any>>(),
+  newValue: jsonb("new_value").$type<Record<string, any>>(),
+  status: text("status").notNull(), // 'success', 'failed', 'skipped'
+  errorMessage: text("error_message"),
+  syncedAt: timestamp("synced_at").defaultNow(),
+});
+
+export const categoryMappings = pgTable("category_mappings", {
+  id: serial("id").primaryKey(),
+  aveenixCategoryId: integer("aveenix_category_id").notNull(),
+  sourcePlatform: sourcePlatformEnum("source_platform").notNull(),
+  externalCategoryId: text("external_category_id").notNull(),
+  externalCategoryName: text("external_category_name").notNull(),
+  confidence: decimal("confidence", { precision: 3, scale: 2 }).default("1.0"), // Mapping confidence 0-1
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  platformCategoryIdx: index("category_mappings_platform_category_idx").on(table.sourcePlatform, table.externalCategoryId),
+  aveenixCategoryIdx: index("category_mappings_aveenix_category_idx").on(table.aveenixCategoryId),
+}));
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
@@ -237,6 +331,22 @@ export const insertVendorSchema = createInsertSchema(vendors).omit({
   updatedAt: true,
 });
 
+export const insertImportSessionSchema = createInsertSchema(importSessions).omit({
+  id: true,
+  startedAt: true,
+});
+
+export const insertPlatformSyncLogSchema = createInsertSchema(platformSyncLogs).omit({
+  id: true,
+  syncedAt: true,
+});
+
+export const insertCategoryMappingSchema = createInsertSchema(categoryMappings).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 // Type exports
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -260,6 +370,12 @@ export type PromoCode = typeof promoCodes.$inferSelect;
 export type InsertPromoCode = z.infer<typeof insertPromoCodeSchema>;
 export type Vendor = typeof vendors.$inferSelect;
 export type InsertVendor = z.infer<typeof insertVendorSchema>;
+export type ImportSession = typeof importSessions.$inferSelect;
+export type InsertImportSession = z.infer<typeof insertImportSessionSchema>;
+export type PlatformSyncLog = typeof platformSyncLogs.$inferSelect;
+export type InsertPlatformSyncLog = z.infer<typeof insertPlatformSyncLogSchema>;
+export type CategoryMapping = typeof categoryMappings.$inferSelect;
+export type InsertCategoryMapping = z.infer<typeof insertCategoryMappingSchema>;
 
 // Extended types for API responses
 export type OrderWithItems = Order & {
@@ -272,7 +388,28 @@ export type OrderWithItems = Order & {
 export type ProductWithReviews = Product & {
   reviews: Review[];
   category: Category;
-  averageRating: number;
+};
+
+// Extended types for unified product system
+export type UnifiedProduct = Product & {
+  category: Category;
+  vendor?: Vendor;
+  platformData?: Record<string, any>;
+  isAffiliate: boolean;
+  isDropship: boolean;
+  isMultivendor: boolean;
+  isNative: boolean;
+};
+
+export type CategoryWithSubcategories = Category & {
+  subcategories: Category[];
+  productCount: number;
+  platformDistribution: Record<string, number>;
+};
+
+export type ImportSessionWithLogs = ImportSession & {
+  syncLogs: PlatformSyncLog[];
+  createdByUser?: Pick<User, 'id' | 'username' | 'email'>;
 };
 
 export type ReviewWithUser = Review & {

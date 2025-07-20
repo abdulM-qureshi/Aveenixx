@@ -1,0 +1,113 @@
+WooCommerce Product Import to Aveenix – Quick Setup Overview (for Replit)
+Flow Overview:
+
+Import Trigger:
+
+You run an import script or use a plugin (e.g. AutoDS, WP All Import) in your WooCommerce backend.
+
+This fetches product data (title, description, price, images, stock, category, etc.).
+
+Connector/API Bridge:
+
+A custom Node.js service (hosted in Replit) polls or receives webhook calls from WooCommerce when new products are added.
+
+Alternatively, you schedule daily sync using the WooCommerce REST API:
+GET /wp-json/wc/v3/products?status=publish.
+
+Data Transformation:
+
+Incoming product data is mapped to Aveenix’s schema.
+
+Category slugs, variant options, prices, stock info, and platform tag (e.g., 'WooCommerce') are included.
+
+Database Insert:
+
+Products are stored in the Drizzle + PostgreSQL database with metadata:
+
+source_platform: 'WooCommerce'
+
+is_affiliate: true
+
+external_link: 'https://woocommerce-store.com/product/...'
+
+Frontend Reflection:
+
+New products appear in the vendor dashboard and storefront UI.
+
+Clicking "Buy" on affiliate products redirects to external checkout.
+
+✅ Additional Infrastructure Questions Answered:
+5. Database & Performance
+Product Volume:
+
+✅ Yes — Implement pagination, indexing (btree or GIN for search fields), and lazy loading in grid views.
+
+Use Drizzle + PostgreSQL LIMIT/OFFSET or cursor-based pagination.
+
+Real-time Sync:
+
+Best practice: Use webhooks to sync high-priority changes instantly (e.g., price/stock).
+
+Use daily batch jobs (cron) for large imports to avoid API throttling.
+
+6. Category Mapping Complexity
+Multi-Category Products:
+
+✅ Yes — allow products to be tagged in multiple categories.
+
+e.g., "categories": ["Electronics", "Gaming"].
+
+Dynamic Categories:
+
+✅ Yes — implement auto-category creation on import:
+
+If "Smart Home" isn’t found in the DB, create it as a subcategory of "Home".
+
+Allow admin override for cleanup or reassignment.
+
+7. User Experience Flow
+Login Requirement:
+
+✅ Recommended: Show products and prices without login.
+
+Trigger login only when user adds to cart or checks out.
+
+Platform Transparency:
+
+Two options:
+
+✅ Seamless look: No platform badge, just unified UI.
+
+🔍 Transparent affiliate flow: Show subtle badges like “From Amazon” or use tooltip overlays.
+
+8. Business Logic Priority
+Inventory Sync:
+
+Affiliate products: Only show stock if API allows (e.g., AutoDS, Amazon).
+
+✅ If real-time stock not supported, use "In Stock" / "Out of Stock" fallback.
+
+Price Updates:
+
+Sync prices daily or every few hours via background jobs.
+
+Add “Last synced: X time ago” in backend for vendor/admin review.
+
+9. Search & Filtering Infrastructure
+Search Scope:
+
+✅ Default: Global search across all platforms.
+
+Add optional platform filter chips: "Amazon", "WooCommerce", "AliExpress", etc.
+
+Advanced Filters:
+
+✅ Yes — build global filters:
+
+Price Range
+
+Star Ratings (if reviews imported)
+
+Shipping Option: "Ships locally", "Ships from overseas"
+
+Use Drizzle queries with WHERE clauses and JSONB filters if needed.

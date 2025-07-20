@@ -24,6 +24,7 @@ import CategoriesPage from "@/pages/CategoriesPage";
 import CategoryPage from "@/pages/CategoryPage";
 import ShopPage from "@/pages/ShopPage";
 import CategoriesAll from "@/pages/CategoriesAll";
+import CategoryNavigation from "@/pages/CategoryNavigation";
 
 // Platform Pages
 import EnterpriseDashboard from "@/pages/EnterpriseDashboard";
@@ -108,6 +109,7 @@ function Router() {
       <Route path="/thank-you" component={ThankYouPage} />
       <Route path="/search" component={SearchPage} />
       <Route path="/categories/all" component={CategoriesAll} />
+      <Route path="/categories/navigation" component={CategoryNavigation} />
       <Route path="/categories/:category" component={CategoriesPage} />
       <Route path="/category/:category" component={CategoryPage} />
       <Route path="/shop" component={ShopPage} />
