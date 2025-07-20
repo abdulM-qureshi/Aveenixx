@@ -992,28 +992,29 @@ export default function CategoriesPage() {
               On Sale
             </Button>
             
-            {/* Star Rating Visual Selector */}
-            <div className="flex items-center gap-1 bg-white dark:bg-gray-800 border rounded-md px-2 py-1">
-              <span className="text-xs text-gray-500 mr-1">Rating:</span>
-              {[0, 1, 2, 3, 4, 5].map(rating => (
-                <button
+            {/* Star Rating Filter */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm text-gray-600 dark:text-gray-400">Rating:</span>
+              <Button
+                variant={ratingFilter === 0 ? "default" : "outline"}
+                size="sm"
+                onClick={() => setRatingFilter(0)}
+                className="px-3"
+              >
+                All
+              </Button>
+              {[1, 2, 3, 4, 5].map(rating => (
+                <Button
                   key={rating}
+                  variant={ratingFilter === rating ? "default" : "outline"}
+                  size="sm"
                   onClick={() => setRatingFilter(rating)}
-                  className={`p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
-                    ratingFilter === rating ? 'bg-gray-100 dark:bg-gray-700' : ''
-                  }`}
-                  title={rating === 0 ? 'Any Rating' : `${rating}+ Stars`}
+                  className="px-2 flex items-center gap-1"
+                  title={`${rating}+ Stars`}
                 >
-                  {rating === 0 ? (
-                    <span className="text-xs font-medium text-gray-600 dark:text-gray-400">All</span>
-                  ) : (
-                    <div className="flex items-center">
-                      <Star className={`h-3 w-3 ${ratingFilter === rating ? 'fill-current' : ''}`} 
-                            style={{ color: ratingFilter === rating ? 'var(--primary-color)' : undefined }} />
-                      <span className="text-xs ml-0.5">{rating}</span>
-                    </div>
-                  )}
-                </button>
+                  <Star className={`h-3 w-3 ${ratingFilter === rating ? 'fill-current' : ''}`} />
+                  <span>{rating}+</span>
+                </Button>
               ))}
             </div>
           </div>
