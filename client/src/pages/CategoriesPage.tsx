@@ -765,11 +765,7 @@ function CategoriesPage() {
       <Card className="group hover:shadow-lg transition-all duration-300 relative bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
         <CardContent className="p-2">
           {/* Enhanced Image Section */}
-          <div 
-            className="relative mb-2"
-            onMouseEnter={() => setShowImageHover(true)}
-            onMouseLeave={() => setShowImageHover(false)}
-          >
+          <div className="relative mb-2">
             <img
               src={product.images?.[currentImageIndex] || product.image}
               alt={product.name}
@@ -778,8 +774,12 @@ function CategoriesPage() {
             />
             
             {/* Image Navigation Dots */}
-            {product.images && product.images.length > 1 && showImageHover && (
-              <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1">
+            {product.images && product.images.length > 1 && (
+              <div 
+                className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                onMouseEnter={() => setShowImageHover(true)}
+                onMouseLeave={() => setShowImageHover(false)}
+              >
                 {product.images.map((_: any, index: number) => (
                   <button
                     key={index}
