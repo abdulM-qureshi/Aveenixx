@@ -58,11 +58,6 @@ export default function SubNavbar({ showProductCategories = true, customContent 
           <Gift className="w-4 h-4 mr-1.5" /> 
           <span className="text-sm">Gifts</span>
         </a>
-        <div className="ml-auto">
-          <a href="/categories" className="bg-white bg-opacity-20 hover:bg-opacity-30 text-black font-medium px-3 py-1.5 rounded-full text-sm transition-all duration-300 whitespace-nowrap">
-            View All
-          </a>
-        </div>
           </>
         )}
       </div>
