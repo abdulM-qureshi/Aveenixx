@@ -1288,66 +1288,9 @@ function CategoriesPage() {
 
           {/* Right Content - Products */}
           <div className="flex-1">
-            {/* Search and Controls */}
-            <div className="mb-6 space-y-4">
+            {/* Controls */}
+            <div className="mb-6">
               <div className="flex items-center gap-4 flex-wrap">
-                {/* Enhanced Search Bar */}
-                <div className="relative flex-1 min-w-64">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    ref={searchInputRef}
-                    type="text"
-                    placeholder="Search products, brands, or categories..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 pr-20"
-                  />
-                  
-                  {/* Voice Search */}
-                  {voiceSupported && (
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="absolute right-12 top-1/2 transform -translate-y-1/2 p-1"
-                      onClick={startVoiceSearch}
-                      disabled={isListening}
-                    >
-                      {isListening ? (
-                        <Volume2 className="h-4 w-4 text-red-500" />
-                      ) : (
-                        <Mic className="h-4 w-4" />
-                      )}
-                    </Button>
-                  )}
-                  
-                  {/* Visual Search */}
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    className="absolute right-2 top-1/2 transform -translate-y-1/2 p-1"
-                    onClick={() => {/* Visual search functionality */}}
-                  >
-                    <Camera className="h-4 w-4" />
-                  </Button>
-                  
-                  {/* Search Suggestions */}
-                  {showSuggestions && searchSuggestions.length > 0 && (
-                    <div className="absolute top-full left-0 right-0 bg-white dark:bg-gray-800 border rounded-lg shadow-lg z-10 mt-1">
-                      {searchSuggestions.map((suggestion, index) => (
-                        <div
-                          key={index}
-                          className="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer text-sm"
-                          onClick={() => {
-                            setSearchTerm(suggestion);
-                            setShowSuggestions(false);
-                          }}
-                        >
-                          {suggestion}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
                 
                 {/* Enhanced Sort Options */}
                 <select
