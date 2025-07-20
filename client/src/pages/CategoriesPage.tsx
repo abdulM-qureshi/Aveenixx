@@ -45,7 +45,8 @@ import {
   Award,
   Target,
   Volume2,
-  VolumeX
+  VolumeX,
+  Layers
 } from 'lucide-react';
 
 // Simple category data for shopping
@@ -643,9 +644,16 @@ function CategoriesPage() {
 
   const CategoryTree = () => (
     <div className="space-y-1">
-      <div className="p-3 border-b">
-        <h3 className="font-semibold text-lg">All Categories</h3>
-        <p className="text-sm text-muted-foreground">Browse our product categories</p>
+      <div className="p-4 border-b bg-gradient-to-r from-primary/5 to-primary/10 rounded-t-lg">
+        <div className="flex items-center gap-3">
+          <div className="p-2 bg-primary/10 rounded-lg">
+            <Layers className="h-5 w-5 text-primary" />
+          </div>
+          <div>
+            <h3 className="font-semibold text-lg text-primary">All Categories</h3>
+            <p className="text-sm text-muted-foreground">Browse our product categories</p>
+          </div>
+        </div>
       </div>
       
       {categories.map(category => (
