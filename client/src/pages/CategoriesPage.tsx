@@ -500,11 +500,11 @@ export default function CategoriesPage() {
         )}
         
         {/* Product Image */}
-        <div className="relative overflow-hidden">
+        <div className="relative overflow-hidden p-3">
           <img 
             src={product.images?.[0] || product.image} 
             alt={product.name} 
-            className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" 
+            className="w-full h-42 object-cover rounded-lg border-2 border-gray-200 dark:border-gray-600 group-hover:scale-105 transition-transform duration-500" 
           />
           
           {/* Action Icons - Hidden by default, show on hover */}
