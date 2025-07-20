@@ -108,6 +108,7 @@ function Router() {
       <Route path="/order/confirmation/:orderId" component={OrderConfirmationPage} />
       <Route path="/thank-you" component={ThankYouPage} />
       <Route path="/search" component={SearchPage} />
+      <Route path="/categories" component={CategoryNavigation} />
       <Route path="/categories/all" component={CategoriesAll} />
       <Route path="/categories/navigation" component={CategoryNavigation} />
       <Route path="/categories/:category" component={CategoriesPage} />
