@@ -876,10 +876,10 @@ function CategoriesPage() {
             </div>
             
             {/* Actions */}
-            <div className="flex justify-end pt-1">
-              <Button size="sm" className="h-8 text-xs px-2">
+            <div className="pt-2">
+              <Button size="sm" className="w-full h-8 text-xs" style={{backgroundColor: 'var(--primary-color)', color: 'white'}}>
                 <ShoppingCart className="h-3 w-3 mr-1" />
-                Add
+                Add to Cart
               </Button>
             </div>
           </div>
