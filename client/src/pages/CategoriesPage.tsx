@@ -846,6 +846,61 @@ export default function CategoriesPage() {
   return (
     <MainEcommerceLayout>
       <div className="max-w-[1500px] mx-auto p-4">
+        {/* Simple Breadcrumb Navigation - Above Everything */}
+        <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 px-4 py-3 rounded-lg mb-6">
+          <Home 
+            className="h-4 w-4 cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors" 
+            onClick={() => {
+              selectCategory('all');
+              setSelectedSubcategory(null);
+            }}
+          />
+          <span 
+            className="cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
+            onClick={() => {
+              selectCategory('all');
+              setSelectedSubcategory(null);
+            }}
+          >
+            Home
+          </span>
+          
+          <ChevronRight className="h-4 w-4" />
+          <span 
+            className="cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
+            onClick={() => {
+              selectCategory('all');
+              setSelectedSubcategory(null);
+            }}
+          >
+            Shop
+          </span>
+          
+          {selectedCategory !== 'all' && (
+            <>
+              <ChevronRight className="h-4 w-4" />
+              <span 
+                className={`cursor-pointer transition-colors ${!selectedSubcategory ? 'text-gray-900 dark:text-white font-medium' : 'hover:text-gray-800 dark:hover:text-gray-200'}`}
+                onClick={() => setSelectedSubcategory(null)}
+              >
+                {categories.find(cat => cat.id === selectedCategory)?.name}
+              </span>
+            </>
+          )}
+          
+          {selectedSubcategory && (
+            <>
+              <ChevronRight className="h-4 w-4" />
+              <span className="text-gray-900 dark:text-white font-medium">
+                {categories
+                  .find(cat => cat.id === selectedCategory)
+                  ?.subcategories.find(sub => sub.id === selectedSubcategory)?.name
+                }
+              </span>
+            </>
+          )}
+        </div>
+        
         <div className="grid lg:grid-cols-[300px_1fr] gap-6">
           {/* Left Sidebar */}
           <div className="space-y-4">
@@ -862,60 +917,6 @@ export default function CategoriesPage() {
           
           {/* Right Content Area */}
           <div className="space-y-4">
-            {/* Simple Breadcrumb Navigation */}
-            <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 px-4 py-3 rounded-lg">
-              <Home 
-                className="h-4 w-4 cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors" 
-                onClick={() => {
-                  selectCategory('all');
-                  setSelectedSubcategory(null);
-                }}
-              />
-              <span 
-                className="cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
-                onClick={() => {
-                  selectCategory('all');
-                  setSelectedSubcategory(null);
-                }}
-              >
-                Home
-              </span>
-              
-              <ChevronRight className="h-4 w-4" />
-              <span 
-                className="cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
-                onClick={() => {
-                  selectCategory('all');
-                  setSelectedSubcategory(null);
-                }}
-              >
-                Shop
-              </span>
-              
-              {selectedCategory !== 'all' && (
-                <>
-                  <ChevronRight className="h-4 w-4" />
-                  <span 
-                    className={`cursor-pointer transition-colors ${!selectedSubcategory ? 'text-gray-900 dark:text-white font-medium' : 'hover:text-gray-800 dark:hover:text-gray-200'}`}
-                    onClick={() => setSelectedSubcategory(null)}
-                  >
-                    {categories.find(cat => cat.id === selectedCategory)?.name}
-                  </span>
-                </>
-              )}
-              
-              {selectedSubcategory && (
-                <>
-                  <ChevronRight className="h-4 w-4" />
-                  <span className="text-gray-900 dark:text-white font-medium">
-                    {categories
-                      .find(cat => cat.id === selectedCategory)
-                      ?.subcategories.find(sub => sub.id === selectedSubcategory)?.name
-                    }
-                  </span>
-                </>
-              )}
-            </div>
 
             {/* Enhanced View and Sort Controls */}
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-4">
