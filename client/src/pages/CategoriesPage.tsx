@@ -508,50 +508,50 @@ export default function CategoriesPage() {
           />
           
           {/* Action Icons - Hidden by default, show on hover */}
-          <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-            <div className="flex flex-col gap-0.5">
+          <div className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+            <div className="flex flex-col gap-1">
               {/* Compare */}
               <button 
-                className="bg-white dark:bg-gray-800 p-1 rounded-full shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
                 title="Compare"
                 onClick={() => toggleCompare(product.id)}
               >
-                <Scale className={`w-3 h-3 ${compareProducts.includes(product.id) ? 'fill-current' : ''}`}
+                <Scale className={`w-4 h-4 ${compareProducts.includes(product.id) ? 'fill-current' : ''}`}
                        style={{color: compareProducts.includes(product.id) ? 'var(--primary-color)' : '#6b7280'}} />
               </button>
               
               {/* Favourite */}
               <button 
-                className="bg-white dark:bg-gray-800 p-1 rounded-full shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
                 title="Add to Favourites"
                 onClick={() => toggleWishlist(product.id)}
               >
-                <Heart className={`w-3 h-3 ${wishlistProducts.includes(product.id) ? 'fill-current' : ''}`}
+                <Heart className={`w-4 h-4 ${wishlistProducts.includes(product.id) ? 'fill-current' : ''}`}
                        style={{color: wishlistProducts.includes(product.id) ? 'var(--primary-color)' : '#6b7280'}} />
               </button>
               
               {/* Notification */}
               <button 
-                className="bg-white dark:bg-gray-800 p-1 rounded-full shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
                 title="Price Alert Notification"
               >
-                <Bell className="w-3 h-3" style={{color: '#6b7280'}} />
+                <Bell className="w-4 h-4" style={{color: '#6b7280'}} />
               </button>
               
               {/* Quick View */}
               <button 
-                className="bg-white dark:bg-gray-800 p-1 rounded-full shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
                 title="Quick View"
               >
-                <Eye className="w-3 h-3" style={{color: '#6b7280'}} />
+                <Eye className="w-4 h-4" style={{color: '#6b7280'}} />
               </button>
               
               {/* Wishlist */}
               <button 
-                className="bg-white dark:bg-gray-800 p-1 rounded-full shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
                 title="Add to Wishlist"
               >
-                <Star className="w-3 h-3" style={{color: '#6b7280'}} />
+                <Star className="w-4 h-4" style={{color: '#6b7280'}} />
               </button>
             </div>
           </div>
