@@ -36,6 +36,7 @@ export default function CategoriesPage() {
   const [compareProducts, setCompareProducts] = useState<string[]>([]);
   const [notificationProducts, setNotificationProducts] = useState<string[]>([]);
   const [actualWishlistProducts, setActualWishlistProducts] = useState<string[]>([]);
+  const [quickViewClicked, setQuickViewClicked] = useState<string | null>(null);
 
   // Mock categories data
   const categories = [
@@ -568,10 +569,13 @@ export default function CategoriesPage() {
                 title="Quick View"
                 onClick={() => {
                   console.log('Quick view for:', product.name);
+                  setQuickViewClicked(product.id);
+                  setTimeout(() => setQuickViewClicked(null), 1000); // Reset after 1 second
                   alert(`🔍 Quick View: ${product.name}\n💰 Price: $${product.price.toFixed(2)}${product.originalPrice ? ` (was $${product.originalPrice.toFixed(2)})` : ''}\n⭐ Rating: ${product.rating}/5 (${product.reviewCount} reviews)\n📦 In Stock: ${product.inStock ? 'Yes' : 'No'}\n🏷️ Brand: ${product.brand}`);
                 }}
               >
-                <Eye className="w-4 h-4" style={{color: '#6b7280'}} />
+                <Eye className="w-4 h-4" 
+                     style={{color: quickViewClicked === product.id ? 'var(--primary-color)' : '#6b7280'}} />
               </button>
               
               {/* Wishlist */}
