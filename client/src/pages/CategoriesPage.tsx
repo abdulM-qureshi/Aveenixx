@@ -992,23 +992,30 @@ export default function CategoriesPage() {
               On Sale
             </Button>
             
-            {/* Star Rating Dropdown */}
-            <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
-              <SelectTrigger className="w-32">
-                <div className="flex items-center gap-1">
-                  <Star className="h-3 w-3" />
-                  <SelectValue placeholder="Any Rating" />
-                </div>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="0">Any Rating</SelectItem>
-                <SelectItem value="1">1+ Stars</SelectItem>
-                <SelectItem value="2">2+ Stars</SelectItem>
-                <SelectItem value="3">3+ Stars</SelectItem>
-                <SelectItem value="4">4+ Stars</SelectItem>
-                <SelectItem value="5">5 Stars</SelectItem>
-              </SelectContent>
-            </Select>
+            {/* Star Rating Visual Selector */}
+            <div className="flex items-center gap-1 bg-white dark:bg-gray-800 border rounded-md px-2 py-1">
+              <span className="text-xs text-gray-500 mr-1">Rating:</span>
+              {[0, 1, 2, 3, 4, 5].map(rating => (
+                <button
+                  key={rating}
+                  onClick={() => setRatingFilter(rating)}
+                  className={`p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
+                    ratingFilter === rating ? 'bg-gray-100 dark:bg-gray-700' : ''
+                  }`}
+                  title={rating === 0 ? 'Any Rating' : `${rating}+ Stars`}
+                >
+                  {rating === 0 ? (
+                    <span className="text-xs font-medium text-gray-600 dark:text-gray-400">All</span>
+                  ) : (
+                    <div className="flex items-center">
+                      <Star className={`h-3 w-3 ${ratingFilter === rating ? 'fill-current' : ''}`} 
+                            style={{ color: ratingFilter === rating ? 'var(--primary-color)' : undefined }} />
+                      <span className="text-xs ml-0.5">{rating}</span>
+                    </div>
+                  )}
+                </button>
+              ))}
+            </div>
           </div>
         
           {showAdvancedFilters && (
