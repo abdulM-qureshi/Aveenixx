@@ -506,29 +506,32 @@ export default function CategoriesPage() {
       );
     };
 
-    // Daily Deals card structure applied to ALL products
+    // Enhanced card structure with consistent heights and improved hover effects
     return (
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-1">
-        {/* Discount Badge - top left */}
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-2xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-2 hover:scale-105 flex flex-col h-full">
+        {/* Discount Badge - perfectly positioned */}
         {discountPercentage > 0 && (
-          <div className="absolute top-3 left-3 z-10">
-            <span className="bg-red-500 text-white text-sm font-bold px-2 py-1 rounded">
+          <div className="absolute top-4 left-4 z-20">
+            <span className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg">
               -{discountPercentage}%
             </span>
           </div>
         )}
         
         {/* Product Image */}
-        <div className="relative overflow-hidden p-3">
-          <img 
-            src={product.images?.[0] || product.image} 
-            alt={product.name} 
-            className="w-full h-42 object-cover rounded-lg border-2 border-gray-200 dark:border-gray-600 group-hover:scale-105 transition-transform duration-500" 
-          />
+        <div className="relative overflow-hidden p-3 flex-shrink-0">
+          <div className="relative overflow-hidden rounded-lg">
+            <img 
+              src={product.images?.[0] || product.image} 
+              alt={product.name} 
+              className="w-full h-48 object-cover border-2 border-gray-200 dark:border-gray-600 group-hover:scale-110 transition-transform duration-500" 
+            />
+          </div>
           
-          {/* Action Icons - Hidden by default, show on hover */}
-          <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-            <div className="flex flex-col gap-1">
+          {/* Action Icons Container with Background */}
+          <div className="absolute top-5 right-5 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10">
+            <div className="bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-xl p-1 shadow-lg border border-gray-200 dark:border-gray-700">
+              <div className="flex flex-col gap-1">
               {/* Compare */}
               <button 
                 className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
@@ -594,14 +597,15 @@ export default function CategoriesPage() {
                 <Star className={`w-4 h-4 ${actualWishlistProducts.includes(product.id) ? 'fill-current' : ''}`}
                        style={{color: actualWishlistProducts.includes(product.id) ? 'var(--primary-color)' : '#6b7280'}} />
               </button>
+              </div>
             </div>
           </div>
         </div>
         
         {/* Product Details */}
-        <div className="p-3">
-          {/* Product Name */}
-          <h3 className="font-semibold text-sm mb-1.5 text-gray-900 dark:text-white line-clamp-2">
+        <div className="p-3 flex flex-col flex-grow">
+          {/* Product Name - Fixed Height */}
+          <h3 className="font-semibold text-sm mb-1.5 text-gray-900 dark:text-white line-clamp-2 min-h-[2.5rem] flex items-start">
             {product.name}
           </h3>
           
@@ -611,23 +615,23 @@ export default function CategoriesPage() {
             <span className="text-xs text-gray-500 ml-1">({product.reviewCount})</span>
           </div>
           
-          {/* Pricing */}
-          <div className="mb-2.5">
-            <div className="flex items-center space-x-2">
+          {/* Pricing - Consistent Alignment */}
+          <div className="mb-3 flex-grow flex items-end">
+            <div className="flex items-baseline space-x-2">
               <span className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>
                 ${product.price.toFixed(2)}
               </span>
               {product.originalPrice && product.originalPrice > product.price && (
-                <span className="text-xs text-gray-500 line-through">
+                <span className="text-sm text-gray-500 line-through">
                   ${product.originalPrice.toFixed(2)}
                 </span>
               )}
             </div>
           </div>
           
-          {/* Add to Cart Button */}
+          {/* Add to Cart Button - Uniform Size */}
           <button 
-            className="w-full py-1.5 rounded text-sm font-semibold transition-colors text-white hover-color-bg" 
+            className="w-full py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-white hover:brightness-110 active:scale-95 shadow-sm" 
             style={{ backgroundColor: 'var(--primary-color)' }}
             onClick={() => addToCart(product)}
           >
@@ -825,7 +829,7 @@ export default function CategoriesPage() {
             
             {/* Products Display */}
             <div className={viewMode === 'grid' ? 
-              "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4" :
+              "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6" :
               "space-y-4"
             }>
               {getCurrentPageProducts().map(product => (
