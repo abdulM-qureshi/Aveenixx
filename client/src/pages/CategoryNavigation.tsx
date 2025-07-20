@@ -173,10 +173,10 @@ export default function CategoryNavigation() {
             <button
               onClick={() => handleCategorySelect('all')}
               className={cn(
-                "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors",
+                "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors hover:bg-muted",
                 selectedCategory === 'all' 
                   ? "text-black font-medium" 
-                  : "text-foreground hover:bg-muted"
+                  : "text-foreground"
               )}
               style={{
                 backgroundColor: selectedCategory === 'all' ? 'var(--primary-color)' : 'transparent'
