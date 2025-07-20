@@ -480,12 +480,12 @@ export default function CategoriesPage() {
       <div className="p-4 border-b bg-gradient-to-r from-primary/5 to-primary/10 rounded-t-lg">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-primary/10 rounded-lg">
-              <Layers className="h-5 w-5 text-primary" />
+            <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--primary-color)' }}>
+              <Layers className="h-5 w-5 text-white" />
             </div>
             <div>
-              <h3 className="font-semibold text-lg text-primary">All Categories</h3>
-              <p className="text-sm text-muted-foreground">Browse our product categories</p>
+              <h3 className="font-semibold text-lg" style={{ color: 'var(--primary-color)' }}>All Categories</h3>
+              <p className="text-sm text-muted-foreground">Browse all products</p>
             </div>
           </div>
           <Button
