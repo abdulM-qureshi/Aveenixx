@@ -57,6 +57,10 @@ interface Product {
   videoUrl?: string;
   ar360Images?: string[];
   frequentlyBought?: Array<{id: string, name: string, price: number, image: string}>;
+  customerReviews?: Array<{name: string, rating: number, comment: string, date: string, verified: boolean, helpful: number}>;
+  qa?: Array<{question: string, answer: string, askedBy: string, answeredBy: string, questionDate: string, answerDate: string}>;
+  recentlyViewed?: Array<{id: string, name: string, price: number, image: string, rating: number}>;
+  bundleProducts?: Array<{name: string, price: number, image: string}>;
 }
 
 interface Review {
@@ -168,6 +172,24 @@ const mockProduct: Product = {
   frequentlyBought: [
     { id: "acc-1", name: "Carrying Case", price: 29.99, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop" },
     { id: "acc-2", name: "Audio Cable", price: 19.99, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" }
+  ],
+  customerReviews: [
+    { name: "Sarah M.", rating: 5, comment: "Outstanding quality and comfort. These headphones exceeded my expectations!", date: "Jan 15, 2024", verified: true, helpful: 23 },
+    { name: "Mike R.", rating: 4, comment: "Great for work calls. Clear audio quality and comfortable for long meetings.", date: "Jan 12, 2024", verified: true, helpful: 18 },
+    { name: "Lisa P.", rating: 5, comment: "Perfect sound quality and the battery lasts all day. Highly recommended!", date: "Jan 10, 2024", verified: true, helpful: 15 }
+  ],
+  qa: [
+    { question: "Are these compatible with iPhone 15?", answer: "Yes, these headphones are fully compatible with iPhone 15 and all Bluetooth-enabled devices.", askedBy: "Alex K.", answeredBy: "AudioTech Expert", questionDate: "Jan 10, 2024", answerDate: "Jan 10, 2024" },
+    { question: "How long does shipping take to New Zealand?", answer: "Standard shipping to New Zealand takes 2-3 business days, with free shipping on orders over $50.", askedBy: "Emma W.", answeredBy: "Customer Service", questionDate: "Jan 8, 2024", answerDate: "Jan 9, 2024" }
+  ],
+  recentlyViewed: [
+    { id: "2", name: "Wireless Earbuds Pro", price: 199.99, image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400&h=400&fit=crop", rating: 4.3 },
+    { id: "3", name: "Gaming Headset", price: 149.99, image: "https://images.unsplash.com/photo-1599669454699-248893623440?w=400&h=400&fit=crop", rating: 4.7 },
+    { id: "4", name: "Bluetooth Speaker", price: 79.99, image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=400&fit=crop", rating: 4.2 }
+  ],
+  bundleProducts: [
+    { name: "Carrying Case", price: 29.99, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop" },
+    { name: "Audio Cable", price: 19.99, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" }
   ]
 };
 
@@ -304,9 +326,11 @@ export default function ProductDetailPage() {
   const [recentPurchases, setRecentPurchases] = useState<Array<{name: string, time: string, location: string}>>([]);
   const [showRecentPurchase, setShowRecentPurchase] = useState(false);
   
-  // Mobile optimizations
+  // Mobile optimizations  
   const [showStickyCart, setShowStickyCart] = useState(false);
   const [showMobileGallery, setShowMobileGallery] = useState(false);
+  const [showReviewModal, setShowReviewModal] = useState(false);
+  const [showQAModal, setShowQAModal] = useState(false);
 
   useEffect(() => {
     // Simulate loading
@@ -499,12 +523,12 @@ export default function ProductDetailPage() {
           </div>
         </div>
 
-        <div className="max-w-[1500px] mx-auto px-4 py-8">
+        <div className="max-w-[1500px] mx-auto px-4 py-6">
           {/* Product Details Section */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
               {/* Product Images */}
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {/* Main Image */}
                 <div className="relative group">
                   <div className="aspect-square bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden border border-gray-100 dark:border-gray-600">
@@ -623,7 +647,7 @@ export default function ProductDetailPage() {
               </div>
 
               {/* Product Info */}
-              <div className="space-y-6">
+              <div className="space-y-5">
                 {/* Header */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
@@ -648,7 +672,7 @@ export default function ProductDetailPage() {
                     {mockProduct.name}
                   </h1>
                   
-                  <div className="flex items-center space-x-4 mb-4">
+                  <div className="flex items-center space-x-4 mb-3">
                     <div className="flex items-center space-x-1">
                       <div className="flex">
                         {[...Array(5)].map((_, i) => (
@@ -671,7 +695,7 @@ export default function ProductDetailPage() {
                 </div>
 
                 {/* Social Proof & Urgency Features */}
-                <div className="space-y-3 border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-800">
+                <div className="space-y-2 border border-gray-200 dark:border-gray-700 rounded-lg p-3 bg-gray-50 dark:bg-gray-800">
                   {/* Live Viewer Count */}
                   <div className="flex items-center space-x-2 text-sm">
                     <Eye className="w-4 h-4 text-blue-500" />
@@ -709,7 +733,7 @@ export default function ProductDetailPage() {
 
                 {/* Color Selection */}
                 {mockProduct.colors && mockProduct.colors.length > 0 && (
-                  <div className="space-y-3">
+                  <div className="space-y-2">
                     <div className="flex items-center space-x-2">
                       <Label className="text-sm font-medium">Color:</Label>
                       <span className="text-sm text-gray-600 dark:text-gray-400">{selectedColor}</span>
@@ -734,7 +758,7 @@ export default function ProductDetailPage() {
 
                 {/* Size Selection */}
                 {mockProduct.sizes && mockProduct.sizes.length > 0 && (
-                  <div className="space-y-3">
+                  <div className="space-y-2">
                     <Label className="text-sm font-medium">Size:</Label>
                     <div className="flex space-x-2">
                       {mockProduct.sizes.map((size) => (
@@ -780,7 +804,7 @@ export default function ProductDetailPage() {
 
                   {/* Bulk Pricing */}
                   {mockProduct.bulkPricing && quantity >= 2 && (
-                    <div className="space-y-2 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                    <div className="space-y-1 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
                       <div className="text-sm font-medium text-blue-800 dark:text-blue-200">
                         Bulk Pricing Available:
                       </div>
@@ -819,7 +843,7 @@ export default function ProductDetailPage() {
                 </div>
 
                 {/* Quantity Selector */}
-                <div className="space-y-4">
+                <div className="space-y-3">
                   <div className="flex items-center space-x-4">
                     <Label htmlFor="quantity" className="font-medium">
                       Quantity:
@@ -855,7 +879,7 @@ export default function ProductDetailPage() {
                 </div>
 
                 {/* Add to Cart */}
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <Button
                     className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-medium py-3"
                     onClick={handleAddToCart}
@@ -896,8 +920,8 @@ export default function ProductDetailPage() {
 
                 {/* Enhanced Shipping Information */}
                 {mockProduct.shippingInfo && (
-                  <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-4 border border-green-200 dark:border-green-800">
-                    <div className="flex items-center space-x-2 mb-2">
+                  <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-3 border border-green-200 dark:border-green-800">
+                    <div className="flex items-center space-x-2 mb-1">
                       <Truck className="w-5 h-5 text-green-600" />
                       <span className="font-semibold text-green-800 dark:text-green-200">
                         {mockProduct.shippingInfo.freeShipping ? 'Free Shipping' : `Shipping $${mockProduct.shippingInfo.cost}`}
@@ -911,7 +935,7 @@ export default function ProductDetailPage() {
                 )}
 
                 {/* Shipping Calculator */}
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <div className="flex items-center space-x-2">
                     <MapPin className="w-4 h-4 text-gray-500" />
                     <span className="text-sm font-medium">Check delivery to your area:</span>
@@ -935,13 +959,13 @@ export default function ProductDetailPage() {
 
                 {/* Trust Badges */}
                 {mockProduct.trustBadges && (
-                  <div className="grid grid-cols-2 gap-3 pt-4 border-t">
+                  <div className="grid grid-cols-2 gap-2 pt-3 border-t">
                     {mockProduct.trustBadges.map((badge, index) => (
                       <div key={index} className="flex items-center space-x-2">
-                        {badge.icon === 'shield' && <Shield className="w-4 h-4 text-green-500" />}
-                        {badge.icon === 'truck' && <Truck className="w-4 h-4 text-blue-500" />}
-                        {badge.icon === 'rotate-ccw' && <RotateCcw className="w-4 h-4 text-purple-500" />}
-                        {badge.icon === 'credit-card' && <CreditCard className="w-4 h-4 text-yellow-500" />}
+                        {badge.icon === 'shield' && <Shield className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
+                        {badge.icon === 'truck' && <Truck className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
+                        {badge.icon === 'rotate-ccw' && <RotateCcw className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
+                        {badge.icon === 'credit-card' && <CreditCard className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
                         <span className="text-sm text-gray-600 dark:text-gray-400">
                           {badge.name}
                         </span>
@@ -951,7 +975,7 @@ export default function ProductDetailPage() {
                 )}
 
                 {/* Share Product */}
-                <div className="flex items-center justify-between pt-4 border-t">
+                <div className="flex items-center justify-between pt-3 border-t">
                   <span className="text-sm font-medium">Share this product:</span>
                   <div className="flex space-x-2">
                     <Button
@@ -982,7 +1006,7 @@ export default function ProductDetailPage() {
           </div>
 
           {/* Product Details Tabs */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-8">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
             <Tabs value={activeTab} onValueChange={setActiveTab}>
               <TabsList className="grid grid-cols-4 w-full max-w-2xl">
                 <TabsTrigger value="description">Description</TabsTrigger>
@@ -991,28 +1015,28 @@ export default function ProductDetailPage() {
                 <TabsTrigger value="shipping">Shipping</TabsTrigger>
               </TabsList>
 
-              <TabsContent value="description" className="mt-8">
-                <div className="max-w-4xl space-y-6">
+              <TabsContent value="description" className="mt-6">
+                <div className="max-w-4xl space-y-5">
                   <div>
-                    <h3 className="text-xl font-semibold mb-4">Product Description</h3>
+                    <h3 className="text-xl font-semibold mb-3">Product Description</h3>
                     <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                       {mockProduct.description}
                     </p>
                   </div>
                   
                   <div>
-                    <h4 className="text-lg font-semibold mb-3">Key Features</h4>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <h4 className="text-lg font-semibold mb-2">Key Features</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                       {mockProduct.features.map((feature, index) => (
                         <div key={index} className="flex items-center space-x-2">
-                          <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
+                          <Check className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                           <span className="text-gray-600 dark:text-gray-400">{feature}</span>
                         </div>
                       ))}
                     </div>
                   </div>
                   
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
                     <div>
                       <h4 className="font-semibold mb-2">Dimensions</h4>
                       <p className="text-gray-600 dark:text-gray-400">{mockProduct.dimensions}</p>
@@ -1029,10 +1053,10 @@ export default function ProductDetailPage() {
                 </div>
               </TabsContent>
 
-              <TabsContent value="specifications" className="mt-8">
+              <TabsContent value="specifications" className="mt-6">
                 <div className="max-w-4xl">
-                  <h3 className="text-xl font-semibold mb-6">Technical Specifications</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <h3 className="text-xl font-semibold mb-4">Technical Specifications</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {Object.entries(mockProduct.specifications).map(([key, value]) => (
                       <div key={key} className="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-700">
                         <span className="font-medium text-gray-900 dark:text-white">{key}</span>
@@ -1043,9 +1067,9 @@ export default function ProductDetailPage() {
                 </div>
               </TabsContent>
 
-              <TabsContent value="reviews" className="mt-8">
+              <TabsContent value="reviews" className="mt-6">
                 <div className="max-w-4xl">
-                  <div className="flex justify-between items-center mb-6">
+                  <div className="flex justify-between items-center mb-4">
                     <h3 className="text-xl font-semibold">Customer Reviews</h3>
                     <Button
                       variant="outline"
@@ -1056,7 +1080,7 @@ export default function ProductDetailPage() {
                   </div>
 
                   {/* Rating Overview */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div className="text-center">
                       <div className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
                         {mockProduct.rating}
@@ -1078,9 +1102,9 @@ export default function ProductDetailPage() {
                       </p>
                     </div>
                     
-                    <div className="space-y-3">
+                    <div className="space-y-2">
                       {[5, 4, 3, 2, 1].map((rating) => (
-                        <div key={rating} className="flex items-center space-x-3">
+                        <div key={rating} className="flex items-center space-x-2">
                           <span className="text-sm font-medium w-8">{rating}★</span>
                           <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                             <div
@@ -1097,10 +1121,10 @@ export default function ProductDetailPage() {
                   </div>
 
                   {/* Individual Reviews */}
-                  <div className="space-y-6">
+                  <div className="space-y-4">
                     {mockProduct.customerReviews?.map((review, index) => (
-                      <div key={index} className="border-b border-gray-200 dark:border-gray-700 pb-6 last:border-b-0">
-                        <div className="flex justify-between items-start mb-3">
+                      <div key={index} className="border-b border-gray-200 dark:border-gray-700 pb-4 last:border-b-0">
+                        <div className="flex justify-between items-start mb-2">
                           <div className="flex items-center space-x-3">
                             <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
                               {review.name.charAt(0)}
@@ -1153,8 +1177,8 @@ export default function ProductDetailPage() {
                   </div>
 
                   {/* Q&A Section */}
-                  <div className="mt-12 pt-8 border-t">
-                    <div className="flex justify-between items-center mb-6">
+                  <div className="mt-8 pt-6 border-t">
+                    <div className="flex justify-between items-center mb-4">
                       <h4 className="text-lg font-semibold">Questions & Answers</h4>
                       <Button
                         variant="outline"
@@ -1164,10 +1188,10 @@ export default function ProductDetailPage() {
                       </Button>
                     </div>
                     
-                    <div className="space-y-6">
+                    <div className="space-y-4">
                       {mockProduct.qa?.map((qa, index) => (
-                        <div key={index} className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
-                          <div className="mb-3">
+                        <div key={index} className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
+                          <div className="mb-2">
                             <div className="flex items-start space-x-2">
                               <span className="font-semibold text-blue-600 dark:text-blue-400">Q:</span>
                               <p className="font-medium">{qa.question}</p>
@@ -1194,13 +1218,13 @@ export default function ProductDetailPage() {
                 </div>
               </TabsContent>
 
-              <TabsContent value="shipping" className="mt-8">
+              <TabsContent value="shipping" className="mt-6">
                 <div className="max-w-4xl">
-                  <h3 className="text-xl font-semibold mb-6">Shipping Information</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="space-y-4">
+                  <h3 className="text-xl font-semibold mb-4">Shipping Information</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-3">
                       <div className="flex items-center space-x-3">
-                        <Truck className="w-5 h-5 text-blue-500" />
+                        <Truck className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                         <div>
                           <h4 className="font-medium">Free Standard Shipping</h4>
                           <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -1209,7 +1233,7 @@ export default function ProductDetailPage() {
                         </div>
                       </div>
                       <div className="flex items-center space-x-3">
-                        <Truck className="w-5 h-5 text-green-500" />
+                        <Truck className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                         <div>
                           <h4 className="font-medium">Express Shipping - $9.99</h4>
                           <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -1218,7 +1242,7 @@ export default function ProductDetailPage() {
                         </div>
                       </div>
                       <div className="flex items-center space-x-3">
-                        <Truck className="w-5 h-5 text-purple-500" />
+                        <Truck className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                         <div>
                           <h4 className="font-medium">Overnight Shipping - $19.99</h4>
                           <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -1228,9 +1252,9 @@ export default function ProductDetailPage() {
                       </div>
                     </div>
                     
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                       <div className="flex items-center space-x-3">
-                        <RotateCcw className="w-5 h-5 text-purple-500" />
+                        <RotateCcw className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                         <div>
                           <h4 className="font-medium">30-Day Returns</h4>
                           <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -1239,7 +1263,7 @@ export default function ProductDetailPage() {
                         </div>
                       </div>
                       <div className="flex items-center space-x-3">
-                        <Shield className="w-5 h-5 text-green-500" />
+                        <Shield className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                         <div>
                           <h4 className="font-medium">Warranty Protection</h4>
                           <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -1255,18 +1279,18 @@ export default function ProductDetailPage() {
           </div>
 
           {/* Smart Recommendations */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Related Products */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-              <h3 className="text-xl font-semibold mb-6">Related Products</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
+              <h3 className="text-xl font-semibold mb-4">Related Products</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {relatedProducts.slice(0, 4).map((product) => (
                   <Link
                     key={product.id}
                     to={`/product/${product.id}`}
                     className="group"
                   >
-                    <div className="aspect-square bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-3">
+                    <div className="aspect-square bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-2">
                       <img
                         src={product.image}
                         alt={product.name}
@@ -1307,9 +1331,9 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Recently Viewed */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-              <h3 className="text-xl font-semibold mb-6">Recently Viewed</h3>
-              <div className="space-y-4">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
+              <h3 className="text-xl font-semibold mb-4">Recently Viewed</h3>
+              <div className="space-y-3">
                 {mockProduct.recentlyViewed?.map((product, index) => (
                   <Link
                     key={index}
@@ -1352,9 +1376,9 @@ export default function ProductDetailPage() {
           </div>
 
           {/* Frequently Bought Together */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-            <h3 className="text-xl font-semibold mb-6">Frequently Bought Together</h3>
-            <div className="flex items-center space-x-4 overflow-x-auto pb-4">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
+            <h3 className="text-xl font-semibold mb-4">Frequently Bought Together</h3>
+            <div className="flex items-center space-x-4 overflow-x-auto pb-3">
               {/* Current Product */}
               <div className="flex-shrink-0 text-center">
                 <div className="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-2">
@@ -1400,7 +1424,8 @@ export default function ProductDetailPage() {
                   ${(mockProduct.price + (mockProduct.bundleProducts?.reduce((sum, p) => sum + p.price, 0) || 0)).toFixed(2)}
                 </div>
                 <Button
-                  className="mt-2 bg-yellow-500 hover:bg-yellow-600 text-black text-xs px-3 py-1"
+                  className="mt-2 text-xs px-3 py-1"
+                  style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
                   onClick={() => {
                     // Add bundle to cart
                     console.log('Adding bundle to cart');
