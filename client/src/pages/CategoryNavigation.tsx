@@ -165,13 +165,34 @@ export default function CategoryNavigation() {
                 <Menu className="h-4 w-4" />
               </Button>
               {sidebarOpen && (
-                <h2 className="font-semibold" style={{ color: 'var(--primary-color)' }}>All Categories</h2>
+                <h2 className="font-semibold text-foreground">Categories</h2>
               )}
             </div>
           </div>
 
           <div className="h-[calc(100vh-120px)] overflow-y-auto">
             <div className="p-2">
+              {/* All Categories Button */}
+              <button
+                onClick={() => handleCategorySelect('all')}
+                className={cn(
+                  "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors mb-2",
+                  selectedCategory === 'all' 
+                    ? "text-black font-medium" 
+                    : "text-foreground hover:bg-muted"
+                )}
+                style={{
+                  backgroundColor: selectedCategory === 'all' ? 'var(--primary-color)' : 'transparent'
+                }}
+              >
+                <span className="text-lg">📂</span>
+                {sidebarOpen && (
+                  <span className="flex-1 text-sm font-medium">
+                    All Categories
+                  </span>
+                )}
+              </button>
+              
               {unifiedCategories.filter(category => category.slug !== 'all' && category.name !== 'All Categories').map((category) => (
                 <button
                   key={category.slug}
