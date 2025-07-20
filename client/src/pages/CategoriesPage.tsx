@@ -130,6 +130,32 @@ const categories = [
 // Enhanced product data with all features
 const products = [
   {
+    id: 'gaming-headset-pro-rgb',
+    name: 'Gaming Headset Pro RGB',
+    price: 149.99,
+    originalPrice: 199.99,
+    rating: 4.5,
+    reviews: 45,
+    reviewCount: 45,
+    brand: 'Gaming Pro',
+    image: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=300&h=300&fit=crop&crop=center',
+    images: ['https://images.unsplash.com/photo-1484704849700-f032a568e944?w=300&h=300&fit=crop&crop=center'],
+    categoryId: 'electronics',
+    trending: true,
+    inStock: true,
+    stockLevel: 25,
+    colors: ['RGB', 'Black'],
+    sizes: [],
+    description: 'Premium gaming headset with RGB lighting and superior sound quality',
+    features: ['RGB Lighting', 'Noise Cancellation', '7.1 Surround Sound', 'Comfortable Padding'],
+    saleEndTime: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000),
+    isOnSale: true,
+    viewCount: 8540,
+    isPopularInArea: true,
+    priceHistory: [199.99, 179.99, 149.99],
+    tags: ['gaming', 'headset', 'rgb', 'audio']
+  },
+  {
     id: 'prod-1',
     name: 'iPhone 15 Pro Max',
     price: 1199,
