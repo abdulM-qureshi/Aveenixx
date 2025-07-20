@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { 
   Layers, ChevronRight, ChevronDown, Filter, 
   Grid3x3, List, Star, Heart, Eye, Scale,
-  ShoppingCart, ChevronUp
+  ShoppingCart, ChevronUp, Bell
 } from 'lucide-react';
 
 export default function CategoriesPage() {
@@ -528,6 +528,14 @@ export default function CategoriesPage() {
               >
                 <Heart className={`w-3.5 h-3.5 ${wishlistProducts.includes(product.id) ? 'fill-current' : ''}`}
                        style={{color: wishlistProducts.includes(product.id) ? 'var(--primary-color)' : '#6b7280'}} />
+              </button>
+              
+              {/* Notification */}
+              <button 
+                className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
+                title="Price Alert Notification"
+              >
+                <Bell className="w-3.5 h-3.5" style={{color: '#6b7280'}} />
               </button>
               
               {/* Quick View */}
