@@ -72,6 +72,17 @@ interface Category {
     aliexpress?: string[];
     walmart?: string[];
   };
+  topProducts?: Product[];
+}
+
+interface Product {
+  id: string;
+  name: string;
+  price: number;
+  originalPrice?: number;
+  image: string;
+  rating: number;
+  reviewCount: number;
 }
 
 interface CategoriesEnterpriseProps {
@@ -95,6 +106,12 @@ const mockCategories: Category[] = [
       aliexpress: ['Consumer Electronics', 'Phone & Telecommunications'],
       walmart: ['Electronics']
     },
+    topProducts: [
+      { id: '1', name: 'iPhone 15 Pro Max', price: 1299, originalPrice: 1399, image: '/api/placeholder/150/150', rating: 4.8, reviewCount: 2547 },
+      { id: '2', name: 'Samsung Galaxy S24 Ultra', price: 1199, image: '/api/placeholder/150/150', rating: 4.7, reviewCount: 1832 },
+      { id: '3', name: 'MacBook Air M3', price: 1099, originalPrice: 1199, image: '/api/placeholder/150/150', rating: 4.9, reviewCount: 967 },
+      { id: '4', name: 'Sony WH-1000XM5 Headphones', price: 349, image: '/api/placeholder/150/150', rating: 4.6, reviewCount: 1247 }
+    ],
     children: [
       {
         id: 'smartphones',
@@ -194,7 +211,13 @@ const mockCategories: Category[] = [
       amazon: ['Clothing, Shoes & Jewelry'],
       aliexpress: ['Women\'s Clothing', 'Men\'s Clothing'],
       walmart: ['Clothing']
-    }
+    },
+    topProducts: [
+      { id: '13', name: 'Nike Air Max Sneakers', price: 129, originalPrice: 149, image: '/api/placeholder/150/150', rating: 4.7, reviewCount: 2341 },
+      { id: '14', name: 'Levi\'s 501 Original Jeans', price: 89, image: '/api/placeholder/150/150', rating: 4.5, reviewCount: 1876 },
+      { id: '15', name: 'Calvin Klein T-Shirt Pack', price: 45, image: '/api/placeholder/150/150', rating: 4.3, reviewCount: 934 },
+      { id: '16', name: 'Ray-Ban Aviator Sunglasses', price: 179, originalPrice: 199, image: '/api/placeholder/150/150', rating: 4.8, reviewCount: 1542 }
+    ]
   },
   {
     id: 'gaming',
@@ -244,6 +267,9 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
   const [bookmarkedCategories, setBookmarkedCategories] = useState<string[]>(['electronics', 'fashion']);
   const [recentlyViewed, setRecentlyViewed] = useState<string[]>(['gaming', 'automotive', 'home-garden', 'fashion', 'electronics']);
   const [isCompareMode, setIsCompareMode] = useState(false);
+  
+  // Hover preview state
+  const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
 
   const isAdmin = role === 'admin';
   const isVendor = role === 'vendor';
@@ -356,7 +382,12 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
   };
 
   const renderCategoryCard = (category: Category) => (
-    <Card key={category.id} className="hover:shadow-md transition-shadow">
+    <Card 
+      key={category.id} 
+      className="hover:shadow-md transition-shadow relative group"
+      onMouseEnter={() => setHoveredCategory(category.id)}
+      onMouseLeave={() => setHoveredCategory(null)}
+    >
       <div className="relative">
         <img
           src={category.thumbnail}
@@ -398,6 +429,41 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
             </Button>
           )}
         </div>
+
+        {/* Hover Preview Overlay */}
+        {hoveredCategory === category.id && category.topProducts && (
+          <div className="absolute inset-0 bg-black/80 rounded-t-lg z-10 p-4 transition-all duration-300 ease-in-out">
+            <div className="text-white">
+              <h4 className="font-semibold mb-2 text-sm">Top Products</h4>
+              <div className="grid grid-cols-2 gap-2">
+                {category.topProducts.slice(0, 4).map((product) => (
+                  <div key={product.id} className="bg-white/10 rounded p-2 backdrop-blur-sm">
+                    <img 
+                      src={product.image} 
+                      alt={product.name}
+                      className="w-full h-12 object-cover rounded mb-1"
+                    />
+                    <p className="text-xs font-medium truncate">{product.name}</p>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-yellow-400 font-semibold">${product.price}</span>
+                      <div className="flex items-center">
+                        <Star className="h-2 w-2 fill-yellow-400 text-yellow-400 mr-1" />
+                        <span>{product.rating}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <Button 
+                size="sm" 
+                className="w-full mt-2 bg-primary hover:bg-primary/90"
+                onClick={() => visitCategory(category.id)}
+              >
+                View All Products
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
       
       <CardContent className="p-4">
