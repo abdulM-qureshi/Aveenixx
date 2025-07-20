@@ -1,6 +1,6 @@
 import { useParams, useLocation, Link } from "wouter";
 import { useState, useEffect } from "react";
-import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard } from "lucide-react";
+import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, BarChart3, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -9,6 +9,16 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
+
+interface ProductVariant {
+  id: string;
+  name: string;
+  price: number;
+  originalPrice?: number;
+  stockCount: number;
+  images: string[];
+  attributes: { [key: string]: string };
+}
 
 interface Product {
   id: string;
@@ -34,6 +44,19 @@ interface Product {
   weight?: string;
   warranty?: string;
   sku: string;
+  variants?: ProductVariant[];
+  colors?: Array<{name: string, value: string, images: string[]}>;
+  sizes?: Array<{name: string, available: boolean, price?: number}>;
+  bulkPricing?: Array<{minQty: number, price: number, savings: string}>;
+  shippingInfo?: {
+    freeShipping: boolean;
+    estimatedDays: number;
+    cost?: number;
+  };
+  trustBadges?: Array<{name: string, icon: string}>;
+  videoUrl?: string;
+  ar360Images?: string[];
+  frequentlyBought?: Array<{id: string, name: string, price: number, image: string}>;
 }
 
 interface Review {
@@ -46,6 +69,26 @@ interface Review {
   date: string;
   verified: boolean;
   helpful: number;
+  images?: string[];
+  videoUrl?: string;
+  purchaseType?: 'verified' | 'gift' | 'sample';
+  response?: {
+    author: string;
+    date: string;
+    message: string;
+  };
+}
+
+interface QAItem {
+  id: string;
+  question: string;
+  answer?: string;
+  askDate: string;
+  answerDate?: string;
+  helpful: number;
+  userName: string;
+  answeredBy?: string;
+  category: 'product' | 'shipping' | 'technical' | 'compatibility';
 }
 
 const mockProduct: Product = {
@@ -90,8 +133,102 @@ const mockProduct: Product = {
   dimensions: "7.5 x 8.5 x 3.5 inches",
   weight: "250g",
   warranty: "2 years",
-  sku: "ATH-WH-001"
+  sku: "ATH-WH-001",
+  colors: [
+    { name: "Midnight Black", value: "#000000", images: ["https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=800&h=800&fit=crop"] },
+    { name: "Silver", value: "#C0C0C0", images: ["https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&h=800&fit=crop"] },
+    { name: "Rose Gold", value: "#E6B8A2", images: ["https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&h=800&fit=crop"] }
+  ],
+  sizes: [
+    { name: "Standard", available: true },
+    { name: "Compact", available: true, price: 279.99 }
+  ],
+  bulkPricing: [
+    { minQty: 1, price: 299.99, savings: "0%" },
+    { minQty: 2, price: 284.99, savings: "5%" },
+    { minQty: 5, price: 269.99, savings: "10%" },
+    { minQty: 10, price: 254.99, savings: "15%" }
+  ],
+  shippingInfo: {
+    freeShipping: true,
+    estimatedDays: 2,
+    cost: 0
+  },
+  trustBadges: [
+    { name: "2-Year Warranty", icon: "shield" },
+    { name: "30-Day Returns", icon: "rotate-ccw" },
+    { name: "Free Shipping", icon: "truck" },
+    { name: "Secure Payment", icon: "credit-card" }
+  ],
+  videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  ar360Images: [
+    "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=800&h=800&fit=crop",
+    "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&h=800&fit=crop"
+  ],
+  frequentlyBought: [
+    { id: "acc-1", name: "Carrying Case", price: 29.99, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop" },
+    { id: "acc-2", name: "Audio Cable", price: 19.99, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" }
+  ]
 };
+
+// Enhanced mock data with new features
+const mockReviews: Review[] = [
+  {
+    id: "1",
+    userId: "user1",
+    userName: "Sarah M.",
+    rating: 5,
+    title: "Outstanding quality and comfort",
+    comment: "These headphones exceeded my expectations. The noise cancellation is incredible and the battery life is as advertised.",
+    date: "2024-01-15",
+    verified: true,
+    helpful: 23,
+    images: ["https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=400&h=300&fit=crop"],
+    purchaseType: "verified",
+    response: {
+      author: "AudioTech Support",
+      date: "2024-01-16",
+      message: "Thank you Sarah! We're thrilled you're enjoying your new headphones."
+    }
+  },
+  {
+    id: "2",
+    userId: "user2",
+    userName: "Mike R.",
+    rating: 4,
+    title: "Great for work calls",
+    comment: "Perfect for my home office setup. Clear audio quality and comfortable for long meetings.",
+    date: "2024-01-12",
+    verified: true,
+    helpful: 18,
+    purchaseType: "verified"
+  }
+];
+
+const mockQA: QAItem[] = [
+  {
+    id: "1",
+    question: "Are these compatible with iPhone 15?",
+    answer: "Yes, these headphones are fully compatible with iPhone 15 and all Bluetooth-enabled devices.",
+    askDate: "2024-01-10",
+    answerDate: "2024-01-10",
+    helpful: 15,
+    userName: "Alex K.",
+    answeredBy: "AudioTech Expert",
+    category: "compatibility"
+  },
+  {
+    id: "2",
+    question: "How long does shipping take to New Zealand?",
+    answer: "Standard shipping to New Zealand takes 2-3 business days, with free shipping on orders over $50.",
+    askDate: "2024-01-08",
+    answerDate: "2024-01-09",
+    helpful: 12,
+    userName: "Emma W.",
+    answeredBy: "Customer Service",
+    category: "shipping"
+  }
+];
 
 const relatedProducts = [
   {
@@ -138,6 +275,7 @@ export default function ProductDetailPage() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   
+  // Enhanced state management
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("description");
@@ -148,10 +286,27 @@ export default function ProductDetailPage() {
   const [isBuyingNow, setIsBuyingNow] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   
+  // Product variant states
+  const [selectedColor, setSelectedColor] = useState(mockProduct.colors?.[0]?.name || '');
+  const [selectedSize, setSelectedSize] = useState(mockProduct.sizes?.[0]?.name || '');
+  const [currentPrice, setCurrentPrice] = useState(mockProduct.price);
+  
+  // Advanced features states
+  const [show360View, setShow360View] = useState(false);
+  const [showVideoModal, setShowVideoModal] = useState(false);
+  const [showARView, setShowARView] = useState(false);
+  const [deliveryDate, setDeliveryDate] = useState('');
+  const [zipCode, setZipCode] = useState('');
+  const [showShippingCalculator, setShowShippingCalculator] = useState(false);
+  
   // Social proof and urgency states
   const [currentViewers, setCurrentViewers] = useState(12);
   const [recentPurchases, setRecentPurchases] = useState<Array<{name: string, time: string, location: string}>>([]);
   const [showRecentPurchase, setShowRecentPurchase] = useState(false);
+  
+  // Mobile optimizations
+  const [showStickyCart, setShowStickyCart] = useState(false);
+  const [showMobileGallery, setShowMobileGallery] = useState(false);
 
   useEffect(() => {
     // Simulate loading
@@ -168,6 +323,26 @@ export default function ProductDetailPage() {
       { name: "Emma W.", time: "31 minutes ago", location: "Tauranga" }
     ];
     setRecentPurchases(purchases);
+    
+    // Calculate delivery date (2 business days from now)
+    const today = new Date();
+    const deliveryDays = mockProduct.shippingInfo?.estimatedDays || 2;
+    const delivery = new Date(today);
+    delivery.setDate(today.getDate() + deliveryDays);
+    setDeliveryDate(delivery.toLocaleDateString('en-NZ', { 
+      weekday: 'long', 
+      month: 'long', 
+      day: 'numeric' 
+    }));
+    
+    // Mobile sticky cart detection
+    const handleScroll = () => {
+      const scrolled = window.scrollY;
+      const shouldShow = scrolled > 400;
+      setShowStickyCart(shouldShow);
+    };
+    
+    window.addEventListener('scroll', handleScroll);
     
     // Simulate live viewer count changes
     const viewerInterval = setInterval(() => {
@@ -188,6 +363,7 @@ export default function ProductDetailPage() {
       clearTimeout(timer);
       clearInterval(viewerInterval);
       clearInterval(purchaseInterval);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
@@ -225,6 +401,62 @@ export default function ProductDetailPage() {
     setCurrentImageIndex((prev) => 
       prev === 0 ? mockProduct.images.length - 1 : prev - 1
     );
+  };
+  
+  // Enhanced handler functions for new features
+  const handleColorChange = (color: string) => {
+    setSelectedColor(color);
+    const colorData = mockProduct.colors?.find(c => c.name === color);
+    if (colorData && colorData.images.length > 0) {
+      setCurrentImageIndex(0);
+      // Update images based on color selection
+    }
+  };
+  
+  const handleSizeChange = (size: string) => {
+    setSelectedSize(size);
+    const sizeData = mockProduct.sizes?.find(s => s.name === size);
+    if (sizeData?.price) {
+      setCurrentPrice(sizeData.price);
+    } else {
+      setCurrentPrice(mockProduct.price);
+    }
+  };
+  
+  const calculateShipping = () => {
+    if (!zipCode) {
+      toast({
+        title: "Enter ZIP Code",
+        description: "Please enter your ZIP code to calculate shipping",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    // Simulate shipping calculation
+    setTimeout(() => {
+      toast({
+        title: "Shipping Calculated",
+        description: `Free shipping available to ${zipCode}. Delivery by ${deliveryDate}`,
+      });
+    }, 500);
+  };
+  
+  const shareProduct = async (platform: string) => {
+    const url = window.location.href;
+    const title = mockProduct.name;
+    
+    if (platform === 'copy') {
+      navigator.clipboard.writeText(url);
+      toast({
+        title: "Link Copied",
+        description: "Product link copied to clipboard",
+      });
+    } else if (platform === 'facebook') {
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
+    } else if (platform === 'twitter') {
+      window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, '_blank');
+    }
   };
 
   if (isLoading) {
@@ -322,15 +554,61 @@ export default function ProductDetailPage() {
                   </div>
                 </div>
 
+                {/* Enhanced Image Actions */}
+                <div className="flex justify-between items-center">
+                  <div className="flex space-x-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowImageModal(true)}
+                      className="text-gray-600 dark:text-gray-300"
+                    >
+                      <ZoomIn className="w-4 h-4 mr-2" />
+                      Zoom
+                    </Button>
+                    {mockProduct.videoUrl && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setShowVideoModal(true)}
+                        className="text-gray-600 dark:text-gray-300"
+                      >
+                        <Play className="w-4 h-4 mr-2" />
+                        Video
+                      </Button>
+                    )}
+                    {mockProduct.ar360Images && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setShow360View(true)}
+                        className="text-gray-600 dark:text-gray-300"
+                      >
+                        <RotateCw className="w-4 h-4 mr-2" />
+                        360°
+                      </Button>
+                    )}
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => shareProduct('copy')}
+                    className="text-gray-600 dark:text-gray-300"
+                  >
+                    <Share className="w-4 h-4 mr-2" />
+                    Share
+                  </Button>
+                </div>
+
                 {/* Image Thumbnails */}
                 <div className="flex space-x-2 overflow-x-auto">
                   {mockProduct.images.map((image, index) => (
                     <button
                       key={index}
-                      className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 ${
+                      className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
                         index === currentImageIndex 
-                          ? 'border-yellow-500' 
-                          : 'border-gray-200 dark:border-gray-700'
+                          ? 'border-yellow-500 shadow-md' 
+                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
                       }`}
                       onClick={() => setCurrentImageIndex(index)}
                     >
@@ -429,27 +707,97 @@ export default function ProductDetailPage() {
                   )}
                 </div>
 
+                {/* Color Selection */}
+                {mockProduct.colors && mockProduct.colors.length > 0 && (
+                  <div className="space-y-3">
+                    <div className="flex items-center space-x-2">
+                      <Label className="text-sm font-medium">Color:</Label>
+                      <span className="text-sm text-gray-600 dark:text-gray-400">{selectedColor}</span>
+                    </div>
+                    <div className="flex space-x-2">
+                      {mockProduct.colors.map((color) => (
+                        <button
+                          key={color.name}
+                          className={`w-8 h-8 rounded-full border-2 transition-all ${
+                            selectedColor === color.name 
+                              ? 'border-gray-900 dark:border-white shadow-md' 
+                              : 'border-gray-300 dark:border-gray-600 hover:border-gray-400'
+                          }`}
+                          style={{ backgroundColor: color.value }}
+                          onClick={() => handleColorChange(color.name)}
+                          title={color.name}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Size Selection */}
+                {mockProduct.sizes && mockProduct.sizes.length > 0 && (
+                  <div className="space-y-3">
+                    <Label className="text-sm font-medium">Size:</Label>
+                    <div className="flex space-x-2">
+                      {mockProduct.sizes.map((size) => (
+                        <button
+                          key={size.name}
+                          className={`px-4 py-2 border rounded-lg text-sm transition-all ${
+                            selectedSize === size.name
+                              ? 'border-yellow-500 bg-yellow-50 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-200'
+                              : size.available
+                              ? 'border-gray-300 dark:border-gray-600 hover:border-gray-400'
+                              : 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed'
+                          }`}
+                          onClick={() => size.available && handleSizeChange(size.name)}
+                          disabled={!size.available}
+                        >
+                          {size.name}
+                          {size.price && size.price !== mockProduct.price && (
+                            <span className="ml-1 text-xs">+${(size.price - mockProduct.price).toFixed(2)}</span>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {/* Price */}
                 <div className="space-y-2">
                   <div className="flex items-center space-x-3">
                     <span className="text-3xl font-bold text-gray-900 dark:text-white">
-                      ${mockProduct.price}
+                      ${currentPrice.toFixed(2)}
                     </span>
                     {mockProduct.originalPrice && (
                       <span className="text-xl text-gray-500 line-through">
-                        ${mockProduct.originalPrice}
+                        ${mockProduct.originalPrice.toFixed(2)}
                       </span>
                     )}
                     {mockProduct.discount && (
                       <Badge className="bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200">
-                        Save ${(mockProduct.originalPrice! - mockProduct.price).toFixed(2)}
+                        Save ${(mockProduct.originalPrice! - currentPrice).toFixed(2)}
                       </Badge>
                     )}
                   </div>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    {mockProduct.shortDescription}
-                  </p>
+
+                  {/* Bulk Pricing */}
+                  {mockProduct.bulkPricing && quantity >= 2 && (
+                    <div className="space-y-2 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                      <div className="text-sm font-medium text-blue-800 dark:text-blue-200">
+                        Bulk Pricing Available:
+                      </div>
+                      {mockProduct.bulkPricing.map((tier) => (
+                        <div key={tier.minQty} className="flex justify-between text-sm text-blue-700 dark:text-blue-300">
+                          <span>Buy {tier.minQty}+ units</span>
+                          <span className="font-semibold">${tier.price}/each ({tier.savings} off)</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
+
+                {/* Short Description */}
+                <p className="text-gray-600 dark:text-gray-400">
+                  {mockProduct.shortDescription}
+                </p>
 
                 {/* Stock Status */}
                 <div className="flex items-center space-x-2">
@@ -521,7 +869,7 @@ export default function ProductDetailPage() {
                     ) : (
                       <>
                         <ShoppingCart className="w-4 h-4 mr-2" />
-                        Add to Cart - ${(mockProduct.price * quantity).toFixed(2)}
+                        Add to Cart - ${(currentPrice * quantity).toFixed(2)}
                       </>
                     )}
                   </Button>
@@ -546,25 +894,87 @@ export default function ProductDetailPage() {
                   </Button>
                 </div>
 
+                {/* Enhanced Shipping Information */}
+                {mockProduct.shippingInfo && (
+                  <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-4 border border-green-200 dark:border-green-800">
+                    <div className="flex items-center space-x-2 mb-2">
+                      <Truck className="w-5 h-5 text-green-600" />
+                      <span className="font-semibold text-green-800 dark:text-green-200">
+                        {mockProduct.shippingInfo.freeShipping ? 'Free Shipping' : `Shipping $${mockProduct.shippingInfo.cost}`}
+                      </span>
+                    </div>
+                    <div className="text-sm text-green-700 dark:text-green-300">
+                      <p>Estimated delivery: <span className="font-semibold">{deliveryDate}</span></p>
+                      <p className="text-xs mt-1">Order within the next 4 hours for guaranteed delivery</p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Shipping Calculator */}
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-2">
+                    <MapPin className="w-4 h-4 text-gray-500" />
+                    <span className="text-sm font-medium">Check delivery to your area:</span>
+                  </div>
+                  <div className="flex space-x-2">
+                    <Input
+                      placeholder="Enter ZIP code"
+                      value={zipCode}
+                      onChange={(e) => setZipCode(e.target.value)}
+                      className="flex-1"
+                    />
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={calculateShipping}
+                    >
+                      Check
+                    </Button>
+                  </div>
+                </div>
+
                 {/* Trust Badges */}
-                <div className="grid grid-cols-3 gap-4 pt-4 border-t">
-                  <div className="flex items-center space-x-2">
-                    <Shield className="w-5 h-5 text-green-500" />
-                    <span className="text-sm text-gray-600 dark:text-gray-400">
-                      Secure Payment
-                    </span>
+                {mockProduct.trustBadges && (
+                  <div className="grid grid-cols-2 gap-3 pt-4 border-t">
+                    {mockProduct.trustBadges.map((badge, index) => (
+                      <div key={index} className="flex items-center space-x-2">
+                        {badge.icon === 'shield' && <Shield className="w-4 h-4 text-green-500" />}
+                        {badge.icon === 'truck' && <Truck className="w-4 h-4 text-blue-500" />}
+                        {badge.icon === 'rotate-ccw' && <RotateCcw className="w-4 h-4 text-purple-500" />}
+                        {badge.icon === 'credit-card' && <CreditCard className="w-4 h-4 text-yellow-500" />}
+                        <span className="text-sm text-gray-600 dark:text-gray-400">
+                          {badge.name}
+                        </span>
+                      </div>
+                    ))}
                   </div>
-                  <div className="flex items-center space-x-2">
-                    <Truck className="w-5 h-5 text-blue-500" />
-                    <span className="text-sm text-gray-600 dark:text-gray-400">
-                      Free Shipping
-                    </span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RotateCcw className="w-5 h-5 text-purple-500" />
-                    <span className="text-sm text-gray-600 dark:text-gray-400">
-                      30-Day Returns
-                    </span>
+                )}
+
+                {/* Share Product */}
+                <div className="flex items-center justify-between pt-4 border-t">
+                  <span className="text-sm font-medium">Share this product:</span>
+                  <div className="flex space-x-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => shareProduct('facebook')}
+                    >
+                      <Facebook className="w-4 h-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => shareProduct('twitter')}
+                    >
+                      <Twitter className="w-4 h-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => shareProduct('copy')}
+                    >
+                      <Copy className="w-4 h-4" />
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -635,26 +1045,151 @@ export default function ProductDetailPage() {
 
               <TabsContent value="reviews" className="mt-8">
                 <div className="max-w-4xl">
-                  <h3 className="text-xl font-semibold mb-6">Customer Reviews</h3>
-                  <div className="text-center py-12">
-                    <div className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
-                      {mockProduct.rating}
+                  <div className="flex justify-between items-center mb-6">
+                    <h3 className="text-xl font-semibold">Customer Reviews</h3>
+                    <Button
+                      variant="outline"
+                      onClick={() => setShowReviewModal(true)}
+                    >
+                      Write a Review
+                    </Button>
+                  </div>
+
+                  {/* Rating Overview */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div className="text-center">
+                      <div className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+                        {mockProduct.rating}
+                      </div>
+                      <div className="flex justify-center mb-2">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`w-6 h-6 ${
+                              i < Math.floor(mockProduct.rating)
+                                ? 'fill-yellow-400 text-yellow-400'
+                                : 'text-gray-300'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <p className="text-gray-600 dark:text-gray-400">
+                        Based on {mockProduct.reviews} reviews
+                      </p>
                     </div>
-                    <div className="flex justify-center mb-2">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className={`w-5 h-5 ${
-                            i < Math.floor(mockProduct.rating)
-                              ? 'fill-yellow-400 text-yellow-400'
-                              : 'text-gray-300'
-                          }`}
-                        />
+                    
+                    <div className="space-y-3">
+                      {[5, 4, 3, 2, 1].map((rating) => (
+                        <div key={rating} className="flex items-center space-x-3">
+                          <span className="text-sm font-medium w-8">{rating}★</span>
+                          <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                            <div
+                              className="bg-yellow-400 h-2 rounded-full"
+                              style={{ width: `${rating === 5 ? 60 : rating === 4 ? 30 : rating === 3 ? 8 : rating === 2 ? 1 : 1}%` }}
+                            ></div>
+                          </div>
+                          <span className="text-sm text-gray-500 w-8">
+                            {rating === 5 ? '60%' : rating === 4 ? '30%' : rating === 3 ? '8%' : '1%'}
+                          </span>
+                        </div>
                       ))}
                     </div>
-                    <p className="text-gray-600 dark:text-gray-400">
-                      Based on {mockProduct.reviews} reviews
-                    </p>
+                  </div>
+
+                  {/* Individual Reviews */}
+                  <div className="space-y-6">
+                    {mockProduct.customerReviews?.map((review, index) => (
+                      <div key={index} className="border-b border-gray-200 dark:border-gray-700 pb-6 last:border-b-0">
+                        <div className="flex justify-between items-start mb-3">
+                          <div className="flex items-center space-x-3">
+                            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
+                              {review.name.charAt(0)}
+                            </div>
+                            <div>
+                              <div className="font-medium">{review.name}</div>
+                              <div className="flex items-center space-x-2">
+                                <div className="flex">
+                                  {[...Array(5)].map((_, i) => (
+                                    <Star
+                                      key={i}
+                                      className={`w-4 h-4 ${
+                                        i < review.rating
+                                          ? 'fill-yellow-400 text-yellow-400'
+                                          : 'text-gray-300'
+                                      }`}
+                                    />
+                                  ))}
+                                </div>
+                                <span className="text-sm text-gray-500">{review.date}</span>
+                              </div>
+                            </div>
+                          </div>
+                          <Badge variant={review.verified ? "default" : "secondary"}>
+                            {review.verified ? "Verified Purchase" : "Unverified"}
+                          </Badge>
+                        </div>
+                        <p className="text-gray-600 dark:text-gray-400 mb-3">{review.comment}</p>
+                        {review.helpful !== undefined && (
+                          <div className="flex items-center space-x-4 text-sm">
+                            <span className="text-gray-500">Was this helpful?</span>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="text-green-600 hover:text-green-700"
+                            >
+                              👍 Yes ({review.helpful})
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="text-red-600 hover:text-red-700"
+                            >
+                              👎 No
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Q&A Section */}
+                  <div className="mt-12 pt-8 border-t">
+                    <div className="flex justify-between items-center mb-6">
+                      <h4 className="text-lg font-semibold">Questions & Answers</h4>
+                      <Button
+                        variant="outline"
+                        onClick={() => setShowQAModal(true)}
+                      >
+                        Ask a Question
+                      </Button>
+                    </div>
+                    
+                    <div className="space-y-6">
+                      {mockProduct.qa?.map((qa, index) => (
+                        <div key={index} className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
+                          <div className="mb-3">
+                            <div className="flex items-start space-x-2">
+                              <span className="font-semibold text-blue-600 dark:text-blue-400">Q:</span>
+                              <p className="font-medium">{qa.question}</p>
+                            </div>
+                            <div className="text-sm text-gray-500 ml-4 mt-1">
+                              Asked by {qa.askedBy} on {qa.questionDate}
+                            </div>
+                          </div>
+                          <div className="ml-4">
+                            <div className="flex items-start space-x-2">
+                              <span className="font-semibold text-green-600 dark:text-green-400">A:</span>
+                              <div>
+                                <p className="text-gray-600 dark:text-gray-400">{qa.answer}</p>
+                                <div className="text-sm text-gray-500 mt-1">
+                                  Answered by {qa.answeredBy} on {qa.answerDate}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </TabsContent>
@@ -719,64 +1254,161 @@ export default function ProductDetailPage() {
             </Tabs>
           </div>
 
-          {/* Related Products */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">
-              Related Products
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {relatedProducts.map((product) => (
-                <Link key={product.id} href={`/product/${product.id}`}>
-                  <Card className="group hover:shadow-lg transition-shadow cursor-pointer">
-                    <CardContent className="p-0">
-                      <div className="relative">
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          className="w-full h-48 object-cover rounded-t-lg group-hover:scale-105 transition-transform duration-300"
+          {/* Smart Recommendations */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Related Products */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <h3 className="text-xl font-semibold mb-6">Related Products</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {relatedProducts.slice(0, 4).map((product) => (
+                  <Link
+                    key={product.id}
+                    to={`/product/${product.id}`}
+                    className="group"
+                  >
+                    <div className="aspect-square bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-3">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                      />
+                    </div>
+                    <h4 className="font-medium text-sm text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                      {product.name}
+                    </h4>
+                    <div className="flex items-center space-x-2 mt-1">
+                      <span className="text-sm font-semibold text-gray-900 dark:text-white">
+                        ${product.price}
+                      </span>
+                      {product.originalPrice && (
+                        <span className="text-xs text-gray-500 line-through">
+                          ${product.originalPrice}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center mt-1">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`w-3 h-3 ${
+                            i < Math.floor(product.rating)
+                              ? 'fill-yellow-400 text-yellow-400'
+                              : 'text-gray-300'
+                          }`}
                         />
-                        {product.badge && (
-                          <Badge className="absolute top-2 left-2 bg-yellow-500 text-black">
-                            {product.badge}
-                          </Badge>
-                        )}
-                      </div>
-                      <div className="p-4">
-                        <h4 className="font-medium text-gray-900 dark:text-white mb-2 line-clamp-2">
-                          {product.name}
-                        </h4>
-                        <div className="flex items-center space-x-1 mb-2">
-                          <div className="flex">
-                            {[...Array(5)].map((_, i) => (
-                              <Star
-                                key={i}
-                                className={`w-3 h-3 ${
-                                  i < Math.floor(product.rating)
-                                    ? 'fill-yellow-400 text-yellow-400'
-                                    : 'text-gray-300'
-                                }`}
-                              />
-                            ))}
-                          </div>
-                          <span className="text-xs text-gray-500">
-                            ({product.reviews})
-                          </span>
+                      ))}
+                      <span className="text-xs text-gray-500 ml-1">
+                        ({product.reviews})
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Recently Viewed */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <h3 className="text-xl font-semibold mb-6">Recently Viewed</h3>
+              <div className="space-y-4">
+                {mockProduct.recentlyViewed?.map((product, index) => (
+                  <Link
+                    key={index}
+                    to={`/product/${product.id}`}
+                    className="flex items-center space-x-3 group"
+                  >
+                    <div className="w-16 h-16 bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden flex-shrink-0">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-medium text-sm text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
+                        {product.name}
+                      </h4>
+                      <div className="flex items-center space-x-2 mt-1">
+                        <span className="text-sm font-semibold text-gray-900 dark:text-white">
+                          ${product.price}
+                        </span>
+                        <div className="flex">
+                          {[...Array(5)].map((_, i) => (
+                            <Star
+                              key={i}
+                              className={`w-3 h-3 ${
+                                i < Math.floor(product.rating)
+                                  ? 'fill-yellow-400 text-yellow-400'
+                                  : 'text-gray-300'
+                              }`}
+                            />
+                          ))}
                         </div>
-                        <div className="flex items-center space-x-2">
-                          <span className="font-bold text-gray-900 dark:text-white">
-                            ${product.price}
-                          </span>
-                          {product.originalPrice && (
-                            <span className="text-sm text-gray-500 line-through">
-                              ${product.originalPrice}
-                            </span>
-                          )}
-                        </div>
                       </div>
-                    </CardContent>
-                  </Card>
-                </Link>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Frequently Bought Together */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <h3 className="text-xl font-semibold mb-6">Frequently Bought Together</h3>
+            <div className="flex items-center space-x-4 overflow-x-auto pb-4">
+              {/* Current Product */}
+              <div className="flex-shrink-0 text-center">
+                <div className="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-2">
+                  <img
+                    src={mockProduct.images[0]}
+                    alt={mockProduct.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <p className="text-xs text-gray-600 dark:text-gray-400 truncate max-w-20">
+                  This item
+                </p>
+                <p className="text-sm font-semibold">${mockProduct.price}</p>
+              </div>
+
+              <Plus className="w-4 h-4 text-gray-400 flex-shrink-0" />
+
+              {/* Bundle Products */}
+              {mockProduct.bundleProducts?.map((product, index) => (
+                <div key={index}>
+                  <div className="flex-shrink-0 text-center">
+                    <div className="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-2">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <p className="text-xs text-gray-600 dark:text-gray-400 truncate max-w-20">
+                      {product.name}
+                    </p>
+                    <p className="text-sm font-semibold">${product.price}</p>
+                  </div>
+                  {index < mockProduct.bundleProducts.length - 1 && (
+                    <Plus className="w-4 h-4 text-gray-400 mx-2 flex-shrink-0" />
+                  )}
+                </div>
               ))}
+
+              <div className="flex-shrink-0 text-center ml-4">
+                <div className="text-sm text-gray-600 dark:text-gray-400">Total:</div>
+                <div className="text-lg font-semibold text-green-600">
+                  ${(mockProduct.price + (mockProduct.bundleProducts?.reduce((sum, p) => sum + p.price, 0) || 0)).toFixed(2)}
+                </div>
+                <Button
+                  className="mt-2 bg-yellow-500 hover:bg-yellow-600 text-black text-xs px-3 py-1"
+                  onClick={() => {
+                    // Add bundle to cart
+                    console.log('Adding bundle to cart');
+                  }}
+                >
+                  Add Bundle
+                </Button>
+              </div>
             </div>
           </div>
         </div>
