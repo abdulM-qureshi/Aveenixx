@@ -429,6 +429,78 @@ export default function CategoryNavigation() {
               )}
             </div>
           </div>
+          
+          {/* Quick Filters Section */}
+          <div className="p-4 border-b border-border dark:border-border">
+            <div className="flex items-center gap-2 mb-3">
+              <span className="text-sm font-medium text-foreground dark:text-foreground">Quick Filters:</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => setQuickFilters(prev => ({ ...prev, inStock: !prev.inStock }))}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors border",
+                  quickFilters.inStock
+                    ? "bg-green-100 dark:bg-green-900/30 border-green-300 dark:border-green-700 text-green-800 dark:text-green-300"
+                    : "bg-background dark:bg-background border-border dark:border-border text-muted-foreground dark:text-muted-foreground hover:bg-muted dark:hover:bg-muted"
+                )}
+              >
+                {quickFilters.inStock ? (
+                  <Check className="h-3 w-3" />
+                ) : (
+                  <div className="h-3 w-3 rounded-full border border-current" />
+                )}
+                In Stock
+              </button>
+              
+              <button
+                onClick={() => setQuickFilters(prev => ({ ...prev, onSale: !prev.onSale }))}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors border",
+                  quickFilters.onSale
+                    ? "border-orange-300 dark:border-orange-700 text-orange-800 dark:text-orange-300"
+                    : "bg-background dark:bg-background border-border dark:border-border text-muted-foreground dark:text-muted-foreground hover:bg-muted dark:hover:bg-muted"
+                )}
+                style={{
+                  backgroundColor: quickFilters.onSale ? 'var(--primary-color)' : '',
+                  color: quickFilters.onSale ? 'black' : ''
+                }}
+              >
+                {quickFilters.onSale ? (
+                  <div className="h-3 w-3 rounded-full bg-current" />
+                ) : (
+                  <div className="h-3 w-3 rounded-full border border-current" />
+                )}
+                On Sale
+              </button>
+              
+              <button
+                onClick={() => setQuickFilters(prev => ({ ...prev, new: !prev.new }))}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors border",
+                  quickFilters.new
+                    ? "bg-blue-100 dark:bg-blue-900/30 border-blue-300 dark:border-blue-700 text-blue-800 dark:text-blue-300"
+                    : "bg-background dark:bg-background border-border dark:border-border text-muted-foreground dark:text-muted-foreground hover:bg-muted dark:hover:bg-muted"
+                )}
+              >
+                <div className="h-3 w-3 rounded-full border border-current" />
+                New
+              </button>
+              
+              <button
+                onClick={() => setQuickFilters(prev => ({ ...prev, fourStars: !prev.fourStars }))}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors border",
+                  quickFilters.fourStars
+                    ? "bg-yellow-100 dark:bg-yellow-900/30 border-yellow-300 dark:border-yellow-700 text-yellow-800 dark:text-yellow-300"
+                    : "bg-background dark:bg-background border-border dark:border-border text-muted-foreground dark:text-muted-foreground hover:bg-muted dark:hover:bg-muted"
+                )}
+              >
+                <Star className="h-3 w-3" fill={quickFilters.fourStars ? "currentColor" : "none"} />
+                4+ Stars
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Main Content */}
