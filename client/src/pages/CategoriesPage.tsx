@@ -732,17 +732,17 @@ function CategoriesPage() {
 
     return (
       <Card className="group hover:shadow-lg transition-all duration-300 relative">
-        <CardContent className="p-4">
+        <CardContent className="p-2">
           {/* Enhanced Image Section */}
           <div 
-            className="relative mb-3"
+            className="relative mb-2"
             onMouseEnter={() => setShowImageHover(true)}
             onMouseLeave={() => setShowImageHover(false)}
           >
             <img
               src={product.images?.[currentImageIndex] || product.image}
               alt={product.name}
-              className="w-full h-48 object-cover rounded-lg transition-transform group-hover:scale-105"
+              className="w-full h-36 object-cover rounded-lg transition-transform group-hover:scale-105"
               onLoad={() => addToRecentlyViewed(product.id)}
             />
             
@@ -832,7 +832,7 @@ function CategoriesPage() {
           </div>
           
           {/* Product Info */}
-          <div className="space-y-2">
+          <div className="space-y-1">
             <div className="flex items-start justify-between">
               <h3 className="font-medium text-sm line-clamp-2 flex-1">{product.name}</h3>
               <Button
@@ -845,30 +845,29 @@ function CategoriesPage() {
               </Button>
             </div>
             
-            <div className="text-xs text-muted-foreground">
-              by <span className="font-medium">{product.brand}</span>
-            </div>
-            
-            {/* Rating */}
-            <div className="flex items-center gap-1">
-              <div className="flex items-center">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className={`h-3 w-3 ${
-                      i < Math.floor(product.rating) ? 'text-yellow-400 fill-current' : 'text-gray-300'
-                    }`}
-                  />
-                ))}
+            {/* Rating & Price */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1">
+                <div className="flex items-center">
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`h-3 w-3 ${
+                        i < Math.floor(product.rating) ? 'text-yellow-400 fill-current' : 'text-gray-300'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="text-xs text-muted-foreground">
+                  {product.rating}
+                </span>
               </div>
-              <span className="text-xs text-muted-foreground">
-                {product.rating} ({product.reviews.toLocaleString()})
-              </span>
+              <span className="text-xs text-muted-foreground">by {product.brand}</span>
             </div>
             
             {/* Price */}
             <div className="flex items-center gap-2">
-              <span className="font-bold text-lg">${product.price.toLocaleString()}</span>
+              <span className="font-bold text-base">${product.price.toLocaleString()}</span>
               {product.originalPrice > product.price && (
                 <span className="text-sm text-muted-foreground line-through">
                   ${product.originalPrice.toLocaleString()}
@@ -876,68 +875,15 @@ function CategoriesPage() {
               )}
             </div>
             
-            {/* Features Preview */}
-            {product.features && product.features.length > 0 && (
-              <div className="flex flex-wrap gap-1">
-                {product.features.slice(0, 2).map((feature: string, index: number) => (
-                  <Badge key={index} variant="outline" className="text-xs">
-                    {feature}
-                  </Badge>
-                ))}
-                {product.features.length > 2 && (
-                  <Badge variant="outline" className="text-xs">
-                    +{product.features.length - 2} more
-                  </Badge>
-                )}
-              </div>
-            )}
-            
-            {/* Color/Size Options */}
-            <div className="flex items-center gap-2">
-              {product.colors && product.colors.length > 0 && (
-                <div className="flex gap-1">
-                  {product.colors.slice(0, 4).map((color: string, index: number) => (
-                    <div
-                      key={index}
-                      className="w-4 h-4 rounded-full border border-gray-300"
-                      style={{ backgroundColor: color.toLowerCase() === 'black' ? '#000' : color.toLowerCase() === 'white' ? '#fff' : color.toLowerCase() }}
-                      title={color}
-                    />
-                  ))}
-                  {product.colors.length > 4 && (
-                    <div className="w-4 h-4 rounded-full border border-gray-300 bg-gray-100 flex items-center justify-center text-xs">
-                      +{product.colors.length - 4}
-                    </div>
-                  )}
-                </div>
-              )}
-              
-              {product.sizes && product.sizes.length > 0 && (
-                <div className="text-xs text-muted-foreground">
-                  Sizes: {product.sizes.slice(0, 3).join(', ')}
-                  {product.sizes.length > 3 && ` +${product.sizes.length - 3}`}
-                </div>
-              )}
-            </div>
-            
             {/* Actions */}
-            <div className="flex items-center justify-between pt-2">
-              <div className="flex items-center gap-2">
-                <Badge variant={product.inStock ? "secondary" : "destructive"} className="text-xs">
-                  {product.inStock ? 'In Stock' : 'Out of Stock'}
-                </Badge>
-                
-                {product.viewCount && (
-                  <div className="flex items-center text-xs text-muted-foreground">
-                    <Eye className="h-3 w-3 mr-1" />
-                    {product.viewCount.toLocaleString()}
-                  </div>
-                )}
-              </div>
+            <div className="flex items-center justify-between pt-1">
+              <span className={`text-xs ${product.inStock ? 'text-green-600' : 'text-red-600'}`}>
+                {product.inStock ? `${product.stockLevel} in stock` : 'Out of stock'}
+              </span>
               
-              <Button size="sm" disabled={!product.inStock}>
-                <ShoppingCart className="h-4 w-4 mr-1" />
-                Add to Cart
+              <Button size="sm" disabled={!product.inStock} className="h-8 text-xs px-2">
+                <ShoppingCart className="h-3 w-3 mr-1" />
+                Add
               </Button>
             </div>
           </div>
