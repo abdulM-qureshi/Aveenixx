@@ -165,14 +165,14 @@ export default function CategoryNavigation() {
                 <Menu className="h-4 w-4" />
               </Button>
               {sidebarOpen && (
-                <h2 className="font-semibold text-foreground">Categories</h2>
+                <h2 className="font-semibold text-foreground">All Categories</h2>
               )}
             </div>
           </div>
 
           <div className="h-[calc(100vh-120px)] overflow-y-auto">
             <div className="p-2">
-              {unifiedCategories.map((category) => (
+              {unifiedCategories.filter(category => category.slug !== 'all' && category.name !== 'All Categories').map((category) => (
                 <button
                   key={category.slug}
                   onClick={() => handleCategorySelect(category.slug)}
