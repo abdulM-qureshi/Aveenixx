@@ -793,9 +793,9 @@ function CategoriesPage() {
             )}
 
             {/* Action Buttons - Show on hover for Sony WH-1000XM5 and MacBook Pro 16", always visible for others */}
-            <div className={`absolute top-2 right-2 flex flex-col gap-1 ${
+            <div className={`absolute top-2 right-2 flex flex-col gap-1 transition-opacity duration-300 ${
               product.name === "Sony WH-1000XM5" || product.name === "MacBook Pro 16\""
-                ? 'opacity-0 group-hover:opacity-100 transition-opacity duration-300' 
+                ? 'opacity-0 group-hover:opacity-100' 
                 : ''
             }`}>
               <Button
@@ -840,6 +840,21 @@ function CategoriesPage() {
             </div>
 
 
+
+            {/* Bell icon for Sony WH-1000XM5 and MacBook Pro 16" */}
+            {(product.name === "Sony WH-1000XM5" || product.name === "MacBook Pro 16\"") && (
+              <div className="absolute top-2 left-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-8 h-8 p-0 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm shadow-lg border-gray-200 dark:border-gray-600"
+                  onClick={() => togglePriceAlert(product.id)}
+                >
+                  <Bell className={`h-4 w-4 ${priceAlerts.includes(product.id) ? 'fill-current' : 'text-gray-600 dark:text-gray-300'}`}
+                        style={{color: priceAlerts.includes(product.id) ? 'var(--primary-color)' : undefined}} />
+                </Button>
+              </div>
+            )}
 
             {/* Badges - Hide all badges for Sony WH-1000XM5 and MacBook Pro 16" */}
             {product.name !== "Sony WH-1000XM5" && product.name !== "MacBook Pro 16\"" && (
