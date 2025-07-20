@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'wouter';
-import { MainEcommerceLayout } from '@/components/layout/MainEcommerceLayout';
+import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -183,7 +183,7 @@ const mockProducts = [
   }
 ];
 
-export function CategoriesEnterprise() {
+function CategoriesEnterprise() {
   const [expandedCategories, setExpandedCategories] = useState<string[]>(['electronics']);
   const [selectedCategory, setSelectedCategory] = useState<string>('');
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('');
@@ -546,3 +546,5 @@ export function CategoriesEnterprise() {
     </MainEcommerceLayout>
   );
 }
+
+export default CategoriesEnterprise;
