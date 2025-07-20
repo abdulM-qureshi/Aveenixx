@@ -32,7 +32,7 @@ export default function CategoriesPage() {
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 5000]);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [ratingFilter, setRatingFilter] = useState(0);
-  const [showInStockOnly, setShowInStockOnly] = useState(false);
+
   const [showOnSaleOnly, setShowOnSaleOnly] = useState(false);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const [allExpanded, setAllExpanded] = useState(false);
@@ -406,11 +406,9 @@ export default function CategoriesPage() {
     setPriceRange([0, 5000]);
     setSelectedBrands([]);
     setRatingFilter(0);
-    setShowInStockOnly(false);
     setShowOnSaleOnly(false);
     setSelectedCategory('all');
     setSelectedSubcategory('');
-    setCurrentPage(1);
   };
 
   // Load saved filters and recently viewed from localStorage
@@ -439,7 +437,7 @@ export default function CategoriesPage() {
         priceRange,
         brands: selectedBrands,
         rating: ratingFilter,
-        inStockOnly: showInStockOnly,
+
         onSaleOnly: showOnSaleOnly
       },
       savedAt: new Date().toISOString(),
@@ -461,9 +459,7 @@ export default function CategoriesPage() {
     setPriceRange(filters.priceRange);
     setSelectedBrands(filters.brands);
     setRatingFilter(filters.rating);
-    setShowInStockOnly(filters.inStockOnly);
     setShowOnSaleOnly(filters.onSaleOnly);
-    setCurrentPage(1);
     setShowFilterHistory(false);
   };
 
@@ -564,8 +560,7 @@ export default function CategoriesPage() {
       // Rating filter
       if (ratingFilter > 0 && product.rating < ratingFilter) return false;
       
-      // Stock filter
-      if (showInStockOnly && !product.inStock) return false;
+
       
       // Sale filter
       if (showOnSaleOnly && product.originalPrice <= product.price) return false;
@@ -596,7 +591,7 @@ export default function CategoriesPage() {
     }
 
     return filtered;
-  }, [selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, showInStockOnly, showOnSaleOnly, sortBy]);
+  }, [selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, showOnSaleOnly, sortBy]);
 
   // Load More functionality (replaces pagination)
   const loadMoreProducts = async () => {
@@ -620,10 +615,9 @@ export default function CategoriesPage() {
     if (priceRange[0] > 0 || priceRange[1] < 5000) count++;
     if (selectedBrands.length > 0) count++;
     if (ratingFilter > 0) count++;
-    if (showInStockOnly) count++;
     if (showOnSaleOnly) count++;
     return count;
-  }, [priceRange, selectedBrands, ratingFilter, showInStockOnly, showOnSaleOnly]);
+  }, [priceRange, selectedBrands, ratingFilter, showOnSaleOnly]);
 
   // Category Tree Component
   const CategoryTree = () => (
@@ -955,7 +949,6 @@ export default function CategoriesPage() {
                     setPriceRange([0, 5000]);
                     setSelectedBrands([]);
                     setRatingFilter(0);
-                    setShowInStockOnly(false);
                     setShowOnSaleOnly(false);
                   }}
                   className="text-xs"
@@ -975,29 +968,19 @@ export default function CategoriesPage() {
           </div>
           
           {/* Quick Filters - Always Visible */}
-          <div className="flex items-center gap-2 mb-3">
-            <Button
-              variant={showInStockOnly ? "default" : "outline"}
-              size="sm"
-              onClick={() => setShowInStockOnly(!showInStockOnly)}
-              className="px-3 text-xs"
-            >
-              In Stock
-            </Button>
-            
+          <div className="flex items-center gap-3 mb-3">
             <Button
               variant={showOnSaleOnly ? "default" : "outline"}
               size="sm"
               onClick={() => setShowOnSaleOnly(!showOnSaleOnly)}
-              className="px-3 text-xs"
             >
               On Sale
             </Button>
             
             {/* Star Rating Dropdown - shows selected rating */}
             <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
-              <SelectTrigger className="w-32 h-9 text-sm">
-                <div className="flex items-center gap-1">
+              <SelectTrigger className="w-36 h-9">
+                <div className="flex items-center gap-2">
                   {ratingFilter === 0 ? (
                     <>
                       <Star className="h-4 w-4" style={{ color: 'var(--primary-color)' }} />
