@@ -238,10 +238,48 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
   const [minRating, setMinRating] = useState(0);
   const [inStockOnly, setInStockOnly] = useState(false);
   const [expandedCategories, setExpandedCategories] = useState<string[]>(['electronics']);
+  
+  // Quick Actions state
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [bookmarkedCategories, setBookmarkedCategories] = useState<string[]>(['electronics', 'fashion']);
+  const [recentlyViewed, setRecentlyViewed] = useState<string[]>(['gaming', 'automotive', 'home-garden', 'fashion', 'electronics']);
+  const [isCompareMode, setIsCompareMode] = useState(false);
 
   const isAdmin = role === 'admin';
   const isVendor = role === 'vendor';
   const hasManagementAccess = isAdmin || isVendor;
+
+  // Quick Actions utility functions
+  const toggleCategorySelection = (categoryId: string) => {
+    setSelectedCategories(prev => 
+      prev.includes(categoryId) 
+        ? prev.filter(id => id !== categoryId)
+        : [...prev, categoryId]
+    );
+  };
+
+  const toggleBookmark = (categoryId: string) => {
+    setBookmarkedCategories(prev => 
+      prev.includes(categoryId)
+        ? prev.filter(id => id !== categoryId)
+        : [...prev, categoryId]
+    );
+  };
+
+  const visitCategory = (categoryId: string) => {
+    setRecentlyViewed(prev => {
+      const filtered = prev.filter(id => id !== categoryId);
+      return [categoryId, ...filtered].slice(0, 5);
+    });
+  };
+
+  const addPopularItemsToCart = (categoryId: string) => {
+    const category = mockCategories.find(cat => cat.id === categoryId);
+    if (category) {
+      console.log(`Adding popular items from ${category.name} to cart`);
+      // Here you would integrate with your cart system
+    }
+  };
 
   // Filter categories based on active tab
   const getFilteredCategories = () => {
@@ -331,7 +369,37 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
             Trending
           </Badge>
         )}
+        
+        {/* Quick Action Buttons */}
+        <div className="absolute top-2 left-2 flex gap-1">
+          <Button
+            size="sm"
+            variant={bookmarkedCategories.includes(category.id) ? 'default' : 'secondary'}
+            className="w-8 h-8 p-0"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleBookmark(category.id);
+            }}
+          >
+            <Heart className={`h-3 w-3 ${bookmarkedCategories.includes(category.id) ? 'fill-current' : ''}`} />
+          </Button>
+          
+          {isCompareMode && (
+            <Button
+              size="sm"
+              variant={selectedCategories.includes(category.id) ? 'default' : 'secondary'}
+              className="w-8 h-8 p-0"
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleCategorySelection(category.id);
+              }}
+            >
+              <BarChart3 className="h-3 w-3" />
+            </Button>
+          )}
+        </div>
       </div>
+      
       <CardContent className="p-4">
         <div className="flex items-start justify-between mb-2">
           <div className="flex items-center gap-2">
@@ -374,10 +442,25 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
           </div>
         )}
 
-        <Button className="w-full" variant="outline">
-          <Eye className="h-4 w-4 mr-2" />
-          View Products
-        </Button>
+        {/* Action Buttons */}
+        <div className="flex gap-2">
+          <Button 
+            className="flex-1" 
+            variant="outline"
+            onClick={() => visitCategory(category.id)}
+          >
+            <Eye className="h-4 w-4 mr-2" />
+            View Products
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => addPopularItemsToCart(category.id)}
+            title="Add popular items to cart"
+          >
+            <Plus className="h-4 w-4" />
+          </Button>
+        </div>
       </CardContent>
     </Card>
   );
@@ -388,20 +471,46 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
         {/* Breadcrumb Navigation */}
         <div className="bg-white dark:bg-gray-800 border-b">
           <div className="max-w-7xl mx-auto px-4 py-3">
-            <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
-              <Link href="/" className="hover:text-primary flex items-center transition-colors">
-                <HomeIcon className="w-4 h-4 mr-1" />
-                Home
-              </Link>
-              <ChevronRight className="w-4 h-4" />
-              <Link href="/test-api" className="hover:text-primary transition-colors">
-                Test Tools
-              </Link>
-              <ChevronRight className="w-4 h-4" />
-              <span className="text-foreground font-medium">
-                Categories Enterprise
-              </span>
-            </nav>
+            <div className="flex flex-col space-y-2">
+              <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
+                <Link href="/" className="hover:text-primary flex items-center transition-colors">
+                  <HomeIcon className="w-4 h-4 mr-1" />
+                  Home
+                </Link>
+                <ChevronRight className="w-4 h-4" />
+                <Link href="/test-api" className="hover:text-primary transition-colors">
+                  Test Tools
+                </Link>
+                <ChevronRight className="w-4 h-4" />
+                <span className="text-foreground font-medium">
+                  Categories Enterprise
+                </span>
+              </nav>
+
+              {/* Recently Viewed Categories */}
+              {recentlyViewed.length > 0 && (
+                <div className="flex items-center space-x-2 text-xs">
+                  <span className="text-muted-foreground">Recently viewed:</span>
+                  <div className="flex items-center space-x-1">
+                    {recentlyViewed.slice(0, 5).map((categoryId, index) => {
+                      const category = mockCategories.find(cat => cat.id === categoryId);
+                      return category ? (
+                        <div key={categoryId} className="flex items-center">
+                          {index > 0 && <ChevronRight className="w-3 h-3 mx-1 text-muted-foreground" />}
+                          <Button 
+                            variant="link" 
+                            className="p-0 h-auto text-xs text-primary hover:underline"
+                            onClick={() => visitCategory(categoryId)}
+                          >
+                            {category.name}
+                          </Button>
+                        </div>
+                      ) : null;
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
@@ -609,6 +718,14 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
 
                 <div className="flex items-center gap-2">
                   <Button
+                    variant={isCompareMode ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setIsCompareMode(!isCompareMode)}
+                  >
+                    <BarChart3 className="h-4 w-4 mr-1" />
+                    Compare ({selectedCategories.length})
+                  </Button>
+                  <Button
                     variant={viewMode === 'grid' ? 'default' : 'outline'}
                     size="sm"
                     onClick={() => setViewMode('grid')}
@@ -624,6 +741,54 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
                   </Button>
                 </div>
               </div>
+
+              {/* Compare Categories Panel */}
+              {isCompareMode && selectedCategories.length > 0 && (
+                <Card className="mb-6">
+                  <CardHeader>
+                    <CardTitle className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <BarChart3 className="h-5 w-5" />
+                        Comparing Categories ({selectedCategories.length})
+                      </div>
+                      <Button 
+                        variant="ghost" 
+                        size="sm"
+                        onClick={() => {
+                          setSelectedCategories([]);
+                          setIsCompareMode(false);
+                        }}
+                      >
+                        Clear All
+                      </Button>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {selectedCategories.map(categoryId => {
+                        const category = mockCategories.find(cat => cat.id === categoryId);
+                        if (!category) return null;
+                        return (
+                          <div key={categoryId} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
+                            <div className="flex items-center gap-2">
+                              <category.icon className="h-4 w-4" />
+                              <span className="font-medium">{category.name}</span>
+                              <Badge variant="secondary">{category.productCount}</Badge>
+                            </div>
+                            <Button 
+                              variant="ghost" 
+                              size="sm"
+                              onClick={() => toggleCategorySelection(categoryId)}
+                            >
+                              ×
+                            </Button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
 
               {/* Categories Grid */}
               <div className={`grid gap-3 ${viewMode === 'grid' ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5' : 'grid-cols-1'}`}>
