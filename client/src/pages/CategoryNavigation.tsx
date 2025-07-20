@@ -160,7 +160,15 @@ export default function CategoryNavigation() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="p-2"
+                className={cn(
+                  "p-2 rounded-lg transition-colors",
+                  selectedCategory === 'all' 
+                    ? "text-black" 
+                    : "text-foreground hover:bg-muted"
+                )}
+                style={{
+                  backgroundColor: selectedCategory === 'all' ? 'var(--primary-color)' : 'transparent'
+                }}
               >
                 <Menu className="h-4 w-4" />
               </Button>
