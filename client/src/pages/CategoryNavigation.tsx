@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
-import { Search, Menu, Star, ShoppingCart, ExternalLink } from "lucide-react";
+import { Search, Menu, Star, ShoppingCart, ExternalLink, Home, Grid, List, Filter, Check, Clock, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Unified categories matching the database structure
@@ -53,6 +53,16 @@ export default function CategoryNavigation() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [showFilters, setShowFilters] = useState(false);
+  const [filterTab, setFilterTab] = useState('main');
+  const [quickFilters, setQuickFilters] = useState({
+    inStock: false,
+    onSale: false,
+    new: false,
+    fourStars: false
+  });
+  const [priceRange, setPriceRange] = useState([0, 1000]);
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
 
   // Extract category from URL params
   useEffect(() => {
@@ -148,7 +158,231 @@ export default function CategoryNavigation() {
 
   return (
     <MainEcommerceLayout showSearch={true} searchValue={searchTerm} onSearchChange={setSearchTerm}>
+      {/* Breadcrumb Navigation */}
+      <div className="bg-background border-b px-6 py-3">
+        <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+          <Link href="/" className="hover:text-foreground transition-colors">
+            <Home className="h-4 w-4" />
+          </Link>
+          <span>›</span>
+          <Link href="/shop" className="hover:text-foreground transition-colors">
+            Shop
+          </Link>
+          <span>›</span>
+          <span className="text-foreground font-medium">All Categories</span>
+        </div>
+      </div>
+      
+      {/* Sorting and View Controls */}
+      <div className="bg-background border-b px-6 py-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <select className="border rounded-lg px-4 py-2 text-sm bg-background">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Customer Rating</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+          
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowFilters(!showFilters)}
+              className="flex items-center gap-2 px-3"
+            >
+              <Filter className="h-4 w-4" />
+              Filters
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="p-2"
+              style={{
+                backgroundColor: 'var(--primary-color)',
+                color: 'black',
+                borderColor: 'var(--primary-color)'
+              }}
+            >
+              <Grid className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="p-2"
+            >
+              <List className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
+      </div>
+      
+      {/* Quick Filters */}
+      <div className="bg-background border-b px-6 py-3">
+        <div className="flex items-center gap-4">
+          <span className="text-sm font-medium text-foreground">Quick Filters:</span>
+          
+          <button
+            onClick={() => setQuickFilters(prev => ({ ...prev, inStock: !prev.inStock }))}
+            className={cn(
+              "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
+              quickFilters.inStock 
+                ? "bg-green-100 border-green-300 text-green-800"
+                : "bg-background border-gray-300 text-foreground hover:bg-muted"
+            )}
+          >
+            <Check className="h-3 w-3" />
+            In Stock
+          </button>
+          
+          <button
+            onClick={() => setQuickFilters(prev => ({ ...prev, onSale: !prev.onSale }))}
+            className={cn(
+              "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
+              quickFilters.onSale 
+                ? "text-black border-transparent" 
+                : "bg-background border-gray-300 text-foreground hover:bg-muted"
+            )}
+            style={{
+              backgroundColor: quickFilters.onSale ? 'var(--primary-color)' : 'transparent'
+            }}
+          >
+            <span className="w-3 h-3 rounded-full" style={{ backgroundColor: quickFilters.onSale ? 'black' : 'var(--primary-color)' }}></span>
+            On Sale
+          </button>
+          
+          <button
+            onClick={() => setQuickFilters(prev => ({ ...prev, new: !prev.new }))}
+            className={cn(
+              "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
+              quickFilters.new 
+                ? "bg-blue-100 border-blue-300 text-blue-800"
+                : "bg-background border-gray-300 text-foreground hover:bg-muted"
+            )}
+          >
+            <Clock className="h-3 w-3" />
+            New
+          </button>
+          
+          <button
+            onClick={() => setQuickFilters(prev => ({ ...prev, fourStars: !prev.fourStars }))}
+            className={cn(
+              "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
+              quickFilters.fourStars 
+                ? "bg-yellow-100 border-yellow-300 text-yellow-800"
+                : "bg-background border-gray-300 text-foreground hover:bg-muted"
+            )}
+          >
+            <Star className="h-3 w-3" />
+            4+ Stars
+          </button>
+        </div>
+      </div>
+      
       <div className="flex min-h-screen bg-background">
+        {/* Advanced Filters Panel */}
+        {showFilters && (
+          <div className="w-80 bg-card border-r p-4">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <Filter className="h-4 w-4" />
+                <span className="font-semibold">Filters</span>
+              </div>
+              <button
+                onClick={() => setShowFilters(false)}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                Clear All
+              </button>
+            </div>
+            
+            {/* Filter Tabs */}
+            <div className="flex bg-muted rounded-lg p-1 mb-6">
+              <button
+                onClick={() => setFilterTab('main')}
+                className={cn(
+                  "flex-1 py-2 px-4 rounded-md text-sm font-medium transition-colors",
+                  filterTab === 'main' 
+                    ? "bg-background text-foreground shadow-sm" 
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                Main
+              </button>
+              <button
+                onClick={() => setFilterTab('advanced')}
+                className={cn(
+                  "flex-1 py-2 px-4 rounded-md text-sm font-medium transition-colors",
+                  filterTab === 'advanced' 
+                    ? "bg-background text-foreground shadow-sm" 
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                Advanced
+              </button>
+            </div>
+            
+            {/* Price Range */}
+            <div className="mb-6">
+              <h3 className="font-medium mb-3">Price Range</h3>
+              <div className="space-y-3">
+                <div className="relative">
+                  <div className="h-2 bg-muted rounded-full">
+                    <div 
+                      className="h-2 rounded-full"
+                      style={{ 
+                        backgroundColor: 'var(--primary-color)',
+                        width: `${(priceRange[1] / 1000) * 100}%`
+                      }}
+                    ></div>
+                  </div>
+                </div>
+                <div className="flex justify-between text-sm text-muted-foreground">
+                  <span>$0</span>
+                  <span>$1000</span>
+                </div>
+              </div>
+            </div>
+            
+            {/* Brands */}
+            <div className="mb-6">
+              <h3 className="font-medium mb-3">Brands</h3>
+              <div className="space-y-2 max-h-64 overflow-y-auto">
+                {[
+                  { name: 'All Brands', count: 20 },
+                  { name: 'TechSound', count: 1 },
+                  { name: 'FitTech', count: 1 },
+                  { name: 'ComfortSeating', count: 1 },
+                  { name: 'BrewMaster', count: 1 },
+                  { name: 'ChefPro', count: 1 },
+                  { name: 'CottonCraft', count: 1 }
+                ].map((brand) => (
+                  <div key={brand.name} className="flex items-center justify-between">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={selectedBrands.includes(brand.name)}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedBrands([...selectedBrands, brand.name]);
+                          } else {
+                            setSelectedBrands(selectedBrands.filter(b => b !== brand.name));
+                          }
+                        }}
+                        className="rounded border-gray-300"
+                      />
+                      <span className="text-sm">{brand.name}</span>
+                    </label>
+                    <span className="text-xs text-muted-foreground">{brand.count}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+        
         {/* Sidebar Navigation */}
         <div className={cn(
           "bg-card border-r transition-all duration-300",
