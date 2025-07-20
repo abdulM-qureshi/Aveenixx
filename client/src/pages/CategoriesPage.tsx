@@ -508,7 +508,7 @@ export default function CategoriesPage() {
           />
           
           {/* Action Icons - Hidden by default, show on hover */}
-          <div className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+          <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-10">
             <div className="flex flex-col gap-1">
               {/* Compare */}
               <button 
