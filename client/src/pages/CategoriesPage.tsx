@@ -195,6 +195,111 @@ export default function CategoriesPage() {
       images: [
         'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=center'
       ]
+    },
+    {
+      id: '9',
+      name: 'Mechanical Keyboard RGB',
+      image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=300&h=300&fit=crop&crop=center',
+      price: 159.99,
+      originalPrice: 199.99,
+      rating: 4.6,
+      reviewCount: 312,
+      brand: 'KeyTech',
+      categoryId: 'electronics',
+      inStock: true,
+      images: [
+        'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=300&h=300&fit=crop&crop=center'
+      ]
+    },
+    {
+      id: '10',
+      name: 'Wireless Gaming Mouse',
+      image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?w=300&h=300&fit=crop&crop=center',
+      price: 69.99,
+      originalPrice: 89.99,
+      rating: 4.4,
+      reviewCount: 198,
+      brand: 'GameGear',
+      categoryId: 'electronics',
+      inStock: true,
+      images: [
+        'https://images.unsplash.com/photo-1527814050087-3793815479db?w=300&h=300&fit=crop&crop=center'
+      ]
+    },
+    {
+      id: '11',
+      name: 'Leather Laptop Bag',
+      image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&h=300&fit=crop&crop=center',
+      price: 89.99,
+      originalPrice: 119.99,
+      rating: 4.3,
+      reviewCount: 156,
+      brand: 'CarryStyle',
+      categoryId: 'fashion',
+      inStock: true,
+      images: [
+        'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&h=300&fit=crop&crop=center'
+      ]
+    },
+    {
+      id: '12',
+      name: 'Portable Phone Stand',
+      image: 'https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=300&fit=crop&crop=center',
+      price: 24.99,
+      originalPrice: 34.99,
+      rating: 4.1,
+      reviewCount: 234,
+      brand: 'StandPro',
+      categoryId: 'electronics',
+      inStock: true,
+      images: [
+        'https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=300&fit=crop&crop=center'
+      ]
+    },
+    {
+      id: '13',
+      name: 'USB-C Hub 7-in-1',
+      image: 'https://images.unsplash.com/photo-1625842268584-8f3296236761?w=300&h=300&fit=crop&crop=center',
+      price: 49.99,
+      originalPrice: 69.99,
+      rating: 4.5,
+      reviewCount: 178,
+      brand: 'HubTech',
+      categoryId: 'electronics',
+      inStock: true,
+      images: [
+        'https://images.unsplash.com/photo-1625842268584-8f3296236761?w=300&h=300&fit=crop&crop=center'
+      ]
+    },
+    {
+      id: '14',
+      name: 'Modern Desk Organizer',
+      image: 'https://images.unsplash.com/photo-1586473219010-2ffc57b0d282?w=300&h=300&fit=crop&crop=center',
+      price: 39.99,
+      originalPrice: 54.99,
+      rating: 4.2,
+      reviewCount: 145,
+      brand: 'OrganizeIt',
+      categoryId: 'furniture',
+      inStock: true,
+      images: [
+        'https://images.unsplash.com/photo-1586473219010-2ffc57b0d282?w=300&h=300&fit=crop&crop=center'
+      ]
+    },
+    {
+      id: '15',
+      name: 'Ceramic Dinnerware Set',
+      image: 'https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=300&h=300&fit=crop&crop=center',
+      price: 79.99,
+      originalPrice: 99.99,
+      rating: 4.4,
+      reviewCount: 189,
+      brand: 'KitchenCraft',
+      categoryId: 'kitchen',
+      inStock: true,
+      images: [
+        'https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=300&h=300&fit=crop&crop=center'
+      ]
     }
   ];
 
@@ -658,7 +763,7 @@ export default function CategoriesPage() {
             
             {/* Products Display */}
             <div className={viewMode === 'grid' ? 
-              "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" :
+              "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4" :
               "space-y-4"
             }>
               {getCurrentPageProducts().map(product => (
