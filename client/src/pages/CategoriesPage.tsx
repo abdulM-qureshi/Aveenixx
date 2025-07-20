@@ -1260,24 +1260,21 @@ function CategoriesPage() {
 
   return (
     <MainEcommerceLayout>
-      <div className="w-full px-6 py-6">
-        <div className="flex gap-8 max-w-[1500px] mx-auto">
+      <div className="w-full px-4 py-5">
+        <div className="flex flex-col lg:flex-row gap-6 max-w-[1500px] mx-auto">
           {/* Left Sidebar - Categories and Filters */}
-          <div className={`w-80 flex-shrink-0 ${stickyCategories ? 'sticky top-6' : ''}`}>
+          <div className={`w-full lg:w-80 flex-shrink-0 ${stickyCategories ? 'lg:sticky lg:top-6' : ''}`}>
             {/* Categories */}
-            <Card className="mb-4">
-              <CardContent className="p-4">
+            <Card className="mb-3">
+              <CardContent className="p-3">
                 {/* Compare Products Badge */}
                 {compareProducts.length > 0 && (
-                  <div className="mb-4">
-                    <Badge className="bg-blue-500">
+                  <div className="mb-3">
+                    <Badge className="bg-primary text-primary-foreground">
                       Compare ({compareProducts.length})
                     </Badge>
                   </div>
                 )}
-                
-
-                
                 <CategoryTree />
               </CardContent>
             </Card>
@@ -1289,14 +1286,13 @@ function CategoriesPage() {
           {/* Right Content - Products */}
           <div className="flex-1">
             {/* Controls */}
-            <div className="mb-6">
-              <div className="flex items-center gap-4 flex-wrap">
-                
+            <div className="mb-5">
+              <div className="flex items-center gap-3 flex-wrap">
                 {/* Enhanced Sort Options */}
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 dark:bg-gray-800"
+                  className="px-3 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background text-foreground"
                 >
                   <option value="featured">Featured</option>
                   <option value="price-low">Price: Low to High</option>
@@ -1308,7 +1304,7 @@ function CategoriesPage() {
                 </select>
 
                 {/* View Mode Toggle */}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1">
                   <Button
                     variant={viewMode === 'grid' ? 'default' : 'outline'}
                     size="sm"
@@ -1332,12 +1328,12 @@ function CategoriesPage() {
                 </Button>
               </div>
               
-              {/* Results Info and Quick Actions */}
-              <div className="flex items-center justify-between flex-wrap gap-2">
+              {/* Results Info */}
+              <div className="flex items-center justify-between flex-wrap gap-2 mt-3">
                 <div className="text-sm text-muted-foreground">
                   {getPaginatedProducts().length} of {getFilteredProducts().length} products
                   {userLocation && (
-                    <span className="ml-2 text-green-600">
+                    <span className="ml-2" style={{color: 'var(--primary-color)'}}>
                       • Showing results for {userLocation}
                     </span>
                   )}
@@ -1363,8 +1359,8 @@ function CategoriesPage() {
 
             {/* Products Grid/List */}
             <div className={viewMode === 'grid' 
-              ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4' 
-              : 'space-y-4'
+              ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3' 
+              : 'space-y-3'
             }>
               {getPaginatedProducts().map(product => (
                 <ProductCard key={product.id} product={product} />
@@ -1373,7 +1369,7 @@ function CategoriesPage() {
 
             {/* Load More / Infinite Scroll */}
             {getPaginatedProducts().length < getFilteredProducts().length && (
-              <div className="flex justify-center mt-8">
+              <div className="flex justify-center mt-6">
                 <Button 
                   onClick={loadMoreProducts}
                   disabled={loadingMore}
@@ -1391,15 +1387,13 @@ function CategoriesPage() {
 
             {/* No products message */}
             {getFilteredProducts().length === 0 && (
-              <div className="text-center py-12">
-                <div className="mb-4">
-                  <Search className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
-                </div>
+              <div className="text-center py-10">
+                <Search className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
                 <p className="text-lg font-medium mb-2">No products found</p>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Try adjusting your search terms or filters
+                  Try adjusting your filters or browse different categories
                 </p>
-                <div className="flex justify-center gap-2">
+                <div className="flex flex-col sm:flex-row justify-center gap-2">
                   <Button 
                     variant="outline" 
                     onClick={() => {
@@ -1415,8 +1409,8 @@ function CategoriesPage() {
                   >
                     Clear All Filters
                   </Button>
-                  <Button onClick={() => searchInputRef.current?.focus()}>
-                    Try New Search
+                  <Button>
+                    Browse Categories
                   </Button>
                 </div>
               </div>
