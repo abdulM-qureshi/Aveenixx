@@ -920,8 +920,13 @@ export default function CategoriesPage() {
             {/* Enhanced View and Sort Controls */}
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-3">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                {/* Enhanced Products Count - Now on LEFT */}
+                <div className="text-base font-semibold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-700 px-4 py-2 rounded-lg">
+                  Showing <span style={{ color: 'var(--primary-color)' }}>{getCurrentPageProducts().length}</span> of <span style={{ color: 'var(--primary-color)' }}>{filteredProducts.length}</span> products
+                </div>
+                
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                  {/* Enhanced View Toggle */}
+                  {/* Enhanced View Toggle - Now on RIGHT */}
                   <div className="flex items-center gap-1 p-1 bg-gray-100 dark:bg-gray-700 rounded-lg">
                     <Button
                       variant={viewMode === 'grid' ? 'default' : 'ghost'}
@@ -945,7 +950,7 @@ export default function CategoriesPage() {
                     </Button>
                   </div>
                   
-                  {/* Sort Selector */}
+                  {/* Sort Selector - Now on RIGHT */}
                   <Select value={sortBy} onValueChange={setSortBy}>
                     <SelectTrigger className="w-48">
                       <SelectValue placeholder="Sort by" />
@@ -960,7 +965,7 @@ export default function CategoriesPage() {
                     </SelectContent>
                   </Select>
 
-                  {/* Active Filters Indicator */}
+                  {/* Active Filters Indicator - Now on RIGHT */}
                   {activeFiltersCount > 0 && (
                     <Badge 
                       variant="secondary" 
@@ -970,11 +975,6 @@ export default function CategoriesPage() {
                       {activeFiltersCount} filter{activeFiltersCount > 1 ? 's' : ''} active
                     </Badge>
                   )}
-                </div>
-                
-                {/* Enhanced Products Count */}
-                <div className="text-base font-semibold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-700 px-4 py-2 rounded-lg">
-                  Showing <span style={{ color: 'var(--primary-color)' }}>{getCurrentPageProducts().length}</span> of <span style={{ color: 'var(--primary-color)' }}>{filteredProducts.length}</span> products
                 </div>
               </div>
             </div>
