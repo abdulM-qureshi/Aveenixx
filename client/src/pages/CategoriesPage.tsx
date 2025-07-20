@@ -994,65 +994,65 @@ export default function CategoriesPage() {
             
             {/* Star Rating Dropdown - inline with other buttons */}
             <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
-              <SelectTrigger className="w-32">
-                <div className="flex items-center gap-1">
-                  <Star className="h-3 w-3" style={{ color: 'var(--primary-color)' }} />
+              <SelectTrigger className="w-36 h-9 text-sm">
+                <div className="flex items-center gap-2">
+                  <Star className="h-4 w-4" style={{ color: 'var(--primary-color)' }} />
                   <SelectValue placeholder="Any Rating" />
                 </div>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="0">
                   <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 flex items-center justify-center text-xs" style={{ color: 'var(--primary-color)' }}>✓</span>
-                    <span className="text-xs">Any Rating</span>
+                    <span className="w-4 h-4 flex items-center justify-center text-sm" style={{ color: 'var(--primary-color)' }}>✓</span>
+                    <span>Any Rating</span>
                   </div>
                 </SelectItem>
                 <SelectItem value="1">
                   <div className="flex items-center gap-2">
-                    <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                    <span className="text-xs">1+ Stars</span>
+                    <Star className="h-4 w-4 fill-current" style={{ color: 'var(--primary-color)' }} />
+                    <span>1+ Stars</span>
                   </div>
                 </SelectItem>
                 <SelectItem value="2">
                   <div className="flex items-center gap-2">
                     <div className="flex">
-                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
                     </div>
-                    <span className="text-xs">2+ Stars</span>
+                    <span>2+ Stars</span>
                   </div>
                 </SelectItem>
                 <SelectItem value="3">
                   <div className="flex items-center gap-2">
                     <div className="flex">
-                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
                     </div>
-                    <span className="text-xs">3+ Stars</span>
+                    <span>3+ Stars</span>
                   </div>
                 </SelectItem>
                 <SelectItem value="4">
                   <div className="flex items-center gap-2">
                     <div className="flex">
-                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
                     </div>
-                    <span className="text-xs">4+ Stars</span>
+                    <span>4+ Stars</span>
                   </div>
                 </SelectItem>
                 <SelectItem value="5">
                   <div className="flex items-center gap-2">
                     <div className="flex">
-                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-2.5 w-2.5 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
                     </div>
-                    <span className="text-xs">5 Stars</span>
+                    <span>5 Stars</span>
                   </div>
                 </SelectItem>
               </SelectContent>
