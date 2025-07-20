@@ -243,34 +243,6 @@ const products = [
     tags: ['audio', 'wireless', 'noise-canceling']
   },
   {
-    id: 'prod-5',
-    name: 'iPad Air 11"',
-    price: 899,
-    originalPrice: 999,
-    rating: 4.7,
-    reviews: 1523,
-    brand: 'Apple',
-    image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=300&h=300&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=300&h=300&fit=crop',
-      'https://images.unsplash.com/photo-1561154464-82e9adf32764?w=300&h=300&fit=crop'
-    ],
-    categoryId: 'laptops',
-    trending: false,
-    inStock: true,
-    stockLevel: 18,
-    colors: ['Space Gray', 'Starlight', 'Pink', 'Blue'],
-    sizes: [],
-    description: 'Versatile tablet with M2 chip perfect for work and creativity',
-    features: ['M2 Chip', '11-inch Display', 'All-Day Battery', 'Apple Pencil Ready'],
-    saleEndTime: null,
-    isOnSale: true,
-    viewCount: 9340,
-    isPopularInArea: true,
-    priceHistory: [999, 949, 899],
-    tags: ['tablet', 'creative', 'portable']
-  },
-  {
     id: 'prod-6',
     name: "Men's Casual Shirt",
     price: 39,
@@ -786,90 +758,7 @@ function CategoriesPage() {
 
 
 
-    // Special iPad Air 11" styling
-    if (product.name === "iPad Air 11\"") {
-      return (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-1">
-          {/* Discount Badge */}
-          {discountPercentage > 0 && (
-            <div className="absolute top-3 left-3 z-10">
-              <span className="bg-red-500 text-white text-sm font-bold px-2 py-1 rounded">
-                -{discountPercentage}%
-              </span>
-            </div>
-          )}
-          
-          {/* Product Image */}
-          <div className="relative overflow-hidden">
-            <img 
-              src={product.image} 
-              alt={product.name} 
-              className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
-              onLoad={() => addToRecentlyViewed(product.id)}
-            />
-            
-            {/* All Icons in Vertical Stack */}
-            <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-              <div className="flex flex-col gap-1">
-                <button 
-                  className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
-                  title="Add to Wishlist"
-                  onClick={() => toggleFavorite(product.id)}
-                >
-                  <Heart className={`w-3.5 h-3.5 ${favorites.includes(product.id) ? 'fill-red-500 text-red-500' : ''}`} style={{ color: favorites.includes(product.id) ? '#ef4444' : 'var(--primary-color)' }} />
-                </button>
-                <button 
-                  className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
-                  title="Quick View"
-                  onClick={() => setQuickViewProduct(product)}
-                >
-                  <Eye className="w-3.5 h-3.5" style={{ color: 'var(--primary-color)' }} />
-                </button>
-                <button 
-                  className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" 
-                  title="Compare"
-                  onClick={() => toggleCompare(product.id)}
-                >
-                  <Scale className={`w-3.5 h-3.5 ${compareProducts.includes(product.id) ? 'text-blue-500' : ''}`} style={{ color: compareProducts.includes(product.id) ? '#3b82f6' : 'var(--primary-color)' }} />
-                </button>
-              </div>
-            </div>
-          </div>
-          
-          {/* Product Details */}
-          <div className="p-4">
-            {/* Product Name */}
-            <h3 className="font-semibold text-sm mb-2 text-gray-900 dark:text-white line-clamp-2">
-              {product.name}
-            </h3>
-            
-            {/* Rating */}
-            <div className="flex items-center space-x-1 mb-3">
-              {renderStars(product.rating)}
-              <span className="text-xs text-gray-500 ml-1">({product.reviews})</span>
-            </div>
-            
-            {/* Pricing */}
-            <div className="mb-4">
-              <div className="flex items-center space-x-2">
-                <span className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</span>
-                {product.originalPrice > product.price && (
-                  <span className="text-sm text-gray-500 line-through">${product.originalPrice}</span>
-                )}
-              </div>
-            </div>
-            
-            {/* Add to Cart Button */}
-            <button 
-              className="w-full mt-2 py-1.5 rounded text-sm font-semibold transition-colors text-white hover-color-bg" 
-              style={{ backgroundColor: 'var(--primary-color)' }}
-            >
-              Add to Cart
-            </button>
-          </div>
-        </div>
-      );
-    }
+
 
     // Default card styling for all other products
     return (
