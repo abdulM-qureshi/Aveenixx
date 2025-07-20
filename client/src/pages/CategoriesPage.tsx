@@ -484,8 +484,9 @@ export default function CategoriesPage() {
               <Layers className="h-5 w-5 text-white" />
             </div>
             <div>
-              <h3 className="font-semibold text-lg" style={{ color: 'var(--primary-color)' }}>All Categories</h3>
-              <p className="text-sm text-muted-foreground">Browse all products</p>
+              <h3 className="font-semibold text-lg" style={{ color: 'var(--primary-color)' }}>
+                All Categories <span className="text-sm font-normal text-muted-foreground">Browse all products</span>
+              </h3>
             </div>
           </div>
           <Button
