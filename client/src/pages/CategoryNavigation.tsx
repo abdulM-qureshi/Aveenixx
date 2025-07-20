@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { MainEcommerceLayout } from '@/components/MainEcommerceLayout';
+import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -38,7 +38,7 @@ export default function CategoryNavigation() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [sortBy, setSortBy] = useState('featured');
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(true);
   const [categoriesExpanded, setCategoriesExpanded] = useState(false);
   const [filterTab, setFilterTab] = useState('main');
   const [priceRange, setPriceRange] = useState([0, 1000]);
@@ -111,15 +111,7 @@ export default function CategoryNavigation() {
                 </SelectContent>
               </Select>
               
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setShowFilters(!showFilters)}
-                className="gap-2"
-              >
-                <Filter className="h-4 w-4" />
-                <span className="hidden sm:inline">Filters</span>
-              </Button>
+
               <Button
                 variant="outline"
                 size="sm"
@@ -229,20 +221,11 @@ export default function CategoryNavigation() {
           </div>
 
           {/* Advanced Filters Panel - Below Categories */}
-          {showFilters && (
-            <div className="border-t border-border dark:border-border bg-card dark:bg-card p-4">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <Filter className="h-4 w-4" />
-                  <span className="font-semibold text-foreground dark:text-foreground">Filters</span>
-                </div>
-                <button
-                  onClick={() => setShowFilters(false)}
-                  className="text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground transition-colors"
-                >
-                  Clear All
-                </button>
-              </div>
+          <div className="border-t border-border dark:border-border bg-card dark:bg-card p-4">
+            <div className="flex items-center gap-2 mb-4">
+              <Filter className="h-4 w-4" />
+              <span className="font-semibold text-foreground dark:text-foreground">Filters</span>
+            </div>
               
               {/* Filter Tabs */}
               <div className="flex bg-muted dark:bg-muted rounded-lg p-1 mb-4">
@@ -327,7 +310,7 @@ export default function CategoryNavigation() {
                 </div>
               </div>
             </div>
-          )}
+          </div>
         </div>
 
         {/* Main Content Area */}
