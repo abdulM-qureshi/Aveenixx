@@ -1259,31 +1259,14 @@ function CategoriesPage() {
             {/* Categories */}
             <Card className="mb-4">
               <CardContent className="p-4">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-lg font-semibold flex items-center gap-2">
-                    Categories
-                    {compareProducts.length > 0 && (
-                      <Badge className="bg-blue-500">
-                        Compare ({compareProducts.length})
-                      </Badge>
-                    )}
-                  </h2>
-                  
-                  {/* Clear Category Selection */}
-                  {(selectedCategory || selectedSubcategory) && (
-                    <Button 
-                      variant="ghost" 
-                      size="sm"
-                      onClick={() => {
-                        setSelectedCategory('');
-                        setSelectedSubcategory('');
-                      }}
-                      className="text-xs"
-                    >
-                      View All
-                    </Button>
-                  )}
-                </div>
+                {/* Compare Products Badge */}
+                {compareProducts.length > 0 && (
+                  <div className="mb-4">
+                    <Badge className="bg-blue-500">
+                      Compare ({compareProducts.length})
+                    </Badge>
+                  </div>
+                )}
                 
 
                 
