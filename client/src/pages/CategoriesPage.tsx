@@ -926,7 +926,22 @@ export default function CategoriesPage() {
                 </div>
                 
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                  {/* Enhanced View Toggle - Now on RIGHT */}
+                  {/* Sort Selector - Now FIRST on RIGHT */}
+                  <Select value={sortBy} onValueChange={setSortBy}>
+                    <SelectTrigger className="w-48">
+                      <SelectValue placeholder="Sort by" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="relevance">Most Relevant</SelectItem>
+                      <SelectItem value="price-low">Price: Low to High</SelectItem>
+                      <SelectItem value="price-high">Price: High to Low</SelectItem>
+                      <SelectItem value="rating">Highest Rated</SelectItem>
+                      <SelectItem value="newest">Newest First</SelectItem>
+                      <SelectItem value="bestselling">Best Selling</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  
+                  {/* Enhanced View Toggle - Now SECOND on RIGHT */}
                   <div className="flex items-center gap-1 p-1 bg-gray-100 dark:bg-gray-700 rounded-lg">
                     <Button
                       variant={viewMode === 'grid' ? 'default' : 'ghost'}
@@ -949,21 +964,6 @@ export default function CategoriesPage() {
                       List
                     </Button>
                   </div>
-                  
-                  {/* Sort Selector - Now on RIGHT */}
-                  <Select value={sortBy} onValueChange={setSortBy}>
-                    <SelectTrigger className="w-48">
-                      <SelectValue placeholder="Sort by" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="relevance">Most Relevant</SelectItem>
-                      <SelectItem value="price-low">Price: Low to High</SelectItem>
-                      <SelectItem value="price-high">Price: High to Low</SelectItem>
-                      <SelectItem value="rating">Highest Rated</SelectItem>
-                      <SelectItem value="newest">Newest First</SelectItem>
-                      <SelectItem value="bestselling">Best Selling</SelectItem>
-                    </SelectContent>
-                  </Select>
 
                   {/* Active Filters Indicator - Now on RIGHT */}
                   {activeFiltersCount > 0 && (
