@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
-import { Star, ShoppingCart, ExternalLink, Home, Grid, List, Filter, Check, Clock } from "lucide-react";
+import { Star, ShoppingCart, ExternalLink, Home, Grid, List, Filter, Check, Clock, ChevronLeft, ChevronRight, Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Unified categories matching the database structure
@@ -354,31 +354,44 @@ export default function CategoryNavigation() {
           sidebarOpen ? "w-64" : "w-16"
         )}>
           <div className="p-2 border-b border-border dark:border-border">
-            <button
-              onClick={() => {
-                if (sidebarOpen) {
-                  handleCategorySelect('all');
-                } else {
-                  setSidebarOpen(true);
-                }
-              }}
-              className={cn(
-                "w-full flex items-center gap-2 p-2.5 rounded-lg text-left transition-colors",
-                selectedCategory === 'all' 
-                  ? "text-black font-semibold" 
-                  : "text-foreground dark:text-foreground hover:bg-muted dark:hover:bg-muted"
-              )}
-              style={{
-                backgroundColor: selectedCategory === 'all' ? 'var(--primary-color)' : 'transparent'
-              }}
-            >
-              <span className="text-lg">📋</span>
-              {sidebarOpen && (
-                <span className="flex-1 font-semibold text-sm">
-                  Categories
-                </span>
-              )}
-            </button>
+            <div className="flex items-center justify-between">
+              <button
+                onClick={() => {
+                  if (sidebarOpen) {
+                    handleCategorySelect('all');
+                  } else {
+                    setSidebarOpen(true);
+                  }
+                }}
+                className={cn(
+                  "flex items-center gap-2 p-2.5 rounded-lg text-left transition-colors flex-1",
+                  selectedCategory === 'all' 
+                    ? "text-black font-semibold" 
+                    : "text-foreground dark:text-foreground hover:bg-muted dark:hover:bg-muted"
+                )}
+                style={{
+                  backgroundColor: selectedCategory === 'all' ? 'var(--primary-color)' : 'transparent'
+                }}
+              >
+                <span className="text-lg">📋</span>
+                {sidebarOpen && (
+                  <span className="flex-1 font-semibold text-sm">
+                    Categories
+                  </span>
+                )}
+              </button>
+              <button
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+                className="p-2 text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground transition-colors"
+                title={sidebarOpen ? "Collapse menu" : "Expand menu"}
+              >
+                {sidebarOpen ? (
+                  <ChevronLeft className="h-4 w-4" />
+                ) : (
+                  <ChevronRight className="h-4 w-4" />
+                )}
+              </button>
+            </div>
           </div>
 
           <div className="h-[calc(100vh-200px)] overflow-y-auto">
