@@ -61,26 +61,66 @@ export default function CategoryNavigation() {
     setSelectedCategory(categoryFromUrl);
   }, [location]);
 
-  // Fetch unified products based on selected category
-  const { data: products = [], isLoading } = useQuery({
-    queryKey: ['/api/unified/products/search', selectedCategory, searchTerm],
-    queryFn: async () => {
-      const params = new URLSearchParams();
-      if (selectedCategory !== 'all') params.append('category', selectedCategory);
-      if (searchTerm) params.append('q', searchTerm);
-      params.append('limit', '20');
-      
-      const response = await fetch(`/api/unified/products/search?${params}`);
-      if (!response.ok) throw new Error('Failed to fetch products');
-      return response.json() as UnifiedProduct[];
+  // Mock products data for now
+  const mockProducts: UnifiedProduct[] = [
+    {
+      id: "1",
+      name: "iPhone 15 Pro Max",
+      description: "Latest Apple smartphone with advanced features",
+      price: 1199,
+      originalPrice: 1299,
+      category: "Electronics",
+      brand: "Apple",
+      imageUrl: "https://images.unsplash.com/photo-1592921870789-04563d55041c?w=400",
+      rating: 4.8,
+      reviewCount: 2456,
+      isOnSale: true,
+      discountPercentage: 8,
+      sourcePlatform: 'amazon',
+      productType: 'affiliate',
+      affiliateUrl: "https://amazon.com/iphone15",
+      isInStock: true
     },
-  });
+    {
+      id: "2", 
+      name: "Samsung Galaxy S24 Ultra",
+      description: "Premium Android smartphone with S Pen",
+      price: 999,
+      category: "Electronics",
+      brand: "Samsung", 
+      imageUrl: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400",
+      rating: 4.7,
+      reviewCount: 1876,
+      isOnSale: false,
+      discountPercentage: 0,
+      sourcePlatform: 'aveenix',
+      productType: 'native',
+      isInStock: true
+    }
+  ];
+
+  // Filter products by category and search term
+  const products = (() => {
+    let filtered = mockProducts;
+    if (selectedCategory !== 'all') {
+      filtered = filtered.filter(p => p.category.toLowerCase() === selectedCategory.toLowerCase());
+    }
+    if (searchTerm) {
+      filtered = filtered.filter(p => 
+        p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        p.description?.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    }
+    return filtered;
+  })();
+
+  const isLoading = false;
 
   const handleCategorySelect = (categorySlug: string) => {
     setSelectedCategory(categorySlug);
     const params = new URLSearchParams();
     if (categorySlug !== 'all') params.set('category', categorySlug);
-    const newUrl = `/categories/all${params.toString() ? '?' + params.toString() : ''}`;
+    const newUrl = `/categories${params.toString() ? '?' + params.toString() : ''}`;
     setLocation(newUrl);
   };
 
@@ -107,7 +147,7 @@ export default function CategoryNavigation() {
   const selectedCategoryName = unifiedCategories.find(cat => cat.slug === selectedCategory)?.name || 'All Categories';
 
   return (
-    <MainEcommerceLayout>
+    <MainEcommerceLayout showSearch={true} searchValue={searchTerm} onSearchChange={setSearchTerm}>
       <div className="flex min-h-screen bg-background">
         {/* Sidebar Navigation */}
         <div className={cn(
@@ -118,10 +158,7 @@ export default function CategoryNavigation() {
             <div className="flex items-center justify-between">
               {sidebarOpen && (
                 <div>
-                  <h2 className="font-semibold text-foreground">All Categories</h2>
-                  <Button variant="outline" size="sm" className="mt-2 text-xs">
-                    View All
-                  </Button>
+                  <h2 className="font-semibold text-foreground">Categories</h2>
                 </div>
               )}
               <Button
@@ -177,14 +214,14 @@ export default function CategoryNavigation() {
               </div>
               
               <div className="flex items-center gap-4">
-                <div className="relative">
-                  <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    placeholder="Search products..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 w-80"
-                  />
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <span>Amazon: {products.filter(p => p.sourcePlatform === 'amazon').length}</span>
+                  <span>•</span>
+                  <span>AliExpress: {products.filter(p => p.sourcePlatform === 'aliexpress').length}</span>
+                  <span>•</span>
+                  <span>Walmart: {products.filter(p => p.sourcePlatform === 'walmart').length}</span>
+                  <span>•</span>
+                  <span>AVEENIX: {products.filter(p => p.sourcePlatform === 'aveenix').length}</span>
                 </div>
               </div>
             </div>
