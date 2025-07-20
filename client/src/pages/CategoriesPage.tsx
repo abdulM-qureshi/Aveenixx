@@ -479,7 +479,7 @@ export default function CategoriesPage() {
 
     const renderStars = (rating: number) => {
       return (
-        <div className="flex text-yellow-400 text-sm">
+        <div className="flex text-yellow-400 text-xs">
           {[...Array(5)].map((_, i) => (
             <i key={i} className={`fas fa-star ${i < Math.floor(rating) ? '' : 'opacity-30'}`}></i>
           ))}
