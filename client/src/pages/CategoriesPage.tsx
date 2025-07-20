@@ -921,8 +921,17 @@ export default function CategoriesPage() {
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-3">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                  {/* Enhanced View Toggle */}
+                  {/* Filter and View Toggle Combined */}
                   <div className="flex items-center gap-1 p-1 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                    {/* Filter Button */}
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
+                      className="px-3 py-2"
+                    >
+                      <Filter className="h-4 w-4" />
+                    </Button>
                     <Button
                       variant={viewMode === 'grid' ? 'default' : 'ghost'}
                       size="sm"
