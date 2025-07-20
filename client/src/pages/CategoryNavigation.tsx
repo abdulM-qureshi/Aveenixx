@@ -372,68 +372,50 @@ export default function CategoryNavigation() {
             </button>
           </div>
 
-          <div className="h-[calc(100vh-200px)] overflow-y-auto bg-background dark:bg-background">
-            <div className="p-2 space-y-1">
-              {/* Show only first 5 categories by default, all when expanded */}
-              {unifiedCategories
-                .filter(category => category.slug !== 'all' && category.name !== 'All Categories')
-                .slice(0, categoriesExpanded ? undefined : 5)
-                .map((category) => (
-                  <button
-                    key={category.slug}
-                    onClick={() => handleCategorySelect(category.slug)}
-                    className={cn(
-                      "w-full flex items-center gap-2 p-2.5 rounded-lg text-left transition-colors hover:bg-muted dark:hover:bg-muted",
-                      selectedCategory === category.slug 
-                        ? "text-black font-medium" 
-                        : "text-foreground dark:text-foreground"
-                    )}
-                    style={{
-                      backgroundColor: selectedCategory === category.slug ? 'var(--primary-color)' : 'transparent'
-                    }}
-                  >
-                    <span className="text-lg">{category.icon}</span>
-                    <span className="flex-1 text-sm font-medium">
-                      {category.name}
-                    </span>
-                    {category.isHot && (
-                      <Badge 
-                        variant="destructive" 
-                        className="text-xs px-1.5 py-0.5"
-                        style={{ backgroundColor: 'var(--primary-color)', color: 'black' }}
-                      >
-                        Hot
-                      </Badge>
-                    )}
-                  </button>
-                ))}
-              
-              {/* Show more/less button */}
-              {unifiedCategories.filter(category => category.slug !== 'all' && category.name !== 'All Categories').length > 5 && (
-                <button
-                  onClick={() => setCategoriesExpanded(!categoriesExpanded)}
-                  className="w-full flex items-center justify-center gap-2 p-2.5 rounded-lg text-left transition-colors hover:bg-muted dark:hover:bg-muted text-muted-foreground dark:text-muted-foreground"
-                >
-                  {categoriesExpanded ? (
-                    <>
-                      <ChevronUp className="h-4 w-4" />
-                      <span className="text-sm">Show Less</span>
-                    </>
-                  ) : (
-                    <>
-                      <ChevronDown className="h-4 w-4" />
-                      <span className="text-sm">Show More ({unifiedCategories.length - 6} more)</span>
-                    </>
-                  )}
-                </button>
-              )}
+          {categoriesExpanded && (
+            <div className="h-[calc(100vh-400px)] overflow-y-auto bg-background dark:bg-background">
+              <div className="p-2 space-y-1">
+                {/* Show all categories when expanded */}
+                {unifiedCategories
+                  .filter(category => category.slug !== 'all' && category.name !== 'All Categories')
+                  .map((category) => (
+                    <button
+                      key={category.slug}
+                      onClick={() => handleCategorySelect(category.slug)}
+                      className={cn(
+                        "w-full flex items-center gap-2 p-2.5 rounded-lg text-left transition-colors hover:bg-muted dark:hover:bg-muted",
+                        selectedCategory === category.slug 
+                          ? "text-black font-medium" 
+                          : "text-foreground dark:text-foreground"
+                      )}
+                      style={{
+                        backgroundColor: selectedCategory === category.slug ? 'var(--primary-color)' : 'transparent'
+                      }}
+                    >
+                      <span className="text-lg">{category.icon}</span>
+                      <span className="flex-1 text-sm font-medium">
+                        {category.name}
+                      </span>
+                      {category.isHot && (
+                        <Badge 
+                          variant="destructive" 
+                          className="text-xs px-1.5 py-0.5"
+                          style={{ backgroundColor: 'var(--primary-color)', color: 'black' }}
+                        >
+                          Hot
+                        </Badge>
+                      )}
+                    </button>
+                  ))}
+              </div>
             </div>
-          </div>
+          )}
           
-          {/* Filters Section */}
-          <div className="p-4 border-b border-border dark:border-border">
-            {/* Filters Header */}
-            <div className="flex items-center justify-between mb-4">
+          {/* Filters Section - Only show when categories are expanded */}
+          {categoriesExpanded && (
+            <div className="p-4 border-b border-border dark:border-border">
+              {/* Filters Header */}
+              <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Filter className="h-4 w-4 text-foreground dark:text-foreground" />
                 <span className="text-sm font-medium text-foreground dark:text-foreground">Filters</span>
@@ -539,7 +521,8 @@ export default function CategoryNavigation() {
                 </div>
               </div>
             )}
-          </div>
+            </div>
+          )}
         </div>
 
         {/* Main Content */}
