@@ -165,7 +165,7 @@ export default function CategoryNavigation() {
                 <Menu className="h-4 w-4" />
               </Button>
               {sidebarOpen && (
-                <h2 className="font-semibold text-foreground">All Categories</h2>
+                <h2 className="font-semibold" style={{ color: 'var(--primary-color)' }}>All Categories</h2>
               )}
             </div>
           </div>
