@@ -792,9 +792,9 @@ function CategoriesPage() {
               </div>
             )}
 
-            {/* Action Buttons - Show on hover for Sony WH-1000XM5, always visible for others */}
+            {/* Action Buttons - Show on hover for Sony WH-1000XM5 and MacBook Pro 16", always visible for others */}
             <div className={`absolute top-2 right-2 flex flex-col gap-1 ${
-              product.name === "Sony WH-1000XM5" 
+              product.name === "Sony WH-1000XM5" || product.name === "MacBook Pro 16"
                 ? 'opacity-0 group-hover:opacity-100 transition-opacity duration-300' 
                 : ''
             }`}>
@@ -841,8 +841,8 @@ function CategoriesPage() {
 
 
 
-            {/* Badges - Hide all badges for Sony WH-1000XM5 */}
-            {product.name !== "Sony WH-1000XM5" && (
+            {/* Badges - Hide all badges for Sony WH-1000XM5 and MacBook Pro 16" */}
+            {product.name !== "Sony WH-1000XM5" && product.name !== "MacBook Pro 16\"" && (
               <div className="absolute top-2 left-2 flex flex-col gap-1">
                 {product.trending && (
                   <Badge className="bg-red-500 text-white">
@@ -873,8 +873,8 @@ function CategoriesPage() {
               </div>
             )}
 
-            {/* Sale Countdown - Hide for Sony WH-1000XM5 */}
-            {product.name !== "Sony WH-1000XM5" && timeUntilSaleEnd && timeUntilSaleEnd > 0 && (
+            {/* Sale Countdown - Hide for Sony WH-1000XM5 and MacBook Pro 16" */}
+            {product.name !== "Sony WH-1000XM5" && product.name !== "MacBook Pro 16\"" && timeUntilSaleEnd && timeUntilSaleEnd > 0 && (
               <div className="absolute bottom-2 right-2 bg-red-500 text-white px-2 py-1 rounded text-xs flex items-center">
                 <Timer className="h-3 w-3 mr-1" />
                 {formatTimeLeft(timeUntilSaleEnd)}
@@ -886,8 +886,8 @@ function CategoriesPage() {
           <div className="space-y-1">
             <div className="flex items-start justify-between">
               <h3 className="font-medium text-sm line-clamp-2 flex-1 text-foreground dark:text-white">{product.name}</h3>
-              {/* Bell icon moved to top-left for Sony WH-1000XM5, keep here for other products */}
-              {product.name !== "Sony WH-1000XM5" && (
+              {/* Bell icon moved to top-left for Sony WH-1000XM5 and MacBook Pro 16", keep here for other products */}
+              {product.name !== "Sony WH-1000XM5" && product.name !== "MacBook Pro 16\"" && (
                 <Button
                   size="sm"
                   variant="ghost"
