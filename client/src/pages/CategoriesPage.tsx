@@ -479,6 +479,17 @@ export default function CategoriesPage() {
     const updated = [productId, ...recentlyViewed.filter(id => id !== productId)].slice(0, 10);
     setRecentlyViewed(updated);
     localStorage.setItem('aveenix-recently-viewed', JSON.stringify(updated));
+    console.log('Added to recently viewed:', productId, 'Total recent:', updated.length);
+  };
+
+  // Add some sample products for testing (temporary)
+  const populateRecentlyViewed = () => {
+    if (products.length > 0 && recentlyViewed.length === 0) {
+      const sampleIds = products.slice(0, 3).map(p => p.id);
+      setRecentlyViewed(sampleIds);
+      localStorage.setItem('aveenix-recently-viewed', JSON.stringify(sampleIds));
+      console.log('Populated recently viewed with sample products:', sampleIds);
+    }
   };
 
   // Get recently viewed products
@@ -1322,7 +1333,7 @@ export default function CategoriesPage() {
             
             {/* Load More Button - Clean and Simple */}
             {!isLoading && !isSwitchingCategory && hasMoreProducts && (
-              <div className="flex justify-center mt-8">
+              <div className="flex justify-center mt-8 gap-4">
                 <Button
                   onClick={loadMoreProducts}
                   disabled={isLoadingMore}
@@ -1332,6 +1343,21 @@ export default function CategoriesPage() {
                   {isLoadingMore && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>}
                   {isLoadingMore ? 'Loading more products...' : `Load More Products (${filteredProducts.length - displayedProducts} remaining)`}
                 </Button>
+                
+                {/* Test Button for Recently Viewed */}
+                {recentlyViewed.length === 0 && (
+                  <Button
+                    onClick={populateRecentlyViewed}
+                    variant="outline"
+                    className="px-6 py-3 border-2 text-sm font-medium rounded-lg"
+                    style={{ 
+                      borderColor: 'var(--primary-color)', 
+                      color: 'var(--primary-color)' 
+                    }}
+                  >
+                    Test Recently Viewed
+                  </Button>
+                )}
               </div>
             )}
             
