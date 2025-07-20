@@ -939,22 +939,88 @@ function CategoriesPage() {
   };
 
   // Advanced Filter Components
-  const AdvancedFilters = () => (
-    <Card className="mb-4">
-      <CardContent className="p-4">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="font-medium flex items-center gap-2">
-            <Filter className="h-4 w-4" />
-            Advanced Filters
-          </h3>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
-          >
-            {showAdvancedFilters ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-          </Button>
-        </div>
+  const AdvancedFilters = () => {
+    const activeFiltersCount = [
+      priceRange[0] > 0 || priceRange[1] < 5000,
+      selectedBrands.length > 0,
+      selectedColors.length > 0,
+      selectedSizes.length > 0,
+      ratingFilter > 0,
+      showInStockOnly,
+      showOnSaleOnly
+    ].filter(Boolean).length;
+
+    return (
+      <Card className="mb-4">
+        <CardContent className="p-4">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-medium flex items-center gap-2">
+              <Filter className="h-4 w-4" />
+              Filters & Search
+              {activeFiltersCount > 0 && (
+                <Badge variant="secondary" className="text-xs">
+                  {activeFiltersCount} active
+                </Badge>
+              )}
+            </h3>
+            
+            <div className="flex items-center gap-2">
+              {activeFiltersCount > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setPriceRange([0, 5000]);
+                    setSelectedBrands([]);
+                    setSelectedColors([]);
+                    setSelectedSizes([]);
+                    setRatingFilter(0);
+                    setShowInStockOnly(false);
+                    setShowOnSaleOnly(false);
+                  }}
+                  className="text-xs"
+                >
+                  Clear All
+                </Button>
+              )}
+              
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
+              >
+                {showAdvancedFilters ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+              </Button>
+            </div>
+          </div>
+          
+          {/* Quick Filters - Always Visible */}
+          <div className="flex flex-wrap gap-2 mb-4">
+            <Button
+              variant={showInStockOnly ? "default" : "outline"}
+              size="sm"
+              onClick={() => setShowInStockOnly(!showInStockOnly)}
+            >
+              In Stock Only
+            </Button>
+            
+            <Button
+              variant={showOnSaleOnly ? "default" : "outline"}
+              size="sm"
+              onClick={() => setShowOnSaleOnly(!showOnSaleOnly)}
+            >
+              On Sale
+            </Button>
+            
+            <Button
+              variant={ratingFilter >= 4 ? "default" : "outline"}
+              size="sm"
+              onClick={() => setRatingFilter(ratingFilter >= 4 ? 0 : 4)}
+            >
+              <Star className="h-3 w-3 mr-1" />
+              4+ Stars
+            </Button>
+          </div>
         
         {showAdvancedFilters && (
           <div className="space-y-4">
@@ -1042,7 +1108,8 @@ function CategoriesPage() {
         )}
       </CardContent>
     </Card>
-  );
+    );
+  };
 
   // Quick View Modal
   const QuickViewModal = () => {
@@ -1192,14 +1259,44 @@ function CategoriesPage() {
             {/* Categories */}
             <Card className="mb-4">
               <CardContent className="p-4">
-                <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                  Categories
-                  {compareProducts.length > 0 && (
-                    <Badge className="bg-blue-500">
-                      Compare ({compareProducts.length})
-                    </Badge>
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-lg font-semibold flex items-center gap-2">
+                    Categories
+                    {compareProducts.length > 0 && (
+                      <Badge className="bg-blue-500">
+                        Compare ({compareProducts.length})
+                      </Badge>
+                    )}
+                  </h2>
+                  
+                  {/* Clear Category Selection */}
+                  {(selectedCategory || selectedSubcategory) && (
+                    <Button 
+                      variant="ghost" 
+                      size="sm"
+                      onClick={() => {
+                        setSelectedCategory('');
+                        setSelectedSubcategory('');
+                      }}
+                      className="text-xs"
+                    >
+                      View All
+                    </Button>
                   )}
-                </h2>
+                </div>
+                
+                {/* Current Selection Breadcrumb */}
+                {(selectedCategory || selectedSubcategory) && (
+                  <div className="mb-3 p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                    <div className="text-sm text-muted-foreground">Currently viewing:</div>
+                    <div className="font-medium text-sm">
+                      {selectedSubcategory 
+                        ? `${categories.find(cat => cat.id === selectedCategory)?.name} → ${categories.find(cat => cat.id === selectedCategory)?.subcategories.find(sub => sub.id === selectedSubcategory)?.name}`
+                        : categories.find(cat => cat.id === selectedCategory)?.name
+                      }
+                    </div>
+                  </div>
+                )}
                 
                 <CategoryTree />
               </CardContent>
