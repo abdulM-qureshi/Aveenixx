@@ -844,7 +844,7 @@ export default function CategoriesPage() {
 
   return (
     <MainEcommerceLayout>
-      <div className="max-w-[1500px] mx-auto p-2">
+      <div className="max-w-[1500px] mx-auto px-2 pt-0 pb-2">
         {/* Simple Breadcrumb Navigation - Above Everything */}
         <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 px-3 py-2 rounded-lg mb-3">
           <Home 
