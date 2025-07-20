@@ -50,46 +50,11 @@ export const products = pgTable("products", {
 export const categories = pgTable("categories", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
-  slug: text("slug").notNull().unique(),
-  description: text("description"),
   icon: text("icon").notNull(),
-  image: text("image"),
-  parentId: integer("parent_id").references(() => categories.id),
-  level: integer("level").default(1), // 1 = main category, 2 = subcategory, 3 = sub-subcategory
-  sortOrder: integer("sort_order").default(0),
-  isActive: boolean("is_active").default(true),
   isHot: boolean("is_hot").default(false),
-  isFeatured: boolean("is_featured").default(false),
-  productCount: integer("product_count").default(0),
-  seoTitle: text("seo_title"),
-  seoDescription: text("seo_description"),
-  seoKeywords: text("seo_keywords"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
-});
-
-// Platform category mappings for Amazon, AliExpress, etc.
-export const categoryMappings = pgTable("category_mappings", {
-  id: serial("id").primaryKey(),
-  aveenixCategoryId: integer("aveenix_category_id").references(() => categories.id).notNull(),
-  platform: text("platform").notNull(), // 'amazon', 'aliexpress', 'ebay', etc.
-  platformCategoryId: text("platform_category_id").notNull(),
-  platformCategoryName: text("platform_category_name"),
-  platformCategoryPath: text("platform_category_path"), // Full breadcrumb path
-  isActive: boolean("is_active").default(true),
-  createdAt: timestamp("created_at").defaultNow(),
-});
-
-// Category attributes for filtering (size, color, brand, etc.)
-export const categoryAttributes = pgTable("category_attributes", {
-  id: serial("id").primaryKey(),
-  categoryId: integer("category_id").references(() => categories.id).notNull(),
-  attributeName: text("attribute_name").notNull(),
-  attributeType: text("attribute_type").notNull(), // 'select', 'multiselect', 'range', 'text'
-  attributeValues: jsonb("attribute_values"), // Array of possible values
-  isRequired: boolean("is_required").default(false),
-  isFilterable: boolean("is_filterable").default(true),
+  parentId: integer("parent_id"),
   sortOrder: integer("sort_order").default(0),
+  isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -224,7 +189,10 @@ export const insertProductSchema = createInsertSchema(products).omit({
   id: true,
 });
 
-// Note: Enhanced insertCategorySchema defined later with new fields
+export const insertCategorySchema = createInsertSchema(categories).omit({
+  id: true,
+  createdAt: true,
+});
 
 export const insertAddressSchema = createInsertSchema(addresses).omit({
   id: true,
@@ -678,35 +646,6 @@ export const insertCommunityRewardSchema = createInsertSchema(communityRewards);
 export const insertReferralTrackingSchema = createInsertSchema(referralTracking);
 export const insertCommunityActivitySchema = createInsertSchema(communityActivities);
 export const insertChallengeParticipationSchema = createInsertSchema(challengeParticipation);
-
-// Insert schemas for enhanced categories
-export const insertEnhancedCategorySchema = createInsertSchema(categories).omit({
-  id: true,
-  createdAt: true,
-  updatedAt: true,
-});
-export const insertCategoryMappingSchema = createInsertSchema(categoryMappings);
-export const insertCategoryAttributeSchema = createInsertSchema(categoryAttributes);
-
-// Types for enhanced categories
-export type EnhancedCategory = typeof categories.$inferSelect;
-export type InsertEnhancedCategory = z.infer<typeof insertEnhancedCategorySchema>;
-export type CategoryMapping = typeof categoryMappings.$inferSelect;
-export type InsertCategoryMapping = z.infer<typeof insertCategoryMappingSchema>;
-export type CategoryAttribute = typeof categoryAttributes.$inferSelect;
-export type InsertCategoryAttribute = z.infer<typeof insertCategoryAttributeSchema>;
-
-// Extended types for category trees
-export type CategoryWithChildren = EnhancedCategory & {
-  children?: CategoryWithChildren[];
-  productCount?: number;
-  level?: number;
-};
-
-export type CategoryWithMappings = EnhancedCategory & {
-  mappings?: CategoryMapping[];
-  attributes?: CategoryAttribute[];
-};
 
 // Types for rewards system
 export type CommunityReward = typeof communityRewards.$inferSelect;

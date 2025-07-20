@@ -11,7 +11,6 @@ import userPreferencesRoutes from "./user-preferences-routes";
 import communityRoutes from "./routes/communityRoutes";
 import creatorEconomyRoutes from "./routes/creatorEconomyRoutes";
 import rewardsRoutes from "./routes/rewardsRoutes";
-import categoryRoutes from "./routes/categoryRoutes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize database with sample data
@@ -271,9 +270,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Register community rewards routes
   app.use('/api/rewards', rewardsRoutes);
-
-  // Register enhanced category routes
-  app.use('/api/categories', categoryRoutes);
 
   const httpServer = createServer(app);
 
