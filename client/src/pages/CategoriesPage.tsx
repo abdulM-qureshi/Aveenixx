@@ -873,7 +873,7 @@ function CategoriesPage() {
 
     // Default card styling for all other products
     return (
-      <Card className="group hover:shadow-lg transition-all duration-300 relative">
+      <Card className="group hover:shadow-lg transition-all duration-300 relative bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
         <CardContent className="p-2">
           {/* Enhanced Image Section */}
           <div 
@@ -912,38 +912,41 @@ function CategoriesPage() {
               <Button
                 size="sm"
                 variant="outline"
-                className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
+                className="w-8 h-8 p-0 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm shadow-lg border-gray-200 dark:border-gray-600"
                 onClick={() => toggleCompare(product.id)}
                 disabled={compareProducts.length >= 3 && !compareProducts.includes(product.id)}
               >
-                <Scale className={`h-4 w-4 ${compareProducts.includes(product.id) ? 'text-blue-500' : ''}`} />
+                <Scale className={`h-4 w-4 ${compareProducts.includes(product.id) ? 'fill-current' : 'text-gray-600 dark:text-gray-300'}`} 
+                       style={{color: compareProducts.includes(product.id) ? 'var(--primary-color)' : undefined}} />
               </Button>
               
               <Button
                 size="sm"
                 variant="outline"
-                className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
+                className="w-8 h-8 p-0 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm shadow-lg border-gray-200 dark:border-gray-600"
                 onClick={() => toggleFavorite(product.id)}
               >
-                <Heart className={`h-4 w-4 ${favorites.includes(product.id) ? 'fill-red-500 text-red-500' : ''}`} />
+                <Heart className={`h-4 w-4 ${favorites.includes(product.id) ? 'fill-current' : 'text-gray-600 dark:text-gray-300'}`}
+                       style={{color: favorites.includes(product.id) ? 'var(--primary-color)' : undefined}} />
               </Button>
               
               <Button
                 size="sm"
                 variant="outline"
-                className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
+                className="w-8 h-8 p-0 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm shadow-lg border-gray-200 dark:border-gray-600"
                 onClick={() => setQuickViewProduct(product)}
               >
-                <Eye className="h-4 w-4" />
+                <Eye className="h-4 w-4 text-gray-600 dark:text-gray-300" />
               </Button>
               
               <Button
                 size="sm"
                 variant="outline"
-                className="w-8 h-8 p-0 bg-white/90 backdrop-blur-sm shadow-lg"
+                className="w-8 h-8 p-0 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm shadow-lg border-gray-200 dark:border-gray-600"
                 onClick={() => toggleWishlist(product.id)}
               >
-                <Star className={`h-4 w-4 ${wishlistProducts.includes(product.id) ? 'fill-yellow-500 text-yellow-500' : ''}`} />
+                <Star className={`h-4 w-4 ${wishlistProducts.includes(product.id) ? 'fill-current' : 'text-gray-600 dark:text-gray-300'}`}
+                      style={{color: wishlistProducts.includes(product.id) ? 'var(--primary-color)' : undefined}} />
               </Button>
             </div>
 
@@ -993,7 +996,7 @@ function CategoriesPage() {
           {/* Product Info */}
           <div className="space-y-1">
             <div className="flex items-start justify-between">
-              <h3 className="font-medium text-sm line-clamp-2 flex-1">{product.name}</h3>
+              <h3 className="font-medium text-sm line-clamp-2 flex-1 text-foreground dark:text-white">{product.name}</h3>
               {/* Bell icon moved to top-left for Sony WH-1000XM5, keep here for other products */}
               {product.name !== "Sony WH-1000XM5" && (
                 <Button
@@ -1002,7 +1005,7 @@ function CategoriesPage() {
                   className="w-6 h-6 p-0 ml-2"
                   onClick={() => togglePriceAlert(product.id)}
                 >
-                  <Bell className={`h-3 w-3 ${priceAlerts.includes(product.id) ? 'text-blue-500' : 'text-gray-400'}`} />
+                  <Bell className={`h-3 w-3 ${priceAlerts.includes(product.id) ? 'text-blue-500' : 'text-gray-400 dark:text-gray-500'}`} />
                 </Button>
               )}
             </div>
@@ -1015,23 +1018,30 @@ function CategoriesPage() {
                     <Star
                       key={i}
                       className={`h-3 w-3 ${
-                        i < Math.floor(product.rating) ? 'text-yellow-400 fill-current' : 'text-gray-300'
+                        i < Math.floor(product.rating) 
+                          ? 'fill-current' 
+                          : 'text-gray-300 dark:text-gray-600'
                       }`}
+                      style={{
+                        color: i < Math.floor(product.rating) ? 'var(--primary-color)' : undefined
+                      }}
                     />
                   ))}
                 </div>
-                <span className="text-xs text-muted-foreground">
+                <span className="text-xs text-muted-foreground dark:text-gray-400">
                   {product.rating}
                 </span>
               </div>
-              <span className="text-xs text-muted-foreground">by {product.brand}</span>
+              <span className="text-xs text-muted-foreground dark:text-gray-400">by {product.brand}</span>
             </div>
             
             {/* Price */}
             <div className="flex items-center gap-2">
-              <span className="font-bold text-base">${product.price.toLocaleString()}</span>
+              <span className="font-bold text-base text-foreground dark:text-white" style={{color: 'var(--primary-color)'}}>
+                ${product.price.toLocaleString()}
+              </span>
               {product.originalPrice > product.price && (
-                <span className="text-sm text-muted-foreground line-through">
+                <span className="text-sm text-muted-foreground dark:text-gray-400 line-through">
                   ${product.originalPrice.toLocaleString()}
                 </span>
               )}
