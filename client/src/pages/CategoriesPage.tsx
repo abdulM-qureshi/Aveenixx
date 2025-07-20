@@ -11,7 +11,8 @@ import {
   Grid3x3, List, Star, Heart, Eye, Scale,
   ShoppingCart, ChevronUp, Bell, Smartphone, Laptop,
   Headphones, Camera, Shirt, Home, Utensils, Dumbbell,
-  Car, Book, Baby, Zap, Flame, Expand, Minimize
+  Car, Book, Baby, Zap, Flame, Expand, Minimize,
+  Map, RotateCcw, Package, Tag, BarChart3
 } from 'lucide-react';
 
 export default function CategoriesPage() {
@@ -40,6 +41,28 @@ export default function CategoriesPage() {
   const [notificationProducts, setNotificationProducts] = useState<string[]>([]);
   const [actualWishlistProducts, setActualWishlistProducts] = useState<string[]>([]);
   const [quickViewClicked, setQuickViewClicked] = useState<string | null>(null);
+
+  // Icon mappings for breadcrumb
+  const categoryIcons: { [key: string]: any } = {
+    'electronics': Zap,
+    'fashion': Shirt,
+    'home': Home,
+    'sports': Dumbbell,
+    'automotive': Car,
+    'all': Home
+  };
+
+  const subcategoryIcons: { [key: string]: any } = {
+    'laptops': Laptop,
+    'smartphones': Smartphone,
+    'headphones': Headphones,
+    'cameras': Camera,
+    'mens': Shirt,
+    'womens': Shirt,
+    'shoes': Layers,
+    'furniture': Home,
+    'kitchen': Utensils
+  };
 
   // Mock categories data
   const categories = [
@@ -859,35 +882,139 @@ export default function CategoriesPage() {
           
           {/* Right Content Area */}
           <div className="space-y-4">
-            {/* Breadcrumb & Active Category */}
-            <div className="flex items-center gap-2 text-sm">
-              <span 
-                className="cursor-pointer hover:text-primary transition-colors"
-                onClick={() => selectCategory('all')}
-              >
-                All Categories
-              </span>
-              {selectedCategory !== 'all' && (
-                <>
-                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                  <span 
-                    className="font-medium px-3 py-1 rounded-full text-white"
-                    style={{ backgroundColor: 'var(--primary-color)' }}
-                  >
-                    {categories.find(cat => cat.id === selectedCategory)?.name}
+            {/* Enhanced Breadcrumb Navigation */}
+            <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-4 shadow-sm border">
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="text-lg font-semibold text-gray-800 dark:text-white flex items-center gap-2">
+                  <Map className="h-5 w-5" style={{ color: 'var(--primary-color)' }} />
+                  Navigation Path
+                </h2>
+                <div className="flex items-center gap-2">
+                  {(selectedCategory !== 'all' || selectedSubcategory) && (
+                    <button
+                      onClick={() => {
+                        selectCategory('all');
+                        setSelectedSubcategory(null);
+                      }}
+                      className="text-xs px-3 py-1 rounded-full bg-white dark:bg-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-500 transition-colors flex items-center gap-1"
+                    >
+                      <RotateCcw className="h-3 w-3" />
+                      Reset
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Breadcrumb Trail */}
+              <nav className="flex items-center space-x-1 text-sm">
+                {/* Home Icon */}
+                <button
+                  onClick={() => {
+                    selectCategory('all');
+                    setSelectedSubcategory(null);
+                  }}
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-gray-600 transition-all duration-200 group"
+                  title="All Categories"
+                >
+                  <Home className="h-4 w-4 text-gray-500 group-hover:text-primary" />
+                  <span className={`font-medium transition-colors ${selectedCategory === 'all' ? 'text-white px-3 py-1 rounded-full' : 'text-gray-700 dark:text-gray-300 group-hover:text-primary'}`}
+                        style={selectedCategory === 'all' ? { backgroundColor: 'var(--primary-color)' } : {}}>
+                    All Categories
                   </span>
-                  {selectedSubcategory && (
-                    <>
-                      <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                      <span className="text-primary font-medium">
+                </button>
+
+                {/* Category Level */}
+                {selectedCategory !== 'all' && (
+                  <>
+                    <ChevronRight className="h-4 w-4 text-gray-400" />
+                    <button
+                      onClick={() => setSelectedSubcategory(null)}
+                      className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-gray-600 transition-all duration-200 group"
+                    >
+                      {(() => {
+                        const category = categories.find(cat => cat.id === selectedCategory);
+                        const IconComponent = categoryIcons[selectedCategory] || Package;
+                        return <IconComponent className="h-4 w-4 text-gray-500 group-hover:text-primary" />;
+                      })()}
+                      <span className={`font-medium transition-colors ${!selectedSubcategory ? 'text-white px-3 py-1 rounded-full' : 'text-gray-700 dark:text-gray-300 group-hover:text-primary'}`}
+                            style={!selectedSubcategory ? { backgroundColor: 'var(--primary-color)' } : {}}>
+                        {categories.find(cat => cat.id === selectedCategory)?.name}
+                      </span>
+                      {!selectedSubcategory && (
+                        <Badge variant="secondary" className="ml-1 text-xs">
+                          {categories.find(cat => cat.id === selectedCategory)?.productCount || 0} items
+                        </Badge>
+                      )}
+                    </button>
+                  </>
+                )}
+
+                {/* Subcategory Level */}
+                {selectedSubcategory && (
+                  <>
+                    <ChevronRight className="h-4 w-4 text-gray-400" />
+                    <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white dark:bg-gray-600 shadow-sm">
+                      {(() => {
+                        const category = categories.find(cat => cat.id === selectedCategory);
+                        const subcategory = category?.subcategories.find(sub => sub.id === selectedSubcategory);
+                        const IconComponent = subcategoryIcons[selectedSubcategory] || Tag;
+                        return <IconComponent className="h-4 w-4" style={{ color: 'var(--primary-color)' }} />;
+                      })()}
+                      <span className="font-semibold text-white px-3 py-1 rounded-full"
+                            style={{ backgroundColor: 'var(--primary-color)' }}>
                         {categories
                           .find(cat => cat.id === selectedCategory)
                           ?.subcategories.find(sub => sub.id === selectedSubcategory)?.name
                         }
                       </span>
-                    </>
+                      <Badge variant="secondary" className="ml-1 text-xs">
+                        {categories
+                          .find(cat => cat.id === selectedCategory)
+                          ?.subcategories.find(sub => sub.id === selectedSubcategory)?.productCount || 0
+                        } items
+                      </Badge>
+                    </div>
+                  </>
+                )}
+              </nav>
+
+              {/* Category Quick Actions */}
+              {selectedCategory !== 'all' && (
+                <div className="flex items-center gap-2 mt-3 pt-3 border-t border-gray-200 dark:border-gray-600">
+                  <span className="text-xs text-gray-500 dark:text-gray-400">Quick Actions:</span>
+                  <button
+                    onClick={() => {
+                      // Add all category products to compare
+                      console.log('Compare all in category');
+                    }}
+                    className="text-xs px-2 py-1 rounded bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors flex items-center gap-1"
+                  >
+                    <BarChart3 className="h-3 w-3" />
+                    Compare All
+                  </button>
+                  <button
+                    onClick={() => {
+                      console.log('View category details');
+                    }}
+                    className="text-xs px-2 py-1 rounded bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 hover:bg-green-200 dark:hover:bg-green-800 transition-colors flex items-center gap-1"
+                  >
+                    <Eye className="h-3 w-3" />
+                    Category Info
+                  </button>
+                  {categories.find(cat => cat.id === selectedCategory)?.subcategories?.length > 0 && !selectedSubcategory && (
+                    <button
+                      onClick={() => {
+                        // Expand first subcategory
+                        const firstSub = categories.find(cat => cat.id === selectedCategory)?.subcategories[0];
+                        if (firstSub) setSelectedSubcategory(firstSub.id);
+                      }}
+                      className="text-xs px-2 py-1 rounded bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 hover:bg-purple-200 dark:hover:bg-purple-800 transition-colors flex items-center gap-1"
+                    >
+                      <ChevronDown className="h-3 w-3" />
+                      Explore Subcategories
+                    </button>
                   )}
-                </>
+                </div>
               )}
             </div>
 
