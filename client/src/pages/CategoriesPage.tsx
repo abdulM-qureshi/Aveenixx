@@ -580,7 +580,7 @@ export default function CategoriesPage() {
 
     const renderStars = (rating: number) => {
       return (
-        <div className="flex text-yellow-400 text-xs">
+        <div className="flex text-xs" style={{ color: 'var(--primary-color)' }}>
           {[...Array(5)].map((_, i) => (
             <i key={i} className={`fas fa-star ${i < Math.floor(rating) ? '' : 'opacity-30'}`}></i>
           ))}
@@ -927,7 +927,8 @@ export default function CategoriesPage() {
                       variant={viewMode === 'grid' ? 'default' : 'ghost'}
                       size="sm"
                       onClick={() => setViewMode('grid')}
-                      className={`px-4 py-2 ${viewMode === 'grid' ? 'shadow-sm' : ''}`}
+                      className={`px-4 py-2 ${viewMode === 'grid' ? 'shadow-sm text-white' : ''}`}
+                      style={viewMode === 'grid' ? { backgroundColor: 'var(--primary-color)' } : {}}
                     >
                       <Grid3x3 className="h-4 w-4 mr-2" />
                       Grid
@@ -936,7 +937,8 @@ export default function CategoriesPage() {
                       variant={viewMode === 'list' ? 'default' : 'ghost'}
                       size="sm"
                       onClick={() => setViewMode('list')}
-                      className={`px-4 py-2 ${viewMode === 'list' ? 'shadow-sm' : ''}`}
+                      className={`px-4 py-2 ${viewMode === 'list' ? 'shadow-sm text-white' : ''}`}
+                      style={viewMode === 'list' ? { backgroundColor: 'var(--primary-color)' } : {}}
                     >
                       <List className="h-4 w-4 mr-2" />
                       List
