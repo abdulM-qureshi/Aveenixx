@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import {
   Select,
   SelectContent,
@@ -49,6 +50,9 @@ import {
   ChevronDown,
   GripVertical,
   HomeIcon,
+  ChevronLeft,
+  Image,
+  X,
 } from 'lucide-react';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 import { Link } from 'wouter';
@@ -252,6 +256,98 @@ const mockCategories: Category[] = [
 
 const mockBrands = ['Apple', 'Samsung', 'Sony', 'LG', 'Nike', 'Adidas', 'IKEA', 'Toyota'];
 
+// Animated Counter Component
+const AnimatedCounter = ({ value, duration = 1000 }: { value: number; duration?: number }) => {
+  const [count, setCount] = useState(0);
+  const countRef = useRef(0);
+
+  useEffect(() => {
+    const startTime = Date.now();
+    const startValue = countRef.current;
+    const endValue = value;
+
+    const animate = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      
+      // Easing function for smooth animation
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+      
+      const currentValue = Math.floor(startValue + (endValue - startValue) * easeOutQuart);
+      setCount(currentValue);
+      countRef.current = currentValue;
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      }
+    };
+
+    animate();
+  }, [value, duration]);
+
+  return <span>{count.toLocaleString()}</span>;
+};
+
+// Loading Skeleton Components
+const CategoryCardSkeleton = () => (
+  <Card className="animate-pulse">
+    <div className="relative">
+      <div className="w-full h-32 bg-gray-300 dark:bg-gray-700 rounded-t-lg"></div>
+      <div className="absolute top-2 right-2 bg-gray-300 dark:bg-gray-700 h-6 w-16 rounded"></div>
+      <div className="absolute top-2 left-2 bg-gray-300 dark:bg-gray-700 h-8 w-8 rounded"></div>
+    </div>
+    <CardContent className="p-4">
+      <div className="flex items-start justify-between mb-2">
+        <div className="flex items-center gap-2">
+          <div className="h-5 w-5 bg-gray-300 dark:bg-gray-700 rounded"></div>
+          <div className="h-5 w-24 bg-gray-300 dark:bg-gray-700 rounded"></div>
+        </div>
+        <div className="h-8 w-8 bg-gray-300 dark:bg-gray-700 rounded"></div>
+      </div>
+      <div className="h-4 w-full bg-gray-300 dark:bg-gray-700 rounded mb-1"></div>
+      <div className="h-4 w-3/4 bg-gray-300 dark:bg-gray-700 rounded mb-3"></div>
+      
+      <div className="space-y-2 mb-3">
+        <div className="flex justify-between items-center">
+          <div className="h-3 w-16 bg-gray-300 dark:bg-gray-700 rounded"></div>
+          <div className="h-4 w-12 bg-gray-300 dark:bg-gray-700 rounded"></div>
+        </div>
+        <div className="flex justify-between items-center">
+          <div className="h-3 w-20 bg-gray-300 dark:bg-gray-700 rounded"></div>
+          <div className="h-4 w-10 bg-gray-300 dark:bg-gray-700 rounded"></div>
+        </div>
+      </div>
+      
+      <div className="flex gap-1 mb-3">
+        <div className="h-5 w-16 bg-gray-300 dark:bg-gray-700 rounded"></div>
+        <div className="h-5 w-14 bg-gray-300 dark:bg-gray-700 rounded"></div>
+      </div>
+      
+      <div className="flex gap-2">
+        <div className="h-9 w-20 bg-gray-300 dark:bg-gray-700 rounded"></div>
+        <div className="h-9 w-8 bg-gray-300 dark:bg-gray-700 rounded"></div>
+      </div>
+    </CardContent>
+  </Card>
+);
+
+const SidebarSkeleton = () => (
+  <div className="space-y-4 animate-pulse">
+    <div className="h-8 w-3/4 bg-gray-300 dark:bg-gray-700 rounded"></div>
+    <div className="space-y-2">
+      {Array.from({ length: 8 }).map((_, i) => (
+        <div key={i} className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="h-4 w-4 bg-gray-300 dark:bg-gray-700 rounded"></div>
+            <div className="h-4 w-20 bg-gray-300 dark:bg-gray-700 rounded"></div>
+          </div>
+          <div className="h-4 w-8 bg-gray-300 dark:bg-gray-700 rounded"></div>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
 export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEnterpriseProps) {
   const [activeTab, setActiveTab] = useState('all');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -270,6 +366,14 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
   
   // Hover preview state
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
+  
+  // Loading state for demo
+  const [isLoading, setIsLoading] = useState(false);
+  
+  // Image gallery state
+  const [galleryOpen, setGalleryOpen] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [galleryImages, setGalleryImages] = useState<string[]>([]);
 
   const isAdmin = role === 'admin';
   const isVendor = role === 'vendor';
@@ -305,6 +409,31 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
       console.log(`Adding popular items from ${category.name} to cart`);
       // Here you would integrate with your cart system
     }
+  };
+
+  const triggerLoadingDemo = () => {
+    setIsLoading(true);
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 3000); // Show loading for 3 seconds
+  };
+
+  const openImageGallery = (categoryId: string) => {
+    const category = mockCategories.find(cat => cat.id === categoryId);
+    if (category?.topProducts) {
+      const images = [category.thumbnail, ...category.topProducts.map(p => p.image)];
+      setGalleryImages(images);
+      setCurrentImageIndex(0);
+      setGalleryOpen(true);
+    }
+  };
+
+  const nextImage = () => {
+    setCurrentImageIndex((prev) => (prev + 1) % galleryImages.length);
+  };
+
+  const prevImage = () => {
+    setCurrentImageIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
   };
 
   // Filter categories based on active tab
@@ -432,23 +561,23 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
 
         {/* Hover Preview Overlay */}
         {hoveredCategory === category.id && category.topProducts && (
-          <div className="absolute inset-0 bg-black/80 rounded-t-lg z-10 p-4 transition-all duration-300 ease-in-out">
-            <div className="text-white">
-              <h4 className="font-semibold mb-2 text-sm">Top Products</h4>
-              <div className="grid grid-cols-2 gap-2">
+          <div className="absolute inset-0 bg-gradient-to-b from-black/90 to-black/95 rounded-t-lg z-10 p-3 transition-all duration-300 ease-in-out animate-in fade-in-0 zoom-in-95">
+            <div className="text-white h-full flex flex-col">
+              <h4 className="font-semibold mb-2 text-sm text-center">Top Products</h4>
+              <div className="grid grid-cols-2 gap-1.5 flex-1">
                 {category.topProducts.slice(0, 4).map((product) => (
-                  <div key={product.id} className="bg-white/10 rounded p-2 backdrop-blur-sm">
+                  <div key={product.id} className="bg-white/15 rounded-lg p-1.5 backdrop-blur-sm border border-white/10">
                     <img 
                       src={product.image} 
                       alt={product.name}
-                      className="w-full h-12 object-cover rounded mb-1"
+                      className="w-full h-10 object-cover rounded mb-1"
                     />
-                    <p className="text-xs font-medium truncate">{product.name}</p>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-yellow-400 font-semibold">${product.price}</span>
+                    <p className="text-[10px] font-medium truncate leading-tight">{product.name}</p>
+                    <div className="flex items-center justify-between text-[10px] mt-0.5">
+                      <span className="text-yellow-400 font-bold">${product.price}</span>
                       <div className="flex items-center">
-                        <Star className="h-2 w-2 fill-yellow-400 text-yellow-400 mr-1" />
-                        <span>{product.rating}</span>
+                        <Star className="h-2 w-2 fill-yellow-400 text-yellow-400 mr-0.5" />
+                        <span className="text-white/80">{product.rating}</span>
                       </div>
                     </div>
                   </div>
@@ -456,7 +585,7 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
               </div>
               <Button 
                 size="sm" 
-                className="w-full mt-2 bg-primary hover:bg-primary/90"
+                className="w-full mt-2 bg-primary hover:bg-primary/90 text-xs py-1 h-7"
                 onClick={() => visitCategory(category.id)}
               >
                 View All Products
@@ -486,7 +615,7 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
         <div className="space-y-2 mb-3">
           <div className="flex justify-between items-center">
             <span className="text-xs text-muted-foreground">Products</span>
-            <span className="text-sm font-medium">{category.productCount.toLocaleString()}</span>
+            <span className="text-sm font-medium"><AnimatedCounter value={category.productCount} /></span>
           </div>
           {hasManagementAccess && (
             <div className="flex justify-between items-center">
@@ -518,6 +647,16 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
             <Eye className="h-4 w-4 mr-2" />
             View Products
           </Button>
+          {category.topProducts && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => openImageGallery(category.id)}
+              title="View image gallery"
+            >
+              <Image className="h-4 w-4" />
+            </Button>
+          )}
           <Button
             variant="secondary"
             size="sm"
@@ -601,6 +740,10 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
                   <Button variant="outline">
                     <Upload className="h-4 w-4 mr-2" />
                     Bulk Import
+                  </Button>
+                  <Button variant="outline" onClick={triggerLoadingDemo}>
+                    <Settings className="h-4 w-4 mr-2" />
+                    Demo Loading
                   </Button>
                 </div>
               )}
@@ -858,7 +1001,15 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
 
               {/* Categories Grid */}
               <div className={`grid gap-3 ${viewMode === 'grid' ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5' : 'grid-cols-1'}`}>
-                {getFilteredCategories().map(renderCategoryCard)}
+                {isLoading ? (
+                  // Show loading skeletons
+                  Array.from({ length: 10 }).map((_, index) => (
+                    <CategoryCardSkeleton key={`skeleton-${index}`} />
+                  ))
+                ) : (
+                  // Show actual categories
+                  getFilteredCategories().map(renderCategoryCard)
+                )}
               </div>
 
               {/* Empty State */}
@@ -876,6 +1027,86 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
             </div>
           </div>
         </div>
+
+        {/* Image Gallery Modal */}
+        <Dialog open={galleryOpen} onOpenChange={setGalleryOpen}>
+          <DialogContent className="max-w-4xl h-[80vh]">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2">
+                <Image className="h-5 w-5" />
+                Category Image Gallery
+              </DialogTitle>
+            </DialogHeader>
+            
+            {galleryImages.length > 0 && (
+              <div className="relative flex-1 flex items-center justify-center bg-muted/20 rounded-lg overflow-hidden">
+                <img
+                  src={galleryImages[currentImageIndex]}
+                  alt={`Gallery image ${currentImageIndex + 1}`}
+                  className="max-w-full max-h-full object-contain"
+                />
+                
+                {galleryImages.length > 1 && (
+                  <>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white"
+                      onClick={prevImage}
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </Button>
+                    
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white"
+                      onClick={nextImage}
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </Button>
+                    
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/60 text-white px-3 py-1 rounded-full text-sm">
+                      {currentImageIndex + 1} of {galleryImages.length}
+                    </div>
+                  </>
+                )}
+                
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="absolute top-4 right-4 bg-white/90 hover:bg-white"
+                  onClick={() => setGalleryOpen(false)}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+            )}
+            
+            {/* Image Thumbnails */}
+            {galleryImages.length > 1 && (
+              <div className="flex gap-2 overflow-x-auto p-2 bg-muted/20 rounded-lg">
+                {galleryImages.map((image, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentImageIndex(index)}
+                    className={`flex-shrink-0 w-16 h-16 rounded overflow-hidden border-2 transition-all ${
+                      index === currentImageIndex 
+                        ? 'border-primary' 
+                        : 'border-transparent hover:border-muted-foreground'
+                    }`}
+                  >
+                    <img
+                      src={image}
+                      alt={`Thumbnail ${index + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     </MainEcommerceLayout>
   );
