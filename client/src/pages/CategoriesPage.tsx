@@ -1109,39 +1109,6 @@ export default function CategoriesPage() {
         <div className="grid lg:grid-cols-[300px_1fr] gap-4">
           {/* Left Sidebar */}
           <div className="space-y-3">
-            {/* Recently Viewed Products */}
-            {getRecentlyViewedProducts().length > 0 && (
-              <Card>
-                <CardContent className="p-4">
-                  <h3 className="font-semibold text-lg mb-3 flex items-center gap-2" style={{ color: 'var(--primary-color)' }}>
-                    <Eye className="h-5 w-5" />
-                    Recently Viewed
-                  </h3>
-                  <div className="space-y-3">
-                    {getRecentlyViewedProducts().slice(0, 3).map(product => (
-                      <div key={product.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer"
-                           onClick={() => addToRecentlyViewed(product.id)}>
-                        <img src={product.image} alt={product.name} className="w-12 h-12 object-cover rounded border" />
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{product.name}</p>
-                          <p className="text-sm font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  {getRecentlyViewedProducts().length > 3 && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="w-full mt-2 text-xs"
-                      onClick={() => alert(`All Recently Viewed (${getRecentlyViewedProducts().length}):\n${getRecentlyViewedProducts().map((p, i) => `${i+1}. ${p.name} - $${p.price}`).join('\n')}`)}
-                    >
-                      View All ({getRecentlyViewedProducts().length})
-                    </Button>
-                  )}
-                </CardContent>
-              </Card>
-            )}
 
             {/* Categories Tree */}
             <Card>
