@@ -570,8 +570,11 @@ export default function CategoriesPage() {
                 onClick={() => {
                   console.log('Quick view for:', product.name);
                   setQuickViewClicked(product.id);
-                  setTimeout(() => setQuickViewClicked(null), 1000); // Reset after 1 second
-                  alert(`🔍 Quick View: ${product.name}\n💰 Price: $${product.price.toFixed(2)}${product.originalPrice ? ` (was $${product.originalPrice.toFixed(2)})` : ''}\n⭐ Rating: ${product.rating}/5 (${product.reviewCount} reviews)\n📦 In Stock: ${product.inStock ? 'Yes' : 'No'}\n🏷️ Brand: ${product.brand}`);
+                  // Show alert after a brief delay to allow color change to show
+                  setTimeout(() => {
+                    alert(`🔍 Quick View: ${product.name}\n💰 Price: $${product.price.toFixed(2)}${product.originalPrice ? ` (was $${product.originalPrice.toFixed(2)})` : ''}\n⭐ Rating: ${product.rating}/5 (${product.reviewCount} reviews)\n📦 In Stock: ${product.inStock ? 'Yes' : 'No'}\n🏷️ Brand: ${product.brand}`);
+                    setQuickViewClicked(null); // Reset after showing alert
+                  }, 200);
                 }}
               >
                 <Eye className="w-4 h-4" 
