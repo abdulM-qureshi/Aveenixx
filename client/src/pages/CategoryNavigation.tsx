@@ -176,8 +176,67 @@ export default function CategoryNavigation() {
       {/* Sorting and View Controls */}
       <div className="bg-background border-b px-6 py-4">
         <div className="flex items-center justify-between">
-          <div></div>
+          {/* Quick Filters on the left */}
+          <div className="flex items-center gap-4">
+            <span className="text-sm font-medium text-foreground">Quick Filters:</span>
+            
+            <button
+              onClick={() => setQuickFilters(prev => ({ ...prev, inStock: !prev.inStock }))}
+              className={cn(
+                "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
+                quickFilters.inStock 
+                  ? "bg-green-100 border-green-300 text-green-800"
+                  : "bg-background border-gray-300 text-foreground hover:bg-muted"
+              )}
+            >
+              <Check className="h-3 w-3" />
+              In Stock
+            </button>
+            
+            <button
+              onClick={() => setQuickFilters(prev => ({ ...prev, onSale: !prev.onSale }))}
+              className={cn(
+                "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
+                quickFilters.onSale 
+                  ? "text-black border-transparent" 
+                  : "bg-background border-gray-300 text-foreground hover:bg-muted"
+              )}
+              style={{
+                backgroundColor: quickFilters.onSale ? 'var(--primary-color)' : 'transparent'
+              }}
+            >
+              <span className="w-3 h-3 rounded-full" style={{ backgroundColor: quickFilters.onSale ? 'black' : 'var(--primary-color)' }}></span>
+              On Sale
+            </button>
+            
+            <button
+              onClick={() => setQuickFilters(prev => ({ ...prev, new: !prev.new }))}
+              className={cn(
+                "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
+                quickFilters.new 
+                  ? "bg-blue-100 border-blue-300 text-blue-800"
+                  : "bg-background border-gray-300 text-foreground hover:bg-muted"
+              )}
+            >
+              <Clock className="h-3 w-3" />
+              New
+            </button>
+            
+            <button
+              onClick={() => setQuickFilters(prev => ({ ...prev, fourStars: !prev.fourStars }))}
+              className={cn(
+                "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
+                quickFilters.fourStars 
+                  ? "bg-yellow-100 border-yellow-300 text-yellow-800"
+                  : "bg-background border-gray-300 text-foreground hover:bg-muted"
+              )}
+            >
+              <Star className="h-3 w-3" />
+              4+ Stars
+            </button>
+          </div>
           
+          {/* Sorting and view controls on the right */}
           <div className="flex items-center gap-4">
             <select className="border rounded-lg px-4 py-2 text-sm bg-background">
               <option value="featured">Featured</option>
@@ -216,68 +275,6 @@ export default function CategoryNavigation() {
               <List className="h-4 w-4" />
             </Button>
           </div>
-        </div>
-      </div>
-      
-      {/* Quick Filters */}
-      <div className="bg-background border-b px-6 py-3">
-        <div className="flex items-center gap-4">
-          <span className="text-sm font-medium text-foreground">Quick Filters:</span>
-          
-          <button
-            onClick={() => setQuickFilters(prev => ({ ...prev, inStock: !prev.inStock }))}
-            className={cn(
-              "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
-              quickFilters.inStock 
-                ? "bg-green-100 border-green-300 text-green-800"
-                : "bg-background border-gray-300 text-foreground hover:bg-muted"
-            )}
-          >
-            <Check className="h-3 w-3" />
-            In Stock
-          </button>
-          
-          <button
-            onClick={() => setQuickFilters(prev => ({ ...prev, onSale: !prev.onSale }))}
-            className={cn(
-              "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
-              quickFilters.onSale 
-                ? "text-black border-transparent" 
-                : "bg-background border-gray-300 text-foreground hover:bg-muted"
-            )}
-            style={{
-              backgroundColor: quickFilters.onSale ? 'var(--primary-color)' : 'transparent'
-            }}
-          >
-            <span className="w-3 h-3 rounded-full" style={{ backgroundColor: quickFilters.onSale ? 'black' : 'var(--primary-color)' }}></span>
-            On Sale
-          </button>
-          
-          <button
-            onClick={() => setQuickFilters(prev => ({ ...prev, new: !prev.new }))}
-            className={cn(
-              "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
-              quickFilters.new 
-                ? "bg-blue-100 border-blue-300 text-blue-800"
-                : "bg-background border-gray-300 text-foreground hover:bg-muted"
-            )}
-          >
-            <Clock className="h-3 w-3" />
-            New
-          </button>
-          
-          <button
-            onClick={() => setQuickFilters(prev => ({ ...prev, fourStars: !prev.fourStars }))}
-            className={cn(
-              "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border transition-colors",
-              quickFilters.fourStars 
-                ? "bg-yellow-100 border-yellow-300 text-yellow-800"
-                : "bg-background border-gray-300 text-foreground hover:bg-muted"
-            )}
-          >
-            <Star className="h-3 w-3" />
-            4+ Stars
-          </button>
         </div>
       </div>
       
