@@ -992,13 +992,10 @@ export default function CategoriesPage() {
               On Sale
             </Button>
             
-            {/* Star Rating Dropdown - inline with other buttons */}
+            {/* Star Rating Dropdown - compact inline */}
             <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
-              <SelectTrigger className="w-28 h-9 text-sm flex-shrink-0">
-                <div className="flex items-center gap-1">
-                  <Star className="h-4 w-4" style={{ color: 'var(--primary-color)' }} />
-                  <SelectValue placeholder="Rating" />
-                </div>
+              <SelectTrigger className="w-20 h-9 text-sm">
+                <Star className="h-4 w-4" style={{ color: 'var(--primary-color)' }} />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="0">
