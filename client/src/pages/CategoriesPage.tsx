@@ -1041,7 +1041,7 @@ export default function CategoriesPage() {
             {/* Second Row - Star Rating Dropdown */}
             <div className="flex items-center">
               <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
-                <SelectTrigger className="w-36 h-9">
+                <SelectTrigger className="w-full h-9">
                   <div className="flex items-center gap-2">
                     {ratingFilter === 0 ? (
                       <>
