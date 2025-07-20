@@ -39,7 +39,7 @@ export default function CategoryNavigation() {
   const [searchTerm, setSearchTerm] = useState('');
   const [sortBy, setSortBy] = useState('featured');
   const [showFilters, setShowFilters] = useState(true);
-  const [categoriesExpanded, setCategoriesExpanded] = useState(false);
+  const [categoriesExpanded, setCategoriesExpanded] = useState(true);
   const [filterTab, setFilterTab] = useState('main');
   const [priceRange, setPriceRange] = useState([0, 1000]);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
@@ -48,6 +48,9 @@ export default function CategoryNavigation() {
   const { data: unifiedCategories = [] } = useQuery<UnifiedCategory[]>({
     queryKey: ['/api/unified-categories'],
   });
+
+  // Debug log to check categories
+  console.log('Unified categories:', unifiedCategories);
 
   // Fetch products
   const { data: products = [], isLoading } = useQuery<Product[]>({
@@ -136,9 +139,9 @@ export default function CategoryNavigation() {
         </div>
       </div>
       
-      <div className="flex min-h-screen bg-background">
+      <div className="flex flex-col md:flex-row min-h-screen bg-background">
         {/* Sidebar Navigation */}
-        <div className="w-64 bg-card dark:bg-card border-r border-border dark:border-border hidden md:flex flex-col">
+        <div className="w-full md:w-64 bg-card dark:bg-card border-b md:border-r md:border-b-0 border-border dark:border-border flex flex-col">
           {/* Categories Header */}
           <div className="p-2 border-b border-border dark:border-border">
             <button
