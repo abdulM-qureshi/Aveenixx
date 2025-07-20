@@ -452,12 +452,12 @@ export default function CategoriesEnterprise({ role = 'customer' }: CategoriesEn
                 </CardContent>
               </Card>
 
-              {/* Category Tree */}
+              {/* All Categories */}
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <List className="h-5 w-5" />
-                    Category Tree
+                    All Categories
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="p-4 pt-0">
