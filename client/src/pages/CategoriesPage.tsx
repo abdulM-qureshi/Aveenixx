@@ -992,14 +992,33 @@ export default function CategoriesPage() {
               On Sale
             </Button>
             
-            <Button
-              variant={ratingFilter >= 4 ? "default" : "outline"}
-              size="sm"
-              onClick={() => setRatingFilter(ratingFilter >= 4 ? 0 : 4)}
-            >
-              <Star className="h-3 w-3 mr-1" />
-              4+ Stars
-            </Button>
+            {/* Star Rating Filter */}
+            <div className="flex items-center gap-1">
+              <span className="text-sm text-gray-600 dark:text-gray-400 mr-2">Min Rating:</span>
+              {[1, 2, 3, 4, 5].map(rating => (
+                <Button
+                  key={rating}
+                  variant={ratingFilter === rating ? "default" : "outline"}
+                  size="sm"
+                  className="px-2 py-1 min-w-0"
+                  onClick={() => setRatingFilter(ratingFilter === rating ? 0 : rating)}
+                  title={`${rating}+ Stars`}
+                >
+                  <Star className={`h-3 w-3 ${ratingFilter >= rating ? 'fill-current' : ''}`} />
+                  <span className="ml-1 text-xs">{rating}</span>
+                </Button>
+              ))}
+              {ratingFilter > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="px-2 py-1 text-xs"
+                  onClick={() => setRatingFilter(0)}
+                >
+                  Clear
+                </Button>
+              )}
+            </div>
           </div>
         
           {showAdvancedFilters && (
