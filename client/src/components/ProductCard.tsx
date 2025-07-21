@@ -222,7 +222,7 @@ export default function ProductCard({
       >
       <div className="relative overflow-hidden rounded-md">
         {/* Image container with consistent aspect ratio */}
-        <div className="aspect-[4/5] max-h-[300px] relative overflow-hidden bg-gray-100 dark:bg-gray-800">
+        <div className="aspect-[4/4.5] max-h-[260px] relative overflow-hidden bg-gray-100 dark:bg-gray-800">
           {/* Loading placeholder */}
           {!imageLoaded && !imageError && (
             <div className="absolute inset-0 bg-gray-200 dark:bg-gray-700 animate-pulse flex items-center justify-center">
