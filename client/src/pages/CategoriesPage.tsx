@@ -94,31 +94,7 @@ export default function CategoriesPage() {
     return subcategoryMap[categoryName] || [];
   };
 
-  // Fetch categories from API - this is the master source of truth
-  const { data: apiCategories = [], isLoading: categoriesLoading } = useQuery({
-    queryKey: ['/api/categories'],
-    queryFn: async () => {
-      const response = await fetch('/api/categories');
-      if (!response.ok) throw new Error('Failed to fetch categories');
-      return response.json();
-    },
-  });
-
-  // Transform API categories to include UI data (icons, subcategories, etc.)
-  const categories = useMemo(() => {
-    if (categoriesLoading) return fallbackCategories;
-    return apiCategories.map((cat: any) => ({
-      id: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
-      name: cat.name,
-      icon: getCategoryIcon(cat.name),
-      productCount: cat.productCount || 0,
-      subcategories: getSubcategoriesForCategory(cat.name)
-    }));
-  }, [apiCategories, categoriesLoading]);
-
-  // Categories page now gets products from the existing products query below
-
-  // Fallback categories for loading state
+  // Fallback categories for loading state - moved before API fetch to avoid hoisting issues
   const fallbackCategories = [
     {
       id: 'electronics',
@@ -177,6 +153,28 @@ export default function CategoriesPage() {
       ]
     }
   ];
+
+  // Fetch categories from API - this is the master source of truth
+  const { data: apiCategories = [], isLoading: categoriesLoading } = useQuery({
+    queryKey: ['/api/categories'],
+    queryFn: async () => {
+      const response = await fetch('/api/categories');
+      if (!response.ok) throw new Error('Failed to fetch categories');
+      return response.json();
+    },
+  });
+
+  // Transform API categories to include UI data (icons, subcategories, etc.)
+  const categories = useMemo(() => {
+    if (categoriesLoading) return fallbackCategories;
+    return apiCategories.map((cat: any) => ({
+      id: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
+      name: cat.name,
+      icon: getCategoryIcon(cat.name),
+      productCount: cat.productCount || 0,
+      subcategories: getSubcategoriesForCategory(cat.name)
+    }));
+  }, [apiCategories, categoriesLoading]);
 
   // Mock products data for demonstration
   const mockProducts = [
