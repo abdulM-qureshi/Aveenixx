@@ -192,10 +192,10 @@ export default function ProductCard({
         <div className={`absolute top-2 right-2 transition-all duration-300 z-10 ${
           isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2'
         }`}>
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1 items-end">
             <button 
               onClick={handleCompareClick}
-              className="p-2 transition-all duration-200 transform hover:scale-110"
+              className="p-1.5 transition-all duration-200 transform hover:scale-110"
               title="Compare"
             >
               <Scale 
@@ -210,7 +210,7 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleWishlistClick}
-              className="p-2 transition-all duration-200 transform hover:scale-110"
+              className="p-1.5 transition-all duration-200 transform hover:scale-110"
               title="Add to Wishlist"
             >
               <Heart 
@@ -225,7 +225,7 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleNotificationClick}
-              className="p-2 transition-all duration-200 transform hover:scale-110"
+              className="p-1.5 transition-all duration-200 transform hover:scale-110"
               title="Notifications"
             >
               <Bell 
@@ -240,7 +240,7 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleQuickViewClick}
-              className="p-2 transition-all duration-200 transform hover:scale-110" 
+              className="p-1.5 transition-all duration-200 transform hover:scale-110" 
               title="Quick View"
             >
               <Eye 
@@ -253,7 +253,7 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleActualWishlistClick}
-              className="p-2 transition-all duration-200 transform hover:scale-110"
+              className="p-1.5 transition-all duration-200 transform hover:scale-110"
               title="Add to Favorites"
             >
               <Star 
