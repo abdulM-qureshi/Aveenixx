@@ -1,5 +1,5 @@
 import { Product } from "@shared/schema";
-import { Heart, Eye, Scale } from "lucide-react";
+import { Heart, Eye, Scale, Bell, Star } from "lucide-react";
 import { useState } from "react";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { Link } from "wouter";
@@ -93,14 +93,20 @@ export default function ProductCard({ product }: ProductCardProps) {
           isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2'
         }`}>
           <div className="flex flex-col gap-1">
+            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" title="Compare">
+              <Scale className="w-3.5 h-3.5 theme-color transition-colors" />
+            </button>
             <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" title="Add to Wishlist">
               <Heart className="w-3.5 h-3.5 theme-color hover:fill-current transition-colors" />
+            </button>
+            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" title="Notifications">
+              <Bell className="w-3.5 h-3.5 theme-color transition-colors" />
             </button>
             <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" title="Quick View">
               <Eye className="w-3.5 h-3.5 theme-color transition-colors" />
             </button>
-            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" title="Compare">
-              <Scale className="w-3.5 h-3.5 theme-color transition-colors" />
+            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" title="Add to Favorites">
+              <Star className="w-3.5 h-3.5 theme-color transition-colors" />
             </button>
           </div>
         </div>
