@@ -189,20 +189,23 @@ export default function ProductCard({
           </div>
         )}
         {/* All Icons in Vertical Stack */}
-        <div className={`absolute top-3 right-3 transition-all duration-300 z-10 ${
+        <div className={`absolute top-2 right-2 transition-all duration-300 z-10 ${
           isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2'
         }`}>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             <button 
               onClick={handleCompareClick}
               className="p-2 transition-all duration-200 transform hover:scale-110"
               title="Compare"
             >
               <Scale 
-                className={`w-4 h-4 transition-colors ${
+                className={`w-5 h-5 transition-colors ${
                   isInCompare ? 'fill-current' : ''
                 }`}
-                style={{ color: 'var(--primary-color)' }}
+                style={{ 
+                  color: 'var(--primary-color)',
+                  filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5))'
+                }}
               />
             </button>
             <button 
@@ -211,10 +214,13 @@ export default function ProductCard({
               title="Add to Wishlist"
             >
               <Heart 
-                className={`w-4 h-4 transition-colors ${
+                className={`w-5 h-5 transition-colors ${
                   isInWishlist ? 'fill-current' : ''
                 }`}
-                style={{ color: 'var(--primary-color)' }}
+                style={{ 
+                  color: 'var(--primary-color)',
+                  filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5))'
+                }}
               />
             </button>
             <button 
@@ -223,10 +229,13 @@ export default function ProductCard({
               title="Notifications"
             >
               <Bell 
-                className={`w-4 h-4 transition-colors ${
+                className={`w-5 h-5 transition-colors ${
                   isInNotifications ? 'fill-current' : ''
                 }`}
-                style={{ color: 'var(--primary-color)' }}
+                style={{ 
+                  color: 'var(--primary-color)',
+                  filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5))'
+                }}
               />
             </button>
             <button 
@@ -235,8 +244,11 @@ export default function ProductCard({
               title="Quick View"
             >
               <Eye 
-                className="w-4 h-4 transition-colors" 
-                style={{ color: 'var(--primary-color)' }}
+                className="w-5 h-5 transition-colors" 
+                style={{ 
+                  color: 'var(--primary-color)',
+                  filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5))'
+                }}
               />
             </button>
             <button 
@@ -245,10 +257,13 @@ export default function ProductCard({
               title="Add to Favorites"
             >
               <Star 
-                className={`w-4 h-4 transition-colors ${
+                className={`w-5 h-5 transition-colors ${
                   isInActualWishlist ? 'fill-current' : ''
                 }`}
-                style={{ color: 'var(--primary-color)' }}
+                style={{ 
+                  color: 'var(--primary-color)',
+                  filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5))'
+                }}
               />
             </button>
           </div>
