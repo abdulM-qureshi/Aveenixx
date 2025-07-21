@@ -26,6 +26,7 @@ import CategoriesAll from "@/pages/CategoriesAll";
 import CategoryNavigation from "@/pages/CategoryNavigation";
 
 // Platform Pages
+import EnterpriseDashboard from "@/pages/EnterpriseDashboard";
 import TestAPI from "@/pages/TestAPI";
 import SearchDesignTest from "@/pages/SearchDesignTest";
 import EnhancedDashboard from "@/pages/EnhancedDashboard";
@@ -106,6 +107,8 @@ function Router() {
       <Route path="/shop" component={ShopPage} />
       
       {/* User Account Routes */}
+      <Route path="/account" component={EnterpriseDashboard} />
+      <Route path="/account-dashboard" component={EnterpriseDashboard} />
       <Route path="/notifications" component={Notifications} />
       <Route path="/addresses" component={Addresses} />
       <Route path="/favourites" component={Favourites} />

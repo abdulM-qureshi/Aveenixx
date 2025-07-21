@@ -7,7 +7,7 @@ This folder contains pages that are no longer actively used in the AVEENIX platf
 The following pages have been moved to this folder:
 
 - **CreatorDashboard.tsx** - Replaced by updated Creator functionality in main platform
-- **EnterpriseDashboard.tsx** - Replaced by unified account dashboard system
+
 - **FAQ.tsx** - Replaced by integrated help system
 - **NotFound.tsx** - Replaced by updated error handling
 - **OrderHistory.tsx** - Integrated into main account dashboard
