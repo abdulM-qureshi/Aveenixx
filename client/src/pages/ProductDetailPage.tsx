@@ -1124,6 +1124,74 @@ export default function ProductDetailPage() {
                   </div>
                 )}
 
+                {/* Shipping Calculator */}
+                <div className="space-y-2">
+                  <div className="flex items-center space-x-2">
+                    <MapPin className="w-4 h-4 text-gray-500" />
+                    <span className="text-sm font-medium">Check delivery to your area:</span>
+                  </div>
+                  <div className="flex space-x-2">
+                    <Input
+                      placeholder="Enter ZIP code"
+                      value={zipCode}
+                      onChange={(e) => setZipCode(e.target.value)}
+                      className="flex-1"
+                    />
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={calculateShipping}
+                    >
+                      Check
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Trust Badges */}
+                {mockProduct.trustBadges && (
+                  <div className="grid grid-cols-2 gap-2 pt-3 border-t">
+                    {mockProduct.trustBadges.map((badge, index) => (
+                      <div key={index} className="flex items-center space-x-2">
+                        {badge.icon === 'shield' && <Shield className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
+                        {badge.icon === 'truck' && <Truck className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
+                        {badge.icon === 'rotate-ccw' && <RotateCcw className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
+                        {badge.icon === 'credit-card' && <CreditCard className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
+                        <span className="text-sm text-gray-600 dark:text-gray-400">
+                          {badge.name}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Share Product */}
+                <div className="flex items-center justify-between pt-3 border-t">
+                  <span className="text-sm font-medium">Share this product:</span>
+                  <div className="flex space-x-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => shareProduct('facebook')}
+                    >
+                      <Facebook className="w-4 h-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => shareProduct('twitter')}
+                    >
+                      <Twitter className="w-4 h-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => shareProduct('copy')}
+                    >
+                      <Copy className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+
                 {/* Payment Options */}
                 <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4">
                   <div className="flex items-center justify-between mb-3">
@@ -1199,74 +1267,6 @@ export default function ProductDetailPage() {
                       ) : (
                         'Buy Now'
                       )}
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Shipping Calculator */}
-                <div className="space-y-2">
-                  <div className="flex items-center space-x-2">
-                    <MapPin className="w-4 h-4 text-gray-500" />
-                    <span className="text-sm font-medium">Check delivery to your area:</span>
-                  </div>
-                  <div className="flex space-x-2">
-                    <Input
-                      placeholder="Enter ZIP code"
-                      value={zipCode}
-                      onChange={(e) => setZipCode(e.target.value)}
-                      className="flex-1"
-                    />
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={calculateShipping}
-                    >
-                      Check
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Trust Badges */}
-                {mockProduct.trustBadges && (
-                  <div className="grid grid-cols-2 gap-2 pt-3 border-t">
-                    {mockProduct.trustBadges.map((badge, index) => (
-                      <div key={index} className="flex items-center space-x-2">
-                        {badge.icon === 'shield' && <Shield className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
-                        {badge.icon === 'truck' && <Truck className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
-                        {badge.icon === 'rotate-ccw' && <RotateCcw className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
-                        {badge.icon === 'credit-card' && <CreditCard className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
-                        <span className="text-sm text-gray-600 dark:text-gray-400">
-                          {badge.name}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* Share Product */}
-                <div className="flex items-center justify-between pt-3 border-t">
-                  <span className="text-sm font-medium">Share this product:</span>
-                  <div className="flex space-x-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => shareProduct('facebook')}
-                    >
-                      <Facebook className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => shareProduct('twitter')}
-                    >
-                      <Twitter className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => shareProduct('copy')}
-                    >
-                      <Copy className="w-4 h-4" />
                     </Button>
                   </div>
                 </div>
