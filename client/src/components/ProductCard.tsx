@@ -220,39 +220,42 @@ export default function ProductCard({
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-      <div className="relative">
-        {/* Loading placeholder */}
-        {!imageLoaded && !imageError && (
-          <div className="w-full h-48 bg-gray-200 dark:bg-gray-700 animate-pulse flex items-center justify-center">
-            <div className="w-16 h-16 bg-gray-300 dark:bg-gray-600 rounded-full animate-pulse"></div>
-          </div>
-        )}
-        
-        {/* Error placeholder */}
-        {imageError && (
-          <div className="w-full h-48 bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-            <div className="text-center text-gray-500 dark:text-gray-400">
-              <div className="w-16 h-16 bg-gray-200 dark:bg-gray-600 rounded-full mx-auto mb-2"></div>
-              <p className="text-xs">Image unavailable</p>
+      <div className="relative overflow-hidden rounded-md">
+        {/* Image container with consistent aspect ratio */}
+        <div className="aspect-[4/5] max-h-[300px] relative overflow-hidden bg-gray-100 dark:bg-gray-800">
+          {/* Loading placeholder */}
+          {!imageLoaded && !imageError && (
+            <div className="absolute inset-0 bg-gray-200 dark:bg-gray-700 animate-pulse flex items-center justify-center">
+              <div className="w-16 h-16 bg-gray-300 dark:bg-gray-600 rounded-full animate-pulse"></div>
             </div>
-          </div>
-        )}
-        
-        {/* Actual image - only load when in viewport */}
-        {hasIntersected && (
-          <img 
-            src={product.imageUrl} 
-            alt={product.name} 
-            loading="lazy"
-            onLoad={() => setImageLoaded(true)}
-            onError={() => setImageError(true)}
-            className={`w-full h-48 object-cover transition-all duration-500 hw-accel ${
-              isHovered ? 'scale-110 brightness-110' : 'scale-100'
-            } ${
-              imageLoaded && !imageError ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-        )}
+          )}
+          
+          {/* Error placeholder */}
+          {imageError && (
+            <div className="absolute inset-0 bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+              <div className="text-center text-gray-500 dark:text-gray-400">
+                <div className="w-16 h-16 bg-gray-200 dark:bg-gray-600 rounded-full mx-auto mb-2"></div>
+                <p className="text-xs">Image unavailable</p>
+              </div>
+            </div>
+          )}
+          
+          {/* Actual image - only load when in viewport */}
+          {hasIntersected && (
+            <img 
+              src={product.imageUrl} 
+              alt={product.name} 
+              loading="lazy"
+              onLoad={() => setImageLoaded(true)}
+              onError={() => setImageError(true)}
+              className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 hw-accel ${
+                isHovered ? 'scale-110 brightness-110' : 'scale-100'
+              } ${
+                imageLoaded && !imageError ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          )}
+        </div>
         {product.isOnSale && (
           <div className="absolute top-2 left-2 z-20">
             <span className="bg-red-500 text-white text-xs px-2 py-1 rounded">-{product.discountPercentage}%</span>
