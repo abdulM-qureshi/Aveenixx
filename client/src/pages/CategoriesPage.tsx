@@ -21,7 +21,7 @@ export default function CategoriesPage() {
   // State management
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('');
-  const [expandedCategories, setExpandedCategories] = useState<string[]>(['electronics']);
+  const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [sortBy, setSortBy] = useState('relevance');
   const [displayedProducts, setDisplayedProducts] = useState(12); // How many products to show
@@ -576,15 +576,23 @@ export default function CategoriesPage() {
 
   // Filter and sort products
   const filteredProducts = useMemo(() => {
+    console.log('Filtering - selectedCategory:', selectedCategory, 'products:', products.length);
     let filtered = products.filter(product => {
       // Category filter
       if (selectedCategory !== 'all') {
         if (selectedSubcategory) {
           if (product.categoryId !== selectedSubcategory) return false;
         } else {
+          // For API products, match by main category name
           const category = categories.find(cat => cat.id === selectedCategory);
-          const validSubcategories = category?.subcategories.map(sub => sub.id) || [];
-          if (!validSubcategories.includes(product.categoryId)) return false;
+          if (category) {
+            // Check if product category matches the main category or any subcategory
+            const mainCategoryMatch = product.category.toLowerCase() === category.name.toLowerCase();
+            const validSubcategories = category.subcategories.map(sub => sub.id) || [];
+            const subcategoryMatch = validSubcategories.includes(product.categoryId);
+            
+            if (!mainCategoryMatch && !subcategoryMatch) return false;
+          }
         }
       }
       
