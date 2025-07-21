@@ -207,7 +207,7 @@ export default function ProductCard({
               title="Compare"
             >
               <Scale 
-                className={`w-3.5 h-3.5 transition-colors ${
+                className={`w-4 h-4 transition-colors ${
                   isInCompare ? 'fill-current' : ''
                 }`}
                 style={{ color: 'var(--primary-color)' }}
@@ -227,7 +227,7 @@ export default function ProductCard({
               title="Add to Wishlist"
             >
               <Heart 
-                className={`w-3.5 h-3.5 transition-colors ${
+                className={`w-4 h-4 transition-colors ${
                   isInWishlist ? 'fill-current' : ''
                 }`}
                 style={{ color: 'var(--primary-color)' }}
@@ -247,7 +247,7 @@ export default function ProductCard({
               title="Notifications"
             >
               <Bell 
-                className={`w-3.5 h-3.5 transition-colors ${
+                className={`w-4 h-4 transition-colors ${
                   isInNotifications ? 'fill-current' : ''
                 }`}
                 style={{ color: 'var(--primary-color)' }}
@@ -259,7 +259,7 @@ export default function ProductCard({
               title="Quick View"
             >
               <Eye 
-                className="w-3.5 h-3.5 transition-colors" 
+                className="w-4 h-4 transition-colors" 
                 style={{ color: 'var(--primary-color)' }}
               />
             </button>
@@ -277,7 +277,7 @@ export default function ProductCard({
               title="Add to Favorites"
             >
               <Star 
-                className={`w-3.5 h-3.5 transition-colors ${
+                className={`w-4 h-4 transition-colors ${
                   isInActualWishlist ? 'fill-current' : ''
                 }`}
                 style={{ color: 'var(--primary-color)' }}
