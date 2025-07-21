@@ -127,7 +127,7 @@ export default function CategoriesPage() {
   const products = useMemo(() => {
     if (!apiProducts) return [];
     
-    return apiProducts.map((product: any) => ({
+    const transformedProducts = apiProducts.map((product: any) => ({
       id: product.id,
       name: product.name,
       image: product.imageUrl,
@@ -146,6 +146,12 @@ export default function CategoriesPage() {
       description: product.description,
       category: product.category
     }));
+    
+    console.log('Transformed products:', transformedProducts);
+    console.log('Selected category:', selectedCategory);
+    console.log('Categories structure:', categories);
+    
+    return transformedProducts;
   }, [apiProducts]);
 
   // Keep original mock data as fallback for development
@@ -576,6 +582,13 @@ export default function CategoriesPage() {
 
   // Filter and sort products
   const filteredProducts = useMemo(() => {
+    console.log('Filtering products:', {
+      totalProducts: products.length,
+      selectedCategory,
+      selectedSubcategory,
+      productsData: products.map(p => ({ id: p.id, name: p.name, categoryId: p.categoryId, category: p.category }))
+    });
+    
     let filtered = products.filter(product => {
       // Category filter
       if (selectedCategory !== 'all') {
@@ -584,6 +597,13 @@ export default function CategoriesPage() {
         } else {
           const category = categories.find(cat => cat.id === selectedCategory);
           const validSubcategories = category?.subcategories.map(sub => sub.id) || [];
+          console.log('Category filtering:', {
+            selectedCategory,
+            foundCategory: category,
+            validSubcategories,
+            productCategoryId: product.categoryId,
+            passes: validSubcategories.includes(product.categoryId)
+          });
           if (!validSubcategories.includes(product.categoryId)) return false;
         }
       }
