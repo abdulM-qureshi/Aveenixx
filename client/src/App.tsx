@@ -9,7 +9,7 @@ import { LocalizationProvider } from "@/components/providers/LocalizationProvide
 import JarvisFloatingChat from "@/components/JarvisFloatingChat";
 
 // E-commerce Pages
-import EnhancedHome from "@/pages/enhanced-home";
+import HomePage from "@/pages/HomePage";
 import ProductDetailPage from "@/pages/ProductDetailPage";
 import CartPage from "@/pages/CartPage";
 import CheckoutPage from "@/pages/CheckoutPage";
@@ -90,7 +90,7 @@ function Router() {
 
       
       {/* E-commerce Routes */}
-      <Route path="/" component={EnhancedHome} />
+      <Route path="/" component={HomePage} />
       <Route path="/product/:id" component={ProductDetailPage} />
       <Route path="/cart" component={CartPage} />
       <Route path="/checkout" component={CheckoutPage} />

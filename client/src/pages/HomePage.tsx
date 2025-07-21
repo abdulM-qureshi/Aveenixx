@@ -17,7 +17,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useState, useEffect } from "react";
 
-export default function EnhancedHome() {
+export default function HomePage() {
   const isMobile = useIsMobile();
   const [isActualMobile, setIsActualMobile] = useState(false);
 
