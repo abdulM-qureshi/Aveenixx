@@ -298,6 +298,10 @@ export default function ProductDetailPage() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   
+  // Product data state
+  const [product, setProduct] = useState<Product | null>(null);
+  const [products, setProducts] = useState<any[]>([]);
+  
   // Enhanced state management
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
@@ -310,9 +314,9 @@ export default function ProductDetailPage() {
   const [isLoading, setIsLoading] = useState(true);
   
   // Product variant states
-  const [selectedColor, setSelectedColor] = useState(mockProduct.colors?.[0]?.name || '');
-  const [selectedSize, setSelectedSize] = useState(mockProduct.sizes?.[0]?.name || '');
-  const [currentPrice, setCurrentPrice] = useState(mockProduct.price);
+  const [selectedColor, setSelectedColor] = useState('');
+  const [selectedSize, setSelectedSize] = useState('');
+  const [currentPrice, setCurrentPrice] = useState(0);
   
   // Advanced features states
   const [show360View, setShow360View] = useState(false);
@@ -333,11 +337,79 @@ export default function ProductDetailPage() {
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [showQAModal, setShowQAModal] = useState(false);
 
+  // Fetch products data and find the specific product
   useEffect(() => {
-    // Simulate loading
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 500);
+    const fetchProductData = async () => {
+      try {
+        setIsLoading(true);
+        const response = await fetch('/api/products');
+        const productsData = await response.json();
+        setProducts(productsData);
+        
+        // Find the product based on the URL slug (id parameter)
+        const productSlug = id?.toLowerCase();
+        const foundProduct = productsData.find((p: any) => {
+          const nameSlug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+          return nameSlug === productSlug;
+        });
+        
+        if (foundProduct) {
+          // Convert API product to our Product interface format
+          const convertedProduct: Product = {
+            id: foundProduct.id,
+            name: foundProduct.name,
+            price: foundProduct.price,
+            originalPrice: foundProduct.originalPrice,
+            images: foundProduct.images || [foundProduct.image],
+            rating: foundProduct.rating,
+            reviews: foundProduct.reviewCount || foundProduct.reviews || 0,
+            badge: foundProduct.badge,
+            category: foundProduct.category,
+            brand: foundProduct.brand,
+            inStock: foundProduct.inStock !== false,
+            stockCount: foundProduct.stockCount || 10,
+            discount: foundProduct.discountPercentage,
+            isPopular: foundProduct.isPopular,
+            isNew: foundProduct.isNew,
+            description: foundProduct.description || "Premium quality product with excellent features and performance.",
+            shortDescription: foundProduct.shortDescription || foundProduct.description?.substring(0, 100) + "..." || "Quality product",
+            specifications: foundProduct.specifications || mockProduct.specifications,
+            features: foundProduct.features || mockProduct.features,
+            dimensions: foundProduct.dimensions,
+            weight: foundProduct.weight,
+            warranty: foundProduct.warranty || "1 year",
+            sku: foundProduct.sku || foundProduct.id,
+            colors: foundProduct.colors || mockProduct.colors,
+            sizes: foundProduct.sizes || mockProduct.sizes,
+            shippingInfo: foundProduct.shippingInfo || mockProduct.shippingInfo,
+            trustBadges: foundProduct.trustBadges || mockProduct.trustBadges
+          };
+          
+          setProduct(convertedProduct);
+          setSelectedColor(convertedProduct.colors?.[0]?.name || '');
+          setSelectedSize(convertedProduct.sizes?.[0]?.name || '');
+          setCurrentPrice(convertedProduct.price);
+        } else {
+          // Fallback to mock product if not found
+          setProduct(mockProduct);
+          setSelectedColor(mockProduct.colors?.[0]?.name || '');
+          setSelectedSize(mockProduct.sizes?.[0]?.name || '');
+          setCurrentPrice(mockProduct.price);
+        }
+        
+        setIsLoading(false);
+      } catch (error) {
+        console.error('Error fetching product:', error);
+        // Fallback to mock product on error
+        setProduct(mockProduct);
+        setSelectedColor(mockProduct.colors?.[0]?.name || '');
+        setSelectedSize(mockProduct.sizes?.[0]?.name || '');
+        setCurrentPrice(mockProduct.price);
+        setIsLoading(false);
+      }
+    };
+
+    fetchProductData();
     
     // Social proof data simulation
     const purchases = [
@@ -348,17 +420,6 @@ export default function ProductDetailPage() {
       { name: "Emma W.", time: "31 minutes ago", location: "Tauranga" }
     ];
     setRecentPurchases(purchases);
-    
-    // Calculate delivery date (2 business days from now)
-    const today = new Date();
-    const deliveryDays = mockProduct.shippingInfo?.estimatedDays || 2;
-    const delivery = new Date(today);
-    delivery.setDate(today.getDate() + deliveryDays);
-    setDeliveryDate(delivery.toLocaleDateString('en-NZ', { 
-      weekday: 'long', 
-      month: 'long', 
-      day: 'numeric' 
-    }));
     
     // Mobile sticky cart detection
     const handleScroll = () => {
@@ -385,12 +446,26 @@ export default function ProductDetailPage() {
     }, 12000); // Show every 12 seconds, hide after 4 seconds
     
     return () => {
-      clearTimeout(timer);
       clearInterval(viewerInterval);
       clearInterval(purchaseInterval);
       window.removeEventListener('scroll', handleScroll);
     };
-  }, []);
+  }, [id]);
+
+  // Calculate delivery date when product changes
+  useEffect(() => {
+    if (product) {
+      const today = new Date();
+      const deliveryDays = product.shippingInfo?.estimatedDays || 2;
+      const delivery = new Date(today);
+      delivery.setDate(today.getDate() + deliveryDays);
+      setDeliveryDate(delivery.toLocaleDateString('en-NZ', { 
+        weekday: 'long', 
+        month: 'long', 
+        day: 'numeric' 
+      }));
+    }
+  }, [product]);
 
   const handleQuantityChange = (change: number) => {
     const newQuantity = quantity + change;
@@ -547,6 +622,29 @@ export default function ProductDetailPage() {
     );
   }
 
+  if (!product) {
+    return (
+      <MainEcommerceLayout>
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+          <div className="text-center">
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-8 shadow-sm">
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Product Not Found</h1>
+              <p className="text-gray-600 dark:text-gray-400 mb-6">The product you're looking for doesn't exist or has been removed.</p>
+              <div className="flex space-x-4 justify-center">
+                <Button onClick={() => setLocation('/shop')} className="bg-yellow-500 hover:bg-yellow-600 text-black">
+                  Browse All Products
+                </Button>
+                <Button onClick={() => setLocation('/')} variant="outline">
+                  Go to Homepage
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </MainEcommerceLayout>
+    );
+  }
+
   return (
     <MainEcommerceLayout>
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -562,12 +660,12 @@ export default function ProductDetailPage() {
               Shop
             </Link>
             <ChevronRight className="w-4 h-4" />
-            <Link href={`/categories/${mockProduct.category.toLowerCase()}`} className="hover:text-yellow-500">
-              {mockProduct.category}
+            <Link href={`/categories/${product?.category.toLowerCase()}`} className="hover:text-yellow-500">
+              {product?.category}
             </Link>
             <ChevronRight className="w-4 h-4" />
             <span className="text-gray-900 dark:text-white font-medium">
-              {mockProduct.name}
+              {product?.name}
             </span>
           </nav>
         </div>
@@ -582,8 +680,8 @@ export default function ProductDetailPage() {
                 <div className="relative group">
                   <div className="aspect-square bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden border border-gray-100 dark:border-gray-600">
                     <img
-                      src={mockProduct.images[currentImageIndex]}
-                      alt={mockProduct.name}
+                      src={product?.images?.[currentImageIndex] || product?.images?.[0]}
+                      alt={product?.name}
                       className="w-full h-full object-cover cursor-zoom-in"
                       onClick={() => setShowImageModal(true)}
                     />
@@ -609,19 +707,19 @@ export default function ProductDetailPage() {
                   
                   {/* Badges */}
                   <div className="absolute top-4 left-4 space-y-2">
-                    {mockProduct.badge && (
+                    {product?.badge && (
                       <Badge className={`${
-                        mockProduct.badge === "Best Seller" ? "bg-yellow-500 text-black" :
-                        mockProduct.badge === "Sale" ? "bg-red-500 text-white" :
-                        mockProduct.badge === "New" ? "bg-green-500 text-white" :
+                        product.badge === "Best Seller" ? "bg-yellow-500 text-black" :
+                        product.badge === "Sale" ? "bg-red-500 text-white" :
+                        product.badge === "New" ? "bg-green-500 text-white" :
                         "bg-blue-500 text-white"
                       }`}>
-                        {mockProduct.badge}
+                        {product.badge}
                       </Badge>
                     )}
-                    {mockProduct.discount && (
+                    {product?.discount && (
                       <Badge className="bg-red-500 text-white">
-                        -{mockProduct.discount}%
+                        -{product.discount}%
                       </Badge>
                     )}
                   </div>
@@ -639,7 +737,7 @@ export default function ProductDetailPage() {
                       <ZoomIn className="w-4 h-4 mr-2" />
                       Zoom
                     </Button>
-                    {mockProduct.videoUrl && (
+                    {product?.videoUrl && (
                       <Button
                         variant="outline"
                         size="sm"
@@ -650,7 +748,7 @@ export default function ProductDetailPage() {
                         Video
                       </Button>
                     )}
-                    {mockProduct.ar360Images && (
+                    {product?.ar360Images && (
                       <Button
                         variant="outline"
                         size="sm"
@@ -675,7 +773,7 @@ export default function ProductDetailPage() {
 
                 {/* Image Thumbnails */}
                 <div className="flex space-x-2 overflow-x-auto">
-                  {mockProduct.images.map((image, index) => (
+                  {product?.images?.map((image, index) => (
                     <button
                       key={index}
                       className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
@@ -687,7 +785,7 @@ export default function ProductDetailPage() {
                     >
                       <img
                         src={image}
-                        alt={`${mockProduct.name} ${index + 1}`}
+                        alt={`${product?.name} ${index + 1}`}
                         className="w-full h-full object-cover"
                       />
                     </button>
@@ -716,7 +814,7 @@ export default function ProductDetailPage() {
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-gray-600 dark:text-gray-400">Reviews</span>
-                        <span className="font-semibold">{mockProduct.reviews}</span>
+                        <span className="font-semibold">{product?.reviews}</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-gray-600 dark:text-gray-400">Would Buy Again</span>
@@ -821,7 +919,7 @@ export default function ProductDetailPage() {
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <Badge variant="outline" className="text-xs">
-                      {mockProduct.brand}
+                      {product?.brand}
                     </Badge>
                     <div className="flex items-center space-x-2">
                       <Button
@@ -838,7 +936,7 @@ export default function ProductDetailPage() {
                   </div>
                   
                   <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                    {mockProduct.name}
+                    {product?.name}
                   </h1>
                   
                   <div className="flex items-center space-x-4 mb-3">
@@ -848,7 +946,7 @@ export default function ProductDetailPage() {
                           <Star
                             key={i}
                             className={`w-4 h-4 ${
-                              i < Math.floor(mockProduct.rating)
+                              i < Math.floor(product?.rating || 0)
                                 ? 'fill-yellow-400 text-yellow-400'
                                 : 'text-gray-300'
                             }`}
@@ -856,24 +954,24 @@ export default function ProductDetailPage() {
                         ))}
                       </div>
                       <span className="text-sm text-gray-600 dark:text-gray-400">
-                        {mockProduct.rating} ({mockProduct.reviews} reviews)
+                        {product?.rating} ({product?.reviews} reviews)
                       </span>
                     </div>
-                    <span className="text-sm text-gray-500">SKU: {mockProduct.sku}</span>
+                    <span className="text-sm text-gray-500">SKU: {product?.sku}</span>
                   </div>
                 </div>
 
 
 
                 {/* Color Selection */}
-                {mockProduct.colors && mockProduct.colors.length > 0 && (
+                {product?.colors && product.colors.length > 0 && (
                   <div className="space-y-2">
                     <div className="flex items-center space-x-2">
                       <Label className="text-sm font-medium">Color:</Label>
                       <span className="text-sm text-gray-600 dark:text-gray-400">{selectedColor}</span>
                     </div>
                     <div className="flex space-x-2">
-                      {mockProduct.colors.map((color) => (
+                      {product.colors.map((color) => (
                         <button
                           key={color.name}
                           className={`w-8 h-8 rounded-full border-2 transition-all ${
@@ -891,11 +989,11 @@ export default function ProductDetailPage() {
                 )}
 
                 {/* Size Selection */}
-                {mockProduct.sizes && mockProduct.sizes.length > 0 && (
+                {product?.sizes && product.sizes.length > 0 && (
                   <div className="space-y-2">
                     <Label className="text-sm font-medium">Size:</Label>
                     <div className="flex space-x-2">
-                      {mockProduct.sizes.map((size) => (
+                      {product.sizes.map((size) => (
                         <button
                           key={size.name}
                           className={`px-4 py-2 border rounded-lg text-sm transition-all ${
@@ -909,8 +1007,8 @@ export default function ProductDetailPage() {
                           disabled={!size.available}
                         >
                           {size.name}
-                          {size.price && size.price !== mockProduct.price && (
-                            <span className="ml-1 text-xs">+${(size.price - mockProduct.price).toFixed(2)}</span>
+                          {size.price && size.price !== product.price && (
+                            <span className="ml-1 text-xs">+${(size.price - product.price).toFixed(2)}</span>
                           )}
                         </button>
                       ))}
@@ -924,25 +1022,25 @@ export default function ProductDetailPage() {
                     <span className="text-3xl font-bold text-gray-900 dark:text-white">
                       ${currentPrice.toFixed(2)}
                     </span>
-                    {mockProduct.originalPrice && (
+                    {product?.originalPrice && (
                       <span className="text-xl text-gray-500 line-through">
-                        ${mockProduct.originalPrice.toFixed(2)}
+                        ${product.originalPrice.toFixed(2)}
                       </span>
                     )}
-                    {mockProduct.discount && (
+                    {product?.discount && (
                       <Badge className="bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200">
-                        Save ${(mockProduct.originalPrice! - currentPrice).toFixed(2)}
+                        Save ${((product.originalPrice || 0) - currentPrice).toFixed(2)}
                       </Badge>
                     )}
                   </div>
 
                   {/* Bulk Pricing */}
-                  {mockProduct.bulkPricing && quantity >= 2 && (
+                  {product?.bulkPricing && quantity >= 2 && (
                     <div className="space-y-1 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
                       <div className="text-sm font-medium text-blue-800 dark:text-blue-200">
                         Bulk Pricing Available:
                       </div>
-                      {mockProduct.bulkPricing.map((tier) => (
+                      {product.bulkPricing.map((tier) => (
                         <div key={tier.minQty} className="flex justify-between text-sm text-blue-700 dark:text-blue-300">
                           <span>Buy {tier.minQty}+ units</span>
                           <span className="font-semibold">${tier.price}/each ({tier.savings} off)</span>
