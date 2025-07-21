@@ -338,76 +338,95 @@ export default function ProductDetailPage() {
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [showQAModal, setShowQAModal] = useState(false);
 
-  // Fetch products data and find the specific product
+  // Fetch specific product data using the ID from URL
   useEffect(() => {
     const fetchProductData = async () => {
+      if (!id) {
+        setIsLoading(false);
+        return;
+      }
+
       try {
         setIsLoading(true);
-        const response = await fetch('/api/products');
-        const productsData = await response.json();
-        setProducts(productsData);
         
-        // Find the product based on the URL slug (id parameter)
-        const productSlug = id;
+        // Fetch the specific product using the ID from URL
+        const response = await fetch(`/api/products/${id}`);
         
-        const foundProduct = productsData.find((p: any) => {
-          const nameSlug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-          return nameSlug === productSlug;
-        });
-        
-        if (foundProduct) {
-          // Convert API product to our Product interface format
-          const convertedProduct: Product = {
-            id: foundProduct.id,
-            name: foundProduct.name,
-            price: parseFloat(foundProduct.price),
-            originalPrice: foundProduct.originalPrice ? parseFloat(foundProduct.originalPrice) : parseFloat(foundProduct.price),
-            images: foundProduct.images || [foundProduct.imageUrl],
-            rating: parseFloat(foundProduct.rating),
-            reviews: foundProduct.reviewCount || foundProduct.reviews || 0,
-            badge: foundProduct.isNew ? 'New' : foundProduct.isBestseller ? 'Bestseller' : foundProduct.isOnSale ? 'Sale' : undefined,
-            category: foundProduct.category,
-            brand: foundProduct.brand,
-            inStock: foundProduct.isInStock !== false,
-            stockCount: foundProduct.stockQuantity || 10,
-            discount: foundProduct.discountPercentage,
-            isPopular: foundProduct.isBestseller,
-            isNew: foundProduct.isNew,
-            description: foundProduct.description || "Premium quality product with excellent features and performance.",
-            shortDescription: foundProduct.shortDescription || foundProduct.description?.substring(0, 100) + "..." || "Quality product",
-            specifications: foundProduct.specifications || mockProduct.specifications,
-            features: foundProduct.features || mockProduct.features,
-            dimensions: foundProduct.dimensions,
-            weight: foundProduct.weight,
-            warranty: foundProduct.warranty || "1 year",
-            sku: foundProduct.sku || foundProduct.id,
-            colors: foundProduct.colors || mockProduct.colors,
-            sizes: foundProduct.sizes || mockProduct.sizes,
-            shippingInfo: foundProduct.shippingInfo || mockProduct.shippingInfo,
-            trustBadges: foundProduct.trustBadges || mockProduct.trustBadges
-          };
-          
-          setProduct(convertedProduct);
-          setSelectedColor(convertedProduct.colors?.[0]?.name || '');
-          setSelectedSize(convertedProduct.sizes?.[0]?.name || '');
-          setCurrentPrice(convertedProduct.price);
-        } else {
-          // Fallback to mock product if not found
-          setProduct(mockProduct);
-          setSelectedColor(mockProduct.colors?.[0]?.name || '');
-          setSelectedSize(mockProduct.sizes?.[0]?.name || '');
-          setCurrentPrice(mockProduct.price);
+        if (!response.ok) {
+          throw new Error(`Product not found: ${response.status}`);
         }
         
+        const foundProduct = await response.json();
+        
+        // Convert API product to our Product interface format
+        const convertedProduct: Product = {
+          id: foundProduct.id,
+          name: foundProduct.name,
+          price: parseFloat(foundProduct.price),
+          originalPrice: foundProduct.originalPrice ? parseFloat(foundProduct.originalPrice) : parseFloat(foundProduct.price),
+          images: foundProduct.images || [foundProduct.imageUrl],
+          rating: parseFloat(foundProduct.rating),
+          reviews: foundProduct.reviewCount || foundProduct.reviews || 0,
+          badge: foundProduct.isNew ? 'New' : foundProduct.isBestseller ? 'Bestseller' : foundProduct.isOnSale ? 'Sale' : undefined,
+          category: foundProduct.category,
+          brand: foundProduct.brand,
+          inStock: foundProduct.isInStock !== false,
+          stockCount: foundProduct.stockQuantity || 10,
+          discount: foundProduct.discountPercentage,
+          isPopular: foundProduct.isBestseller,
+          isNew: foundProduct.isNew,
+          description: foundProduct.description || "Premium quality product with excellent features and performance.",
+          shortDescription: foundProduct.shortDescription || foundProduct.description?.substring(0, 100) + "..." || "Quality product",
+          specifications: foundProduct.specifications || {
+            "Brand": foundProduct.brand,
+            "Category": foundProduct.category,
+            "SKU": foundProduct.id,
+            "Stock": foundProduct.stockQuantity?.toString() || "In Stock"
+          },
+          features: foundProduct.features || [
+            "High-quality construction",
+            "Premium materials",
+            "Excellent performance",
+            "Reliable design"
+          ],
+          dimensions: foundProduct.dimensions,
+          weight: foundProduct.weight,
+          warranty: foundProduct.warranty || "1 year manufacturer warranty",
+          sku: foundProduct.sku || foundProduct.id,
+          colors: foundProduct.colors || [
+            { name: "Default", value: "#000000", images: [foundProduct.imageUrl] }
+          ],
+          sizes: foundProduct.sizes || [
+            { name: "Standard", available: true }
+          ],
+          shippingInfo: foundProduct.shippingInfo || {
+            freeShipping: true,
+            estimatedDays: 2,
+            cost: 0
+          },
+          trustBadges: foundProduct.trustBadges || [
+            { name: "Secure Payment", icon: "credit-card" },
+            { name: "Fast Shipping", icon: "truck" },
+            { name: "Easy Returns", icon: "rotate-ccw" }
+          ]
+        };
+        
+        setProduct(convertedProduct);
+        setSelectedColor(convertedProduct.colors?.[0]?.name || '');
+        setSelectedSize(convertedProduct.sizes?.[0]?.name || '');
+        setCurrentPrice(convertedProduct.price);
         setIsLoading(false);
+        
       } catch (error) {
         console.error('Error fetching product:', error);
-        // Fallback to mock product on error
-        setProduct(mockProduct);
-        setSelectedColor(mockProduct.colors?.[0]?.name || '');
-        setSelectedSize(mockProduct.sizes?.[0]?.name || '');
-        setCurrentPrice(mockProduct.price);
         setIsLoading(false);
+        setProduct(null);
+        
+        toast({
+          title: "Product Not Found",
+          description: "The product you're looking for doesn't exist or has been removed.",
+          variant: "destructive"
+        });
       }
     };
 
