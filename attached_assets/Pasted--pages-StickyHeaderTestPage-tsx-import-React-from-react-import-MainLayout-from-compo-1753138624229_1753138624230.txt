@@ -1,0 +1,57 @@
+// /pages/StickyHeaderTestPage.tsx
+
+import React from 'react'
+import { MainLayout } from '@/components/layouts/MainLayout'
+import { HeroSlider } from '@/components/home/HeroSlider'
+import { FeaturedIcons } from '@/components/home/FeaturedIcons'
+import { FeaturedProducts } from '@/components/home/FeaturedProducts'
+import { FlashDeals } from '@/components/home/FlashDeals'
+import { NewsletterBanner } from '@/components/home/NewsletterBanner'
+import { StickyTestNotice } from '@/components/home/StickyTestNotice'
+
+export default function StickyHeaderTestPage() {
+  return (
+    <MainLayout title="Sticky Header Test">
+      {/* Hero Section */}
+      <div className="mb-6">
+        <HeroSlider />
+      </div>
+
+      {/* Category Icons */}
+      <div className="mb-10">
+        <FeaturedIcons />
+      </div>
+
+      {/* Flash Deals */}
+      <div className="mb-10">
+        <FlashDeals />
+      </div>
+
+      {/* Featured Products */}
+      <section className="mb-10 px-4 md:px-8">
+        <h2 className="text-center text-2xl font-bold mb-4">Featured Products</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          <FeaturedProducts />
+        </div>
+      </section>
+
+      {/* Sticky Header Debug Section */}
+      <div className="bg-violet-50 p-6 rounded-md mx-4 md:mx-8 mb-6">
+        <h3 className="text-lg font-semibold mb-2">Sticky Header Test</h3>
+        <p>This page demonstrates the full sticky header layout with real homepage components.</p>
+        <p className="mt-2">
+          Scroll up and down to verify that all header sections (HeaderUtility + MainNavbar + SubNavbar) remain fixed at the top.
+        </p>
+      </div>
+
+      {/* Extended Scroll Area */}
+      <div className="bg-gray-50 px-4 md:px-8 py-10 mb-10">
+        <h3 className="text-lg font-semibold mb-2">Extended Content Area</h3>
+        <p>Continue scrolling to thoroughly test the sticky header behavior…</p>
+      </div>
+
+      {/* Newsletter + Footer */}
+      <NewsletterBanner />
+    </MainLayout>
+  )
+}
