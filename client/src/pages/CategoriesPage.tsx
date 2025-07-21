@@ -54,8 +54,72 @@ export default function CategoriesPage() {
   const [filterName, setFilterName] = useState('');
   const [showFilterHistory, setShowFilterHistory] = useState(false);
 
-  // Mock categories data
-  const categories = [
+  // Helper function to get category icon based on name
+  const getCategoryIcon = (categoryName: string) => {
+    const iconMap: { [key: string]: any } = {
+      'Electronics': Zap,
+      'Fashion': Shirt,
+      'Home & Garden': Home,
+      'Sports & Fitness': Dumbbell,
+      'Automotive': Car,
+      'Books': Book,
+      'Health & Beauty': Heart,
+      'Toys': Baby,
+      'Jewelry': Trophy,
+      'Pet Supplies': Heart
+    };
+    return iconMap[categoryName] || Layers;
+  };
+
+  // Helper function to get subcategories based on category name
+  const getSubcategoriesForCategory = (categoryName: string) => {
+    const subcategoryMap: { [key: string]: any[] } = {
+      'Electronics': [
+        { id: 'laptops', name: 'Laptops', icon: Laptop, productCount: 89, trending: false },
+        { id: 'smartphones', name: 'Smartphones', icon: Smartphone, productCount: 156, trending: true },
+        { id: 'headphones', name: 'Headphones', icon: Headphones, productCount: 203, trending: false },
+        { id: 'cameras', name: 'Cameras', icon: Camera, productCount: 74, trending: false }
+      ],
+      'Fashion': [
+        { id: 'mens', name: "Men's Clothing", icon: Shirt, productCount: 234, trending: false },
+        { id: 'womens', name: "Women's Clothing", icon: Shirt, productCount: 445, trending: true },
+        { id: 'shoes', name: 'Shoes', icon: Layers, productCount: 213, trending: false }
+      ],
+      'Home & Garden': [
+        { id: 'furniture', name: 'Furniture', icon: Home, productCount: 123, trending: false },
+        { id: 'decor', name: 'Home Decor', icon: Home, productCount: 234, trending: false },
+        { id: 'kitchen', name: 'Kitchen', icon: Utensils, productCount: 210, trending: true }
+      ]
+    };
+    return subcategoryMap[categoryName] || [];
+  };
+
+  // Fetch categories from API - this is the master source of truth
+  const { data: apiCategories = [], isLoading: categoriesLoading } = useQuery({
+    queryKey: ['/api/categories'],
+    queryFn: async () => {
+      const response = await fetch('/api/categories');
+      if (!response.ok) throw new Error('Failed to fetch categories');
+      return response.json();
+    },
+  });
+
+  // Transform API categories to include UI data (icons, subcategories, etc.)
+  const categories = useMemo(() => {
+    if (categoriesLoading) return fallbackCategories;
+    return apiCategories.map((cat: any) => ({
+      id: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
+      name: cat.name,
+      icon: getCategoryIcon(cat.name),
+      productCount: cat.productCount || 0,
+      subcategories: getSubcategoriesForCategory(cat.name)
+    }));
+  }, [apiCategories, categoriesLoading]);
+
+  // Categories page now gets products from the existing products query below
+
+  // Fallback categories for loading state
+  const fallbackCategories = [
     {
       id: 'electronics',
       name: 'Electronics',
@@ -372,7 +436,7 @@ export default function CategoriesPage() {
     }
   ];
 
-  // Fetch products from API
+  // Fetch products from API - this is the master source of truth
   const { data: apiProducts, isLoading: isProductsLoading } = useQuery({
     queryKey: ['/api/products'],
     queryFn: async () => {
