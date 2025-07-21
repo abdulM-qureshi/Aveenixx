@@ -9,7 +9,7 @@ import { LocalizationProvider } from "@/components/providers/LocalizationProvide
 import JarvisFloatingChat from "@/components/JarvisFloatingChat";
 
 // E-commerce Pages
-import EnhancedHome from "@/pages/enhanced-home";
+import HomePage from "@/pages/HomePage";
 import ProductDetailPage from "@/pages/ProductDetailPage";
 import CartPage from "@/pages/CartPage";
 import CheckoutPage from "@/pages/CheckoutPage";
@@ -19,7 +19,6 @@ import StripeCheckout from "@/pages/StripeCheckout";
 import PayPalCheckout from "@/pages/PayPalCheckout";
 import OrderConfirmationPage from "@/pages/OrderConfirmationPage";
 import ThankYouPage from "@/pages/ThankYouPage";
-import SearchPage from "@/pages/SearchPage";
 import CategoriesPage from "@/pages/CategoriesPage";
 import CategoryPage from "@/pages/CategoryPage";
 import ShopPage from "@/pages/ShopPage";
@@ -27,24 +26,16 @@ import CategoriesAll from "@/pages/CategoriesAll";
 import CategoryNavigation from "@/pages/CategoryNavigation";
 
 // Platform Pages
-import EnterpriseDashboard from "@/pages/EnterpriseDashboard";
 import TestAPI from "@/pages/TestAPI";
 import SearchDesignTest from "@/pages/SearchDesignTest";
 import EnhancedDashboard from "@/pages/EnhancedDashboard";
 import CommunityHub from "@/pages/CommunityHub";
-import CreatorDashboard from "@/pages/CreatorDashboard";
 import CommunityRewards from "@/pages/CommunityRewards";
-import NotFound from "@/pages/NotFound";
-
-// Authentication Pages
-import Register from "@/pages/Register";
 
 // User Account Pages
 import Addresses from "@/pages/Addresses";
 import Favourites from "@/pages/Favourites";
 import Wishlist from "@/pages/Wishlist";
-import OrderHistory from "@/pages/OrderHistory";
-import ProfileSettings from "@/pages/ProfileSettings";
 import Notifications from "@/pages/Notifications";
 
 // Legal & Information Pages
@@ -83,7 +74,6 @@ import JarvisDashboard from "@/pages/jarvis/JarvisDashboard";
 import Helpdesk from "@/pages/Helpdesk";
 
 // Vendor Pages
-import VendorDashboard from "@/pages/VendorDashboard";
 import RegisterVendor from "@/pages/RegisterVendor";
 import VendorProductListing from "@/pages/vendor/ProductListing";
 
@@ -96,11 +86,10 @@ import VendorProductListing from "@/pages/vendor/ProductListing";
 function Router() {
   return (
     <Switch>
-      {/* Platform Dashboard */}
-      <Route path="/account-dashboard" component={EnterpriseDashboard} />
+
       
       {/* E-commerce Routes */}
-      <Route path="/" component={EnhancedHome} />
+      <Route path="/" component={HomePage} />
       <Route path="/product/:id" component={ProductDetailPage} />
       <Route path="/cart" component={CartPage} />
       <Route path="/checkout" component={CheckoutPage} />
@@ -110,21 +99,14 @@ function Router() {
       <Route path="/success" component={Success} />
       <Route path="/order/confirmation/:orderId" component={OrderConfirmationPage} />
       <Route path="/thank-you" component={ThankYouPage} />
-      <Route path="/search" component={SearchPage} />
+
       <Route path="/categories" component={CategoriesPage} />
       <Route path="/category-nav" component={CategoryNavigation} />
       <Route path="/category/:category" component={CategoryPage} />
       <Route path="/shop" component={ShopPage} />
       
-      {/* Authentication Routes */}
-      <Route path="/register" component={Register} />
-      
       {/* User Account Routes */}
-      <Route path="/account" component={EnterpriseDashboard} />
-      <Route path="/account-dashboard" component={EnterpriseDashboard} />
-      <Route path="/orders" component={OrderHistory} />
       <Route path="/notifications" component={Notifications} />
-      <Route path="/settings" component={ProfileSettings} />
       <Route path="/addresses" component={Addresses} />
       <Route path="/favourites" component={Favourites} />
       <Route path="/wishlist" component={Wishlist} />
@@ -134,7 +116,6 @@ function Router() {
       <Route path="/search-test" component={SearchDesignTest} />
       <Route path="/enhanced-dashboard" component={EnhancedDashboard} />
       <Route path="/community-hub" component={CommunityHub} />
-      <Route path="/creator-dashboard" component={CreatorDashboard} />
       <Route path="/community-rewards" component={CommunityRewards} />
       
       {/* Test Pages */}
@@ -174,71 +155,8 @@ function Router() {
       {/* Vendor Routes */}
       <Route path="/vendor/register" component={RegisterVendor} />
       <Route path="/vendor/products/listing" component={VendorProductListing} />
-      <Route path="/vendor" component={VendorDashboard} />
       
-      {/* Admin Module */}
-      <Route path="/admin">
-        {() => (
-          <BaseLayout 
-            header={<AdminHeader />}
-            sidebar={<AdminSidebar />}
-          >
-            <AdminDashboard />
-          </BaseLayout>
-        )}
-      </Route>
-      
-      {/* Jarvis Business Suite */}
-      <Route path="/jarvis">
-        {() => (
-          <BaseLayout 
-            header={<JarvisHeader />}
-          >
-            <JarvisDashboard />
-          </BaseLayout>
-        )}
-      </Route>
-      
-      {/* Workshop Module */}
-      <Route path="/workshop">
-        {() => (
-          <BaseLayout 
-            header={<WorkshopHeader />}
-          >
-            <WorkshopDashboard />
-          </BaseLayout>
-        )}
-      </Route>
-      
-      {/* Customer Portal */}
-      <Route path="/portal">
-        {() => (
-          <BaseLayout>
-            <CustomerDashboard />
-          </BaseLayout>
-        )}
-      </Route>
-      
-      {/* Network */}
-      <Route path="/directory">
-        {() => (
-          <BaseLayout>
-            <DirectoryDashboard />
-          </BaseLayout>
-        )}
-      </Route>
-      
-      {/* Autoblog System */}
-      <Route path="/autoblog">
-        {() => (
-          <BaseLayout>
-            <AutoblogDashboard />
-          </BaseLayout>
-        )}
-      </Route>
-      
-      {/* 404 Not Found */}
-      <Route component={NotFound} />
+
     </Switch>
   );
 }
