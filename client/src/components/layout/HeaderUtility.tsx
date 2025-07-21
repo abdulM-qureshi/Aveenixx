@@ -217,7 +217,9 @@ export default function HeaderUtility() {
                 <div className="p-3 border-t border-gray-200 dark:border-gray-600">
                   <button
                     onClick={() => {
+                      console.log('View all notifications clicked!');
                       setOpenDropdown(null);
+                      console.log('Navigating to /test-notifications');
                       setLocation('/test-notifications');
                     }}
                     className="block w-full text-center text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 py-2 hover:underline cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 rounded"
