@@ -161,7 +161,7 @@ const mockProduct: Product = {
   trustBadges: [
     { name: "2-Year Warranty", icon: "shield" },
     { name: "30-Day Returns", icon: "rotate-ccw" },
-    { name: "Free Shipping", icon: "truck" },
+    { name: "Fast Shipping", icon: "truck" },
     { name: "Secure Payment", icon: "credit-card" }
   ],
   videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
@@ -457,13 +457,26 @@ export default function ProductDetailPage() {
       return;
     }
     
-    // Simulate shipping calculation
-    setTimeout(() => {
+    if (zipCode.length < 4) {
       toast({
-        title: "Shipping Calculated",
-        description: `Free shipping available to ${zipCode}. Delivery by ${deliveryDate}`,
+        title: "Invalid ZIP Code",
+        description: "Please enter a valid ZIP code (at least 4 digits)",
+        variant: "destructive"
       });
-    }, 500);
+      return;
+    }
+    
+    // Simulate shipping calculation with realistic data
+    setTimeout(() => {
+      const isRemoteArea = ['9999', '8888', '7777'].includes(zipCode);
+      const shippingCost = isRemoteArea ? 'NZ$15.99' : 'FREE';
+      const deliveryTime = isRemoteArea ? '5-7 business days' : '2-3 business days';
+      
+      toast({
+        title: "Shipping Calculated ✓",
+        description: `Shipping to ${zipCode}: ${shippingCost} - Delivery in ${deliveryTime}`,
+      });
+    }, 800);
   };
   
   const shareProduct = async (platform: string) => {
@@ -1114,7 +1127,7 @@ export default function ProductDetailPage() {
                     <div className="flex items-center space-x-2 mb-1">
                       <Truck className="w-5 h-5 text-green-600" />
                       <span className="font-semibold text-green-800 dark:text-green-200">
-                        {mockProduct.shippingInfo.freeShipping ? 'Free Shipping' : `Shipping $${mockProduct.shippingInfo.cost}`}
+                        {mockProduct.shippingInfo.freeShipping ? 'Fast Shipping' : `Shipping $${mockProduct.shippingInfo.cost}`}
                       </span>
                     </div>
                     <div className="text-sm text-green-700 dark:text-green-300">
