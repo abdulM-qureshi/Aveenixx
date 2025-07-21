@@ -36,13 +36,29 @@ const CategoryProductSection = ({
   icon, 
   categorySlug, 
   isMobile, 
-  viewAllLink 
+  viewAllLink,
+  wishlistProducts,
+  compareProducts,
+  notificationProducts,
+  actualWishlistProducts,
+  onToggleWishlist,
+  onToggleCompare,
+  onToggleNotification,
+  onToggleActualWishlist
 }: { 
   title: string; 
   icon: any; 
   categorySlug: string; 
   isMobile: boolean; 
   viewAllLink: string;
+  wishlistProducts: string[];
+  compareProducts: string[];
+  notificationProducts: string[];
+  actualWishlistProducts: string[];
+  onToggleWishlist: (productId: string) => void;
+  onToggleCompare: (productId: string) => void;
+  onToggleNotification: (productId: string) => void;
+  onToggleActualWishlist: (productId: string) => void;
 }) => {
   // Fetch products for specific category
   const { data: categoryProducts = [], isLoading } = useQuery({
@@ -69,8 +85,19 @@ const CategoryProductSection = ({
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-6">
-          {categoryProducts.slice(0, isMobile ? 4 : 5).map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {categoryProducts.slice(0, isMobile ? 4 : 5).map((product: any) => (
+            <ProductCard 
+              key={product.id} 
+              product={product}
+              wishlistProducts={wishlistProducts}
+              compareProducts={compareProducts}
+              notificationProducts={notificationProducts}
+              actualWishlistProducts={actualWishlistProducts}
+              onToggleWishlist={onToggleWishlist}
+              onToggleCompare={onToggleCompare}
+              onToggleNotification={onToggleNotification}
+              onToggleActualWishlist={onToggleActualWishlist}
+            />
           ))}
         </div>
       )}
@@ -81,6 +108,45 @@ const CategoryProductSection = ({
 export default function HomePage() {
   const isMobile = useIsMobile();
   const [isActualMobile, setIsActualMobile] = useState(false);
+
+  // State management for ProductCard icons
+  const [wishlistProducts, setWishlistProducts] = useState<string[]>([]);
+  const [compareProducts, setCompareProducts] = useState<string[]>([]);
+  const [notificationProducts, setNotificationProducts] = useState<string[]>([]);
+  const [actualWishlistProducts, setActualWishlistProducts] = useState<string[]>([]);
+
+  // Handler functions for ProductCard interactions
+  const toggleWishlist = (productId: string) => {
+    setWishlistProducts(prev => 
+      prev.includes(productId) 
+        ? prev.filter(id => id !== productId)
+        : [...prev, productId]
+    );
+  };
+
+  const toggleCompare = (productId: string) => {
+    setCompareProducts(prev => 
+      prev.includes(productId) 
+        ? prev.filter(id => id !== productId)
+        : [...prev, productId]
+    );
+  };
+
+  const toggleNotification = (productId: string) => {
+    setNotificationProducts(prev => 
+      prev.includes(productId) 
+        ? prev.filter(id => id !== productId)
+        : [...prev, productId]
+    );
+  };
+
+  const toggleActualWishlist = (productId: string) => {
+    setActualWishlistProducts(prev => 
+      prev.includes(productId) 
+        ? prev.filter(id => id !== productId)
+        : [...prev, productId]
+    );
+  };
 
   // Fetch real products from API for Recently Added section
   const { data: recentProducts = [], isLoading: isLoadingRecent } = useQuery({
@@ -156,8 +222,19 @@ export default function HomePage() {
                   </div>
                 ) : (
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-6">
-                    {recentProducts.slice(0, isMobile ? 4 : 5).map((product) => (
-                      <ProductCard key={product.id} product={product} />
+                    {recentProducts.slice(0, isMobile ? 4 : 5).map((product: any) => (
+                      <ProductCard 
+                        key={product.id} 
+                        product={product}
+                        wishlistProducts={wishlistProducts}
+                        compareProducts={compareProducts}
+                        notificationProducts={notificationProducts}
+                        actualWishlistProducts={actualWishlistProducts}
+                        onToggleWishlist={toggleWishlist}
+                        onToggleCompare={toggleCompare}
+                        onToggleNotification={toggleNotification}
+                        onToggleActualWishlist={toggleActualWishlist}
+                      />
                     ))}
                   </div>
                 )}
@@ -170,6 +247,14 @@ export default function HomePage() {
                 categorySlug="electronics"
                 isMobile={isMobile}
                 viewAllLink="/category/electronics"
+                wishlistProducts={wishlistProducts}
+                compareProducts={compareProducts}
+                notificationProducts={notificationProducts}
+                actualWishlistProducts={actualWishlistProducts}
+                onToggleWishlist={toggleWishlist}
+                onToggleCompare={toggleCompare}
+                onToggleNotification={toggleNotification}
+                onToggleActualWishlist={toggleActualWishlist}
               />
               
               <CategoryProductSection 
@@ -178,6 +263,14 @@ export default function HomePage() {
                 categorySlug="fashion"
                 isMobile={isMobile}
                 viewAllLink="/category/fashion"
+                wishlistProducts={wishlistProducts}
+                compareProducts={compareProducts}
+                notificationProducts={notificationProducts}
+                actualWishlistProducts={actualWishlistProducts}
+                onToggleWishlist={toggleWishlist}
+                onToggleCompare={toggleCompare}
+                onToggleNotification={toggleNotification}
+                onToggleActualWishlist={toggleActualWishlist}
               />
               
               <CategoryProductSection 
@@ -186,6 +279,14 @@ export default function HomePage() {
                 categorySlug="home-garden"
                 isMobile={isMobile}
                 viewAllLink="/category/home-garden"
+                wishlistProducts={wishlistProducts}
+                compareProducts={compareProducts}
+                notificationProducts={notificationProducts}
+                actualWishlistProducts={actualWishlistProducts}
+                onToggleWishlist={toggleWishlist}
+                onToggleCompare={toggleCompare}
+                onToggleNotification={toggleNotification}
+                onToggleActualWishlist={toggleActualWishlist}
               />
             </main>
           </div>
