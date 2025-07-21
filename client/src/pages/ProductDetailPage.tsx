@@ -1097,10 +1097,12 @@ export default function ProductDetailPage() {
                   </div>
                 </div>
 
-                {/* Delivery Options */}
+                {/* Consolidated Shipping Information */}
                 <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-                  <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-3">Delivery Options</h4>
-                  <div className="space-y-2">
+                  <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-3">Shipping & Delivery</h4>
+                  
+                  {/* Delivery Options */}
+                  <div className="space-y-2 mb-4">
                     <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded">
                       <div className="flex items-center">
                         <Truck className="w-4 h-4 text-green-600 mr-2" />
@@ -1116,48 +1118,50 @@ export default function ProductDetailPage() {
                       <span className="text-sm font-semibold">$19.99</span>
                     </div>
                   </div>
-                  <p className="text-xs text-gray-500 mt-2">
+
+                  {/* Fast Shipping Banner */}
+                  {mockProduct.shippingInfo && (
+                    <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-3 border border-green-200 dark:border-green-800 mb-4">
+                      <div className="flex items-center space-x-2 mb-1">
+                        <Truck className="w-5 h-5 text-green-600" />
+                        <span className="font-semibold text-green-800 dark:text-green-200">
+                          {mockProduct.shippingInfo.freeShipping ? 'Fast Shipping' : `Shipping $${mockProduct.shippingInfo.cost}`}
+                        </span>
+                      </div>
+                      <div className="text-sm text-green-700 dark:text-green-300">
+                        <p>Estimated delivery: <span className="font-semibold">{deliveryDate}</span></p>
+                        <p className="text-xs mt-1">Order within the next 4 hours for guaranteed delivery</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Shipping Calculator */}
+                  <div className="space-y-2 mb-3">
+                    <div className="flex items-center space-x-2">
+                      <MapPin className="w-4 h-4 text-gray-500" />
+                      <span className="text-sm font-medium">Check delivery to your area:</span>
+                    </div>
+                    <div className="flex space-x-2">
+                      <Input
+                        placeholder="Enter ZIP code"
+                        value={zipCode}
+                        onChange={(e) => setZipCode(e.target.value)}
+                        className="flex-1"
+                      />
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={calculateShipping}
+                      >
+                        Check
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Shipping Notes */}
+                  <p className="text-xs text-gray-500 border-t pt-2">
                     Order by 2 PM for same-day delivery • Ships within 2-3 business days
                   </p>
-                </div>
-
-                {/* Enhanced Shipping Information */}
-                {mockProduct.shippingInfo && (
-                  <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-3 border border-green-200 dark:border-green-800">
-                    <div className="flex items-center space-x-2 mb-1">
-                      <Truck className="w-5 h-5 text-green-600" />
-                      <span className="font-semibold text-green-800 dark:text-green-200">
-                        {mockProduct.shippingInfo.freeShipping ? 'Fast Shipping' : `Shipping $${mockProduct.shippingInfo.cost}`}
-                      </span>
-                    </div>
-                    <div className="text-sm text-green-700 dark:text-green-300">
-                      <p>Estimated delivery: <span className="font-semibold">{deliveryDate}</span></p>
-                      <p className="text-xs mt-1">Order within the next 4 hours for guaranteed delivery</p>
-                    </div>
-                  </div>
-                )}
-
-                {/* Shipping Calculator */}
-                <div className="space-y-2">
-                  <div className="flex items-center space-x-2">
-                    <MapPin className="w-4 h-4 text-gray-500" />
-                    <span className="text-sm font-medium">Check delivery to your area:</span>
-                  </div>
-                  <div className="flex space-x-2">
-                    <Input
-                      placeholder="Enter ZIP code"
-                      value={zipCode}
-                      onChange={(e) => setZipCode(e.target.value)}
-                      className="flex-1"
-                    />
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={calculateShipping}
-                    >
-                      Check
-                    </Button>
-                  </div>
                 </div>
 
                 {/* Trust Badges */}
