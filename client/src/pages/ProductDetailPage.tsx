@@ -1,6 +1,6 @@
 import { useParams, useLocation, Link } from "wouter";
 import { useState, useEffect } from "react";
-import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, BarChart3, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown } from "lucide-react";
+import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, BarChart3, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown, Activity } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -643,6 +643,96 @@ export default function ProductDetailPage() {
                       />
                     </button>
                   ))}
+                </div>
+
+                {/* Content Tiles - Fill Empty Space */}
+                <div className="mt-6 space-y-4">
+                  {/* Customer Confidence Tile */}
+                  <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-4">
+                    <h4 className="text-lg font-semibold mb-3 flex items-center">
+                      <Shield className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                      Customer Confidence
+                    </h4>
+                    <div className="grid grid-cols-2 gap-3 text-sm">
+                      <div className="flex items-center justify-between">
+                        <span className="text-gray-600 dark:text-gray-400">Rating</span>
+                        <div className="flex items-center space-x-1">
+                          <div className="flex">
+                            {[...Array(5)].map((_, i) => (
+                              <Star key={i} className={`w-3 h-3 ${i < 4 ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`} />
+                            ))}
+                          </div>
+                          <span className="font-semibold">4.8</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-gray-600 dark:text-gray-400">Reviews</span>
+                        <span className="font-semibold">{mockProduct.reviews}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-gray-600 dark:text-gray-400">Would Buy Again</span>
+                        <span className="font-semibold text-green-600">94%</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-gray-600 dark:text-gray-400">Recommend</span>
+                        <span className="font-semibold text-green-600">96%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Recent Activity Tile */}
+                  <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
+                    <h4 className="text-lg font-semibold mb-3 flex items-center">
+                      <Activity className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                      Recent Activity
+                    </h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center space-x-2 p-2 bg-green-50 dark:bg-green-900/20 rounded-md">
+                        <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                        <div className="flex-1 text-sm">
+                          <span className="font-semibold">Sarah</span> bought this <span className="text-gray-500">2 min ago</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-md">
+                        <div className="w-2 h-2 rounded-full bg-blue-500"></div>
+                        <div className="flex-1 text-sm">
+                          <span className="font-semibold">Michael</span> added to wishlist <span className="text-gray-500">5 min ago</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2 p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded-md">
+                        <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
+                        <div className="flex-1 text-sm">
+                          <span className="font-semibold">Emma</span> left 5-star review <span className="text-gray-500">8 min ago</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Why Choose This Product Tile */}
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-lg p-4">
+                    <h4 className="text-lg font-semibold mb-3 flex items-center">
+                      <CheckCircle className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                      Why Choose This Product?
+                    </h4>
+                    <div className="space-y-2">
+                      <div className="flex items-start space-x-2">
+                        <Check className="w-4 h-4 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <span className="text-sm text-gray-700 dark:text-gray-300">Premium build quality with 2-year warranty</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <Check className="w-4 h-4 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <span className="text-sm text-gray-700 dark:text-gray-300">40-hour battery life & quick charging</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <Check className="w-4 h-4 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <span className="text-sm text-gray-700 dark:text-gray-300">Active noise cancellation technology</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <Check className="w-4 h-4 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                        <span className="text-sm text-gray-700 dark:text-gray-300">Free shipping & 30-day returns</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
