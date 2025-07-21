@@ -338,6 +338,27 @@ export default function ProductDetailPage() {
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [showQAModal, setShowQAModal] = useState(false);
 
+  // ProductCard-style state management for consistency
+  const [localWishlist, setLocalWishlist] = useState<string[]>([]);
+  const [localCompare, setLocalCompare] = useState<string[]>([]);
+  const [localNotifications, setLocalNotifications] = useState<string[]>([]);
+  const [localActualWishlist, setLocalActualWishlist] = useState<string[]>([]);
+
+  // Load saved data from localStorage on component mount (ProductCard consistency)
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const savedWishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+      const savedCompare = JSON.parse(localStorage.getItem('compareList') || '[]');
+      const savedNotifications = JSON.parse(localStorage.getItem('priceNotifications') || '[]');
+      const savedFavorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+      
+      setLocalWishlist(savedWishlist);
+      setLocalCompare(savedCompare);
+      setLocalNotifications(savedNotifications);
+      setLocalActualWishlist(savedFavorites);
+    }
+  }, []);
+
   // Fetch specific product data using the ID from URL
   useEffect(() => {
     const fetchProductData = async () => {
@@ -1114,6 +1135,93 @@ export default function ProductDetailPage() {
     }
   };
 
+  // ProductCard-style utility function for toast notifications
+  const showToast = (message: string, bgColor: string = 'bg-green-500') => {
+    const toastEl = document.createElement('div');
+    toastEl.className = `fixed top-4 right-4 ${bgColor} text-white px-4 py-2 rounded-lg shadow-lg z-50 transition-opacity`;
+    toastEl.textContent = message;
+    document.body.appendChild(toastEl);
+    setTimeout(() => {
+      toastEl.style.opacity = '0';
+      setTimeout(() => document.body.removeChild(toastEl), 300);
+    }, 2000);
+  };
+
+  // ProductCard-style handler functions for consistent behavior
+  const handleWishlistClick = () => {
+    if (!product) return;
+    const newWishlist = localWishlist.includes(product.id) 
+      ? localWishlist.filter(id => id !== product.id)
+      : [...localWishlist, product.id];
+    
+    setLocalWishlist(newWishlist);
+    localStorage.setItem('wishlist', JSON.stringify(newWishlist));
+    
+    const message = localWishlist.includes(product.id) 
+      ? "Product removed from wishlist" 
+      : "Product added to wishlist";
+    
+    showToast(message, 'bg-green-500');
+  };
+
+  const handleCompareClick = () => {
+    if (!product) return;
+    if (!localCompare.includes(product.id) && localCompare.length >= 4) {
+      showToast('You can only compare up to 4 products', 'bg-red-500');
+      return;
+    }
+    
+    const newCompare = localCompare.includes(product.id) 
+      ? localCompare.filter(id => id !== product.id)
+      : [...localCompare, product.id];
+    
+    setLocalCompare(newCompare);
+    localStorage.setItem('compareList', JSON.stringify(newCompare));
+    
+    const message = localCompare.includes(product.id) 
+      ? "Product removed from compare list" 
+      : "Product added to compare list";
+    
+    showToast(message, 'bg-blue-500');
+  };
+
+  const handleNotificationClick = () => {
+    if (!product) return;
+    const newNotifications = localNotifications.includes(product.id) 
+      ? localNotifications.filter(id => id !== product.id)
+      : [...localNotifications, product.id];
+    
+    setLocalNotifications(newNotifications);
+    localStorage.setItem('priceNotifications', JSON.stringify(newNotifications));
+    
+    const message = localNotifications.includes(product.id) 
+      ? "Price notifications disabled for this product" 
+      : "You'll be notified about price changes";
+    
+    showToast(message, 'bg-yellow-500');
+  };
+
+  const handleActualWishlistClick = () => {
+    if (!product) return;
+    const newFavorites = localActualWishlist.includes(product.id) 
+      ? localActualWishlist.filter(id => id !== product.id)
+      : [...localActualWishlist, product.id];
+    
+    setLocalActualWishlist(newFavorites);
+    localStorage.setItem('favorites', JSON.stringify(newFavorites));
+    
+    const message = localActualWishlist.includes(product.id) 
+      ? "Product removed from favorites" 
+      : "Product added to favorites";
+    
+    showToast(message, 'bg-purple-500');
+  };
+
+  const handleQuickViewClick = () => {
+    setShowImageModal(true);
+    showToast('Image viewer opened', 'bg-indigo-500');
+  };
+
   if (isLoading) {
     return (
       <MainEcommerceLayout>
@@ -1229,81 +1337,85 @@ export default function ProductDetailPage() {
                     )}
                   </div>
                   
-                  {/* Top-Right Action Icons - Vertical Grouped Layout */}
-                  <div className="absolute top-4 right-4 flex flex-col space-y-2">
+                  {/* Top-Right Action Icons - Vertical Grouped Layout (ProductCard-style) */}
+                  <div className="absolute top-2 right-2 flex flex-col gap-1.5">
                     {/* Compare */}
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="w-10 h-10 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm border border-gray-200 rounded-full"
-                      title="Compare Products"
-                      onClick={() => {
-                        toast({
-                          title: "Added to Compare",
-                          description: `${product?.name} has been added to comparison.`,
-                        });
-                      }}
+                      className={`w-8 h-8 backdrop-blur-sm shadow-sm border border-gray-200 rounded-full transition-all hover:scale-110 ${
+                        localCompare.includes(product?.id || '') 
+                          ? 'bg-blue-100 hover:bg-blue-200 border-blue-300' 
+                          : 'bg-white/80 hover:bg-white'
+                      }`}
+                      title={localCompare.includes(product?.id || '') ? "Remove from Compare" : "Compare Products"}
+                      onClick={handleCompareClick}
                     >
-                      <Scale className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                      <Scale className={`w-5 h-5 transition-all ${
+                        localCompare.includes(product?.id || '') ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'
+                      }`} style={{ color: 'var(--primary-color)' }} />
                     </Button>
                     
                     {/* Favourite */}
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="w-10 h-10 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm border border-gray-200 rounded-full"
-                      title="Add to Favourites"
-                      onClick={() => {
-                        toast({
-                          title: "Added to Favourites",
-                          description: `${product?.name} has been added to your favourites.`,
-                        });
-                      }}
+                      className={`w-8 h-8 backdrop-blur-sm shadow-sm border border-gray-200 rounded-full transition-all hover:scale-110 ${
+                        localActualWishlist.includes(product?.id || '') 
+                          ? 'bg-purple-100 hover:bg-purple-200 border-purple-300' 
+                          : 'bg-white/80 hover:bg-white'
+                      }`}
+                      title={localActualWishlist.includes(product?.id || '') ? "Remove from Favourites" : "Add to Favourites"}
+                      onClick={handleActualWishlistClick}
                     >
-                      <Heart className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                      <Heart className={`w-5 h-5 transition-all ${
+                        localActualWishlist.includes(product?.id || '') ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'
+                      }`} style={{ color: 'var(--primary-color)' }} />
                     </Button>
                     
                     {/* Notification/Price Alert */}
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="w-10 h-10 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm border border-gray-200 rounded-full"
-                      title="Set Price Alert"
-                      onClick={() => {
-                        toast({
-                          title: "Price Alert Set",
-                          description: `You'll be notified when ${product?.name} price drops.`,
-                        });
-                      }}
+                      className={`w-8 h-8 backdrop-blur-sm shadow-sm border border-gray-200 rounded-full transition-all hover:scale-110 ${
+                        localNotifications.includes(product?.id || '') 
+                          ? 'bg-yellow-100 hover:bg-yellow-200 border-yellow-300' 
+                          : 'bg-white/80 hover:bg-white'
+                      }`}
+                      title={localNotifications.includes(product?.id || '') ? "Disable Price Alerts" : "Set Price Alert"}
+                      onClick={handleNotificationClick}
                     >
-                      <Bell className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                      <Bell className={`w-5 h-5 transition-all ${
+                        localNotifications.includes(product?.id || '') ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'
+                      }`} style={{ color: 'var(--primary-color)' }} />
                     </Button>
                     
                     {/* Quick View */}
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="w-10 h-10 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm border border-gray-200 rounded-full"
+                      className="w-8 h-8 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm border border-gray-200 rounded-full transition-all hover:scale-110"
                       title="Quick View"
-                      onClick={() => setShowImageModal(true)}
+                      onClick={handleQuickViewClick}
                     >
-                      <Eye className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                      <Eye className="w-5 h-5 drop-shadow-md" style={{ color: 'var(--primary-color)' }} />
                     </Button>
                     
                     {/* Wishlist */}
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="w-10 h-10 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm border border-gray-200 rounded-full"
-                      title="Add to Wishlist"
-                      onClick={() => {
-                        toast({
-                          title: "Added to Wishlist",
-                          description: `${product?.name} has been added to your wishlist.`,
-                        });
-                      }}
+                      className={`w-8 h-8 backdrop-blur-sm shadow-sm border border-gray-200 rounded-full transition-all hover:scale-110 ${
+                        localWishlist.includes(product?.id || '') 
+                          ? 'bg-green-100 hover:bg-green-200 border-green-300' 
+                          : 'bg-white/80 hover:bg-white'
+                      }`}
+                      title={localWishlist.includes(product?.id || '') ? "Remove from Wishlist" : "Add to Wishlist"}
+                      onClick={handleWishlistClick}
                     >
-                      <Star className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                      <Star className={`w-5 h-5 transition-all ${
+                        localWishlist.includes(product?.id || '') ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'
+                      }`} style={{ color: 'var(--primary-color)' }} />
                     </Button>
                   </div>
                 </div>
