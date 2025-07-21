@@ -1343,83 +1343,87 @@ export default function ProductDetailPage() {
                   }`}>
                     <div className="flex flex-col gap-1.5">
                     {/* Compare */}
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className={`w-8 h-8 backdrop-blur-sm shadow-sm border border-gray-200 rounded-full transition-all hover:scale-110 ${
-                        localCompare.includes(product?.id || '') 
-                          ? 'bg-blue-100 hover:bg-blue-200 border-blue-300' 
-                          : 'bg-white/80 hover:bg-white'
-                      }`}
-                      title={localCompare.includes(product?.id || '') ? "Remove from Compare" : "Compare Products"}
+                    <button 
                       onClick={handleCompareClick}
+                      className="p-1.5 transition-all duration-200 transform hover:scale-110"
+                      title="Compare"
                     >
-                      <Scale className={`w-5 h-5 transition-all ${
-                        localCompare.includes(product?.id || '') ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'
-                      }`} style={{ color: 'var(--primary-color)' }} />
-                    </Button>
+                      <Scale 
+                        className={`w-5 h-5 transition-colors ${
+                          localCompare.includes(product?.id || '') ? 'fill-current' : ''
+                        }`}
+                        style={{ 
+                          color: 'var(--primary-color)',
+                          filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5))'
+                        }}
+                      />
+                    </button>
                     
                     {/* Favourite */}
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className={`w-8 h-8 backdrop-blur-sm shadow-sm border border-gray-200 rounded-full transition-all hover:scale-110 ${
-                        localActualWishlist.includes(product?.id || '') 
-                          ? 'bg-purple-100 hover:bg-purple-200 border-purple-300' 
-                          : 'bg-white/80 hover:bg-white'
-                      }`}
-                      title={localActualWishlist.includes(product?.id || '') ? "Remove from Favourites" : "Add to Favourites"}
+                    <button 
                       onClick={handleActualWishlistClick}
+                      className="p-1.5 transition-all duration-200 transform hover:scale-110"
+                      title="Add to Favorites"
                     >
-                      <Heart className={`w-5 h-5 transition-all ${
-                        localActualWishlist.includes(product?.id || '') ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'
-                      }`} style={{ color: 'var(--primary-color)' }} />
-                    </Button>
+                      <Heart 
+                        className={`w-5 h-5 transition-colors ${
+                          localActualWishlist.includes(product?.id || '') ? 'fill-current' : ''
+                        }`}
+                        style={{ 
+                          color: 'var(--primary-color)',
+                          filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5))'
+                        }}
+                      />
+                    </button>
                     
                     {/* Notification/Price Alert */}
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className={`w-8 h-8 backdrop-blur-sm shadow-sm border border-gray-200 rounded-full transition-all hover:scale-110 ${
-                        localNotifications.includes(product?.id || '') 
-                          ? 'bg-yellow-100 hover:bg-yellow-200 border-yellow-300' 
-                          : 'bg-white/80 hover:bg-white'
-                      }`}
-                      title={localNotifications.includes(product?.id || '') ? "Disable Price Alerts" : "Set Price Alert"}
+                    <button 
                       onClick={handleNotificationClick}
+                      className="p-1.5 transition-all duration-200 transform hover:scale-110"
+                      title="Notifications"
                     >
-                      <Bell className={`w-5 h-5 transition-all ${
-                        localNotifications.includes(product?.id || '') ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'
-                      }`} style={{ color: 'var(--primary-color)' }} />
-                    </Button>
+                      <Bell 
+                        className={`w-5 h-5 transition-colors ${
+                          localNotifications.includes(product?.id || '') ? 'fill-current' : ''
+                        }`}
+                        style={{ 
+                          color: 'var(--primary-color)',
+                          filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5))'
+                        }}
+                      />
+                    </button>
                     
                     {/* Quick View */}
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="w-8 h-8 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm border border-gray-200 rounded-full transition-all hover:scale-110"
-                      title="Quick View"
+                    <button 
                       onClick={handleQuickViewClick}
+                      className="p-1.5 transition-all duration-200 transform hover:scale-110" 
+                      title="Quick View"
                     >
-                      <Eye className="w-5 h-5 drop-shadow-md" style={{ color: 'var(--primary-color)' }} />
-                    </Button>
+                      <Eye 
+                        className="w-5 h-5 transition-colors" 
+                        style={{ 
+                          color: 'var(--primary-color)',
+                          filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5))'
+                        }}
+                      />
+                    </button>
                     
                     {/* Wishlist */}
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className={`w-8 h-8 backdrop-blur-sm shadow-sm border border-gray-200 rounded-full transition-all hover:scale-110 ${
-                        localWishlist.includes(product?.id || '') 
-                          ? 'bg-green-100 hover:bg-green-200 border-green-300' 
-                          : 'bg-white/80 hover:bg-white'
-                      }`}
-                      title={localWishlist.includes(product?.id || '') ? "Remove from Wishlist" : "Add to Wishlist"}
+                    <button 
                       onClick={handleWishlistClick}
+                      className="p-1.5 transition-all duration-200 transform hover:scale-110"
+                      title="Add to Wishlist"
                     >
-                      <Star className={`w-5 h-5 transition-all ${
-                        localWishlist.includes(product?.id || '') ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'
-                      }`} style={{ color: 'var(--primary-color)' }} />
-                    </Button>
+                      <Star 
+                        className={`w-5 h-5 transition-colors ${
+                          localWishlist.includes(product?.id || '') ? 'fill-current' : ''
+                        }`}
+                        style={{ 
+                          color: 'var(--primary-color)',
+                          filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5))'
+                        }}
+                      />
+                    </button>
                     </div>
                   </div>
                 </div>
