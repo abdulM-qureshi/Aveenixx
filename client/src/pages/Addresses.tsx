@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
 interface Address {
   id: string;
@@ -85,7 +86,8 @@ export default function Addresses() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+    <MainEcommerceLayout>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
@@ -294,6 +296,7 @@ export default function Addresses() {
           </Card>
         )}
       </div>
-    </div>
+      </div>
+    </MainEcommerceLayout>
   );
 }

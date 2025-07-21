@@ -3,6 +3,7 @@ import { useLocation } from 'wouter';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { CheckCircle, Package, Mail, ArrowLeft, Download } from 'lucide-react';
+import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
 interface PaymentDetails {
   paymentIntentId: string;
@@ -109,7 +110,8 @@ export default function Success() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+    <MainEcommerceLayout>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
       <div className="max-w-2xl mx-auto px-4">
         {/* Success Header */}
         <div className="text-center mb-8">
@@ -251,6 +253,7 @@ export default function Success() {
           </p>
         </div>
       </div>
-    </div>
+      </div>
+    </MainEcommerceLayout>
   );
 }

@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 import { 
   Ticket, 
   Plus, 
@@ -552,7 +553,8 @@ export default function Helpdesk() {
   );
 
   return (
-    <div className="max-w-7xl mx-auto p-6">
+    <MainEcommerceLayout>
+      <div className="max-w-7xl mx-auto p-6">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Helpdesk</h1>
@@ -681,6 +683,7 @@ export default function Helpdesk() {
           </Card>
         </div>
       )}
-    </div>
+      </div>
+    </MainEcommerceLayout>
   );
 }

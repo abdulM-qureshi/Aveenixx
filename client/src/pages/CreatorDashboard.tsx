@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 import { 
   DollarSign, 
   TrendingUp, 
@@ -164,7 +165,8 @@ export default function CreatorDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <MainEcommerceLayout>
+      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">
@@ -766,6 +768,7 @@ export default function CreatorDashboard() {
           </TabsContent>
         </Tabs>
       </div>
-    </div>
+      </div>
+    </MainEcommerceLayout>
   );
 }
