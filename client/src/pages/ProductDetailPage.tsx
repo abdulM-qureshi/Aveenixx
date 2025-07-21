@@ -1002,18 +1002,7 @@ export default function ProductDetailPage() {
                     <Badge variant="outline" className="text-xs">
                       {product?.brand}
                     </Badge>
-                    <div className="flex items-center space-x-2">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setIsWishlisted(!isWishlisted)}
-                      >
-                        <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-red-500 text-red-500' : ''}`} />
-                      </Button>
-                      <Button variant="ghost" size="sm">
-                        <Share2 className="w-5 h-5" />
-                      </Button>
-                    </div>
+
                   </div>
                   
                   <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
