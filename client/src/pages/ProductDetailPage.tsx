@@ -347,7 +347,8 @@ export default function ProductDetailPage() {
         setProducts(productsData);
         
         // Find the product based on the URL slug (id parameter)
-        const productSlug = id?.toLowerCase();
+        const productSlug = id;
+        
         const foundProduct = productsData.find((p: any) => {
           const nameSlug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
           return nameSlug === productSlug;

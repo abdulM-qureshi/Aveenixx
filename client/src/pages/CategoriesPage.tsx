@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Link } from 'wouter';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 import { Card, CardContent } from '@/components/ui/card';
@@ -112,8 +113,43 @@ export default function CategoriesPage() {
     }
   ];
 
-  // Mock products data with realistic e-commerce data
-  const products = [
+  // Fetch products from API
+  const { data: apiProducts, isLoading: isProductsLoading } = useQuery({
+    queryKey: ['/api/products'],
+    queryFn: async () => {
+      const response = await fetch('/api/products');
+      if (!response.ok) throw new Error('Failed to fetch products');
+      return response.json();
+    }
+  });
+
+  // Transform API products to match the component's expected format
+  const products = useMemo(() => {
+    if (!apiProducts) return [];
+    
+    return apiProducts.map((product: any) => ({
+      id: product.id,
+      name: product.name,
+      image: product.imageUrl,
+      images: [product.imageUrl],
+      price: parseFloat(product.price),
+      originalPrice: product.originalPrice ? parseFloat(product.originalPrice) : parseFloat(product.price),
+      rating: parseFloat(product.rating),
+      reviewCount: product.reviewCount,
+      brand: product.brand,
+      categoryId: product.category.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      inStock: product.isInStock,
+      isNew: product.isNew,
+      isHot: false, // Can be derived from other data
+      lowStock: product.stockQuantity < 10,
+      isBestseller: product.isBestseller,
+      description: product.description,
+      category: product.category
+    }));
+  }, [apiProducts]);
+
+  // Keep original mock data as fallback for development
+  const mockProducts = [
     {
       id: '1',
       name: 'Gaming Headset Pro RGB',
@@ -1182,7 +1218,8 @@ export default function CategoriesPage() {
 
   return (
     <MainEcommerceLayout>
-      <div className="max-w-[1500px] mx-auto px-2 pt-0 pb-2">
+      <div className="bg-gray-50 dark:bg-gray-900 min-h-screen">
+        <div className="max-w-[1500px] mx-auto px-2 pt-0 pb-2">
         {/* Simple Breadcrumb Navigation - Above Everything */}
         <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 px-3 py-2 rounded-lg mb-3">
           <Home 
@@ -1256,8 +1293,9 @@ export default function CategoriesPage() {
           {/* Right Content Area */}
           <div className="space-y-3">
 
-            {/* Enhanced View and Sort Controls */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-3">
+
+                {/* Enhanced View and Sort Controls */}
+                <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-3">
               {/* Active Filter Badges Row */}
               {getActiveFilterLabels().length > 0 && (
                 <div className="mb-4 pb-4 border-b border-gray-200 dark:border-gray-700">
@@ -1648,6 +1686,7 @@ export default function CategoriesPage() {
             </div>
           </div>
         )}
+        </div>
       </div>
     </MainEcommerceLayout>
   );
