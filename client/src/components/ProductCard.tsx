@@ -6,13 +6,113 @@ import { Link } from "wouter";
 
 interface ProductCardProps {
   product: Product;
+  // Optional state management props for icon interactions
+  wishlistProducts?: string[];
+  compareProducts?: string[];
+  notificationProducts?: string[];
+  actualWishlistProducts?: string[];
+  quickViewClicked?: string | null;
+  onToggleWishlist?: (productId: string) => void;
+  onToggleCompare?: (productId: string) => void;
+  onToggleNotification?: (productId: string) => void;
+  onToggleActualWishlist?: (productId: string) => void;
+  onQuickView?: (productId: string) => void;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ 
+  product, 
+  wishlistProducts = [],
+  compareProducts = [],
+  notificationProducts = [],
+  actualWishlistProducts = [],
+  quickViewClicked = null,
+  onToggleWishlist,
+  onToggleCompare,
+  onToggleNotification,
+  onToggleActualWishlist,
+  onQuickView
+}: ProductCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const { elementRef, hasIntersected } = useIntersectionObserver({ threshold: 0.1, rootMargin: '100px' });
+
+  // Local state management for when no parent state is provided
+  const [localWishlist, setLocalWishlist] = useState<string[]>([]);
+  const [localCompare, setLocalCompare] = useState<string[]>([]);
+  const [localNotifications, setLocalNotifications] = useState<string[]>([]);
+  const [localActualWishlist, setLocalActualWishlist] = useState<string[]>([]);
+
+  // Use provided state or fallback to local state
+  const isInWishlist = onToggleWishlist ? wishlistProducts.includes(product.id) : localWishlist.includes(product.id);
+  const isInCompare = onToggleCompare ? compareProducts.includes(product.id) : localCompare.includes(product.id);
+  const isInNotifications = onToggleNotification ? notificationProducts.includes(product.id) : localNotifications.includes(product.id);
+  const isInActualWishlist = onToggleActualWishlist ? actualWishlistProducts.includes(product.id) : localActualWishlist.includes(product.id);
+
+  // Handle icon clicks
+  const handleWishlistClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (onToggleWishlist) {
+      onToggleWishlist(product.id);
+    } else {
+      setLocalWishlist(prev => 
+        prev.includes(product.id) 
+          ? prev.filter(id => id !== product.id)
+          : [...prev, product.id]
+      );
+    }
+  };
+
+  const handleCompareClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (onToggleCompare) {
+      onToggleCompare(product.id);
+    } else {
+      setLocalCompare(prev => 
+        prev.includes(product.id) 
+          ? prev.filter(id => id !== product.id)
+          : [...prev, product.id]
+      );
+    }
+  };
+
+  const handleNotificationClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (onToggleNotification) {
+      onToggleNotification(product.id);
+    } else {
+      setLocalNotifications(prev => 
+        prev.includes(product.id) 
+          ? prev.filter(id => id !== product.id)
+          : [...prev, product.id]
+      );
+    }
+  };
+
+  const handleActualWishlistClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (onToggleActualWishlist) {
+      onToggleActualWishlist(product.id);
+    } else {
+      setLocalActualWishlist(prev => 
+        prev.includes(product.id) 
+          ? prev.filter(id => id !== product.id)
+          : [...prev, product.id]
+      );
+    }
+  };
+
+  const handleQuickViewClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (onQuickView) {
+      onQuickView(product.id);
+    }
+  };
 
   const renderStars = (rating: string) => {
     const ratingNum = parseFloat(rating);
@@ -93,20 +193,95 @@ export default function ProductCard({ product }: ProductCardProps) {
           isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2'
         }`}>
           <div className="flex flex-col gap-1">
-            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" title="Compare">
-              <Scale className="w-3.5 h-3.5 theme-color transition-colors" />
+            <button 
+              onClick={handleCompareClick}
+              className={`p-1.5 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
+                isInCompare 
+                  ? 'bg-orange-100 dark:bg-orange-900 border-2' 
+                  : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700'
+              }`}
+              style={{
+                borderColor: isInCompare ? 'var(--primary-color)' : 'transparent',
+                backgroundColor: isInCompare ? 'color-mix(in srgb, var(--primary-color) 10%, transparent)' : undefined
+              }}
+              title="Compare"
+            >
+              <Scale 
+                className={`w-3.5 h-3.5 transition-colors ${
+                  isInCompare ? 'fill-current' : ''
+                }`}
+                style={{ color: 'var(--primary-color)' }}
+              />
             </button>
-            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" title="Add to Wishlist">
-              <Heart className="w-3.5 h-3.5 theme-color hover:fill-current transition-colors" />
+            <button 
+              onClick={handleWishlistClick}
+              className={`p-1.5 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
+                isInWishlist 
+                  ? 'bg-orange-100 dark:bg-orange-900 border-2' 
+                  : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700'
+              }`}
+              style={{
+                borderColor: isInWishlist ? 'var(--primary-color)' : 'transparent',
+                backgroundColor: isInWishlist ? 'color-mix(in srgb, var(--primary-color) 10%, transparent)' : undefined
+              }}
+              title="Add to Wishlist"
+            >
+              <Heart 
+                className={`w-3.5 h-3.5 transition-colors ${
+                  isInWishlist ? 'fill-current' : ''
+                }`}
+                style={{ color: 'var(--primary-color)' }}
+              />
             </button>
-            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" title="Notifications">
-              <Bell className="w-3.5 h-3.5 theme-color transition-colors" />
+            <button 
+              onClick={handleNotificationClick}
+              className={`p-1.5 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
+                isInNotifications 
+                  ? 'bg-orange-100 dark:bg-orange-900 border-2' 
+                  : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700'
+              }`}
+              style={{
+                borderColor: isInNotifications ? 'var(--primary-color)' : 'transparent',
+                backgroundColor: isInNotifications ? 'color-mix(in srgb, var(--primary-color) 10%, transparent)' : undefined
+              }}
+              title="Notifications"
+            >
+              <Bell 
+                className={`w-3.5 h-3.5 transition-colors ${
+                  isInNotifications ? 'fill-current' : ''
+                }`}
+                style={{ color: 'var(--primary-color)' }}
+              />
             </button>
-            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" title="Quick View">
-              <Eye className="w-3.5 h-3.5 theme-color transition-colors" />
+            <button 
+              onClick={handleQuickViewClick}
+              className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" 
+              title="Quick View"
+            >
+              <Eye 
+                className="w-3.5 h-3.5 transition-colors" 
+                style={{ color: 'var(--primary-color)' }}
+              />
             </button>
-            <button className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" title="Add to Favorites">
-              <Star className="w-3.5 h-3.5 theme-color transition-colors" />
+            <button 
+              onClick={handleActualWishlistClick}
+              className={`p-1.5 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
+                isInActualWishlist 
+                  ? 'bg-orange-100 dark:bg-orange-900 border-2' 
+                  : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700'
+              }`}
+              style={{
+                borderColor: isInActualWishlist ? 'var(--primary-color)' : 'transparent',
+                backgroundColor: isInActualWishlist ? 'color-mix(in srgb, var(--primary-color) 10%, transparent)' : undefined
+              }}
+              title="Add to Favorites"
+            >
+              <Star 
+                className={`w-3.5 h-3.5 transition-colors ${
+                  isInActualWishlist ? 'fill-current' : ''
+                }`}
+                style={{ color: 'var(--primary-color)' }}
+              />
             </button>
           </div>
         </div>
