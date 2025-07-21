@@ -226,7 +226,7 @@ Users start with $0 investment and can grow to enterprise-level operations entir
 - ✓ **StickyHeaderGeneric**: Minimal navigation with HeaderUtility only (24px) for simple pages requiring minimal header
 - ✓ **Fixed Sticky Navigation**: Resolved sticky positioning issue by using `fixed top-0 left-0 right-0` instead of flexbox containers
 - ✓ **Layout Type Selection**: Added `layoutType` prop to MainEcommerceLayout ('full' | 'generic') for header type selection
-- ✓ **Proper Height Calculations**: Accurate top padding calculations - 150px for full layout, 70px for generic layout, 86px for mobile
+- ✓ **Proper Height Calculations**: Accurate top padding calculations - 130px for full layout, 55px for generic layout, 86px for mobile
 - ✓ **TypeScript Integration**: Full TypeScript support with proper interfaces for all header components and layout props
 - ✓ **Mobile Compatibility**: Maintained existing mobile navigation system with proper responsive behavior
 - ✓ **Dark Mode Support**: Full dark mode integration across all new header components
