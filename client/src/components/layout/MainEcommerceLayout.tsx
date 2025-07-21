@@ -58,13 +58,13 @@ export default function MainEcommerceLayout({
         </>
       )}
       
-      {/* Main Content Area - full layout: 165px (all sections), generic layout: 75px (HeaderUtility only) */}
+      {/* Main Content Area - full layout: 175px (all sections), generic layout: 80px (HeaderUtility only) */}
       <main className={`bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden ${
         isActualMobile 
           ? 'pt-[86px]' 
           : isFull 
-            ? 'pt-[165px]' 
-            : 'pt-[75px]'
+            ? 'pt-[175px]' 
+            : 'pt-[80px]'
       }`}>
         <div className={`mx-auto px-3 md:px-4 max-w-full md:max-w-[1500px] ${isActualMobile ? 'pb-3 py-3' : 'py-6'}`}>
           {children}
