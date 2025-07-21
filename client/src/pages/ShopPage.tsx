@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { ChevronDown, Grid, List, Filter, SortAsc, Search, Clock, Flame, Star, TrendingUp, Users, Zap, Eye, ShoppingBag, Timer, Percent } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -327,7 +327,8 @@ const allProducts: Product[] = [
   }
 ];
 
-const categories = [
+// This will be replaced with API data - keeping as fallback
+const fallbackCategories = [
   "All Categories",
   "Electronics",
   "Furniture", 
@@ -383,6 +384,22 @@ export default function ShopPage() {
   
   // Countdown timer state
   const [timeLeft, setTimeLeft] = useState({ hours: 0, minutes: 0, seconds: 0 });
+
+  // Fetch categories from API to sync with Categories page
+  const { data: apiCategories = [], isLoading: categoriesLoading } = useQuery({
+    queryKey: ['/api/categories'],
+    queryFn: async () => {
+      const response = await fetch('/api/categories');
+      if (!response.ok) throw new Error('Failed to fetch categories');
+      return response.json();
+    },
+  });
+  
+  // Create synchronized categories list
+  const categories = useMemo(() => {
+    if (categoriesLoading) return fallbackCategories;
+    return ["All Categories", ...apiCategories.map((cat: any) => cat.name)];
+  }, [apiCategories, categoriesLoading]);
 
   // Update countdown timer
   useEffect(() => {
