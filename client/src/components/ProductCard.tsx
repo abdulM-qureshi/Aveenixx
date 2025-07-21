@@ -189,13 +189,13 @@ export default function ProductCard({
           </div>
         )}
         {/* All Icons in Vertical Stack */}
-        <div className={`absolute top-2 right-2 transition-all duration-300 z-10 ${
+        <div className={`absolute top-3 right-3 transition-all duration-300 z-10 ${
           isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2'
         }`}>
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-2">
             <button 
               onClick={handleCompareClick}
-              className={`p-1.5 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
+              className={`p-2 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
                 isInCompare 
                   ? 'bg-orange-100 dark:bg-orange-900 border-2' 
                   : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700'
@@ -215,7 +215,7 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleWishlistClick}
-              className={`p-1.5 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
+              className={`p-2 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
                 isInWishlist 
                   ? 'bg-orange-100 dark:bg-orange-900 border-2' 
                   : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700'
@@ -235,7 +235,7 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleNotificationClick}
-              className={`p-1.5 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
+              className={`p-2 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
                 isInNotifications 
                   ? 'bg-orange-100 dark:bg-orange-900 border-2' 
                   : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700'
@@ -255,7 +255,7 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleQuickViewClick}
-              className="bg-white dark:bg-gray-800 p-1.5 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" 
+              className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" 
               title="Quick View"
             >
               <Eye 
@@ -265,7 +265,7 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleActualWishlistClick}
-              className={`p-1.5 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
+              className={`p-2 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
                 isInActualWishlist 
                   ? 'bg-orange-100 dark:bg-orange-900 border-2' 
                   : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700'
