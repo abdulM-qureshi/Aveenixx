@@ -11,28 +11,17 @@ import { Label } from "@/components/ui/label";
 import { Link } from "wouter";
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 import ProductCard from "@/components/ProductCard";
+import { Product } from "@shared/schema";
 
-interface Product {
-  id: string;
-  name: string;
-  price: number;
-  originalPrice?: number;
-  imageUrl: string;
-  rating: string;
-  reviewCount: number;
+interface LocalProduct extends Product {
   badge?: string;
   category: string;
   brand: string;
   inStock: boolean;
-  isNew?: boolean;
-  isBestseller?: boolean;
-  isOnSale?: boolean;
-  discountPercentage?: number;
-  description?: string;
 }
 
 // Mock data for categories and products
-const mockProducts: Product[] = [
+const mockProducts: LocalProduct[] = [
   {
     id: "1",
     name: "Wireless Bluetooth Headphones",
@@ -146,15 +135,35 @@ export default function CategoryPage() {
   const [priceRange, setPriceRange] = useState({ min: 0, max: 500 });
   const [showOnlyInStock, setShowOnlyInStock] = useState(false);
 
-  const currentCategory = categories.find(cat => cat.id === categorySlug);
+  // Fetch products from backend
+  const { data: apiProducts = [], isLoading: productsLoading } = useQuery({
+    queryKey: ['/api/products'],
+    enabled: true
+  });
+
+  // Fetch categories from backend
+  const { data: apiCategories = [], isLoading: categoriesLoading } = useQuery({
+    queryKey: ['/api/categories'],
+    enabled: true
+  });
+
+  // Combine API data with mock data for comprehensive display
+  const allProducts = [...(Array.isArray(apiProducts) ? apiProducts : []), ...mockProducts];
+  const allCategories = [...(Array.isArray(apiCategories) ? apiCategories.map((cat: any) => ({
+    id: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
+    name: cat.name,
+    count: cat.productCount || 0
+  })) : []), ...categories];
+
+  const currentCategory = allCategories.find(cat => cat.id === categorySlug);
   const categoryName = currentCategory?.name || "All Products";
 
   // Filter products based on selected filters
-  const filteredProducts = mockProducts.filter(product => {
-    if (categorySlug && categorySlug !== "all" && product.category.toLowerCase().replace(/\s+/g, '-') !== categorySlug) {
+  const filteredProducts = allProducts.filter((product: any) => {
+    if (categorySlug && categorySlug !== "all" && product.category?.toLowerCase().replace(/\s+/g, '-') !== categorySlug) {
       return false;
     }
-    if (selectedBrands.length > 0 && !selectedBrands.includes(product.brand.toLowerCase())) {
+    if (selectedBrands.length > 0 && !selectedBrands.includes(product.brand?.toLowerCase() || '')) {
       return false;
     }
     if (product.price < priceRange.min || product.price > priceRange.max) {
@@ -260,7 +269,7 @@ export default function CategoryPage() {
                 <div>
                   <h4 className="font-medium mb-3">Categories</h4>
                   <div className="space-y-2">
-                    {categories.map(category => (
+                    {allCategories.slice(0, 10).map(category => (
                       <div key={category.id} className="flex items-center justify-between">
                         <Link
                           href={`/category/${category.id}`}
@@ -325,7 +334,17 @@ export default function CategoryPage() {
             
             {/* Products Grid */}
             <div className="flex-1">
-              {sortedProducts.length === 0 ? (
+              {productsLoading || categoriesLoading ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  {[...Array(8)].map((_, i) => (
+                    <div key={i} className="animate-pulse">
+                      <div className="bg-gray-200 dark:bg-gray-700 h-48 rounded-lg mb-4"></div>
+                      <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded mb-2"></div>
+                      <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-2/3"></div>
+                    </div>
+                  ))}
+                </div>
+              ) : sortedProducts.length === 0 ? (
                 <div className="text-center py-12">
                   <p className="text-gray-500 dark:text-gray-400">No products found matching your criteria.</p>
                   <Button
