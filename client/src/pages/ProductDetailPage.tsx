@@ -1274,78 +1274,7 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* Why Choose This Product & Customer Confidence */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-            {/* Why Choose This Product */}
-              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
-              <h3 className="text-xl font-semibold mb-4">Why Choose This Product?</h3>
-              <div className="space-y-4">
-                <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 rounded-full mt-2 bg-green-500"></div>
-                  <div>
-                    <h4 className="font-semibold text-green-700 dark:text-green-400">Premium Build Quality</h4>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">Aluminum & magnesium construction</p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 rounded-full mt-2 bg-blue-500"></div>
-                  <div>
-                    <h4 className="font-semibold text-blue-700 dark:text-blue-400">All-Day Battery</h4>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">12+ hours continuous usage</p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 rounded-full mt-2 bg-purple-500"></div>
-                  <div>
-                    <h4 className="font-semibold text-purple-700 dark:text-purple-400">Business Ready</h4>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">TPM 2.0 & Knox security</p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 rounded-full mt-2 bg-orange-500"></div>
-                  <div>
-                    <h4 className="font-semibold text-orange-700 dark:text-orange-400">Versatile Design</h4>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">360° convertible hinge</p>
-                  </div>
-                </div>
-              </div>
-            </div>
 
-              {/* Customer Confidence */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
-              <h3 className="text-xl font-semibold mb-4">Customer Confidence</h3>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-600 dark:text-gray-400">Customer Rating</span>
-                  <div className="flex items-center space-x-2">
-                    <div className="flex">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className={`w-4 h-4 ${
-                            i < 4 ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'
-                          }`}
-                        />
-                      ))}
-                    </div>
-                    <span className="font-semibold">4.8/5</span>
-                  </div>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-600 dark:text-gray-400">Total Reviews</span>
-                  <span className="font-semibold">{mockProduct.reviews} reviews</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-600 dark:text-gray-400">Would Buy Again</span>
-                  <span className="font-semibold text-green-600">94%</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-600 dark:text-gray-400">Recommend Rate</span>
-                  <span className="font-semibold text-green-600">96%</span>
-                </div>
-              </div>
-            </div>
-          </div>
 
           {/* AR & 3D Experience */}
           <div className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 rounded-lg p-6 mb-6">
