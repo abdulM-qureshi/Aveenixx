@@ -195,11 +195,7 @@ export default function ProductCard({
           <div className="flex flex-col gap-2">
             <button 
               onClick={handleCompareClick}
-              className={`p-2 rounded-full transition-all duration-200 transform hover:scale-110 ${
-                isInCompare 
-                  ? 'bg-white/90 backdrop-blur-sm shadow-lg' 
-                  : 'bg-white/70 backdrop-blur-sm hover:bg-white/90 shadow-md hover:shadow-lg'
-              }`}
+              className="p-2 transition-all duration-200 transform hover:scale-110"
               title="Compare"
             >
               <Scale 
@@ -211,11 +207,7 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleWishlistClick}
-              className={`p-2 rounded-full transition-all duration-200 transform hover:scale-110 ${
-                isInWishlist 
-                  ? 'bg-white/90 backdrop-blur-sm shadow-lg' 
-                  : 'bg-white/70 backdrop-blur-sm hover:bg-white/90 shadow-md hover:shadow-lg'
-              }`}
+              className="p-2 transition-all duration-200 transform hover:scale-110"
               title="Add to Wishlist"
             >
               <Heart 
@@ -227,11 +219,7 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleNotificationClick}
-              className={`p-2 rounded-full transition-all duration-200 transform hover:scale-110 ${
-                isInNotifications 
-                  ? 'bg-white/90 backdrop-blur-sm shadow-lg' 
-                  : 'bg-white/70 backdrop-blur-sm hover:bg-white/90 shadow-md hover:shadow-lg'
-              }`}
+              className="p-2 transition-all duration-200 transform hover:scale-110"
               title="Notifications"
             >
               <Bell 
@@ -243,7 +231,7 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleQuickViewClick}
-              className="bg-white/70 backdrop-blur-sm hover:bg-white/90 p-2 rounded-full shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-110" 
+              className="p-2 transition-all duration-200 transform hover:scale-110" 
               title="Quick View"
             >
               <Eye 
@@ -253,11 +241,7 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleActualWishlistClick}
-              className={`p-2 rounded-full transition-all duration-200 transform hover:scale-110 ${
-                isInActualWishlist 
-                  ? 'bg-white/90 backdrop-blur-sm shadow-lg' 
-                  : 'bg-white/70 backdrop-blur-sm hover:bg-white/90 shadow-md hover:shadow-lg'
-              }`}
+              className="p-2 transition-all duration-200 transform hover:scale-110"
               title="Add to Favorites"
             >
               <Star 
