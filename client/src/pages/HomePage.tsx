@@ -5,7 +5,7 @@ import SubNavbar from "@/components/layout/SubNavbar";
 import Footer from "@/components/layout/Footer";
 import SidebarCategories from "@/components/home/SidebarCategories";
 import ProductGrid from "@/components/home/ProductGrid";
-import ProductCard from "@/components/home/ProductCard";
+import ProductCard from "@/components/ProductCard";
 import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
 import CategoryHighlightTiles from "@/components/home/CategoryHighlightTiles";
 import AdvertisingTiles from "@/components/home/AdvertisingTiles";

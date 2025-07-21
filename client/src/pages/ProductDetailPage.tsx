@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
-import ProductCard from "@/components/home/ProductCard";
+import ProductCard from "@/components/ProductCard";
 
 interface ProductVariant {
   id: string;

@@ -1,24 +1,14 @@
 import { useState } from "react";
-import { ProductCard as ProductCardBasic } from "@/components/ProductCard";
-import ProductCardStyled from "@/components/home/ProductCard";
+import ProductCard from "@/components/ProductCard";
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
-// Test product data for Basic ProductCard
-const basicProduct = {
-  id: 1,
-  name: "Test Product",
-  price: 49.99,
-  image: "/api/placeholder/300/200",
-  category: "Test"
-};
-
-// Test product data for Styled ProductCard
-const styledProduct = {
-  id: "styled-1",
+// Test product data
+const testProduct = {
+  id: "test-1",
   name: "Test Wireless Bluetooth Headphones",
   price: 89.99,
   originalPrice: 129.99,
-  rating: 4.5,
+  rating: "4.5",
   reviewCount: 234,
   imageUrl: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop",
   category: "Electronics",
@@ -31,94 +21,57 @@ const styledProduct = {
 };
 
 export default function ProductCardTest() {
-  const [wishlistItems, setWishlistItems] = useState<Set<string>>(new Set());
-
-  const toggleWishlist = (productId: string) => {
-    setWishlistItems(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(productId)) {
-        newSet.delete(productId);
-      } else {
-        newSet.add(productId);
-      }
-      return newSet;
-    });
-  };
-
   return (
     <MainEcommerceLayout>
       <div className="container mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold mb-8">ProductCard Component Comparison</h1>
+        <h1 className="text-3xl font-bold mb-8">✅ ProductCard Consolidation Complete</h1>
         
         <div className="mb-8">
-          <p className="text-gray-600 mb-6">This page compares both ProductCard versions to help decide which one should be used in the Categories pages.</p>
+          <p className="text-gray-600 mb-6">The ProductCard consolidation has been completed successfully. The styled e-commerce version is now the unified ProductCard component.</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div>
-            <h2 className="text-2xl font-semibold mb-4">Basic ProductCard (from components/ProductCard.tsx)</h2>
-            <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
-              <ProductCardBasic product={basicProduct} />
-            </div>
-            <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/30 rounded-lg">
-              <h3 className="font-semibold text-blue-800 dark:text-blue-200">Features:</h3>
-              <ul className="text-sm text-blue-700 dark:text-blue-300 mt-2 space-y-1">
-                <li>• Basic image, name, price display</li>
-                <li>• Category label</li>
-                <li>• Edit button (admin-focused)</li>
-                <li>• Simple hover effects</li>
-                <li>• Minimal styling</li>
-              </ul>
-            </div>
+        <div className="max-w-md mx-auto">
+          <h2 className="text-2xl font-semibold mb-4 text-center">Unified ProductCard Component</h2>
+          <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
+            <ProductCard product={testProduct} />
           </div>
-
-          <div>
-            <h2 className="text-2xl font-semibold mb-4">Styled ProductCard (from components/home/ProductCard.tsx)</h2>
-            <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
-              <ProductCardStyled 
-                product={styledProduct}
-                onToggleWishlist={() => toggleWishlist(styledProduct.id)}
-                isInWishlist={wishlistItems.has(styledProduct.id)}
-              />
-            </div>
-            <div className="mt-4 p-4 bg-green-50 dark:bg-green-900/30 rounded-lg">
-              <h3 className="font-semibold text-green-800 dark:text-green-200">Features:</h3>
-              <ul className="text-sm text-green-700 dark:text-green-300 mt-2 space-y-1">
-                <li>• Star ratings and review counts</li>
-                <li>• Product badges (NEW, BESTSELLER, ON SALE)</li>
-                <li>• Wishlist heart icon functionality</li>
-                <li>• Quick view and compare actions</li>
-                <li>• Add to cart button</li>
-                <li>• Rich hover animations</li>
-                <li>• Original/sale price display</li>
-                <li>• Brand information</li>
-              </ul>
-            </div>
+          <div className="mt-4 p-4 bg-green-50 dark:bg-green-900/30 rounded-lg">
+            <h3 className="font-semibold text-green-800 dark:text-green-200">E-Commerce Features Active:</h3>
+            <ul className="text-sm text-green-700 dark:text-green-300 mt-2 space-y-1">
+              <li>• Star ratings and review counts</li>
+              <li>• Product badges (NEW, BESTSELLER, ON SALE)</li>
+              <li>• Wishlist heart icon functionality</li>
+              <li>• Quick view and compare actions</li>
+              <li>• Add to cart button</li>
+              <li>• Rich hover animations</li>
+              <li>• Original/sale price display</li>
+              <li>• Brand information</li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-8 p-6 bg-yellow-50 dark:bg-yellow-900/30 rounded-lg border-l-4 border-yellow-500">
-          <h3 className="text-lg font-semibold mb-3 text-yellow-800 dark:text-yellow-200">Recommendation</h3>
-          <p className="text-yellow-700 dark:text-yellow-300 mb-4">
-            Based on this comparison, the <strong>Styled ProductCard (components/home/ProductCard.tsx)</strong> is clearly the better choice for e-commerce pages like Categories, Shop, and Product listings.
+        <div className="mt-8 p-6 bg-green-50 dark:bg-green-900/30 rounded-lg border-l-4 border-green-500">
+          <h3 className="text-lg font-semibold mb-3 text-green-800 dark:text-green-200">✅ Consolidation Complete</h3>
+          <p className="text-green-700 dark:text-green-300 mb-4">
+            The ProductCard consolidation has been completed successfully. All e-commerce pages now use the unified ProductCard component with full shopping functionality.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-3">
             <div>
-              <h4 className="font-medium text-yellow-800 dark:text-yellow-200 mb-2">Use Basic ProductCard For:</h4>
-              <ul className="text-sm text-yellow-700 dark:text-yellow-300 space-y-1">
-                <li>• Admin panels</li>
-                <li>• Backend management</li>
-                <li>• Simple product listings</li>
-                <li>• Internal tools</li>
+              <h4 className="font-medium text-green-800 dark:text-green-200 mb-2">Changes Made:</h4>
+              <ul className="text-sm text-green-700 dark:text-green-300 space-y-1">
+                <li>• Deleted basic ProductCard.tsx (admin-focused version)</li>
+                <li>• Moved styled version from /home/ProductCard.tsx to /ProductCard.tsx</li>
+                <li>• Updated all imports across the platform</li>
+                <li>• All e-commerce pages now use unified component</li>
               </ul>
             </div>
             <div>
-              <h4 className="font-medium text-yellow-800 dark:text-yellow-200 mb-2">Use Styled ProductCard For:</h4>
-              <ul className="text-sm text-yellow-700 dark:text-yellow-300 space-y-1">
-                <li>• Customer-facing pages</li>
-                <li>• E-commerce categories</li>
-                <li>• Product search results</li>
-                <li>• Shopping experiences</li>
+              <h4 className="font-medium text-green-800 dark:text-green-200 mb-2">Platform Benefits:</h4>
+              <ul className="text-sm text-green-700 dark:text-green-300 space-y-1">
+                <li>• Consistent product display across all pages</li>
+                <li>• Rich e-commerce functionality everywhere</li>
+                <li>• Single component to maintain and update</li>
+                <li>• Professional shopping experience</li>
               </ul>
             </div>
           </div>

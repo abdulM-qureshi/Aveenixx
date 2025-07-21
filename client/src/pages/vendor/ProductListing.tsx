@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ProductCard } from '@/components/ProductCard';
+import ProductCard from '@/components/ProductCard';
 import { getVendorProducts } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';

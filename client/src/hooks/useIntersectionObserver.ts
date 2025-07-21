@@ -3,15 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 interface UseIntersectionObserverOptions {
   threshold?: number;
   rootMargin?: string;
-  triggerOnce?: boolean;
+  root?: Element | null;
 }
 
-export function useIntersectionObserver(
-  options: UseIntersectionObserverOptions = {}
-) {
-  const [isIntersecting, setIsIntersecting] = useState(false);
+export function useIntersectionObserver(options: UseIntersectionObserverOptions = {}) {
   const [hasIntersected, setHasIntersected] = useState(false);
-  const elementRef = useRef<HTMLElement>(null);
+  const elementRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const element = elementRef.current;
@@ -19,29 +16,24 @@ export function useIntersectionObserver(
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        const isIntersecting = entry.isIntersecting;
-        setIsIntersecting(isIntersecting);
-        
-        if (isIntersecting && !hasIntersected) {
+        if (entry.isIntersecting) {
           setHasIntersected(true);
+          observer.unobserve(element);
         }
       },
       {
-        threshold: options.threshold || 0.1,
-        rootMargin: options.rootMargin || '50px',
+        threshold: options.threshold || 0,
+        rootMargin: options.rootMargin || '0px',
+        root: options.root || null,
       }
     );
 
     observer.observe(element);
 
     return () => {
-      observer.disconnect();
+      observer.unobserve(element);
     };
-  }, [options.threshold, options.rootMargin, hasIntersected]);
+  }, [options.threshold, options.rootMargin, options.root]);
 
-  return {
-    elementRef,
-    isIntersecting,
-    hasIntersected
-  };
+  return { elementRef, hasIntersected };
 }

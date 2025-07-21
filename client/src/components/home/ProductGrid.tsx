@@ -1,5 +1,5 @@
 import { mockProducts, recentProducts, recentlyViewedProducts } from "@/lib/products";
-import ProductCard from "./ProductCard";
+import ProductCard from "@/components/ProductCard";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 // Reusable section header component

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
-import ProductCard from "@/components/home/ProductCard";
+import ProductCard from "@/components/ProductCard";
 
 interface Product {
   id: string;
