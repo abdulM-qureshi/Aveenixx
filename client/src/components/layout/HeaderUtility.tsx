@@ -55,8 +55,8 @@ export default function HeaderUtility() {
   };
 
   return (
-    <div className="bg-gray-100 dark:bg-gray-800 text-xs py-3 px-4 border-b border-gray-200 dark:border-gray-700 hidden md:block">
-      <div className="mx-auto flex justify-between items-center max-w-full md:max-w-1500">
+    <div className="bg-gray-100 dark:bg-gray-800 text-xs py-3 border-b border-gray-200 dark:border-gray-700 hidden md:block">
+      <div className="flex justify-between items-center">
         <div className="flex space-x-3 text-gray-600 dark:text-gray-300">
           <div ref={dropdownRef} className="flex items-center space-x-2 relative">
             {/* Country Selector */}

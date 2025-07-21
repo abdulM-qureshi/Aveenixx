@@ -8,8 +8,8 @@ interface SubNavbarProps {
 export default function SubNavbar({ showProductCategories = true, customContent }: SubNavbarProps) {
 
   return (
-    <div className="hidden md:block px-2 md:px-4 py-3" style={{ backgroundColor: 'var(--primary-color)' }}>
-      <div className="mx-auto flex space-x-2 md:space-x-5 text-sm font-medium overflow-visible text-black pl-8 max-w-full md:max-w-1500 min-h-[2rem]">
+    <div className="hidden md:block py-3" style={{ backgroundColor: 'var(--primary-color)' }}>
+      <div className="flex space-x-2 md:space-x-5 text-sm font-medium overflow-visible text-black pl-8 min-h-[2rem]">
         {customContent ? (
           customContent
         ) : showProductCategories && (
