@@ -89,8 +89,8 @@ export default function HomePage() {
                   <a href="/shop" className="hover-color-text text-sm font-medium">View All →</a>
                 </div>
                 {isLoading ? (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
-                    {[...Array(6)].map((_, i) => (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-6">
+                    {[...Array(5)].map((_, i) => (
                       <div key={i} className="bg-white dark:bg-gray-800 rounded-lg p-4 animate-pulse">
                         <div className="aspect-square bg-gray-200 dark:bg-gray-700 rounded-md mb-3"></div>
                         <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded mb-2"></div>
@@ -99,8 +99,8 @@ export default function HomePage() {
                     ))}
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
-                    {products.slice(0, isMobile ? 4 : 6).map((product) => (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-6">
+                    {products.slice(0, isMobile ? 4 : 5).map((product) => (
                       <ProductCard key={product.id} product={product} />
                     ))}
                   </div>
