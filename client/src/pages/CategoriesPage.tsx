@@ -782,45 +782,35 @@ export default function CategoriesPage() {
     // Enhanced card structure with consistent heights and improved hover effects
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-2xl transition-all duration-300 relative overflow-hidden group transform hover:-translate-y-2 hover:scale-105 flex flex-col h-full">
-        {/* Single Priority Badge - Only one badge shown per product */}
-        <div className="absolute top-4 left-4 z-20">
-          {(() => {
-            // Priority order: LOW STOCK > Discount > BESTSELLER > HOT > NEW
-            if (product.lowStock) {
-              return (
-                <div className="bg-amber-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg">
-                  LOW STOCK
-                </div>
-              );
-            } else if (discountPercentage > 0) {
-              return (
-                <div className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg">
-                  -{discountPercentage}%
-                </div>
-              );
-            } else if (product.isBestseller) {
-              return (
-                <div className="bg-purple-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg flex items-center gap-1">
-                  <Trophy className="w-3 h-3" />
-                  BESTSELLER
-                </div>
-              );
-            } else if (product.isHot) {
-              return (
-                <div className="bg-orange-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg flex items-center gap-1">
-                  <Flame className="w-3 h-3" />
-                  HOT
-                </div>
-              );
-            } else if (product.isNew) {
-              return (
-                <div className="bg-green-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg">
-                  NEW
-                </div>
-              );
-            }
-            return null;
-          })()}
+        {/* Multiple Badges - Show relevant badges like ProductDetailPage */}
+        <div className="absolute top-4 left-4 z-20 space-y-2">
+          {product.isNew && (
+            <div className="bg-green-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg">
+              NEW
+            </div>
+          )}
+          {discountPercentage > 0 && (
+            <div className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg">
+              -{discountPercentage}%
+            </div>
+          )}
+          {product.isBestseller && !product.isNew && (
+            <div className="bg-purple-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg flex items-center gap-1">
+              <Trophy className="w-3 h-3" />
+              BESTSELLER
+            </div>
+          )}
+          {product.lowStock && (
+            <div className="bg-amber-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg">
+              LOW STOCK
+            </div>
+          )}
+          {product.isHot && !product.isNew && !product.isBestseller && (
+            <div className="bg-orange-500 text-white text-xs font-bold px-2.5 py-1 rounded shadow-lg flex items-center gap-1">
+              <Flame className="w-3 h-3" />
+              HOT
+            </div>
+          )}
         </div>
         
         {/* Product Image with Skeleton Loading - Clickable */}
