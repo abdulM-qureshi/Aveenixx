@@ -189,21 +189,17 @@ export default function ProductCard({
           </div>
         )}
         {/* All Icons in Vertical Stack */}
-        <div className={`absolute top-2 right-2 transition-all duration-300 z-10 ${
+        <div className={`absolute top-3 right-3 transition-all duration-300 z-10 ${
           isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2'
         }`}>
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             <button 
               onClick={handleCompareClick}
-              className={`p-2 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
+              className={`p-2 rounded-full transition-all duration-200 transform hover:scale-110 ${
                 isInCompare 
-                  ? 'bg-orange-100 dark:bg-orange-900 border-2' 
-                  : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700'
+                  ? 'bg-white/90 backdrop-blur-sm shadow-lg' 
+                  : 'bg-white/70 backdrop-blur-sm hover:bg-white/90 shadow-md hover:shadow-lg'
               }`}
-              style={{
-                borderColor: isInCompare ? 'var(--primary-color)' : 'transparent',
-                backgroundColor: isInCompare ? 'color-mix(in srgb, var(--primary-color) 10%, transparent)' : undefined
-              }}
               title="Compare"
             >
               <Scale 
@@ -215,15 +211,11 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleWishlistClick}
-              className={`p-2 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
+              className={`p-2 rounded-full transition-all duration-200 transform hover:scale-110 ${
                 isInWishlist 
-                  ? 'bg-orange-100 dark:bg-orange-900 border-2' 
-                  : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700'
+                  ? 'bg-white/90 backdrop-blur-sm shadow-lg' 
+                  : 'bg-white/70 backdrop-blur-sm hover:bg-white/90 shadow-md hover:shadow-lg'
               }`}
-              style={{
-                borderColor: isInWishlist ? 'var(--primary-color)' : 'transparent',
-                backgroundColor: isInWishlist ? 'color-mix(in srgb, var(--primary-color) 10%, transparent)' : undefined
-              }}
               title="Add to Wishlist"
             >
               <Heart 
@@ -235,15 +227,11 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleNotificationClick}
-              className={`p-2 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
+              className={`p-2 rounded-full transition-all duration-200 transform hover:scale-110 ${
                 isInNotifications 
-                  ? 'bg-orange-100 dark:bg-orange-900 border-2' 
-                  : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700'
+                  ? 'bg-white/90 backdrop-blur-sm shadow-lg' 
+                  : 'bg-white/70 backdrop-blur-sm hover:bg-white/90 shadow-md hover:shadow-lg'
               }`}
-              style={{
-                borderColor: isInNotifications ? 'var(--primary-color)' : 'transparent',
-                backgroundColor: isInNotifications ? 'color-mix(in srgb, var(--primary-color) 10%, transparent)' : undefined
-              }}
               title="Notifications"
             >
               <Bell 
@@ -255,7 +243,7 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleQuickViewClick}
-              className="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-110 hover:shadow-lg" 
+              className="bg-white/70 backdrop-blur-sm hover:bg-white/90 p-2 rounded-full shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-110" 
               title="Quick View"
             >
               <Eye 
@@ -265,15 +253,11 @@ export default function ProductCard({
             </button>
             <button 
               onClick={handleActualWishlistClick}
-              className={`p-2 rounded-full shadow-md transition-all duration-200 transform hover:scale-110 hover:shadow-lg ${
+              className={`p-2 rounded-full transition-all duration-200 transform hover:scale-110 ${
                 isInActualWishlist 
-                  ? 'bg-orange-100 dark:bg-orange-900 border-2' 
-                  : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700'
+                  ? 'bg-white/90 backdrop-blur-sm shadow-lg' 
+                  : 'bg-white/70 backdrop-blur-sm hover:bg-white/90 shadow-md hover:shadow-lg'
               }`}
-              style={{
-                borderColor: isInActualWishlist ? 'var(--primary-color)' : 'transparent',
-                backgroundColor: isInActualWishlist ? 'color-mix(in srgb, var(--primary-color) 10%, transparent)' : undefined
-              }}
               title="Add to Favorites"
             >
               <Star 
