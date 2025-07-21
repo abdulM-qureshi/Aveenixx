@@ -1,11 +1,13 @@
 import MobileOptimizedNavbar from "@/components/layout/MobileOptimizedNavbar";
-import StickyHeader from "@/components/layout/StickyHeader";
+import StickyHeaderFull from "@/components/layout/StickyHeaderFull";
+import StickyHeaderGeneric from "@/components/layout/StickyHeaderGeneric";
 import Footer from "@/components/layout/Footer";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useState, useEffect } from "react";
 
 interface MainEcommerceLayoutProps {
   children: React.ReactNode;
+  layoutType?: 'full' | 'generic';
   showSearch?: boolean;
   showEcommerceActions?: boolean;
   showProductCategories?: boolean;
@@ -15,6 +17,7 @@ interface MainEcommerceLayoutProps {
 
 export default function MainEcommerceLayout({ 
   children, 
+  layoutType = 'full',
   showSearch = true, 
   showEcommerceActions = true, 
   showProductCategories = true,
@@ -23,6 +26,7 @@ export default function MainEcommerceLayout({
 }: MainEcommerceLayoutProps) {
   const isMobile = useIsMobile();
   const [isActualMobile, setIsActualMobile] = useState(false);
+  const isFull = layoutType === 'full';
 
   useEffect(() => {
     const checkMobile = () => {
@@ -39,17 +43,29 @@ export default function MainEcommerceLayout({
       {isActualMobile ? (
         <MobileOptimizedNavbar subtitle={subtitle} />
       ) : (
-        <StickyHeader 
-          showSearch={showSearch}
-          showEcommerceActions={showEcommerceActions}
-          showProductCategories={showProductCategories}
-          subtitle={subtitle}
-          customSubNavContent={customSubNavContent}
-        />
+        <>
+          {isFull ? (
+            <StickyHeaderFull 
+              showSearch={showSearch}
+              showEcommerceActions={showEcommerceActions}
+              showProductCategories={showProductCategories}
+              subtitle={subtitle}
+              customSubNavContent={customSubNavContent}
+            />
+          ) : (
+            <StickyHeaderGeneric />
+          )}
+        </>
       )}
       
-      {/* Main Content Area - exact height calculation: HeaderUtility(24px) + MainNavbar(32px) + SubNavbar(24px) = 80px + 24px buffer = 104px */}
-      <main className={`bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden ${isActualMobile ? 'pt-[86px]' : 'pt-[104px]'}`}>
+      {/* Main Content Area - full layout: 104px (all sections), generic layout: 24px (HeaderUtility only) */}
+      <main className={`bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden ${
+        isActualMobile 
+          ? 'pt-[86px]' 
+          : isFull 
+            ? 'pt-[104px]' 
+            : 'pt-[24px]'
+      }`}>
         <div className={`mx-auto px-3 md:px-4 max-w-full md:max-w-[1500px] ${isActualMobile ? 'pb-3 py-3' : 'py-6'}`}>
           {children}
         </div>
