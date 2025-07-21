@@ -1,6 +1,6 @@
 import { useParams, useLocation, Link } from "wouter";
 import { useState, useEffect } from "react";
-import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, BarChart3, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown, Activity, Linkedin, Youtube } from "lucide-react";
+import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown, Activity, Linkedin, Youtube, Bell, Scale } from "lucide-react";
 import { FaPinterest, FaTiktok } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -798,6 +798,84 @@ export default function ProductDetailPage() {
                   >
                     <Share className="w-4 h-4 mr-2" />
                     Share
+                  </Button>
+                </div>
+
+                {/* Product Action Icons - Same as Categories Page */}
+                <div className="flex justify-center space-x-3 py-3 border-t border-gray-200 dark:border-gray-700">
+                  {/* Compare */}
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="w-10 h-10 rounded-full hover:scale-110 transition-all duration-200"
+                    title="Compare Products"
+                    onClick={() => {
+                      toast({
+                        title: "Added to Compare",
+                        description: `${product?.name} has been added to comparison.`,
+                      });
+                    }}
+                  >
+                    <Scale className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                  </Button>
+                  
+                  {/* Favourite */}
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="w-10 h-10 rounded-full hover:scale-110 transition-all duration-200"
+                    title="Add to Favourites"
+                    onClick={() => {
+                      toast({
+                        title: "Added to Favourites",
+                        description: `${product?.name} has been added to your favourites.`,
+                      });
+                    }}
+                  >
+                    <Heart className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                  </Button>
+                  
+                  {/* Notification/Price Alert */}
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="w-10 h-10 rounded-full hover:scale-110 transition-all duration-200"
+                    title="Set Price Alert"
+                    onClick={() => {
+                      toast({
+                        title: "Price Alert Set",
+                        description: `You'll be notified when ${product?.name} price drops.`,
+                      });
+                    }}
+                  >
+                    <Bell className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                  </Button>
+                  
+                  {/* Quick View */}
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="w-10 h-10 rounded-full hover:scale-110 transition-all duration-200"
+                    title="Quick View"
+                    onClick={() => setShowImageModal(true)}
+                  >
+                    <Eye className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                  </Button>
+                  
+                  {/* Wishlist */}
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="w-10 h-10 rounded-full hover:scale-110 transition-all duration-200"
+                    title="Add to Wishlist"
+                    onClick={() => {
+                      toast({
+                        title: "Added to Wishlist",
+                        description: `${product?.name} has been added to your wishlist.`,
+                      });
+                    }}
+                  >
+                    <Star className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                   </Button>
                 </div>
 
