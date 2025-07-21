@@ -178,7 +178,7 @@ export default function HeaderUtility() {
               </span>
             </button>
             {openDropdown === 'notifications' && (
-              <div className="absolute top-full right-0 mt-1 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-[9999] min-w-80">
+              <div className="absolute top-full right-0 mt-2 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-xl z-[9999] w-80 max-w-80 -translate-x-16">
                 <div className="p-4 border-b border-gray-200 dark:border-gray-600">
                   <h3 className="font-semibold text-sm text-gray-900 dark:text-white">Notifications</h3>
                 </div>
