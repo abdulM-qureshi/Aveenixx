@@ -272,10 +272,10 @@ export default function ProductCard({
           </div>
         )}
         {/* All Icons in Vertical Stack */}
-        <div className={`absolute top-2 right-2 transition-all duration-300 z-10 ${
+        <div className={`absolute top-3 right-3 transition-all duration-300 z-10 ${
           isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2'
         }`}>
-          <div className="flex flex-col gap-1 items-end">
+          <div className="flex flex-col gap-2 items-end">
             <button 
               onClick={handleCompareClick}
               className="p-1.5 transition-all duration-200 transform hover:scale-110"
