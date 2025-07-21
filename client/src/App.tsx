@@ -40,6 +40,7 @@ import Favourites from "@/pages/Favourites";
 import Wishlist from "@/pages/Wishlist";
 import Notifications from "@/pages/Notifications";
 import TestNotifications from "@/pages/TestNotifications";
+import HomePageStickyTest from "@/pages/HomePageStickyTest";
 
 // Legal & Information Pages
 import About from "@/pages/About";
@@ -120,6 +121,7 @@ function Router() {
       {/* Developer Tools */}
       <Route path="/test-api" component={TestAPI} />
       <Route path="/search-test" component={SearchDesignTest} />
+      <Route path="/sticky-test" component={HomePageStickyTest} />
 
       <Route path="/enhanced-dashboard" component={EnhancedDashboard} />
       <Route path="/community-hub" component={CommunityHub} />
