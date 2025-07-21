@@ -5,7 +5,7 @@ import SubNavbar from "@/components/layout/SubNavbar";
 import Footer from "@/components/layout/Footer";
 import SidebarCategories from "@/components/home/SidebarCategories";
 import ProductCard from "@/components/ProductCard";
-
+import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
 import CategoryHighlightTiles from "@/components/home/CategoryHighlightTiles";
 import AdvertisingTiles from "@/components/home/AdvertisingTiles";
 import TrustBadges from "@/components/home/TrustBadges";
@@ -198,7 +198,7 @@ export default function HomePage() {
           <div className="flex flex-col lg:flex-row gap-4 md:gap-6 lg:gap-8">
             <SidebarCategories />
             <main className="flex-1 space-y-4 md:space-y-8 w-full lg:w-auto">
-
+              <HeroBannerCarousel />
               
               <div className="-mt-6 md:-mt-12">
                 <AdvertisingTiles />

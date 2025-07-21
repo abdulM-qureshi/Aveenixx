@@ -10,6 +10,7 @@ import JarvisFloatingChat from "@/components/JarvisFloatingChat";
 
 // E-commerce Pages
 import HomePage from "@/pages/HomePage";
+import HomePageWithSidebar from "@/pages/HomePageWithSidebar";
 import ProductDetailPage from "@/pages/ProductDetailPage";
 import CartPage from "@/pages/CartPage";
 import CheckoutPage from "@/pages/CheckoutPage";
@@ -39,6 +40,10 @@ import Addresses from "@/pages/Addresses";
 import Favourites from "@/pages/Favourites";
 import Wishlist from "@/pages/Wishlist";
 import Notifications from "@/pages/Notifications";
+import TestNotifications from "@/pages/TestNotifications";
+import HomePageStickyTest from "@/pages/HomePageStickyTest";
+import HomePageSimple from "@/pages/HomePageSimple";
+import StickyHeaderTestPage from "@/pages/StickyHeaderTestPage";
 
 // Legal & Information Pages
 import About from "@/pages/About";
@@ -92,7 +97,7 @@ function Router() {
       
       {/* E-commerce Routes */}
       <Route path="/" component={HomePage} />
-
+      <Route path="/home-sidebar" component={HomePageWithSidebar} />
       <Route path="/product/:id" component={ProductDetailPage} />
       <Route path="/cart" component={CartPage} />
       <Route path="/checkout" component={CheckoutPage} />
@@ -112,7 +117,7 @@ function Router() {
       <Route path="/account" component={EnterpriseDashboard} />
       <Route path="/account-dashboard" component={EnterpriseDashboard} />
       <Route path="/notifications" component={Notifications} />
-
+      <Route path="/test-notifications" component={TestNotifications} />
       <Route path="/addresses" component={Addresses} />
       <Route path="/favourites" component={Favourites} />
       <Route path="/wishlist" component={Wishlist} />
@@ -120,7 +125,9 @@ function Router() {
       {/* Developer Tools */}
       <Route path="/test-api" component={TestAPI} />
       <Route path="/search-test" component={SearchDesignTest} />
-
+      <Route path="/sticky-test" component={HomePageStickyTest} />
+      <Route path="/home-simple" component={HomePageSimple} />
+      <Route path="/sticky-header-test" component={StickyHeaderTestPage} />
 
       <Route path="/enhanced-dashboard" component={EnhancedDashboard} />
       <Route path="/community-hub" component={CommunityHub} />
