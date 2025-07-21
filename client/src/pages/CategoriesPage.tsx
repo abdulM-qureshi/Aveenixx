@@ -576,7 +576,6 @@ export default function CategoriesPage() {
 
   // Filter and sort products
   const filteredProducts = useMemo(() => {
-    console.log('Filtering - selectedCategory:', selectedCategory, 'products:', products.length);
     let filtered = products.filter(product => {
       // Category filter
       if (selectedCategory !== 'all') {
