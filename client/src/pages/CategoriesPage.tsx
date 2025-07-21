@@ -1609,15 +1609,15 @@ export default function CategoriesPage() {
               </div>
             )}
 
-            {/* Popular in This Category Section */}
+            {/* Best Sellers in This Category Section */}
             {!isLoading && !isSwitchingCategory && !isProductsLoading && (
               <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
                 <div className="mb-6">
                   <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                    Popular in {selectedCategory === 'all' ? 'All Categories' : categories.find(cat => cat.id === selectedCategory)?.name || 'This Category'}
+                    Best Sellers in {selectedCategory === 'all' ? 'All Categories' : categories.find(cat => cat.id === selectedCategory)?.name || 'This Category'}
                   </h3>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
-                    Trending and bestselling products that other customers love
+                    Top-selling products with highest customer satisfaction
                   </p>
                 </div>
                 
@@ -1641,9 +1641,9 @@ export default function CategoriesPage() {
                   <Button
                     variant="outline"
                     onClick={() => {
-                      // You can implement navigation to a dedicated popular products page
+                      // You can implement navigation to a dedicated bestsellers page
                       const categoryName = selectedCategory === 'all' ? 'All Categories' : categories.find(cat => cat.id === selectedCategory)?.name;
-                      alert(`View all popular products in ${categoryName}`);
+                      alert(`View all best sellers in ${categoryName}`);
                     }}
                     className="px-6 py-2 border-2"
                     style={{ 
@@ -1651,7 +1651,7 @@ export default function CategoriesPage() {
                       color: 'var(--primary-color)' 
                     }}
                   >
-                    View All Popular Products
+                    View All Best Sellers
                   </Button>
                 </div>
               </div>
