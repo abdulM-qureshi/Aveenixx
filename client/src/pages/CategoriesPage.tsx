@@ -1429,7 +1429,7 @@ export default function CategoriesPage() {
             </div>
             
             {/* Products Display with Smooth Transitions */}
-            {(isLoading || isSwitchingCategory) ? (
+            {(isLoading || isSwitchingCategory || isProductsLoading) ? (
               /* Enhanced Loading State */
               <div className="flex items-center justify-center py-20">
                 <div className="text-center space-y-6">
@@ -1503,7 +1503,7 @@ export default function CategoriesPage() {
             )}
             
             {/* Load More Button - Clean and Simple */}
-            {!isLoading && !isSwitchingCategory && hasMoreProducts && (
+            {!isLoading && !isSwitchingCategory && !isProductsLoading && hasMoreProducts && (
               <div className="flex justify-center mt-8 gap-4">
                 <Button
                   onClick={loadMoreProducts}
@@ -1533,7 +1533,7 @@ export default function CategoriesPage() {
             )}
             
             {/* Show when all products are loaded */}
-            {!isLoading && !isSwitchingCategory && displayedProducts >= filteredProducts.length && filteredProducts.length > 12 && (
+            {!isLoading && !isSwitchingCategory && !isProductsLoading && displayedProducts >= filteredProducts.length && filteredProducts.length > 12 && (
               <div className="text-center mt-8 py-4">
                 <p className="text-gray-500 dark:text-gray-400 text-sm">
                   Showing all {filteredProducts.length} products
@@ -1542,7 +1542,7 @@ export default function CategoriesPage() {
             )}
 
             {/* Recently Viewed Section - Below Load More */}
-            {!isLoading && !isSwitchingCategory && getRecentlyViewedProducts().length > 0 && (
+            {!isLoading && !isSwitchingCategory && !isProductsLoading && getRecentlyViewedProducts().length > 0 && (
               <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
                 <div className="mb-6">
                   <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
