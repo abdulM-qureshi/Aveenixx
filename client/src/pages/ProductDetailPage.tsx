@@ -485,7 +485,13 @@ export default function ProductDetailPage() {
     const title = mockProduct.name;
     const description = `Check out ${title} - ${mockProduct.shortDescription}`;
     
-    if (platform === 'facebook') {
+    if (platform === 'copy') {
+      navigator.clipboard.writeText(url);
+      toast({
+        title: "Link Copied",
+        description: "Product link copied to clipboard",
+      });
+    } else if (platform === 'facebook') {
       window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
     } else if (platform === 'instagram') {
       // Instagram doesn't support direct URL sharing, so copy link with toast message
@@ -494,27 +500,11 @@ export default function ProductDetailPage() {
         title: "Link Copied",
         description: "Paste this link in your Instagram story or bio",
       });
-    } else if (platform === 'linkedin') {
-      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
     } else if (platform === 'pinterest') {
       const imageUrl = mockProduct.images[0];
       window.open(`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(imageUrl)}&description=${encodeURIComponent(description)}`, '_blank');
-    } else if (platform === 'tiktok') {
-      // TikTok doesn't support direct URL sharing, so copy link with toast message
-      navigator.clipboard.writeText(url);
-      toast({
-        title: "Link Copied",
-        description: "Share this product in your TikTok videos or bio",
-      });
     } else if (platform === 'twitter') {
       window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, '_blank');
-    } else if (platform === 'youtube') {
-      // YouTube doesn't support direct product sharing, so copy link
-      navigator.clipboard.writeText(url);
-      toast({
-        title: "Link Copied",
-        description: "Add this link to your YouTube video description",
-      });
     }
   };
 
@@ -1139,23 +1129,9 @@ export default function ProductDetailPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => shareProduct('linkedin')}
-                    >
-                      <Linkedin className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
                       onClick={() => shareProduct('pinterest')}
                     >
                       <FaPinterest className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => shareProduct('tiktok')}
-                    >
-                      <FaTiktok className="w-4 h-4" />
                     </Button>
                     <Button
                       variant="outline"
@@ -1167,9 +1143,9 @@ export default function ProductDetailPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => shareProduct('youtube')}
+                      onClick={() => shareProduct('copy')}
                     >
-                      <Youtube className="w-4 h-4" />
+                      <Copy className="w-4 h-4" />
                     </Button>
                   </div>
                 </div>
