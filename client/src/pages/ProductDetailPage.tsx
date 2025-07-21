@@ -725,8 +725,8 @@ export default function ProductDetailPage() {
                     )}
                   </div>
                   
-                  {/* Top-Right Action Icons - Horizontal Layout */}
-                  <div className="absolute top-4 right-4 flex space-x-2">
+                  {/* Top-Right Action Icons - Vertical Grouped Layout */}
+                  <div className="absolute top-4 right-4 flex flex-col space-y-2">
                     {/* Compare */}
                     <Button
                       variant="ghost"
