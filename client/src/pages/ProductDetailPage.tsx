@@ -1,6 +1,7 @@
 import { useParams, useLocation, Link } from "wouter";
 import { useState, useEffect } from "react";
-import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, BarChart3, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown, Activity, Linkedin } from "lucide-react";
+import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, BarChart3, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown, Activity, Linkedin, Youtube } from "lucide-react";
+import { FaPinterest, FaTiktok } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -484,16 +485,8 @@ export default function ProductDetailPage() {
     const title = mockProduct.name;
     const description = `Check out ${title} - ${mockProduct.shortDescription}`;
     
-    if (platform === 'copy') {
-      navigator.clipboard.writeText(url);
-      toast({
-        title: "Link Copied",
-        description: "Product link copied to clipboard",
-      });
-    } else if (platform === 'facebook') {
+    if (platform === 'facebook') {
       window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
-    } else if (platform === 'twitter') {
-      window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, '_blank');
     } else if (platform === 'instagram') {
       // Instagram doesn't support direct URL sharing, so copy link with toast message
       navigator.clipboard.writeText(url);
@@ -503,10 +496,25 @@ export default function ProductDetailPage() {
       });
     } else if (platform === 'linkedin') {
       window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
-    } else if (platform === 'whatsapp') {
-      window.open(`https://wa.me/?text=${encodeURIComponent(`${title} - ${url}`)}`, '_blank');
-    } else if (platform === 'email') {
-      window.open(`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${description}\n\n${url}`)}`, '_blank');
+    } else if (platform === 'pinterest') {
+      const imageUrl = mockProduct.images[0];
+      window.open(`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(imageUrl)}&description=${encodeURIComponent(description)}`, '_blank');
+    } else if (platform === 'tiktok') {
+      // TikTok doesn't support direct URL sharing, so copy link with toast message
+      navigator.clipboard.writeText(url);
+      toast({
+        title: "Link Copied",
+        description: "Share this product in your TikTok videos or bio",
+      });
+    } else if (platform === 'twitter') {
+      window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, '_blank');
+    } else if (platform === 'youtube') {
+      // YouTube doesn't support direct product sharing, so copy link
+      navigator.clipboard.writeText(url);
+      toast({
+        title: "Link Copied",
+        description: "Add this link to your YouTube video description",
+      });
     }
   };
 
@@ -1124,13 +1132,6 @@ export default function ProductDetailPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => shareProduct('twitter')}
-                    >
-                      <Twitter className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
                       onClick={() => shareProduct('instagram')}
                     >
                       <Instagram className="w-4 h-4" />
@@ -1145,23 +1146,30 @@ export default function ProductDetailPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => shareProduct('whatsapp')}
+                      onClick={() => shareProduct('pinterest')}
                     >
-                      <MessageCircle className="w-4 h-4" />
+                      <FaPinterest className="w-4 h-4" />
                     </Button>
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => shareProduct('email')}
+                      onClick={() => shareProduct('tiktok')}
                     >
-                      <Mail className="w-4 h-4" />
+                      <FaTiktok className="w-4 h-4" />
                     </Button>
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => shareProduct('copy')}
+                      onClick={() => shareProduct('twitter')}
                     >
-                      <Copy className="w-4 h-4" />
+                      <Twitter className="w-4 h-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => shareProduct('youtube')}
+                    >
+                      <Youtube className="w-4 h-4" />
                     </Button>
                   </div>
                 </div>
