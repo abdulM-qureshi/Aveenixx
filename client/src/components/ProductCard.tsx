@@ -1,6 +1,6 @@
 import { Product } from "@shared/schema";
 import { Heart, Eye, Scale, Bell, Star } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { Link } from "wouter";
 
@@ -43,6 +43,33 @@ export default function ProductCard({
   const [localNotifications, setLocalNotifications] = useState<string[]>([]);
   const [localActualWishlist, setLocalActualWishlist] = useState<string[]>([]);
 
+  // Load saved data from localStorage on component mount
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const savedWishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+      const savedCompare = JSON.parse(localStorage.getItem('compareList') || '[]');
+      const savedNotifications = JSON.parse(localStorage.getItem('priceNotifications') || '[]');
+      const savedFavorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+      
+      setLocalWishlist(savedWishlist);
+      setLocalCompare(savedCompare);
+      setLocalNotifications(savedNotifications);
+      setLocalActualWishlist(savedFavorites);
+    }
+  }, []);
+
+  // Utility function for toast notifications
+  const showToast = (message: string, bgColor: string = 'bg-green-500') => {
+    const toast = document.createElement('div');
+    toast.className = `fixed top-4 right-4 ${bgColor} text-white px-4 py-2 rounded-lg shadow-lg z-50 transition-opacity`;
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      setTimeout(() => document.body.removeChild(toast), 300);
+    }, 2000);
+  };
+
   // Use provided state or fallback to local state
   const isInWishlist = onToggleWishlist ? wishlistProducts.includes(product.id) : localWishlist.includes(product.id);
   const isInCompare = onToggleCompare ? compareProducts.includes(product.id) : localCompare.includes(product.id);
@@ -56,11 +83,18 @@ export default function ProductCard({
     if (onToggleWishlist) {
       onToggleWishlist(product.id);
     } else {
-      setLocalWishlist(prev => 
-        prev.includes(product.id) 
-          ? prev.filter(id => id !== product.id)
-          : [...prev, product.id]
-      );
+      const newWishlist = localWishlist.includes(product.id) 
+        ? localWishlist.filter(id => id !== product.id)
+        : [...localWishlist, product.id];
+      
+      setLocalWishlist(newWishlist);
+      localStorage.setItem('wishlist', JSON.stringify(newWishlist));
+      
+      const message = localWishlist.includes(product.id) 
+        ? "Product removed from wishlist" 
+        : "Product added to wishlist";
+      
+      showToast(message, 'bg-green-500');
     }
   };
 
@@ -70,11 +104,23 @@ export default function ProductCard({
     if (onToggleCompare) {
       onToggleCompare(product.id);
     } else {
-      setLocalCompare(prev => 
-        prev.includes(product.id) 
-          ? prev.filter(id => id !== product.id)
-          : [...prev, product.id]
-      );
+      if (!localCompare.includes(product.id) && localCompare.length >= 4) {
+        showToast('You can only compare up to 4 products', 'bg-red-500');
+        return;
+      }
+      
+      const newCompare = localCompare.includes(product.id) 
+        ? localCompare.filter(id => id !== product.id)
+        : [...localCompare, product.id];
+      
+      setLocalCompare(newCompare);
+      localStorage.setItem('compareList', JSON.stringify(newCompare));
+      
+      const message = localCompare.includes(product.id) 
+        ? "Product removed from compare list" 
+        : "Product added to compare list";
+      
+      showToast(message, 'bg-blue-500');
     }
   };
 
@@ -84,11 +130,18 @@ export default function ProductCard({
     if (onToggleNotification) {
       onToggleNotification(product.id);
     } else {
-      setLocalNotifications(prev => 
-        prev.includes(product.id) 
-          ? prev.filter(id => id !== product.id)
-          : [...prev, product.id]
-      );
+      const newNotifications = localNotifications.includes(product.id) 
+        ? localNotifications.filter(id => id !== product.id)
+        : [...localNotifications, product.id];
+      
+      setLocalNotifications(newNotifications);
+      localStorage.setItem('priceNotifications', JSON.stringify(newNotifications));
+      
+      const message = localNotifications.includes(product.id) 
+        ? "Price notifications disabled for this product" 
+        : "You'll be notified about price changes";
+      
+      showToast(message, 'bg-yellow-500');
     }
   };
 
@@ -98,11 +151,18 @@ export default function ProductCard({
     if (onToggleActualWishlist) {
       onToggleActualWishlist(product.id);
     } else {
-      setLocalActualWishlist(prev => 
-        prev.includes(product.id) 
-          ? prev.filter(id => id !== product.id)
-          : [...prev, product.id]
-      );
+      const newFavorites = localActualWishlist.includes(product.id) 
+        ? localActualWishlist.filter(id => id !== product.id)
+        : [...localActualWishlist, product.id];
+      
+      setLocalActualWishlist(newFavorites);
+      localStorage.setItem('favorites', JSON.stringify(newFavorites));
+      
+      const message = localActualWishlist.includes(product.id) 
+        ? "Product removed from favorites" 
+        : "Product added to favorites";
+      
+      showToast(message, 'bg-purple-500');
     }
   };
 
@@ -111,6 +171,26 @@ export default function ProductCard({
     e.stopPropagation();
     if (onQuickView) {
       onQuickView(product.id);
+    } else {
+      // Store product data for quick view
+      const quickViewData = {
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        originalPrice: product.originalPrice,
+        imageUrl: product.imageUrl,
+        rating: product.rating,
+        reviewCount: product.reviewCount,
+        category: product.category,
+        brand: product.brand
+      };
+      
+      sessionStorage.setItem('quickViewProduct', JSON.stringify(quickViewData));
+      
+      // Navigate to product page in new tab for quick view
+      window.open(`/product/${product.id}`, '_blank');
+      
+      showToast('Quick view opened in new tab', 'bg-indigo-500');
     }
   };
 
