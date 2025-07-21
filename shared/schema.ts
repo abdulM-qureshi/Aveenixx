@@ -160,7 +160,7 @@ export const orderItems = pgTable("order_items", {
 
 export const reviews = pgTable("reviews", {
   id: serial("id").primaryKey(),
-  productId: integer("product_id").notNull(),
+  productId: text("product_id").notNull(),
   userId: integer("user_id").notNull(),
   rating: integer("rating").notNull(), // 1-5 stars
   title: text("title"),

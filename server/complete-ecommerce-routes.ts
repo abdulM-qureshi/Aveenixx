@@ -179,13 +179,21 @@ export function registerCompleteEcommerceRoutes(app: Express) {
   // Get single product
   app.get("/api/products/:id", async (req, res) => {
     try {
-      const product = await storage.getProduct(req.params.id);
+      console.log("DEBUG ROUTE: Raw req.params:", JSON.stringify(req.params));
+      console.log("DEBUG ROUTE: Product ID type:", typeof req.params.id);
+      console.log("DEBUG ROUTE: Product ID value:", req.params.id);
+      
+      const productId = req.params.id;
+      const product = await storage.getProduct(productId);
+      console.log("DEBUG ROUTE: Product found:", product ? "YES" : "NO");
+      
       if (!product) {
         return res.status(404).json({ error: "Product not found" });
       }
       
       // Get reviews for this product
-      const reviews = await storage.getReviews(req.params.id);
+      const reviews = await storage.getReviews(productId);
+      console.log("DEBUG ROUTE: Reviews found:", reviews.length);
       
       res.json({ ...product, reviews });
     } catch (error) {

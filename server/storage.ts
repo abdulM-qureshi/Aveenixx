@@ -298,7 +298,7 @@ export class DatabaseStorage implements IStorage {
 
   // Review management
   async getReviews(productId: string): Promise<Review[]> {
-    return await db.select().from(reviews).where(eq(reviews.productId, parseInt(productId)));
+    return await db.select().from(reviews).where(eq(reviews.productId, productId));
   }
 
   async createReview(reviewData: InsertReview): Promise<Review> {

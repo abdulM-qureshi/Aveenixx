@@ -94,14 +94,18 @@ export function registerEcommerceRoutes(app: Express) {
   // Get single product with reviews
   app.get("/api/products/:id", async (req, res) => {
     try {
-      const productId = parseInt(req.params.id);
-      const product = await storage.getProductWithReviews(productId);
+      const productId = req.params.id; // Keep as string, don't parse as integer
+      const product = await storage.getProduct(productId);
       
       if (!product) {
         return res.status(404).json({ error: "Product not found" });
       }
       
-      res.json(product);
+      // Get reviews for this product
+      const reviews = await storage.getReviews(productId);
+      
+      // Return product with reviews
+      res.json({ ...product, reviews });
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch product" });
     }

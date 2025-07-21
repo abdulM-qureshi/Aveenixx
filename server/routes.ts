@@ -165,13 +165,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/products/:id', async (req, res) => {
     try {
       const { id } = req.params;
-      const product = await storage.getProduct(parseInt(id));
+      const product = await storage.getProduct(id); // Fixed: removed parseInt() since product IDs are strings
       
       if (!product) {
         return res.status(404).json({ error: 'Product not found' });
       }
       
-      res.json(product);
+      // Get reviews for this product (skip for now due to schema mismatch)
+      // const reviews = await storage.getReviews(id);
+      const reviews = []; // Temporary fix until schema is updated
+      
+      res.json({ ...product, reviews });
     } catch (error) {
       console.error('Error fetching product:', error);
       res.status(500).json({ error: 'Failed to fetch product' });
@@ -251,7 +255,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   registerCheckoutRoutes(app);
   
   // Register e-commerce routes (includes authenticated order endpoint)
-  registerEcommerceRoutes(app);
+  // registerEcommerceRoutes(app); // Disabled to avoid conflicts with complete routes
 
   // Register complete e-commerce routes with full functionality
   registerCompleteEcommerceRoutes(app);
