@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import { Link } from 'wouter';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -779,8 +780,8 @@ export default function CategoriesPage() {
           })()}
         </div>
         
-        {/* Product Image with Skeleton Loading */}
-        <div className="relative overflow-hidden p-3 flex-shrink-0">
+        {/* Product Image with Skeleton Loading - Clickable */}
+        <Link href={`/product/${product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`} className="relative overflow-hidden p-3 flex-shrink-0 cursor-pointer">
           <div className="relative overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-700 animate-pulse">
             <img 
               src={product.images?.[0] || product.image} 
@@ -809,7 +810,11 @@ export default function CategoriesPage() {
               <button 
                 className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
                 title="Compare"
-                onClick={() => toggleCompare(product.id)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  toggleCompare(product.id);
+                }}
               >
                 <Scale className={`w-4 h-4 sm:w-5 sm:h-5 md:w-4 md:h-4 ${compareProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
                        style={{color: 'var(--primary-color)'}} />
@@ -819,32 +824,37 @@ export default function CategoriesPage() {
               <button 
                 className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
                 title="Add to Favourites"
-                onClick={() => toggleWishlist(product.id)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  toggleWishlist(product.id);
+                }}
               >
                 <Heart className={`w-4 h-4 sm:w-5 sm:h-5 md:w-4 md:h-4 ${wishlistProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
                        style={{color: 'var(--primary-color)'}} />
               </button>
               
-              {/* Notification */}
+              {/* Price Alert */}
               <button 
                 className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
                 title={notificationProducts.includes(product.id) ? "Remove Price Alert" : "Set Price Alert"}
-                onClick={() => {
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
                   toggleNotification(product.id);
-                  const isAdding = !notificationProducts.includes(product.id);
-                  console.log(`Price alert ${isAdding ? 'set' : 'removed'} for:`, product.name);
                 }}
               >
                 <Bell className={`w-4 h-4 sm:w-5 sm:h-5 md:w-4 md:h-4 ${notificationProducts.includes(product.id) ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'}`}
-                       style={{color: 'var(--primary-color)'}} />
+                      style={{color: notificationProducts.includes(product.id) ? '#ff6b35' : 'var(--primary-color)'}} />
               </button>
               
               {/* Quick View */}
               <button 
                 className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
                 title="Quick View"
-                onClick={() => {
-                  addToRecentlyViewed(product.id);
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
                   console.log('Quick view for:', product.name);
                   setQuickViewClicked(product.id);
                   // Show alert after a brief delay to allow color change to show
@@ -862,7 +872,9 @@ export default function CategoriesPage() {
               <button 
                 className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
                 title={actualWishlistProducts.includes(product.id) ? "Remove from Wishlist" : "Add to Wishlist"}
-                onClick={() => {
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
                   toggleActualWishlist(product.id);
                   const isAdding = !actualWishlistProducts.includes(product.id);
                   console.log(`${isAdding ? 'Added to' : 'Removed from'} wishlist:`, product.name);
@@ -873,14 +885,16 @@ export default function CategoriesPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Link>
         
         {/* Product Details */}
         <div className="p-2.5 flex flex-col flex-grow">
-          {/* Product Name - Optimized Height */}
-          <h3 className="font-semibold text-sm mb-1 text-gray-900 dark:text-white line-clamp-2 min-h-[2.25rem] flex items-start">
-            {product.name}
-          </h3>
+          {/* Product Name - Clickable */}
+          <Link href={`/product/${product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`}>
+            <h3 className="font-semibold text-sm mb-1 text-gray-900 dark:text-white line-clamp-2 min-h-[2.25rem] flex items-start hover:underline cursor-pointer">
+              {product.name}
+            </h3>
+          </Link>
           
           {/* Enhanced Rating - More Prominent */}
           <div className="flex items-center justify-between mb-2 bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
