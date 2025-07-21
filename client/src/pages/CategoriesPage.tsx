@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'wouter';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
+import ProductCard from '@/components/home/ProductCard';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -113,42 +114,7 @@ export default function CategoriesPage() {
     }
   ];
 
-  // Fetch products from API
-  const { data: apiProducts, isLoading: isProductsLoading } = useQuery({
-    queryKey: ['/api/products'],
-    queryFn: async () => {
-      const response = await fetch('/api/products');
-      if (!response.ok) throw new Error('Failed to fetch products');
-      return response.json();
-    }
-  });
-
-  // Transform API products to match the component's expected format
-  const products = useMemo(() => {
-    if (!apiProducts) return [];
-    
-    return apiProducts.map((product: any) => ({
-      id: product.id,
-      name: product.name,
-      image: product.imageUrl,
-      images: [product.imageUrl],
-      price: parseFloat(product.price),
-      originalPrice: product.originalPrice ? parseFloat(product.originalPrice) : parseFloat(product.price),
-      rating: parseFloat(product.rating),
-      reviewCount: product.reviewCount,
-      brand: product.brand,
-      categoryId: product.category.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      inStock: product.isInStock,
-      isNew: product.isNew,
-      isHot: false, // Can be derived from other data
-      lowStock: product.stockQuantity < 10,
-      isBestseller: product.isBestseller,
-      description: product.description,
-      category: product.category
-    }));
-  }, [apiProducts]);
-
-  // Keep original mock data as fallback for development
+  // Mock products data for demonstration
   const mockProducts = [
     {
       id: '1',
@@ -405,6 +371,55 @@ export default function CategoriesPage() {
       ]
     }
   ];
+
+  // Fetch products from API
+  const { data: apiProducts, isLoading: isProductsLoading } = useQuery({
+    queryKey: ['/api/products'],
+    queryFn: async () => {
+      const response = await fetch('/api/products');
+      if (!response.ok) throw new Error('Failed to fetch products');
+      return response.json();
+    }
+  });
+
+  // Transform API products to match the component's expected format
+  const apiProductsTransformed = useMemo(() => {
+    if (!apiProducts) return [];
+    
+    return apiProducts.map((product: any) => ({
+      id: product.id,
+      name: product.name,
+      image: product.imageUrl,
+      images: [product.imageUrl],
+      price: parseFloat(product.price),
+      originalPrice: product.originalPrice ? parseFloat(product.originalPrice) : parseFloat(product.price),
+      rating: parseFloat(product.rating),
+      reviewCount: product.reviewCount,
+      brand: product.brand,
+      categoryId: product.category.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      inStock: product.isInStock,
+      isNew: product.isNew,
+      isHot: false, // Can be derived from other data
+      lowStock: product.stockQuantity < 10,
+      isBestseller: product.isBestseller,
+      description: product.description,
+      category: product.category
+    }));
+  }, [apiProducts]);
+
+  // Combine API products with mock products for full catalog demonstration
+  const products = useMemo(() => {
+    return [...apiProductsTransformed, ...mockProducts];
+  }, [apiProductsTransformed]);
+
+  // Auto-populate recently viewed for demonstration
+  useEffect(() => {
+    if (products.length > 0 && recentlyViewed.length === 0) {
+      const sampleIds = products.slice(0, 3).map(p => p.id);
+      setRecentlyViewed(sampleIds);
+      localStorage.setItem('aveenix-recently-viewed', JSON.stringify(sampleIds));
+    }
+  }, [products.length, recentlyViewed.length]);
 
   // Helper functions
   const toggleCategory = (categoryId: string) => {
@@ -1591,6 +1606,54 @@ export default function CategoriesPage() {
                     </Button>
                   </div>
                 )}
+              </div>
+            )}
+
+            {/* Popular in This Category Section */}
+            {!isLoading && !isSwitchingCategory && !isProductsLoading && (
+              <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
+                <div className="mb-6">
+                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                    Popular in {selectedCategory === 'all' ? 'All Categories' : categories.find(cat => cat.id === selectedCategory)?.name || 'This Category'}
+                  </h3>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                    Trending and bestselling products that other customers love
+                  </p>
+                </div>
+                
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
+                  {products
+                    .filter(product => selectedCategory === 'all' || product.categoryId === selectedCategory || product.category.toLowerCase() === categories.find(cat => cat.id === selectedCategory)?.name.toLowerCase())
+                    .sort((a, b) => b.reviewCount - a.reviewCount) // Sort by popularity
+                    .slice(0, 5)
+                    .map((product, index) => (
+                      <div 
+                        key={product.id}
+                        className="animate-in fade-in-50 slide-in-from-bottom-4"
+                        style={{ animationDelay: `${index * 100}ms`, animationDuration: '500ms' }}
+                      >
+                        <ProductCard product={product} />
+                      </div>
+                    ))}
+                </div>
+
+                <div className="text-center mt-6">
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      // You can implement navigation to a dedicated popular products page
+                      const categoryName = selectedCategory === 'all' ? 'All Categories' : categories.find(cat => cat.id === selectedCategory)?.name;
+                      alert(`View all popular products in ${categoryName}`);
+                    }}
+                    className="px-6 py-2 border-2"
+                    style={{ 
+                      borderColor: 'var(--primary-color)', 
+                      color: 'var(--primary-color)' 
+                    }}
+                  >
+                    View All Popular Products
+                  </Button>
+                </div>
               </div>
             )}
           </div>
