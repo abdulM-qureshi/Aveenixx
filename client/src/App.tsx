@@ -7,7 +7,6 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { LocalizationProvider } from "@/components/providers/LocalizationProvider";
 import JarvisFloatingChat from "@/components/JarvisFloatingChat";
-import TopBar from "@/components/TopBar";
 
 // E-commerce Pages
 import HomePage from "@/pages/HomePage";
@@ -174,7 +173,6 @@ function App() {
         <LocalizationProvider>
           <ThemeProvider>
             <TooltipProvider>
-              <TopBar />
               <Toaster />
               <Router />
               <JarvisFloatingChat />
