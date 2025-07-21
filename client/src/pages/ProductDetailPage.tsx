@@ -1338,7 +1338,10 @@ export default function ProductDetailPage() {
                   </div>
                   
                   {/* Top-Right Action Icons - Vertical Grouped Layout (ProductCard-style) */}
-                  <div className="absolute top-2 right-2 flex flex-col gap-1.5">
+                  <div className={`absolute top-2 right-2 transition-all duration-300 z-10 ${
+                    'opacity-100 translate-x-0'
+                  }`}>
+                    <div className="flex flex-col gap-1.5">
                     {/* Compare */}
                     <Button
                       variant="ghost"
@@ -1417,6 +1420,7 @@ export default function ProductDetailPage() {
                         localWishlist.includes(product?.id || '') ? 'fill-current drop-shadow-lg' : 'drop-shadow-md'
                       }`} style={{ color: 'var(--primary-color)' }} />
                     </Button>
+                    </div>
                   </div>
                 </div>
 
