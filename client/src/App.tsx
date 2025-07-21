@@ -29,6 +29,7 @@ import CategoryNavigation from "@/pages/CategoryNavigation";
 import EnterpriseDashboard from "@/pages/EnterpriseDashboard";
 import TestAPI from "@/pages/TestAPI";
 import SearchDesignTest from "@/pages/SearchDesignTest";
+import ProductCardTest from "@/pages/ProductCardTest";
 import EnhancedDashboard from "@/pages/EnhancedDashboard";
 import CommunityHub from "@/pages/CommunityHub";
 import CommunityRewards from "@/pages/CommunityRewards";
@@ -117,6 +118,7 @@ function Router() {
       {/* Developer Tools */}
       <Route path="/test-api" component={TestAPI} />
       <Route path="/search-test" component={SearchDesignTest} />
+      <Route path="/productcard-test" component={ProductCardTest} />
       <Route path="/enhanced-dashboard" component={EnhancedDashboard} />
       <Route path="/community-hub" component={CommunityHub} />
       <Route path="/community-rewards" component={CommunityRewards} />
