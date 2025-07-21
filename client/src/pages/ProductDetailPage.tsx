@@ -725,91 +725,82 @@ export default function ProductDetailPage() {
                     )}
                   </div>
                   
-                  {/* Action Icons - Same format as Categories Page */}
-                  <div className="absolute top-4 bottom-4 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 flex flex-col justify-between">
-                    <div className="flex flex-col justify-between h-full">
-                      {/* Compare */}
-                      <button 
-                        className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
-                        title="Compare"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          toast({
-                            title: "Added to Compare",
-                            description: `${product?.name} has been added to comparison.`,
-                          });
-                        }}
-                      >
-                        <Scale className="w-4 h-4 sm:w-5 sm:h-5 md:w-4 md:h-4 drop-shadow-md"
-                               style={{color: 'var(--primary-color)'}} />
-                      </button>
-                      
-                      {/* Favourite */}
-                      <button 
-                        className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
-                        title="Add to Favourites"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          toast({
-                            title: "Added to Favourites",
-                            description: `${product?.name} has been added to your favourites.`,
-                          });
-                        }}
-                      >
-                        <Heart className="w-4 h-4 sm:w-5 sm:h-5 md:w-4 md:h-4 drop-shadow-md"
-                               style={{color: 'var(--primary-color)'}} />
-                      </button>
-                      
-                      {/* Price Alert */}
-                      <button 
-                        className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
-                        title="Set Price Alert"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          toast({
-                            title: "Price Alert Set",
-                            description: `You'll be notified when ${product?.name} price drops.`,
-                          });
-                        }}
-                      >
-                        <Bell className="w-4 h-4 sm:w-5 sm:h-5 md:w-4 md:h-4 drop-shadow-md"
-                              style={{color: 'var(--primary-color)'}} />
-                      </button>
-                      
-                      {/* Quick View */}
-                      <button 
-                        className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
-                        title="Quick View"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          setShowImageModal(true);
-                        }}
-                      >
-                        <Eye className="w-4 h-4 sm:w-5 sm:h-5 md:w-4 md:h-4 drop-shadow-lg" 
-                             style={{color: 'var(--primary-color)'}} />
-                      </button>
-                      
-                      {/* Wishlist */}
-                      <button 
-                        className="p-2 sm:p-3 md:p-2 rounded-full hover:scale-110 transition-all duration-200 touch-manipulation min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-[36px] md:min-h-[36px] flex items-center justify-center" 
-                        title="Add to Wishlist"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          toast({
-                            title: "Added to Wishlist",
-                            description: `${product?.name} has been added to your wishlist.`,
-                          });
-                        }}
-                      >
-                        <Star className="w-4 h-4 sm:w-5 sm:h-5 md:w-4 md:h-4 drop-shadow-md"
-                              style={{color: 'var(--primary-color)'}} />
-                      </button>
-                    </div>
+                  {/* Top-Right Action Icons - Horizontal Layout */}
+                  <div className="absolute top-4 right-4 flex space-x-2">
+                    {/* Compare */}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="w-10 h-10 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm border border-gray-200 rounded-full"
+                      title="Compare Products"
+                      onClick={() => {
+                        toast({
+                          title: "Added to Compare",
+                          description: `${product?.name} has been added to comparison.`,
+                        });
+                      }}
+                    >
+                      <Scale className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    </Button>
+                    
+                    {/* Favourite */}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="w-10 h-10 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm border border-gray-200 rounded-full"
+                      title="Add to Favourites"
+                      onClick={() => {
+                        toast({
+                          title: "Added to Favourites",
+                          description: `${product?.name} has been added to your favourites.`,
+                        });
+                      }}
+                    >
+                      <Heart className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    </Button>
+                    
+                    {/* Notification/Price Alert */}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="w-10 h-10 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm border border-gray-200 rounded-full"
+                      title="Set Price Alert"
+                      onClick={() => {
+                        toast({
+                          title: "Price Alert Set",
+                          description: `You'll be notified when ${product?.name} price drops.`,
+                        });
+                      }}
+                    >
+                      <Bell className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    </Button>
+                    
+                    {/* Quick View */}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="w-10 h-10 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm border border-gray-200 rounded-full"
+                      title="Quick View"
+                      onClick={() => setShowImageModal(true)}
+                    >
+                      <Eye className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    </Button>
+                    
+                    {/* Wishlist */}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="w-10 h-10 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm border border-gray-200 rounded-full"
+                      title="Add to Wishlist"
+                      onClick={() => {
+                        toast({
+                          title: "Added to Wishlist",
+                          description: `${product?.name} has been added to your wishlist.`,
+                        });
+                      }}
+                    >
+                      <Star className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    </Button>
                   </div>
                 </div>
 
