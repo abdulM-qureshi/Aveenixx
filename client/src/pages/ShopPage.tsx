@@ -604,6 +604,128 @@ export default function ShopPage() {
           </div>
         </div>
 
+        {/* Search and Filters Section */}
+        <div className="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+          <div className="max-w-[1500px] mx-auto px-4 py-6">
+            {/* Enhanced Filters */}
+            <div className="flex flex-col gap-4 mb-6">
+              {/* Filter Row 1 */}
+              <div className="flex flex-wrap gap-3">
+                <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                  <SelectTrigger className="w-44">
+                    <SelectValue placeholder="All Categories" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {categories.map(category => (
+                      <SelectItem key={category} value={category}>{category}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
+                <Select value={selectedBrand} onValueChange={setSelectedBrand}>
+                  <SelectTrigger className="w-44">
+                    <SelectValue placeholder="All Brands" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {brands.map(brand => (
+                      <SelectItem key={brand} value={brand}>{brand}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
+                <Select value={selectedDealType} onValueChange={setSelectedDealType}>
+                  <SelectTrigger className="w-44">
+                    <SelectValue placeholder="All Deals" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="All Deals">All Deals</SelectItem>
+                    <SelectItem value="Flash Sale">Flash Sale</SelectItem>
+                    <SelectItem value="Daily Deal">Daily Deal</SelectItem>
+                    <SelectItem value="Clearance">Clearance</SelectItem>
+                    <SelectItem value="Best Seller">Best Seller</SelectItem>
+                  </SelectContent>
+                </Select>
+
+                <Select value={selectedDiscountRange} onValueChange={setSelectedDiscountRange}>
+                  <SelectTrigger className="w-44">
+                    <SelectValue placeholder="All Discounts" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="All Discounts">All Discounts</SelectItem>
+                    <SelectItem value="10-25%">10-25% Off</SelectItem>
+                    <SelectItem value="25-50%">25-50% Off</SelectItem>
+                    <SelectItem value="50%+">50%+ Off</SelectItem>
+                  </SelectContent>
+                </Select>
+
+                <Select value={sortBy} onValueChange={setSortBy}>
+                  <SelectTrigger className="w-44">
+                    <SelectValue placeholder="Featured" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="featured">Featured</SelectItem>
+                    <SelectItem value="price-low">Price: Low to High</SelectItem>
+                    <SelectItem value="price-high">Price: High to Low</SelectItem>
+                    <SelectItem value="name">Name A-Z</SelectItem>
+                    <SelectItem value="rating">Highest Rated</SelectItem>
+                    <SelectItem value="newest">Newest First</SelectItem>
+                    <SelectItem value="trending">Trending</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Filter Row 2 - Quick Filters */}
+              <div className="flex flex-wrap gap-3 items-center">
+                <div className="flex items-center space-x-2">
+                  <Checkbox id="inStock" checked={showInStockOnly} onCheckedChange={setShowInStockOnly} />
+                  <Label htmlFor="inStock" className="text-sm">In Stock Only</Label>
+                </div>
+                
+                <Button variant="outline" size="sm" className="h-8">
+                  <Percent className="w-4 h-4 mr-2" />
+                  On Sale
+                </Button>
+                
+                <Button variant="outline" size="sm" className="h-8">
+                  <Star className="w-4 h-4 mr-2" />
+                  Highly Rated
+                </Button>
+                
+                <Button variant="outline" size="sm" className="h-8">
+                  <Clock className="w-4 h-4 mr-2" />
+                  Ending Soon
+                </Button>
+                
+                <Separator orientation="vertical" className="h-6" />
+                
+                <div className="flex items-center space-x-2">
+                  <span className="text-sm text-gray-600 dark:text-gray-400">Price:</span>
+                  <span className="text-sm font-medium">${priceRange.min} - ${priceRange.max}</span>
+                </div>
+
+                {/* Clear Filters */}
+                {(searchTerm || selectedCategory !== "All Categories" || selectedBrand !== "All Brands" || selectedDealType !== "All Deals") && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setSearchTerm("");
+                      setSelectedCategory("All Categories");
+                      setSelectedBrand("All Brands");
+                      setSelectedDealType("All Deals");
+                      setSelectedDiscountRange("All Discounts");
+                      setShowInStockOnly(false);
+                    }}
+                    className="h-8 px-3 text-xs"
+                  >
+                    Clear All Filters
+                  </Button>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Flash Sale Products */}
         <div className="bg-red-50 dark:bg-red-950/20 py-8">
           <div className="max-w-[1500px] mx-auto px-4">
@@ -719,147 +841,6 @@ export default function ShopPage() {
                   </CardContent>
                 </Card>
               ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Main Shop Section Header */}
-        <div className="bg-white dark:bg-gray-800 shadow-sm">
-          <div className="max-w-[1500px] mx-auto px-4 py-6">
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">All Products</h1>
-                <p className="text-gray-600 dark:text-gray-300 mt-1">
-                  Discover our complete collection of {allProducts.length} products
-                </p>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Button
-                  variant={viewMode === "grid" ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setViewMode("grid")}
-                  className="h-9 px-3"
-                >
-                  <Grid className="h-4 w-4" />
-                </Button>
-                <Button
-                  variant={viewMode === "list" ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setViewMode("list")}
-                  className="h-9 px-3"
-                >
-                  <List className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-
-            {/* Enhanced Search and Filters */}
-            <div className="flex flex-col gap-4 mb-6">
-              {/* Search Bar */}
-              <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                <Input
-                  placeholder="Search products, brands, or categories..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 h-12 text-lg"
-                />
-              </div>
-
-              {/* Filter Row 1 */}
-              <div className="flex flex-wrap gap-3">
-                <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                  <SelectTrigger className="w-44">
-                    <SelectValue placeholder="Category" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {categories.map(category => (
-                      <SelectItem key={category} value={category}>{category}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-
-                <Select value={selectedBrand} onValueChange={setSelectedBrand}>
-                  <SelectTrigger className="w-44">
-                    <SelectValue placeholder="Brand" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {brands.map(brand => (
-                      <SelectItem key={brand} value={brand}>{brand}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-
-                <Select value={selectedDealType} onValueChange={setSelectedDealType}>
-                  <SelectTrigger className="w-44">
-                    <SelectValue placeholder="Deal Type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="All Deals">All Deals</SelectItem>
-                    <SelectItem value="Flash Sale">Flash Sale</SelectItem>
-                    <SelectItem value="Daily Deal">Daily Deal</SelectItem>
-                    <SelectItem value="Clearance">Clearance</SelectItem>
-                    <SelectItem value="Best Seller">Best Seller</SelectItem>
-                  </SelectContent>
-                </Select>
-
-                <Select value={selectedDiscountRange} onValueChange={setSelectedDiscountRange}>
-                  <SelectTrigger className="w-44">
-                    <SelectValue placeholder="Discount" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="All Discounts">All Discounts</SelectItem>
-                    <SelectItem value="10-25%">10-25% Off</SelectItem>
-                    <SelectItem value="25-50%">25-50% Off</SelectItem>
-                    <SelectItem value="50%+">50%+ Off</SelectItem>
-                  </SelectContent>
-                </Select>
-
-                <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="w-44">
-                    <SelectValue placeholder="Sort by" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="featured">Featured</SelectItem>
-                    <SelectItem value="price-low">Price: Low to High</SelectItem>
-                    <SelectItem value="price-high">Price: High to Low</SelectItem>
-                    <SelectItem value="name">Name A-Z</SelectItem>
-                    <SelectItem value="rating">Highest Rated</SelectItem>
-                    <SelectItem value="newest">Newest First</SelectItem>
-                    <SelectItem value="trending">Trending</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Filter Row 2 - Quick Filters */}
-              <div className="flex flex-wrap gap-3 items-center">
-                <div className="flex items-center space-x-2">
-                  <Checkbox id="inStock" checked={showInStockOnly} onCheckedChange={setShowInStockOnly} />
-                  <Label htmlFor="inStock" className="text-sm">In Stock Only</Label>
-                </div>
-                
-                <Button variant="outline" size="sm" className="h-8">
-                  <Percent className="w-4 h-4 mr-2" />
-                  On Sale
-                </Button>
-                
-                <Button variant="outline" size="sm" className="h-8">
-                  <Star className="w-4 h-4 mr-2" />
-                  Highly Rated
-                </Button>
-                
-                <Button variant="outline" size="sm" className="h-8">
-                  <Clock className="w-4 h-4 mr-2" />
-                  Ending Soon
-                </Button>
-                
-                <Separator orientation="vertical" className="h-6" />
-                
-                <div className="flex items-center space-x-2">
-                  <span className="text-sm text-gray-600 dark:text-gray-400">Price:</span>
-                  <span className="text-sm font-medium">${priceRange.min} - ${priceRange.max}</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
