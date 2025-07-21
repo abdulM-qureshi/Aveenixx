@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
+import ProductCard from "@/components/home/ProductCard";
 
 interface ProductVariant {
   id: string;
@@ -2380,24 +2381,9 @@ export default function ProductDetailPage() {
           </div>
         )}
 
-        {/* Related Products, Recently Viewed, and Frequently Bought Together Sections */}
+        {/* Recently Viewed, Related Products, and Frequently Bought Together Sections */}
         <div className="max-w-[1500px] mx-auto px-4 space-y-8 mb-8">
           
-          {/* Related Products Section */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Related Products</h2>
-              <Button variant="outline" size="sm" onClick={() => setLocation('/shop')}>
-                View All
-              </Button>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-              {relatedProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-
           {/* Recently Viewed Section */}
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
             <div className="flex items-center justify-between mb-6">
@@ -2408,6 +2394,21 @@ export default function ProductDetailPage() {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
               {recentlyViewed.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+
+          {/* Related Products Section */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Related Products</h2>
+              <Button variant="outline" size="sm" onClick={() => setLocation('/shop')}>
+                View All
+              </Button>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+              {relatedProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>

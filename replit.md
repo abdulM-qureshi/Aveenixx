@@ -222,7 +222,8 @@ Users start with $0 investment and can grow to enterprise-level operations entir
 
 ### July 21, 2025 - Categories Page Upselling Sections Implementation & Strategic Organization
 - ✓ **Categories Page Streamlined Upselling**: Implemented three strategic sections in order: New Arrivals → Customers Also Viewed → Best Sellers in This Category
-- ✓ **Product Page Upselling Strategy**: Established distinct sections for ProductDetailPage: Recently Viewed → Related Products → Frequently Bought Together
+- ✓ **Product Page Upselling Strategy**: Updated ProductDetailPage sections to requested order: Recently Viewed → Related Products → Frequently Bought Together
+- ✓ **ProductCard Import Integration**: Added ProductCard import to ProductDetailPage for proper component rendering
 - ✓ **No Section Duplication**: Eliminated overlap between Categories and Product pages for focused user experience
 - ✓ **New Arrivals Section**: Filters products with isNew flag for fresh discovery incentive
 - ✓ **Customers Also Viewed Section**: Random product selection to simulate browsing behavior patterns
