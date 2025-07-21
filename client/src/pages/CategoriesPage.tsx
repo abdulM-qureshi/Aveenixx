@@ -167,7 +167,13 @@ export default function CategoriesPage() {
   // Transform API categories to include UI data (icons, subcategories, etc.)
   const categories = useMemo(() => {
     if (categoriesLoading) return fallbackCategories;
-    return apiCategories.map((cat: any) => ({
+    
+    // Deduplicate categories by name using Set
+    const uniqueCategories = Array.from(
+      new Map(apiCategories.map((cat: any) => [cat.name, cat])).values()
+    );
+    
+    return uniqueCategories.map((cat: any) => ({
       id: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
       name: cat.name,
       icon: getCategoryIcon(cat.name),
