@@ -524,9 +524,13 @@ export default function ProductDetailPage() {
         </div>
 
         <div className="max-w-[1500px] mx-auto px-4 py-6">
-          {/* Product Details Section */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          {/* Main Product Layout */}
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-6">
+            {/* Left Column - Product Images & Additional Content */}
+            <div className="xl:col-span-2 space-y-6">
+              {/* Product Details Section */}
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
               {/* Product Images */}
               <div className="space-y-3">
                 {/* Main Image */}
@@ -1106,10 +1110,10 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* Why Choose This Product & Customer Confidence */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          {/* Right Column - Additional Content */}
+          <div className="xl:col-span-1">
             {/* Why Choose This Product */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
               <h3 className="text-xl font-semibold mb-4">Why Choose This Product?</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -1143,121 +1147,124 @@ export default function ProductDetailPage() {
               </div>
             </div>
 
-            {/* Customer Confidence */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
-              <h3 className="text-xl font-semibold mb-4">Customer Confidence</h3>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-600 dark:text-gray-400">Customer Rating</span>
-                  <div className="flex items-center space-x-2">
-                    <div className="flex">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className={`w-4 h-4 ${
-                            i < 4 ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'
-                          }`}
-                        />
-                      ))}
+              {/* Customer Confidence */}
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
+                <h3 className="text-xl font-semibold mb-4">Customer Confidence</h3>
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-600 dark:text-gray-400">Customer Rating</span>
+                    <div className="flex items-center space-x-2">
+                      <div className="flex">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`w-4 h-4 ${
+                              i < 4 ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="font-semibold">4.8/5</span>
                     </div>
-                    <span className="font-semibold">4.8/5</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-600 dark:text-gray-400">Total Reviews</span>
+                    <span className="font-semibold">{mockProduct.reviews} reviews</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-600 dark:text-gray-400">Would Buy Again</span>
+                    <span className="font-semibold text-green-600">94%</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-600 dark:text-gray-400">Recommend Rate</span>
+                    <span className="font-semibold text-green-600">96%</span>
                   </div>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-600 dark:text-gray-400">Total Reviews</span>
-                  <span className="font-semibold">{mockProduct.reviews} reviews</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-600 dark:text-gray-400">Would Buy Again</span>
-                  <span className="font-semibold text-green-600">94%</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-600 dark:text-gray-400">Recommend Rate</span>
-                  <span className="font-semibold text-green-600">96%</span>
-                </div>
               </div>
             </div>
           </div>
 
-          {/* AR & 3D Experience */}
-          <div className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 rounded-lg p-6 mb-6">
-            <div className="flex items-center space-x-2 mb-4">
-              <Eye className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
-              <h3 className="text-xl font-semibold">AR & 3D Experience</h3>
-            </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
-              <Button className="bg-purple-600 hover:bg-purple-700 text-white">
-                <Eye className="w-4 h-4 mr-2" />
-                View in AR
-              </Button>
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-                <Box className="w-4 h-4 mr-2" />
-                3D Model
-              </Button>
-              <Button className="bg-green-600 hover:bg-green-700 text-white">
-                <Ruler className="w-4 h-4 mr-2" />
-                Size Guide
-              </Button>
-              <Button className="bg-yellow-600 hover:bg-yellow-700 text-white">
-                <Smartphone className="w-4 h-4 mr-2" />
-                Try On
-              </Button>
-            </div>
-            <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
-              <p>• Works with iPhone 12+ & Android AR</p>
-              <p>• 360° rotation with zoom controls</p>
-              <p>• Real-time wrist size detection</p>
-            </div>
-            
-            {/* Quick Size Compare */}
-            <div className="mt-4 pt-4 border-t border-purple-200 dark:border-purple-800">
-              <h4 className="font-semibold mb-3">Quick Size Compare:</h4>
-              <div className="flex space-x-4">
-                <Button variant="outline" size="sm" className="flex items-center space-x-2">
-                  <Smartphone className="w-4 h-4" />
-                  <span>vs iPhone</span>
-                </Button>
-                <Button variant="outline" size="sm" className="flex items-center space-x-2">
-                  <Hand className="w-4 h-4" />
-                  <span>vs Hand</span>
-                </Button>
-                <Button variant="outline" size="sm" className="flex items-center space-x-2">
-                  <Watch className="w-4 h-4" />
-                  <span>vs Watch</span>
-                </Button>
+              {/* AR & 3D Experience */}
+              <div className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 rounded-lg p-6 mb-6">
+                <div className="flex items-center space-x-2 mb-4">
+                  <Eye className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                  <h3 className="text-xl font-semibold">AR & 3D Experience</h3>
+                </div>
+                <div className="grid grid-cols-2 gap-3 mb-4">
+                  <Button className="bg-purple-600 hover:bg-purple-700 text-white text-sm">
+                    <Eye className="w-4 h-4 mr-2" />
+                    View in AR
+                  </Button>
+                  <Button className="bg-blue-600 hover:bg-blue-700 text-white text-sm">
+                    <Box className="w-4 h-4 mr-2" />
+                    3D Model
+                  </Button>
+                  <Button className="bg-green-600 hover:bg-green-700 text-white text-sm">
+                    <Ruler className="w-4 h-4 mr-2" />
+                    Size Guide
+                  </Button>
+                  <Button className="bg-yellow-600 hover:bg-yellow-700 text-white text-sm">
+                    <Smartphone className="w-4 h-4 mr-2" />
+                    Try On
+                  </Button>
+                </div>
+                <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                  <p>• iPhone 12+ & Android AR</p>
+                  <p>• 360° rotation with zoom</p>
+                  <p>• Real-time size detection</p>
+                </div>
+                
+                {/* Quick Size Compare */}
+                <div className="mt-4 pt-4 border-t border-purple-200 dark:border-purple-800">
+                  <h4 className="font-semibold mb-3">Quick Size Compare:</h4>
+                  <div className="flex flex-wrap gap-2">
+                    <Button variant="outline" size="sm" className="flex items-center space-x-2">
+                      <Smartphone className="w-4 h-4" />
+                      <span>vs iPhone</span>
+                    </Button>
+                    <Button variant="outline" size="sm" className="flex items-center space-x-2">
+                      <Hand className="w-4 h-4" />
+                      <span>vs Hand</span>
+                    </Button>
+                    <Button variant="outline" size="sm" className="flex items-center space-x-2">
+                      <Watch className="w-4 h-4" />
+                      <span>vs Watch</span>
+                    </Button>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
 
-          {/* Recent Activity */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
-            <h3 className="text-xl font-semibold mb-4">Recent Activity</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="flex items-center space-x-3 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                <div className="flex-1">
-                  <p className="text-sm">
-                    <span className="font-semibold">Sarah from New York</span> just bought this product
-                  </p>
-                  <p className="text-xs text-gray-500">2 min ago</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                <div className="w-2 h-2 rounded-full bg-blue-500"></div>
-                <div className="flex-1">
-                  <p className="text-sm">
-                    <span className="font-semibold">Michael from California</span> added this to wishlist
-                  </p>
-                  <p className="text-xs text-gray-500">5 min ago</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-3 p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
-                <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
-                <div className="flex-1">
-                  <p className="text-sm">
-                    <span className="font-semibold">Emma from Texas</span> left a 5-star review
-                  </p>
-                  <p className="text-xs text-gray-500">8 min ago</p>
+              {/* Recent Activity */}
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
+                <h3 className="text-xl font-semibold mb-4">Recent Activity</h3>
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-3 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                    <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                    <div className="flex-1">
+                      <p className="text-sm">
+                        <span className="font-semibold">Sarah</span> just bought this
+                      </p>
+                      <p className="text-xs text-gray-500">2 min ago</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                    <div className="w-2 h-2 rounded-full bg-blue-500"></div>
+                    <div className="flex-1">
+                      <p className="text-sm">
+                        <span className="font-semibold">Michael</span> added to wishlist
+                      </p>
+                      <p className="text-xs text-gray-500">5 min ago</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-3 p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                    <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
+                    <div className="flex-1">
+                      <p className="text-sm">
+                        <span className="font-semibold">Emma</span> left a 5-star review
+                      </p>
+                      <p className="text-xs text-gray-500">8 min ago</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1830,7 +1837,6 @@ export default function ProductDetailPage() {
             </div>
           </div>
         )}
-        </div>
       </div>
     </MainEcommerceLayout>
   );
