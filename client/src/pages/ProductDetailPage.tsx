@@ -773,31 +773,7 @@ export default function ProductDetailPage() {
                     </div>
                   </div>
 
-                  {/* Product Guarantees Tile */}
-                  <div className="bg-gradient-to-r from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 rounded-lg p-4">
-                    <h4 className="text-lg font-semibold mb-3 flex items-center">
-                      <Award className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                      Our Guarantees
-                    </h4>
-                    <div className="space-y-2">
-                      <div className="flex items-center space-x-2">
-                        <Shield className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-                        <span className="text-sm text-gray-700 dark:text-gray-300">2-year manufacturer warranty</span>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <Shield className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-                        <span className="text-sm text-gray-700 dark:text-gray-300">100% authentic products</span>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <Shield className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-                        <span className="text-sm text-gray-700 dark:text-gray-300">Price match guarantee</span>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <Shield className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-                        <span className="text-sm text-gray-700 dark:text-gray-300">Secure payment protection</span>
-                      </div>
-                    </div>
-                  </div>
+
 
                   {/* Quick Stats Tile */}
                   <div className="bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 rounded-lg p-4">
