@@ -71,7 +71,7 @@ export default function HeaderUtility() {
               </button>
               {openDropdown === 'country' && (
                 <div className="fixed top-[50px] left-4 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-[999999] min-w-48">
-                  {countries.slice(0, 5).map((country) => (
+                  {countries.map((country) => (
                     <button
                       key={country.code}
                       onClick={() => selectCountry(country)}
@@ -98,7 +98,7 @@ export default function HeaderUtility() {
               </button>
               {openDropdown === 'language' && (
                 <div className="fixed top-[50px] left-20 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-[999999] min-w-48">
-                  {languages.slice(0, 5).map((language) => (
+                  {languages.map((language) => (
                     <button
                       key={language.code}
                       onClick={() => selectLanguage(language)}
@@ -126,7 +126,7 @@ export default function HeaderUtility() {
               </button>
               {openDropdown === 'currency' && (
                 <div className="fixed top-[50px] left-36 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-[999999] min-w-48">
-                  {currencies.slice(0, 5).map((currency) => (
+                  {currencies.map((currency) => (
                     <button
                       key={currency.code}
                       onClick={() => selectCurrency(currency)}
