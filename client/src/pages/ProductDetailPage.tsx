@@ -513,27 +513,25 @@ export default function ProductDetailPage() {
     <MainEcommerceLayout>
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Breadcrumb */}
-        <div className="bg-white dark:bg-gray-800 border-b">
-          <div className="max-w-[1500px] mx-auto px-4 py-3">
-            <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
-              <Link href="/" className="hover:text-yellow-500 flex items-center">
-                <Home className="w-4 h-4 mr-1" />
-                Home
-              </Link>
-              <ChevronRight className="w-4 h-4" />
-              <Link href="/shop" className="hover:text-yellow-500">
-                Shop
-              </Link>
-              <ChevronRight className="w-4 h-4" />
-              <Link href={`/categories/${mockProduct.category.toLowerCase()}`} className="hover:text-yellow-500">
-                {mockProduct.category}
-              </Link>
-              <ChevronRight className="w-4 h-4" />
-              <span className="text-gray-900 dark:text-white font-medium">
-                {mockProduct.name}
-              </span>
-            </nav>
-          </div>
+        <div className="max-w-[1500px] mx-auto px-4 py-3">
+          <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
+            <Link href="/" className="hover:text-yellow-500 flex items-center">
+              <Home className="w-4 h-4 mr-1" />
+              Home
+            </Link>
+            <ChevronRight className="w-4 h-4" />
+            <Link href="/shop" className="hover:text-yellow-500">
+              Shop
+            </Link>
+            <ChevronRight className="w-4 h-4" />
+            <Link href={`/categories/${mockProduct.category.toLowerCase()}`} className="hover:text-yellow-500">
+              {mockProduct.category}
+            </Link>
+            <ChevronRight className="w-4 h-4" />
+            <span className="text-gray-900 dark:text-white font-medium">
+              {mockProduct.name}
+            </span>
+          </nav>
         </div>
 
         <div className="max-w-[1500px] mx-auto px-4 py-6">
