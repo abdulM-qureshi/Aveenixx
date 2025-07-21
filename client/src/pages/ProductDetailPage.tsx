@@ -1119,7 +1119,21 @@ export default function ProductDetailPage() {
                     </div>
                   </div>
 
-
+                  {/* Fast Shipping Banner */}
+                  {mockProduct.shippingInfo && (
+                    <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-3 border border-green-200 dark:border-green-800 mb-4">
+                      <div className="flex items-center space-x-2 mb-1">
+                        <Truck className="w-5 h-5 text-green-600" />
+                        <span className="font-semibold text-green-800 dark:text-green-200">
+                          {mockProduct.shippingInfo.freeShipping ? 'Fast Shipping' : `Shipping $${mockProduct.shippingInfo.cost}`}
+                        </span>
+                      </div>
+                      <div className="text-sm text-green-700 dark:text-green-300">
+                        <p>Estimated delivery: <span className="font-semibold">{deliveryDate}</span></p>
+                        <p className="text-xs mt-1">Order within the next 4 hours for guaranteed delivery</p>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Shipping Calculator */}
                   <div className="space-y-2 mb-3">
