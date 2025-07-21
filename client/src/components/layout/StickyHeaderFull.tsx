@@ -18,19 +18,17 @@ export default function StickyHeaderFull({
   customSubNavContent
 }: StickyHeaderFullProps) {
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-gray-900 shadow overflow-x-hidden">
-      <div className="mx-auto max-w-[1500px] px-4">
-        <HeaderUtility />
-        <MainNavbar 
-          showSearch={showSearch}
-          showEcommerceActions={showEcommerceActions}
-          subtitle={subtitle}
-        />
-        <SubNavbar 
-          showProductCategories={showProductCategories}
-          customContent={customSubNavContent}
-        />
-      </div>
+    <div className="fixed top-0 left-0 right-0 z-50 shadow overflow-x-hidden">
+      <HeaderUtility />
+      <MainNavbar 
+        showSearch={showSearch}
+        showEcommerceActions={showEcommerceActions}
+        subtitle={subtitle}
+      />
+      <SubNavbar 
+        showProductCategories={showProductCategories}
+        customContent={customSubNavContent}
+      />
     </div>
   );
 }

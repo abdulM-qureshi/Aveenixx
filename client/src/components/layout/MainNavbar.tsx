@@ -21,8 +21,8 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
 
   return (
     <>
-      <div className="sticky top-0 z-50 bg-gray-100 dark:bg-gray-800 px-4 py-4 shadow-md">
-        <div className="mx-auto flex justify-between items-center max-w-full md:max-w-1500">
+      <div className="bg-gray-100 dark:bg-gray-800 py-4">
+        <div className="mx-auto flex justify-between items-center max-w-[1500px] px-4">
           <div className="flex items-center">
             <MobileMenu />
             <Link href="/" className="flex items-center ml-2 lg:ml-0 hover:opacity-80 transition-opacity cursor-pointer">
