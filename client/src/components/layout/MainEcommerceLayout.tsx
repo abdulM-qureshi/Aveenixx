@@ -34,7 +34,7 @@ export default function MainEcommerceLayout({
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Mobile or Desktop Navigation */}
       {isActualMobile ? (
         <MobileOptimizedNavbar subtitle={subtitle} />
@@ -49,7 +49,7 @@ export default function MainEcommerceLayout({
       )}
       
       {/* Main Content Area - exact height calculation: HeaderUtility(24px) + MainNavbar(32px) + SubNavbar(24px) = 80px + 24px buffer = 104px */}
-      <main className={`flex-1 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden ${isActualMobile ? 'pt-[86px]' : 'pt-[104px]'}`}>
+      <main className={`bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden ${isActualMobile ? 'pt-[86px]' : 'pt-[104px]'}`}>
         <div className={`mx-auto px-3 md:px-4 max-w-full md:max-w-[1500px] ${isActualMobile ? 'pb-3 py-3' : 'py-6'}`}>
           {children}
         </div>
