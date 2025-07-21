@@ -220,6 +220,17 @@ Users start with $0 investment and can grow to enterprise-level operations entir
 
 ## Recent Changes
 
+### July 21, 2025 - Product Detail Page Shipping Information Consolidation & Enhancement
+- ✓ **Functional ZIP Code Checker**: Enhanced shipping calculator with active validation and realistic shipping calculations
+- ✓ **ZIP Code Validation**: Added proper format validation (minimum 4 digits) with error handling
+- ✓ **Realistic Shipping Costs**: Different pricing for remote areas (NZ$15.99) vs standard areas (FREE) with delivery timeframes
+- ✓ **Toast Notification System**: Provides user feedback for ZIP code validation and shipping calculation results
+- ✓ **Branding Update**: Changed "Free Shipping" to "Fast Shipping" in trust badges and shipping information sections
+- ✓ **Consolidated Shipping Tile**: Combined three separate shipping sections into one comprehensive "Shipping & Delivery" tile
+- ✓ **Complete Shipping Information**: Delivery options, fast shipping banner, ZIP calculator, and processing notes in single organized section
+- ✓ **Improved User Experience**: Streamlined layout with all shipping-related information accessible in one location
+- ✓ **Maintained Functionality**: Preserved all existing shipping features while improving organization and space utilization
+
 ### July 13, 2025 - Contact Page Enhancements & Color Picker Positioning Fix
 - ✓ **Contact Page AVEENIX Branding**: Updated Contact page to display "Contact" instead of "Express" in AVEENIX branding
 - ✓ **Subtitle Prop System**: Added subtitle prop to MainNavbar and MainEcommerceLayout for page-specific branding
