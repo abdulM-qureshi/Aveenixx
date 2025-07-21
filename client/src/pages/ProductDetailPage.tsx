@@ -1326,39 +1326,7 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* Recent Activity */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
-            <h3 className="text-xl font-semibold mb-4">Recent Activity</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="flex items-center space-x-3 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                <div className="flex-1">
-                  <p className="text-sm">
-                    <span className="font-semibold">Sarah from New York</span> just bought this product
-                  </p>
-                  <p className="text-xs text-gray-500">2 min ago</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                <div className="w-2 h-2 rounded-full bg-blue-500"></div>
-                <div className="flex-1">
-                  <p className="text-sm">
-                    <span className="font-semibold">Michael from California</span> added this to wishlist
-                  </p>
-                  <p className="text-xs text-gray-500">5 min ago</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-3 p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
-                <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
-                <div className="flex-1">
-                  <p className="text-sm">
-                    <span className="font-semibold">Emma from Texas</span> left a 5-star review
-                  </p>
-                  <p className="text-xs text-gray-500">8 min ago</p>
-                </div>
-              </div>
-            </div>
-          </div>
+
 
           {/* Product Details Tabs */}
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
