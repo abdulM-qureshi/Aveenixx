@@ -395,10 +395,16 @@ export default function ShopPage() {
     },
   });
   
-  // Create synchronized categories list
+  // Create synchronized categories list with deduplication
   const categories = useMemo(() => {
     if (categoriesLoading) return fallbackCategories;
-    return ["All Categories", ...apiCategories.map((cat: any) => cat.name)];
+    
+    // Extract unique category names from API response
+    const uniqueCategoryNames = Array.from(
+      new Set(apiCategories.map((cat: any) => cat.name))
+    );
+    
+    return ["All Categories", ...uniqueCategoryNames];
   }, [apiCategories, categoriesLoading]);
 
   // Update countdown timer
