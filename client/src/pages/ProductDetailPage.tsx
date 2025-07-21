@@ -875,42 +875,7 @@ export default function ProductDetailPage() {
                   </div>
                 </div>
 
-                {/* Social Proof & Urgency Features */}
-                <div className="space-y-2 border border-gray-200 dark:border-gray-700 rounded-lg p-3 bg-gray-50 dark:bg-gray-800">
-                  {/* Live Viewer Count */}
-                  <div className="flex items-center space-x-2 text-sm">
-                    <Eye className="w-4 h-4 text-blue-500" />
-                    <span className="text-gray-700 dark:text-gray-300">
-                      <span className="font-semibold text-blue-600 dark:text-blue-400">{currentViewers}</span> people viewing this right now
-                    </span>
-                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                  </div>
 
-                  {/* Stock Level Warning */}
-                  {mockProduct.stockCount <= 5 && mockProduct.inStock && (
-                    <div className="flex items-center space-x-2 text-sm">
-                      <div className="w-4 h-4 rounded-full bg-red-500 animate-pulse"></div>
-                      <span className="text-red-600 dark:text-red-400 font-semibold">
-                        Only {mockProduct.stockCount} left in stock - Order soon!
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Recent Purchase Social Proof */}
-                  {recentPurchases.length > 0 && (
-                    <div className="space-y-1">
-                      <div className="text-xs text-gray-600 dark:text-gray-400 font-medium">Recent purchases:</div>
-                      {recentPurchases.slice(0, 3).map((purchase, index) => (
-                        <div key={index} className="flex items-center justify-between text-xs text-gray-600 dark:text-gray-400">
-                          <span>
-                            <span className="font-semibold">{purchase.name}</span> from {purchase.location}
-                          </span>
-                          <span className="text-gray-500">{purchase.time}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
 
                 {/* Color Selection */}
                 {mockProduct.colors && mockProduct.colors.length > 0 && (
