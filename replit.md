@@ -220,6 +220,14 @@ Users start with $0 investment and can grow to enterprise-level operations entir
 
 ## Recent Changes
 
+### July 21, 2025 - Categories Page Badge System Fix & Single Badge Priority Implementation
+- ✓ **Single Badge System**: Fixed Categories page to show only ONE badge per product as requested
+- ✓ **Badge Priority Order**: Implemented correct priority: LOW STOCK > NEW > Discount > BESTSELLER > HOT
+- ✓ **Smart Fitness Watch Fix**: Now shows green "NEW" badge on Categories page (highest priority) instead of discount badge
+- ✓ **Product Detail Page Consistency**: Maintained multiple badges on ProductDetailPage while keeping single badge on Categories page
+- ✓ **API Data Integration**: Properly maps product.isNew from API to display NEW badges with correct priority
+- ✓ **Badge Logic Optimization**: Changed from previous "Discount > NEW" to "NEW > Discount" priority for better product highlighting
+
 ### July 21, 2025 - Product Detail Page Shipping Information Consolidation & Enhancement
 - ✓ **Functional ZIP Code Checker**: Enhanced shipping calculator with active validation and realistic shipping calculations
 - ✓ **ZIP Code Validation**: Added proper format validation (minimum 4 digits) with error handling
