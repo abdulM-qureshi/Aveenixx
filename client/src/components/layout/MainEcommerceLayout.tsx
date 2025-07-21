@@ -1,7 +1,5 @@
 import MobileOptimizedNavbar from "@/components/layout/MobileOptimizedNavbar";
-import HeaderUtility from "@/components/layout/HeaderUtility";
-import MainNavbar from "@/components/layout/MainNavbar";
-import SubNavbar from "@/components/layout/SubNavbar";
+import StickyHeader from "@/components/layout/StickyHeader";
 import Footer from "@/components/layout/Footer";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useState, useEffect } from "react";
@@ -36,26 +34,26 @@ export default function MainEcommerceLayout({
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
       {/* Mobile or Desktop Navigation */}
       {isActualMobile ? (
         <MobileOptimizedNavbar subtitle={subtitle} />
       ) : (
-        <>
-          <HeaderUtility />
-          <div className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
-            <MainNavbar showSearch={showSearch} showEcommerceActions={showEcommerceActions} subtitle={subtitle} />
-            <SubNavbar showProductCategories={showProductCategories} customContent={customSubNavContent} />
-          </div>
-        </>
+        <StickyHeader 
+          showSearch={showSearch}
+          showEcommerceActions={showEcommerceActions}
+          showProductCategories={showProductCategories}
+          subtitle={subtitle}
+          customSubNavContent={customSubNavContent}
+        />
       )}
       
-      {/* Main Content Area with consistent background */}
-      <div className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
-        <div className={`mx-auto px-3 md:px-4 max-w-full md:max-w-[1500px] ${isActualMobile ? 'pt-[86px] pb-3 py-3' : 'py-6'}`}>
+      {/* Main Content Area - exact height calculation: HeaderUtility(24px) + MainNavbar(32px) + SubNavbar(24px) = 80px + 24px buffer = 104px */}
+      <main className={`flex-1 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden ${isActualMobile ? 'pt-[86px]' : 'pt-[104px]'}`}>
+        <div className={`mx-auto px-3 md:px-4 max-w-full md:max-w-[1500px] ${isActualMobile ? 'pb-3 py-3' : 'py-6'}`}>
           {children}
         </div>
-      </div>
+      </main>
       
       {/* Footer */}
       <Footer />
