@@ -1187,22 +1187,6 @@ export default function ProductDetailPage() {
                   </div>
                 </div>
 
-                {/* Enhanced Shipping Information */}
-                {mockProduct.shippingInfo && (
-                  <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-3 border border-green-200 dark:border-green-800">
-                    <div className="flex items-center space-x-2 mb-1">
-                      <Truck className="w-5 h-5 text-green-600" />
-                      <span className="font-semibold text-green-800 dark:text-green-200">
-                        {mockProduct.shippingInfo.freeShipping ? 'Free Shipping' : `Shipping $${mockProduct.shippingInfo.cost}`}
-                      </span>
-                    </div>
-                    <div className="text-sm text-green-700 dark:text-green-300">
-                      <p>Estimated delivery: <span className="font-semibold">{deliveryDate}</span></p>
-                      <p className="text-xs mt-1">Order within the next 4 hours for guaranteed delivery</p>
-                    </div>
-                  </div>
-                )}
-
                 {/* Shipping Calculator */}
                 <div className="space-y-2">
                   <div className="flex items-center space-x-2">
@@ -1225,23 +1209,6 @@ export default function ProductDetailPage() {
                     </Button>
                   </div>
                 </div>
-
-                {/* Trust Badges */}
-                {mockProduct.trustBadges && (
-                  <div className="grid grid-cols-2 gap-2 pt-3 border-t">
-                    {mockProduct.trustBadges.map((badge, index) => (
-                      <div key={index} className="flex items-center space-x-2">
-                        {badge.icon === 'shield' && <Shield className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
-                        {badge.icon === 'truck' && <Truck className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
-                        {badge.icon === 'rotate-ccw' && <RotateCcw className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
-                        {badge.icon === 'credit-card' && <CreditCard className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
-                        <span className="text-sm text-gray-600 dark:text-gray-400">
-                          {badge.name}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
 
                 {/* Share Product */}
                 <div className="flex items-center justify-between pt-3 border-t">
