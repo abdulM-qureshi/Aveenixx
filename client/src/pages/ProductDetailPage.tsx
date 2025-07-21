@@ -493,6 +493,8 @@ export default function ProductDetailPage() {
       });
     } else if (platform === 'facebook') {
       window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
+    } else if (platform === 'twitter') {
+      window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, '_blank');
     } else if (platform === 'instagram') {
       // Instagram doesn't support direct URL sharing, so copy link with toast message
       navigator.clipboard.writeText(url);
@@ -503,8 +505,32 @@ export default function ProductDetailPage() {
     } else if (platform === 'pinterest') {
       const imageUrl = mockProduct.images[0];
       window.open(`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(imageUrl)}&description=${encodeURIComponent(description)}`, '_blank');
-    } else if (platform === 'twitter') {
-      window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, '_blank');
+    } else if (platform === 'share') {
+      // Use Web Share API if available, otherwise fallback to copy
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: title,
+            text: description,
+            url: url,
+          });
+        } catch (error) {
+          // User cancelled or error occurred, copy as fallback
+          navigator.clipboard.writeText(url);
+          toast({
+            title: "Link Copied",
+            description: "Product link copied to clipboard",
+          });
+        }
+      } else {
+        navigator.clipboard.writeText(url);
+        toast({
+          title: "Link Copied",
+          description: "Product link copied to clipboard",
+        });
+      }
+    } else if (platform === 'email') {
+      window.open(`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${description}\n\n${url}`)}`, '_blank');
     }
   };
 
@@ -1122,6 +1148,13 @@ export default function ProductDetailPage() {
                     <Button
                       variant="outline"
                       size="sm"
+                      onClick={() => shareProduct('twitter')}
+                    >
+                      <Twitter className="w-4 h-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
                       onClick={() => shareProduct('instagram')}
                     >
                       <Instagram className="w-4 h-4" />
@@ -1136,9 +1169,16 @@ export default function ProductDetailPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => shareProduct('twitter')}
+                      onClick={() => shareProduct('share')}
                     >
-                      <Twitter className="w-4 h-4" />
+                      <Share2 className="w-4 h-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => shareProduct('email')}
+                    >
+                      <Mail className="w-4 h-4" />
                     </Button>
                     <Button
                       variant="outline"
