@@ -724,6 +724,35 @@ export default function ProductDetailPage() {
                       </Badge>
                     )}
                   </div>
+                  
+                  {/* Top-Right Action Icons */}
+                  <div className="absolute top-4 right-4 space-y-2">
+                    {/* Wishlist Button */}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="w-10 h-10 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm border border-gray-200"
+                      onClick={() => {
+                        // Add to wishlist logic
+                        toast({
+                          title: "Added to Wishlist",
+                          description: `${product?.name} has been added to your wishlist.`,
+                        });
+                      }}
+                    >
+                      <Heart className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    </Button>
+                    
+                    {/* Share Button */}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="w-10 h-10 bg-white/80 hover:bg-white backdrop-blur-sm shadow-sm border border-gray-200"
+                      onClick={() => shareProduct('copy')}
+                    >
+                      <Share2 className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    </Button>
+                  </div>
                 </div>
 
                 {/* Enhanced Image Actions */}
