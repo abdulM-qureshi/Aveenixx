@@ -4,29 +4,90 @@ import MainNavbar from "@/components/layout/MainNavbar";
 import SubNavbar from "@/components/layout/SubNavbar";
 import Footer from "@/components/layout/Footer";
 import SidebarCategories from "@/components/home/SidebarCategories";
-import ProductGrid from "@/components/home/ProductGrid";
 import ProductCard from "@/components/ProductCard";
 import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
 import CategoryHighlightTiles from "@/components/home/CategoryHighlightTiles";
 import AdvertisingTiles from "@/components/home/AdvertisingTiles";
 import TrustBadges from "@/components/home/TrustBadges";
-import DailyDealsSection from "@/components/home/DailyDealsSection";
-import SmartphonesSection from "@/components/home/SmartphonesSection";
-import { recentProducts } from "@/lib/products";
 import { useQuery } from "@tanstack/react-query";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useState, useEffect } from "react";
+import { Zap, Shirt, Home } from "lucide-react";
+
+// Reusable section header component
+const SectionHeader = ({ title, icon: Icon, viewAllLink = "#" }: { title: string; icon: any; viewAllLink?: string }) => (
+  <div className="flex justify-between items-center mb-6">
+    <div className="relative flex items-center gap-3">
+      <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--primary-color)' }}>
+        <Icon className="w-5 h-5 text-white" />
+      </div>
+      <div>
+        <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-1">{title}</h2>
+        <div className="w-16 h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+      </div>
+    </div>
+    <a href={viewAllLink} className="hover-color-text text-sm font-medium">View All →</a>
+  </div>
+);
+
+// Category-based product section component
+const CategoryProductSection = ({ 
+  title, 
+  icon, 
+  categorySlug, 
+  isMobile, 
+  viewAllLink 
+}: { 
+  title: string; 
+  icon: any; 
+  categorySlug: string; 
+  isMobile: boolean; 
+  viewAllLink: string;
+}) => {
+  // Fetch products for specific category
+  const { data: categoryProducts = [], isLoading } = useQuery({
+    queryKey: [`/api/products/category/${categorySlug}`],
+    queryFn: async () => {
+      const response = await fetch(`/api/products?category=${categorySlug}&limit=10`);
+      if (!response.ok) throw new Error('Failed to fetch category products');
+      return response.json();
+    },
+  });
+
+  return (
+    <section>
+      <SectionHeader title={title} icon={icon} viewAllLink={viewAllLink} />
+      {isLoading ? (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-6">
+          {[...Array(5)].map((_, i) => (
+            <div key={i} className="bg-white dark:bg-gray-800 rounded-lg p-4 animate-pulse">
+              <div className="aspect-square bg-gray-200 dark:bg-gray-700 rounded-md mb-3"></div>
+              <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded mb-2"></div>
+              <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-2/3"></div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-6">
+          {categoryProducts.slice(0, isMobile ? 4 : 5).map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+};
 
 export default function HomePage() {
   const isMobile = useIsMobile();
   const [isActualMobile, setIsActualMobile] = useState(false);
 
-  // Fetch real products from API
-  const { data: products = [], isLoading } = useQuery({
-    queryKey: ['/api/products'],
+  // Fetch real products from API for Recently Added section
+  const { data: recentProducts = [], isLoading: isLoadingRecent } = useQuery({
+    queryKey: ['/api/products/recent'],
     queryFn: async () => {
-      const response = await fetch('/api/products?limit=20');
-      if (!response.ok) throw new Error('Failed to fetch products');
+      const response = await fetch('/api/products?limit=10&sortBy=newest');
+      if (!response.ok) throw new Error('Failed to fetch recent products');
       return response.json();
     },
   });
@@ -80,15 +141,10 @@ export default function HomePage() {
               <TrustBadges />
               <CategoryHighlightTiles />
               
+              {/* Recently Added Section */}
               <section>
-                <div className="flex justify-between items-center mb-6">
-                  <div className="relative">
-                    <h2 className="text-xl font-bold text-gray-900 dark:text-white pb-3">Recently Added</h2>
-                    <div className="absolute bottom-0 left-0 w-full h-1 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-                  </div>
-                  <a href="/shop" className="hover-color-text text-sm font-medium">View All →</a>
-                </div>
-                {isLoading ? (
+                <SectionHeader title="Recently Added" icon={Zap} viewAllLink="/shop" />
+                {isLoadingRecent ? (
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-6">
                     {[...Array(5)].map((_, i) => (
                       <div key={i} className="bg-white dark:bg-gray-800 rounded-lg p-4 animate-pulse">
@@ -100,16 +156,37 @@ export default function HomePage() {
                   </div>
                 ) : (
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-6">
-                    {products.slice(0, isMobile ? 4 : 5).map((product) => (
+                    {recentProducts.slice(0, isMobile ? 4 : 5).map((product) => (
                       <ProductCard key={product.id} product={product} />
                     ))}
                   </div>
                 )}
               </section>
 
-              <DailyDealsSection />
-              <SmartphonesSection />
-              <ProductGrid />
+              {/* Category-Based Product Sections */}
+              <CategoryProductSection 
+                title="🔥 Trending in Electronics"
+                icon={Zap}
+                categorySlug="electronics"
+                isMobile={isMobile}
+                viewAllLink="/category/electronics"
+              />
+              
+              <CategoryProductSection 
+                title="💅 Fashion Deals"
+                icon={Shirt}
+                categorySlug="fashion"
+                isMobile={isMobile}
+                viewAllLink="/category/fashion"
+              />
+              
+              <CategoryProductSection 
+                title="🏠 Home & Lifestyle"
+                icon={Home}
+                categorySlug="home-garden"
+                isMobile={isMobile}
+                viewAllLink="/category/home-garden"
+              />
             </main>
           </div>
         </div>
