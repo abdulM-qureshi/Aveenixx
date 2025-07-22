@@ -44,7 +44,6 @@ import TestNotifications from "@/pages/TestNotifications";
 
 
 import StickyHeaderTestPage from "@/pages/StickyHeaderTestPage";
-import StickyHeaderTestNew from "@/pages/StickyHeaderTestNew";
 
 // Legal & Information Pages
 import About from "@/pages/About";
@@ -129,7 +128,6 @@ function Router() {
 
 
       <Route path="/sticky-header-test" component={StickyHeaderTestPage} />
-      <Route path="/sticky-test-new" component={StickyHeaderTestNew} />
 
       <Route path="/enhanced-dashboard" component={EnhancedDashboard} />
       <Route path="/community-hub" component={CommunityHub} />
