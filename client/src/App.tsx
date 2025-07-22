@@ -71,6 +71,7 @@ import Community from "@/pages/Community";
 import AdminHome from "@/pages/admin/AdminHome";
 
 // Test Pages
+import NotificationDropdownTest from "@/pages/NotificationDropdownTest";
 // import CategoriesEnterprise from "@/pages/test/CategoriesEnterprise";
 
 // Jarvis Business Suite Pages
@@ -126,6 +127,7 @@ function Router() {
       <Route path="/community-rewards" component={CommunityRewards} />
       
       {/* Test Pages */}
+      <Route path="/notification-test" component={NotificationDropdownTest} />
       
       {/* Legal & Information Routes */}
       <Route path="/about" component={About} />
