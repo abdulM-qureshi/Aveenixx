@@ -41,6 +41,7 @@ import Favourites from "@/pages/Favourites";
 import Wishlist from "@/pages/Wishlist";
 import Notifications from "@/pages/Notifications";
 import TestNotifications from "@/pages/TestNotifications";
+import NotificationsTest from "@/pages/NotificationsTest";
 
 
 import StickyHeaderTestPage from "@/pages/StickyHeaderTestPage";
@@ -125,6 +126,7 @@ function Router() {
       {/* Developer Tools */}
       <Route path="/test-api" component={TestAPI} />
       <Route path="/search-test" component={SearchDesignTest} />
+      <Route path="/notifications-test" component={NotificationsTest} />
 
 
       <Route path="/sticky-header-test" component={StickyHeaderTestPage} />
