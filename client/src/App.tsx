@@ -10,7 +10,7 @@ import JarvisFloatingChat from "@/components/JarvisFloatingChat";
 
 // E-commerce Pages
 import HomePage from "@/pages/HomePage";
-import HomePageWithSidebar from "@/pages/HomePageWithSidebar";
+
 import ProductDetailPage from "@/pages/ProductDetailPage";
 import CartPage from "@/pages/CartPage";
 import CheckoutPage from "@/pages/CheckoutPage";
@@ -97,7 +97,7 @@ function Router() {
       
       {/* E-commerce Routes */}
       <Route path="/" component={HomePage} />
-      <Route path="/home-sidebar" component={HomePageWithSidebar} />
+
       <Route path="/product/:id" component={ProductDetailPage} />
       <Route path="/cart" component={CartPage} />
       <Route path="/checkout" component={CheckoutPage} />
