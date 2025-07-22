@@ -595,10 +595,10 @@ export default function Community() {
               <CardHeader className="pb-4">
                 <CardTitle className="flex items-center gap-2">
                   <HelpCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                  Get Community Help
+                  Get Help Your Way - Private AI or Community
                 </CardTitle>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Search our community knowledge base or post a question to get help from our community experts.
+                  Choose how to get help: Ask Jarvis AI privately for sensitive questions, or post to our unified community for broader insights.
                 </p>
               </CardHeader>
               <CardContent>
@@ -610,28 +610,63 @@ export default function Community() {
                   />
                 </div>
 
-                {/* Community Help Option */}
-                <div className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-4 rounded-lg border border-green-200 dark:border-green-700 mb-4">
-                  <div className="flex items-start gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-full flex items-center justify-center text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
-                      <Users className="w-5 h-5" />
+                {/* Help Options */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  {/* Private Jarvis AI Option */}
+                  <div className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 p-4 rounded-lg border border-purple-200 dark:border-purple-700">
+                    <div className="flex items-start gap-3 mb-3">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 flex items-center justify-center">
+                        <span className="text-white font-bold text-sm">AI</span>
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-semibold text-sm mb-1">Ask Jarvis AI - Private</h4>
+                        <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
+                          Get instant AI assistance privately. Perfect for sensitive business questions or personal guidance.
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex-1">
-                      <h4 className="font-semibold text-sm mb-1">Ask Our Community</h4>
-                      <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
-                        Get help from our 14,269 members across all platforms. Great for collaboration and diverse perspectives.
-                      </p>
+                    <div className="text-xs text-gray-600 dark:text-gray-400 mb-3">
+                      <div>✓ Completely private conversation</div>
+                      <div>✓ Instant AI-powered responses</div>
+                      <div>✓ Business intelligence & analysis</div>
+                      <div>✓ No public visibility</div>
                     </div>
+                    <Button 
+                      size="sm" 
+                      className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:opacity-90"
+                      onClick={() => {
+                        window.dispatchEvent(new CustomEvent('openJarvisChat', { 
+                          detail: { question: '' } 
+                        }));
+                      }}
+                    >
+                      Ask Jarvis Privately
+                    </Button>
                   </div>
-                  <div className="text-xs text-gray-600 dark:text-gray-400 mb-3">
-                    <div>✓ Reaches 14,269 followers</div>
-                    <div>✓ Multiple expert perspectives</div>
-                    <div>✓ Public visibility for learning</div>
-                    <div>✓ Cross-platform community help</div>
+
+                  {/* Public Community Option */}
+                  <div className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-4 rounded-lg border border-green-200 dark:border-green-700">
+                    <div className="flex items-start gap-3 mb-3">
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
+                        <Users className="w-5 h-5" />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-semibold text-sm mb-1">Ask Community - Public</h4>
+                        <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
+                          Get help from our 14,269 members across all platforms. Great for collaboration and diverse perspectives.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400 mb-3">
+                      <div>✓ Reaches 14,269 followers</div>
+                      <div>✓ Multiple expert perspectives</div>
+                      <div>✓ Public visibility for learning</div>
+                      <div>✓ Cross-platform community help</div>
+                    </div>
+                    <Button size="sm" className="w-full text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
+                      Ask Community Publicly
+                    </Button>
                   </div>
-                  <Button size="sm" className="w-full text-white" style={{ backgroundColor: 'var(--primary-color)' }}>
-                    Ask Community
-                  </Button>
                 </div>
 
                 {/* Privacy & Data Processing Link */}
