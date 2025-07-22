@@ -42,7 +42,7 @@ import Wishlist from "@/pages/Wishlist";
 import Notifications from "@/pages/Notifications";
 import TestNotifications from "@/pages/TestNotifications";
 import HomePageStickyTest from "@/pages/HomePageStickyTest";
-import HomePageSimple from "@/pages/HomePageSimple";
+
 import StickyHeaderTestPage from "@/pages/StickyHeaderTestPage";
 
 // Legal & Information Pages
@@ -126,7 +126,7 @@ function Router() {
       <Route path="/test-api" component={TestAPI} />
       <Route path="/search-test" component={SearchDesignTest} />
       <Route path="/sticky-test" component={HomePageStickyTest} />
-      <Route path="/home-simple" component={HomePageSimple} />
+
       <Route path="/sticky-header-test" component={StickyHeaderTestPage} />
 
       <Route path="/enhanced-dashboard" component={EnhancedDashboard} />
