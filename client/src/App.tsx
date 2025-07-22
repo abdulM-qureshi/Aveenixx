@@ -29,7 +29,7 @@ import CategoryNavigation from "@/pages/CategoryNavigation";
 // Platform Pages
 import EnterpriseDashboard from "@/pages/EnterpriseDashboard";
 import TestAPI from "@/pages/TestAPI";
-import SearchDesignTest from "@/pages/SearchDesignTest";
+
 
 import EnhancedDashboard from "@/pages/EnhancedDashboard";
 import CommunityHub from "@/pages/CommunityHub";
@@ -40,11 +40,7 @@ import Addresses from "@/pages/Addresses";
 import Favourites from "@/pages/Favourites";
 import Wishlist from "@/pages/Wishlist";
 import Notifications from "@/pages/Notifications";
-import TestNotifications from "@/pages/TestNotifications";
-import NotificationsTest from "@/pages/NotificationsTest";
 
-
-import StickyHeaderTestPage from "@/pages/StickyHeaderTestPage";
 
 // Legal & Information Pages
 import About from "@/pages/About";
@@ -61,7 +57,7 @@ import Brands from "@/pages/Brands";
 import Deals from "@/pages/Deals";
 import GiftCards from "@/pages/GiftCards";
 import Compare from "@/pages/Compare";
-import DesignLayoutTests from "@/pages/DesignLayoutTests";
+
 
 // E-commerce Service Pages
 import MyOrders from "@/pages/MyOrders";
@@ -118,18 +114,12 @@ function Router() {
       <Route path="/account" component={EnterpriseDashboard} />
       <Route path="/account-dashboard" component={EnterpriseDashboard} />
       <Route path="/notifications" component={Notifications} />
-      <Route path="/test-notifications" component={TestNotifications} />
       <Route path="/addresses" component={Addresses} />
       <Route path="/favourites" component={Favourites} />
       <Route path="/wishlist" component={Wishlist} />
       
       {/* Developer Tools */}
       <Route path="/test-api" component={TestAPI} />
-      <Route path="/search-test" component={SearchDesignTest} />
-      <Route path="/notifications-test" component={NotificationsTest} />
-
-
-      <Route path="/sticky-header-test" component={StickyHeaderTestPage} />
 
       <Route path="/enhanced-dashboard" component={EnhancedDashboard} />
       <Route path="/community-hub" component={CommunityHub} />
@@ -152,7 +142,7 @@ function Router() {
       <Route path="/deals" component={Deals} />
       <Route path="/gift-cards" component={GiftCards} />
       <Route path="/compare" component={Compare} />
-      <Route path="/design-tests" component={DesignLayoutTests} />
+
       
       {/* E-commerce Service Routes */}
       <Route path="/my-orders" component={MyOrders} />
