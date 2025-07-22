@@ -67,6 +67,7 @@ export default function NotificationDropdown() {
   const getNotificationIcon = (type: string) => {
     switch (type) {
       case 'order': return '📦';
+      case 'message': return '💬';
       case 'payment': return '💰';
       case 'security': return '🔐';
       case 'promotion': return '🎉';
@@ -101,16 +102,16 @@ export default function NotificationDropdown() {
       {open && createPortal(
         <div 
           ref={dropdownRef}
-          className="fixed bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-xl z-[99999] flex flex-col"
-          style={{
-            width: '300px',
-            height: '300px',
-            top: `${buttonPosition.top}px`,
-            left: `${buttonPosition.left}px`
+          className="fixed w-[300px] h-[300px] bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-lg shadow-2xl z-[99999] overflow-hidden flex flex-col" 
+          style={{ 
+            top: buttonPosition.top,
+            left: buttonPosition.left,
+            boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)' 
           }}
         >
-          <div className="p-3 border-b border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 flex-shrink-0">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-white">Notifications</h3>
+          
+          <div className="p-4 border-b-2 border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700">
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white">Notifications</h3>
           </div>
           
           <div className="flex-1 overflow-y-auto">
@@ -163,19 +164,19 @@ export default function NotificationDropdown() {
             )}
           </div>
           
-          <div className="p-2 border-t border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 flex-shrink-0">
+          <div className="p-4 border-t-2 border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700">
             <button
               onClick={() => {
                 setOpen(false);
                 navigate('/notifications');
               }}
-              className="w-full text-center text-xs py-2 px-3 rounded transition-colors hover:opacity-80 bg-white dark:bg-gray-600 border shadow-sm"
+              className="w-full text-center font-bold text-base py-3 px-4 rounded-lg transition-colors hover:opacity-80 bg-white dark:bg-gray-600 border-2 shadow-sm"
               style={{ 
                 color: 'var(--primary-color)',
                 borderColor: 'var(--primary-color)'
               }}
             >
-              View all notifications
+              🔔 View all notifications
             </button>
           </div>
         </div>,
