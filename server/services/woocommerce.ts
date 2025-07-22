@@ -74,7 +74,7 @@ export class WooCommerceService {
         throw new Error(`WooCommerce API error: ${response.status} ${response.statusText}`);
       }
 
-      const categories = await response.json();
+      const categories = await response.json() as { id: number; name: string; slug: string; count: number }[];
       return categories;
     } catch (error) {
       console.error('Error fetching WooCommerce categories:', error);
@@ -125,15 +125,71 @@ export class WooCommerceService {
     };
   }
 
-  async importProducts(page: number = 1, perPage: number = 20) {
+  async importProducts(page: number = 1, perPage: number = 20, saveToDatabase: boolean = true) {
     try {
       const wooProducts = await this.fetchProducts(page, perPage);
       const aveenixProducts = wooProducts.map(product => this.transformToAveenixProduct(product));
       
+      let savedProducts = [];
+      if (saveToDatabase && aveenixProducts.length > 0) {
+        // Import the db connection
+        const { db } = await import('../db');
+        const { products } = await import('@shared/schema');
+        const { eq } = await import('drizzle-orm');
+        
+        // Save products to database
+        for (const product of aveenixProducts) {
+          try {
+            // Check if product already exists by externalId
+            const existingProduct = await db.select()
+              .from(products)
+              .where(eq(products.externalId, product.externalId))
+              .limit(1);
+            
+            if (existingProduct.length > 0) {
+              // Update existing product
+              const updatedProduct = await db.update(products)
+                .set({
+                  name: product.name,
+                  description: product.description,
+                  price: product.price,
+                  originalPrice: product.originalPrice,
+                  category: product.category,
+                  brand: product.brand,
+                  imageUrl: product.imageUrl,
+                  rating: product.rating,
+                  reviewCount: product.reviewCount,
+                  isNew: product.isNew,
+                  isBestseller: product.isBestseller,
+                  isOnSale: product.isOnSale,
+                  discountPercentage: product.discountPercentage,
+                  stockQuantity: product.stockQuantity,
+                  affiliateUrl: product.affiliateUrl,
+                  lastSyncedAt: new Date(),
+                })
+                .where(eq(products.externalId, product.externalId))
+                .returning();
+              
+              savedProducts.push(updatedProduct[0]);
+            } else {
+              // Create new product
+              const newProduct = await db.insert(products)
+                .values(product)
+                .returning();
+              
+              savedProducts.push(newProduct[0]);
+            }
+          } catch (dbError) {
+            console.error(`Error saving product ${product.name}:`, dbError);
+          }
+        }
+      }
+      
       return {
         success: true,
         imported: aveenixProducts.length,
-        products: aveenixProducts,
+        saved: savedProducts.length,
+        products: saveToDatabase ? savedProducts : aveenixProducts,
         page,
         perPage,
         hasMore: wooProducts.length === perPage,
@@ -144,6 +200,7 @@ export class WooCommerceService {
         success: false,
         error: error instanceof Error ? error.message : 'Unknown error',
         imported: 0,
+        saved: 0,
         products: [],
       };
     }

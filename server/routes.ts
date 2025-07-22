@@ -430,13 +430,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const page = parseInt(req.body.page) || 1;
       const perPage = parseInt(req.body.per_page) || 20;
       
-      const result = await wooCommerceService.importProducts(page, perPage);
+      const result = await wooCommerceService.importProducts(page, perPage, true);
+      console.log('Import result:', { imported: result.imported, saved: result.saved });
       res.json(result);
     } catch (error) {
       console.error('Error importing WooCommerce products:', error);
       res.status(500).json({ 
         success: false,
         error: error instanceof Error ? error.message : 'Import failed'
+      });
+    }
+  });
+
+  // Get stored WooCommerce products from database
+  app.get('/api/woocommerce/stored-products', async (req, res) => {
+    try {
+      const wooProducts = await storage.getProducts({ sourcePlatform: 'woocommerce' });
+      res.json({
+        success: true,
+        count: wooProducts.length,
+        products: wooProducts
+      });
+    } catch (error) {
+      console.error('Error fetching stored WooCommerce products:', error);
+      res.status(500).json({ 
+        success: false,
+        error: error instanceof Error ? error.message : 'Database query failed'
       });
     }
   });
