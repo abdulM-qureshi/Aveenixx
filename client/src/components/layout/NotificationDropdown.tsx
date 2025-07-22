@@ -57,7 +57,7 @@ export default function NotificationDropdown() {
     if (!open && buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
       setButtonPosition({
-        top: rect.bottom + window.scrollY + 8,
+        top: rect.bottom + window.scrollY - 20,
         right: window.innerWidth - rect.right
       });
     }
