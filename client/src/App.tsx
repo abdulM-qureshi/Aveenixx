@@ -72,6 +72,7 @@ import AdminHome from "@/pages/admin/AdminHome";
 
 // Test Pages
 import NotificationDropdownTest from "@/pages/NotificationDropdownTest";
+import StickyHeaderTestPage from "@/pages/StickyHeaderTestPage";
 // import CategoriesEnterprise from "@/pages/test/CategoriesEnterprise";
 
 // Jarvis Business Suite Pages
@@ -128,6 +129,7 @@ function Router() {
       
       {/* Test Pages */}
       <Route path="/notification-test" component={NotificationDropdownTest} />
+      <Route path="/sticky-test" component={StickyHeaderTestPage} />
       
       {/* Legal & Information Routes */}
       <Route path="/about" component={About} />
