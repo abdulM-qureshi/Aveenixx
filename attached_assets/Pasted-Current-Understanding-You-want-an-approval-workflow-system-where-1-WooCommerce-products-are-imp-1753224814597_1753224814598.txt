@@ -1,0 +1,30 @@
+Current Understanding:
+You want an approval workflow system where:
+1.	WooCommerce products are imported and stored in database
+2.	Only sys admin/admin roles can access the admin interface
+3.	Products require approval before appearing in public categories/shop
+4.	Approved products then flow into relevant categories for customer browsing
+Key Questions:
+1. Role-Based Access Control:
+•	Who should have access to the admin WooCommerce interface? (sys admin only, or both sys admin + admin?) sys admin only who can then assign other roles as required 
+•	Should vendors/sellers be able to see imported products, or completely restricted?
+•	Not these affiliate or dropship products as they nee to be tagged
+2. Approval Workflow:
+•	Do you prefer manual approval (admin reviews each product individually) or auto-approval with manual override? Setting for manual and auto or Smart checking by Jarvis 
+•	Should there be batch approval options (approve multiple products at once)? Yes
+•	Do you want approval reasons/notes when rejecting products? Yes
+3. Product States:
+•	Should we have states like: pending → approved → published? Yes
+•	Or simpler: pending → approved (auto-published)?
+•	What about rejected products - keep them or delete them? Keep them for on time settings then delete e.g. days weeks or months options
+4. Database Structure:
+•	Add an approvalStatus field to products table? Yes
+•	Track who approved/rejected and when? Yes
+•	Should we filter the main /api/products endpoint to only show approved products? Yes
+5. Admin Interface Enhancements:
+•	Add approval buttons to the WooCommerce admin interface? Yes
+•	Show approval status indicators? Yes
+•	Separate tabs for pending/approved/rejected products? Yes
+6. Category Assignment:
+•	Should category mapping happen during import or during approval? Hybrid whichever is easier Auto mapping is preferred but manual override options
+•	Can admins modify categories during the approval process? Yes anyone that is approved 
