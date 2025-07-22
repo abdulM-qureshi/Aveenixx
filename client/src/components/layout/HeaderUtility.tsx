@@ -219,13 +219,12 @@ export default function HeaderUtility() {
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
-                      console.log('🔔 BUTTON CLICKED - navigating to test notifications');
                       setOpenDropdown(null);
-                      setLocation('/test-notifications');
+                      setLocation('/notifications');
                     }}
                     className="block w-full text-center text-base font-semibold text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 py-3 hover:underline cursor-pointer hover:bg-blue-100 dark:hover:bg-blue-800/30 rounded-lg bg-white dark:bg-gray-800 border border-blue-300 dark:border-blue-600"
                   >
-                    🔔 View all notifications (TEST)
+                    View all notifications
                   </button>
                 </div>
               </div>
