@@ -12,6 +12,7 @@ import communityRoutes from "./routes/communityRoutes";
 import creatorEconomyRoutes from "./routes/creatorEconomyRoutes";
 import rewardsRoutes from "./routes/rewardsRoutes";
 import notificationsRoutes from "./routes/notificationsRoutes";
+import { WooCommerceService } from "./services/woocommerce";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize database with sample data
@@ -369,6 +370,74 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error seeding unified categories:', error);
       res.status(500).json({ error: 'Failed to seed categories' });
+    }
+  });
+
+  // WooCommerce Integration Routes
+  const wooCommerceService = new WooCommerceService();
+
+  // Test WooCommerce connection
+  app.get('/api/woocommerce/test', async (req, res) => {
+    try {
+      const products = await wooCommerceService.fetchProducts(1, 5);
+      res.json({ 
+        success: true, 
+        message: 'WooCommerce connection successful',
+        sampleProducts: products.length,
+        connection: 'active'
+      });
+    } catch (error) {
+      console.error('WooCommerce connection test failed:', error);
+      res.status(500).json({ 
+        success: false, 
+        error: error instanceof Error ? error.message : 'Connection failed'
+      });
+    }
+  });
+
+  // Fetch WooCommerce products
+  app.get('/api/woocommerce/products', async (req, res) => {
+    try {
+      const page = parseInt(req.query.page as string) || 1;
+      const perPage = parseInt(req.query.per_page as string) || 20;
+      
+      const products = await wooCommerceService.fetchProducts(page, perPage);
+      res.json(products);
+    } catch (error) {
+      console.error('Error fetching WooCommerce products:', error);
+      res.status(500).json({ 
+        error: error instanceof Error ? error.message : 'Failed to fetch products'
+      });
+    }
+  });
+
+  // Fetch WooCommerce categories
+  app.get('/api/woocommerce/categories', async (req, res) => {
+    try {
+      const categories = await wooCommerceService.fetchCategories();
+      res.json(categories);
+    } catch (error) {
+      console.error('Error fetching WooCommerce categories:', error);
+      res.status(500).json({ 
+        error: error instanceof Error ? error.message : 'Failed to fetch categories'
+      });
+    }
+  });
+
+  // Import WooCommerce products to AVEENIX
+  app.post('/api/woocommerce/import', async (req, res) => {
+    try {
+      const page = parseInt(req.body.page) || 1;
+      const perPage = parseInt(req.body.per_page) || 20;
+      
+      const result = await wooCommerceService.importProducts(page, perPage);
+      res.json(result);
+    } catch (error) {
+      console.error('Error importing WooCommerce products:', error);
+      res.status(500).json({ 
+        success: false,
+        error: error instanceof Error ? error.message : 'Import failed'
+      });
     }
   });
 
