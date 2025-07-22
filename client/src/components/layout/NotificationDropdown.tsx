@@ -85,7 +85,7 @@ export default function NotificationDropdown() {
 
       {open && createPortal(
         <div 
-          className="fixed w-[300px] h-[300px] bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-lg shadow-2xl z-[99999]" 
+          className="fixed w-[300px] h-[300px] bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-lg shadow-2xl z-[99999] overflow-hidden flex flex-col" 
           style={{ 
             boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)',
             top: `${buttonPosition.top}px`,
@@ -97,7 +97,7 @@ export default function NotificationDropdown() {
             <h3 className="text-lg font-bold text-gray-900 dark:text-white">Notifications</h3>
           </div>
           
-          <div className="max-h-96 overflow-y-auto">
+          <div className="flex-1 overflow-y-auto">
             {isLoading ? (
               <div className="p-6 text-center text-gray-600 dark:text-gray-300 text-base">
                 Loading notifications...
@@ -108,11 +108,11 @@ export default function NotificationDropdown() {
               </div>
             ) : (
               <ul className="space-y-0">
-                {notifications.slice(0, 5).map((notification: any, idx: number) => (
+                {notifications.map((notification: any, idx: number) => (
                   <li 
                     key={notification.id} 
                     className={`hover:bg-gray-100 dark:hover:bg-gray-700 p-4 cursor-pointer transition-colors ${
-                      idx < Math.min(notifications.length, 5) - 1 ? 'border-b border-gray-200 dark:border-gray-600' : ''
+                      idx < notifications.length - 1 ? 'border-b border-gray-200 dark:border-gray-600' : ''
                     }`}
                     onClick={() => {
                       if (notification.actionUrl) {
