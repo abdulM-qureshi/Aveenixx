@@ -9,6 +9,7 @@ export const paymentStatusEnum = pgEnum("payment_status", ["pending", "paid", "f
 export const vendorStatusEnum = pgEnum("vendor_status", ["pending", "approved", "rejected", "suspended"]);
 export const sourcePlatformEnum = pgEnum("source_platform", ["aveenix", "amazon", "aliexpress", "walmart", "woocommerce"]);
 export const productTypeEnum = pgEnum("product_type", ["native", "affiliate", "dropship", "multivendor"]);
+export const approvalStatusEnum = pgEnum("approval_status", ["pending", "approved", "rejected", "published"]);
 export const notificationTypeEnum = pgEnum("notification_type", ["order", "message", "system", "promotion", "security"]);
 export const notificationPriorityEnum = pgEnum("notification_priority", ["low", "medium", "high", "urgent"]);
 
@@ -73,6 +74,13 @@ export const products = pgTable("products", {
   creatorId: integer("creator_id"), // For creator-made products
   commissionRate: decimal("commission_rate", { precision: 5, scale: 2 }).default("0"), // For affiliate products
   
+  // Approval Workflow Fields
+  approvalStatus: approvalStatusEnum("approval_status").default("pending"),
+  approvedBy: integer("approved_by"), // User ID who approved/rejected
+  approvedAt: timestamp("approved_at"),
+  rejectionReason: text("rejection_reason"), // Reason for rejection
+  rejectionDate: timestamp("rejection_date"),
+  
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 }, (table) => ({
@@ -82,6 +90,8 @@ export const products = pgTable("products", {
   categoryIdx: index("products_category_idx").on(table.category),
   externalIdIdx: index("products_external_id_idx").on(table.externalId),
   vendorIdIdx: index("products_vendor_id_idx").on(table.vendorId),
+  approvalStatusIdx: index("products_approval_status_idx").on(table.approvalStatus),
+  approvedByIdx: index("products_approved_by_idx").on(table.approvedBy),
 }));
 
 export const categories = pgTable("categories", {

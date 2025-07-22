@@ -396,11 +396,13 @@ export default function EnterpriseDashboard() {
         label: 'E-Commerce',
         icon: ShoppingCart,
         items: [
-          { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'customer'] },
           { icon: Heart, label: 'Favourites', key: 'favourites', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: Star, label: 'Wishlist', key: 'wishlist', roles: ['superadmin', 'admin', 'customer'] },
+          { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'customer'] },
+          { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'customer'] },
           { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
-          { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'customer'] }
+          { icon: Star, label: 'Wishlist', key: 'wishlist', roles: ['superadmin', 'admin', 'customer'] },
+          // Line separator for sysadmin items
+          { icon: Package, label: 'Product Management', key: 'product-management', roles: ['superadmin'] }
         ]
       },
       {
@@ -1841,6 +1843,7 @@ export default function EnterpriseDashboard() {
       case 'wishlist': return renderWishlist();
       case 'reviews': return renderReviews();
       case 'payments': return renderPayments();
+      case 'product-management': return renderProductManagement();
       case 'ai-assistant': return renderAIAssistant();
       case 'crm': return renderCRM();
       case 'invoicing': return renderInvoicing();
@@ -5768,6 +5771,46 @@ export default function EnterpriseDashboard() {
                 Delete Account
               </Button>
             </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderProductManagement = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Product Management</h2>
+        <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-800/20 dark:text-orange-400">
+          <Package className="w-3 h-3 mr-1" />
+          Admin Only
+        </Badge>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Package className="w-5 h-5 mr-2" />
+            Product Approval System
+          </CardTitle>
+          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+            Manage and approve products imported from WooCommerce and other platforms
+          </p>
+        </CardHeader>
+        <CardContent>
+          <div className="text-center py-8">
+            <Package className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+            <p className="text-gray-600 dark:text-gray-400 mb-4">
+              Manage and approve imported products from WooCommerce and other platforms.
+            </p>
+            <Button 
+              onClick={() => window.location.href = '/product-management'}
+              style={{ backgroundColor: 'var(--primary-color)' }}
+              className="text-white hover:opacity-90"
+            >
+              <Package className="w-4 h-4 mr-2" />
+              Open Product Management
+            </Button>
           </div>
         </CardContent>
       </Card>

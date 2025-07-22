@@ -460,6 +460,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Product Management API Routes
+  app.get('/api/product-management/products', async (req, res) => {
+    try {
+      const status = req.query.status as string || 'pending';
+      const products = await storage.getProductsByApprovalStatus(status);
+      res.json(products);
+    } catch (error) {
+      console.error('Error fetching products by approval status:', error);
+      res.status(500).json({ error: 'Failed to fetch products' });
+    }
+  });
+
+  app.post('/api/product-management/approve', async (req, res) => {
+    try {
+      const { productIds } = req.body;
+      const approvedBy = 1; // TODO: Get from authenticated user
+      const count = await storage.approveProducts(productIds, approvedBy);
+      res.json({ success: true, count });
+    } catch (error) {
+      console.error('Error approving products:', error);
+      res.status(500).json({ error: 'Failed to approve products' });
+    }
+  });
+
+  app.post('/api/product-management/reject', async (req, res) => {
+    try {
+      const { productIds, reason } = req.body;
+      const rejectedBy = 1; // TODO: Get from authenticated user
+      const count = await storage.rejectProducts(productIds, reason, rejectedBy);
+      res.json({ success: true, count });
+    } catch (error) {
+      console.error('Error rejecting products:', error);
+      res.status(500).json({ error: 'Failed to reject products' });
+    }
+  });
+
+  app.post('/api/product-management/publish', async (req, res) => {
+    try {
+      const { productIds } = req.body;
+      const count = await storage.publishProducts(productIds);
+      res.json({ success: true, count });
+    } catch (error) {
+      console.error('Error publishing products:', error);
+      res.status(500).json({ error: 'Failed to publish products' });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;

@@ -34,6 +34,12 @@ export interface IStorage {
   updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product | undefined>;
   deleteProduct(id: string): Promise<boolean>;
   
+  // Product approval management
+  getProductsByApprovalStatus(status: string): Promise<Product[]>;
+  approveProducts(productIds: string[], approvedBy: number): Promise<number>;
+  rejectProducts(productIds: string[], rejectionReason: string, rejectedBy: number): Promise<number>;
+  publishProducts(productIds: string[]): Promise<number>;
+  
   // Category management
   getCategories(): Promise<Category[]>;
   getCategory(id: number): Promise<Category | undefined>;
@@ -341,6 +347,51 @@ export class DatabaseStorage implements IStorage {
     }
     
     return await query.orderBy(desc(vendors.createdAt));
+  }
+
+  // Product approval management
+  async getProductsByApprovalStatus(status: string): Promise<Product[]> {
+    return await db.select().from(products)
+      .where(eq(products.approvalStatus, status as any))
+      .orderBy(desc(products.createdAt));
+  }
+
+  async approveProducts(productIds: string[], approvedBy: number): Promise<number> {
+    const result = await db.update(products)
+      .set({ 
+        approvalStatus: 'approved' as any,
+        approvedBy,
+        approvedAt: new Date(),
+        updatedAt: new Date()
+      })
+      .where(sql`${products.id} = ANY(${productIds})`);
+    
+    return result.rowCount || 0;
+  }
+
+  async rejectProducts(productIds: string[], rejectionReason: string, rejectedBy: number): Promise<number> {
+    const result = await db.update(products)
+      .set({ 
+        approvalStatus: 'rejected' as any,
+        rejectionReason,
+        rejectionDate: new Date(),
+        approvedBy: rejectedBy,
+        updatedAt: new Date()
+      })
+      .where(sql`${products.id} = ANY(${productIds})`);
+    
+    return result.rowCount || 0;
+  }
+
+  async publishProducts(productIds: string[]): Promise<number> {
+    const result = await db.update(products)
+      .set({ 
+        approvalStatus: 'published' as any,
+        updatedAt: new Date()
+      })
+      .where(sql`${products.id} = ANY(${productIds})`);
+    
+    return result.rowCount || 0;
   }
 }
 
