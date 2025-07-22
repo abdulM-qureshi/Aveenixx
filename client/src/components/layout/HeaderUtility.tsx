@@ -97,7 +97,7 @@ export default function HeaderUtility() {
                 <ChevronDown className="w-3 h-3" />
               </button>
               {openDropdown === 'language' && (
-                <div className="absolute top-[30px] -left-12 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-[999999] min-w-48">
+                <div className="absolute top-[30px] -left-4 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-[999999] min-w-48">
                   {languages.map((language) => (
                     <button
                       key={language.code}
