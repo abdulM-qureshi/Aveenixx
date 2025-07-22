@@ -197,7 +197,7 @@ export default function HeaderUtility() {
               )}
             </button>
             {openDropdown === 'notifications' && (
-              <div className="fixed top-[50px] right-[170px] bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-xl z-[99999] w-80 max-w-80">
+              <div className="absolute top-full right-0 mt-1 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-xl z-[99999] w-80 max-w-80">
                 <div className="p-4 border-b border-gray-200 dark:border-gray-600">
                   <h3 className="font-semibold text-sm text-gray-900 dark:text-white">Notifications</h3>
                 </div>
@@ -252,9 +252,8 @@ export default function HeaderUtility() {
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
-                      console.log('View all notifications clicked - navigating to /notifications');
                       setOpenDropdown(null);
-                      window.location.href = '/notifications';
+                      setLocation('/notifications');
                     }}
                     className="block w-full text-center text-base font-semibold text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 py-3 hover:underline cursor-pointer hover:bg-blue-100 dark:hover:bg-blue-800/30 rounded-lg bg-white dark:bg-gray-800 border border-blue-300 dark:border-blue-600"
                   >
