@@ -85,7 +85,7 @@ export default function NotificationDropdown() {
 
       {open && createPortal(
         <div 
-          className="fixed w-[500px] bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-lg shadow-2xl z-[99999]" 
+          className="fixed w-[300px] h-[300px] bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-lg shadow-2xl z-[99999]" 
           style={{ 
             boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)',
             top: `${buttonPosition.top}px`,
