@@ -397,7 +397,7 @@ export default function UniversalSearch({
       {/* Enhanced Search Dropdown */}
       {isOpen && (
         <Card 
-          className="absolute top-full left-0 right-0 mt-2 z-50 max-h-80 shadow-2xl border backdrop-blur-sm rounded-xl bg-white dark:bg-gray-900"
+          className="absolute top-full left-0 right-0 mt-2 z-[9999] max-h-80 shadow-2xl border backdrop-blur-sm rounded-xl bg-white dark:bg-gray-900"
           style={{ 
             borderColor: 'color-mix(in srgb, var(--primary-color) 20%, color-mix(in srgb, currentColor 20%, transparent))',
             boxShadow: '0 20px 40px -12px rgba(0,0,0,0.12), 0 0 0 1px color-mix(in srgb, var(--primary-color) 8%, transparent)'
