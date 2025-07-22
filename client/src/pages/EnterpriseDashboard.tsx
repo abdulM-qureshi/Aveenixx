@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { useTheme } from '@/components/providers/ThemeProvider';
 import { useLocalization } from '@/components/providers/LocalizationProvider';
+import ProductManagement from './ProductManagement';
 import { 
   LayoutDashboard, 
   ShoppingCart, 
@@ -2291,6 +2292,8 @@ export default function EnterpriseDashboard() {
 
   // Placeholder render functions for other sections
   const renderCustomers = () => <div className="p-8 text-center text-gray-500">Customer management interface</div>;
+  
+  const renderProductManagement = () => <ProductManagement />;
   
   const renderFavourites = () => (
     <div className="space-y-6">
@@ -5782,45 +5785,7 @@ export default function EnterpriseDashboard() {
     </div>
   );
 
-  const renderProductManagement = () => (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Product Management</h2>
-        <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-800/20 dark:text-orange-400">
-          <Package className="w-3 h-3 mr-1" />
-          Admin Only
-        </Badge>
-      </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center">
-            <Package className="w-5 h-5 mr-2" />
-            Product Approval System
-          </CardTitle>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-            Manage and approve products imported from WooCommerce and other platforms
-          </p>
-        </CardHeader>
-        <CardContent>
-          <div className="text-center py-8">
-            <Package className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-            <p className="text-gray-600 dark:text-gray-400 mb-4">
-              Manage and approve imported products from WooCommerce and other platforms.
-            </p>
-            <Button 
-              onClick={() => window.location.href = '/product-management'}
-              style={{ backgroundColor: 'var(--primary-color)' }}
-              className="text-white hover:opacity-90"
-            >
-              <Package className="w-4 h-4 mr-2" />
-              Open Product Management
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
   
   const renderHelpSupport = () => (
     <div className="space-y-6">
@@ -7424,12 +7389,8 @@ export default function EnterpriseDashboard() {
                         variant={activeTab === item.key ? "default" : "ghost"}
                         size="sm"
                         onClick={() => {
-                          // Handle Product Management navigation
-                          if (item.key === 'product-management') {
-                            setLocation('/product-management');
-                          }
                           // Handle vendor-specific navigation
-                          else if (item.key === 'products' && userRole === 'vendor') {
+                          if (item.key === 'products' && userRole === 'vendor') {
                             setLocation('/vendor/products');
                           } else if (item.key === 'upload-product') {
                             setLocation('/vendor/upload');
