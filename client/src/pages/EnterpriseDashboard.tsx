@@ -92,8 +92,8 @@ export default function EnterpriseDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
   const { selectedCountry, setSelectedCountry, countries } = useLocalization();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [userRole, setUserRole] = useState<'superadmin' | 'admin' | 'vendor' | 'customer' | 'business'>('admin');
-  const [expandedSections, setExpandedSections] = useState<string[]>([]);
+  const [userRole, setUserRole] = useState<'superadmin' | 'admin' | 'vendor' | 'customer' | 'business'>('superadmin');
+  const [expandedSections, setExpandedSections] = useState<string[]>(['ecommerce']);
   const [showColorPicker, setShowColorPicker] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showHeaderDropdown, setShowHeaderDropdown] = useState(false);
