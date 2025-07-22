@@ -142,7 +142,7 @@ export default function HeaderUtility() {
                 <ChevronDown className="w-3 h-3" />
               </button>
               {openDropdown === 'currency' && (
-                <div className="absolute top-[30px] left-2 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-[999999] min-w-48">
+                <div className="absolute top-[30px] -left-1 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-[999999] min-w-48">
                   {currencies.map((currency) => (
                     <button
                       key={currency.code}
