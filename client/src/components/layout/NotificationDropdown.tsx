@@ -115,19 +115,21 @@ export default function NotificationDropdown() {
           
           <div className="flex-1 overflow-y-auto">
             {isLoading ? (
-              <div className="p-4 text-center text-gray-600 dark:text-gray-300 text-sm">
+              <div className="p-6 text-center text-gray-600 dark:text-gray-300 text-base">
                 Loading notifications...
               </div>
             ) : notifications.length === 0 ? (
-              <div className="p-4 text-center text-gray-600 dark:text-gray-300 text-sm">
+              <div className="p-6 text-center text-gray-600 dark:text-gray-300 text-base">
                 No notifications yet
               </div>
             ) : (
-              <div className="p-2 space-y-1">
-                {notifications.map((notification: any) => (
-                  <div 
+              <ul className="space-y-0">
+                {notifications.map((notification: any, idx: number) => (
+                  <li 
                     key={notification.id} 
-                    className="hover:bg-gray-100 dark:hover:bg-gray-700 p-2 cursor-pointer transition-colors rounded border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-750"
+                    className={`hover:bg-gray-100 dark:hover:bg-gray-700 p-4 cursor-pointer transition-colors ${
+                      idx < notifications.length - 1 ? 'border-b border-gray-200 dark:border-gray-600' : ''
+                    }`}
                     onClick={() => {
                       if (notification.actionUrl) {
                         setOpen(false);
@@ -135,29 +137,29 @@ export default function NotificationDropdown() {
                       }
                     }}
                   >
-                    <div className="flex items-start space-x-2">
-                      <span className="text-sm">{getNotificationIcon(notification.type)}</span>
-                      <div className="flex-1 min-w-0">
-                        <p className={`text-xs font-medium truncate ${notification.isRead ? 'text-gray-700 dark:text-gray-200' : 'text-gray-900 dark:text-white'}`}>
+                    <div className="flex items-start space-x-3">
+                      <span className="text-xl">{getNotificationIcon(notification.type)}</span>
+                      <div className="flex-1">
+                        <p className={`text-base font-semibold ${notification.isRead ? 'text-gray-700 dark:text-gray-200' : 'text-gray-900 dark:text-white'}`}>
                           {notification.title}
                         </p>
-                        <p className="text-xs text-gray-600 dark:text-gray-300 truncate">
+                        <p className="text-sm text-gray-600 dark:text-gray-300 mt-1 leading-relaxed">
                           {notification.message}
                         </p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
                           {new Date(notification.createdAt).toLocaleString()}
                         </p>
                       </div>
-                      <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 mt-1 ${
+                      <div className={`w-3 h-3 rounded-full flex-shrink-0 mt-1 ${
                         notification.priority === 'urgent' ? 'bg-red-500' :
                         notification.priority === 'high' ? 'bg-orange-500' :
                         notification.priority === 'medium' ? 'bg-blue-500' :
                         'bg-green-500'
                       } ${!notification.isRead ? 'animate-pulse' : ''}`}></div>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
           </div>
           
