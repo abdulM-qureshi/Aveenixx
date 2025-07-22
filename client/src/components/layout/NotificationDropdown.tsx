@@ -8,7 +8,7 @@ export default function NotificationDropdown() {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const [buttonPosition, setButtonPosition] = useState({ top: 0, right: 0 });
+  const [buttonPosition, setButtonPosition] = useState({ top: 0, left: 0 });
 
   // Fetch notifications from API
   const { data: notifications = [], isLoading } = useQuery({
@@ -38,7 +38,7 @@ export default function NotificationDropdown() {
         const rect = buttonRef.current.getBoundingClientRect();
         setButtonPosition({
           top: rect.bottom + window.scrollY + 8,
-          right: window.innerWidth - rect.right
+          left: rect.left + window.scrollX - 150
         });
       }
     };
@@ -105,7 +105,7 @@ export default function NotificationDropdown() {
           style={{ 
             boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)',
             top: `${buttonPosition.top}px`,
-            right: `${buttonPosition.right}px`
+            left: `${buttonPosition.left}px`
           }}
         >
           {/* Portal-rendered dropdown with fixed positioning */}
@@ -113,23 +113,21 @@ export default function NotificationDropdown() {
             <h3 className="text-lg font-bold text-gray-900 dark:text-white">Notifications</h3>
           </div>
           
-          <div className="flex-1 overflow-y-auto">
+          <div className="flex-1 overflow-y-auto p-2">
             {isLoading ? (
-              <div className="p-6 text-center text-gray-600 dark:text-gray-300 text-base">
+              <div className="p-4 text-center text-gray-600 dark:text-gray-300 text-sm">
                 Loading notifications...
               </div>
             ) : notifications.length === 0 ? (
-              <div className="p-6 text-center text-gray-600 dark:text-gray-300 text-base">
+              <div className="p-4 text-center text-gray-600 dark:text-gray-300 text-sm">
                 No notifications yet
               </div>
             ) : (
-              <ul className="space-y-0">
+              <div className="space-y-2">
                 {notifications.map((notification: any, idx: number) => (
-                  <li 
+                  <div 
                     key={notification.id} 
-                    className={`hover:bg-gray-100 dark:hover:bg-gray-700 p-4 cursor-pointer transition-colors ${
-                      idx < notifications.length - 1 ? 'border-b border-gray-200 dark:border-gray-600' : ''
-                    }`}
+                    className="hover:bg-gray-100 dark:hover:bg-gray-700 p-3 cursor-pointer transition-colors rounded-md border border-gray-200 dark:border-gray-600"
                     onClick={() => {
                       if (notification.actionUrl) {
                         setOpen(false);
@@ -138,28 +136,28 @@ export default function NotificationDropdown() {
                     }}
                   >
                     <div className="flex items-start space-x-3">
-                      <span className="text-xl">{getNotificationIcon(notification.type)}</span>
-                      <div className="flex-1">
-                        <p className={`text-base font-semibold ${notification.isRead ? 'text-gray-700 dark:text-gray-200' : 'text-gray-900 dark:text-white'}`}>
+                      <span className="text-lg">{getNotificationIcon(notification.type)}</span>
+                      <div className="flex-1 min-w-0">
+                        <p className={`text-sm font-semibold truncate ${notification.isRead ? 'text-gray-700 dark:text-gray-200' : 'text-gray-900 dark:text-white'}`}>
                           {notification.title}
                         </p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300 mt-1 leading-relaxed">
+                        <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 line-clamp-2">
                           {notification.message}
                         </p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                           {new Date(notification.createdAt).toLocaleString()}
                         </p>
                       </div>
-                      <div className={`w-3 h-3 rounded-full flex-shrink-0 mt-1 ${
+                      <div className={`w-2 h-2 rounded-full flex-shrink-0 mt-1 ${
                         notification.priority === 'urgent' ? 'bg-red-500' :
                         notification.priority === 'high' ? 'bg-orange-500' :
                         notification.priority === 'medium' ? 'bg-blue-500' :
                         'bg-green-500'
                       } ${!notification.isRead ? 'animate-pulse' : ''}`}></div>
                     </div>
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </div>
             )}
           </div>
           
