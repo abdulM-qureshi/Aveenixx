@@ -9,7 +9,7 @@ import {
   type Vendor, type InsertVendor, type OrderWithItems, type ProductWithReviews
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, like, or, desc, asc, gte, lte, count, sql } from "drizzle-orm";
+import { eq, and, like, or, desc, asc, gte, lte, count, sql, inArray } from "drizzle-orm";
 
 export interface IStorage {
   // User management
@@ -364,7 +364,7 @@ export class DatabaseStorage implements IStorage {
         approvedAt: new Date(),
         updatedAt: new Date()
       })
-      .where(sql`${products.id} = ANY(${productIds})`);
+      .where(inArray(products.id, productIds));
     
     return result.rowCount || 0;
   }
@@ -378,7 +378,7 @@ export class DatabaseStorage implements IStorage {
         approvedBy: rejectedBy,
         updatedAt: new Date()
       })
-      .where(sql`${products.id} = ANY(${productIds})`);
+      .where(inArray(products.id, productIds));
     
     return result.rowCount || 0;
   }
@@ -389,7 +389,7 @@ export class DatabaseStorage implements IStorage {
         approvalStatus: 'published' as any,
         updatedAt: new Date()
       })
-      .where(sql`${products.id} = ANY(${productIds})`);
+      .where(inArray(products.id, productIds));
     
     return result.rowCount || 0;
   }
