@@ -1,12 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { createPortal } from 'react-dom';
+import { useLocation } from 'wouter';
 
 export default function NotificationsTest() {
   const [open, setOpen] = useState(false);
   const [buttonPosition, setButtonPosition] = useState({ top: 0, left: 0 });
   const buttonRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const [, navigate] = useLocation();
 
   // Fetch notifications from API
   const { data: notifications = [], isLoading } = useQuery({
@@ -160,7 +162,7 @@ export default function NotificationsTest() {
             <button
               onClick={() => {
                 setOpen(false);
-                // navigate('/notifications');
+                navigate('/notifications');
               }}
               className="w-full text-center font-bold text-base py-3 px-4 rounded-lg transition-colors hover:opacity-80 bg-white dark:bg-gray-600 border-2 shadow-sm"
               style={{ 
