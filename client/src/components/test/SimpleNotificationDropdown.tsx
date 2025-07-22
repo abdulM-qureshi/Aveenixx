@@ -28,7 +28,7 @@ export default function SimpleNotificationDropdown() {
         </span>
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-72 bg-white dark:bg-gray-800 border dark:border-gray-600 rounded-lg shadow-lg z-50">
+        <div className="absolute right-0 mt-2 w-72 bg-white dark:bg-gray-800 border dark:border-gray-600 rounded-lg shadow-lg z-[99999]">
           <div className="p-4">
             <p className="text-sm font-medium dark:text-white">📦 Your order has shipped!</p>
             <p className="text-sm text-gray-500 dark:text-gray-400">5 minutes ago</p>
