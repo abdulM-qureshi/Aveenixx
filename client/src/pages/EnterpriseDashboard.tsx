@@ -477,6 +477,11 @@ export default function EnterpriseDashboard() {
         item.roles.includes('all') || item.roles.includes(userRole)
       );
       
+      // Debug logging for Product Management visibility
+      if (section.id === 'ecommerce') {
+        console.log('E-Commerce section items for role', userRole, ':', filteredItems.map(item => item.label));
+      }
+      
       // Only show section if user has access to at least one item
       if (filteredItems.length === 0) return false;
       
@@ -7419,8 +7424,12 @@ export default function EnterpriseDashboard() {
                         variant={activeTab === item.key ? "default" : "ghost"}
                         size="sm"
                         onClick={() => {
+                          // Handle Product Management navigation
+                          if (item.key === 'product-management') {
+                            setLocation('/product-management');
+                          }
                           // Handle vendor-specific navigation
-                          if (item.key === 'products' && userRole === 'vendor') {
+                          else if (item.key === 'products' && userRole === 'vendor') {
                             setLocation('/vendor/products');
                           } else if (item.key === 'upload-product') {
                             setLocation('/vendor/upload');
