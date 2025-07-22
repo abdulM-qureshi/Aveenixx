@@ -87,7 +87,7 @@ export default function HeaderUtility() {
                 <ChevronDown className="w-3 h-3" />
               </button>
               {openDropdown === 'country' && (
-                <div className="fixed top-[50px] left-[190px] bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-[99999] min-w-48">
+                <div className="fixed top-[50px] left-[220px] bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-lg z-[99999] min-w-48">
                   {countries.map((country) => (
                     <button
                       key={country.code}
