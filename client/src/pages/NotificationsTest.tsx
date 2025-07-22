@@ -74,7 +74,7 @@ export default function NotificationsTest() {
         </button>
 
         {open && (
-          <div className="absolute left-0 mt-2 w-[300px] h-[300px] bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-lg shadow-2xl z-[99999] overflow-hidden flex flex-col" 
+          <div className="absolute left-0 mt-2 w-[450px] h-[400px] bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-lg shadow-2xl z-[99999] overflow-hidden flex flex-col" 
                style={{ boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)' }}>
             
             <div className="p-4 border-b-2 border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700">
@@ -92,7 +92,7 @@ export default function NotificationsTest() {
                 </div>
               ) : (
                 <ul className="space-y-0">
-                  {notifications.slice(0, 5).map((notification: any, idx: number) => (
+                  {notifications.map((notification: any, idx: number) => (
                     <li 
                       key={notification.id} 
                       className={`hover:bg-gray-100 dark:hover:bg-gray-700 p-4 cursor-pointer transition-colors ${
