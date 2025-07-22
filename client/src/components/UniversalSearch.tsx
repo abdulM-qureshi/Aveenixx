@@ -34,6 +34,7 @@ export default function UniversalSearch({
   const [contextualRecommendations, setContextualRecommendations] = useState<string[]>([]);
   const [advancedFilters, setAdvancedFilters] = useState({});
   const [searchFacets, setSearchFacets] = useState<any>(null);
+  const [dropdownPosition, setDropdownPosition] = useState<{ top: number; left: number; right: number }>({ top: 0, left: 0, right: 0 });
   const [, navigate] = useLocation();
   
   const searchRef = useRef<HTMLDivElement>(null);
@@ -68,6 +69,7 @@ export default function UniversalSearch({
       if (event.ctrlKey && event.key === 'k') {
         event.preventDefault();
         inputRef.current?.focus();
+        updateDropdownPosition();
         setIsOpen(true);
       }
       if (event.key === 'Escape') {
@@ -76,9 +78,19 @@ export default function UniversalSearch({
       }
     };
 
+    const handleResize = () => {
+      if (isOpen) {
+        updateDropdownPosition();
+      }
+    };
+
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     // Real-time search and autocomplete
@@ -153,7 +165,19 @@ export default function UniversalSearch({
     if (!isOpen) setIsOpen(true);
   };
 
+  const updateDropdownPosition = () => {
+    if (searchRef.current) {
+      const rect = searchRef.current.getBoundingClientRect();
+      setDropdownPosition({
+        top: rect.bottom + 8, // 8px gap
+        left: rect.left,
+        right: window.innerWidth - rect.right
+      });
+    }
+  };
+
   const handleInputFocus = () => {
+    updateDropdownPosition();
     setIsOpen(true);
     if (!query.trim()) {
       setSuggestions(searchService.getRecentSearches());
@@ -397,8 +421,11 @@ export default function UniversalSearch({
       {/* Enhanced Search Dropdown */}
       {isOpen && (
         <Card 
-          className="absolute top-full left-0 right-0 mt-2 z-[999999] max-h-80 shadow-2xl border backdrop-blur-sm rounded-xl bg-white dark:bg-gray-900"
+          className="fixed z-[999999] max-h-80 shadow-2xl border backdrop-blur-sm rounded-xl bg-white dark:bg-gray-900"
           style={{ 
+            top: `${dropdownPosition.top}px`,
+            left: `${dropdownPosition.left}px`,
+            right: `${dropdownPosition.right}px`,
             borderColor: 'color-mix(in srgb, var(--primary-color) 20%, color-mix(in srgb, currentColor 20%, transparent))',
             boxShadow: '0 20px 40px -12px rgba(0,0,0,0.12), 0 0 0 1px color-mix(in srgb, var(--primary-color) 8%, transparent)'
           }}>
