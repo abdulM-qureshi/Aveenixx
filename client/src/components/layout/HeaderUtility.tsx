@@ -197,57 +197,67 @@ export default function HeaderUtility() {
               )}
             </button>
             {openDropdown === 'notifications' && (
-              <div className="absolute right-0 mt-2 w-96 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-lg shadow-lg z-[99999]">
-                <div className="p-4">
-                  <h3 className="text-sm font-semibold mb-2 text-zinc-800 dark:text-zinc-200">
-                    Notifications
-                  </h3>
-                  <ul className="max-h-60 overflow-y-auto divide-y divide-zinc-100 dark:divide-zinc-700">
-                    {notificationsLoading ? (
-                      <li className="p-2 text-sm text-zinc-500 dark:text-zinc-400">
-                        Loading notifications...
-                      </li>
-                    ) : notifications.length === 0 ? (
-                      <li className="p-2 text-sm text-zinc-500 dark:text-zinc-400">
-                        No notifications yet
-                      </li>
-                    ) : (
-                      notifications.map((notification: any) => (
-                        <li
-                          key={notification.id}
-                          className="p-2 text-sm cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-100"
-                          onClick={() => {
+              <div className="absolute top-full right-0 mt-1 bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-xl z-[99999] w-80 max-w-80">
+                <div className="p-4 border-b border-gray-200 dark:border-gray-600">
+                  <h3 className="font-semibold text-sm text-gray-900 dark:text-white">Notifications</h3>
+                </div>
+                <div className="max-h-96 overflow-y-auto">
+                  {notificationsLoading ? (
+                    <div className="p-4 text-center text-gray-500 dark:text-gray-400">
+                      Loading notifications...
+                    </div>
+                  ) : notifications.length === 0 ? (
+                    <div className="p-4 text-center text-gray-500 dark:text-gray-400">
+                      No notifications yet
+                    </div>
+                  ) : (
+                    notifications.map((notification: any, index: number) => (
+                      <div 
+                        key={notification.id} 
+                        className={`p-3 hover:bg-gray-50 dark:hover:bg-gray-600 cursor-pointer ${
+                          index < notifications.length - 1 ? 'border-b border-gray-100 dark:border-gray-700' : ''
+                        }`}
+                        onClick={() => {
+                          if (notification.actionUrl) {
                             setOpenDropdown(null);
-                            if (notification.actionUrl) {
-                              setLocation(notification.actionUrl);
-                            }
-                          }}
-                        >
-                          <div className="flex items-start space-x-2">
-                            <div className={`w-2 h-2 rounded-full mt-1 flex-shrink-0 ${
-                              notification.priority === 'urgent' ? 'bg-red-500' :
-                              notification.priority === 'high' ? 'bg-orange-500' :
-                              notification.priority === 'medium' ? 'bg-blue-500' :
-                              'bg-green-500'
-                            } ${!notification.isRead ? 'animate-pulse' : ''}`}></div>
-                            <div className="flex-1">
-                              <p className="font-medium">{notification.title}</p>
-                              <p className="text-xs text-zinc-500 dark:text-zinc-400">{notification.message}</p>
-                            </div>
+                            setLocation(notification.actionUrl);
+                          }
+                        }}
+                      >
+                        <div className="flex items-start space-x-3">
+                          <div className={`w-2 h-2 rounded-full mt-2 flex-shrink-0 ${
+                            notification.priority === 'urgent' ? 'bg-red-500' :
+                            notification.priority === 'high' ? 'bg-orange-500' :
+                            notification.priority === 'medium' ? 'bg-blue-500' :
+                            'bg-green-500'
+                          } ${!notification.isRead ? 'animate-pulse' : ''}`}></div>
+                          <div className="flex-1">
+                            <p className={`text-sm ${notification.isRead ? 'text-gray-700 dark:text-gray-300' : 'text-gray-900 dark:text-white font-medium'}`}>
+                              {notification.title}
+                            </p>
+                            <p className="text-xs text-gray-500 dark:text-gray-400">
+                              {notification.message}
+                            </p>
+                            <p className="text-xs text-gray-400">
+                              {new Date(notification.createdAt).toLocaleString()}
+                            </p>
                           </div>
-                        </li>
-                      ))
-                    )}
-                  </ul>
-
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+                <div className="p-4 border-t-2 border-blue-200 dark:border-blue-700 bg-blue-50 dark:bg-blue-900/20">
                   <button
-                    onClick={() => {
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
                       setOpenDropdown(null);
                       setLocation('/notifications');
                     }}
-                    className="mt-4 w-full text-center text-blue-600 dark:text-blue-400 text-sm font-medium hover:underline"
+                    className="block w-full text-center text-base font-semibold text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 py-3 hover:underline cursor-pointer hover:bg-blue-100 dark:hover:bg-blue-800/30 rounded-lg bg-white dark:bg-gray-800 border border-blue-300 dark:border-blue-600"
                   >
-                    🔔 View all notifications
+                    View all notifications
                   </button>
                 </div>
               </div>
