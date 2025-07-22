@@ -7,6 +7,7 @@ import WeatherWidget from '../ui/WeatherWidget';
 import { useLocation, Link } from 'wouter';
 import LoginModal from '../auth/LoginModal';
 import DesktopColorPicker from '../ui/DesktopColorPicker';
+import { useQuery } from '@tanstack/react-query';
 
 
 
@@ -18,6 +19,22 @@ export default function HeaderUtility() {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [, setLocation] = useLocation();
+
+  // Fetch notifications from API
+  const { data: notifications = [], isLoading: notificationsLoading } = useQuery({
+    queryKey: ['/api/notifications'],
+    queryFn: () => fetch('/api/notifications?limit=5&unreadOnly=false').then(res => res.json()),
+    refetchInterval: 30000, // Refetch every 30 seconds
+  });
+
+  // Fetch unread count
+  const { data: countData, isLoading: countLoading } = useQuery({
+    queryKey: ['/api/notifications/count'],
+    queryFn: () => fetch('/api/notifications/count').then(res => res.json()),
+    refetchInterval: 30000, // Refetch every 30 seconds
+  });
+
+  const unreadCount = countData?.count || 0;
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -173,9 +190,11 @@ export default function HeaderUtility() {
             >
               <Bell className="w-3 h-3 mr-1" />
               <span className="hidden sm:inline text-xs">Notifications</span>
-              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
-                2
-              </span>
+              {!countLoading && unreadCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </span>
+              )}
             </button>
             {openDropdown === 'notifications' && (
               <div className="fixed top-[50px] right-[170px] bg-white dark:bg-gray-700 border dark:border-gray-600 rounded-lg shadow-xl z-[99999] w-80 max-w-80">
@@ -183,36 +202,50 @@ export default function HeaderUtility() {
                   <h3 className="font-semibold text-sm text-gray-900 dark:text-white">Notifications</h3>
                 </div>
                 <div className="max-h-96 overflow-y-auto">
-                  <div className="p-3 hover:bg-gray-50 dark:hover:bg-gray-600 border-b border-gray-100 dark:border-gray-700">
-                    <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
-                      <div>
-                        <p className="text-sm text-gray-900 dark:text-white">New order received</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">Order #12345 from John Doe</p>
-                        <p className="text-xs text-gray-400">2 minutes ago</p>
-                      </div>
+                  {notificationsLoading ? (
+                    <div className="p-4 text-center text-gray-500 dark:text-gray-400">
+                      Loading notifications...
                     </div>
-                  </div>
-                  <div className="p-3 hover:bg-gray-50 dark:hover:bg-gray-600 border-b border-gray-100 dark:border-gray-700">
-                    <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
-                      <div>
-                        <p className="text-sm text-gray-900 dark:text-white">Payment confirmed</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">Payment of $299.99 received</p>
-                        <p className="text-xs text-gray-400">5 minutes ago</p>
-                      </div>
+                  ) : notifications.length === 0 ? (
+                    <div className="p-4 text-center text-gray-500 dark:text-gray-400">
+                      No notifications yet
                     </div>
-                  </div>
-                  <div className="p-3 hover:bg-gray-50 dark:hover:bg-gray-600">
-                    <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 bg-purple-500 rounded-full mt-2 flex-shrink-0"></div>
-                      <div>
-                        <p className="text-sm text-gray-900 dark:text-white">Product restocked</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">MacBook Pro M3 is back in stock</p>
-                        <p className="text-xs text-gray-400">30 minutes ago</p>
+                  ) : (
+                    notifications.map((notification: any, index: number) => (
+                      <div 
+                        key={notification.id} 
+                        className={`p-3 hover:bg-gray-50 dark:hover:bg-gray-600 cursor-pointer ${
+                          index < notifications.length - 1 ? 'border-b border-gray-100 dark:border-gray-700' : ''
+                        }`}
+                        onClick={() => {
+                          if (notification.actionUrl) {
+                            setOpenDropdown(null);
+                            setLocation(notification.actionUrl);
+                          }
+                        }}
+                      >
+                        <div className="flex items-start space-x-3">
+                          <div className={`w-2 h-2 rounded-full mt-2 flex-shrink-0 ${
+                            notification.priority === 'urgent' ? 'bg-red-500' :
+                            notification.priority === 'high' ? 'bg-orange-500' :
+                            notification.priority === 'medium' ? 'bg-blue-500' :
+                            'bg-green-500'
+                          } ${!notification.isRead ? 'animate-pulse' : ''}`}></div>
+                          <div className="flex-1">
+                            <p className={`text-sm ${notification.isRead ? 'text-gray-700 dark:text-gray-300' : 'text-gray-900 dark:text-white font-medium'}`}>
+                              {notification.title}
+                            </p>
+                            <p className="text-xs text-gray-500 dark:text-gray-400">
+                              {notification.message}
+                            </p>
+                            <p className="text-xs text-gray-400">
+                              {new Date(notification.createdAt).toLocaleString()}
+                            </p>
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </div>
+                    ))
+                  )}
                 </div>
                 <div className="p-4 border-t-2 border-blue-200 dark:border-blue-700 bg-blue-50 dark:bg-blue-900/20">
                   <button

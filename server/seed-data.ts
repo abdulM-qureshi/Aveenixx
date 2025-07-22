@@ -1,5 +1,6 @@
 import { storage } from "./storage";
 import bcrypt from "bcryptjs";
+import { seedNotifications } from "./seed-notifications";
 
 export async function seedInitialData() {
   try {
@@ -330,6 +331,9 @@ export async function seedInitialData() {
       phone: "+1234567892",
       isActive: true
     });
+
+    // Seed notifications
+    await seedNotifications();
 
     console.log("Initial data seeded successfully!");
     console.log("Login credentials:");

@@ -11,6 +11,7 @@ import userPreferencesRoutes from "./user-preferences-routes";
 import communityRoutes from "./routes/communityRoutes";
 import creatorEconomyRoutes from "./routes/creatorEconomyRoutes";
 import rewardsRoutes from "./routes/rewardsRoutes";
+import notificationsRoutes from "./routes/notificationsRoutes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize database with sample data
@@ -274,6 +275,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Register community rewards routes
   app.use('/api/rewards', rewardsRoutes);
+
+  // Register notifications routes
+  app.use(notificationsRoutes);
 
   // Unified Import System Routes
   const { unifiedImportService } = await import('./services/unifiedImportService');

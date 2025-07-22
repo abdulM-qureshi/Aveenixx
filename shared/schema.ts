@@ -9,6 +9,8 @@ export const paymentStatusEnum = pgEnum("payment_status", ["pending", "paid", "f
 export const vendorStatusEnum = pgEnum("vendor_status", ["pending", "approved", "rejected", "suspended"]);
 export const sourcePlatformEnum = pgEnum("source_platform", ["aveenix", "amazon", "aliexpress", "walmart", "woocommerce"]);
 export const productTypeEnum = pgEnum("product_type", ["native", "affiliate", "dropship", "multivendor"]);
+export const notificationTypeEnum = pgEnum("notification_type", ["order", "message", "system", "promotion", "security"]);
+export const notificationPriorityEnum = pgEnum("notification_priority", ["low", "medium", "high", "urgent"]);
 
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
@@ -793,3 +795,29 @@ export type CommunityActivity = typeof communityActivities.$inferSelect;
 export type InsertCommunityActivity = z.infer<typeof insertCommunityActivitySchema>;
 export type ChallengeParticipation = typeof challengeParticipation.$inferSelect;
 export type InsertChallengeParticipation = z.infer<typeof insertChallengeParticipationSchema>;
+
+// Notifications System
+export const notifications = pgTable("notifications", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id"), // null for system-wide notifications
+  type: notificationTypeEnum("type").notNull(),
+  priority: notificationPriorityEnum("priority").default("medium"),
+  title: text("title").notNull(),
+  message: text("message").notNull(),
+  icon: text("icon"), // lucide icon name
+  actionUrl: text("action_url"), // URL to navigate when clicked
+  isRead: boolean("is_read").default(false),
+  isGlobal: boolean("is_global").default(false), // true for system-wide notifications
+  metadata: jsonb("metadata").$type<Record<string, any>>().default({}), // Additional notification data
+  createdAt: timestamp("created_at").defaultNow(),
+  readAt: timestamp("read_at"),
+}, (table) => [
+  index("idx_user_unread").on(table.userId, table.isRead),
+  index("idx_created_at").on(table.createdAt),
+  index("idx_type_priority").on(table.type, table.priority),
+]);
+
+// Notification schemas
+export const insertNotificationSchema = createInsertSchema(notifications);
+export type Notification = typeof notifications.$inferSelect;
+export type InsertNotification = z.infer<typeof insertNotificationSchema>;
