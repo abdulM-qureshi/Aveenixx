@@ -459,7 +459,7 @@ export default function CategoriesPage() {
       rating: parseFloat(product.rating),
       reviewCount: product.reviewCount,
       brand: product.brand,
-      categoryId: product.category.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      categoryId: product.category ? product.category.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'uncategorized',
       inStock: product.isInStock,
       isNew: product.isNew,
       isHot: false, // Can be derived from other data
@@ -626,7 +626,7 @@ export default function CategoriesPage() {
           const category = categories.find(cat => cat.id === selectedCategory);
           if (category) {
             // Check if product category matches the main category or any subcategory
-            const mainCategoryMatch = product.category.toLowerCase() === category.name.toLowerCase();
+            const mainCategoryMatch = product.category && product.category.toLowerCase() === category.name.toLowerCase();
             const validSubcategories = category.subcategories.map(sub => sub.id) || [];
             const subcategoryMatch = validSubcategories.includes(product.categoryId);
             
@@ -1387,7 +1387,7 @@ export default function CategoriesPage() {
                 
                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
                   {products
-                    .filter(product => product.isNew && (selectedCategory === 'all' || product.categoryId === selectedCategory || product.category.toLowerCase() === categories.find(cat => cat.id === selectedCategory)?.name.toLowerCase()))
+                    .filter(product => product.isNew && (selectedCategory === 'all' || product.categoryId === selectedCategory || (product.category && product.category.toLowerCase() === categories.find(cat => cat.id === selectedCategory)?.name.toLowerCase())))
                     .slice(0, 5)
                     .map((product, index) => (
                       <div 
@@ -1433,7 +1433,7 @@ export default function CategoriesPage() {
                 
                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
                   {products
-                    .filter(product => selectedCategory === 'all' || product.categoryId === selectedCategory || product.category.toLowerCase() === categories.find(cat => cat.id === selectedCategory)?.name.toLowerCase())
+                    .filter(product => selectedCategory === 'all' || product.categoryId === selectedCategory || (product.category && product.category.toLowerCase() === categories.find(cat => cat.id === selectedCategory)?.name.toLowerCase()))
                     .sort(() => Math.random() - 0.5) // Random selection for "also viewed"
                     .slice(0, 5)
                     .map((product, index) => (
@@ -1480,7 +1480,7 @@ export default function CategoriesPage() {
                 
                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
                   {products
-                    .filter(product => selectedCategory === 'all' || product.categoryId === selectedCategory || product.category.toLowerCase() === categories.find(cat => cat.id === selectedCategory)?.name.toLowerCase())
+                    .filter(product => selectedCategory === 'all' || product.categoryId === selectedCategory || (product.category && product.category.toLowerCase() === categories.find(cat => cat.id === selectedCategory)?.name.toLowerCase()))
                     .sort((a, b) => b.reviewCount - a.reviewCount) // Sort by popularity
                     .slice(0, 5)
                     .map((product, index) => (
