@@ -1,97 +1,122 @@
-import React, { useEffect, useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
-
-interface Category {
-  id: string;
-  name: string;
-  slug?: string;
-}
+// client/src/pages/StickyHeaderTestPage.tsx
+import React from "react";
+import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
+import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
+import CategoryHighlightTiles from "@/components/home/CategoryHighlightTiles";
+import AdvertisingTiles from "@/components/home/AdvertisingTiles";
+import TrustBadges from "@/components/home/TrustBadges";
+import DailyDealsSection from "@/components/home/DailyDealsSection";
+import ProductCard from "@/components/ProductCard";
+import { useQuery } from "@tanstack/react-query";
 
 export default function StickyHeaderTestPage() {
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [menuOpen, setMenuOpen] = useState(true);
-
-  // Fetch categories from API
-  useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const res = await fetch('/api/categories');
-        const data = await res.json();
-        setCategories(data);
-      } catch (err) {
-        console.error('Error fetching categories:', err);
-      }
-    };
-    fetchCategories();
-  }, []);
+  // Fetch some test products for display
+  const { data: products = [] } = useQuery({
+    queryKey: ['/api/products'],
+  });
 
   return (
-    <div className="flex flex-col min-h-screen bg-white dark:bg-black">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-white dark:bg-zinc-900 shadow">
-        <div className="flex justify-between items-center px-4 py-3 border-b border-zinc-200 dark:border-zinc-800">
-          <h1 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">Aveenix</h1>
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="flex items-center gap-2 text-sm font-medium text-primary hover:underline"
-          >
-            {menuOpen ? (
-              <>
-                <ChevronUp className="w-4 h-4" />
-                Hide Categories
-              </>
-            ) : (
-              <>
-                <ChevronDown className="w-4 h-4" />
-                Show Categories
-              </>
-            )}
-          </button>
+    <MainEcommerceLayout layoutType="full" subtitle="Test">
+      <div className="space-y-10">
+        {/* Hero Section */}
+        <HeroBannerCarousel />
+        
+        {/* Category Highlights */}
+        <div className="max-w-[1500px] mx-auto px-4">
+          <CategoryHighlightTiles />
         </div>
-      </header>
 
-      <div className="flex flex-1">
-        {/* Categories Sidebar */}
-        {menuOpen && (
-          <aside className="w-64 p-4 border-r border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
-            <h2 className="text-lg font-semibold mb-4">Categories</h2>
-            <ul className="space-y-2">
-              {categories.map((cat) => (
-                <li
-                  key={cat.id}
-                  className="text-sm text-zinc-700 dark:text-zinc-200 hover:text-primary cursor-pointer"
-                >
-                  {cat.name}
-                </li>
-              ))}
-            </ul>
-          </aside>
-        )}
+        {/* Daily Deals Section */}
+        <div className="max-w-[1500px] mx-auto px-4">
+          <DailyDealsSection />
+        </div>
+        
+        {/* Featured Products Section */}
+        <div className="max-w-[1500px] mx-auto px-4">
+          <h2 className="text-2xl font-bold mb-6 text-center">Featured Products</h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+            {(products as any[]).slice(0, 10).map((product: any) => (
+              <ProductCard 
+                key={product.id}
+                product={product}
+                wishlistProducts={[]}
+                compareProducts={[]}
+                notificationProducts={[]}
+                actualWishlistProducts={[]}
+                onToggleWishlist={() => {}}
+                onToggleCompare={() => {}}
+                onToggleNotification={() => {}}
+                onQuickView={() => {}}
+              />
+            ))}
+          </div>
+        </div>
 
-        {/* Main Content */}
-        <main className={`flex-1 transition-all duration-300 p-4 ${menuOpen ? 'ml-0' : 'ml-0'}`}>
-          <section
-            className={`rounded-xl overflow-hidden transition-all duration-300 ${
-              menuOpen ? 'h-60' : 'h-80'
-            } bg-gradient-to-r from-primary to-primary/80 flex items-center justify-center text-white font-bold text-2xl`}
-          >
-            Hero Banner
-          </section>
+        {/* Advertising Tiles */}
+        <div className="max-w-[1500px] mx-auto px-4">
+          <AdvertisingTiles />
+        </div>
 
-          {/* Placeholder for deals, featured products, etc. */}
-          <section className="mt-8">
-            <h2 className="text-xl font-semibold mb-4 text-zinc-900 dark:text-zinc-100">
-              Deals of the Day
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="bg-zinc-100 dark:bg-zinc-800 p-4 rounded-lg h-32">Product 1</div>
-              <div className="bg-zinc-100 dark:bg-zinc-800 p-4 rounded-lg h-32">Product 2</div>
-              <div className="bg-zinc-100 dark:bg-zinc-800 p-4 rounded-lg h-32">Product 3</div>
-              <div className="bg-zinc-100 dark:bg-zinc-800 p-4 rounded-lg h-32">Product 4</div>
+        {/* Trust Badges */}
+        <div className="max-w-[1500px] mx-auto px-4">
+          <TrustBadges />
+        </div>
+
+        {/* Sticky Header Test Notice */}
+        <div className="max-w-[1500px] mx-auto px-4">
+          <div className="bg-gradient-to-r from-violet-50 to-purple-50 dark:from-violet-900/20 dark:to-purple-900/20 p-6 rounded-lg border border-violet-200 dark:border-violet-700">
+            <h3 className="text-lg font-semibold mb-3 text-violet-800 dark:text-violet-200">🧪 Sticky Header Test Page</h3>
+            <div className="space-y-2 text-sm text-violet-700 dark:text-violet-300">
+              <p><strong>Purpose:</strong> This page demonstrates the full sticky header layout with real homepage components.</p>
+              <p><strong>What to Test:</strong> Scroll up and down to verify that all header sections remain fixed at the top:</p>
+              <ul className="list-disc ml-6 space-y-1">
+                <li><strong>HeaderUtility</strong> - Top utility bar with location, phone, email</li>
+                <li><strong>MainNavbar</strong> - Main navigation with logo, search, and actions</li>
+                <li><strong>SubNavbar</strong> - Category navigation and breadcrumbs</li>
+              </ul>
+              <p><strong>Expected Result:</strong> All three header sections should stick together and remain visible during scroll.</p>
             </div>
-          </section>
-        </main>
+          </div>
+        </div>
+
+        {/* Extended Content Area for Thorough Testing */}
+        <div className="max-w-[1500px] mx-auto px-4">
+          <div className="bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 p-8 rounded-lg min-h-[600px]">
+            <h3 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200">Extended Scroll Area</h3>
+            <div className="space-y-6 text-gray-700 dark:text-gray-300">
+              <p>Continue scrolling to thoroughly test the sticky header behavior. This extended content area ensures you can scroll enough to see the sticky header in action.</p>
+              
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-white dark:bg-gray-700 p-4 rounded">
+                  <h4 className="font-semibold mb-2">Test Checklist:</h4>
+                  <ul className="text-sm space-y-1">
+                    <li>✓ Header stays at top during scroll</li>
+                    <li>✓ All three sections remain visible</li>
+                    <li>✓ Content properly offset from header</li>
+                    <li>✓ No overlapping content issues</li>
+                  </ul>
+                </div>
+                <div className="bg-white dark:bg-gray-700 p-4 rounded">
+                  <h4 className="font-semibold mb-2">Components Loaded:</h4>
+                  <ul className="text-sm space-y-1">
+                    <li>✓ HeroBannerCarousel</li>
+                    <li>✓ CategoryHighlightTiles</li>
+                    <li>✓ DailyDealsSection</li>
+                    <li>✓ ProductCard Grid</li>
+                    <li>✓ AdvertisingTiles</li>
+                    <li>✓ TrustBadges</li>
+                  </ul>
+                </div>
+              </div>
+              
+              <div className="pt-8">
+                <h4 className="font-semibold mb-3">Performance Notes:</h4>
+                <p className="text-sm">This page loads real product data and demonstrates the production layout structure. The sticky header should maintain smooth scrolling performance across all sections.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </MainEcommerceLayout>
   );
 }
