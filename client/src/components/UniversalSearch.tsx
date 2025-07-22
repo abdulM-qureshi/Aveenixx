@@ -171,7 +171,7 @@ export default function UniversalSearch({
       setDropdownPosition({
         top: rect.bottom + 8, // 8px gap
         left: rect.left,
-        right: window.innerWidth - rect.right
+        right: rect.right
       });
     }
   };
@@ -425,7 +425,7 @@ export default function UniversalSearch({
           style={{ 
             top: `${dropdownPosition.top}px`,
             left: `${dropdownPosition.left}px`,
-            right: `${dropdownPosition.right}px`,
+            width: `${dropdownPosition.right - dropdownPosition.left}px`,
             borderColor: 'color-mix(in srgb, var(--primary-color) 20%, color-mix(in srgb, currentColor 20%, transparent))',
             boxShadow: '0 20px 40px -12px rgba(0,0,0,0.12), 0 0 0 1px color-mix(in srgb, var(--primary-color) 8%, transparent)'
           }}>
