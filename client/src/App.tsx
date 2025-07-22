@@ -6,7 +6,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { LocalizationProvider } from "@/components/providers/LocalizationProvider";
-import JarvisFloatingChat from "@/components/JarvisFloatingChat";
 
 // E-commerce Pages
 import HomePage from "@/pages/HomePage";
@@ -74,8 +73,7 @@ import AdminHome from "@/pages/admin/AdminHome";
 import NotificationDropdownTest from "@/pages/NotificationDropdownTest";
 // import CategoriesEnterprise from "@/pages/test/CategoriesEnterprise";
 
-// Jarvis Business Suite Pages
-import JarvisDashboard from "@/pages/jarvis/JarvisDashboard";
+// Business Suite Pages
 import Helpdesk from "@/pages/Helpdesk";
 
 // Vendor Pages
@@ -157,8 +155,7 @@ function Router() {
       {/* Admin Routes */}
       <Route path="/admin" component={AdminHome} />
       
-      {/* Jarvis Business Suite Routes */}
-      <Route path="/jarvis" component={JarvisDashboard} />
+      {/* Business Suite Routes */}
       <Route path="/helpdesk" component={Helpdesk} />
       
       {/* Vendor Routes */}
@@ -179,7 +176,6 @@ function App() {
             <TooltipProvider>
               <Toaster />
               <Router />
-              <JarvisFloatingChat />
             </TooltipProvider>
           </ThemeProvider>
         </LocalizationProvider>
