@@ -1,11 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'wouter';
 import { useQuery } from '@tanstack/react-query';
+import { createPortal } from 'react-dom';
 
 export default function NotificationDropdown() {
   const [, navigate] = useLocation();
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [buttonPosition, setButtonPosition] = useState({ top: 0, right: 0 });
 
   // Fetch notifications from API
   const { data: notifications = [], isLoading } = useQuery({
@@ -50,10 +53,22 @@ export default function NotificationDropdown() {
     }
   };
 
+  const handleButtonClick = () => {
+    if (!open && buttonRef.current) {
+      const rect = buttonRef.current.getBoundingClientRect();
+      setButtonPosition({
+        top: rect.bottom + window.scrollY + 8,
+        right: window.innerWidth - rect.right
+      });
+    }
+    setOpen(!open);
+  };
+
   return (
     <div className="relative" ref={dropdownRef}>
       <button
-        onClick={() => setOpen(!open)}
+        ref={buttonRef}
+        onClick={handleButtonClick}
         className="relative focus:outline-none text-2xl hover:text-yellow-500 transition-colors"
         title="Notifications"
       >
@@ -68,9 +83,16 @@ export default function NotificationDropdown() {
         )}
       </button>
 
-      {open && (
-        <div className="absolute right-0 mt-2 w-[500px] bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-lg shadow-2xl z-[99999]" style={{ boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)' }}>
-          {/* Updated width to 500px for better content display */}
+      {open && createPortal(
+        <div 
+          className="fixed w-[500px] bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-lg shadow-2xl z-[99999]" 
+          style={{ 
+            boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)',
+            top: `${buttonPosition.top}px`,
+            right: `${buttonPosition.right}px`
+          }}
+        >
+          {/* Portal-rendered dropdown with fixed positioning */}
           <div className="p-4 border-b-2 border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700">
             <h3 className="text-lg font-bold text-gray-900 dark:text-white">Notifications</h3>
           </div>
@@ -140,7 +162,8 @@ export default function NotificationDropdown() {
               🔔 View all notifications
             </button>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
