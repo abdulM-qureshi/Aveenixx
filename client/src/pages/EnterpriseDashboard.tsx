@@ -403,9 +403,7 @@ export default function EnterpriseDashboard() {
           { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'customer'] },
           { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'customer'] },
           { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
-          { icon: Star, label: 'Wishlist', key: 'wishlist', roles: ['superadmin', 'admin', 'customer'] },
-          // Line separator for sysadmin items
-          { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] }
+          { icon: Star, label: 'Wishlist', key: 'wishlist', roles: ['superadmin', 'admin', 'customer'] }
         ]
       },
       {
@@ -469,7 +467,8 @@ export default function EnterpriseDashboard() {
           { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] },
           { icon: Building, label: 'Module Management', key: 'module-management', roles: ['superadmin'] },
           { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
-          { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] }
+          { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] },
+          { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] }
         ]
       }
     ];
