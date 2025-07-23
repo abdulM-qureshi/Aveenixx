@@ -526,7 +526,7 @@ export default function ProductManagementDemo() {
 
         {/* Results Summary */}
         <div className="mt-6 text-center text-gray-600 dark:text-gray-400">
-          Showing {filteredProducts.length} of {mockProducts.length} products
+          Showing {filteredProducts.length} of {allProducts.length} products
           {selectedProductType !== 'all' && (
             <span> • Filtered by: {selectedProductType}</span>
           )}
