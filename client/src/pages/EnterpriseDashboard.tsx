@@ -7652,7 +7652,7 @@ export default function EnterpriseDashboard() {
       <div className="flex-1 flex flex-col min-h-0">
         {/* Top Header */}
         <header className="bg-gray-50 dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
-          <div className="flex items-center justify-between h-16 px-6">
+          <div className="max-w-[1500px] mx-auto flex items-center justify-between h-16 px-6">
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-2 text-sm">
                 <Home className="w-4 h-4 text-gray-500" />
