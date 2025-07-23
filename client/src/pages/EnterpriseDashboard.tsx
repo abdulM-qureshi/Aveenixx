@@ -7669,13 +7669,16 @@ export default function EnterpriseDashboard() {
               />
             </div>
             
-            {/* Filter and Export Buttons */}
+            {/* Filter Button */}
             <div className="flex items-center space-x-2 mr-4">
               <Button variant="outline" size="sm" className="flex items-center">
                 <Filter className="w-4 h-4 mr-2" />
                 Filter
               </Button>
-              
+            </div>
+            
+            {/* Right side elements */}
+            <div className="flex items-center space-x-4">
               {/* Export Dropdown */}
               <div className="relative export-dropdown">
                 <Button 
@@ -7727,11 +7730,6 @@ export default function EnterpriseDashboard() {
                   </div>
                 )}
               </div>
-
-            </div>
-            
-            {/* Right side elements */}
-            <div className="flex items-center space-x-4">
 
               <div className="flex items-center space-x-2">
                 
