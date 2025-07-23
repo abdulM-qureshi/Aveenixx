@@ -7681,7 +7681,7 @@ export default function EnterpriseDashboard() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="flex items-center w-48"
+                  className="flex items-center w-36"
                   onClick={() => setShowExportDropdown(!showExportDropdown)}
                 >
                   <Download className="w-4 h-4 mr-2" />
@@ -7689,7 +7689,7 @@ export default function EnterpriseDashboard() {
                 </Button>
                 
                 {showExportDropdown && (
-                  <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50">
+                  <div className="absolute right-0 mt-2 w-36 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50">
                     <div className="py-1">
                       <button
                         onClick={() => {
