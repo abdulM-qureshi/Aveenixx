@@ -405,7 +405,7 @@ export default function EnterpriseDashboard() {
           { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
           { icon: Star, label: 'Wishlist', key: 'wishlist', roles: ['superadmin', 'admin', 'customer'] },
           // Line separator for sysadmin items
-          { icon: Package, label: 'Product Management', key: 'product-management', roles: ['superadmin'] }
+          { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] }
         ]
       },
       {
@@ -1895,7 +1895,7 @@ export default function EnterpriseDashboard() {
             </Button>
             <Button variant="outline" className="h-20 flex flex-col items-center">
               <Package className="w-6 h-6 mb-2" />
-              Product Management
+              Products
             </Button>
             <Button variant="outline" className="h-20 flex flex-col items-center">
               <ShoppingCart className="w-6 h-6 mb-2" />
@@ -2384,7 +2384,7 @@ export default function EnterpriseDashboard() {
         <CardHeader>
           <CardTitle className="flex items-center">
             <Package className="w-5 h-5 mr-2" />
-            Product Management
+            Products
           </CardTitle>
         </CardHeader>
         <CardContent>
