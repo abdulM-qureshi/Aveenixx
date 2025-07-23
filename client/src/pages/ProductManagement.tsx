@@ -26,7 +26,8 @@ import {
   FileText,
   Shield,
   Monitor,
-  ChevronDown
+  ChevronDown,
+  ExternalLink
 } from 'lucide-react';
 
 import { Input } from '@/components/ui/input';
@@ -74,6 +75,16 @@ interface Product {
   createdAt: string;
 }
 
+interface WooCommerceProduct {
+  id: number;
+  name: string;
+  price: string;
+  categories: { name: string }[];
+  images: { src: string }[];
+  stock_status: string;
+  type: string;
+}
+
 export default function ProductManagement() {
   const [activeTab, setActiveTab] = useState('overview');
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
@@ -81,6 +92,11 @@ export default function ProductManagement() {
 
   const [rejectionDialog, setRejectionDialog] = useState<{ open: boolean; productId?: string }>({ open: false });
   const [rejectionReason, setRejectionReason] = useState('');
+  
+  // WooCommerce Import State
+  const [currentPage, setCurrentPage] = useState(1);
+  const [importStatus, setImportStatus] = useState<'idle' | 'importing' | 'success' | 'error'>('idle');
+  
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -103,6 +119,20 @@ export default function ProductManagement() {
     queryKey: ['/api/product-management/overview'],
     queryFn: () => fetch('/api/product-management/overview').then(res => res.json()),
     enabled: activeTab === 'overview',
+  });
+
+  // WooCommerce connection test
+  const { data: connectionTest, isLoading: testLoading } = useQuery({
+    queryKey: ['/api/woocommerce/test'],
+    queryFn: () => fetch('/api/woocommerce/test').then(res => res.json()),
+    enabled: activeTab === 'overview' || activeTab === 'import',
+  });
+
+  // Fetch WooCommerce products for import
+  const { data: wooProducts = [], isLoading: productsLoading } = useQuery({
+    queryKey: ['/api/woocommerce/products', currentPage],
+    queryFn: () => fetch(`/api/woocommerce/products?page=${currentPage}&per_page=10`).then(res => res.json()),
+    enabled: activeTab === 'import' && connectionTest?.success,
   });
 
   // Approval/Rejection mutations
@@ -167,6 +197,44 @@ export default function ProductManagement() {
     },
   });
 
+  // WooCommerce import mutation
+  const importMutation = useMutation({
+    mutationFn: async ({ page, perPage }: { page: number; perPage: number }) => {
+      const response = await fetch('/api/woocommerce/import', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ page, per_page: perPage }),
+      });
+      return response.json();
+    },
+    onSuccess: (data) => {
+      if (data.success) {
+        setImportStatus('success');
+        toast({
+          title: "Import Successful",
+          description: `Successfully imported ${data.imported} products from WooCommerce.`,
+        });
+        queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+        queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
+      } else {
+        setImportStatus('error');
+        toast({
+          title: "Import Failed",
+          description: data.error || "Failed to import products.",
+          variant: "destructive",
+        });
+      }
+    },
+    onError: () => {
+      setImportStatus('error');
+      toast({
+        title: "Import Failed",
+        description: "An error occurred during import.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleSelectAll = () => {
     if (selectedProducts.length === products.length) {
       setSelectedProducts([]);
@@ -183,7 +251,24 @@ export default function ProductManagement() {
     );
   };
 
+  // WooCommerce helper functions
+  const handleImport = async () => {
+    setImportStatus('importing');
+    importMutation.mutate({ page: currentPage, perPage: 10 });
+  };
 
+  const getImportStatusIcon = (status: string) => {
+    switch (status) {
+      case 'success':
+        return <CheckCircle className="w-4 h-4 text-green-500" />;
+      case 'error':
+        return <AlertCircle className="w-4 h-4 text-red-500" />;
+      case 'importing':
+        return <Loader2 className="w-4 h-4 animate-spin text-blue-500" />;
+      default:
+        return <Package className="w-4 h-4 text-gray-500" />;
+    }
+  };
 
   const getStatusIcon = (status: string) => {
     switch (status) {
@@ -271,10 +356,14 @@ export default function ProductManagement() {
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-4 mb-6">
           {/* Primary Tabs */}
-          <TabsList className="grid grid-cols-6">
+          <TabsList className="grid grid-cols-7">
             <TabsTrigger value="overview" className="flex items-center gap-2">
               <BarChart3 className="w-4 h-4" />
               Overview
+            </TabsTrigger>
+            <TabsTrigger value="import" className="flex items-center gap-2">
+              <Download className="w-4 h-4" />
+              Import
             </TabsTrigger>
             <TabsTrigger value="all-products" className="flex items-center gap-2">
               <Package className="w-4 h-4" />
@@ -497,6 +586,59 @@ export default function ProductManagement() {
                 </Card>
               </div>
 
+              {/* WooCommerce Connection Status */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <ExternalLink className="w-5 h-5" />
+                    WooCommerce Connection Status
+                  </CardTitle>
+                  <CardDescription>
+                    Store connection and import readiness
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {testLoading ? (
+                    <div className="flex items-center gap-2">
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Testing connection...</span>
+                    </div>
+                  ) : connectionTest?.success ? (
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="w-4 h-4 text-green-500" />
+                        <span className="text-green-600 dark:text-green-400 font-medium">
+                          Connected Successfully
+                        </span>
+                      </div>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        Found {connectionTest.sampleProducts} products available for import
+                      </p>
+                      <div className="flex items-center gap-2">
+                        <Badge variant="outline" className="bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300">
+                          Connection Active
+                        </Badge>
+                        <Button 
+                          size="sm" 
+                          onClick={() => setActiveTab('import')}
+                          className="bg-blue-600 hover:bg-blue-700"
+                        >
+                          <Download className="w-4 h-4 mr-2" />
+                          Import Products
+                        </Button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <AlertCircle className="w-4 h-4 text-red-500" />
+                      <span className="text-red-600 dark:text-red-400 font-medium">
+                        Connection Failed
+                      </span>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+
               {/* Recent Activity */}
               <Card>
                 <CardHeader>
@@ -566,6 +708,168 @@ export default function ProductManagement() {
                 </CardContent>
               </Card>
             </div>
+          )}
+        </TabsContent>
+
+        {/* Import Tab */}
+        <TabsContent value="import" className="space-y-6">
+          {/* Connection Status */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <ExternalLink className="w-5 h-5" />
+                Connection Status
+              </CardTitle>
+              <CardDescription>
+                WooCommerce store connection and health check
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {testLoading ? (
+                <div className="flex items-center gap-2">
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Testing connection...</span>
+                </div>
+              ) : connectionTest?.success ? (
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-green-500" />
+                    <span className="text-green-600 dark:text-green-400 font-medium">
+                      Connected Successfully
+                    </span>
+                  </div>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Found {connectionTest.sampleProducts} products available for import
+                  </p>
+                  <Badge variant="outline" className="bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300">
+                    Connection Active
+                  </Badge>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-red-500" />
+                  <span className="text-red-600 dark:text-red-400 font-medium">
+                    Connection Failed
+                  </span>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Import Controls */}
+          {connectionTest?.success && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Download className="w-5 h-5" />
+                  Import Products
+                </CardTitle>
+                <CardDescription>
+                  Import products from WooCommerce to AVEENIX marketplace
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center gap-4">
+                  <Button 
+                    onClick={handleImport} 
+                    disabled={!connectionTest?.success || importMutation.isPending}
+                    className="flex items-center gap-2"
+                  >
+                    {importMutation.isPending ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <Download className="w-4 h-4" />
+                    )}
+                    Import Current Page
+                  </Button>
+                  
+                  <div className="flex items-center gap-2">
+                    {getImportStatusIcon(importStatus)}
+                    <span className="text-sm capitalize">{importStatus === 'idle' ? 'Ready' : importStatus}</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* WooCommerce Products Preview */}
+          {connectionTest?.success && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Package className="w-5 h-5" />
+                  WooCommerce Products (Page {currentPage})
+                </CardTitle>
+                <CardDescription>
+                  Preview of products available for import
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {productsLoading ? (
+                  <div className="flex items-center justify-center py-8">
+                    <Loader2 className="w-8 h-8 animate-spin" />
+                    <span className="ml-2">Loading products...</span>
+                  </div>
+                ) : wooProducts.length > 0 ? (
+                  <div className="space-y-4">
+                    {wooProducts.map((product: WooCommerceProduct) => (
+                      <div key={product.id} className="flex items-start gap-4 p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
+                        {product.images && product.images.length > 0 && (
+                          <img
+                            src={product.images[0].src}
+                            alt={product.name}
+                            className="w-16 h-16 object-cover rounded-lg"
+                          />
+                        )}
+                        <div className="flex-1">
+                          <h4 className="font-medium text-lg mb-1">{product.name}</h4>
+                          <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2">
+                            <span>${product.price}</span>
+                            <span>•</span>
+                            <span>{product.categories?.map(cat => cat.name).join(', ') || 'Uncategorized'}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge variant={product.stock_status === 'instock' ? 'default' : 'secondary'}>
+                              {product.stock_status === 'instock' ? 'In Stock' : 'Out of Stock'}
+                            </Badge>
+                            <Badge variant="outline">{product.type}</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+
+                    {/* Pagination */}
+                    <div className="flex items-center justify-between pt-4 border-t">
+                      <Button 
+                        variant="outline"
+                        onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                        disabled={currentPage === 1 || productsLoading}
+                      >
+                        Previous
+                      </Button>
+                      <span className="text-sm text-gray-600 dark:text-gray-400">
+                        Page {currentPage}
+                      </span>
+                      <Button 
+                        variant="outline"
+                        onClick={() => setCurrentPage(prev => prev + 1)}
+                        disabled={wooProducts.length < 10 || productsLoading}
+                      >
+                        Next
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="text-center py-8">
+                    <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                    <h3 className="text-lg font-medium mb-2">No products found</h3>
+                    <p className="text-gray-600 dark:text-gray-400">
+                      No products available on this page.
+                    </p>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
           )}
         </TabsContent>
 
