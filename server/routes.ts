@@ -647,6 +647,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get imported product IDs from WooCommerce
+  app.get('/api/woocommerce/imported-ids', async (req, res) => {
+    try {
+      const importedIds = await storage.getImportedWooCommerceIds();
+      res.json({ importedIds });
+    } catch (error) {
+      console.error('Error fetching imported WooCommerce IDs:', error);
+      res.status(500).json({ error: 'Failed to fetch imported product IDs' });
+    }
+  });
+
   // Product Management Overview API Route
   app.get('/api/product-management/overview', async (req, res) => {
     try {

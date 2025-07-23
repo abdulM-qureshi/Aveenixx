@@ -420,6 +420,14 @@ export class DatabaseStorage implements IStorage {
     return result.rowCount || 0;
   }
 
+  async getImportedWooCommerceIds(): Promise<string[]> {
+    const result = await db.select({ externalId: products.externalId })
+      .from(products)
+      .where(eq(products.sourcePlatform, 'woocommerce'));
+    
+    return result.map(r => r.externalId).filter(Boolean);
+  }
+
   // Product Intelligence methods
   async updateProductIntelligence(productId: string, intelligenceData: any): Promise<void> {
     await db.update(products)

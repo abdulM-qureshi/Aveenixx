@@ -48,6 +48,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import ProductIntelligenceDashboard from '@/components/ProductIntelligenceDashboard';
 import ExecutiveDashboard from '@/components/ExecutiveDashboard';
 import PredictiveAnalytics from '@/components/PredictiveAnalytics';
@@ -98,6 +105,7 @@ export default function ProductManagement() {
   // WooCommerce Import State
   const [currentPage, setCurrentPage] = useState(1);
   const [importStatus, setImportStatus] = useState<'idle' | 'importing' | 'success' | 'error'>('idle');
+  const [importFilter, setImportFilter] = useState<'all' | 'unimported' | 'imported'>('all');
   
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -135,6 +143,24 @@ export default function ProductManagement() {
     queryKey: ['/api/woocommerce/products', currentPage],
     queryFn: () => fetch(`/api/woocommerce/products?page=${currentPage}&per_page=10`).then(res => res.json()),
     enabled: activeTab === 'import' && connectionTest?.success,
+  });
+
+  // Fetch imported WooCommerce product IDs
+  const { data: importedData } = useQuery({
+    queryKey: ['/api/woocommerce/imported-ids'],
+    queryFn: () => fetch('/api/woocommerce/imported-ids').then(res => res.json()),
+    enabled: activeTab === 'import' && connectionTest?.success,
+  });
+
+  const importedIds = importedData?.importedIds || [];
+
+  // Filter WooCommerce products based on import status
+  const filteredWooProducts = wooProducts.filter((product: WooCommerceProduct) => {
+    const isImported = importedIds.includes(product.id.toString());
+    
+    if (importFilter === 'imported') return isImported;
+    if (importFilter === 'unimported') return !isImported;
+    return true; // 'all' - show everything
   });
 
   // Approval/Rejection mutations
@@ -798,13 +824,32 @@ export default function ProductManagement() {
           {connectionTest?.success && (
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Package className="w-5 h-5" />
-                  WooCommerce Products (Page {currentPage})
-                </CardTitle>
-                <CardDescription>
-                  Preview of products available for import
-                </CardDescription>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <CardTitle className="flex items-center gap-2">
+                      <Package className="w-5 h-5" />
+                      WooCommerce Products (Page {currentPage})
+                    </CardTitle>
+                    <CardDescription>
+                      Preview of products available for import
+                    </CardDescription>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2">
+                      <label className="text-sm font-medium">Filter:</label>
+                      <Select value={importFilter} onValueChange={(value: 'all' | 'unimported' | 'imported') => setImportFilter(value)}>
+                        <SelectTrigger className="w-40">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Products</SelectItem>
+                          <SelectItem value="unimported">Not Imported</SelectItem>
+                          <SelectItem value="imported">Already Imported</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </div>
               </CardHeader>
               <CardContent>
                 {productsLoading ? (
@@ -812,9 +857,11 @@ export default function ProductManagement() {
                     <Loader2 className="w-8 h-8 animate-spin" />
                     <span className="ml-2">Loading products...</span>
                   </div>
-                ) : wooProducts.length > 0 ? (
+                ) : filteredWooProducts.length > 0 ? (
                   <div className="space-y-4">
-                    {wooProducts.map((product: WooCommerceProduct) => (
+                    {filteredWooProducts.map((product: WooCommerceProduct) => {
+                      const isImported = importedIds.includes(product.id.toString());
+                      return (
                       <div key={product.id} className="flex items-start gap-4 p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
                         {product.images && product.images.length > 0 && (
                           <img
@@ -835,10 +882,16 @@ export default function ProductManagement() {
                               {product.stock_status === 'instock' ? 'In Stock' : 'Out of Stock'}
                             </Badge>
                             <Badge variant="outline">{product.type}</Badge>
+                            {isImported && (
+                              <Badge variant="default" className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                                Already Imported
+                              </Badge>
+                            )}
                           </div>
                         </div>
                       </div>
-                    ))}
+                      );
+                    })}
 
                     {/* Pagination */}
                     <div className="flex items-center justify-between pt-4 border-t">
@@ -866,7 +919,12 @@ export default function ProductManagement() {
                     <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
                     <h3 className="text-lg font-medium mb-2">No products found</h3>
                     <p className="text-gray-600 dark:text-gray-400">
-                      No products available on this page.
+                      {importFilter === 'imported' 
+                        ? 'No imported products found on this page. Try changing the filter or page number.' 
+                        : importFilter === 'unimported' 
+                        ? 'All products on this page have already been imported. Try changing the filter or page number.'
+                        : 'No products available on this page. Try a different page number.'
+                      }
                     </p>
                   </div>
                 )}
