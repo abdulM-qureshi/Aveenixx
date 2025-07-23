@@ -7724,100 +7724,8 @@ export default function EnterpriseDashboard() {
               </div>
             </div>
             
+            {/* Right side elements - Role Switching remains, notifications/dark mode removed as they exist in top header */}
             <div className="flex items-center space-x-4">
-              <div className="relative notification-dropdown">
-                <button
-                  onClick={() => setShowNotifications(!showNotifications)}
-                  className="relative p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-                >
-                  <Bell className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                  <span 
-                    className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-xs flex items-center justify-center text-white animate-pulse"
-                    style={{ backgroundColor: 'var(--primary-color)' }}
-                  >
-                    3
-                  </span>
-                </button>
-                
-                {/* Notification Dropdown */}
-                {showNotifications && (
-                  <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50">
-                    <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-medium text-gray-900 dark:text-white">Notifications</h3>
-                        <Button variant="ghost" size="sm">
-                          <Check className="w-4 h-4 mr-1" />
-                          Mark All Read
-                        </Button>
-                      </div>
-                    </div>
-                    
-                    <div className="max-h-64 overflow-y-auto">
-                      {[
-                        {
-                          id: 1,
-                          type: 'success',
-                          title: 'Order Completed',
-                          message: 'Order #12345 has been successfully processed',
-                          time: '2 minutes ago',
-                          unread: true
-                        },
-                        {
-                          id: 2,
-                          type: 'warning',
-                          title: 'Low Stock Alert',
-                          message: 'Product inventory is running low',
-                          time: '15 minutes ago',
-                          unread: true
-                        },
-                        {
-                          id: 3,
-                          type: 'info',
-                          title: 'System Update',
-                          message: 'New features have been deployed',
-                          time: '1 hour ago',
-                          unread: false
-                        }
-                      ].map((notification) => (
-                        <div key={notification.id} className={`p-3 border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors ${
-                          notification.unread ? 'bg-blue-50 dark:bg-blue-900/20' : ''
-                        }`}>
-                          <div className="flex items-start space-x-3">
-                            <div className={`w-2 h-2 mt-2 rounded-full ${
-                              notification.type === 'success' ? 'bg-green-500' :
-                              notification.type === 'warning' ? 'bg-yellow-500' :
-                              'bg-blue-500'
-                            } ${notification.unread ? 'animate-pulse' : ''}`} />
-                            <div className="flex-1">
-                              <p className="font-medium text-gray-900 dark:text-white text-sm">
-                                {notification.title}
-                              </p>
-                              <p className="text-gray-600 dark:text-gray-400 text-xs">
-                                {notification.message}
-                              </p>
-                              <p className="text-gray-500 dark:text-gray-500 text-xs mt-1">
-                                {notification.time}
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    
-                    <div className="p-3 border-t border-gray-200 dark:border-gray-700">
-                      <Button 
-                        variant="ghost" 
-                        size="sm" 
-                        className="w-full"
-                        onClick={() => setLocation('/notifications')}
-                      >
-                        View All Notifications
-                      </Button>
-                    </div>
-                  </div>
-                )}
-              </div>
-              
               {/* Role Switching Dropdown */}
               <div className="relative role-dropdown">
                 <Button 
@@ -7872,19 +7780,6 @@ export default function EnterpriseDashboard() {
                   </div>
                 )}
               </div>
-
-              {/* Dark Mode Toggle */}
-              <button
-                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-                title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              >
-                {theme === 'dark' ? (
-                  <Sun className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                ) : (
-                  <Moon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                )}
-              </button>
 
               <div className="flex items-center space-x-2">
                 
