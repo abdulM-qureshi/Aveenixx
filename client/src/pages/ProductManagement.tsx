@@ -24,7 +24,8 @@ import {
   BarChart3,
   Target,
   FileText,
-  Shield
+  Shield,
+  Monitor
 } from 'lucide-react';
 
 import { Input } from '@/components/ui/input';
@@ -45,6 +46,7 @@ import PerformanceBenchmarking from '@/components/PerformanceBenchmarking';
 import QualityAssurance from '@/components/QualityAssurance';
 import InventorySourcing from '@/components/InventorySourcing';
 import SecurityCompliance from '@/components/SecurityCompliance';
+import AdvancedUserExperience from '@/components/AdvancedUserExperience';
 
 interface Product {
   id: string;
@@ -272,7 +274,7 @@ export default function ProductManagement() {
           </div>
           
           <div className="flex">
-            <TabsList className="grid grid-cols-5">
+            <TabsList className="grid grid-cols-4">
               <TabsTrigger value="executive" className="flex items-center gap-2">
                 <BarChart3 className="w-4 h-4" />
                 Executive
@@ -289,6 +291,11 @@ export default function ProductManagement() {
                 <FileText className="w-4 h-4" />
                 Reports
               </TabsTrigger>
+            </TabsList>
+          </div>
+          
+          <div className="flex">
+            <TabsList className="grid grid-cols-4">
               <TabsTrigger value="quality" className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4" />
                 Quality
@@ -300,6 +307,10 @@ export default function ProductManagement() {
               <TabsTrigger value="security" className="flex items-center gap-2">
                 <Shield className="w-4 h-4" />
                 Security
+              </TabsTrigger>
+              <TabsTrigger value="user-experience" className="flex items-center gap-2">
+                <Monitor className="w-4 h-4" />
+                User Experience
               </TabsTrigger>
             </TabsList>
           </div>
@@ -570,6 +581,11 @@ export default function ProductManagement() {
         {/* Advanced Security & Compliance Tab */}
         <TabsContent value="security" className="space-y-4">
           <SecurityCompliance />
+        </TabsContent>
+
+        {/* Advanced User Experience Tab */}
+        <TabsContent value="user-experience" className="space-y-4">
+          <AdvancedUserExperience />
         </TabsContent>
       </Tabs>
 
