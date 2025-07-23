@@ -7357,6 +7357,26 @@ export default function EnterpriseDashboard() {
                     Systems Control
                   </p>
                 )}
+                {userRole === 'admin' && (
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                    Platform Management
+                  </p>
+                )}
+                {userRole === 'vendor' && (
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                    Sales & Products
+                  </p>
+                )}
+                {userRole === 'customer' && (
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                    Shopping & Orders
+                  </p>
+                )}
+                {userRole === 'business' && (
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                    Business Tools
+                  </p>
+                )}
               </div>
             </div>
           </div>
