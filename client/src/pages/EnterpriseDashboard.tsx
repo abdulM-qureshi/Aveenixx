@@ -325,8 +325,11 @@ export default function EnterpriseDashboard() {
       if (showUserDropdown && !(event.target as Element).closest('.user-dropdown')) {
         setShowUserDropdown(false);
       }
-      if (showHeaderDropdown && !(event.target as Element).closest('.header-dropdown')) {
-        setShowHeaderDropdown(false);
+      if (showExportDropdown && !(event.target as Element).closest('.export-dropdown')) {
+        setShowExportDropdown(false);
+      }
+      if (showProfileDropdown && !(event.target as Element).closest('.header-dropdown')) {
+        setShowProfileDropdown(false);
       }
       if (showNotifications && !(event.target as Element).closest('.notification-dropdown')) {
         setShowNotifications(false);
@@ -338,7 +341,7 @@ export default function EnterpriseDashboard() {
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [showUserDropdown, showHeaderDropdown, showBulkActions]);
+  }, [showUserDropdown, showExportDropdown, showProfileDropdown, showBulkActions]);
 
   // Comprehensive navigation structure for AVEENIX platform
   const getNavigationSections = () => {
