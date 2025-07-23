@@ -7689,7 +7689,7 @@ export default function EnterpriseDashboard() {
                 </Button>
                 
                 {showExportDropdown && (
-                  <div className="absolute right-0 mt-2 min-w-max w-80 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50">
+                  <div className="fixed right-4 top-20 min-w-max w-80 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50">
                     <div className="py-2">
                       <button
                         onClick={() => {
