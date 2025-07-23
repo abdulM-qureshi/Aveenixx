@@ -422,14 +422,14 @@ export default function EnterpriseDashboard() {
         label: 'Vendor',
         icon: Store,
         items: [
-          { icon: ShoppingCart, label: 'Orders', key: 'vendor-orders', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Package, label: 'Products', key: 'products', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Upload, label: 'Upload Product', key: 'upload-product', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Grid3X3, label: 'Product Gallery', key: 'product-gallery', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Users, label: 'Customers', key: 'customers', roles: ['superadmin', 'admin', 'vendor'] },
           { icon: BarChart3, label: 'Analytics', key: 'vendor-analytics', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Users, label: 'Customers', key: 'customers', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: ShoppingCart, label: 'Orders', key: 'vendor-orders', roles: ['superadmin', 'admin', 'vendor'] },
           { icon: DollarSign, label: 'Payouts', key: 'payouts', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: FileText, label: 'Reports', key: 'reports', roles: ['superadmin', 'admin', 'vendor'] }
+          { icon: Grid3X3, label: 'Product Gallery', key: 'product-gallery', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Package, label: 'Products', key: 'products', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: FileText, label: 'Reports', key: 'reports', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Upload, label: 'Upload Product', key: 'upload-product', roles: ['superadmin', 'admin', 'vendor'] }
         ]
       },
       
