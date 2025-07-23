@@ -41,6 +41,7 @@ import {
   CheckCircle,
   AlertCircle,
   XCircle,
+  Check,
   Grid3X3,
   List,
   PieChart,
@@ -979,6 +980,194 @@ export default function EnterpriseDashboard() {
     };
     
     return await callExternalAPI(apiEndpoints.export, exportData);
+  };
+
+  // Export handler functions
+  const handleExportPDF = () => {
+    // Generate PDF export
+    const printWindow = window.open('', '_blank');
+    const content = `
+      <html>
+        <head>
+          <title>AVEENIX Dashboard Export - ${new Date().toLocaleDateString()}</title>
+          <style>
+            body { font-family: Arial, sans-serif; margin: 20px; }
+            h1 { color: #333; border-bottom: 2px solid #f59e0b; }
+            h2 { color: #666; margin-top: 30px; }
+            .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 20px 0; }
+            .stat-card { border: 1px solid #ddd; padding: 15px; border-radius: 8px; }
+            .stat-value { font-size: 24px; font-weight: bold; color: #f59e0b; }
+            .stat-label { color: #666; font-size: 14px; }
+            .activity-item { border-bottom: 1px solid #eee; padding: 10px 0; }
+            .footer { margin-top: 40px; text-align: center; color: #999; }
+          </style>
+        </head>
+        <body>
+          <h1>AVEENIX Dashboard Report</h1>
+          <p><strong>Generated:</strong> ${new Date().toLocaleString()}</p>
+          <p><strong>User Role:</strong> ${userRole.charAt(0).toUpperCase() + userRole.slice(1)}</p>
+          
+          <h2>Dashboard Statistics</h2>
+          <div class="stat-grid">
+            ${dashboardData.stats?.map(stat => `
+              <div class="stat-card">
+                <div class="stat-value">${stat.value}</div>
+                <div class="stat-label">${stat.title}</div>
+              </div>
+            `).join('') || '<p>No statistics available</p>'}
+          </div>
+          
+          <h2>Recent Activity</h2>
+          ${dashboardData.recentActivity?.map(activity => `
+            <div class="activity-item">
+              <strong>${activity.action}</strong><br>
+              <small>${activity.user} • ${activity.time}</small>
+            </div>
+          `).join('') || '<p>No recent activity</p>'}
+          
+          <div class="footer">
+            <p>AVEENIX Hub Dashboard Export | ${new Date().getFullYear()}</p>
+          </div>
+        </body>
+      </html>
+    `;
+    
+    if (printWindow) {
+      printWindow.document.write(content);
+      printWindow.document.close();
+      printWindow.focus();
+      setTimeout(() => {
+        printWindow.print();
+        printWindow.close();
+      }, 250);
+    }
+    
+    logUserAction('export_pdf', { timestamp: new Date().toISOString() });
+  };
+
+  const handleExportExcel = () => {
+    // Generate CSV data for Excel
+    const csvData = [];
+    csvData.push(['AVEENIX Dashboard Export', '', '', '']);
+    csvData.push(['Generated', new Date().toLocaleString(), '', '']);
+    csvData.push(['User Role', userRole.charAt(0).toUpperCase() + userRole.slice(1), '', '']);
+    csvData.push(['', '', '', '']);
+    
+    // Add statistics
+    csvData.push(['Dashboard Statistics', '', '', '']);
+    csvData.push(['Metric', 'Value', 'Change', 'Type']);
+    if (dashboardData.stats) {
+      dashboardData.stats.forEach(stat => {
+        csvData.push([stat.title, stat.value, stat.change || '', stat.color || '']);
+      });
+    }
+    
+    csvData.push(['', '', '', '']);
+    
+    // Add recent activity
+    csvData.push(['Recent Activity', '', '', '']);
+    csvData.push(['Action', 'User', 'Time', 'Status']);
+    if (dashboardData.recentActivity) {
+      dashboardData.recentActivity.forEach(activity => {
+        csvData.push([activity.action, activity.user, activity.time, activity.status || '']);
+      });
+    }
+    
+    // Convert to CSV string
+    const csvContent = csvData.map(row => 
+      row.map(cell => `"${cell.toString().replace(/"/g, '""')}"`).join(',')
+    ).join('\n');
+    
+    // Create and download file
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', `aveenix-dashboard-${new Date().toISOString().split('T')[0]}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    logUserAction('export_excel', { timestamp: new Date().toISOString() });
+  };
+
+  const handleExportChart = () => {
+    // Generate chart image export
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    
+    canvas.width = 800;
+    canvas.height = 600;
+    
+    // Fill background
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Add title
+    ctx.fillStyle = '#333333';
+    ctx.font = 'bold 24px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('AVEENIX Dashboard Statistics', canvas.width / 2, 40);
+    
+    // Add subtitle
+    ctx.font = '16px Arial';
+    ctx.fillStyle = '#666666';
+    ctx.fillText(`Generated on ${new Date().toLocaleDateString()}`, canvas.width / 2, 70);
+    
+    // Draw chart bars if stats available
+    if (dashboardData.stats && dashboardData.stats.length > 0) {
+      const barWidth = (canvas.width - 100) / dashboardData.stats.length;
+      const maxHeight = 300;
+      const baseY = 500;
+      
+      // Find max value for scaling
+      const values = dashboardData.stats.map(stat => {
+        const numValue = parseFloat(stat.value.replace(/[^0-9.-]/g, ''));
+        return isNaN(numValue) ? 0 : numValue;
+      });
+      const maxValue = Math.max(...values, 1);
+      
+      dashboardData.stats.forEach((stat, index) => {
+        const numValue = parseFloat(stat.value.replace(/[^0-9.-]/g, ''));
+        const normalizedValue = isNaN(numValue) ? 0 : numValue;
+        const barHeight = (normalizedValue / maxValue) * maxHeight;
+        
+        const x = 50 + index * barWidth + barWidth * 0.1;
+        const barWidthActual = barWidth * 0.8;
+        
+        // Draw bar
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(x, baseY - barHeight, barWidthActual, barHeight);
+        
+        // Add value label
+        ctx.fillStyle = '#333333';
+        ctx.font = '14px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(stat.value, x + barWidthActual / 2, baseY - barHeight - 10);
+        
+        // Add stat label
+        ctx.font = '12px Arial';
+        ctx.fillText(stat.title, x + barWidthActual / 2, baseY + 20);
+      });
+    }
+    
+    // Download chart
+    canvas.toBlob((blob) => {
+      if (blob) {
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', `aveenix-dashboard-chart-${new Date().toISOString().split('T')[0]}.png`);
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    });
+    
+    logUserAction('export_chart', { timestamp: new Date().toISOString() });
   };
 
   // Data import functionality
@@ -7481,10 +7670,58 @@ export default function EnterpriseDashboard() {
                 <Filter className="w-4 h-4 mr-2" />
                 Filter
               </Button>
-              <Button variant="outline" size="sm" className="flex items-center">
-                <Download className="w-4 h-4 mr-2" />
-                Export
-              </Button>
+              
+              {/* Export Dropdown */}
+              <div className="relative export-dropdown">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="flex items-center"
+                  onClick={() => setShowHeaderDropdown(!showHeaderDropdown)}
+                >
+                  <Download className="w-4 h-4 mr-2" />
+                  Export
+                </Button>
+                
+                {showHeaderDropdown && (
+                  <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50">
+                    <div className="py-1">
+                      <button
+                        onClick={() => {
+                          handleExportPDF();
+                          setShowHeaderDropdown(false);
+                        }}
+                        className="flex items-center w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                      >
+                        <FileText className="w-4 h-4 mr-3" />
+                        Export as PDF
+                      </button>
+                      
+                      <button
+                        onClick={() => {
+                          handleExportExcel();
+                          setShowHeaderDropdown(false);
+                        }}
+                        className="flex items-center w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                      >
+                        <Grid3X3 className="w-4 h-4 mr-3" />
+                        Export as Excel
+                      </button>
+                      
+                      <button
+                        onClick={() => {
+                          handleExportChart();
+                          setShowHeaderDropdown(false);
+                        }}
+                        className="flex items-center w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                      >
+                        <BarChart3 className="w-4 h-4 mr-3" />
+                        Export Chart
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
             
             <div className="flex items-center space-x-4">
