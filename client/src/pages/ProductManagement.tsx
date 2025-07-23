@@ -42,6 +42,7 @@ import PredictiveAnalytics from '@/components/PredictiveAnalytics';
 import CustomReportBuilder from '@/components/CustomReportBuilder';
 import PerformanceBenchmarking from '@/components/PerformanceBenchmarking';
 import QualityAssurance from '@/components/QualityAssurance';
+import InventorySourcing from '@/components/InventorySourcing';
 
 interface Product {
   id: string;
@@ -289,6 +290,10 @@ export default function ProductManagement() {
               <TabsTrigger value="quality" className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4" />
                 Quality
+              </TabsTrigger>
+              <TabsTrigger value="inventory" className="flex items-center gap-2">
+                <Package className="w-4 h-4" />
+                Inventory
               </TabsTrigger>
             </TabsList>
           </div>
@@ -549,6 +554,11 @@ export default function ProductManagement() {
         {/* Quality Assurance Tab */}
         <TabsContent value="quality" className="space-y-4">
           <QualityAssurance />
+        </TabsContent>
+
+        {/* Inventory & Sourcing Intelligence Tab */}
+        <TabsContent value="inventory" className="space-y-4">
+          <InventorySourcing />
         </TabsContent>
       </Tabs>
 

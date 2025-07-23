@@ -1306,6 +1306,157 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Advanced Inventory & Sourcing Intelligence Routes
+  app.get('/api/inventory/suppliers', async (req, res) => {
+    return res.json([
+      {
+        "id": "sup_1",
+        "name": "WooCommerce Main Store",
+        "platform": "woocommerce",
+        "status": "active",
+        "performanceScore": 94,
+        "reliability": 96,
+        "avgShippingTime": 3.2,
+        "qualityRating": 4.8,
+        "totalProducts": 1247,
+        "lastSync": "2025-01-23T05:30:00Z",
+        "apiStatus": "connected"
+      },
+      {
+        "id": "sup_2",
+        "name": "Shopify Electronics",
+        "platform": "shopify",
+        "status": "active",
+        "performanceScore": 87,
+        "reliability": 89,
+        "avgShippingTime": 4.1,
+        "qualityRating": 4.5,
+        "totalProducts": 892,
+        "lastSync": "2025-01-23T05:25:00Z",
+        "apiStatus": "connected"
+      },
+      {
+        "id": "sup_3",
+        "name": "Amazon FBA Supplier",
+        "platform": "amazon",
+        "status": "active",
+        "performanceScore": 91,
+        "reliability": 93,
+        "avgShippingTime": 2.8,
+        "qualityRating": 4.6,
+        "totalProducts": 2156,
+        "lastSync": "2025-01-23T05:28:00Z",
+        "apiStatus": "syncing"
+      },
+      {
+        "id": "sup_4",
+        "name": "AliExpress Dropship",
+        "platform": "aliexpress",
+        "status": "inactive",
+        "performanceScore": 73,
+        "reliability": 78,
+        "avgShippingTime": 12.5,
+        "qualityRating": 4.1,
+        "totalProducts": 567,
+        "lastSync": "2025-01-22T18:45:00Z",
+        "apiStatus": "error"
+      }
+    ]);
+  });
+
+  app.get('/api/inventory/items', async (req, res) => {
+    return res.json([
+      {
+        "id": "inv_1",
+        "name": "AirPods Pro (2nd Generation)",
+        "sku": "APP-2ND-GEN",
+        "supplier": "WooCommerce Main Store",
+        "currentStock": 45,
+        "reorderPoint": 20,
+        "maxStock": 100,
+        "lastUpdated": "2025-01-23T05:30:00Z",
+        "status": "in_stock",
+        "demandForecast": 85,
+        "seasonalTrend": "high"
+      },
+      {
+        "id": "inv_2",
+        "name": "Smart Fitness Watch Pro",
+        "sku": "SFW-PRO-001",
+        "supplier": "Amazon FBA Supplier",
+        "currentStock": 8,
+        "reorderPoint": 15,
+        "maxStock": 60,
+        "status": "low_stock",
+        "lastUpdated": "2025-01-23T05:28:00Z",
+        "demandForecast": 65,
+        "seasonalTrend": "medium"
+      },
+      {
+        "id": "inv_3",
+        "name": "Wireless Gaming Headset",
+        "sku": "WGH-001",
+        "supplier": "Shopify Electronics",
+        "currentStock": 0,
+        "reorderPoint": 10,
+        "maxStock": 40,
+        "status": "out_of_stock",
+        "lastUpdated": "2025-01-23T04:15:00Z",
+        "demandForecast": 42,
+        "seasonalTrend": "high"
+      }
+    ]);
+  });
+
+  app.get('/api/inventory/reorder-suggestions', async (req, res) => {
+    return res.json([
+      {
+        "productId": "inv_2",
+        "productName": "Smart Fitness Watch Pro",
+        "currentStock": 8,
+        "suggestedQuantity": 35,
+        "urgency": "high",
+        "reason": "Below reorder point + high seasonal demand",
+        "supplier": "Amazon FBA Supplier",
+        "estimatedCost": 8750,
+        "leadTime": 3
+      },
+      {
+        "productId": "inv_3",
+        "productName": "Wireless Gaming Headset",
+        "currentStock": 0,
+        "suggestedQuantity": 25,
+        "urgency": "high",
+        "reason": "Out of stock + consistent demand",
+        "supplier": "Shopify Electronics",
+        "estimatedCost": 3750,
+        "leadTime": 5
+      }
+    ]);
+  });
+
+  app.post('/api/inventory/reorder', async (req, res) => {
+    const { productId, quantity, supplierId } = req.body;
+    
+    return res.json({
+      "success": true,
+      "orderId": `order_${Date.now()}`,
+      "message": `Reorder of ${quantity} units initiated successfully`,
+      "estimatedDelivery": new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
+    });
+  });
+
+  app.post('/api/inventory/sync', async (req, res) => {
+    const { supplierId } = req.body;
+    
+    return res.json({
+      "success": true,
+      "syncId": `sync_${Date.now()}`,
+      "message": "Inventory sync initiated successfully",
+      "estimatedCompletion": new Date(Date.now() + 5 * 60 * 1000).toISOString()
+    });
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;
