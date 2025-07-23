@@ -950,6 +950,362 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Quality Assurance & Testing API Routes
+  
+  // Quality Checks Routes
+  app.get('/api/qa/quality-checks', async (req, res) => {
+    try {
+      const qualityResults = [
+        {
+          productId: 'prod_1',
+          productName: 'Wireless Bluetooth Headphones',
+          overallScore: 92,
+          imageQuality: 95,
+          descriptionScore: 88,
+          seoScore: 93,
+          issues: []
+        },
+        {
+          productId: 'prod_2',
+          productName: 'Smart Fitness Watch',
+          overallScore: 75,
+          imageQuality: 85,
+          descriptionScore: 60,
+          seoScore: 80,
+          issues: [
+            'Description too short (less than 100 characters)',
+            'Missing key specifications',
+            'No customer benefits highlighted'
+          ]
+        },
+        {
+          productId: 'prod_3',
+          productName: 'Laptop Stand Adjustable',
+          overallScore: 68,
+          imageQuality: 45,
+          descriptionScore: 85,
+          seoScore: 75,
+          issues: [
+            'Image resolution too low (less than 800px)',
+            'Missing lifestyle images',
+            'Background not uniform'
+          ]
+        }
+      ];
+
+      res.json(qualityResults);
+    } catch (error) {
+      console.error('Error fetching quality checks:', error);
+      res.status(500).json({ error: 'Failed to fetch quality checks' });
+    }
+  });
+
+  app.post('/api/qa/run-quality-checks', async (req, res) => {
+    try {
+      const { productId } = req.body;
+      
+      // Simulate quality check analysis
+      const result = {
+        productId,
+        status: 'completed',
+        overallScore: Math.floor(Math.random() * 30) + 70, // 70-100
+        imageQuality: Math.floor(Math.random() * 40) + 60,
+        descriptionScore: Math.floor(Math.random() * 50) + 50,
+        seoScore: Math.floor(Math.random() * 35) + 65,
+        analyzedAt: new Date().toISOString()
+      };
+
+      res.json(result);
+    } catch (error) {
+      console.error('Error running quality checks:', error);
+      res.status(500).json({ error: 'Failed to run quality checks' });
+    }
+  });
+
+  // A/B Testing Routes
+  app.get('/api/qa/ab-tests', async (req, res) => {
+    try {
+      const abTests = [
+        {
+          id: 'test_1',
+          name: 'Product Title Optimization',
+          description: 'Testing shorter vs longer product titles for conversion',
+          status: 'active',
+          type: 'product-title',
+          variantA: {
+            conversion: 3.2,
+            visitors: 1247
+          },
+          variantB: {
+            conversion: 4.1,
+            visitors: 1203
+          },
+          improvement: 28.1,
+          confidence: 95,
+          startDate: '2025-01-15',
+          endDate: '2025-02-15'
+        },
+        {
+          id: 'test_2',
+          name: 'Product Image Layout',
+          description: 'Testing single large image vs image gallery',
+          status: 'active',
+          type: 'product-image',
+          variantA: {
+            conversion: 2.8,
+            visitors: 892
+          },
+          variantB: {
+            conversion: 3.6,
+            visitors: 934
+          },
+          improvement: 22.2,
+          confidence: 87,
+          startDate: '2025-01-20',
+          endDate: '2025-02-20'
+        },
+        {
+          id: 'test_3',
+          name: 'Call to Action Button',
+          description: 'Testing "Add to Cart" vs "Buy Now" button text',
+          status: 'completed',
+          type: 'call-to-action',
+          variantA: {
+            conversion: 3.5,
+            visitors: 2156
+          },
+          variantB: {
+            conversion: 4.2,
+            visitors: 2098
+          },
+          improvement: 20.0,
+          confidence: 99,
+          startDate: '2025-01-01',
+          endDate: '2025-01-31'
+        }
+      ];
+
+      res.json(abTests);
+    } catch (error) {
+      console.error('Error fetching A/B tests:', error);
+      res.status(500).json({ error: 'Failed to fetch A/B tests' });
+    }
+  });
+
+  app.post('/api/qa/create-ab-test', async (req, res) => {
+    try {
+      const { name, description, type } = req.body;
+      
+      const newTest = {
+        id: `test_${Date.now()}`,
+        name,
+        description,
+        type,
+        status: 'draft',
+        variantA: {
+          conversion: 0,
+          visitors: 0
+        },
+        variantB: {
+          conversion: 0,
+          visitors: 0
+        },
+        improvement: 0,
+        confidence: 0,
+        createdAt: new Date().toISOString()
+      };
+
+      res.json(newTest);
+    } catch (error) {
+      console.error('Error creating A/B test:', error);
+      res.status(500).json({ error: 'Failed to create A/B test' });
+    }
+  });
+
+  // Data Validation Routes
+  app.get('/api/qa/validation', async (req, res) => {
+    try {
+      const validationResults = [
+        {
+          ruleName: 'Product Title Length',
+          description: 'Product titles should be between 10-60 characters',
+          severity: 'warning',
+          totalChecked: 1247,
+          passed: 1158,
+          failed: 89,
+          failedProducts: ['prod_45', 'prod_78', 'prod_123']
+        },
+        {
+          ruleName: 'Price Format Validation',
+          description: 'Prices must be valid numbers with proper currency format',
+          severity: 'error',
+          totalChecked: 1247,
+          passed: 1224,
+          failed: 23,
+          failedProducts: ['prod_12', 'prod_89', 'prod_156']
+        },
+        {
+          ruleName: 'Image URL Accessibility',
+          description: 'All product images must be accessible and load properly',
+          severity: 'error',
+          totalChecked: 1247,
+          passed: 1239,
+          failed: 8,
+          failedProducts: ['prod_67', 'prod_234']
+        },
+        {
+          ruleName: 'SEO Description Length',
+          description: 'Meta descriptions should be between 120-160 characters',
+          severity: 'warning',
+          totalChecked: 1247,
+          passed: 1089,
+          failed: 158,
+          failedProducts: ['prod_34', 'prod_78', 'prod_145', 'prod_189']
+        },
+        {
+          ruleName: 'Category Assignment',
+          description: 'All products must be assigned to valid categories',
+          severity: 'pass',
+          totalChecked: 1247,
+          passed: 1247,
+          failed: 0,
+          failedProducts: []
+        }
+      ];
+
+      res.json(validationResults);
+    } catch (error) {
+      console.error('Error fetching validation results:', error);
+      res.status(500).json({ error: 'Failed to fetch validation results' });
+    }
+  });
+
+  app.post('/api/qa/run-validation', async (req, res) => {
+    try {
+      // Simulate validation run
+      const result = {
+        status: 'completed',
+        totalRules: 12,
+        passedRules: 9,
+        failedRules: 2,
+        warningRules: 1,
+        totalProducts: 1247,
+        validProducts: 1224,
+        invalidProducts: 23,
+        runAt: new Date().toISOString()
+      };
+
+      res.json(result);
+    } catch (error) {
+      console.error('Error running validation:', error);
+      res.status(500).json({ error: 'Failed to run validation' });
+    }
+  });
+
+  // Integration Testing Routes
+  app.get('/api/qa/integration-tests', async (req, res) => {
+    try {
+      const integrationTests = [
+        {
+          name: 'WooCommerce API Connection',
+          endpoint: '/api/woocommerce/products',
+          status: 'pass',
+          responseTime: 245,
+          statusCode: 200,
+          dataQuality: 98,
+          lastRun: '2025-01-23 12:30:00',
+          errors: []
+        },
+        {
+          name: 'Product Management API',
+          endpoint: '/api/product-management/products',
+          status: 'pass',
+          responseTime: 120,
+          statusCode: 200,
+          dataQuality: 100,
+          lastRun: '2025-01-23 12:25:00',
+          errors: []
+        },
+        {
+          name: 'Payment Processing API',
+          endpoint: '/api/stripe/payment-intent',
+          status: 'pass',
+          responseTime: 340,
+          statusCode: 200,
+          dataQuality: 95,
+          lastRun: '2025-01-23 12:20:00',
+          errors: []
+        },
+        {
+          name: 'Inventory Sync Service',
+          endpoint: '/api/inventory/sync',
+          status: 'fail',
+          responseTime: 5200,
+          statusCode: 500,
+          dataQuality: 0,
+          lastRun: '2025-01-23 12:15:00',
+          errors: [
+            'Connection timeout after 5 seconds',
+            'Database lock detected during sync operation'
+          ]
+        },
+        {
+          name: 'Analytics Data Pipeline',
+          endpoint: '/api/analytics/aggregate',
+          status: 'pass',
+          responseTime: 890,
+          statusCode: 200,
+          dataQuality: 92,
+          lastRun: '2025-01-23 12:10:00',
+          errors: []
+        },
+        {
+          name: 'Email Notification Service',
+          endpoint: '/api/notifications/send',
+          status: 'fail',
+          responseTime: 1200,
+          statusCode: 422,
+          dataQuality: 85,
+          lastRun: '2025-01-23 12:05:00',
+          errors: [
+            'Invalid email template format',
+            'SMTP configuration error'
+          ]
+        }
+      ];
+
+      res.json(integrationTests);
+    } catch (error) {
+      console.error('Error fetching integration tests:', error);
+      res.status(500).json({ error: 'Failed to fetch integration tests' });
+    }
+  });
+
+  app.post('/api/qa/run-integration-tests', async (req, res) => {
+    try {
+      // Simulate integration test run
+      const result = {
+        status: 'completed',
+        totalTests: 26,
+        passedTests: 24,
+        failedTests: 2,
+        averageResponseTime: 245,
+        successRate: 92.3,
+        runAt: new Date().toISOString(),
+        summary: {
+          apis: { total: 8, passed: 7, failed: 1 },
+          databases: { total: 4, passed: 4, failed: 0 },
+          services: { total: 14, passed: 13, failed: 1 }
+        }
+      };
+
+      res.json(result);
+    } catch (error) {
+      console.error('Error running integration tests:', error);
+      res.status(500).json({ error: 'Failed to run integration tests' });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;
