@@ -3,6 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useToast } from '@/hooks/use-toast';
 import { 
   Package, 
   CheckCircle, 
@@ -16,98 +18,11 @@ import {
   Users,
   TrendingUp,
   AlertCircle,
-  ShoppingCart
+  ShoppingCart,
+  Loader2
 } from 'lucide-react';
 
-// Mock data for different product types
-const mockProducts = [
-  {
-    id: 'aff-001',
-    name: 'Apple AirPods Pro (2nd Gen)',
-    price: '$249.99',
-    category: 'Electronics',
-    brand: 'Apple',
-    imageUrl: 'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=300',
-    approvalStatus: 'pending',
-    productType: 'affiliate',
-    sourcePlatform: 'Amazon',
-    commission: '8%',
-    affiliateUrl: 'https://amazon.com/airpods-pro',
-    createdAt: '2025-01-22'
-  },
-  {
-    id: 'drop-001',
-    name: 'Wireless Bluetooth Headphones',
-    price: '$29.99',
-    category: 'Electronics',
-    brand: 'TechPro',
-    imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300',
-    approvalStatus: 'approved',
-    productType: 'dropship',
-    sourcePlatform: 'AliExpress',
-    supplierPrice: '$12.50',
-    margin: '58%',
-    createdAt: '2025-01-21'
-  },
-  {
-    id: 'custom-001',
-    name: 'AVEENIX Premium Coffee Mug',
-    price: '$24.99',
-    category: 'Home & Garden',
-    brand: 'AVEENIX',
-    imageUrl: 'https://images.unsplash.com/photo-1514228742587-6b1558fcf93a?w=300',
-    approvalStatus: 'published',
-    productType: 'custom',
-    sourcePlatform: 'AVEENIX',
-    stock: 150,
-    sold: 45,
-    createdAt: '2025-01-20'
-  },
-  {
-    id: 'vendor-001',
-    name: 'Handcrafted Leather Wallet',
-    price: '$89.99',
-    category: 'Fashion',
-    brand: 'CraftMaster',
-    imageUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300',
-    approvalStatus: 'rejected',
-    productType: 'multivendor',
-    sourcePlatform: 'AVEENIX',
-    vendorName: 'John Smith Crafts',
-    vendorCommission: '25%',
-    rejectionReason: 'Images do not meet quality standards',
-    createdAt: '2025-01-19'
-  },
-  {
-    id: 'aff-002',
-    name: 'Samsung Galaxy Watch 6',
-    price: '$329.99',
-    category: 'Electronics',
-    brand: 'Samsung',
-    imageUrl: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300',
-    approvalStatus: 'approved',
-    productType: 'affiliate',
-    sourcePlatform: 'eBay',
-    commission: '6%',
-    affiliateUrl: 'https://ebay.com/galaxy-watch',
-    createdAt: '2025-01-22'
-  },
-  {
-    id: 'drop-002',
-    name: 'Fitness Resistance Bands Set',
-    price: '$19.99',
-    category: 'Sports',
-    brand: 'FitGear',
-    imageUrl: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300',
-    approvalStatus: 'pending',
-    productType: 'dropship',
-    sourcePlatform: 'AliExpress',
-    supplierPrice: '$8.25',
-    margin: '59%',
-    createdAt: '2025-01-21'
-  }
-];
-
+// Product interface matching the backend
 interface Product {
   id: string;
   name: string;
@@ -115,38 +30,139 @@ interface Product {
   category: string;
   brand: string;
   imageUrl: string;
-  approvalStatus: 'pending' | 'approved' | 'published' | 'rejected';
-  productType: 'affiliate' | 'dropship' | 'custom' | 'multivendor';
+  approvalStatus: 'pending' | 'approved' | 'rejected' | 'published';
   sourcePlatform: string;
+  productType?: string;
+  externalId?: string;
+  affiliateUrl?: string;
+  approvedBy?: number;
+  approvedAt?: string;
+  rejectionReason?: string;
+  rejectionDate?: string;
   createdAt: string;
-  [key: string]: any;
 }
 
 export default function ProductManagementDemo() {
   const [selectedProductType, setSelectedProductType] = useState<string>('all');
   const [selectedStatus, setSelectedStatus] = useState<string>('all');
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
 
-  // Filter products
-  const filteredProducts = mockProducts.filter(product => {
-    const typeMatch = selectedProductType === 'all' || product.productType === selectedProductType;
+  // Fetch products for all statuses
+  const { data: pendingProducts = [], isLoading: loadingPending } = useQuery({
+    queryKey: ['/api/product-management/products', 'pending'],
+    queryFn: () => fetch('/api/product-management/products?status=pending').then(res => res.json()),
+  });
+
+  const { data: approvedProducts = [], isLoading: loadingApproved } = useQuery({
+    queryKey: ['/api/product-management/products', 'approved'],
+    queryFn: () => fetch('/api/product-management/products?status=approved').then(res => res.json()),
+  });
+
+  const { data: publishedProducts = [], isLoading: loadingPublished } = useQuery({
+    queryKey: ['/api/product-management/products', 'published'],
+    queryFn: () => fetch('/api/product-management/products?status=published').then(res => res.json()),
+  });
+
+  const { data: rejectedProducts = [], isLoading: loadingRejected } = useQuery({
+    queryKey: ['/api/product-management/products', 'rejected'],
+    queryFn: () => fetch('/api/product-management/products?status=rejected').then(res => res.json()),
+  });
+
+  // Combine all products
+  const allProducts = [
+    ...pendingProducts,
+    ...approvedProducts, 
+    ...publishedProducts,
+    ...rejectedProducts
+  ];
+
+  // Filter products based on selected filters
+  const filteredProducts = allProducts.filter(product => {
+    const productType = getProductType(product);
+    const typeMatch = selectedProductType === 'all' || productType === selectedProductType;
     const statusMatch = selectedStatus === 'all' || product.approvalStatus === selectedStatus;
+    
     return typeMatch && statusMatch;
   });
 
-  // Stats calculation
+  // Stats calculation from real data
   const stats = {
-    total: mockProducts.length,
-    pending: mockProducts.filter(p => p.approvalStatus === 'pending').length,
-    approved: mockProducts.filter(p => p.approvalStatus === 'approved').length,
-    published: mockProducts.filter(p => p.approvalStatus === 'published').length,
-    rejected: mockProducts.filter(p => p.approvalStatus === 'rejected').length,
-    affiliate: mockProducts.filter(p => p.productType === 'affiliate').length,
-    dropship: mockProducts.filter(p => p.productType === 'dropship').length,
-    custom: mockProducts.filter(p => p.productType === 'custom').length,
-    multivendor: mockProducts.filter(p => p.productType === 'multivendor').length,
+    total: allProducts.length,
+    pending: pendingProducts.length,
+    approved: approvedProducts.length,
+    published: publishedProducts.length,
+    rejected: rejectedProducts.length,
+    affiliate: allProducts.filter(p => p.sourcePlatform && !p.sourcePlatform.includes('AVEENIX')).length,
+    dropship: allProducts.filter(p => p.productType === 'dropship').length,
+    custom: allProducts.filter(p => p.sourcePlatform === 'AVEENIX').length,
+    multivendor: allProducts.filter(p => p.productType === 'multivendor').length,
   };
 
-  const getProductTypeIcon = (type: string) => {
+  // Loading state
+  const isLoading = loadingPending || loadingApproved || loadingPublished || loadingRejected;
+
+  // Mutation for approving products
+  const approveMutation = useMutation({
+    mutationFn: (productIds: string[]) => 
+      fetch('/api/product-management/approve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productIds })
+      }).then(res => res.json()),
+    onSuccess: () => {
+      toast({ title: 'Products approved successfully' });
+      queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+    },
+    onError: () => {
+      toast({ title: 'Error approving products', variant: 'destructive' });
+    }
+  });
+
+  // Mutation for rejecting products  
+  const rejectMutation = useMutation({
+    mutationFn: ({ productIds, reason }: { productIds: string[], reason: string }) =>
+      fetch('/api/product-management/reject', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productIds, reason })
+      }).then(res => res.json()),
+    onSuccess: () => {
+      toast({ title: 'Products rejected successfully' });
+      queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+    },
+    onError: () => {
+      toast({ title: 'Error rejecting products', variant: 'destructive' });
+    }
+  });
+
+  // Mutation for publishing products
+  const publishMutation = useMutation({
+    mutationFn: (productIds: string[]) =>
+      fetch('/api/product-management/publish', {
+        method: 'POST', 
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productIds })
+      }).then(res => res.json()),
+    onSuccess: () => {
+      toast({ title: 'Products published successfully' });
+      queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+    },
+    onError: () => {
+      toast({ title: 'Error publishing products', variant: 'destructive' });
+    }
+  });
+
+  // Helper function to determine product type from backend data
+  const getProductType = (product: Product): string => {
+    if (product.productType) return product.productType;
+    if (product.sourcePlatform === 'AVEENIX') return 'custom';
+    if (product.affiliateUrl) return 'affiliate';
+    return 'unknown';
+  };
+
+  const getProductTypeIcon = (product: Product) => {
+    const type = getProductType(product);
     switch (type) {
       case 'affiliate': return <ExternalLink className="w-4 h-4" />;
       case 'dropship': return <Truck className="w-4 h-4" />;
@@ -156,17 +172,19 @@ export default function ProductManagementDemo() {
     }
   };
 
-  const getProductTypeBadge = (type: string) => {
+  const getProductTypeBadge = (product: Product) => {
+    const type = getProductType(product);
     const colors = {
       affiliate: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
       dropship: 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200',
       custom: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-      multivendor: 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200'
+      multivendor: 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200',
+      unknown: 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200'
     };
     
     return (
       <Badge className={colors[type as keyof typeof colors]}>
-        {getProductTypeIcon(type)}
+        {getProductTypeIcon(product)}
         <span className="ml-1 capitalize">{type}</span>
       </Badge>
     );
@@ -376,117 +394,135 @@ export default function ProductManagementDemo() {
         </Card>
 
         {/* Products Grid */}
-        <div className="grid gap-4">
-          {filteredProducts.map((product) => (
-            <Card key={product.id} className="hover:shadow-lg transition-shadow">
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4">
-                  <img
-                    src={product.imageUrl}
-                    alt={product.name}
-                    className="w-20 h-20 object-cover rounded-lg"
-                  />
-                  
-                  <div className="flex-1">
-                    <div className="flex items-start justify-between mb-2">
-                      <div>
-                        <h3 className="font-semibold text-lg mb-1">{product.name}</h3>
-                        <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2">
-                          <span>{product.brand}</span>
-                          <span>•</span>
-                          <span>{product.category}</span>
-                          <span>•</span>
-                          <span className="font-semibold text-lg text-green-600">{product.price}</span>
-                        </div>
-                      </div>
-                      
-                      <div className="flex flex-col gap-2 items-end">
-                        {getStatusBadge(product.approvalStatus)}
-                        {getProductTypeBadge(product.productType)}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-6 text-sm">
-                      <div className="flex items-center gap-1">
-                        <Badge variant="outline">{product.sourcePlatform}</Badge>
-                      </div>
-                      
-                      {/* Product-specific info */}
-                      {product.productType === 'affiliate' && (
-                        <div className="text-blue-600">
-                          Commission: {product.commission}
-                        </div>
-                      )}
-                      
-                      {product.productType === 'dropship' && (
-                        <div className="text-purple-600">
-                          Margin: {product.margin}
-                        </div>
-                      )}
-                      
-                      {product.productType === 'custom' && product.stock && (
-                        <div className="text-green-600">
-                          Stock: {product.stock} | Sold: {product.sold}
-                        </div>
-                      )}
-                      
-                      {product.productType === 'multivendor' && (
-                        <div className="text-orange-600">
-                          Vendor: {product.vendorName}
-                        </div>
-                      )}
-                      
-                      <div className="text-gray-500">
-                        Added: {product.createdAt}
-                      </div>
-                    </div>
-
-                    {/* Rejection reason */}
-                    {product.rejectionReason && (
-                      <div className="mt-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md p-3">
-                        <div className="flex items-start gap-2">
-                          <AlertCircle className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
-                          <div className="text-sm">
-                            <p className="font-medium text-red-800 dark:text-red-200">Rejection Reason:</p>
-                            <p className="text-red-700 dark:text-red-300">{product.rejectionReason}</p>
+        {isLoading ? (
+          <Card>
+            <CardContent className="p-8 text-center">
+              <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
+              <p>Loading products from backend...</p>
+            </CardContent>
+          </Card>
+        ) : filteredProducts.length === 0 ? (
+          <Card>
+            <CardContent className="p-8 text-center">
+              <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+              <h3 className="text-lg font-medium mb-2">No products found</h3>
+              <p className="text-gray-600 dark:text-gray-400">
+                {selectedProductType === 'all' && selectedStatus === 'all'
+                  ? "No products available in the system."
+                  : "No products match your current filters."
+                }
+              </p>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="grid gap-4">
+            {filteredProducts.map((product) => (
+              <Card key={product.id} className="hover:shadow-lg transition-shadow">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <img
+                      src={product.imageUrl || 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=300'}
+                      alt={product.name}
+                      className="w-20 h-20 object-cover rounded-lg"
+                    />
+                    
+                    <div className="flex-1">
+                      <div className="flex items-start justify-between mb-2">
+                        <div>
+                          <h3 className="font-semibold text-lg mb-1">{product.name}</h3>
+                          <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2">
+                            <span>{product.brand || 'Unknown Brand'}</span>
+                            <span>•</span>
+                            <span>{product.category}</span>
+                            <span>•</span>
+                            <span className="font-semibold text-lg text-green-600">{product.price}</span>
                           </div>
                         </div>
+                        
+                        <div className="flex flex-col gap-2 items-end">
+                          {getStatusBadge(product.approvalStatus)}
+                          {getProductTypeBadge(product)}
+                        </div>
                       </div>
-                    )}
-                  </div>
 
-                  {/* Action buttons */}
-                  <div className="flex flex-col gap-2">
-                    {product.approvalStatus === 'pending' && (
-                      <>
-                        <Button size="sm" className="bg-green-600 hover:bg-green-700">
-                          <CheckCircle className="w-4 h-4 mr-1" />
-                          Approve
+                      <div className="flex items-center gap-6 text-sm">
+                        <div className="flex items-center gap-1">
+                          <Badge variant="outline">{product.sourcePlatform}</Badge>
+                        </div>
+                        
+                        {product.externalId && (
+                          <div className="text-gray-500">
+                            ID: {product.externalId}
+                          </div>
+                        )}
+                        
+                        <div className="text-gray-500">
+                          Added: {new Date(product.createdAt).toLocaleDateString()}
+                        </div>
+                      </div>
+
+                      {/* Rejection reason */}
+                      {product.rejectionReason && (
+                        <div className="mt-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md p-3">
+                          <div className="flex items-start gap-2">
+                            <AlertCircle className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
+                            <div className="text-sm">
+                              <p className="font-medium text-red-800 dark:text-red-200">Rejection Reason:</p>
+                              <p className="text-red-700 dark:text-red-300">{product.rejectionReason}</p>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Action buttons */}
+                    <div className="flex flex-col gap-2">
+                      {product.approvalStatus === 'pending' && (
+                        <>
+                          <Button 
+                            size="sm" 
+                            className="bg-green-600 hover:bg-green-700"
+                            onClick={() => approveMutation.mutate([product.id])}
+                            disabled={approveMutation.isPending}
+                          >
+                            <CheckCircle className="w-4 h-4 mr-1" />
+                            Approve
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="destructive"
+                            onClick={() => rejectMutation.mutate({ productIds: [product.id], reason: 'Quality standards not met' })}
+                            disabled={rejectMutation.isPending}
+                          >
+                            <XCircle className="w-4 h-4 mr-1" />
+                            Reject
+                          </Button>
+                        </>
+                      )}
+                      
+                      {product.approvalStatus === 'approved' && (
+                        <Button 
+                          size="sm" 
+                          className="bg-blue-600 hover:bg-blue-700"
+                          onClick={() => publishMutation.mutate([product.id])}
+                          disabled={publishMutation.isPending}
+                        >
+                          <Eye className="w-4 h-4 mr-1" />
+                          Publish
                         </Button>
-                        <Button size="sm" variant="destructive">
-                          <XCircle className="w-4 h-4 mr-1" />
-                          Reject
-                        </Button>
-                      </>
-                    )}
-                    
-                    {product.approvalStatus === 'approved' && (
-                      <Button size="sm" className="bg-blue-600 hover:bg-blue-700">
-                        <Eye className="w-4 h-4 mr-1" />
-                        Publish
+                      )}
+                      
+                      <Button size="sm" variant="outline">
+                        <Package className="w-4 h-4 mr-1" />
+                        View Details
                       </Button>
-                    )}
-                    
-                    <Button size="sm" variant="outline">
-                      <Package className="w-4 h-4 mr-1" />
-                      View Details
-                    </Button>
+                    </div>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
 
         {/* Results Summary */}
         <div className="mt-6 text-center text-gray-600 dark:text-gray-400">
