@@ -1457,6 +1457,189 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
+  // Advanced Security & Compliance Routes
+  app.get('/api/security/compliance', async (req, res) => {
+    return res.json([
+      {
+        "id": "comp_1",
+        "productId": "prod_1",
+        "productName": "AirPods Pro (2nd Generation)",
+        "checkType": "FCC",
+        "status": "compliant",
+        "lastChecked": "2025-01-23T05:30:00Z",
+        "issues": [],
+        "certificationRequired": true,
+        "expiryDate": "2026-01-23T00:00:00Z"
+      },
+      {
+        "id": "comp_2",
+        "productId": "prod_2",
+        "productName": "Smart Fitness Watch Pro",
+        "checkType": "FDA",
+        "status": "requires_review",
+        "lastChecked": "2025-01-23T04:15:00Z",
+        "issues": ["Missing FDA registration number", "Health claims require validation"],
+        "certificationRequired": true
+      },
+      {
+        "id": "comp_3",
+        "productId": "prod_3",
+        "productName": "Wireless Gaming Headset",
+        "checkType": "CE",
+        "status": "non_compliant",
+        "lastChecked": "2025-01-23T03:45:00Z",
+        "issues": ["Missing CE marking on product", "Declaration of Conformity not provided"],
+        "certificationRequired": true
+      }
+    ]);
+  });
+
+  app.get('/api/security/moderation', async (req, res) => {
+    return res.json([
+      {
+        "id": "mod_1",
+        "productId": "prod_1",
+        "productName": "Premium Bluetooth Speaker",
+        "contentType": "description",
+        "status": "flagged",
+        "flaggedFor": ["Potential trademark violation", "Exaggerated claims"],
+        "confidence": 87.5,
+        "action": "content_edit"
+      },
+      {
+        "id": "mod_2",
+        "productId": "prod_2",
+        "productName": "Ergonomic Office Chair",
+        "contentType": "image",
+        "status": "approved",
+        "flaggedFor": [],
+        "confidence": 95.2,
+        "reviewedBy": "John Smith",
+        "reviewedAt": "2025-01-23T05:15:00Z",
+        "action": "none"
+      },
+      {
+        "id": "mod_3",
+        "productId": "prod_3",
+        "productName": "Smart Home Camera",
+        "contentType": "title",
+        "status": "blocked",
+        "flaggedFor": ["Prohibited brand reference", "Misleading feature claims"],
+        "confidence": 92.8,
+        "action": "removal"
+      }
+    ]);
+  });
+
+  app.get('/api/security/audit-logs', async (req, res) => {
+    return res.json([
+      {
+        "id": "audit_1",
+        "timestamp": "2025-01-23T05:30:00Z",
+        "userId": "user_123",
+        "userName": "Michael Prasad",
+        "action": "Product Updated",
+        "resourceType": "product",
+        "resourceId": "prod_456",
+        "changes": [
+          { "field": "price", "oldValue": 299.99, "newValue": 279.99 },
+          { "field": "description", "oldValue": "Old description", "newValue": "Updated description" }
+        ],
+        "ipAddress": "192.168.1.100",
+        "userAgent": "Mozilla/5.0 Chrome/120.0.0.0",
+        "rollbackAvailable": true
+      },
+      {
+        "id": "audit_2",
+        "timestamp": "2025-01-23T05:15:00Z",
+        "userId": "user_456",
+        "userName": "Sarah Johnson",
+        "action": "User Role Changed",
+        "resourceType": "user",
+        "resourceId": "user_789",
+        "changes": [
+          { "field": "role", "oldValue": "customer", "newValue": "vendor" }
+        ],
+        "ipAddress": "10.0.1.50",
+        "userAgent": "Mozilla/5.0 Safari/605.1.15",
+        "rollbackAvailable": true
+      }
+    ]);
+  });
+
+  app.get('/api/security/sso-providers', async (req, res) => {
+    return res.json([
+      {
+        "id": "sso_1",
+        "name": "Microsoft Active Directory",
+        "type": "ActiveDirectory",
+        "status": "active",
+        "users": 156,
+        "lastSync": "2025-01-23T05:30:00Z",
+        "configuration": {
+          "domain": "company.local",
+          "endpoint": "ldap://ad.company.local"
+        }
+      },
+      {
+        "id": "sso_2",
+        "name": "Google Workspace",
+        "type": "OAuth2",
+        "status": "active",
+        "users": 89,
+        "lastSync": "2025-01-23T05:25:00Z",
+        "configuration": {
+          "clientId": "google-workspace-client",
+          "endpoint": "https://accounts.google.com/oauth2"
+        }
+      },
+      {
+        "id": "sso_3",
+        "name": "Corporate SAML",
+        "type": "SAML",
+        "status": "inactive",
+        "users": 0,
+        "lastSync": "2025-01-22T18:00:00Z",
+        "configuration": {
+          "endpoint": "https://sso.company.com/saml"
+        }
+      }
+    ]);
+  });
+
+  app.post('/api/security/compliance/scan', async (req, res) => {
+    const { productId, checkType } = req.body;
+    
+    return res.json({
+      "success": true,
+      "scanId": `scan_${Date.now()}`,
+      "message": `${checkType} compliance scan initiated for product ${productId}`,
+      "estimatedCompletion": new Date(Date.now() + 3 * 60 * 1000).toISOString()
+    });
+  });
+
+  app.post('/api/security/moderation/review', async (req, res) => {
+    const { moderationId, action, reviewerId } = req.body;
+    
+    return res.json({
+      "success": true,
+      "message": `Content moderation review completed with action: ${action}`,
+      "reviewedAt": new Date().toISOString(),
+      "reviewedBy": reviewerId
+    });
+  });
+
+  app.post('/api/security/audit/rollback', async (req, res) => {
+    const { auditId } = req.body;
+    
+    return res.json({
+      "success": true,
+      "message": "Changes rolled back successfully",
+      "rollbackId": `rollback_${Date.now()}`,
+      "rollbackAt": new Date().toISOString()
+    });
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;

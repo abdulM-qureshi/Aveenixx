@@ -23,7 +23,8 @@ import {
   TrendingUp,
   BarChart3,
   Target,
-  FileText
+  FileText,
+  Shield
 } from 'lucide-react';
 
 import { Input } from '@/components/ui/input';
@@ -43,6 +44,7 @@ import CustomReportBuilder from '@/components/CustomReportBuilder';
 import PerformanceBenchmarking from '@/components/PerformanceBenchmarking';
 import QualityAssurance from '@/components/QualityAssurance';
 import InventorySourcing from '@/components/InventorySourcing';
+import SecurityCompliance from '@/components/SecurityCompliance';
 
 interface Product {
   id: string;
@@ -294,6 +296,10 @@ export default function ProductManagement() {
               <TabsTrigger value="inventory" className="flex items-center gap-2">
                 <Package className="w-4 h-4" />
                 Inventory
+              </TabsTrigger>
+              <TabsTrigger value="security" className="flex items-center gap-2">
+                <Shield className="w-4 h-4" />
+                Security
               </TabsTrigger>
             </TabsList>
           </div>
@@ -559,6 +565,11 @@ export default function ProductManagement() {
         {/* Inventory & Sourcing Intelligence Tab */}
         <TabsContent value="inventory" className="space-y-4">
           <InventorySourcing />
+        </TabsContent>
+
+        {/* Advanced Security & Compliance Tab */}
+        <TabsContent value="security" className="space-y-4">
+          <SecurityCompliance />
         </TabsContent>
       </Tabs>
 
