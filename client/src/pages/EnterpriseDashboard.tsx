@@ -7348,9 +7348,16 @@ export default function EnterpriseDashboard() {
                 userRole === 'customer' ? 'bg-purple-500' :
                 'bg-orange-500'
               }`} />
-              <span className="text-sm font-medium text-gray-900 dark:text-white capitalize">
-                {userRole} Account
-              </span>
+              <div>
+                <span className="text-sm font-medium text-gray-900 dark:text-white capitalize">
+                  {userRole} Account
+                </span>
+                {userRole === 'superadmin' && (
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                    Systems Control
+                  </p>
+                )}
+              </div>
             </div>
           </div>
         )}
@@ -7879,14 +7886,7 @@ export default function EnterpriseDashboard() {
         {/* Main Content Area */}
         <main className="flex-1 min-h-0 overflow-y-auto p-6">
           <div className="max-w-7xl mx-auto">
-            <div className="mb-6">
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                {userRole.charAt(0).toUpperCase() + userRole.slice(1)} Account
-              </h1>
-              <p className="text-gray-600 dark:text-gray-400">
-                {getRoleWelcomeMessage()}
-              </p>
-            </div>
+
 
             {renderContent()}
           </div>
