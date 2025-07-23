@@ -20,93 +20,7 @@ interface LocalProduct extends Product {
   inStock: boolean;
 }
 
-// Mock data for categories and products
-const mockProducts: LocalProduct[] = [
-  {
-    id: "1",
-    name: "Wireless Bluetooth Headphones",
-    price: 89.99,
-    originalPrice: 129.99,
-    imageUrl: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop",
-    rating: "4.5",
-    reviewCount: 234,
-    category: "Electronics",
-    brand: "TechSound",
-    inStock: true,
-    isBestseller: true,
-    isOnSale: true,
-    discountPercentage: 31,
-    description: "High-quality wireless headphones with noise cancellation."
-  },
-  {
-    id: "2",
-    name: "Smart Fitness Watch",
-    price: 199.99,
-    imageUrl: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop",
-    rating: "4.3",
-    reviewCount: 156,
-    category: "Electronics",
-    brand: "FitTech",
-    inStock: true,
-    isNew: true,
-    description: "Advanced fitness tracking with heart rate monitoring."
-  },
-  {
-    id: "3",
-    name: "Ergonomic Office Chair",
-    price: 299.99,
-    originalPrice: 399.99,
-    imageUrl: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop",
-    rating: "4.7",
-    reviewCount: 89,
-    category: "Furniture",
-    brand: "ComfortSeating",
-    inStock: false,
-    isOnSale: true,
-    discountPercentage: 25,
-    description: "Premium ergonomic office chair for all-day comfort."
-  },
-  {
-    id: "4",
-    name: "Premium Coffee Maker",
-    price: 159.99,
-    imageUrl: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=300&fit=crop",
-    rating: "4.6",
-    reviewCount: 312,
-    category: "Home & Kitchen",
-    brand: "BrewMaster",
-    inStock: true,
-    description: "Professional-grade coffee maker for perfect brewing."
-  },
-  {
-    id: "5",
-    name: "Organic Cotton T-Shirt",
-    price: 29.99,
-    originalPrice: 39.99,
-    imageUrl: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=300&fit=crop",
-    rating: "4.4",
-    reviewCount: 67,
-    category: "Clothing",
-    brand: "EcoWear",
-    inStock: true,
-    isOnSale: true,
-    discountPercentage: 25,
-    description: "100% organic cotton t-shirt with eco-friendly dyes."
-  },
-  {
-    id: "6",
-    name: "Yoga Mat Premium",
-    price: 49.99,
-    imageUrl: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=300&fit=crop",
-    rating: "4.8",
-    reviewCount: 145,
-    category: "Sports & Outdoors",
-    brand: "ZenFlow",
-    inStock: true,
-    isBestseller: true,
-    description: "Non-slip yoga mat with premium grip and cushioning."
-  }
-];
+// Using only real approved products from API - no mock data
 
 const categories = [
   { id: "electronics", name: "Electronics", count: 156 },
@@ -148,7 +62,7 @@ export default function CategoryPage() {
   });
 
   // Combine API data with mock data for comprehensive display
-  const allProducts = [...(Array.isArray(apiProducts) ? apiProducts : []), ...mockProducts];
+  const allProducts = Array.isArray(apiProducts) ? apiProducts : [];
   const allCategories = [...(Array.isArray(apiCategories) ? apiCategories.map((cat: any) => ({
     id: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
     name: cat.name,
