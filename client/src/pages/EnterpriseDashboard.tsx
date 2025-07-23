@@ -374,11 +374,11 @@ export default function EnterpriseDashboard() {
         icon: Bot,
         items: [
           { icon: Bot, label: 'AI Assistant', key: 'ai-assistant', roles: ['all'] },
-          { icon: Users, label: 'CRM', key: 'crm', roles: ['superadmin', 'admin', 'business'] },
-          { icon: FileText, label: 'Invoicing', key: 'invoicing', roles: ['superadmin', 'admin', 'business'] },
           { icon: Calendar, label: 'Calendar', key: 'calendar', roles: ['all'] },
+          { icon: Users, label: 'CRM', key: 'crm', roles: ['superadmin', 'admin', 'business'] },
           { icon: MessageSquare, label: 'Email Marketing', key: 'email-marketing', roles: ['superadmin', 'admin'] },
           { icon: HelpCircle, label: 'Helpdesk', key: 'helpdesk', roles: ['superadmin', 'admin', 'business'] },
+          { icon: FileText, label: 'Invoicing', key: 'invoicing', roles: ['superadmin', 'admin', 'business'] },
           { icon: Target, label: 'POS System', key: 'pos', roles: ['superadmin', 'admin'] }
         ]
       },
