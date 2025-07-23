@@ -7681,7 +7681,7 @@ export default function EnterpriseDashboard() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="flex items-center"
+                  className="flex items-center w-48"
                   onClick={() => setShowExportDropdown(!showExportDropdown)}
                 >
                   <Download className="w-4 h-4 mr-2" />
