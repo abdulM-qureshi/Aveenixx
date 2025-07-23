@@ -353,6 +353,10 @@ export class DatabaseStorage implements IStorage {
 
   // Product approval management
   async getProductsByApprovalStatus(status: string): Promise<Product[]> {
+    if (status === 'all') {
+      return await db.select().from(products)
+        .orderBy(desc(products.createdAt));
+    }
     return await db.select().from(products)
       .where(eq(products.approvalStatus, status as any))
       .orderBy(desc(products.createdAt));

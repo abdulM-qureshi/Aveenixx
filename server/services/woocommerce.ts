@@ -118,10 +118,14 @@ export class WooCommerceService {
         Math.round(((parseFloat(wooProduct.regular_price) - parseFloat(wooProduct.sale_price)) / parseFloat(wooProduct.regular_price)) * 100) : 0,
       stockStatus: wooProduct.stock_status === 'instock' ? 'in_stock' : 'out_of_stock',
       stockQuantity: wooProduct.stock_quantity || 0,
+      isInStock: wooProduct.stock_status === 'instock',
       sourcePlatform: 'woocommerce',
       externalId: wooProduct.id.toString(),
-      affiliateUrl: wooProduct.external_url,
-      productType: wooProduct.type,
+      affiliateUrl: wooProduct.external_url || '',
+      productType: wooProduct.type || 'affiliate',
+      approvalStatus: 'pending',
+      createdAt: new Date(),
+      updatedAt: new Date(),
     };
   }
 
@@ -147,7 +151,7 @@ export class WooCommerceService {
               .limit(1);
             
             if (existingProduct.length > 0) {
-              // Update existing product
+              // Update existing product but preserve approval status
               const updatedProduct = await db.update(products)
                 .set({
                   name: product.name,
@@ -164,8 +168,11 @@ export class WooCommerceService {
                   isOnSale: product.isOnSale,
                   discountPercentage: product.discountPercentage,
                   stockQuantity: product.stockQuantity,
+                  isInStock: product.isInStock,
                   affiliateUrl: product.affiliateUrl,
                   lastSyncedAt: new Date(),
+                  updatedAt: new Date(),
+                  // Don't update approval status for existing products
                 })
                 .where(eq(products.externalId, product.externalId))
                 .returning();
