@@ -462,13 +462,13 @@ export default function EnterpriseDashboard() {
         label: 'System Administration',
         icon: Shield,
         items: [
-          { icon: Shield, label: 'System Admin', key: 'system-admin', roles: ['superadmin'] },
           { icon: Database, label: 'Database', key: 'database', roles: ['superadmin'] },
-          { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] },
           { icon: Building, label: 'Module Management', key: 'module-management', roles: ['superadmin'] },
-          { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
           { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] },
-          { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] }
+          { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] },
+          { icon: Shield, label: 'System Admin', key: 'system-admin', roles: ['superadmin'] },
+          { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
+          { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] }
         ]
       }
     ];
