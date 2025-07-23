@@ -79,7 +79,8 @@ import {
   ChevronUp,
   Grid3x3,
   MoreHorizontal,
-  Store
+  Store,
+  Brain
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -465,7 +466,16 @@ export default function EnterpriseDashboard() {
           { icon: Database, label: 'Database', key: 'database', roles: ['superadmin'] },
           { icon: Building, label: 'Module Management', key: 'module-management', roles: ['superadmin'] },
           { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] },
-          { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] },
+          { 
+            icon: Package, 
+            label: 'Products', 
+            key: 'products-menu', 
+            roles: ['superadmin'],
+            submenu: [
+              { icon: Home, label: 'Overview', key: 'product-overview', roles: ['superadmin'] },
+              { icon: BarChart3, label: 'Analytics', key: 'product-analytics', roles: ['superadmin'] }
+            ]
+          },
           { icon: Shield, label: 'System Admin', key: 'system-admin', roles: ['superadmin'] },
           { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
           { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] }
@@ -2039,6 +2049,8 @@ export default function EnterpriseDashboard() {
       case 'reviews': return renderReviews();
       case 'payments': return renderPayments();
       case 'product-management': return renderProductManagement();
+      case 'product-overview': return renderProductOverview();
+      case 'product-analytics': return renderProductAnalytics();
       case 'ai-assistant': return renderAIAssistant();
       case 'crm': return renderCRM();
       case 'invoicing': return renderInvoicing();
@@ -6229,6 +6241,270 @@ export default function EnterpriseDashboard() {
     </div>
   );
   
+  const renderProductOverview = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Product Management Overview</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <Plus className="w-4 h-4 mr-2" />
+            Add Product
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Settings className="w-4 h-4 mr-2" />
+            Manage Settings
+          </Button>
+        </div>
+      </div>
+
+      {/* Overview Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Total Products</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">1,247</div>
+            <div className="text-xs text-gray-500">+23 this week</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Active Products</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">1,156</div>
+            <div className="text-xs text-gray-500">92.7% active rate</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Pending Approval</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-orange-600">47</div>
+            <div className="text-xs text-gray-500">Awaiting review</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Revenue This Month</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-purple-600">$47,230</div>
+            <div className="text-xs text-gray-500">+15.3% growth</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Quick Actions */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Quick Actions</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Button 
+              variant="outline" 
+              className="h-16 flex flex-col items-center justify-center space-y-2"
+              onClick={() => setActiveTab('product-management')}
+            >
+              <Package className="w-6 h-6" />
+              <span className="text-sm">Full Management</span>
+            </Button>
+            <Button 
+              variant="outline" 
+              className="h-16 flex flex-col items-center justify-center space-y-2"
+              onClick={() => setActiveTab('product-analytics')}
+            >
+              <BarChart3 className="w-6 h-6" />
+              <span className="text-sm">View Analytics</span>
+            </Button>
+            <Button 
+              variant="outline" 
+              className="h-16 flex flex-col items-center justify-center space-y-2"
+            >
+              <Upload className="w-6 h-6" />
+              <span className="text-sm">Import Products</span>
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Recent Activity */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Recent Product Activity</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {[
+              { action: 'Product "Smart Watch Pro" approved', user: 'Admin', time: '2 minutes ago', status: 'success' },
+              { action: 'New product "Wireless Earbuds" submitted', user: 'Vendor ABC', time: '15 minutes ago', status: 'info' },
+              { action: 'Product "Gaming Laptop" price updated', user: 'Admin', time: '1 hour ago', status: 'success' },
+              { action: 'Product "Phone Case" flagged for review', user: 'System', time: '2 hours ago', status: 'warning' }
+            ].map((activity, index) => (
+              <div key={index} className="flex items-center space-x-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div className={`w-3 h-3 rounded-full ${
+                  activity.status === 'success' ? 'bg-green-500' : 
+                  activity.status === 'info' ? 'bg-blue-500' : 'bg-yellow-500'
+                } animate-pulse`} />
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-gray-900 dark:text-white">{activity.action}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">{activity.user} • {activity.time}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderProductAnalytics = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Product Analytics Hub</h2>
+        <div className="flex space-x-3">
+          <Button variant="outline" className="flex items-center">
+            <Download className="w-4 h-4 mr-2" />
+            Export Report
+          </Button>
+          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+            <TrendingUp className="w-4 h-4 mr-2" />
+            View Forecasts
+          </Button>
+        </div>
+      </div>
+
+      {/* Analytics Categories */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <CardTitle className="flex items-center text-sm">
+              <Brain className="w-4 h-4 mr-2" />
+              Intelligence
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">AI-powered insights and recommendations</p>
+            <div className="space-y-2">
+              <div className="text-sm font-medium">Product Scoring</div>
+              <div className="text-sm font-medium">Market Analysis</div>
+              <div className="text-sm font-medium">Price Optimization</div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <CardTitle className="flex items-center text-sm">
+              <TrendingUp className="w-4 h-4 mr-2" />
+              Predictive
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">Forecasting and trend analysis</p>
+            <div className="space-y-2">
+              <div className="text-sm font-medium">Sales Forecasting</div>
+              <div className="text-sm font-medium">Demand Prediction</div>
+              <div className="text-sm font-medium">Trend Analysis</div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <CardTitle className="flex items-center text-sm">
+              <Target className="w-4 h-4 mr-2" />
+              Benchmarks
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">Performance comparisons and goals</p>
+            <div className="space-y-2">
+              <div className="text-sm font-medium">Category Performance</div>
+              <div className="text-sm font-medium">Competitor Analysis</div>
+              <div className="text-sm font-medium">KPI Tracking</div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <CardTitle className="flex items-center text-sm">
+              <FileText className="w-4 h-4 mr-2" />
+              Reports
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">Comprehensive data exports and analysis</p>
+            <div className="space-y-2">
+              <div className="text-sm font-medium">Performance Reports</div>
+              <div className="text-sm font-medium">Custom Analytics</div>
+              <div className="text-sm font-medium">Data Exports</div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Analytics Summary */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Top Performing Categories</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { category: 'Electronics', performance: '94%', revenue: '$18,420', trend: '+12%' },
+                { category: 'Fashion', performance: '87%', revenue: '$14,680', trend: '+8%' },
+                { category: 'Home & Garden', performance: '82%', revenue: '$9,340', trend: '+15%' },
+                { category: 'Sports', performance: '79%', revenue: '$7,890', trend: '+5%' }
+              ].map((item, index) => (
+                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{item.category}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">Performance: {item.performance}</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-medium text-gray-900 dark:text-white">{item.revenue}</div>
+                    <div className="text-sm text-green-600">{item.trend}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Analytics Insights</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                <h4 className="font-semibold text-blue-900 dark:text-blue-300">Market Opportunity</h4>
+                <p className="text-sm text-blue-700 dark:text-blue-400">15% growth potential in Electronics category</p>
+              </div>
+              <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                <h4 className="font-semibold text-green-900 dark:text-green-300">Pricing Optimization</h4>
+                <p className="text-sm text-green-700 dark:text-green-400">23 products identified for price adjustments</p>
+              </div>
+              <div className="p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg">
+                <h4 className="font-semibold text-orange-900 dark:text-orange-300">Inventory Alert</h4>
+                <p className="text-sm text-orange-700 dark:text-orange-400">Low stock detected in 8 high-demand items</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+
   const renderSystemAdmin = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -7600,42 +7876,87 @@ export default function EnterpriseDashboard() {
                 {(sidebarCollapsed || expandedSections.includes(section.id)) && (
                   <div className={`space-y-1 ${!sidebarCollapsed ? 'ml-4' : ''}`}>
                     {section.items.map((item) => (
-                      <Button
-                        key={item.key}
-                        variant={activeTab === item.key ? "default" : "ghost"}
-                        size="sm"
-                        onClick={() => {
-                          // Handle vendor-specific navigation
-                          if (item.key === 'products' && userRole === 'vendor') {
-                            setLocation('/vendor/products');
-                          } else if (item.key === 'upload-product') {
-                            setLocation('/vendor/upload');
-                          } else if (item.key === 'product-gallery') {
-                            setLocation('/vendor/products/listing');
-                          } else if (item.key === 'vendor-orders') {
-                            setLocation('/vendor/orders');
-                          } else if (item.key === 'vendor-analytics') {
-                            setLocation('/vendor/analytics');
-                          } else if (item.key === 'customers' && userRole === 'vendor') {
-                            setLocation('/vendor/customers');
-                          } else if (item.key === 'payouts') {
-                            setLocation('/vendor/payouts');
-                          } else if (item.key === 'reports') {
-                            setLocation('/vendor/reports');
-                          } else {
-                            setActiveTab(item.key);
-                          }
-                        }}
-                        className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
-                        style={activeTab === item.key ? { 
-                          backgroundColor: 'var(--primary-color)', 
-                          borderColor: 'var(--primary-color)',
-                          color: 'white'
-                        } : {}}
-                      >
-                        <item.icon className="w-3 h-3 mr-2" />
-                        {!sidebarCollapsed && item.label}
-                      </Button>
+                      <div key={item.key}>
+                        {/* Main Item */}
+                        <Button
+                          variant={activeTab === item.key ? "default" : "ghost"}
+                          size="sm"
+                          onClick={() => {
+                            // Handle submenu expansion
+                            if (item.submenu) {
+                              const submenuKey = `submenu-${item.key}`;
+                              setExpandedSections(prev => 
+                                prev.includes(submenuKey) 
+                                  ? prev.filter(s => s !== submenuKey)
+                                  : [...prev, submenuKey]
+                              );
+                              return;
+                            }
+                            
+                            // Handle vendor-specific navigation
+                            if (item.key === 'products' && userRole === 'vendor') {
+                              setLocation('/vendor/products');
+                            } else if (item.key === 'upload-product') {
+                              setLocation('/vendor/upload');
+                            } else if (item.key === 'product-gallery') {
+                              setLocation('/vendor/products/listing');
+                            } else if (item.key === 'vendor-orders') {
+                              setLocation('/vendor/orders');
+                            } else if (item.key === 'vendor-analytics') {
+                              setLocation('/vendor/analytics');
+                            } else if (item.key === 'customers' && userRole === 'vendor') {
+                              setLocation('/vendor/customers');
+                            } else if (item.key === 'payouts') {
+                              setLocation('/vendor/payouts');
+                            } else if (item.key === 'reports') {
+                              setLocation('/vendor/reports');
+                            } else {
+                              setActiveTab(item.key);
+                            }
+                          }}
+                          className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
+                          style={activeTab === item.key ? { 
+                            backgroundColor: 'var(--primary-color)', 
+                            borderColor: 'var(--primary-color)',
+                            color: 'white'
+                          } : {}}
+                        >
+                          <item.icon className="w-3 h-3 mr-2" />
+                          {!sidebarCollapsed && (
+                            <div className="flex items-center justify-between w-full">
+                              <span>{item.label}</span>
+                              {item.submenu && (
+                                <ChevronDown className={`w-3 h-3 transition-transform ${
+                                  expandedSections.includes(`submenu-${item.key}`) ? 'rotate-180' : ''
+                                }`} />
+                              )}
+                            </div>
+                          )}
+                        </Button>
+                        
+                        {/* Submenu Items */}
+                        {item.submenu && expandedSections.includes(`submenu-${item.key}`) && !sidebarCollapsed && (
+                          <div className="ml-6 mt-1 space-y-1">
+                            {item.submenu.map((subItem: any) => (
+                              <Button
+                                key={subItem.key}
+                                variant={activeTab === subItem.key ? "default" : "ghost"}
+                                size="sm"
+                                onClick={() => setActiveTab(subItem.key)}
+                                className="w-full justify-start text-sm"
+                                style={activeTab === subItem.key ? { 
+                                  backgroundColor: 'var(--primary-color)', 
+                                  borderColor: 'var(--primary-color)',
+                                  color: 'white'
+                                } : {}}
+                              >
+                                <subItem.icon className="w-3 h-3 mr-2" />
+                                {subItem.label}
+                              </Button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     ))}
                   </div>
                 )}
