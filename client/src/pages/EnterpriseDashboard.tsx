@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { useTheme } from '@/components/providers/ThemeProvider';
 import { useLocalization } from '@/components/providers/LocalizationProvider';
+import UniversalSearch from '@/components/UniversalSearch';
 import ProductManagement from './ProductManagement';
 import { 
   LayoutDashboard, 
@@ -32,7 +33,6 @@ import {
   Target,
   Briefcase,
   Home,
-  Search,
   Filter,
   ChevronRight,
   ArrowUp,
@@ -106,9 +106,7 @@ export default function EnterpriseDashboard() {
   const [showRoleMenu, setShowRoleMenu] = useState(false);
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
   const [showBulkActions, setShowBulkActions] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [searchResults, setSearchResults] = useState<any[]>([]);
-  const [showSearchResults, setShowSearchResults] = useState(false);
+
   const [filterBy, setFilterBy] = useState('all');
   const [sortBy, setSortBy] = useState('date');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
@@ -334,13 +332,11 @@ export default function EnterpriseDashboard() {
       if (showBulkActions && !(event.target as Element).closest('.bulk-actions')) {
         setShowBulkActions(false);
       }
-      if (showSearchResults && !(event.target as Element).closest('.search-container')) {
-        setShowSearchResults(false);
-      }
+
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [showUserDropdown, showHeaderDropdown, showBulkActions, showSearchResults]);
+  }, [showUserDropdown, showHeaderDropdown, showBulkActions]);
 
   // Comprehensive navigation structure for AVEENIX platform
   const getNavigationSections = () => {
@@ -7471,127 +7467,12 @@ export default function EnterpriseDashboard() {
               </div>
             </div>
             
-            {/* Navigation Search Box */}
-            <div className="flex-1 max-w-md mx-4">
-              <div className="relative search-container">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Search className="h-4 w-4 text-gray-400" />
-                </div>
-                <input
-                  type="text"
-                  placeholder="Search navigation, data, or help..."
-                  value={searchQuery}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    if (e.target.value.trim()) {
-                      setShowSearchResults(true);
-                      // Simulate search results
-                      const results = [
-                        { type: 'nav', title: 'Analytics Dashboard', path: 'analytics', icon: 'BarChart3' },
-                        { type: 'nav', title: 'Customer Management', path: 'customers', icon: 'Users' },
-                        { type: 'nav', title: 'Product Catalog', path: 'products', icon: 'Package' },
-                        { type: 'nav', title: 'Order Management', path: 'orders', icon: 'ShoppingCart' },
-                        { type: 'nav', title: 'CRM System', path: 'crm', icon: 'Users' },
-                        { type: 'nav', title: 'AI Assistant', path: 'ai-assistant', icon: 'Bot' },
-                        { type: 'help', title: 'Getting Started Guide', path: 'help', icon: 'HelpCircle' },
-                        { type: 'data', title: 'Recent Orders', path: 'orders', icon: 'Clock' },
-                        { type: 'data', title: 'Analytics Reports', path: 'analytics', icon: 'TrendingUp' }
-                      ].filter(item => 
-                        item.title.toLowerCase().includes(e.target.value.toLowerCase()) ||
-                        item.path.toLowerCase().includes(e.target.value.toLowerCase())
-                      );
-                      setSearchResults(results);
-                    } else {
-                      setShowSearchResults(false);
-                      setSearchResults([]);
-                    }
-                  }}
-                  onFocus={() => {
-                    if (searchQuery.trim()) {
-                      setShowSearchResults(true);
-                    }
-                  }}
-                  className="search-input block w-full pl-10 pr-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg leading-5 bg-white dark:bg-gray-700 placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-sm"
-                />
-                
-                {/* Search Results Dropdown */}
-                {showSearchResults && searchResults.length > 0 && (
-                  <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50 max-h-80 overflow-y-auto">
-                    <div className="py-2">
-                      <div className="px-3 py-2 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide border-b border-gray-200 dark:border-gray-700">
-                        Search Results ({searchResults.length})
-                      </div>
-                      {searchResults.map((result, index) => (
-                        <button
-                          key={index}
-                          onClick={() => {
-                            setActiveTab(result.path);
-                            setSearchQuery('');
-                            setShowSearchResults(false);
-                          }}
-                          className="w-full px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center space-x-3 group"
-                        >
-                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                            result.type === 'nav' ? 'bg-blue-100 dark:bg-blue-900/20' :
-                            result.type === 'help' ? 'bg-green-100 dark:bg-green-900/20' :
-                            'bg-purple-100 dark:bg-purple-900/20'
-                          }`}>
-                            {result.icon === 'BarChart3' && <BarChart3 className="w-4 h-4 text-blue-600 dark:text-blue-400" />}
-                            {result.icon === 'Users' && <Users className="w-4 h-4 text-blue-600 dark:text-blue-400" />}
-                            {result.icon === 'Package' && <Package className="w-4 h-4 text-blue-600 dark:text-blue-400" />}
-                            {result.icon === 'ShoppingCart' && <ShoppingCart className="w-4 h-4 text-blue-600 dark:text-blue-400" />}
-                            {result.icon === 'Bot' && <Bot className="w-4 h-4 text-blue-600 dark:text-blue-400" />}
-                            {result.icon === 'HelpCircle' && <HelpCircle className="w-4 h-4 text-green-600 dark:text-green-400" />}
-                            {result.icon === 'Clock' && <Clock className="w-4 h-4 text-purple-600 dark:text-purple-400" />}
-                            {result.icon === 'TrendingUp' && <TrendingUp className="w-4 h-4 text-purple-600 dark:text-purple-400" />}
-                          </div>
-                          <div className="flex-1">
-                            <div className="flex items-center justify-between">
-                              <p className="text-sm font-medium text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
-                                {result.title}
-                              </p>
-                              <span className={`text-xs px-2 py-1 rounded-full ${
-                                result.type === 'nav' ? 'bg-blue-100 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300' :
-                                result.type === 'help' ? 'bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-300' :
-                                'bg-purple-100 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300'
-                              }`}>
-                                {result.type === 'nav' ? 'Navigation' : result.type === 'help' ? 'Help' : 'Data'}
-                              </span>
-                            </div>
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                    
-                    {/* Quick Actions */}
-                    <div className="border-t border-gray-200 dark:border-gray-700 p-2">
-                      <div className="text-xs text-gray-500 dark:text-gray-400 mb-2">Quick Actions</div>
-                      <div className="flex space-x-2">
-                        <button
-                          onClick={() => {
-                            setActiveTab('ai-assistant');
-                            setSearchQuery('');
-                            setShowSearchResults(false);
-                          }}
-                          className="flex-1 px-3 py-2 text-xs bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors"
-                        >
-                          Ask AI
-                        </button>
-                        <button
-                          onClick={() => {
-                            setActiveTab('help-support');
-                            setSearchQuery('');
-                            setShowSearchResults(false);
-                          }}
-                          className="flex-1 px-3 py-2 text-xs bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300 rounded-lg hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors"
-                        >
-                          Get Help
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
+            {/* Universal Search Bar */}
+            <div className="flex-1 max-w-lg mx-4">
+              <UniversalSearch 
+                className="w-full"
+                placeholder="Search navigation, data, or help..."
+              />
             </div>
             
             <div className="flex items-center space-x-4">
