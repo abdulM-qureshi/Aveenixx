@@ -54,7 +54,7 @@ interface Product {
 export default function ProductManagement() {
   const [activeTab, setActiveTab] = useState('pending');
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
-  const [searchQuery, setSearchQuery] = useState('');
+
   const [rejectionDialog, setRejectionDialog] = useState<{ open: boolean; productId?: string }>({ open: false });
   const [rejectionReason, setRejectionReason] = useState('');
   const { toast } = useToast();
@@ -129,10 +129,10 @@ export default function ProductManagement() {
   });
 
   const handleSelectAll = () => {
-    if (selectedProducts.length === filteredProducts.length) {
+    if (selectedProducts.length === products.length) {
       setSelectedProducts([]);
     } else {
-      setSelectedProducts(filteredProducts.map((p: Product) => p.id));
+      setSelectedProducts(products.map((p: Product) => p.id));
     }
   };
 
@@ -144,11 +144,7 @@ export default function ProductManagement() {
     );
   };
 
-  const filteredProducts = products.filter((product: Product) =>
-    product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    product.brand?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    product.category.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+
 
   const getStatusIcon = (status: string) => {
     switch (status) {
@@ -230,22 +226,7 @@ export default function ProductManagement() {
         </div>
       </div>
 
-      {/* Search */}
-      <Card>
-        <CardContent className="p-4">
-          <div className="flex items-center">
-            <div className="flex-1 relative">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
-              <Input
-                placeholder="Search products by name, brand, or category..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10"
-              />
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+
 
       {/* Product Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
@@ -270,19 +251,19 @@ export default function ProductManagement() {
 
         <TabsContent value={activeTab} className="space-y-4">
           {/* Bulk Actions */}
-          {filteredProducts.length > 0 && (
+          {products.length > 0 && (
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <Checkbox
-                      checked={selectedProducts.length === filteredProducts.length}
+                      checked={selectedProducts.length === products.length}
                       onCheckedChange={handleSelectAll}
                     />
                     <span className="text-sm text-gray-600 dark:text-gray-400">
                       {selectedProducts.length > 0 
-                        ? `${selectedProducts.length} of ${filteredProducts.length} selected`
-                        : `${filteredProducts.length} products`
+                        ? `${selectedProducts.length} of ${products.length} selected`
+                        : `${products.length} products`
                       }
                     </span>
                   </div>
@@ -305,22 +286,19 @@ export default function ProductManagement() {
                 <p>Loading products...</p>
               </CardContent>
             </Card>
-          ) : filteredProducts.length === 0 ? (
+          ) : products.length === 0 ? (
             <Card>
               <CardContent className="p-8 text-center">
                 <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
                 <h3 className="text-lg font-medium mb-2">No products found</h3>
                 <p className="text-gray-600 dark:text-gray-400">
-                  {searchQuery 
-                    ? "No products match your search criteria."
-                    : `No ${activeTab} products at the moment.`
-                  }
+                  {`No ${activeTab} products at the moment.`}
                 </p>
               </CardContent>
             </Card>
           ) : (
             <div className="space-y-3">
-              {filteredProducts.map((product: Product) => (
+              {products.map((product: Product) => (
                 <Card key={product.id} className="hover:shadow-md transition-shadow">
                   <CardContent className="p-4">
                     <div className="flex items-start gap-4">
