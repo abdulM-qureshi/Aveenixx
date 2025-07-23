@@ -25,7 +25,8 @@ import {
   Target,
   FileText,
   Shield,
-  Monitor
+  Monitor,
+  ChevronDown
 } from 'lucide-react';
 
 import { Input } from '@/components/ui/input';
@@ -38,6 +39,12 @@ import {
   DialogFooter
 } from '@/components/ui/dialog';
 import { Separator } from '@/components/ui/separator';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger
+} from '@/components/ui/dropdown-menu';
 import ProductIntelligenceDashboard from '@/components/ProductIntelligenceDashboard';
 import ExecutiveDashboard from '@/components/ExecutiveDashboard';
 import PredictiveAnalytics from '@/components/PredictiveAnalytics';
@@ -247,73 +254,88 @@ export default function ProductManagement() {
 
       {/* Product Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <div className="flex flex-wrap gap-2 mb-4">
-          <div className="flex">
-            <TabsList className="grid grid-cols-5">
-              <TabsTrigger value="pending" className="flex items-center gap-2">
-                <Clock className="w-4 h-4" />
-                Pending
-              </TabsTrigger>
-              <TabsTrigger value="approved" className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4" />
-                Approved
-              </TabsTrigger>
-              <TabsTrigger value="published" className="flex items-center gap-2">
-                <Eye className="w-4 h-4" />
-                Published
-              </TabsTrigger>
-              <TabsTrigger value="rejected" className="flex items-center gap-2">
-                <XCircle className="w-4 h-4" />
-                Rejected
-              </TabsTrigger>
-              <TabsTrigger value="intelligence" className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-4 mb-6">
+          {/* Primary Tabs */}
+          <TabsList className="grid grid-cols-5">
+            <TabsTrigger value="pending" className="flex items-center gap-2">
+              <Clock className="w-4 h-4" />
+              Pending
+            </TabsTrigger>
+            <TabsTrigger value="approved" className="flex items-center gap-2">
+              <CheckCircle className="w-4 h-4" />
+              Approved
+            </TabsTrigger>
+            <TabsTrigger value="published" className="flex items-center gap-2">
+              <Eye className="w-4 h-4" />
+              Published
+            </TabsTrigger>
+            <TabsTrigger value="rejected" className="flex items-center gap-2">
+              <XCircle className="w-4 h-4" />
+              Rejected
+            </TabsTrigger>
+            <TabsTrigger value="executive" className="flex items-center gap-2">
+              <BarChart3 className="w-4 h-4" />
+              Executive
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Analytics & Intelligence Dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" className="flex items-center gap-2">
                 <Brain className="w-4 h-4" />
+                Analytics & Intelligence
+                <ChevronDown className="w-4 h-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-56">
+              <DropdownMenuItem onClick={() => setActiveTab('intelligence')}>
+                <Brain className="w-4 h-4 mr-2" />
                 Intelligence
-              </TabsTrigger>
-            </TabsList>
-          </div>
-          
-          <div className="flex">
-            <TabsList className="grid grid-cols-4">
-              <TabsTrigger value="executive" className="flex items-center gap-2">
-                <BarChart3 className="w-4 h-4" />
-                Executive
-              </TabsTrigger>
-              <TabsTrigger value="predictive" className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4" />
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('predictive')}>
+                <TrendingUp className="w-4 h-4 mr-2" />
                 Predictive
-              </TabsTrigger>
-              <TabsTrigger value="benchmarks" className="flex items-center gap-2">
-                <Target className="w-4 h-4" />
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('benchmarks')}>
+                <Target className="w-4 h-4 mr-2" />
                 Benchmarks
-              </TabsTrigger>
-              <TabsTrigger value="reports" className="flex items-center gap-2">
-                <FileText className="w-4 h-4" />
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('reports')}>
+                <FileText className="w-4 h-4 mr-2" />
                 Reports
-              </TabsTrigger>
-            </TabsList>
-          </div>
-          
-          <div className="flex">
-            <TabsList className="grid grid-cols-4">
-              <TabsTrigger value="quality" className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4" />
-                Quality
-              </TabsTrigger>
-              <TabsTrigger value="inventory" className="flex items-center gap-2">
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          {/* Management Tools Dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" className="flex items-center gap-2">
                 <Package className="w-4 h-4" />
+                Management Tools
+                <ChevronDown className="w-4 h-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-56">
+              <DropdownMenuItem onClick={() => setActiveTab('quality')}>
+                <CheckCircle className="w-4 h-4 mr-2" />
+                Quality
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('inventory')}>
+                <Package className="w-4 h-4 mr-2" />
                 Inventory
-              </TabsTrigger>
-              <TabsTrigger value="security" className="flex items-center gap-2">
-                <Shield className="w-4 h-4" />
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('security')}>
+                <Shield className="w-4 h-4 mr-2" />
                 Security
-              </TabsTrigger>
-              <TabsTrigger value="user-experience" className="flex items-center gap-2">
-                <Monitor className="w-4 h-4" />
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('user-experience')}>
+                <Monitor className="w-4 h-4 mr-2" />
                 User Experience
-              </TabsTrigger>
-            </TabsList>
-          </div>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
 
         {/* Intelligence Tab */}
