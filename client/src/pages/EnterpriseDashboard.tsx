@@ -105,7 +105,7 @@ export default function EnterpriseDashboard() {
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [refreshInterval, setRefreshInterval] = useState(30000);
   const [showShortcuts, setShowShortcuts] = useState(false);
-  const [showRoleMenu, setShowRoleMenu] = useState(false);
+
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
   const [showBulkActions, setShowBulkActions] = useState(false);
 
@@ -7729,62 +7729,8 @@ export default function EnterpriseDashboard() {
 
             </div>
             
-            {/* Right side elements - Role Switching remains, notifications/dark mode removed as they exist in top header */}
+            {/* Right side elements */}
             <div className="flex items-center space-x-4">
-              {/* Role Switching Dropdown */}
-              <div className="relative role-dropdown">
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  onClick={() => setShowRoleMenu(!showRoleMenu)}
-                  className="flex items-center"
-                >
-                  <div 
-                    className="w-2 h-2 rounded-full mr-2"
-                    style={{ backgroundColor: 'var(--primary-color)' }}
-                  />
-                  {userRole === 'superadmin' ? 'Superadmin' : 
-                   userRole === 'admin' ? 'Admin' : 
-                   userRole === 'business' ? 'Business' : 
-                   userRole === 'vendor' ? 'Vendor' : 'Customer'}
-                  <ChevronDown className="w-3 h-3 ml-1" />
-                </Button>
-                
-                {showRoleMenu && (
-                  <div className="absolute right-0 mt-2 w-36 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-10">
-                    <div className="py-2">
-                      {[
-                        { role: 'superadmin', label: 'Superadmin' },
-                        { role: 'admin', label: 'Admin' },
-                        { role: 'business', label: 'Business' },
-                        { role: 'vendor', label: 'Vendor' },
-                        { role: 'customer', label: 'Customer' }
-                      ].map((roleInfo) => (
-                        <button
-                          key={roleInfo.role}
-                          onClick={() => {
-                            setUserRole(roleInfo.role as any);
-                            setShowRoleMenu(false);
-                          }}
-                          className={`block w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 ${
-                            userRole === roleInfo.role 
-                              ? 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white' 
-                              : 'text-gray-700 dark:text-gray-200'
-                          }`}
-                        >
-                          <div className="flex items-center">
-                            <div 
-                              className="w-2 h-2 rounded-full mr-2"
-                              style={{ backgroundColor: 'var(--primary-color)' }}
-                            />
-                            {roleInfo.label}
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
 
               <div className="flex items-center space-x-2">
                 
