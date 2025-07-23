@@ -364,8 +364,8 @@ export default function EnterpriseDashboard() {
         icon: FileText,
         items: [
           { icon: FileText, label: 'Autoblog', key: 'autoblog', roles: ['superadmin', 'admin'] },
-          { icon: Globe, label: 'SEO Tools', key: 'seo', roles: ['superadmin', 'admin'] },
-          { icon: MessageSquare, label: 'Content Library', key: 'content-library', roles: ['superadmin', 'admin'] }
+          { icon: MessageSquare, label: 'Content Library', key: 'content-library', roles: ['superadmin', 'admin'] },
+          { icon: Globe, label: 'SEO Tools', key: 'seo', roles: ['superadmin', 'admin'] }
         ]
       },
       {
