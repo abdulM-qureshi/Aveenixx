@@ -98,6 +98,7 @@ export default function EnterpriseDashboard() {
   const [expandedSections, setExpandedSections] = useState<string[]>(['ecommerce']);
   const [showColorPicker, setShowColorPicker] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
+  const [showExportDropdown, setShowExportDropdown] = useState(false);
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [dashboardLayout, setDashboardLayout] = useState('default');
@@ -324,6 +325,9 @@ export default function EnterpriseDashboard() {
       if (showUserDropdown && !(event.target as Element).closest('.user-dropdown')) {
         setShowUserDropdown(false);
       }
+      if (showExportDropdown && !(event.target as Element).closest('.export-dropdown')) {
+        setShowExportDropdown(false);
+      }
       if (showProfileDropdown && !(event.target as Element).closest('.header-dropdown')) {
         setShowProfileDropdown(false);
       }
@@ -337,7 +341,7 @@ export default function EnterpriseDashboard() {
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [showUserDropdown, showProfileDropdown, showBulkActions]);
+  }, [showUserDropdown, showExportDropdown, showProfileDropdown, showBulkActions]);
 
   // Comprehensive navigation structure for AVEENIX platform
   const getNavigationSections = () => {
@@ -7671,6 +7675,57 @@ export default function EnterpriseDashboard() {
                 Filter
               </Button>
               
+              {/* Export Dropdown */}
+              <div className="relative export-dropdown">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="flex items-center"
+                  onClick={() => setShowExportDropdown(!showExportDropdown)}
+                >
+                  <Download className="w-4 h-4 mr-2" />
+                  Export
+                </Button>
+                
+                {showExportDropdown && (
+                  <div className="absolute right-0 mt-2 min-w-max w-80 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50">
+                    <div className="py-2">
+                      <button
+                        onClick={() => {
+                          handleExportPDF();
+                          setShowExportDropdown(false);
+                        }}
+                        className="flex items-center w-full px-6 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                      >
+                        <FileText className="w-4 h-4 mr-4 flex-shrink-0" />
+                        <span className="whitespace-nowrap font-medium">Export as PDF</span>
+                      </button>
+                      
+                      <button
+                        onClick={() => {
+                          handleExportExcel();
+                          setShowExportDropdown(false);
+                        }}
+                        className="flex items-center w-full px-6 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                      >
+                        <Grid3X3 className="w-4 h-4 mr-4 flex-shrink-0" />
+                        <span className="whitespace-nowrap font-medium">Export as Excel</span>
+                      </button>
+                      
+                      <button
+                        onClick={() => {
+                          handleExportChart();
+                          setShowExportDropdown(false);
+                        }}
+                        className="flex items-center w-full px-6 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                      >
+                        <BarChart3 className="w-4 h-4 mr-4 flex-shrink-0" />
+                        <span className="whitespace-nowrap font-medium">Export Chart</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
 
             </div>
             
