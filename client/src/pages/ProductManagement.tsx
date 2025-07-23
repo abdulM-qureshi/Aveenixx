@@ -230,10 +230,10 @@ export default function ProductManagement() {
         </div>
       </div>
 
-      {/* Search and Filter */}
+      {/* Search */}
       <Card>
         <CardContent className="p-4">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center">
             <div className="flex-1 relative">
               <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
               <Input
@@ -243,16 +243,6 @@ export default function ProductManagement() {
                 className="pl-10"
               />
             </div>
-            
-            <Button variant="outline" size="sm">
-              <Filter className="w-4 h-4 mr-2" />
-              Filter
-            </Button>
-            
-            <Button variant="outline" size="sm">
-              <Download className="w-4 h-4 mr-2" />
-              Export
-            </Button>
           </div>
         </CardContent>
       </Card>
