@@ -623,6 +623,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Reconsider rejected products (move back to pending)
+  app.post('/api/product-management/reconsider', async (req, res) => {
+    try {
+      const { productIds } = req.body;
+      const count = await storage.reconsiderProducts(productIds);
+      res.json({ success: true, count });
+    } catch (error) {
+      console.error('Error reconsidering products:', error);
+      res.status(500).json({ error: 'Failed to reconsider products' });
+    }
+  });
+
+  // Delete products permanently
+  app.delete('/api/product-management/delete', async (req, res) => {
+    try {
+      const { productIds } = req.body;
+      const count = await storage.deleteProducts(productIds);
+      res.json({ success: true, count });
+    } catch (error) {
+      console.error('Error deleting products:', error);
+      res.status(500).json({ error: 'Failed to delete products' });
+    }
+  });
+
   // Product Management Overview API Route
   app.get('/api/product-management/overview', async (req, res) => {
     try {

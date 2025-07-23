@@ -400,6 +400,26 @@ export class DatabaseStorage implements IStorage {
     return result.rowCount || 0;
   }
 
+  async reconsiderProducts(productIds: string[]): Promise<number> {
+    const result = await db.update(products)
+      .set({ 
+        approvalStatus: 'pending' as any,
+        rejectionReason: null,
+        rejectionDate: null,
+        updatedAt: new Date()
+      })
+      .where(inArray(products.id, productIds));
+    
+    return result.rowCount || 0;
+  }
+
+  async deleteProducts(productIds: string[]): Promise<number> {
+    const result = await db.delete(products)
+      .where(inArray(products.id, productIds));
+    
+    return result.rowCount || 0;
+  }
+
   // Product Intelligence methods
   async updateProductIntelligence(productId: string, intelligenceData: any): Promise<void> {
     await db.update(products)

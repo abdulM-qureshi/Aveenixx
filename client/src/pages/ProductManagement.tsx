@@ -27,7 +27,9 @@ import {
   Shield,
   Monitor,
   ChevronDown,
-  ExternalLink
+  ExternalLink,
+  RotateCcw,
+  Trash2
 } from 'lucide-react';
 
 import { Input } from '@/components/ui/input';
@@ -1075,6 +1077,82 @@ export default function ProductManagement() {
                                   Reject
                                 </Button>
                               </>
+                            )}
+
+                            {product.approvalStatus === 'rejected' && (
+                              <>
+                                <Button 
+                                  size="sm" 
+                                  onClick={() => approveMutation.mutate([product.id])}
+                                  className="bg-green-600 hover:bg-green-700"
+                                >
+                                  <CheckCircle className="w-4 h-4 mr-1" />
+                                  Override Approve
+                                </Button>
+                                <Button 
+                                  size="sm" 
+                                  variant="outline"
+                                  onClick={() => {
+                                    // Move back to pending for re-review
+                                    const reconsiderMutation = async () => {
+                                      const response = await fetch('/api/product-management/reconsider', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ productIds: [product.id] }),
+                                      });
+                                      if (response.ok) {
+                                        toast({
+                                          title: "Product Reconsidered",
+                                          description: "Product moved back to pending for review.",
+                                        });
+                                        queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+                                      }
+                                    };
+                                    reconsiderMutation();
+                                  }}
+                                >
+                                  <RotateCcw className="w-4 h-4 mr-1" />
+                                  Reconsider
+                                </Button>
+                                <Button 
+                                  size="sm" 
+                                  variant="outline"
+                                  onClick={() => {
+                                    // Delete permanently
+                                    if (confirm('Are you sure you want to permanently delete this product?')) {
+                                      const deleteMutation = async () => {
+                                        const response = await fetch('/api/product-management/delete', {
+                                          method: 'DELETE',
+                                          headers: { 'Content-Type': 'application/json' },
+                                          body: JSON.stringify({ productIds: [product.id] }),
+                                        });
+                                        if (response.ok) {
+                                          toast({
+                                            title: "Product Deleted",
+                                            description: "Product permanently removed.",
+                                          });
+                                          queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+                                        }
+                                      };
+                                      deleteMutation();
+                                    }
+                                  }}
+                                >
+                                  <Trash2 className="w-4 h-4 mr-1" />
+                                  Delete
+                                </Button>
+                              </>
+                            )}
+
+                            {(product.approvalStatus === 'approved' || product.approvalStatus === 'published') && (
+                              <Button 
+                                size="sm" 
+                                variant="outline"
+                                onClick={() => setRejectionDialog({ open: true, productId: product.id })}
+                              >
+                                <XCircle className="w-4 h-4 mr-1" />
+                                Reject
+                              </Button>
                             )}
                             {product.approvalStatus === 'approved' && (
                               <Button 
