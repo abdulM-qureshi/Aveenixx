@@ -439,10 +439,10 @@ export default function EnterpriseDashboard() {
         label: 'My Account',
         icon: User,
         items: [
-          { icon: User, label: 'Profile', key: 'profile', roles: ['all'] },
           { icon: MapPin, label: 'Addresses', key: 'addresses', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['superadmin', 'admin', 'customer'] },
           { icon: HelpCircle, label: 'Help & Support', key: 'help-support', roles: ['all'] },
+          { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['superadmin', 'admin', 'customer'] },
+          { icon: User, label: 'Profile', key: 'profile', roles: ['all'] },
           { icon: Monitor, label: 'Session Management', key: 'session-management', roles: ['all'] }
         ]
       },
