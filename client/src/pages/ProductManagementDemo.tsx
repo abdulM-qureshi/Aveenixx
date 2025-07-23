@@ -69,6 +69,14 @@ export default function ProductManagementDemo() {
     queryFn: () => fetch('/api/product-management/products?status=rejected').then(res => res.json()),
   });
 
+  // Helper function to determine product type from backend data
+  const getProductType = (product: Product): string => {
+    if (product.productType) return product.productType;
+    if (product.sourcePlatform === 'AVEENIX') return 'custom';
+    if (product.affiliateUrl) return 'affiliate';
+    return 'unknown';
+  };
+
   // Combine all products
   const allProducts = [
     ...pendingProducts,
@@ -152,14 +160,6 @@ export default function ProductManagementDemo() {
       toast({ title: 'Error publishing products', variant: 'destructive' });
     }
   });
-
-  // Helper function to determine product type from backend data
-  const getProductType = (product: Product): string => {
-    if (product.productType) return product.productType;
-    if (product.sourcePlatform === 'AVEENIX') return 'custom';
-    if (product.affiliateUrl) return 'affiliate';
-    return 'unknown';
-  };
 
   const getProductTypeIcon = (product: Product) => {
     const type = getProductType(product);
