@@ -7850,7 +7850,7 @@ export default function EnterpriseDashboard() {
 
         {/* Main Content Area */}
         <main className="flex-1 min-h-0 overflow-y-auto p-6">
-          <div className="max-w-7xl mx-auto">
+          <div className="max-w-[1500px] mx-auto">
 
 
             {renderContent()}
@@ -7859,7 +7859,7 @@ export default function EnterpriseDashboard() {
 
         {/* Footer - Within Main Content Area */}
         <footer className="border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-8 py-3 flex-shrink-0">
-          <div className="w-full max-w-none">
+          <div className="max-w-[1500px] mx-auto w-full">
             <div className="flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0">
               {/* Left side - Legal Links */}
               <div className="flex flex-wrap items-center gap-6 text-sm">
