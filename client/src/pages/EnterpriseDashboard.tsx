@@ -98,7 +98,8 @@ export default function EnterpriseDashboard() {
   const [expandedSections, setExpandedSections] = useState<string[]>(['ecommerce']);
   const [showColorPicker, setShowColorPicker] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
-  const [showHeaderDropdown, setShowHeaderDropdown] = useState(false);
+  const [showExportDropdown, setShowExportDropdown] = useState(false);
+  const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [dashboardLayout, setDashboardLayout] = useState('default');
   const [autoRefresh, setAutoRefresh] = useState(true);
@@ -7677,19 +7678,19 @@ export default function EnterpriseDashboard() {
                   variant="outline" 
                   size="sm" 
                   className="flex items-center"
-                  onClick={() => setShowHeaderDropdown(!showHeaderDropdown)}
+                  onClick={() => setShowExportDropdown(!showExportDropdown)}
                 >
                   <Download className="w-4 h-4 mr-2" />
                   Export
                 </Button>
                 
-                {showHeaderDropdown && (
+                {showExportDropdown && (
                   <div className="absolute right-0 mt-2 min-w-max w-80 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50">
                     <div className="py-2">
                       <button
                         onClick={() => {
                           handleExportPDF();
-                          setShowHeaderDropdown(false);
+                          setShowExportDropdown(false);
                         }}
                         className="flex items-center w-full px-6 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                       >
@@ -7700,7 +7701,7 @@ export default function EnterpriseDashboard() {
                       <button
                         onClick={() => {
                           handleExportExcel();
-                          setShowHeaderDropdown(false);
+                          setShowExportDropdown(false);
                         }}
                         className="flex items-center w-full px-6 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                       >
@@ -7711,7 +7712,7 @@ export default function EnterpriseDashboard() {
                       <button
                         onClick={() => {
                           handleExportChart();
-                          setShowHeaderDropdown(false);
+                          setShowExportDropdown(false);
                         }}
                         className="flex items-center w-full px-6 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                       >
@@ -7852,7 +7853,7 @@ export default function EnterpriseDashboard() {
               
               <div className="relative header-dropdown">
                 <button
-                  onClick={() => setShowHeaderDropdown(!showHeaderDropdown)}
+                  onClick={() => setShowProfileDropdown(!showProfileDropdown)}
                   className="flex items-center space-x-3 px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
                 >
                   <div className="w-8 h-8 bg-gray-300 rounded-full flex-shrink-0" />
@@ -7860,15 +7861,15 @@ export default function EnterpriseDashboard() {
                     <p className="text-sm font-medium text-gray-900 dark:text-white">Michael Prasad</p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">aveenixz@gmail.com</p>
                   </div>
-                  <ChevronUp className={`w-4 h-4 text-gray-500 transition-transform ${showHeaderDropdown ? 'rotate-180' : ''}`} />
+                  <ChevronUp className={`w-4 h-4 text-gray-500 transition-transform ${showProfileDropdown ? 'rotate-180' : ''}`} />
                 </button>
                 
                 {/* Header Dropdown Menu */}
-                {showHeaderDropdown && (
+                {showProfileDropdown && (
                   <div className="absolute top-full right-0 mt-2 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg py-1 z-50">
                     <button
                       onClick={() => {
-                        setShowHeaderDropdown(false);
+                        setShowProfileDropdown(false);
                         setLocation('/');
                       }}
                       className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2"
@@ -7881,7 +7882,7 @@ export default function EnterpriseDashboard() {
                     
                     <button
                       onClick={() => {
-                        setShowHeaderDropdown(false);
+                        setShowProfileDropdown(false);
                         setLocation('/');
                       }}
                       className="w-full px-4 py-2 text-left text-sm text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors flex items-center gap-2"
