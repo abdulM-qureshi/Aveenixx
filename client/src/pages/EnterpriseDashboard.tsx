@@ -360,7 +360,7 @@ export default function EnterpriseDashboard() {
       },
       {
         id: 'content',
-        label: 'Auto Blogs',
+        label: 'Blogs',
         icon: FileText,
         items: [
           { icon: FileText, label: 'Autoblog', key: 'autoblog', roles: ['superadmin', 'admin'] },
