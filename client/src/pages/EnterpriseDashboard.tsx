@@ -411,10 +411,10 @@ export default function EnterpriseDashboard() {
         label: 'Network',
         icon: Building,
         items: [
-          { icon: Building, label: 'Listings', key: 'listings', roles: ['superadmin', 'admin', 'vendor', 'business'] },
-          { icon: MapPin, label: 'Local Businesses', key: 'local-business', roles: ['all'] },
           { icon: Star, label: 'Claims', key: 'claims', roles: ['superadmin', 'admin', 'vendor', 'business'] },
-          { icon: TrendingUp, label: 'Commission Tracking', key: 'commission', roles: ['superadmin', 'admin', 'vendor', 'business'] }
+          { icon: TrendingUp, label: 'Commission Tracking', key: 'commission', roles: ['superadmin', 'admin', 'vendor', 'business'] },
+          { icon: Building, label: 'Listings', key: 'listings', roles: ['superadmin', 'admin', 'vendor', 'business'] },
+          { icon: MapPin, label: 'Local Businesses', key: 'local-business', roles: ['all'] }
         ]
       },
       {
