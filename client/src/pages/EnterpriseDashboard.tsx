@@ -387,11 +387,11 @@ export default function EnterpriseDashboard() {
         label: 'Custom Apps',
         icon: Wrench,
         items: [
-          { icon: Wrench, label: 'Workshop', key: 'workshop', roles: ['superadmin', 'admin', 'business', 'customer'] },
-          { icon: Wrench, label: 'Services', key: 'services', roles: ['superadmin', 'admin', 'business', 'customer'] },
           { icon: Calendar, label: 'Appointments', key: 'appointments', roles: ['superadmin', 'admin', 'business', 'customer'] },
+          { icon: DollarSign, label: 'Billing', key: 'billing', roles: ['superadmin', 'admin', 'business', 'customer'] },
           { icon: FileText, label: 'Service Records', key: 'service-records', roles: ['superadmin', 'admin', 'business', 'customer'] },
-          { icon: DollarSign, label: 'Billing', key: 'billing', roles: ['superadmin', 'admin', 'business', 'customer'] }
+          { icon: Wrench, label: 'Services', key: 'services', roles: ['superadmin', 'admin', 'business', 'customer'] },
+          { icon: Wrench, label: 'Workshop', key: 'workshop', roles: ['superadmin', 'admin', 'business', 'customer'] }
         ]
       },
       {
