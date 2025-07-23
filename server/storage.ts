@@ -141,6 +141,10 @@ export class DatabaseStorage implements IStorage {
     
     // Apply filters
     const conditions = [];
+    
+    // CRITICAL: Only show published products in public listing
+    conditions.push(eq(products.approvalStatus, 'published'));
+    
     if (filters.category) conditions.push(eq(products.category, filters.category));
     if (filters.search) conditions.push(like(products.name, `%${filters.search}%`));
     if (filters.minPrice) conditions.push(gte(products.price, filters.minPrice.toString()));
@@ -149,9 +153,7 @@ export class DatabaseStorage implements IStorage {
     if (filters.isBestseller) conditions.push(eq(products.isBestseller, true));
     if (filters.isOnSale) conditions.push(eq(products.isOnSale, true));
     
-    if (conditions.length > 0) {
-      query = query.where(and(...conditions));
-    }
+    query = query.where(and(...conditions));
     
     // Apply sorting
     const sortColumn = products[sortBy as keyof typeof products] || products.name;
