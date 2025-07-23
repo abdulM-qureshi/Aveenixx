@@ -75,7 +75,7 @@ interface Product {
 }
 
 export default function ProductManagement() {
-  const [activeTab, setActiveTab] = useState('pending');
+  const [activeTab, setActiveTab] = useState('overview');
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
 
@@ -84,10 +84,25 @@ export default function ProductManagement() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Fetch products by approval status
+  // Fetch products by approval status or all products
   const { data: products = [], isLoading } = useQuery({
     queryKey: ['/api/product-management/products', activeTab],
-    queryFn: () => fetch(`/api/product-management/products?status=${activeTab}`).then(res => res.json()),
+    queryFn: () => {
+      if (activeTab === 'all-products') {
+        return fetch('/api/product-management/products?status=all').then(res => res.json());
+      } else if (activeTab === 'overview') {
+        return Promise.resolve([]); // Overview doesn't need product list
+      } else {
+        return fetch(`/api/product-management/products?status=${activeTab}`).then(res => res.json());
+      }
+    },
+  });
+
+  // Fetch overview statistics
+  const { data: overviewStats, isLoading: isLoadingStats } = useQuery({
+    queryKey: ['/api/product-management/overview'],
+    queryFn: () => fetch('/api/product-management/overview').then(res => res.json()),
+    enabled: activeTab === 'overview',
   });
 
   // Approval/Rejection mutations
@@ -197,7 +212,7 @@ export default function ProductManagement() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-[1500px] mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold">Product Management</h2>
@@ -256,7 +271,15 @@ export default function ProductManagement() {
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-4 mb-6">
           {/* Primary Tabs */}
-          <TabsList className="grid grid-cols-5">
+          <TabsList className="grid grid-cols-6">
+            <TabsTrigger value="overview" className="flex items-center gap-2">
+              <BarChart3 className="w-4 h-4" />
+              Overview
+            </TabsTrigger>
+            <TabsTrigger value="all-products" className="flex items-center gap-2">
+              <Package className="w-4 h-4" />
+              All Products
+            </TabsTrigger>
             <TabsTrigger value="pending" className="flex items-center gap-2">
               <Clock className="w-4 h-4" />
               Pending
@@ -272,10 +295,6 @@ export default function ProductManagement() {
             <TabsTrigger value="rejected" className="flex items-center gap-2">
               <XCircle className="w-4 h-4" />
               Rejected
-            </TabsTrigger>
-            <TabsTrigger value="executive" className="flex items-center gap-2">
-              <BarChart3 className="w-4 h-4" />
-              Executive
             </TabsTrigger>
           </TabsList>
 
@@ -304,6 +323,10 @@ export default function ProductManagement() {
               <DropdownMenuItem onClick={() => setActiveTab('reports')}>
                 <FileText className="w-4 h-4 mr-2" />
                 Reports
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('executive')}>
+                <BarChart3 className="w-4 h-4 mr-2" />
+                Executive
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -412,8 +435,230 @@ export default function ProductManagement() {
           )}
         </TabsContent>
 
+        {/* Overview Tab */}
+        <TabsContent value="overview" className="space-y-6">
+          {isLoadingStats ? (
+            <Card>
+              <CardContent className="p-8 text-center">
+                <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
+                <p>Loading overview...</p>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="space-y-6">
+              {/* Overview Statistics */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <Card>
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Products</p>
+                        <p className="text-2xl font-bold">{overviewStats?.totalProducts || 0}</p>
+                      </div>
+                      <Package className="w-8 h-8 text-blue-500" />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Pending Approval</p>
+                        <p className="text-2xl font-bold text-orange-600">{overviewStats?.pendingProducts || 0}</p>
+                      </div>
+                      <Clock className="w-8 h-8 text-orange-500" />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Published</p>
+                        <p className="text-2xl font-bold text-green-600">{overviewStats?.publishedProducts || 0}</p>
+                      </div>
+                      <Eye className="w-8 h-8 text-green-500" />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Categories</p>
+                        <p className="text-2xl font-bold">{overviewStats?.totalCategories || 0}</p>
+                      </div>
+                      <Filter className="w-8 h-8 text-purple-500" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Recent Activity */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <AlertCircle className="w-5 h-5 text-blue-600" />
+                    Recent Activity
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {overviewStats?.recentActivity?.length > 0 ? (
+                      overviewStats.recentActivity.map((activity: any, index: number) => (
+                        <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                          {getStatusIcon(activity.type)}
+                          <div className="flex-1">
+                            <p className="text-sm font-medium">{activity.message}</p>
+                            <p className="text-xs text-gray-500">{activity.timestamp}</p>
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <p className="text-gray-500 text-center py-4">No recent activity</p>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Quick Actions */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Target className="w-5 h-5 text-green-600" />
+                    Quick Actions
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <Button 
+                      onClick={() => setActiveTab('pending')}
+                      className="flex items-center gap-2 h-auto p-4 flex-col"
+                    >
+                      <Clock className="w-6 h-6" />
+                      <span>Review Pending</span>
+                      <span className="text-xs opacity-75">{overviewStats?.pendingProducts || 0} items</span>
+                    </Button>
+                    
+                    <Button 
+                      onClick={() => setActiveTab('all-products')}
+                      variant="outline"
+                      className="flex items-center gap-2 h-auto p-4 flex-col"
+                    >
+                      <Package className="w-6 h-6" />
+                      <span>Browse All Products</span>
+                      <span className="text-xs opacity-75">{overviewStats?.totalProducts || 0} total</span>
+                    </Button>
+
+                    <Button 
+                      onClick={() => setActiveTab('intelligence')}
+                      variant="outline"
+                      className="flex items-center gap-2 h-auto p-4 flex-col"
+                    >
+                      <Brain className="w-6 h-6" />
+                      <span>AI Intelligence</span>
+                      <span className="text-xs opacity-75">Analyze products</span>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+        </TabsContent>
+
+        {/* All Products Tab */}
+        <TabsContent value="all-products" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2">
+                    <Package className="w-5 h-5 text-blue-600" />
+                    All Products
+                  </CardTitle>
+                  <CardDescription>
+                    Complete product catalog across all approval statuses
+                  </CardDescription>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Input 
+                    placeholder="Search products..." 
+                    className="w-64"
+                  />
+                  <Button variant="outline" size="icon">
+                    <Search className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            </CardHeader>
+          </Card>
+
+          {/* Products List for All Products Tab */}
+          {isLoading ? (
+            <Card>
+              <CardContent className="p-8 text-center">
+                <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
+                <p>Loading all products...</p>
+              </CardContent>
+            </Card>
+          ) : products.length === 0 ? (
+            <Card>
+              <CardContent className="p-8 text-center">
+                <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                <h3 className="text-lg font-medium mb-2">No products found</h3>
+                <p className="text-gray-600 dark:text-gray-400">
+                  No products have been imported yet.
+                </p>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="space-y-3">
+              {products.map((product: Product) => (
+                <Card key={product.id} className="hover:shadow-md transition-shadow">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-4">
+                      <Checkbox
+                        checked={selectedProducts.includes(product.id)}
+                        onCheckedChange={() => handleSelectProduct(product.id)}
+                      />
+                      
+                      <img
+                        src={product.imageUrl}
+                        alt={product.name}
+                        className="w-16 h-16 object-cover rounded-lg"
+                      />
+                      
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1 min-w-0">
+                            <h3 className="font-medium text-sm mb-1 truncate">{product.name}</h3>
+                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
+                              {product.category} • {product.brand}
+                            </p>
+                            <p className="text-sm font-semibold text-green-600">${product.price}</p>
+                          </div>
+                          
+                          <div className="flex items-center gap-2 ml-4">
+                            {getStatusBadge(product.approvalStatus)}
+                            <Badge variant="outline" className="text-xs">
+                              {product.sourcePlatform}
+                            </Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+
         {/* Standard Product Management Tabs */}
-        <TabsContent value={activeTab} className="space-y-4" style={{display: activeTab === 'intelligence' ? 'none' : 'block'}}>
+        <TabsContent value={activeTab} className="space-y-4" style={{display: ['intelligence', 'overview', 'all-products'].includes(activeTab) ? 'none' : 'block'}}>
           {/* Bulk Actions */}
           {products.length > 0 && (
             <Card>

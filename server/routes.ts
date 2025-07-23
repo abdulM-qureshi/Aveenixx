@@ -623,6 +623,57 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Product Management Overview API Route
+  app.get('/api/product-management/overview', async (req, res) => {
+    try {
+      // Get product counts by status
+      const pendingProducts = await storage.getProductsByApprovalStatus('pending');
+      const approvedProducts = await storage.getProductsByApprovalStatus('approved');
+      const publishedProducts = await storage.getProductsByApprovalStatus('published');
+      const rejectedProducts = await storage.getProductsByApprovalStatus('rejected');
+      
+      // Get all products for total count
+      const allProducts = await storage.getProducts({});
+      
+      // Get categories count
+      const categories = await storage.getCategories();
+      
+      // Mock recent activity (in a real app, this would come from an audit log)
+      const recentActivity = [
+        {
+          type: 'approved',
+          message: '5 products were approved for publication',
+          timestamp: '2 hours ago'
+        },
+        {
+          type: 'imported',
+          message: '12 new products imported from WooCommerce',
+          timestamp: '4 hours ago'
+        },
+        {
+          type: 'published',
+          message: '3 products were published to the store',
+          timestamp: '6 hours ago'
+        }
+      ];
+
+      const overview = {
+        totalProducts: allProducts.length,
+        pendingProducts: pendingProducts.length,
+        approvedProducts: approvedProducts.length,
+        publishedProducts: publishedProducts.length,
+        rejectedProducts: rejectedProducts.length,
+        totalCategories: categories.length,
+        recentActivity
+      };
+
+      res.json(overview);
+    } catch (error) {
+      console.error('Error fetching product management overview:', error);
+      res.status(500).json({ error: 'Failed to fetch overview' });
+    }
+  });
+
   // Product Intelligence API Routes
   app.post('/api/product-intelligence/:productId/analyze', async (req, res) => {
     try {
