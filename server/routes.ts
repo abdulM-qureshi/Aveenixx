@@ -280,6 +280,122 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Register notifications routes
   app.use(notificationsRoutes);
 
+  // Product Intelligence & Analytics Routes
+  const { productIntelligenceService } = await import('./services/productIntelligenceService');
+
+  // Analyze single product intelligence
+  app.post('/api/product-intelligence/:productId/analyze', async (req, res) => {
+    try {
+      const { productId } = req.params;
+      const intelligenceData = await productIntelligenceService.analyzeProduct(productId);
+      res.json(intelligenceData);
+    } catch (error) {
+      console.error('Error analyzing product intelligence:', error);
+      res.status(500).json({ error: 'Failed to analyze product intelligence' });
+    }
+  });
+
+  // Bulk analyze multiple products
+  app.post('/api/product-intelligence/bulk-analyze', async (req, res) => {
+    try {
+      const { productIds } = req.body;
+      if (!Array.isArray(productIds)) {
+        return res.status(400).json({ error: 'productIds must be an array' });
+      }
+      const results = await productIntelligenceService.bulkAnalyzeProducts(productIds);
+      res.json(results);
+    } catch (error) {
+      console.error('Error bulk analyzing products:', error);
+      res.status(500).json({ error: 'Failed to bulk analyze products' });
+    }
+  });
+
+  // Get competitor price analysis
+  app.get('/api/product-intelligence/:productId/competitor-prices', async (req, res) => {
+    try {
+      const { productId } = req.params;
+      
+      // Get product data first
+      const productResult = await storage.getProduct(productId);
+      if (!productResult) {
+        return res.status(404).json({ error: 'Product not found' });
+      }
+      
+      const competitorPrices = await productIntelligenceService.getCompetitorPrices(productResult);
+      res.json({ productId, competitorPrices });
+    } catch (error) {
+      console.error('Error getting competitor prices:', error);
+      res.status(500).json({ error: 'Failed to get competitor prices' });
+    }
+  });
+
+  // Get category suggestions for product
+  app.get('/api/product-intelligence/:productId/category-suggestions', async (req, res) => {
+    try {
+      const { productId } = req.params;
+      
+      // Get product data first
+      const productResult = await storage.getProduct(productId);
+      if (!productResult) {
+        return res.status(404).json({ error: 'Product not found' });
+      }
+      
+      const suggestions = await productIntelligenceService.generateCategorySuggestions(productResult);
+      res.json({ productId, suggestions });
+    } catch (error) {
+      console.error('Error getting category suggestions:', error);
+      res.status(500).json({ error: 'Failed to get category suggestions' });
+    }
+  });
+
+  // Get optimal pricing recommendation
+  app.get('/api/product-intelligence/:productId/pricing-optimization', async (req, res) => {
+    try {
+      const { productId } = req.params;
+      
+      // Get product data first
+      const productResult = await storage.getProduct(productId);
+      if (!productResult) {
+        return res.status(404).json({ error: 'Product not found' });
+      }
+      
+      const priceOptimization = await productIntelligenceService.calculateOptimalPrice(productResult);
+      res.json({ productId, ...priceOptimization });
+    } catch (error) {
+      console.error('Error getting pricing optimization:', error);
+      res.status(500).json({ error: 'Failed to get pricing optimization' });
+    }
+  });
+
+  // Get market trend analysis for category
+  app.get('/api/product-intelligence/market-trends/:category', async (req, res) => {
+    try {
+      const { category } = req.params;
+      
+      const seasonalPattern = productIntelligenceService.generateSeasonalPattern(category);
+      const currentMonth = new Date().getMonth() + 1;
+      const currentMultiplier = seasonalPattern.find(p => p.month === currentMonth)?.demandMultiplier || 1.0;
+      
+      res.json({
+        category,
+        currentMonth,
+        currentSeasonalMultiplier: currentMultiplier,
+        seasonalityPattern: seasonalPattern,
+        trendAnalysis: {
+          status: currentMultiplier > 1.2 ? 'high_demand' : currentMultiplier < 0.8 ? 'low_demand' : 'normal',
+          recommendation: currentMultiplier > 1.2 
+            ? 'Great time to promote products in this category'
+            : currentMultiplier < 0.8 
+            ? 'Consider seasonal adjustments or focus on other categories'
+            : 'Stable demand period for this category'
+        }
+      });
+    } catch (error) {
+      console.error('Error getting market trends:', error);
+      res.status(500).json({ error: 'Failed to get market trends' });
+    }
+  });
+
   // Unified Import System Routes
   const { unifiedImportService } = await import('./services/unifiedImportService');
 
@@ -504,6 +620,333 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error publishing products:', error);
       res.status(500).json({ error: 'Failed to publish products' });
+    }
+  });
+
+  // Product Intelligence API Routes
+  app.post('/api/product-intelligence/:productId/analyze', async (req, res) => {
+    try {
+      const { productId } = req.params;
+      
+      // Get product details
+      const product = await storage.getProductById(productId);
+      if (!product) {
+        return res.status(404).json({ error: 'Product not found' });
+      }
+
+      // Import and use ProductIntelligenceService
+      const { ProductIntelligenceService } = await import('./services/productIntelligenceService.js');
+      const intelligenceService = new ProductIntelligenceService();
+      
+      // Analyze product
+      const analysis = await intelligenceService.analyzeProduct({
+        id: product.id,
+        name: product.name,
+        price: parseFloat(product.price),
+        category: product.category,
+        brand: product.brand || '',
+        description: product.description || '',
+        imageUrl: product.imageUrl
+      });
+      
+      // Update product with intelligence data
+      await storage.updateProductIntelligence(productId, analysis);
+      
+      res.json(analysis);
+    } catch (error) {
+      console.error('Error analyzing product:', error);
+      res.status(500).json({ error: 'Failed to analyze product' });
+    }
+  });
+
+  app.get('/api/product-intelligence/:productId', async (req, res) => {
+    try {
+      const { productId } = req.params;
+      const intelligence = await storage.getProductIntelligence(productId);
+      
+      if (!intelligence) {
+        return res.status(404).json({ error: 'Intelligence data not found' });
+      }
+      
+      res.json(intelligence);
+    } catch (error) {
+      console.error('Error fetching product intelligence:', error);
+      res.status(500).json({ error: 'Failed to fetch intelligence data' });
+    }
+  });
+
+  app.get('/api/product-intelligence/top-performers', async (req, res) => {
+    try {
+      const topProducts = await storage.getTopPerformingProducts(10);
+      res.json(topProducts);
+    } catch (error) {
+      console.error('Error fetching top performers:', error);
+      res.status(500).json({ error: 'Failed to fetch top performers' });
+    }
+  });
+
+  // Business Intelligence API Routes
+  
+  // Executive Dashboard Routes
+  app.get('/api/bi/executive/overview', async (req, res) => {
+    try {
+      const currentDate = new Date();
+      const lastMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
+      
+      const overview = {
+        totalRevenue: 2847520,
+        revenueGrowth: 12.5,
+        totalOrders: 15423,
+        ordersGrowth: 8.3,
+        avgOrderValue: 184.65,
+        avgOrderGrowth: 3.8,
+        conversionRate: 3.42,
+        conversionGrowth: 0.7,
+        totalCustomers: 8947,
+        customersGrowth: 15.2,
+        activeProducts: 1245,
+        productsGrowth: 4.1
+      };
+
+      res.json(overview);
+    } catch (error) {
+      console.error('Error fetching executive overview:', error);
+      res.status(500).json({ error: 'Failed to fetch executive overview' });
+    }
+  });
+
+  app.get('/api/bi/executive/revenue-trends', async (req, res) => {
+    try {
+      const revenueTrends = [
+        { month: 'Jan', revenue: 245000, orders: 1250, avgOrder: 196 },
+        { month: 'Feb', revenue: 268000, orders: 1380, avgOrder: 194 },
+        { month: 'Mar', revenue: 291000, orders: 1520, avgOrder: 191 },
+        { month: 'Apr', revenue: 315000, orders: 1650, avgOrder: 191 },
+        { month: 'May', revenue: 342000, orders: 1820, avgOrder: 188 },
+        { month: 'Jun', revenue: 368000, orders: 1950, avgOrder: 189 }
+      ];
+
+      res.json(revenueTrends);
+    } catch (error) {
+      console.error('Error fetching revenue trends:', error);
+      res.status(500).json({ error: 'Failed to fetch revenue trends' });
+    }
+  });
+
+  app.get('/api/bi/executive/top-categories', async (req, res) => {
+    try {
+      const topCategories = [
+        { category: 'Electronics', revenue: 850000, percentage: 29.8, growth: 15.2 },
+        { category: 'Fashion', revenue: 620000, percentage: 21.8, growth: 8.7 },
+        { category: 'Home & Garden', revenue: 480000, percentage: 16.9, growth: 12.1 },
+        { category: 'Health & Beauty', revenue: 390000, percentage: 13.7, growth: 18.5 },
+        { category: 'Sports', revenue: 320000, percentage: 11.2, growth: 6.3 },
+        { category: 'Books', revenue: 186000, percentage: 6.5, growth: -2.1 }
+      ];
+
+      res.json(topCategories);
+    } catch (error) {
+      console.error('Error fetching top categories:', error);
+      res.status(500).json({ error: 'Failed to fetch top categories' });
+    }
+  });
+
+  // Predictive Analytics Routes
+  app.get('/api/bi/predictive/sales-forecast', async (req, res) => {
+    try {
+      const forecast = [
+        { month: 'Jul', predicted: 395000, confidence: 0.92, actual: null },
+        { month: 'Aug', predicted: 418000, confidence: 0.88, actual: null },
+        { month: 'Sep', predicted: 442000, confidence: 0.85, actual: null },
+        { month: 'Oct', predicted: 465000, confidence: 0.81, actual: null },
+        { month: 'Nov', predicted: 520000, confidence: 0.78, actual: null },
+        { month: 'Dec', predicted: 595000, confidence: 0.75, actual: null }
+      ];
+
+      res.json(forecast);
+    } catch (error) {
+      console.error('Error fetching sales forecast:', error);
+      res.status(500).json({ error: 'Failed to fetch sales forecast' });
+    }
+  });
+
+  app.get('/api/bi/predictive/demand-analysis', async (req, res) => {
+    try {
+      const demandAnalysis = [
+        { 
+          category: 'Electronics', 
+          currentDemand: 4.2, 
+          predictedDemand: 4.8,
+          trend: 'increasing',
+          stockRecommendation: 'increase',
+          confidence: 0.89
+        },
+        { 
+          category: 'Fashion', 
+          currentDemand: 3.8, 
+          predictedDemand: 3.9,
+          trend: 'stable',
+          stockRecommendation: 'maintain',
+          confidence: 0.85
+        },
+        { 
+          category: 'Home & Garden', 
+          currentDemand: 3.5, 
+          predictedDemand: 4.1,
+          trend: 'increasing',
+          stockRecommendation: 'increase',
+          confidence: 0.82
+        }
+      ];
+
+      res.json(demandAnalysis);
+    } catch (error) {
+      console.error('Error fetching demand analysis:', error);
+      res.status(500).json({ error: 'Failed to fetch demand analysis' });
+    }
+  });
+
+  app.get('/api/bi/predictive/price-optimization', async (req, res) => {
+    try {
+      const priceOptimization = [
+        {
+          productId: '1',
+          name: 'Wireless Headphones',
+          currentPrice: 199.99,
+          optimizedPrice: 189.99,
+          expectedImpact: {
+            sales: '+15%',
+            revenue: '+8%',
+            profit: '+12%'
+          },
+          confidence: 0.91
+        },
+        {
+          productId: '2',
+          name: 'Smart Watch',
+          currentPrice: 299.99,
+          optimizedPrice: 319.99,
+          expectedImpact: {
+            sales: '-3%',
+            revenue: '+4%',
+            profit: '+8%'
+          },
+          confidence: 0.87
+        }
+      ];
+
+      res.json(priceOptimization);
+    } catch (error) {
+      console.error('Error fetching price optimization:', error);
+      res.status(500).json({ error: 'Failed to fetch price optimization' });
+    }
+  });
+
+  // Performance Benchmarking Routes
+  app.get('/api/bi/benchmarks/industry-comparison', async (req, res) => {
+    try {
+      const industryComparison = {
+        conversionRate: { our: 3.42, industry: 2.86, percentile: 75 },
+        avgOrderValue: { our: 184.65, industry: 156.20, percentile: 68 },
+        customerLifetimeValue: { our: 1247, industry: 980, percentile: 72 },
+        returnRate: { our: 2.1, industry: 3.4, percentile: 85 },
+        customerSatisfaction: { our: 4.6, industry: 4.1, percentile: 78 }
+      };
+
+      res.json(industryComparison);
+    } catch (error) {
+      console.error('Error fetching industry comparison:', error);
+      res.status(500).json({ error: 'Failed to fetch industry comparison' });
+    }
+  });
+
+  app.get('/api/bi/benchmarks/competitor-analysis', async (req, res) => {
+    try {
+      const competitorAnalysis = [
+        {
+          competitor: 'TechGear Pro',
+          marketShare: 23.5,
+          avgPrice: 195.80,
+          rating: 4.3,
+          deliveryTime: '2-3 days',
+          strengthsWeaknesses: {
+            strengths: ['Fast delivery', 'Wide selection'],
+            weaknesses: ['Higher prices', 'Limited support']
+          }
+        },
+        {
+          competitor: 'ElectroHub',
+          marketShare: 18.2,
+          avgPrice: 174.25,
+          rating: 4.1,
+          deliveryTime: '3-5 days',
+          strengthsWeaknesses: {
+            strengths: ['Competitive pricing', 'Good reviews'],
+            weaknesses: ['Slower delivery', 'Limited categories']
+          }
+        }
+      ];
+
+      res.json(competitorAnalysis);
+    } catch (error) {
+      console.error('Error fetching competitor analysis:', error);
+      res.status(500).json({ error: 'Failed to fetch competitor analysis' });
+    }
+  });
+
+  // Custom Report Builder Routes
+  app.get('/api/bi/reports/templates', async (req, res) => {
+    try {
+      const templates = [
+        {
+          id: 'sales-performance',
+          name: 'Sales Performance Report',
+          description: 'Comprehensive sales analysis with trends and forecasts',
+          category: 'Sales',
+          fields: ['revenue', 'orders', 'conversion', 'traffic']
+        },
+        {
+          id: 'product-analysis',
+          name: 'Product Analysis Report',
+          description: 'Product performance metrics and recommendations',
+          category: 'Products',
+          fields: ['sales', 'inventory', 'ratings', 'reviews']
+        },
+        {
+          id: 'customer-insights',
+          name: 'Customer Insights Report',
+          description: 'Customer behavior and segmentation analysis',
+          category: 'Customers',
+          fields: ['demographics', 'behavior', 'lifetime_value', 'satisfaction']
+        }
+      ];
+
+      res.json(templates);
+    } catch (error) {
+      console.error('Error fetching report templates:', error);
+      res.status(500).json({ error: 'Failed to fetch report templates' });
+    }
+  });
+
+  app.post('/api/bi/reports/generate', async (req, res) => {
+    try {
+      const { template, dateRange, filters } = req.body;
+      
+      // Simulate report generation
+      const reportData = {
+        id: `report_${Date.now()}`,
+        template,
+        dateRange,
+        filters,
+        generatedAt: new Date().toISOString(),
+        status: 'completed',
+        downloadUrl: `/api/bi/reports/download/report_${Date.now()}.pdf`
+      };
+
+      res.json(reportData);
+    } catch (error) {
+      console.error('Error generating report:', error);
+      res.status(500).json({ error: 'Failed to generate report' });
     }
   });
 

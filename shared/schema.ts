@@ -81,6 +81,33 @@ export const products = pgTable("products", {
   rejectionReason: text("rejection_reason"), // Reason for rejection
   rejectionDate: timestamp("rejection_date"),
   
+  // Product Intelligence & Analytics Fields
+  viabilityScore: decimal("viability_score", { precision: 5, scale: 2 }).default("0"), // 0-100 product viability score
+  competitiveScore: decimal("competitive_score", { precision: 5, scale: 2 }).default("0"), // 0-100 competitive advantage score
+  profitMarginScore: decimal("profit_margin_score", { precision: 5, scale: 2 }).default("0"), // 0-100 profit margin score
+  marketTrendScore: decimal("market_trend_score", { precision: 5, scale: 2 }).default("0"), // 0-100 market trend score
+  overallIntelligenceScore: decimal("overall_intelligence_score", { precision: 5, scale: 2 }).default("0"), // Combined weighted score
+  
+  // Competitive Intelligence
+  competitorPrices: jsonb("competitor_prices").$type<{ platform: string; price: number; url: string; lastChecked: string }[]>(),
+  suggestedPrice: decimal("suggested_price", { precision: 10, scale: 2 }),
+  priceOptimizationReason: text("price_optimization_reason"),
+  
+  // AI Category Suggestions
+  aiSuggestedCategories: jsonb("ai_suggested_categories").$type<{ category: string; confidence: number; reason: string }[]>(),
+  categoryConfidenceScore: decimal("category_confidence_score", { precision: 5, scale: 2 }).default("0"),
+  
+  // Market Intelligence
+  googleTrendsScore: decimal("google_trends_score", { precision: 5, scale: 2 }).default("0"),
+  amazonBestSellerRank: integer("amazon_bestseller_rank"),
+  marketDemandLevel: text("market_demand_level").default("unknown"), // 'low', 'medium', 'high', 'very_high'
+  seasonalityPattern: jsonb("seasonality_pattern").$type<{ month: number; demandMultiplier: number }[]>(),
+  
+  // Intelligence Analysis Metadata
+  intelligenceLastUpdated: timestamp("intelligence_last_updated"),
+  intelligenceAnalysisVersion: text("intelligence_analysis_version").default("1.0"),
+  dataSourcesUsed: jsonb("data_sources_used").$type<string[]>(),
+  
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 }, (table) => ({

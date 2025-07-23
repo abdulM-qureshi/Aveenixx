@@ -18,7 +18,12 @@ import {
   Download,
   Upload,
   AlertCircle,
-  Loader2
+  Loader2,
+  Brain,
+  TrendingUp,
+  BarChart3,
+  Target,
+  FileText
 } from 'lucide-react';
 
 import { Input } from '@/components/ui/input';
@@ -31,6 +36,11 @@ import {
   DialogFooter
 } from '@/components/ui/dialog';
 import { Separator } from '@/components/ui/separator';
+import ProductIntelligenceDashboard from '@/components/ProductIntelligenceDashboard';
+import ExecutiveDashboard from '@/components/ExecutiveDashboard';
+import PredictiveAnalytics from '@/components/PredictiveAnalytics';
+import CustomReportBuilder from '@/components/CustomReportBuilder';
+import PerformanceBenchmarking from '@/components/PerformanceBenchmarking';
 
 interface Product {
   id: string;
@@ -54,6 +64,7 @@ interface Product {
 export default function ProductManagement() {
   const [activeTab, setActiveTab] = useState('pending');
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
+  const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
 
   const [rejectionDialog, setRejectionDialog] = useState<{ open: boolean; productId?: string }>({ open: false });
   const [rejectionReason, setRejectionReason] = useState('');
@@ -230,26 +241,130 @@ export default function ProductManagement() {
 
       {/* Product Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="pending" className="flex items-center gap-2">
-            <Clock className="w-4 h-4" />
-            Pending
-          </TabsTrigger>
-          <TabsTrigger value="approved" className="flex items-center gap-2">
-            <CheckCircle className="w-4 h-4" />
-            Approved
-          </TabsTrigger>
-          <TabsTrigger value="published" className="flex items-center gap-2">
-            <Eye className="w-4 h-4" />
-            Published
-          </TabsTrigger>
-          <TabsTrigger value="rejected" className="flex items-center gap-2">
-            <XCircle className="w-4 h-4" />
-            Rejected
-          </TabsTrigger>
-        </TabsList>
+        <div className="flex flex-wrap gap-2 mb-4">
+          <div className="flex">
+            <TabsList className="grid grid-cols-5">
+              <TabsTrigger value="pending" className="flex items-center gap-2">
+                <Clock className="w-4 h-4" />
+                Pending
+              </TabsTrigger>
+              <TabsTrigger value="approved" className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4" />
+                Approved
+              </TabsTrigger>
+              <TabsTrigger value="published" className="flex items-center gap-2">
+                <Eye className="w-4 h-4" />
+                Published
+              </TabsTrigger>
+              <TabsTrigger value="rejected" className="flex items-center gap-2">
+                <XCircle className="w-4 h-4" />
+                Rejected
+              </TabsTrigger>
+              <TabsTrigger value="intelligence" className="flex items-center gap-2">
+                <Brain className="w-4 h-4" />
+                Intelligence
+              </TabsTrigger>
+            </TabsList>
+          </div>
+          
+          <div className="flex">
+            <TabsList className="grid grid-cols-4">
+              <TabsTrigger value="executive" className="flex items-center gap-2">
+                <BarChart3 className="w-4 h-4" />
+                Executive
+              </TabsTrigger>
+              <TabsTrigger value="predictive" className="flex items-center gap-2">
+                <TrendingUp className="w-4 h-4" />
+                Predictive
+              </TabsTrigger>
+              <TabsTrigger value="benchmarks" className="flex items-center gap-2">
+                <Target className="w-4 h-4" />
+                Benchmarks
+              </TabsTrigger>
+              <TabsTrigger value="reports" className="flex items-center gap-2">
+                <FileText className="w-4 h-4" />
+                Reports
+              </TabsTrigger>
+            </TabsList>
+          </div>
+        </div>
 
-        <TabsContent value={activeTab} className="space-y-4">
+        {/* Intelligence Tab */}
+        <TabsContent value="intelligence" className="space-y-4">
+          {intelligenceProductId ? (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-semibold">Product Intelligence Analysis</h3>
+                <Button 
+                  variant="outline" 
+                  onClick={() => setIntelligenceProductId(null)}
+                >
+                  Back to Product Selection
+                </Button>
+              </div>
+              <ProductIntelligenceDashboard
+                productId={intelligenceProductId}
+                productName={products.find(p => p.id === intelligenceProductId)?.name || ''}
+                currentPrice={parseFloat(products.find(p => p.id === intelligenceProductId)?.price || '0')}
+                currentCategory={products.find(p => p.id === intelligenceProductId)?.category || ''}
+              />
+            </div>
+          ) : (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Brain className="w-5 h-5 text-blue-600" />
+                  Product Intelligence Dashboard
+                </CardTitle>
+                <CardDescription>
+                  Select a product to analyze with AI-powered market intelligence, competitive analysis, and optimization recommendations.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {products.slice(0, 12).map((product) => (
+                    <Card key={product.id} className="hover:shadow-md transition-shadow">
+                      <CardContent className="p-4">
+                        <div className="flex items-start gap-3">
+                          <img
+                            src={product.imageUrl}
+                            alt={product.name}
+                            className="w-16 h-16 object-cover rounded-lg"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{product.category}</p>
+                            <p className="text-sm font-semibold text-green-600">${product.price}</p>
+                            <Button
+                              size="sm"
+                              className="mt-2 w-full bg-blue-600 hover:bg-blue-700"
+                              onClick={() => setIntelligenceProductId(product.id)}
+                            >
+                              <Brain className="w-3 h-3 mr-1" />
+                              Analyze
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+                {products.length === 0 && (
+                  <div className="text-center py-8">
+                    <BarChart3 className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                    <h3 className="text-lg font-medium mb-2">No products available</h3>
+                    <p className="text-gray-600 dark:text-gray-400">
+                      Add some products to start using AI-powered intelligence analysis.
+                    </p>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          )}
+        </TabsContent>
+
+        {/* Standard Product Management Tabs */}
+        <TabsContent value={activeTab} className="space-y-4" style={{display: activeTab === 'intelligence' ? 'none' : 'block'}}>
           {/* Bulk Actions */}
           {products.length > 0 && (
             <Card>
@@ -383,6 +498,18 @@ export default function ProductManagement() {
                                 View Original
                               </Button>
                             )}
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              onClick={() => {
+                                setIntelligenceProductId(product.id);
+                                setActiveTab('intelligence');
+                              }}
+                              className="bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-200"
+                            >
+                              <Brain className="w-4 h-4 mr-1" />
+                              Intelligence
+                            </Button>
                           </div>
                         </div>
                       </div>
@@ -392,6 +519,26 @@ export default function ProductManagement() {
               ))}
             </div>
           )}
+        </TabsContent>
+
+        {/* Executive Dashboard Tab */}
+        <TabsContent value="executive" className="space-y-4">
+          <ExecutiveDashboard />
+        </TabsContent>
+
+        {/* Predictive Analytics Tab */}  
+        <TabsContent value="predictive" className="space-y-4">
+          <PredictiveAnalytics />
+        </TabsContent>
+
+        {/* Performance Benchmarking Tab */}
+        <TabsContent value="benchmarks" className="space-y-4">
+          <PerformanceBenchmarking />
+        </TabsContent>
+
+        {/* Custom Report Builder Tab */}
+        <TabsContent value="reports" className="space-y-4">
+          <CustomReportBuilder />
         </TabsContent>
       </Tabs>
 

@@ -395,6 +395,75 @@ export class DatabaseStorage implements IStorage {
     
     return result.rowCount || 0;
   }
+
+  // Product Intelligence methods
+  async updateProductIntelligence(productId: string, intelligenceData: any): Promise<void> {
+    await db.update(products)
+      .set({
+        viabilityScore: intelligenceData.viabilityScore?.toString(),
+        competitiveScore: intelligenceData.competitiveScore?.toString(),
+        profitMarginScore: intelligenceData.profitMarginScore?.toString(),
+        marketTrendScore: intelligenceData.marketTrendScore?.toString(),
+        overallIntelligenceScore: intelligenceData.overallIntelligenceScore?.toString(),
+        competitorPrices: intelligenceData.competitorPrices ? JSON.stringify(intelligenceData.competitorPrices) : null,
+        suggestedPrice: intelligenceData.suggestedPrice?.toString(),
+        priceOptimizationReason: intelligenceData.priceOptimizationReason,
+        aiSuggestedCategories: intelligenceData.aiSuggestedCategories ? JSON.stringify(intelligenceData.aiSuggestedCategories) : null,
+        categoryConfidenceScore: intelligenceData.categoryConfidenceScore?.toString(),
+        googleTrendsScore: intelligenceData.googleTrendsScore?.toString(),
+        amazonBestSellerRank: intelligenceData.amazonBestSellerRank,
+        marketDemandLevel: intelligenceData.marketDemandLevel,
+        seasonalityPattern: intelligenceData.seasonalityPattern ? JSON.stringify(intelligenceData.seasonalityPattern) : null,
+        intelligenceLastUpdated: new Date(),
+        intelligenceAnalysisVersion: intelligenceData.analysisVersion || '1.0',
+        dataSourcesUsed: intelligenceData.dataSources ? JSON.stringify(intelligenceData.dataSources) : null,
+        updatedAt: new Date()
+      })
+      .where(eq(products.id, productId));
+  }
+
+  async getProductIntelligence(productId: string): Promise<any> {
+    const [product] = await db.select({
+      viabilityScore: products.viabilityScore,
+      competitiveScore: products.competitiveScore,
+      profitMarginScore: products.profitMarginScore,
+      marketTrendScore: products.marketTrendScore,
+      overallIntelligenceScore: products.overallIntelligenceScore,
+      competitorPrices: products.competitorPrices,
+      suggestedPrice: products.suggestedPrice,
+      priceOptimizationReason: products.priceOptimizationReason,
+      aiSuggestedCategories: products.aiSuggestedCategories,
+      categoryConfidenceScore: products.categoryConfidenceScore,
+      googleTrendsScore: products.googleTrendsScore,
+      amazonBestSellerRank: products.amazonBestSellerRank,
+      marketDemandLevel: products.marketDemandLevel,
+      seasonalityPattern: products.seasonalityPattern,
+      intelligenceLastUpdated: products.intelligenceLastUpdated,
+      intelligenceAnalysisVersion: products.intelligenceAnalysisVersion
+    }).from(products)
+      .where(eq(products.id, productId));
+    
+    if (!product) return null;
+    
+    return {
+      ...product,
+      competitorPrices: product.competitorPrices ? JSON.parse(product.competitorPrices as string) : [],
+      aiSuggestedCategories: product.aiSuggestedCategories ? JSON.parse(product.aiSuggestedCategories as string) : [],
+      seasonalityPattern: product.seasonalityPattern ? JSON.parse(product.seasonalityPattern as string) : []
+    };
+  }
+
+  async getTopPerformingProducts(limit: number = 10): Promise<Product[]> {
+    return await db.select().from(products)
+      .where(sql`${products.overallIntelligenceScore} IS NOT NULL`)
+      .orderBy(desc(products.overallIntelligenceScore))
+      .limit(limit);
+  }
+
+  async getProductById(id: string): Promise<Product | undefined> {
+    const [product] = await db.select().from(products).where(eq(products.id, id));
+    return product;
+  }
 }
 
 export const storage = new DatabaseStorage();
