@@ -985,11 +985,11 @@ export default function ProductManagement() {
               </CardContent>
             </Card>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-3 overflow-hidden">
               {products.map((product: Product) => (
-                <Card key={product.id} className="hover:shadow-md transition-shadow">
-                  <CardContent className="p-4">
-                    <div className="flex items-center gap-4">
+                <Card key={product.id} className="hover:shadow-md transition-shadow overflow-hidden">
+                  <CardContent className="p-4 overflow-hidden">
+                    <div className="flex items-center gap-4 overflow-hidden">
                       <Checkbox
                         checked={selectedProducts.includes(product.id)}
                         onCheckedChange={() => handleSelectProduct(product.id)}
@@ -1001,17 +1001,17 @@ export default function ProductManagement() {
                         className="w-16 h-16 object-cover rounded-lg"
                       />
                       
-                      <div className="flex-1 min-w-0">
+                      <div className="flex-1 min-w-0 overflow-hidden">
                         <div className="flex items-start justify-between">
-                          <div className="flex-1 min-w-0">
+                          <div className="flex-1 min-w-0 overflow-hidden">
                             <h3 className="font-medium text-sm mb-1 truncate">{product.name}</h3>
-                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
+                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-1 truncate">
                               {product.category} • {product.brand}
                             </p>
                             <p className="text-sm font-semibold text-green-600">${product.price}</p>
                           </div>
                           
-                          <div className="flex items-center gap-2 ml-4">
+                          <div className="flex items-center gap-2 ml-4 flex-shrink-0">
                             {getStatusBadge(product.approvalStatus)}
                             <Badge variant="outline" className="text-xs">
                               {product.sourcePlatform}
@@ -1076,11 +1076,11 @@ export default function ProductManagement() {
               </CardContent>
             </Card>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-3 overflow-hidden">
               {products.map((product: Product) => (
-                <Card key={product.id} className="hover:shadow-md transition-shadow">
-                  <CardContent className="p-4">
-                    <div className="flex items-start gap-4">
+                <Card key={product.id} className="hover:shadow-md transition-shadow overflow-hidden">
+                  <CardContent className="p-4 overflow-hidden">
+                    <div className="flex items-start gap-4 overflow-hidden">
                       <Checkbox
                         checked={selectedProducts.includes(product.id)}
                         onCheckedChange={() => handleSelectProduct(product.id)}
@@ -1092,36 +1092,36 @@ export default function ProductManagement() {
                         className="w-16 h-16 object-cover rounded-md"
                       />
                       
-                      <div className="flex-1">
+                      <div className="flex-1 min-w-0 overflow-hidden">
                         <div className="flex items-start justify-between">
-                          <div>
-                            <h3 className="font-medium text-lg mb-1">{product.name}</h3>
+                          <div className="flex-1 min-w-0 overflow-hidden">
+                            <h3 className="font-medium text-lg mb-1 truncate">{product.name}</h3>
                             <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2">
-                              <span>{product.brand}</span>
+                              <span className="truncate">{product.brand}</span>
                               <span>•</span>
-                              <span>{product.category}</span>
+                              <span className="truncate">{product.category}</span>
                               <span>•</span>
                               <span>${product.price}</span>
                             </div>
-                            <div className="flex items-center gap-2 mb-2">
+                            <div className="flex items-center gap-2 mb-2 flex-wrap">
                               {getStatusBadge(product.approvalStatus)}
-                              <Badge variant="outline">{product.sourcePlatform}</Badge>
-                              <Badge variant="outline">{product.productType}</Badge>
+                              <Badge variant="outline" className="text-xs">{product.sourcePlatform}</Badge>
+                              <Badge variant="outline" className="text-xs">{product.productType}</Badge>
                             </div>
                             {product.rejectionReason && (
                               <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md p-2 mt-2">
                                 <div className="flex items-start gap-2">
-                                  <AlertCircle className="w-4 h-4 text-red-500 mt-0.5" />
-                                  <div className="text-sm">
+                                  <AlertCircle className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
+                                  <div className="text-sm min-w-0 overflow-hidden">
                                     <p className="font-medium text-red-800 dark:text-red-200">Rejection Reason:</p>
-                                    <p className="text-red-700 dark:text-red-300">{product.rejectionReason}</p>
+                                    <p className="text-red-700 dark:text-red-300 break-words">{product.rejectionReason}</p>
                                   </div>
                                 </div>
                               </div>
                             )}
                           </div>
                           
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2 flex-shrink-0 ml-4">
                             {product.approvalStatus === 'pending' && (
                               <>
                                 <Button 
