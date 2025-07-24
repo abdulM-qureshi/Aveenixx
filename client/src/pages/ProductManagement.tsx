@@ -614,85 +614,88 @@ export default function ProductManagement() {
                 </Card>
               </div>
 
-              {/* WooCommerce Connection Status */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <ExternalLink className="w-5 h-5" />
-                    WooCommerce Connection Status
-                  </CardTitle>
-                  <CardDescription>
-                    Store connection and import readiness
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  {testLoading ? (
-                    <div className="flex items-center gap-2">
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Testing connection...</span>
-                    </div>
-                  ) : connectionTest?.success ? (
-                    <div className="space-y-3">
+              {/* WooCommerce Connection Status & Recent Activity - Two Column Layout */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* WooCommerce Connection Status */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <ExternalLink className="w-5 h-5" />
+                      WooCommerce Connection Status
+                    </CardTitle>
+                    <CardDescription>
+                      Store connection and import readiness
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    {testLoading ? (
                       <div className="flex items-center gap-2">
-                        <CheckCircle className="w-4 h-4 text-green-500" />
-                        <span className="text-green-600 dark:text-green-400 font-medium">
-                          Connected Successfully
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Testing connection...</span>
+                      </div>
+                    ) : connectionTest?.success ? (
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="w-4 h-4 text-green-500" />
+                          <span className="text-green-600 dark:text-green-400 font-medium">
+                            Connected Successfully
+                          </span>
+                        </div>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                          Found {connectionTest.sampleProducts} products available for import
+                        </p>
+                        <div className="flex items-center gap-2">
+                          <Badge variant="outline" className="bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300">
+                            Connection Active
+                          </Badge>
+                          <Button 
+                            size="sm" 
+                            onClick={() => setActiveTab('import')}
+                            className="bg-blue-600 hover:bg-blue-700"
+                          >
+                            <Download className="w-4 h-4 mr-2" />
+                            Import Products
+                          </Button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <AlertCircle className="w-4 h-4 text-red-500" />
+                        <span className="text-red-600 dark:text-red-400 font-medium">
+                          Connection Failed
                         </span>
                       </div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
-                        Found {connectionTest.sampleProducts} products available for import
-                      </p>
-                      <div className="flex items-center gap-2">
-                        <Badge variant="outline" className="bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300">
-                          Connection Active
-                        </Badge>
-                        <Button 
-                          size="sm" 
-                          onClick={() => setActiveTab('import')}
-                          className="bg-blue-600 hover:bg-blue-700"
-                        >
-                          <Download className="w-4 h-4 mr-2" />
-                          Import Products
-                        </Button>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4 text-red-500" />
-                      <span className="text-red-600 dark:text-red-400 font-medium">
-                        Connection Failed
-                      </span>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-
-              {/* Recent Activity */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <AlertCircle className="w-5 h-5 text-blue-600" />
-                    Recent Activity
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    {overviewStats?.recentActivity?.length > 0 ? (
-                      overviewStats.recentActivity.map((activity: any, index: number) => (
-                        <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                          {getStatusIcon(activity.type)}
-                          <div className="flex-1">
-                            <p className="text-sm font-medium">{activity.message}</p>
-                            <p className="text-xs text-gray-500">{activity.timestamp}</p>
-                          </div>
-                        </div>
-                      ))
-                    ) : (
-                      <p className="text-gray-500 text-center py-4">No recent activity</p>
                     )}
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+
+                {/* Recent Activity */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <AlertCircle className="w-5 h-5 text-blue-600" />
+                      Recent Activity
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {overviewStats?.recentActivity?.length > 0 ? (
+                        overviewStats.recentActivity.map((activity: any, index: number) => (
+                          <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                            {getStatusIcon(activity.type)}
+                            <div className="flex-1">
+                              <p className="text-sm font-medium">{activity.message}</p>
+                              <p className="text-xs text-gray-500">{activity.timestamp}</p>
+                            </div>
+                          </div>
+                        ))
+                      ) : (
+                        <p className="text-gray-500 text-center py-4">No recent activity</p>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
 
               {/* Quick Actions */}
               <Card>
