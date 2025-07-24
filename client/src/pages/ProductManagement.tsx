@@ -288,11 +288,11 @@ export default function ProductManagement() {
   const getImportStatusIcon = (status: string) => {
     switch (status) {
       case 'success':
-        return <CheckCircle className="w-4 h-4 text-green-500" />;
+        return <CheckCircle className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />;
       case 'error':
         return <AlertCircle className="w-4 h-4 text-red-500" />;
       case 'importing':
-        return <Loader2 className="w-4 h-4 animate-spin text-blue-500" />;
+        return <Loader2 className="w-4 h-4 animate-spin" style={{ color: 'var(--primary-color)' }} />;
       default:
         return <Package className="w-4 h-4 text-gray-500" />;
     }
@@ -301,24 +301,24 @@ export default function ProductManagement() {
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'approved':
-        return <CheckCircle className="w-4 h-4 text-green-500" />;
+        return <CheckCircle className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />;
       case 'rejected':
         return <XCircle className="w-4 h-4 text-red-500" />;
       case 'published':
-        return <Eye className="w-4 h-4 text-blue-500" />;
+        return <Eye className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />;
       default:
-        return <Clock className="w-4 h-4 text-orange-500" />;
+        return <Clock className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />;
     }
   };
 
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'approved':
-        return <Badge variant="default" className="bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-200">Approved</Badge>;
+        return <Badge variant="default" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>Approved</Badge>;
       case 'rejected':
         return <Badge variant="destructive">Rejected</Badge>;
       case 'published':
-        return <Badge variant="default" className="bg-blue-100 dark:bg-blue-900/20 text-blue-800 dark:text-blue-200">Published</Badge>;
+        return <Badge variant="default" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>Published</Badge>;
       default:
         return <Badge variant="secondary">Pending</Badge>;
     }
@@ -510,7 +510,7 @@ export default function ProductManagement() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Brain className="w-5 h-5 text-blue-600" />
+                  <Brain className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                   Product Intelligence Dashboard
                 </CardTitle>
                 <CardDescription>
@@ -531,7 +531,7 @@ export default function ProductManagement() {
                           <div className="flex-1 min-w-0">
                             <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
                             <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{product.category}</p>
-                            <p className="text-sm font-semibold text-green-600">${product.price}</p>
+                            <p className="text-sm font-semibold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
                             <Button
                               size="sm"
                               className="mt-2 w-full hover:opacity-90"
@@ -594,9 +594,9 @@ export default function ProductManagement() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Pending Approval</p>
-                        <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">{overviewStats?.pendingProducts || 0}</p>
+                        <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.pendingProducts || 0}</p>
                       </div>
-                      <Clock className="w-8 h-8 text-orange-500 dark:text-orange-400" />
+                      <Clock className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
                     </div>
                   </CardContent>
                 </Card>
@@ -606,9 +606,9 @@ export default function ProductManagement() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Published</p>
-                        <p className="text-2xl font-bold text-green-600 dark:text-green-400">{overviewStats?.publishedProducts || 0}</p>
+                        <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.publishedProducts || 0}</p>
                       </div>
-                      <Eye className="w-8 h-8 text-green-500 dark:text-green-400" />
+                      <Eye className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
                     </div>
                   </CardContent>
                 </Card>
@@ -620,7 +620,7 @@ export default function ProductManagement() {
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Categories</p>
                         <p className="text-2xl font-bold">{overviewStats?.totalCategories || 0}</p>
                       </div>
-                      <Filter className="w-8 h-8 text-purple-500 dark:text-purple-400" />
+                      <Filter className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
                     </div>
                   </CardContent>
                 </Card>
@@ -725,7 +725,11 @@ export default function ProductManagement() {
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <Button 
                       onClick={() => setActiveTab('pending')}
-                      className="flex items-center gap-2 h-auto p-4 flex-col"
+                      style={{ 
+                        backgroundColor: 'var(--primary-color)', 
+                        borderColor: 'var(--primary-color)' 
+                      }}
+                      className="flex items-center gap-2 h-auto p-4 flex-col hover:opacity-90"
                     >
                       <Clock className="w-6 h-6" />
                       <span>Review Pending</span>
@@ -735,7 +739,11 @@ export default function ProductManagement() {
                     <Button 
                       onClick={() => setActiveTab('all-products')}
                       variant="outline"
-                      className="flex items-center gap-2 h-auto p-4 flex-col"
+                      style={{ 
+                        borderColor: 'var(--primary-color)', 
+                        color: 'var(--primary-color)' 
+                      }}
+                      className="flex items-center gap-2 h-auto p-4 flex-col hover:opacity-90"
                     >
                       <Package className="w-6 h-6" />
                       <span>Browse All Products</span>
@@ -745,7 +753,11 @@ export default function ProductManagement() {
                     <Button 
                       onClick={() => setActiveTab('intelligence')}
                       variant="outline"
-                      className="flex items-center gap-2 h-auto p-4 flex-col"
+                      style={{ 
+                        borderColor: 'var(--primary-color)', 
+                        color: 'var(--primary-color)' 
+                      }}
+                      className="flex items-center gap-2 h-auto p-4 flex-col hover:opacity-90"
                     >
                       <Brain className="w-6 h-6" />
                       <span>AI Intelligence</span>
@@ -782,15 +794,15 @@ export default function ProductManagement() {
                 ) : connectionTest?.success ? (
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-green-500" />
-                      <span className="text-green-600 dark:text-green-400 font-medium">
+                      <CheckCircle className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                      <span className="font-medium" style={{ color: 'var(--primary-color)' }}>
                         Connected Successfully
                       </span>
                     </div>
                     <p className="text-sm text-gray-600 dark:text-gray-400">
                       Found {connectionTest.sampleProducts} products available for import
                     </p>
-                    <Badge variant="outline" className="bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300">
+                    <Badge variant="outline" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
                       Connection Active
                     </Badge>
                   </div>
@@ -822,7 +834,11 @@ export default function ProductManagement() {
                     <Button 
                       onClick={handleImport} 
                       disabled={!connectionTest?.success || importMutation.isPending}
-                      className="flex items-center gap-2"
+                      style={{ 
+                        backgroundColor: 'var(--primary-color)', 
+                        borderColor: 'var(--primary-color)' 
+                      }}
+                      className="flex items-center gap-2 hover:opacity-90"
                     >
                       {importMutation.isPending ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -905,7 +921,7 @@ export default function ProductManagement() {
                             </Badge>
                             <Badge variant="outline">{product.type}</Badge>
                             {isImported && (
-                              <Badge variant="default" className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                              <Badge variant="default" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
                                 Already Imported
                               </Badge>
                             )}
@@ -1024,7 +1040,7 @@ export default function ProductManagement() {
                             <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
                               {product.category} • {product.brand}
                             </p>
-                            <p className="text-sm font-semibold text-green-600">${product.price}</p>
+                            <p className="text-sm font-semibold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
                           </div>
                           
                           <div className="flex items-center gap-2 ml-4">
@@ -1143,7 +1159,11 @@ export default function ProductManagement() {
                                 <Button 
                                   size="sm" 
                                   onClick={() => approveMutation.mutate([product.id])}
-                                  className="bg-green-600 hover:bg-green-700"
+                                  style={{ 
+                                    backgroundColor: 'var(--primary-color)', 
+                                    borderColor: 'var(--primary-color)' 
+                                  }}
+                                  className="hover:opacity-90"
                                 >
                                   <CheckCircle className="w-4 h-4 mr-1" />
                                   Approve
@@ -1164,7 +1184,11 @@ export default function ProductManagement() {
                                 <Button 
                                   size="sm" 
                                   onClick={() => approveMutation.mutate([product.id])}
-                                  className="bg-green-600 hover:bg-green-700"
+                                  style={{ 
+                                    backgroundColor: 'var(--primary-color)', 
+                                    borderColor: 'var(--primary-color)' 
+                                  }}
+                                  className="hover:opacity-90"
                                 >
                                   <CheckCircle className="w-4 h-4 mr-1" />
                                   Override Approve
@@ -1238,7 +1262,11 @@ export default function ProductManagement() {
                               <Button 
                                 size="sm" 
                                 onClick={() => publishMutation.mutate([product.id])}
-                                className="bg-blue-600 hover:bg-blue-700"
+                                style={{ 
+                                  backgroundColor: 'var(--primary-color)', 
+                                  borderColor: 'var(--primary-color)' 
+                                }}
+                                className="hover:opacity-90"
                               >
                                 <Eye className="w-4 h-4 mr-1" />
                                 Publish
@@ -1261,7 +1289,12 @@ export default function ProductManagement() {
                                 setIntelligenceProductId(product.id);
                                 setActiveTab('intelligence');
                               }}
-                              className="bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-200"
+                              style={{ 
+                                backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', 
+                                color: 'var(--primary-color)', 
+                                borderColor: 'var(--primary-color)' 
+                              }}
+                              className="hover:opacity-90"
                             >
                               <Brain className="w-4 h-4 mr-1" />
                               Intelligence
