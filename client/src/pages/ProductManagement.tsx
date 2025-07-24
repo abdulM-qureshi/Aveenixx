@@ -744,84 +744,87 @@ export default function ProductManagement() {
 
         {/* Import Tab */}
         <TabsContent value="import" className="space-y-6">
-          {/* Connection Status */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <ExternalLink className="w-5 h-5" />
-                Connection Status
-              </CardTitle>
-              <CardDescription>
-                WooCommerce store connection and health check
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              {testLoading ? (
-                <div className="flex items-center gap-2">
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Testing connection...</span>
-                </div>
-              ) : connectionTest?.success ? (
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-500" />
-                    <span className="text-green-600 dark:text-green-400 font-medium">
-                      Connected Successfully
-                    </span>
-                  </div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Found {connectionTest.sampleProducts} products available for import
-                  </p>
-                  <Badge variant="outline" className="bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300">
-                    Connection Active
-                  </Badge>
-                </div>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-red-500" />
-                  <span className="text-red-600 dark:text-red-400 font-medium">
-                    Connection Failed
-                  </span>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-
-          {/* Import Controls */}
-          {connectionTest?.success && (
+          {/* Connection Status & Import Controls - Two Column Layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Connection Status */}
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Download className="w-5 h-5" />
-                  Import Products
+                  <ExternalLink className="w-5 h-5" />
+                  Connection Status
                 </CardTitle>
                 <CardDescription>
-                  Import products from WooCommerce to AVEENIX marketplace
+                  WooCommerce store connection and health check
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="flex items-center gap-4">
-                  <Button 
-                    onClick={handleImport} 
-                    disabled={!connectionTest?.success || importMutation.isPending}
-                    className="flex items-center gap-2"
-                  >
-                    {importMutation.isPending ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    ) : (
-                      <Download className="w-4 h-4" />
-                    )}
-                    Import Current Page
-                  </Button>
-                  
+                {testLoading ? (
                   <div className="flex items-center gap-2">
-                    {getImportStatusIcon(importStatus)}
-                    <span className="text-sm capitalize">{importStatus === 'idle' ? 'Ready' : importStatus}</span>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Testing connection...</span>
                   </div>
-                </div>
+                ) : connectionTest?.success ? (
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span className="text-green-600 dark:text-green-400 font-medium">
+                        Connected Successfully
+                      </span>
+                    </div>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                      Found {connectionTest.sampleProducts} products available for import
+                    </p>
+                    <Badge variant="outline" className="bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300">
+                      Connection Active
+                    </Badge>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-red-500" />
+                    <span className="text-red-600 dark:text-red-400 font-medium">
+                      Connection Failed
+                    </span>
+                  </div>
+                )}
               </CardContent>
             </Card>
-          )}
+
+            {/* Import Controls */}
+            {connectionTest?.success && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Download className="w-5 h-5" />
+                    Import Products
+                  </CardTitle>
+                  <CardDescription>
+                    Import products from WooCommerce to AVEENIX marketplace
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex items-center gap-4">
+                    <Button 
+                      onClick={handleImport} 
+                      disabled={!connectionTest?.success || importMutation.isPending}
+                      className="flex items-center gap-2"
+                    >
+                      {importMutation.isPending ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Download className="w-4 h-4" />
+                      )}
+                      Import Current Page
+                    </Button>
+                    
+                    <div className="flex items-center gap-2">
+                      {getImportStatusIcon(importStatus)}
+                      <span className="text-sm capitalize">{importStatus === 'idle' ? 'Ready' : importStatus}</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+          </div>
 
           {/* WooCommerce Products Preview */}
           {connectionTest?.success && (
