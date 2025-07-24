@@ -497,7 +497,7 @@ export default function ProductManagement() {
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-4 mb-5">
           {/* Primary Tabs */}
-          <TabsList className="grid grid-cols-7">
+          <TabsList className="grid grid-cols-8">
             <TabsTrigger value="overview" className="flex items-center gap-2">
               <BarChart3 className="w-4 h-4" />
               Overview
@@ -525,6 +525,10 @@ export default function ProductManagement() {
             <TabsTrigger value="rejected" className="flex items-center gap-2">
               <XCircle className="w-4 h-4" />
               Rejected
+            </TabsTrigger>
+            <TabsTrigger value="analytics" className="flex items-center gap-2">
+              <BarChart3 className="w-4 h-4" />
+              Analytics & Intelligence
             </TabsTrigger>
           </TabsList>
 
@@ -1652,6 +1656,284 @@ export default function ProductManagement() {
               ))}
             </div>
           )}
+        </TabsContent>
+
+        {/* Analytics & Intelligence Tab */}
+        <TabsContent value="analytics" className="space-y-5">
+          {/* Analytics Integration Section */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <BarChart3 className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                Analytics Integration
+              </CardTitle>
+              <CardDescription>
+                Comprehensive analytics for search behavior, workflow optimization, quality trends, and performance insights
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                {/* Search Analytics & Workflow Metrics */}
+                <div className="space-y-4">
+                  {/* Search Analytics */}
+                  <Card className="border-blue-200 bg-blue-50 dark:bg-blue-900/10 dark:border-blue-800">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-base flex items-center gap-2">
+                        <Search className="w-4 h-4 text-blue-600" />
+                        Search Analytics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="space-y-2">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Most Searched Products</span>
+                          <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-800 dark:text-blue-100">2.4K searches</Badge>
+                        </div>
+                        <div className="space-y-1">
+                          <div className="text-xs font-medium">1. Smart Fitness Watch</div>
+                          <div className="text-xs text-gray-600">2. Wireless Headphones</div>
+                          <div className="text-xs text-gray-600">3. Gaming Laptop</div>
+                        </div>
+                      </div>
+                      <div className="space-y-2 pt-2 border-t">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Popular Filters</span>
+                          <Badge variant="outline" className="text-blue-600 border-blue-600">87% usage</Badge>
+                        </div>
+                        <div className="space-y-1">
+                          <div className="text-xs font-medium">Price Range (45%)</div>
+                          <div className="text-xs text-gray-600">Category Filter (32%)</div>
+                          <div className="text-xs text-gray-600">Stock Status (28%)</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Workflow Metrics */}
+                  <Card className="border-green-200 bg-green-50 dark:bg-green-900/10 dark:border-green-800">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-base flex items-center gap-2">
+                        <TrendingUp className="w-4 h-4 text-green-600" />
+                        Workflow Metrics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="space-y-2">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Avg Approval Time</span>
+                          <span className="text-sm font-medium text-green-600">2.3 hours</span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Approval Bottlenecks</span>
+                          <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-800 dark:text-orange-100">3 detected</Badge>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600 dark:text-gray-400">User Activity</span>
+                          <span className="text-sm font-medium">248 actions today</span>
+                        </div>
+                      </div>
+                      <div className="text-xs text-green-700 dark:text-green-300 bg-green-100 dark:bg-green-900/20 p-2 rounded">
+                        ↗ 15% faster approvals vs last week
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Quality Trends & Performance Insights */}
+                <div className="space-y-4">
+                  {/* Quality Trends */}
+                  <Card className="border-purple-200 bg-purple-50 dark:bg-purple-900/10 dark:border-purple-800">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-base flex items-center gap-2">
+                        <CheckCircle className="w-4 h-4 text-purple-600" />
+                        Quality Trends
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="space-y-2">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Product Completeness</span>
+                          <span className="text-sm font-medium text-purple-600">87.4%</span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Quality Score Trend</span>
+                          <Badge className="bg-green-100 text-green-800 dark:bg-green-800 dark:text-green-100">↗ +5.2%</Badge>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Missing Descriptions</span>
+                          <span className="text-sm font-medium text-red-600">12 products</span>
+                        </div>
+                      </div>
+                      <div className="space-y-1 pt-2 border-t">
+                        <div className="text-xs font-medium text-purple-700 dark:text-purple-300">Top Improvements:</div>
+                        <div className="text-xs text-gray-600">• Image quality +12%</div>
+                        <div className="text-xs text-gray-600">• Description completeness +8%</div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Performance Insights */}
+                  <Card className="border-orange-200 bg-orange-50 dark:bg-orange-900/10 dark:border-orange-800">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-base flex items-center gap-2">
+                        <Target className="w-4 h-4 text-orange-600" />
+                        Performance Insights
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="space-y-2">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Best-Selling Products</span>
+                          <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-800 dark:text-orange-100">Top 5</Badge>
+                        </div>
+                        <div className="space-y-1">
+                          <div className="text-xs font-medium">1. Smart Fitness Watch (156 sales)</div>
+                          <div className="text-xs text-gray-600">2. Wireless Headphones (134 sales)</div>
+                          <div className="text-xs text-gray-600">3. Gaming Laptop (89 sales)</div>
+                        </div>
+                      </div>
+                      <div className="space-y-2 pt-2 border-t">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Inventory Turnover</span>
+                          <span className="text-sm font-medium text-orange-600">12.4x annually</span>
+                        </div>
+                        <div className="text-xs text-orange-700 dark:text-orange-300 bg-orange-100 dark:bg-orange-900/20 p-2 rounded">
+                          ↗ 23% increase in turnover rate
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Existing Analytics & Intelligence Modules */}
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
+            {/* Column 1: Executive Dashboard */}
+            <div className="lg:col-span-1 space-y-4">
+              <Button 
+                onClick={() => setActiveTab('executive')}
+                variant="outline"
+                style={{ 
+                  borderColor: 'var(--primary-color)', 
+                  color: 'var(--primary-color)' 
+                }}
+                className="w-full flex items-center gap-2 h-auto p-4 flex-col hover:opacity-90"
+              >
+                <BarChart3 className="w-6 h-6" />
+                <span>Executive</span>
+                <span className="text-xs opacity-75">Dashboard</span>
+              </Button>
+              
+              <Button 
+                onClick={() => setActiveTab('predictive')}
+                variant="outline"
+                style={{ 
+                  borderColor: 'var(--primary-color)', 
+                  color: 'var(--primary-color)' 
+                }}
+                className="w-full flex items-center gap-2 h-auto p-4 flex-col hover:opacity-90"
+              >
+                <TrendingUp className="w-6 h-6" />
+                <span>Predictive</span>
+                <span className="text-xs opacity-75">Analytics</span>
+              </Button>
+            </div>
+            
+            {/* Column 2: Custom Reports & Performance */}
+            <div className="lg:col-span-1 space-y-4">
+              <Button 
+                onClick={() => setActiveTab('reports')}
+                variant="outline"
+                style={{ 
+                  borderColor: 'var(--primary-color)', 
+                  color: 'var(--primary-color)' 
+                }}
+                className="w-full flex items-center gap-2 h-auto p-4 flex-col hover:opacity-90"
+              >
+                <FileText className="w-6 h-6" />
+                <span>Custom</span>
+                <span className="text-xs opacity-75">Reports</span>
+              </Button>
+              
+              <Button 
+                onClick={() => setActiveTab('benchmarking')}
+                variant="outline"
+                style={{ 
+                  borderColor: 'var(--primary-color)', 
+                  color: 'var(--primary-color)' 
+                }}
+                className="w-full flex items-center gap-2 h-auto p-4 flex-col hover:opacity-90"
+              >
+                <Target className="w-6 h-6" />
+                <span>Performance</span>
+                <span className="text-xs opacity-75">Benchmarking</span>
+              </Button>
+            </div>
+            
+            {/* Column 3: Quality & Inventory */}
+            <div className="lg:col-span-1 space-y-4">
+              <Button 
+                onClick={() => setActiveTab('quality')}
+                variant="outline"
+                style={{ 
+                  borderColor: 'var(--primary-color)', 
+                  color: 'var(--primary-color)' 
+                }}
+                className="w-full flex items-center gap-2 h-auto p-4 flex-col hover:opacity-90"
+              >
+                <CheckCircle className="w-6 h-6" />
+                <span>Quality</span>
+                <span className="text-xs opacity-75">Assurance</span>
+              </Button>
+              
+              <Button 
+                onClick={() => setActiveTab('inventory')}
+                variant="outline"
+                style={{ 
+                  borderColor: 'var(--primary-color)', 
+                  color: 'var(--primary-color)' 
+                }}
+                className="w-full flex items-center gap-2 h-auto p-4 flex-col hover:opacity-90"
+              >
+                <Package className="w-6 h-6" />
+                <span>Inventory</span>
+                <span className="text-xs opacity-75">& Sourcing</span>
+              </Button>
+            </div>
+            
+            {/* Column 4: Security & UX */}
+            <div className="lg:col-span-1 space-y-4">
+              <Button 
+                onClick={() => setActiveTab('security')}
+                variant="outline"
+                style={{ 
+                  borderColor: 'var(--primary-color)', 
+                  color: 'var(--primary-color)' 
+                }}
+                className="w-full flex items-center gap-2 h-auto p-4 flex-col hover:opacity-90"
+              >
+                <Shield className="w-6 h-6" />
+                <span>Security</span>
+                <span className="text-xs opacity-75">& Compliance</span>
+              </Button>
+              
+              <Button 
+                onClick={() => setActiveTab('user-experience')}
+                variant="outline"
+                style={{ 
+                  borderColor: 'var(--primary-color)', 
+                  color: 'var(--primary-color)' 
+                }}
+                className="w-full flex items-center gap-2 h-auto p-4 flex-col hover:opacity-90"
+              >
+                <Monitor className="w-6 h-6" />
+                <span>User</span>
+                <span className="text-xs opacity-75">Experience</span>
+              </Button>
+            </div>
+          </div>
         </TabsContent>
 
         {/* Executive Dashboard Tab */}
