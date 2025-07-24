@@ -7493,7 +7493,8 @@ export default function EnterpriseDashboard() {
       {/* Header Utility Bar */}
       <HeaderUtility />
       
-      <div className="flex flex-1 bg-gray-100 dark:bg-gray-900">
+      <div className="flex flex-1 bg-gray-100 dark:bg-gray-900 justify-center">
+        <div className="max-w-[1500px] w-full flex bg-gray-100 dark:bg-gray-900">
       {/* Sidebar */}
       <div className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-gray-50 dark:bg-gray-800 shadow-lg transition-all duration-300 flex flex-col`}>
         {/* Sidebar Header */}
@@ -7913,8 +7914,9 @@ export default function EnterpriseDashboard() {
             </div>
           </footer>
         </div>
+        </div>
+        </div>
       </div>
-    </div>
     </div>
   );
 }
