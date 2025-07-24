@@ -314,18 +314,18 @@ export default function ProductManagement() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'approved':
-        return <Badge variant="default" className="bg-green-100 text-green-800">Approved</Badge>;
+        return <Badge variant="default" className="bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-200">Approved</Badge>;
       case 'rejected':
         return <Badge variant="destructive">Rejected</Badge>;
       case 'published':
-        return <Badge variant="default" className="bg-blue-100 text-blue-800">Published</Badge>;
+        return <Badge variant="default" className="bg-blue-100 dark:bg-blue-900/20 text-blue-800 dark:text-blue-200">Published</Badge>;
       default:
         return <Badge variant="secondary">Pending</Badge>;
     }
   };
 
   return (
-    <div className="max-w-[1500px] mx-auto space-y-6">
+    <div className="max-w-[1500px] mx-auto space-y-5 p-5">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold">Product Management</h2>
@@ -340,7 +340,11 @@ export default function ProductManagement() {
               <Button 
                 onClick={() => approveMutation.mutate(selectedProducts)}
                 disabled={approveMutation.isPending}
-                className="bg-green-600 hover:bg-green-700"
+                style={{ 
+                  backgroundColor: 'var(--primary-color)', 
+                  borderColor: 'var(--primary-color)' 
+                }}
+                className="hover:opacity-90"
               >
                 {approveMutation.isPending ? (
                   <Loader2 className="w-4 h-4 animate-spin mr-2" />
@@ -363,7 +367,11 @@ export default function ProductManagement() {
                 <Button 
                   onClick={() => publishMutation.mutate(selectedProducts)}
                   disabled={publishMutation.isPending}
-                  className="bg-blue-600 hover:bg-blue-700"
+                  style={{ 
+                    backgroundColor: 'var(--primary-color)', 
+                    borderColor: 'var(--primary-color)' 
+                  }}
+                  className="hover:opacity-90"
                 >
                   {publishMutation.isPending ? (
                     <Loader2 className="w-4 h-4 animate-spin mr-2" />
@@ -382,7 +390,7 @@ export default function ProductManagement() {
 
       {/* Product Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <div className="flex flex-wrap items-center gap-4 mb-6">
+        <div className="flex flex-wrap items-center gap-4 mb-5">
           {/* Primary Tabs */}
           <TabsList className="grid grid-cols-7">
             <TabsTrigger value="overview" className="flex items-center gap-2">
@@ -526,7 +534,11 @@ export default function ProductManagement() {
                             <p className="text-sm font-semibold text-green-600">${product.price}</p>
                             <Button
                               size="sm"
-                              className="mt-2 w-full bg-blue-600 hover:bg-blue-700"
+                              className="mt-2 w-full hover:opacity-90"
+                              style={{ 
+                                backgroundColor: 'var(--primary-color)', 
+                                borderColor: 'var(--primary-color)' 
+                              }}
                               onClick={() => setIntelligenceProductId(product.id)}
                             >
                               <Brain className="w-3 h-3 mr-1" />
@@ -553,7 +565,7 @@ export default function ProductManagement() {
         </TabsContent>
 
         {/* Overview Tab */}
-        <TabsContent value="overview" className="space-y-6">
+        <TabsContent value="overview" className="space-y-5">
           {isLoadingStats ? (
             <Card>
               <CardContent className="p-8 text-center">
@@ -562,60 +574,60 @@ export default function ProductManagement() {
               </CardContent>
             </Card>
           ) : (
-            <div className="space-y-6">
+            <div className="space-y-5">
               {/* Overview Statistics */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <Card>
-                  <CardContent className="p-6">
+                  <CardContent className="p-5">
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Products</p>
                         <p className="text-2xl font-bold">{overviewStats?.totalProducts || 0}</p>
                       </div>
-                      <Package className="w-8 h-8 text-blue-500" />
+                      <Package className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
                     </div>
                   </CardContent>
                 </Card>
 
                 <Card>
-                  <CardContent className="p-6">
+                  <CardContent className="p-5">
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Pending Approval</p>
-                        <p className="text-2xl font-bold text-orange-600">{overviewStats?.pendingProducts || 0}</p>
+                        <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">{overviewStats?.pendingProducts || 0}</p>
                       </div>
-                      <Clock className="w-8 h-8 text-orange-500" />
+                      <Clock className="w-8 h-8 text-orange-500 dark:text-orange-400" />
                     </div>
                   </CardContent>
                 </Card>
 
                 <Card>
-                  <CardContent className="p-6">
+                  <CardContent className="p-5">
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Published</p>
-                        <p className="text-2xl font-bold text-green-600">{overviewStats?.publishedProducts || 0}</p>
+                        <p className="text-2xl font-bold text-green-600 dark:text-green-400">{overviewStats?.publishedProducts || 0}</p>
                       </div>
-                      <Eye className="w-8 h-8 text-green-500" />
+                      <Eye className="w-8 h-8 text-green-500 dark:text-green-400" />
                     </div>
                   </CardContent>
                 </Card>
 
                 <Card>
-                  <CardContent className="p-6">
+                  <CardContent className="p-5">
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Categories</p>
                         <p className="text-2xl font-bold">{overviewStats?.totalCategories || 0}</p>
                       </div>
-                      <Filter className="w-8 h-8 text-purple-500" />
+                      <Filter className="w-8 h-8 text-purple-500 dark:text-purple-400" />
                     </div>
                   </CardContent>
                 </Card>
               </div>
 
               {/* WooCommerce Connection Status & Recent Activity - Two Column Layout */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 {/* WooCommerce Connection Status */}
                 <Card>
                   <CardHeader>
@@ -636,8 +648,8 @@ export default function ProductManagement() {
                     ) : connectionTest?.success ? (
                       <div className="space-y-3">
                         <div className="flex items-center gap-2">
-                          <CheckCircle className="w-4 h-4 text-green-500" />
-                          <span className="text-green-600 dark:text-green-400 font-medium">
+                          <CheckCircle className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                          <span className="font-medium" style={{ color: 'var(--primary-color)' }}>
                             Connected Successfully
                           </span>
                         </div>
@@ -645,13 +657,17 @@ export default function ProductManagement() {
                           Found {connectionTest.sampleProducts} products available for import
                         </p>
                         <div className="flex items-center gap-2">
-                          <Badge variant="outline" className="bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300">
+                          <Badge variant="outline" className="border-current" style={{ color: 'var(--primary-color)', backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
                             Connection Active
                           </Badge>
                           <Button 
                             size="sm" 
                             onClick={() => setActiveTab('import')}
-                            className="bg-blue-600 hover:bg-blue-700"
+                            style={{ 
+                              backgroundColor: 'var(--primary-color)', 
+                              borderColor: 'var(--primary-color)' 
+                            }}
+                            className="hover:opacity-90"
                           >
                             <Download className="w-4 h-4 mr-2" />
                             Import Products
@@ -673,7 +689,7 @@ export default function ProductManagement() {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <AlertCircle className="w-5 h-5 text-blue-600" />
+                      <AlertCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                       Recent Activity
                     </CardTitle>
                   </CardHeader>
@@ -701,7 +717,7 @@ export default function ProductManagement() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Target className="w-5 h-5 text-green-600" />
+                    <Target className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                     Quick Actions
                   </CardTitle>
                 </CardHeader>
@@ -743,9 +759,9 @@ export default function ProductManagement() {
         </TabsContent>
 
         {/* Import Tab */}
-        <TabsContent value="import" className="space-y-6">
+        <TabsContent value="import" className="space-y-5">
           {/* Connection Status & Import Controls - Two Column Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Connection Status */}
             <Card>
               <CardHeader>
@@ -833,7 +849,7 @@ export default function ProductManagement() {
                 <div className="flex items-center justify-between">
                   <div>
                     <CardTitle className="flex items-center gap-2">
-                      <Package className="w-5 h-5" />
+                      <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                       WooCommerce Products (Page {currentPage})
                     </CardTitle>
                     <CardDescription>
@@ -946,7 +962,7 @@ export default function ProductManagement() {
               <div className="flex items-center justify-between">
                 <div>
                   <CardTitle className="flex items-center gap-2">
-                    <Package className="w-5 h-5 text-blue-600" />
+                    <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                     All Products
                   </CardTitle>
                   <CardDescription>
