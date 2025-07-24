@@ -33,6 +33,7 @@ export interface IStorage {
   createProduct(product: InsertProduct): Promise<Product>;
   updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product | undefined>;
   deleteProduct(id: string): Promise<boolean>;
+  getProductsByType(productType: string): Promise<Product[]>;
   
   // Product approval management
   getProductsByApprovalStatus(status: string): Promise<Product[]>;
@@ -178,6 +179,10 @@ export class DatabaseStorage implements IStorage {
   async deleteProduct(id: string): Promise<boolean> {
     const result = await db.delete(products).where(eq(products.id, id));
     return result.rowCount > 0;
+  }
+
+  async getProductsByType(productType: string): Promise<Product[]> {
+    return await db.select().from(products).where(eq(products.productType, productType));
   }
 
   // Category management

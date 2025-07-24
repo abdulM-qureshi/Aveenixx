@@ -63,15 +63,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import ProductIntelligenceDashboard from '@/components/ProductIntelligenceDashboard';
-import ExecutiveDashboard from '@/components/ExecutiveDashboard';
-import PredictiveAnalytics from '@/components/PredictiveAnalytics';
-import CustomReportBuilder from '@/components/CustomReportBuilder';
-import PerformanceBenchmarking from '@/components/PerformanceBenchmarking';
-import QualityAssurance from '@/components/QualityAssurance';
-import InventorySourcing from '@/components/InventorySourcing';
-import SecurityCompliance from '@/components/SecurityCompliance';
-import AdvancedUserExperience from '@/components/AdvancedUserExperience';
+
 
 interface Product {
   id: string;
@@ -100,6 +92,194 @@ interface WooCommerceProduct {
   images: { src: string }[];
   stock_status: string;
   type: string;
+}
+
+// Affiliate Products Tab Component
+function AffiliateProductsTab() {
+  const { data: affiliateProducts = [], isLoading } = useQuery({
+    queryKey: ['/api/affiliate-products'],
+    queryFn: () => fetch('/api/affiliate-products').then(res => res.json())
+  });
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <ExternalLink className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+          Affiliate Products
+        </CardTitle>
+        <CardDescription>
+          Manage products that redirect customers to external affiliate links for commissions
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        {isLoading ? (
+          <div className="text-center py-8">
+            <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
+            <p>Loading affiliate products...</p>
+          </div>
+        ) : affiliateProducts.length === 0 ? (
+          <div className="text-center py-8">
+            <ExternalLink className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+            <h3 className="text-lg font-medium mb-2">No affiliate products</h3>
+            <p className="text-gray-600 dark:text-gray-400 mb-4">
+              Start earning commissions by adding affiliate products from external platforms
+            </p>
+            <Button style={{ backgroundColor: 'var(--primary-color)' }}>
+              <Plus className="w-4 h-4 mr-2" />
+              Add Affiliate Product
+            </Button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {affiliateProducts.map((product: any) => (
+              <Card key={product.id} className="hover:shadow-md transition-shadow">
+                <CardContent className="p-4">
+                  <div className="flex items-start gap-3">
+                    <img
+                      src={product.imageUrl}
+                      alt={product.name}
+                      className="w-16 h-16 object-cover rounded-lg"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{product.category}</p>
+                      <p className="text-sm font-semibold mb-1" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
+                      <p className="text-xs text-green-600">Commission: {product.commissionRate || '5'}%</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+// Dropship Products Tab Component
+function DropshipProductsTab() {
+  const { data: dropshipProducts = [], isLoading } = useQuery({
+    queryKey: ['/api/dropship-products'],
+    queryFn: () => fetch('/api/dropship-products').then(res => res.json())
+  });
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <RefreshCw className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+          Dropship Products
+        </CardTitle>
+        <CardDescription>
+          Manage products fulfilled directly by suppliers without holding inventory
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        {isLoading ? (
+          <div className="text-center py-8">
+            <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
+            <p>Loading dropship products...</p>
+          </div>
+        ) : dropshipProducts.length === 0 ? (
+          <div className="text-center py-8">
+            <RefreshCw className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+            <h3 className="text-lg font-medium mb-2">No dropship products</h3>
+            <p className="text-gray-600 dark:text-gray-400 mb-4">
+              Sell products without inventory by connecting with dropship suppliers
+            </p>
+            <Button style={{ backgroundColor: 'var(--primary-color)' }}>
+              <Plus className="w-4 h-4 mr-2" />
+              Add Dropship Product
+            </Button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {dropshipProducts.map((product: any) => (
+              <Card key={product.id} className="hover:shadow-md transition-shadow">
+                <CardContent className="p-4">
+                  <div className="flex items-start gap-3">
+                    <img
+                      src={product.imageUrl}
+                      alt={product.name}
+                      className="w-16 h-16 object-cover rounded-lg"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{product.category}</p>
+                      <p className="text-sm font-semibold mb-1" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
+                      <p className="text-xs text-blue-600">Supplier: {product.brand}</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+// Native Products Tab Component
+function NativeProductsTab() {
+  const { data: nativeProducts = [], isLoading } = useQuery({
+    queryKey: ['/api/products'],
+    queryFn: () => fetch('/api/products?type=native').then(res => res.json())
+  });
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+          Native Products
+        </CardTitle>
+        <CardDescription>
+          Products hosted and managed directly on your platform with full inventory control
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="text-center py-8">
+          <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+          <h3 className="text-lg font-medium mb-2">Native Products</h3>
+          <p className="text-gray-600 dark:text-gray-400">
+            All your standard products are managed through the existing product management system
+          </p>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+// Multi-vendor Products Tab Component  
+function MultivendorProductsTab() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Settings className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+          Multi-vendor Products
+        </CardTitle>
+        <CardDescription>
+          Products from multiple vendors managed through the marketplace platform
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="text-center py-8">
+          <Settings className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+          <h3 className="text-lg font-medium mb-2">Multi-vendor System</h3>
+          <p className="text-gray-600 dark:text-gray-400 mb-4">
+            Advanced vendor management system for marketplace operations
+          </p>
+          <Button variant="outline" style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}>
+            Coming Soon
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
 }
 
 export default function ProductManagement() {
@@ -501,7 +681,7 @@ export default function ProductManagement() {
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-4 mb-5">
           {/* Primary Tabs */}
-          <TabsList className="grid grid-cols-8">
+          <TabsList className="grid grid-cols-7">
             <TabsTrigger value="overview" className="flex items-center gap-2">
               <BarChart3 className="w-4 h-4" />
               Overview
@@ -530,151 +710,58 @@ export default function ProductManagement() {
               <XCircle className="w-4 h-4" />
               Rejected
             </TabsTrigger>
-            <TabsTrigger value="analytics" className="flex items-center gap-2">
-              <BarChart3 className="w-4 h-4" />
-              Analytics & Intelligence
-            </TabsTrigger>
           </TabsList>
 
-          {/* Analytics & Intelligence Dropdown */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="flex items-center gap-2">
-                <Brain className="w-4 h-4" />
-                Analytics & Intelligence
-                <ChevronDown className="w-4 h-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-56">
-              <DropdownMenuItem onClick={() => setActiveTab('intelligence')}>
-                <Brain className="w-4 h-4 mr-2" />
-                Intelligence
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('predictive')}>
-                <TrendingUp className="w-4 h-4 mr-2" />
-                Predictive
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('benchmarks')}>
-                <Target className="w-4 h-4 mr-2" />
-                Benchmarks
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('reports')}>
-                <FileText className="w-4 h-4 mr-2" />
-                Reports
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('executive')}>
-                <BarChart3 className="w-4 h-4 mr-2" />
-                Executive
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          {/* Management Tools Dropdown */}
+          {/* Product Type Filter */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" className="flex items-center gap-2">
                 <Package className="w-4 h-4" />
-                Management Tools
+                Product Types
                 <ChevronDown className="w-4 h-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-56">
-              <DropdownMenuItem onClick={() => setActiveTab('quality')}>
-                <CheckCircle className="w-4 h-4 mr-2" />
-                Quality
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('inventory')}>
+              <DropdownMenuItem onClick={() => setActiveTab('native')}>
                 <Package className="w-4 h-4 mr-2" />
-                Inventory
+                Native Products
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('security')}>
-                <Shield className="w-4 h-4 mr-2" />
-                Security
+              <DropdownMenuItem onClick={() => setActiveTab('affiliate')}>
+                <ExternalLink className="w-4 h-4 mr-2" />
+                Affiliate Products
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('user-experience')}>
-                <Monitor className="w-4 h-4 mr-2" />
-                User Experience
+              <DropdownMenuItem onClick={() => setActiveTab('dropship')}>
+                <RefreshCw className="w-4 h-4 mr-2" />
+                Dropship Products
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('multivendor')}>
+                <Settings className="w-4 h-4 mr-2" />
+                Multi-vendor Products
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
 
-        {/* Intelligence Tab */}
-        <TabsContent value="intelligence" className="space-y-4">
-          {intelligenceProductId ? (
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold">Product Intelligence Analysis</h3>
-                <Button 
-                  variant="outline" 
-                  onClick={() => setIntelligenceProductId(null)}
-                >
-                  Back to Product Selection
-                </Button>
-              </div>
-              <ProductIntelligenceDashboard
-                productId={intelligenceProductId}
-                productName={products.find((p: any) => p.id === intelligenceProductId)?.name || ''}
-                currentPrice={parseFloat(products.find((p: any) => p.id === intelligenceProductId)?.price || '0')}
-                currentCategory={products.find((p: any) => p.id === intelligenceProductId)?.category || ''}
-              />
-            </div>
-          ) : (
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Brain className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                  Product Intelligence Dashboard
-                </CardTitle>
-                <CardDescription>
-                  Select a product to analyze with AI-powered market intelligence, competitive analysis, and optimization recommendations.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {products.slice(0, 12).map((product: any) => (
-                    <Card key={product.id} className="hover:shadow-md transition-shadow">
-                      <CardContent className="p-4">
-                        <div className="flex items-start gap-3">
-                          <img
-                            src={product.imageUrl}
-                            alt={product.name}
-                            className="w-16 h-16 object-cover rounded-lg"
-                          />
-                          <div className="flex-1 min-w-0">
-                            <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{product.category}</p>
-                            <p className="text-sm font-semibold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
-                            <Button
-                              size="sm"
-                              className="mt-2 w-full hover:opacity-90"
-                              style={{ 
-                                backgroundColor: 'var(--primary-color)', 
-                                borderColor: 'var(--primary-color)' 
-                              }}
-                              onClick={() => setIntelligenceProductId(product.id)}
-                            >
-                              <Brain className="w-3 h-3 mr-1" />
-                              Analyze
-                            </Button>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-                {products.length === 0 && (
-                  <div className="text-center py-8">
-                    <BarChart3 className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                    <h3 className="text-lg font-medium mb-2">No products available</h3>
-                    <p className="text-gray-600 dark:text-gray-400">
-                      Add some products to start using AI-powered intelligence analysis.
-                    </p>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          )}
+
+
+        {/* Affiliate Products Tab */}
+        <TabsContent value="affiliate" className="space-y-5">
+          <AffiliateProductsTab />
+        </TabsContent>
+
+        {/* Dropship Products Tab */}
+        <TabsContent value="dropship" className="space-y-5">
+          <DropshipProductsTab />
+        </TabsContent>
+
+        {/* Native Products Tab */}
+        <TabsContent value="native" className="space-y-5">
+          <NativeProductsTab />
+        </TabsContent>
+
+        {/* Multi-vendor Products Tab */}
+        <TabsContent value="multivendor" className="space-y-5">
+          <MultivendorProductsTab />
         </TabsContent>
 
         {/* Overview Tab */}
@@ -753,7 +840,7 @@ export default function ProductManagement() {
                       <div>
                         <p className="font-medium text-yellow-800 dark:text-yellow-200">Low Stock Warning</p>
                         <p className="text-sm text-yellow-600 dark:text-yellow-300">
-                          {products.filter(p => parseInt(p.stock || '0') < 10).length} products below threshold
+                          {products.filter((p: any) => parseInt(p.stock || '0') < 10).length} products below threshold
                         </p>
                       </div>
                     </div>
@@ -767,7 +854,7 @@ export default function ProductManagement() {
                       <div>
                         <p className="font-medium text-orange-800 dark:text-orange-200">Pending Reviews</p>
                         <p className="text-sm text-orange-600 dark:text-orange-300">
-                          {products.filter(p => p.approvalStatus === 'pending').length} products awaiting review
+                          {products.filter((p: any) => p.approvalStatus === 'pending').length} products awaiting review
                         </p>
                       </div>
                     </div>
@@ -781,7 +868,7 @@ export default function ProductManagement() {
                       <div>
                         <p className="font-medium text-red-800 dark:text-red-200">Quality Issues</p>
                         <p className="text-sm text-red-600 dark:text-red-300">
-                          {products.filter(p => !p.description || p.description.length < 50).length} products need attention
+                          {products.filter((p: any) => !p.description || p.description.length < 50).length} products need attention
                         </p>
                       </div>
                     </div>

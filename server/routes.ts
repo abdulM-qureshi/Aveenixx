@@ -2098,6 +2098,87 @@ export async function registerRoutes(app: Express): Promise<Server> {
     ]);
   });
 
+  // Affiliate & Dropship Product Management Routes
+  app.get('/api/affiliate-products', async (req, res) => {
+    try {
+      const affiliateProducts = await storage.getProductsByType('affiliate');
+      res.json(affiliateProducts);
+    } catch (error) {
+      console.error('Error fetching affiliate products:', error);
+      res.status(500).json({ error: 'Failed to fetch affiliate products' });
+    }
+  });
+
+  app.get('/api/dropship-products', async (req, res) => {
+    try {
+      const dropshipProducts = await storage.getProductsByType('dropship');
+      res.json(dropshipProducts);
+    } catch (error) {
+      console.error('Error fetching dropship products:', error);
+      res.status(500).json({ error: 'Failed to fetch dropship products' });
+    }
+  });
+
+  app.post('/api/affiliate-products', async (req, res) => {
+    try {
+      const { name, price, category, affiliateUrl, commissionRate, sourcePlatform, imageUrl, description } = req.body;
+      
+      const newProduct = await storage.createProduct({
+        id: `affiliate_${Date.now()}`,
+        name,
+        price: price.toString(),
+        category,
+        affiliateUrl,
+        commissionRate: commissionRate?.toString() || '0',
+        sourcePlatform,
+        productType: 'affiliate',
+        imageUrl,
+        description,
+        brand: 'External',
+        approvalStatus: 'pending'
+      });
+
+      res.json({ success: true, product: newProduct });
+    } catch (error) {
+      console.error('Error creating affiliate product:', error);
+      res.status(500).json({ error: 'Failed to create affiliate product' });
+    }
+  });
+
+  app.post('/api/dropship-products', async (req, res) => {
+    try {
+      const { name, price, category, supplierUrl, supplierName, stockQuantity, sourcePlatform, imageUrl, description } = req.body;
+      
+      const newProduct = await storage.createProduct({
+        id: `dropship_${Date.now()}`,
+        name,
+        price: price.toString(),
+        category,
+        affiliateUrl: supplierUrl, // Store supplier URL in affiliateUrl field
+        sourcePlatform,
+        productType: 'dropship',
+        imageUrl,
+        description,
+        brand: supplierName,
+        stockQuantity: stockQuantity || 999, // Default high stock for dropship
+        approvalStatus: 'pending'
+      });
+
+      res.json({ success: true, product: newProduct });
+    } catch (error) {
+      console.error('Error creating dropship product:', error);
+      res.status(500).json({ error: 'Failed to create dropship product' });
+    }
+  });
+
+  // Register specialized route modules
+  app.use('/api/vendor', vendorRoutes);
+  app.use('/api/user', userPreferencesRoutes);
+  app.use('/api/community', communityRoutes);
+  app.use('/api/creator-economy', creatorEconomyRoutes);
+  app.use('/api/rewards', rewardsRoutes);
+  app.use('/api/notifications', notificationsRoutes);
+
   const httpServer = createServer(app);
 
   return httpServer;
