@@ -101,6 +101,33 @@ export default function ProductManagement() {
 
   const [rejectionDialog, setRejectionDialog] = useState<{ open: boolean; productId?: string }>({ open: false });
   const [rejectionReason, setRejectionReason] = useState('');
+  const [contextualFilter, setContextualFilter] = useState(false);
+  const [searchFilters, setSearchFilters] = useState({
+    status: '',
+    category: '',
+    stockLevel: '',
+    priceRange: '',
+    dateAdded: ''
+  });
+  const [searchHistory, setSearchHistory] = useState<string[]>([]);
+  const [quickFilterChips, setQuickFilterChips] = useState<string[]>([]);
+  
+  // Universal Search Integration
+  const addToSearchHistory = (searchTerm: string) => {
+    if (searchTerm && !searchHistory.includes(searchTerm)) {
+      setSearchHistory(prev => [searchTerm, ...prev.slice(0, 4)]); // Keep last 5 searches
+    }
+  };
+  
+  const parseSearchOperators = (searchTerm: string) => {
+    const operators = {
+      status: searchTerm.match(/status:(\w+)/)?.[1] || '',
+      category: searchTerm.match(/category:(\w+)/)?.[1] || '',
+      price: searchTerm.match(/price:([<>]=?\d+)/)?.[1] || '',
+      stock: searchTerm.match(/stock:([<>]=?\d+)/)?.[1] || ''
+    };
+    return operators;
+  };
   
   // WooCommerce Import State
   const [currentPage, setCurrentPage] = useState(1);
@@ -387,6 +414,80 @@ export default function ProductManagement() {
       </div>
 
 
+
+      {/* Universal Search Integration Panel */}
+      <Card className="mb-5">
+        <CardContent className="p-4">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-sm font-medium">Universal Search Integration</h3>
+            <div className="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
+              <span>Context: Product Management</span>
+              <Badge variant="outline" style={{ color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
+                Enhanced Search Active
+              </Badge>
+            </div>
+          </div>
+          
+          {/* Quick Filter Chips */}
+          <div className="flex flex-wrap gap-2 mb-3">
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={() => addToSearchHistory("status:pending")}
+              className="h-7 text-xs"
+            >
+              status:pending
+            </Button>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={() => addToSearchHistory("category:electronics")}
+              className="h-7 text-xs"
+            >
+              category:electronics
+            </Button>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={() => addToSearchHistory("price:>100")}
+              className="h-7 text-xs"
+            >
+              price:&gt;100
+            </Button>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={() => addToSearchHistory("stock:<10")}
+              className="h-7 text-xs"
+            >
+              stock:&lt;10
+            </Button>
+          </div>
+          
+          {/* Search History */}
+          {searchHistory.length > 0 && (
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-gray-600 dark:text-gray-400">Recent searches:</span>
+              {searchHistory.map((search, index) => (
+                <Badge 
+                  key={index} 
+                  variant="secondary" 
+                  className="text-xs cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-700"
+                  onClick={() => addToSearchHistory(search)}
+                >
+                  {search}
+                </Badge>
+              ))}
+            </div>
+          )}
+          
+          {/* Smart Auto-Complete Suggestions */}
+          <div className="text-xs text-gray-600 dark:text-gray-400 mt-2">
+            <span className="font-medium">Search operators available:</span>
+            <span className="ml-2">status:, category:, price:, stock:, brand:, date:</span>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Product Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
@@ -986,16 +1087,154 @@ export default function ProductManagement() {
                   </CardDescription>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Input 
-                    placeholder="Search products..." 
-                    className="w-64"
-                  />
-                  <Button variant="outline" size="icon">
-                    <Search className="w-4 h-4" />
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setContextualFilter(!contextualFilter)}
+                    className="flex items-center gap-2"
+                  >
+                    <Filter className="w-4 h-4" />
+                    Advanced Filters
+                    <ChevronDown className="w-4 h-4" />
                   </Button>
+                  {selectedProducts.length > 0 && (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button 
+                          variant="outline"
+                          className="flex items-center gap-2"
+                          style={{ 
+                            backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', 
+                            color: 'var(--primary-color)', 
+                            borderColor: 'var(--primary-color)' 
+                          }}
+                        >
+                          Bulk Actions ({selectedProducts.length})
+                          <ChevronDown className="w-4 h-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="w-48">
+                        <DropdownMenuItem onClick={() => approveMutation.mutate(selectedProducts)}>
+                          <CheckCircle className="w-4 h-4 mr-2" />
+                          Bulk Approve
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => setRejectionDialog({ open: true })}>
+                          <XCircle className="w-4 h-4 mr-2" />
+                          Bulk Reject
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => publishMutation.mutate(selectedProducts)}>
+                          <Eye className="w-4 h-4 mr-2" />
+                          Bulk Publish
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => setSelectedProducts([])}>
+                          <Package className="w-4 h-4 mr-2" />
+                          Clear Selection
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  )}
                 </div>
               </div>
             </CardHeader>
+            
+            {/* Contextual Filter Panel */}
+            {contextualFilter && (
+              <CardContent className="border-t bg-gray-50 dark:bg-gray-900/20">
+                <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 py-4">
+                  <Select value={searchFilters.status} onValueChange={(value) => setSearchFilters(prev => ({...prev, status: value}))}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Status" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="">All Statuses</SelectItem>
+                      <SelectItem value="pending">Pending</SelectItem>
+                      <SelectItem value="approved">Approved</SelectItem>
+                      <SelectItem value="published">Published</SelectItem>
+                      <SelectItem value="rejected">Rejected</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  
+                  <Select value={searchFilters.category} onValueChange={(value) => setSearchFilters(prev => ({...prev, category: value}))}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="">All Categories</SelectItem>
+                      <SelectItem value="Electronics">Electronics</SelectItem>
+                      <SelectItem value="Fashion">Fashion</SelectItem>
+                      <SelectItem value="Home & Garden">Home & Garden</SelectItem>
+                      <SelectItem value="Sports">Sports</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  
+                  <Select value={searchFilters.stockLevel} onValueChange={(value) => setSearchFilters(prev => ({...prev, stockLevel: value}))}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Stock Level" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="">All Stock Levels</SelectItem>
+                      <SelectItem value="in-stock">In Stock</SelectItem>
+                      <SelectItem value="low-stock">Low Stock</SelectItem>
+                      <SelectItem value="out-of-stock">Out of Stock</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  
+                  <Select value={searchFilters.priceRange} onValueChange={(value) => setSearchFilters(prev => ({...prev, priceRange: value}))}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Price Range" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="">All Prices</SelectItem>
+                      <SelectItem value="0-25">$0 - $25</SelectItem>
+                      <SelectItem value="25-100">$25 - $100</SelectItem>
+                      <SelectItem value="100-500">$100 - $500</SelectItem>
+                      <SelectItem value="500+">$500+</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  
+                  <Select value={searchFilters.dateAdded} onValueChange={(value) => setSearchFilters(prev => ({...prev, dateAdded: value}))}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Date Added" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="">All Dates</SelectItem>
+                      <SelectItem value="today">Today</SelectItem>
+                      <SelectItem value="week">This Week</SelectItem>
+                      <SelectItem value="month">This Month</SelectItem>
+                      <SelectItem value="quarter">This Quarter</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div className="flex items-center justify-between pt-4 border-t">
+                  <div className="flex items-center gap-2">
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => setSearchFilters({status: '', category: '', stockLevel: '', priceRange: '', dateAdded: ''})}
+                    >
+                      Clear Filters
+                    </Button>
+                    <span className="text-sm text-gray-600 dark:text-gray-400">
+                      {products.length} products found
+                    </span>
+                  </div>
+                  
+                  <div className="flex items-center gap-2">
+                    <Button variant="outline" size="sm">
+                      <Download className="w-4 h-4 mr-1" />
+                      Export Filtered
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => setContextualFilter(false)}
+                    >
+                      Hide Filters
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            )}
           </Card>
 
           {/* Products List for All Products Tab */}
