@@ -48,7 +48,7 @@ export default function SubNavbar({ showProductCategories = true, customContent 
             <div className="relative">
               <button
                 onClick={() => setIsCategoriesOpen(!isCategoriesOpen)}
-                className="flex items-center justify-between hover:text-white transition-all duration-300 whitespace-nowrap px-4 py-1.5 transform hover:scale-105 bg-black/10 rounded w-80"
+                className="flex items-center justify-between hover:text-white transition-all duration-300 whitespace-nowrap px-4 py-1.5 transform hover:scale-105 bg-black/10 rounded w-56"
               >
                 <div className="flex items-center">
                   <Menu className="w-4 h-4 mr-2" />
