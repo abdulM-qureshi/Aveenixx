@@ -764,6 +764,235 @@ export default function ProductManagement() {
           <MultivendorProductsTab />
         </TabsContent>
 
+        {/* Import Tab */}
+        <TabsContent value="import" className="space-y-5">
+          {/* Connection Status & Import Controls - Two Column Layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {/* Connection Status */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <ExternalLink className="w-5 h-5" />
+                  Connection Status
+                </CardTitle>
+                <CardDescription>
+                  WooCommerce store connection and health check
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {testLoading ? (
+                  <div className="flex items-center gap-2">
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Testing connection...</span>
+                  </div>
+                ) : connectionTest?.success ? (
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                      <span className="font-medium" style={{ color: 'var(--primary-color)' }}>
+                        Connected Successfully
+                      </span>
+                    </div>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                      Found {connectionTest.sampleProducts} products available for import
+                    </p>
+                    <div className="flex items-center gap-2">
+                      <Badge variant="outline" className="border-current" style={{ color: 'var(--primary-color)', backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
+                        Connection Active
+                      </Badge>
+                      <Button 
+                        size="sm" 
+                        onClick={() => setActiveTab('import')}
+                        style={{ 
+                          backgroundColor: 'var(--primary-color)', 
+                          borderColor: 'var(--primary-color)' 
+                        }}
+                        className="hover:opacity-90"
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        Import Products
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-red-500" />
+                    <span className="text-red-600 dark:text-red-400 font-medium">
+                      Connection Failed
+                    </span>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Import Controls */}
+            {connectionTest?.success && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Download className="w-5 h-5" />
+                    Import Products
+                  </CardTitle>
+                  <CardDescription>
+                    Import products from WooCommerce to AVEENIX marketplace
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex items-center gap-4">
+                    <Button 
+                      onClick={handleImport} 
+                      disabled={!connectionTest?.success || importMutation.isPending}
+                      style={{ 
+                        backgroundColor: 'var(--primary-color)', 
+                        borderColor: 'var(--primary-color)' 
+                      }}
+                      className="flex items-center gap-2 hover:opacity-90"
+                    >
+                      {importMutation.isPending ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Download className="w-4 h-4" />
+                      )}
+                      Import Current Page
+                    </Button>
+                    
+                    <div className="flex items-center gap-2">
+                      {getImportStatusIcon(importStatus)}
+                      <span className="text-sm text-gray-600 dark:text-gray-400">
+                        {importStatus === 'importing' ? 'Importing...' : 
+                         importStatus === 'success' ? 'Import successful' :
+                         importStatus === 'error' ? 'Import failed' : 'Ready to import'}
+                      </span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+
+          {/* WooCommerce Products Preview */}
+          {connectionTest?.success && (
+            <Card>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <CardTitle className="flex items-center gap-2">
+                      <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                      WooCommerce Products (Page {currentPage})
+                    </CardTitle>
+                    <CardDescription>
+                      Preview of products available for import
+                    </CardDescription>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2">
+                      <label className="text-sm font-medium">Filter:</label>
+                      <Select value={importFilter} onValueChange={(value: 'all' | 'unimported' | 'imported') => setImportFilter(value)}>
+                        <SelectTrigger className="w-40">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Products</SelectItem>
+                          <SelectItem value="unimported">Not Imported</SelectItem>
+                          <SelectItem value="imported">Already Imported</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                {productsLoading ? (
+                  <div className="text-center py-8">
+                    <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
+                    <p>Loading WooCommerce products...</p>
+                  </div>
+                ) : filteredWooProducts.length > 0 ? (
+                  <div className="space-y-4">
+                    {filteredWooProducts.map((product: WooCommerceProduct) => {
+                      const isImported = importedIds.includes(product.id.toString());
+                      
+                      return (
+                        <div key={product.id} className="flex items-start gap-4 p-4 border rounded-lg hover:shadow-sm transition-shadow">
+                          <img
+                            src={product.images?.[0]?.src || '/placeholder-product.jpg'}
+                            alt={product.name}
+                            className="w-16 h-16 object-cover rounded-md"
+                          />
+                          
+                          <div className="flex-1">
+                            <div className="flex items-start justify-between">
+                              <div>
+                                <h3 className="font-medium text-lg mb-1">{product.name}</h3>
+                                <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2">
+                                  <span>${product.price || product.regular_price}</span>
+                                  {product.categories?.length > 0 && (
+                                    <>
+                                      <span>•</span>
+                                      <span>{product.categories[0].name}</span>
+                                    </>
+                                  )}
+                                  <span>•</span>
+                                  <span>SKU: {product.sku || 'N/A'}</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <Badge variant="outline">WooCommerce</Badge>
+                                  {product.type && (
+                                    <Badge variant="outline">{product.type}</Badge>
+                                  )}
+                                  {isImported && (
+                                    <Badge variant="default" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
+                                      Already Imported
+                                    </Badge>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+
+                    {/* Pagination */}
+                    <div className="flex items-center justify-between pt-4 border-t">
+                      <Button 
+                        variant="outline"
+                        onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                        disabled={currentPage === 1 || productsLoading}
+                      >
+                        Previous
+                      </Button>
+                      <span className="text-sm text-gray-600 dark:text-gray-400">
+                        Page {currentPage}
+                      </span>
+                      <Button 
+                        variant="outline"
+                        onClick={() => setCurrentPage(prev => prev + 1)}
+                        disabled={wooProducts.length < 10 || productsLoading}
+                      >
+                        Next
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="text-center py-8">
+                    <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                    <h3 className="text-lg font-medium mb-2">No products found</h3>
+                    <p className="text-gray-600 dark:text-gray-400">
+                      {importFilter === 'imported' 
+                        ? 'No imported products found on this page. Try changing the filter or page number.' 
+                        : importFilter === 'unimported' 
+                        ? 'All products on this page have already been imported. Try changing the filter or page number.'
+                        : 'No products available on this page. Try a different page number.'
+                      }
+                    </p>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          )}
+        </TabsContent>
+
         {/* Overview Tab */}
         <TabsContent value="overview" className="space-y-5">
           {isLoadingStats ? (
@@ -1071,447 +1300,354 @@ export default function ProductManagement() {
           )}
         </TabsContent>
 
-        {/* Import Tab */}
-        <TabsContent value="import" className="space-y-5">
-          {/* Integration Enhancements Section */}
+        {/* All Products Tab */}
+        <TabsContent value="all-products" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Download className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                Integration Enhancements
-              </CardTitle>
-              <CardDescription>
-                Advanced WooCommerce integration with selective import, real-time sync, conflict resolution, and automation
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                {/* Selective Import & Real-Time Sync */}
-                <div className="space-y-4">
-                  {/* WooCommerce Selective Import */}
-                  <Card className="border-blue-200 bg-blue-50 dark:bg-blue-900/10 dark:border-blue-800">
-                    <CardHeader className="pb-3">
-                      <CardTitle className="text-base flex items-center gap-2">
-                        <Filter className="w-4 h-4 text-blue-600" />
-                        Selective Import Controls
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <Select>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select Category" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="all">All Categories</SelectItem>
-                            <SelectItem value="electronics">Electronics</SelectItem>
-                            <SelectItem value="fashion">Fashion</SelectItem>
-                            <SelectItem value="home">Home & Garden</SelectItem>
-                            <SelectItem value="sports">Sports & Outdoors</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        
-                        <Select>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Product Type" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="all">All Types</SelectItem>
-                            <SelectItem value="simple">Simple Products</SelectItem>
-                            <SelectItem value="variable">Variable Products</SelectItem>
-                            <SelectItem value="external">External/Affiliate</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div className="space-y-1">
-                          <label className="text-xs font-medium">Min Price ($)</label>
-                          <input 
-                            type="number" 
-                            placeholder="0" 
-                            className="w-full p-2 text-sm border rounded"
-                          />
-                        </div>
-                        <div className="space-y-1">
-                          <label className="text-xs font-medium">Max Price ($)</label>
-                          <input 
-                            type="number" 
-                            placeholder="1000" 
-                            className="w-full p-2 text-sm border rounded"
-                          />
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-center gap-2 pt-2">
-                        <Button size="sm" className="bg-blue-600 hover:bg-blue-700">
-                          <Search className="w-3 h-3 mr-1" />
-                          Preview Selection
-                        </Button>
-                        <Badge variant="outline" className="text-blue-600">247 products match</Badge>
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  {/* Real-Time Sync Status */}
-                  <Card className="border-green-200 bg-green-50 dark:bg-green-900/10 dark:border-green-800">
-                    <CardHeader className="pb-3">
-                      <CardTitle className="text-base flex items-center gap-2">
-                        <RefreshCw className="w-4 h-4 text-green-600" />
-                        Real-Time Sync Status
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="space-y-2">
-                        <div className="flex justify-between items-center">
-                          <span className="text-sm text-gray-600 dark:text-gray-400">Import Progress</span>
-                          <span className="text-sm font-medium text-green-600">73% Complete</span>
-                        </div>
-                        <div className="w-full bg-gray-200 rounded-full h-2">
-                          <div className="bg-green-600 h-2 rounded-full" style={{width: '73%'}}></div>
-                        </div>
-                        <div className="flex justify-between text-xs text-gray-500">
-                          <span>Processing: Smart Watch Pro</span>
-                          <span>ETA: 2 min</span>
-                        </div>
-                      </div>
-                      
-                      <div className="space-y-1 pt-2 border-t">
-                        <div className="flex justify-between items-center">
-                          <span className="text-xs font-medium">Current Status:</span>
-                          <Badge className="bg-green-100 text-green-800 text-xs">Importing</Badge>
-                        </div>
-                        <div className="text-xs text-gray-600">
-                          <div>• 182/247 products imported</div>
-                          <div>• 15 conflicts detected</div>
-                          <div>• 3 failed imports</div>
-                        </div>
-                      </div>
-                      
-                      <Button size="sm" variant="outline" className="w-full text-red-600 border-red-600">
-                        <XCircle className="w-3 h-3 mr-1" />
-                        Cancel Import
-                      </Button>
-                    </CardContent>
-                  </Card>
-                </div>
-
-                {/* Conflict Resolution & Import Scheduling */}
-                <div className="space-y-4">
-                  {/* Conflict Resolution */}
-                  <Card className="border-orange-200 bg-orange-50 dark:bg-orange-900/10 dark:border-orange-800">
-                    <CardHeader className="pb-3">
-                      <CardTitle className="text-base flex items-center gap-2">
-                        <AlertTriangle className="w-4 h-4 text-orange-600" />
-                        Conflict Resolution
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="space-y-2">
-                        <div className="flex justify-between items-center">
-                          <span className="text-sm text-gray-600 dark:text-gray-400">Pending Conflicts</span>
-                          <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-800 dark:text-orange-100">15 conflicts</Badge>
-                        </div>
-                        
-                        <div className="space-y-2">
-                          <div className="p-2 border rounded text-xs">
-                            <div className="font-medium">Duplicate SKU: SW-PRO-001</div>
-                            <div className="text-gray-600">Smart Watch Pro - Price difference: $299 vs $279</div>
-                            <div className="flex gap-1 mt-1">
-                              <Button size="sm" variant="outline" className="text-xs h-6">Skip</Button>
-                              <Button size="sm" variant="outline" className="text-xs h-6">Overwrite</Button>
-                              <Button size="sm" className="text-xs h-6 bg-orange-600">Merge</Button>
-                            </div>
-                          </div>
-                          
-                          <div className="p-2 border rounded text-xs">
-                            <div className="font-medium">Category Mismatch: Electronics vs Tech</div>
-                            <div className="text-gray-600">Gaming Laptop - Different categorization</div>
-                            <div className="flex gap-1 mt-1">
-                              <Button size="sm" variant="outline" className="text-xs h-6">Keep Existing</Button>
-                              <Button size="sm" className="text-xs h-6 bg-orange-600">Use WooCommerce</Button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      
-                      <div className="flex gap-2 pt-2 border-t">
-                        <Button size="sm" variant="outline" className="flex-1">
-                          <Settings className="w-3 h-3 mr-1" />
-                          Auto-Resolve Rules
-                        </Button>
-                        <Button size="sm" className="flex-1 bg-orange-600 hover:bg-orange-700">
-                          <CheckCircle className="w-3 h-3 mr-1" />
-                          Resolve All
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  {/* Import Scheduling */}
-                  <Card className="border-purple-200 bg-purple-50 dark:bg-purple-900/10 dark:border-purple-800">
-                    <CardHeader className="pb-3">
-                      <CardTitle className="text-base flex items-center gap-2">
-                        <Calendar className="w-4 h-4 text-purple-600" />
-                        Import Scheduling
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm text-gray-600 dark:text-gray-400">Automated Import</span>
-                          <input type="checkbox" className="rounded" />
-                        </div>
-                        
-                        <div className="grid grid-cols-2 gap-2">
-                          <Select>
-                            <SelectTrigger className="h-8">
-                              <SelectValue placeholder="Frequency" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="hourly">Hourly</SelectItem>
-                              <SelectItem value="daily">Daily</SelectItem>
-                              <SelectItem value="weekly">Weekly</SelectItem>
-                              <SelectItem value="monthly">Monthly</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          
-                          <Select>
-                            <SelectTrigger className="h-8">
-                              <SelectValue placeholder="Time" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="06:00">6:00 AM</SelectItem>
-                              <SelectItem value="12:00">12:00 PM</SelectItem>
-                              <SelectItem value="18:00">6:00 PM</SelectItem>
-                              <SelectItem value="00:00">12:00 AM</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </div>
-                      </div>
-                      
-                      <div className="space-y-1 pt-2 border-t">
-                        <div className="text-xs font-medium text-purple-700 dark:text-purple-300">Active Schedules:</div>
-                        <div className="text-xs text-gray-600">
-                          <div>• Daily import at 6:00 AM (Electronics)</div>
-                          <div>• Weekly import on Monday (All categories)</div>
-                        </div>
-                      </div>
-                      
-                      <div className="flex gap-2 pt-2">
-                        <Button size="sm" variant="outline" className="flex-1">
-                          <Clock className="w-3 h-3 mr-1" />
-                          Schedule Now
-                        </Button>
-                        <Button size="sm" className="flex-1 bg-purple-600 hover:bg-purple-700">
-                          <Plus className="w-3 h-3 mr-1" />
-                          Add Schedule
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Connection Status & Import Controls - Two Column Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {/* Connection Status */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <ExternalLink className="w-5 h-5" />
-                  Connection Status
-                </CardTitle>
-                <CardDescription>
-                  WooCommerce store connection and health check
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                {testLoading ? (
-                  <div className="flex items-center gap-2">
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Testing connection...</span>
-                  </div>
-                ) : connectionTest?.success ? (
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-                      <span className="font-medium" style={{ color: 'var(--primary-color)' }}>
-                        Connected Successfully
-                      </span>
-                    </div>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Found {connectionTest.sampleProducts} products available for import
-                    </p>
-                    <Badge variant="outline" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
-                      Connection Active
-                    </Badge>
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 text-red-500" />
-                    <span className="text-red-600 dark:text-red-400 font-medium">
-                      Connection Failed
-                    </span>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-            {/* Import Controls */}
-            {connectionTest?.success && (
-              <Card>
-                <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
                   <CardTitle className="flex items-center gap-2">
-                    <Download className="w-5 h-5" />
-                    Import Products
+                    <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    All Products
                   </CardTitle>
                   <CardDescription>
-                    Import products from WooCommerce to AVEENIX marketplace
+                    Complete product catalog across all approval statuses
                   </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center gap-4">
-                    <Button 
-                      onClick={handleImport} 
-                      disabled={!connectionTest?.success || importMutation.isPending}
-                      style={{ 
-                        backgroundColor: 'var(--primary-color)', 
-                        borderColor: 'var(--primary-color)' 
-                      }}
-                      className="flex items-center gap-2 hover:opacity-90"
-                    >
-                      {importMutation.isPending ? (
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                      ) : (
-                        <Download className="w-4 h-4" />
-                      )}
-                      Import Current Page
-                    </Button>
-                    
-                    <div className="flex items-center gap-2">
-                      {getImportStatusIcon(importStatus)}
-                      <span className="text-sm capitalize">{importStatus === 'idle' ? 'Ready' : importStatus}</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-          </div>
-
-          {/* WooCommerce Products Preview */}
-          {connectionTest?.success && (
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle className="flex items-center gap-2">
-                      <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                      WooCommerce Products (Page {currentPage})
-                    </CardTitle>
-                    <CardDescription>
-                      Preview of products available for import
-                    </CardDescription>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-2">
-                      <label className="text-sm font-medium">Filter:</label>
-                      <Select value={importFilter} onValueChange={(value: 'all' | 'unimported' | 'imported') => setImportFilter(value)}>
-                        <SelectTrigger className="w-40">
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setContextualFilter(!contextualFilter)}
+                    className="flex items-center gap-2"
+                  >
+                    <Filter className="w-4 h-4" />
+                    Advanced Filters
+                    <ChevronDown className="w-4 h-4" />
+                  </Button>
+                  {selectedProducts.length > 0 && (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button 
+                          variant="outline"
+                          className="flex items-center gap-2"
+                        >
+                          <Package className="w-4 h-4" />
+                          Bulk Actions ({selectedProducts.length})
+                          <ChevronDown className="w-4 h-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem 
+                          onClick={() => handleBulkApprove(selectedProducts)}
+                          className="flex items-center gap-2"
+                        >
+                          <CheckCircle className="w-4 h-4" />
+                          Approve Selected
+                        </DropdownMenuItem>
+                        <DropdownMenuItem 
+                          onClick={() => handleBulkReject(selectedProducts)}
+                          className="flex items-center gap-2"
+                        >
+                          <XCircle className="w-4 h-4" />
+                          Reject Selected
+                        </DropdownMenuItem>
+                        <DropdownMenuItem 
+                          onClick={() => handleBulkDelete(selectedProducts)}
+                          className="flex items-center gap-2 text-red-600"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                          Delete Selected
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  )}
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              {/* Contextual Filters */}
+              {contextualFilter && (
+                <div className="mb-4 p-4 border rounded-lg bg-gray-50 dark:bg-gray-900">
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Status Filter</label>
+                      <Select value={statusFilter} onValueChange={setStatusFilter}>
+                        <SelectTrigger>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="all">All Products</SelectItem>
-                          <SelectItem value="unimported">Not Imported</SelectItem>
-                          <SelectItem value="imported">Already Imported</SelectItem>
+                          <SelectItem value="all">All Statuses</SelectItem>
+                          <SelectItem value="pending">Pending</SelectItem>
+                          <SelectItem value="approved">Approved</SelectItem>
+                          <SelectItem value="published">Published</SelectItem>
+                          <SelectItem value="rejected">Rejected</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                {productsLoading ? (
-                  <div className="flex items-center justify-center py-8">
-                    <Loader2 className="w-8 h-8 animate-spin" />
-                    <span className="ml-2">Loading products...</span>
-                  </div>
-                ) : filteredWooProducts.length > 0 ? (
-                  <div className="space-y-4">
-                    {filteredWooProducts.map((product: WooCommerceProduct) => {
-                      const isImported = importedIds.includes(product.id.toString());
-                      return (
-                      <div key={product.id} className="flex items-start gap-4 p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
-                        {product.images && product.images.length > 0 && (
-                          <img
-                            src={product.images[0].src}
-                            alt={product.name}
-                            className="w-16 h-16 object-cover rounded-lg"
-                          />
-                        )}
-                        <div className="flex-1">
-                          <h4 className="font-medium text-lg mb-1">{product.name}</h4>
-                          <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2">
-                            <span>${product.price}</span>
-                            <span>•</span>
-                            <span>{product.categories?.map(cat => cat.name).join(', ') || 'Uncategorized'}</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Badge variant={product.stock_status === 'instock' ? 'default' : 'secondary'}>
-                              {product.stock_status === 'instock' ? 'In Stock' : 'Out of Stock'}
-                            </Badge>
-                            <Badge variant="outline">{product.type}</Badge>
-                            {isImported && (
-                              <Badge variant="default" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
-                                Already Imported
-                              </Badge>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                      );
-                    })}
-
-                    {/* Pagination */}
-                    <div className="flex items-center justify-between pt-4 border-t">
-                      <Button 
-                        variant="outline"
-                        onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-                        disabled={currentPage === 1 || productsLoading}
-                      >
-                        Previous
-                      </Button>
-                      <span className="text-sm text-gray-600 dark:text-gray-400">
-                        Page {currentPage}
-                      </span>
-                      <Button 
-                        variant="outline"
-                        onClick={() => setCurrentPage(prev => prev + 1)}
-                        disabled={wooProducts.length < 10 || productsLoading}
-                      >
-                        Next
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Category Filter</label>
+                      <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Categories</SelectItem>
+                          <SelectItem value="electronics">Electronics</SelectItem>
+                          <SelectItem value="fashion">Fashion</SelectItem>
+                          <SelectItem value="home">Home & Garden</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Date Range</label>
+                      <Select value={dateFilter} onValueChange={setDateFilter}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Time</SelectItem>
+                          <SelectItem value="7d">Last 7 Days</SelectItem>
+                          <SelectItem value="30d">Last 30 Days</SelectItem>
+                          <SelectItem value="90d">Last 90 Days</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="flex items-end">
+                      <Button onClick={() => {
+                        setStatusFilter('all');
+                        setCategoryFilter('all');
+                        setDateFilter('all');
+                      }} variant="outline" className="w-full">
+                        <RotateCcw className="w-4 h-4 mr-2" />
+                        Reset Filters
                       </Button>
                     </div>
                   </div>
+                </div>
+              )}
+
+              {/* Products List */}
+              <div className="space-y-4">
+                {filteredProducts.length > 0 ? (
+                  <>
+                    {/* Select All Header */}
+                    <div className="flex items-center gap-2 pb-2 border-b">
+                      <Checkbox
+                        id="select-all"
+                        checked={selectedProducts.length === filteredProducts.length}
+                        onCheckedChange={handleSelectAll}
+                      />
+                      <label htmlFor="select-all" className="text-sm font-medium">
+                        Select All ({filteredProducts.length} products)
+                      </label>
+                    </div>
+
+                    {filteredProducts.map((product) => (
+                      <div key={product.id} className="flex items-start gap-4 p-4 border rounded-lg hover:shadow-sm transition-shadow">
+                        <Checkbox
+                          id={`product-${product.id}`}
+                          checked={selectedProducts.includes(product.id)}
+                          onCheckedChange={(checked) => {
+                            if (checked) {
+                              setSelectedProducts([...selectedProducts, product.id]);
+                            } else {
+                              setSelectedProducts(selectedProducts.filter(id => id !== product.id));
+                            }
+                          }}
+                        />
+                        
+                        <img
+                          src={product.imageUrl || '/placeholder-product.jpg'}
+                          alt={product.name}
+                          className="w-16 h-16 object-cover rounded-md"
+                        />
+                        
+                        <div className="flex-1">
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <h3 className="font-medium text-lg mb-1">{product.name}</h3>
+                              <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2">
+                                <span>${product.price}</span>
+                                <span>•</span>
+                                <span>{product.category}</span>
+                                <span>•</span>
+                                <span>SKU: {product.sku || 'N/A'}</span>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <Badge 
+                                  variant={product.status === 'approved' ? 'default' : 
+                                          product.status === 'pending' ? 'secondary' :
+                                          product.status === 'published' ? 'default' : 'destructive'}
+                                  style={product.status === 'approved' || product.status === 'published' ? 
+                                    { backgroundColor: 'var(--primary-color)', color: 'white' } : {}}
+                                >
+                                  {product.status.charAt(0).toUpperCase() + product.status.slice(1)}
+                                </Badge>
+                                <Badge variant="outline">{product.type || 'Physical'}</Badge>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              {product.status === 'pending' && (
+                                <>
+                                  <Button 
+                                    size="sm" 
+                                    onClick={() => handleApprove(product.id)}
+                                    style={{ 
+                                      backgroundColor: 'var(--primary-color)', 
+                                      borderColor: 'var(--primary-color)' 
+                                    }}
+                                    className="hover:opacity-90"
+                                  >
+                                    <CheckCircle className="w-4 h-4 mr-1" />
+                                    Approve
+                                  </Button>
+                                  <Button 
+                                    size="sm" 
+                                    onClick={() => handleReject(product.id)}
+                                    variant="outline"
+                                    className="border-red-500 text-red-600 hover:bg-red-50"
+                                  >
+                                    <XCircle className="w-4 h-4 mr-1" />
+                                    Reject
+                                  </Button>
+                                </>
+                              )}
+                              <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                  <Button variant="ghost" size="sm">
+                                    <MoreHorizontal className="w-4 h-4" />
+                                  </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                  <DropdownMenuItem>
+                                    <Eye className="w-4 h-4 mr-2" />
+                                    View Details
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem>
+                                    <Edit className="w-4 h-4 mr-2" />
+                                    Edit Product
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem className="text-red-600">
+                                    <Trash2 className="w-4 h-4 mr-2" />
+                                    Delete
+                                  </DropdownMenuItem>
+                                </DropdownMenuContent>
+                              </DropdownMenu>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </>
                 ) : (
-                  <div className="text-center py-8">
-                    <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                    <h3 className="text-lg font-medium mb-2">No products found</h3>
+                  <div className="text-center py-12">
+                    <Package className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+                    <h3 className="text-xl font-medium mb-2">No products found</h3>
                     <p className="text-gray-600 dark:text-gray-400">
-                      {importFilter === 'imported' 
-                        ? 'No imported products found on this page. Try changing the filter or page number.' 
-                        : importFilter === 'unimported' 
-                        ? 'All products on this page have already been imported. Try changing the filter or page number.'
-                        : 'No products available on this page. Try a different page number.'
-                      }
+                      No products match your current filters. Try adjusting your search criteria.
                     </p>
                   </div>
                 )}
-              </CardContent>
-            </Card>
-          )}
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Pending Products Tab */}
+        <TabsContent value="pending" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2">
+                    <Clock className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    Pending Products
+                  </CardTitle>
+                  <CardDescription>
+                    Products awaiting approval review
+                  </CardDescription>
+                </div>
+                {pendingProducts.length > 0 && (
+                  <Button 
+                    onClick={() => handleBulkApprove(pendingProducts.map(p => p.id))}
+                    style={{ 
+                      backgroundColor: 'var(--primary-color)', 
+                      borderColor: 'var(--primary-color)' 
+                    }}
+                    className="hover:opacity-90"
+                  >
+                    <CheckCircle className="w-4 h-4 mr-2" />
+                    Approve All
+                  </Button>
+                )}
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {pendingProducts.length > 0 ? (
+                  pendingProducts.map((product) => (
+                    <div key={product.id} className="flex items-start gap-4 p-4 border rounded-lg hover:shadow-sm transition-shadow">
+                      <img
+                        src={product.imageUrl || '/placeholder-product.jpg'}
+                        alt={product.name}
+                        className="w-16 h-16 object-cover rounded-md"
+                      />
+                      
+                      <div className="flex-1">
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <h3 className="font-medium text-lg mb-1">{product.name}</h3>
+                            <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2">
+                              <span>${product.price}</span>
+                              <span>•</span>
+                              <span>{product.category}</span>
+                              <span>•</span>
+                              <span>SKU: {product.sku || 'N/A'}</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Badge variant="secondary">Pending</Badge>
+                              <Badge variant="outline">{product.type || 'Physical'}</Badge>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Button 
+                              size="sm" 
+                              onClick={() => handleApprove(product.id)}
+                              style={{ 
+                                backgroundColor: 'var(--primary-color)', 
+                                borderColor: 'var(--primary-color)' 
+                              }}
+                              className="hover:opacity-90"
+                            >
+                              <CheckCircle className="w-4 h-4 mr-1" />
+                              Approve
+                            </Button>
+                            <Button 
+                              size="sm" 
+                              onClick={() => handleReject(product.id)}
+                              variant="outline"
+                              className="border-red-500 text-red-600 hover:bg-red-50"
+                            >
+                              <XCircle className="w-4 h-4 mr-1" />
+                              Reject
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <div className="text-center py-12">
+                    <Clock className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+                    <h3 className="text-xl font-medium mb-2">No pending products</h3>
+                    <p className="text-gray-600 dark:text-gray-400">
+                      All products have been reviewed. New submissions will appear here.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
         </TabsContent>
 
         {/* All Products Tab */}
