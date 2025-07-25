@@ -63,7 +63,7 @@ export default function SubNavbar({ showProductCategories = true, customContent 
 
               {/* Categories Dropdown */}
               {isCategoriesOpen && (
-                <div className="absolute top-full left-0 mt-1 w-80 bg-white dark:bg-gray-800 shadow-lg rounded-lg border z-50">
+                <div className="absolute top-full left-0 mt-1 w-72 bg-white dark:bg-gray-800 shadow-lg rounded-lg border z-50">
                   <div className="py-2">
                     <div className="px-4 py-2 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide border-b">
                       Browse Categories
