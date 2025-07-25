@@ -108,6 +108,7 @@ const CategoryProductSection = ({
 export default function HomePage() {
   const isMobile = useIsMobile();
   const [isActualMobile, setIsActualMobile] = useState(false);
+  const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
 
   // State management for ProductCard icons
   const [wishlistProducts, setWishlistProducts] = useState<string[]>([]);
@@ -187,7 +188,10 @@ export default function HomePage() {
           <HeaderUtility />
           <div className="sticky top-0 z-40 bg-white dark:bg-gray-900">
             <MainNavbar />
-            <SubNavbar />
+            <SubNavbar 
+              isCategoriesOpen={isCategoriesOpen} 
+              setIsCategoriesOpen={setIsCategoriesOpen} 
+            />
           </div>
         </>
       )}
@@ -197,7 +201,7 @@ export default function HomePage() {
         <div className={`mx-auto px-3 md:px-4 py-3 md:py-6 max-w-full md:max-w-1500 ${isActualMobile ? 'pt-[86px] pb-20' : ''}`}>
           <div className="flex flex-col lg:flex-row gap-4 md:gap-6 lg:gap-8">
             <main className="flex-1 space-y-4 md:space-y-8 w-full lg:w-auto">
-              <HeroBannerCarousel />
+              <HeroBannerCarousel isCategoriesOpen={isCategoriesOpen} />
               
               <div className="-mt-6 md:-mt-12">
                 <AdvertisingTiles />

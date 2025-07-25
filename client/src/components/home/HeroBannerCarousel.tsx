@@ -33,7 +33,11 @@ const banners = [
   }
 ];
 
-export default function HeroBannerCarousel() {
+interface HeroBannerCarouselProps {
+  isCategoriesOpen?: boolean;
+}
+
+export default function HeroBannerCarousel({ isCategoriesOpen = false }: HeroBannerCarouselProps) {
   const [currentBanner, setCurrentBanner] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -64,7 +68,9 @@ export default function HeroBannerCarousel() {
 
   return (
     <div 
-      className="relative mb-8 rounded-xl overflow-hidden shadow-lg group cursor-pointer w-full"
+      className={`relative mb-8 rounded-xl overflow-hidden shadow-lg group cursor-pointer transition-all duration-300 ${
+        isCategoriesOpen ? 'ml-64 w-[calc(100%-16rem)]' : 'w-full'
+      }`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

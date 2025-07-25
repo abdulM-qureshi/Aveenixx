@@ -19,10 +19,11 @@ import {
 interface SubNavbarProps {
   showProductCategories?: boolean;
   customContent?: React.ReactNode;
+  isCategoriesOpen?: boolean;
+  setIsCategoriesOpen?: (open: boolean) => void;
 }
 
-export default function SubNavbar({ showProductCategories = true, customContent }: SubNavbarProps) {
-  const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
+export default function SubNavbar({ showProductCategories = true, customContent, isCategoriesOpen = false, setIsCategoriesOpen = () => {} }: SubNavbarProps) {
 
   const categories = [
     { name: "Athletic Shoes", href: "/categories/athletic-shoes" },
