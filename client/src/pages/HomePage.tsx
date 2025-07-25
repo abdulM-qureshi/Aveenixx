@@ -3,7 +3,7 @@ import HeaderUtility from "@/components/layout/HeaderUtility";
 import MainNavbar from "@/components/layout/MainNavbar";
 import SubNavbar from "@/components/layout/SubNavbar";
 import Footer from "@/components/layout/Footer";
-import SidebarCategories from "@/components/home/SidebarCategories";
+
 import ProductCard from "@/components/ProductCard";
 import HeroBannerCarousel from "@/components/home/HeroBannerCarousel";
 import CategoryHighlightTiles from "@/components/home/CategoryHighlightTiles";
@@ -196,7 +196,6 @@ export default function HomePage() {
         {/* Main Content */}
         <div className={`mx-auto px-3 md:px-4 py-3 md:py-6 max-w-full md:max-w-1500 ${isActualMobile ? 'pt-[86px] pb-20' : ''}`}>
           <div className="flex flex-col lg:flex-row gap-4 md:gap-6 lg:gap-8">
-            <SidebarCategories />
             <main className="flex-1 space-y-4 md:space-y-8 w-full lg:w-auto">
               <HeroBannerCarousel />
               
