@@ -48,14 +48,16 @@ export default function SubNavbar({ showProductCategories = true, customContent 
             <div className="relative">
               <button
                 onClick={() => setIsCategoriesOpen(!isCategoriesOpen)}
-                className="flex items-center hover:text-white transition-all duration-300 whitespace-nowrap px-4 py-1.5 transform hover:scale-105 bg-black/10 rounded"
+                className="flex items-center justify-between hover:text-white transition-all duration-300 whitespace-nowrap px-4 py-1.5 transform hover:scale-105 bg-black/10 rounded w-80"
               >
-                <Menu className="w-4 h-4 mr-2" />
-                <span className="text-sm">All Categories</span>
+                <div className="flex items-center">
+                  <Menu className="w-4 h-4 mr-2" />
+                  <span className="text-sm">All Categories</span>
+                </div>
                 {isCategoriesOpen ? (
-                  <ChevronUp className="w-4 h-4 ml-2" />
+                  <ChevronUp className="w-4 h-4" />
                 ) : (
-                  <ChevronDown className="w-4 h-4 ml-2" />
+                  <ChevronDown className="w-4 h-4" />
                 )}
               </button>
 
