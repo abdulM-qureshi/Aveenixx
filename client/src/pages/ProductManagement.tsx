@@ -2201,77 +2201,26 @@ export default function ProductManagement() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {/* Product Items */}
-                {[
-                  {
-                    id: 1,
-                    name: "iPhone 15 Pro Max",
-                    code: "IPH15PM",
-                    sku: "APL-IPH15PM-256-TBL",
-                    barcode: "123456789012",
-                    reference: "REF-001",
-                    brand: "Apple",
-                    manufacturer: "Apple Inc.",
-                    productType: "Physical",
-                    price: 1199.99,
-                    tags: ["smartphone", "premium", "new"],
-                    status: "Active",
-                    description: "Latest iPhone with titanium design and advanced camera system",
-                    seoTitle: "iPhone 15 Pro Max - Premium Smartphone | AVEENIX",
-                    notes: "High demand product - monitor inventory closely"
-                  },
-                  {
-                    id: 2,
-                    name: "Samsung Galaxy S24 Ultra",
-                    code: "SGS24U",
-                    sku: "SAM-SGS24U-512-BLK",
-                    barcode: "123456789013",
-                    reference: "REF-002",
-                    brand: "Samsung",
-                    manufacturer: "Samsung Electronics",
-                    productType: "Physical",
-                    price: 1299.99,
-                    tags: ["smartphone", "android", "flagship"],
-                    status: "Active",
-                    description: "Premium Android flagship with S Pen and advanced AI features",
-                    seoTitle: "Samsung Galaxy S24 Ultra - Android Flagship | AVEENIX",
-                    notes: "Strong competitor to iPhone - highlight AI features"
-                  },
-                  {
-                    id: 3,
-                    name: "Nike Air Max 270",
-                    code: "NAM270",
-                    sku: "NIK-NAM270-10-WHT",
-                    barcode: "123456789014",
-                    reference: "REF-003",
-                    brand: "Nike",
-                    manufacturer: "Nike Inc.",
-                    productType: "Physical",
-                    price: 149.99,
-                    tags: ["shoes", "athletic", "lifestyle"],
-                    status: "Draft",
-                    description: "Comfortable lifestyle sneakers with Max Air technology",
-                    seoTitle: "Nike Air Max 270 - Athletic Lifestyle Shoes | AVEENIX",
-                    notes: "Popular seasonal item - increase inventory for summer"
-                  },
-                  {
-                    id: 4,
-                    name: "Premium Design Course",
-                    code: "PDC001",
-                    sku: "DIG-PDC001-FULL",
-                    barcode: "N/A",
-                    reference: "REF-004",
-                    brand: "AVEENIX Academy",
-                    manufacturer: "AVEENIX",
-                    productType: "Digital",
-                    price: 299.99,
-                    tags: ["course", "design", "education"],
-                    status: "Active",
-                    description: "Comprehensive design course covering UI/UX, branding, and visual design",
-                    seoTitle: "Premium Design Course - Learn Professional Design | AVEENIX Academy",
-                    notes: "Digital product - no inventory concerns, focus on marketing"
-                  }
-                ].map((product) => (
+                {/* Real Product Items from Database */}
+                {isLoading ? (
+                  <div className="text-center py-8">
+                    <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
+                    <p className="text-gray-600 dark:text-gray-400">Loading products...</p>
+                  </div>
+                ) : products.length === 0 ? (
+                  <div className="text-center py-8">
+                    <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                    <h3 className="text-lg font-medium mb-2">No products found</h3>
+                    <p className="text-gray-600 dark:text-gray-400 mb-4">
+                      Start by importing products from WooCommerce or add them manually.
+                    </p>
+                    <Button variant="outline" onClick={() => setActiveTab('import')} style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}>
+                      <Plus className="w-4 h-4 mr-2" />
+                      Import Products
+                    </Button>
+                  </div>
+                ) : (
+                  products.map((product) => (
                   <Card key={product.id} className="border-l-4" style={{ borderLeftColor: 'var(--primary-color)' }}>
                     <CardContent className="p-5">
                       <div className="space-y-4">
@@ -2279,13 +2228,13 @@ export default function ProductManagement() {
                         <div className="flex items-start justify-between">
                           <div className="flex items-center gap-3">
                             <h3 className="font-semibold text-lg">{product.name}</h3>
-                            <Badge variant={product.status === 'Active' ? 'default' : 'secondary'}>
-                              {product.status}
+                            <Badge variant={product.approvalStatus === 'published' ? 'default' : 'secondary'}>
+                              {product.approvalStatus}
                             </Badge>
-                            <Badge variant="outline">{product.productType}</Badge>
+                            <Badge variant="outline">{product.productType || 'Physical'}</Badge>
                           </div>
                           <div className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>
-                            ${product.price.toFixed(2)}
+                            ${Number(product.price).toFixed(2)}
                           </div>
                         </div>
 
@@ -2295,10 +2244,10 @@ export default function ProductManagement() {
                           <div className="space-y-2">
                             <h4 className="font-medium text-gray-900 dark:text-gray-100">Product Identity</h4>
                             <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                              <p><span className="font-medium">Product Code:</span> {product.code}</p>
-                              <p><span className="font-medium">SKU:</span> {product.sku}</p>
-                              <p><span className="font-medium">Barcode:</span> {product.barcode}</p>
-                              <p><span className="font-medium">Reference:</span> {product.reference}</p>
+                              <p><span className="font-medium">Product Code:</span> {product.productCode || 'N/A'}</p>
+                              <p><span className="font-medium">SKU:</span> {product.sku || 'N/A'}</p>
+                              <p><span className="font-medium">Barcode:</span> {product.barcode || 'N/A'}</p>
+                              <p><span className="font-medium">Reference:</span> {product.reference || 'N/A'}</p>
                             </div>
                           </div>
 
@@ -2306,12 +2255,12 @@ export default function ProductManagement() {
                           <div className="space-y-2">
                             <h4 className="font-medium text-gray-900 dark:text-gray-100">Brand & Manufacturing</h4>
                             <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                              <p><span className="font-medium">Brand:</span> {product.brand}</p>
-                              <p><span className="font-medium">Manufacturer:</span> {product.manufacturer}</p>
-                              <p><span className="font-medium">Product Type:</span> {product.productType}</p>
+                              <p><span className="font-medium">Brand:</span> {product.brand || 'N/A'}</p>
+                              <p><span className="font-medium">Manufacturer:</span> {product.manufacturer || 'N/A'}</p>
+                              <p><span className="font-medium">Product Type:</span> {product.productType || 'Physical'}</p>
                             </div>
                             <div className="flex flex-wrap gap-1 mt-2">
-                              {product.tags.map((tag, index) => (
+                              {(product.productTags || []).map((tag, index) => (
                                 <Badge key={index} variant="secondary" className="text-xs">
                                   {tag}
                                 </Badge>
@@ -2325,11 +2274,11 @@ export default function ProductManagement() {
                             <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
                               <p><span className="font-medium">Description:</span></p>
                               <p className="text-xs bg-gray-100 dark:bg-gray-800 p-2 rounded">
-                                {product.description}
+                                {product.description || 'No description available'}
                               </p>
-                              <p><span className="font-medium">SEO Title:</span></p>
+                              <p><span className="font-medium">SEO Field:</span></p>
                               <p className="text-xs bg-gray-100 dark:bg-gray-800 p-2 rounded">
-                                {product.seoTitle}
+                                {product.seoField || 'No SEO data'}
                               </p>
                             </div>
                           </div>
@@ -2383,25 +2332,27 @@ export default function ProductManagement() {
                       </div>
                     </CardContent>
                   </Card>
-                ))}
+                )))}
               </div>
 
               {/* Pagination */}
-              <div className="flex items-center justify-between mt-6">
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Showing 4 of 247 products
-                </p>
-                <div className="flex items-center gap-2">
-                  <Button variant="outline" size="sm" disabled>
-                    <ChevronLeft className="w-4 h-4" />
-                    Previous
-                  </Button>
-                  <Button variant="outline" size="sm">
-                    Next
-                    <ChevronRight className="w-4 h-4" />
-                  </Button>
+              {products.length > 0 && (
+                <div className="flex items-center justify-between mt-6">
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Showing {products.length} products
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <Button variant="outline" size="sm" disabled>
+                      <ChevronLeft className="w-4 h-4" />
+                      Previous
+                    </Button>
+                    <Button variant="outline" size="sm" disabled>
+                      Next
+                      <ChevronRight className="w-4 h-4" />
+                    </Button>
+                  </div>
                 </div>
-              </div>
+              )}
             </CardContent>
           </Card>
         </TabsContent>
