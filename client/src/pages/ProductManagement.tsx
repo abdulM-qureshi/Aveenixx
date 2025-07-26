@@ -75,6 +75,7 @@ interface Product {
   name: string;
   description?: string;
   price: string;
+  originalPrice?: string;
   category: string;
   brand: string;
   imageUrl: string;
@@ -88,6 +89,14 @@ interface Product {
   rejectionReason?: string;
   rejectionDate?: string;
   createdAt: string;
+  lastSyncedAt?: string;
+  // Pricing & Inventory
+  discountPercentage?: number;
+  stockQuantity?: number;
+  isInStock?: boolean;
+  // Rating & Reviews
+  rating?: number;
+  reviewCount?: number;
   // Additional Product Identity Fields
   productCode?: string;
   sku?: string;
@@ -1069,7 +1078,7 @@ export default function ProductManagement() {
                             <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
                             <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{product.category}</p>
                             <p className="text-sm font-semibold mb-2" style={{ color: 'var(--primary-color)' }}>
-                              ${typeof product.price === 'number' ? product.price.toFixed(2) : product.price}
+                              ${typeof product.price === 'string' ? product.price : '0.00'}
                             </p>
                             <div className="flex items-center gap-2">
                               <Badge variant={product.approvalStatus === 'published' ? 'default' : 
@@ -2533,8 +2542,8 @@ export default function ProductManagement() {
                 </div>
               </div>
             </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
+            <CardContent className="max-w-full overflow-hidden">
+              <div className="space-y-4 max-w-full">
                 {/* Real Product Items from Database */}
                 {isLoading ? (
                   <div className="text-center py-8">
@@ -2556,9 +2565,9 @@ export default function ProductManagement() {
                 ) : (
                   <div className="space-y-3">
                     {products.map((product: Product) => (
-                      <Card key={product.id} className="hover:shadow-md transition-shadow">
-                        <CardContent className="p-4">
-                          <div className="flex items-start gap-4">
+                      <Card key={product.id} className="hover:shadow-md transition-shadow max-w-full">
+                        <CardContent className="p-4 max-w-full overflow-hidden">
+                          <div className="flex items-start gap-4 max-w-full">
                             <Checkbox
                               checked={selectedProducts.includes(product.id)}
                               onCheckedChange={() => handleSelectProduct(product.id)}
@@ -2570,10 +2579,10 @@ export default function ProductManagement() {
                               className="w-16 h-16 object-cover rounded-md"
                             />
                             
-                            <div className="flex-1">
-                              <div className="flex items-start justify-between">
-                                <div>
-                                  <h3 className="font-medium text-lg mb-1 truncate max-w-md">{product.name}</h3>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-start justify-between w-full">
+                                <div className="flex-1 min-w-0 pr-4">
+                                  <h3 className="font-medium text-lg mb-1 truncate">{product.name}</h3>
                                   <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2">
                                     <span>{product.brand}</span>
                                     <span>•</span>
@@ -2599,11 +2608,11 @@ export default function ProductManagement() {
                                   )}
                                 </div>
                                 
-                                <div className="flex flex-col gap-2 ml-4">
+                                <div className="flex flex-col gap-2 ml-2 flex-shrink-0">
                                   {getStatusIcon(product.approvalStatus)}
                                   <div className="flex flex-col gap-1">
                                     {/* Primary Actions */}
-                                    <div className="flex gap-1">
+                                    <div className="flex gap-1 flex-nowrap">
                                       <Button 
                                         size="sm" 
                                         variant="outline"
@@ -2626,7 +2635,7 @@ export default function ProductManagement() {
                                     
                                     {/* Approval Actions */}
                                     {(product.approvalStatus === 'pending' || !product.approvalStatus) && (
-                                      <div className="flex gap-1">
+                                      <div className="flex gap-1 flex-nowrap">
                                         <Button 
                                           size="sm" 
                                           onClick={() => approveMutation.mutate([product.id])}
