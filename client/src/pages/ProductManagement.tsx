@@ -934,118 +934,116 @@ export default function ProductManagement() {
         <TabsContent value="import" className="space-y-5">
 
 
-          {/* Connection Status & Import Controls - Two Column Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {/* Connection Status */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <ExternalLink className="w-5 h-5" />
-                  Connection Status
-                </CardTitle>
-                <CardDescription>
-                  WooCommerce store connection and health check
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                {testLoading ? (
-                  <div className="flex items-center gap-2">
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Testing connection...</span>
-                  </div>
-                ) : connectionTest?.success ? (
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-                      <span className="font-medium" style={{ color: 'var(--primary-color)' }}>
-                        Connected Successfully
-                      </span>
-                    </div>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Found {connectionTest.sampleProducts} products available for import
-                    </p>
-                    <Badge variant="outline" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
-                      Connection Active
-                    </Badge>
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 text-red-500" />
-                    <span className="text-red-600 dark:text-red-400 font-medium">
-                      Connection Failed
-                    </span>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-            {/* Import Controls */}
-            {connectionTest?.success && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Download className="w-5 h-5" />
-                    Import Products
-                  </CardTitle>
-                  <CardDescription>
-                    Import products from WooCommerce to AVEENIX marketplace
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center gap-4">
-                    <Button 
-                      onClick={handleImport} 
-                      disabled={!connectionTest?.success || importMutation.isPending}
-                      style={{ 
-                        backgroundColor: 'var(--primary-color)', 
-                        borderColor: 'var(--primary-color)' 
-                      }}
-                      className="flex items-center gap-2 hover:opacity-90"
-                    >
-                      {importMutation.isPending ? (
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                      ) : (
-                        <Download className="w-4 h-4" />
-                      )}
-                      Import Current Page
-                    </Button>
-                    
-                    <div className="flex items-center gap-2">
-                      {getImportStatusIcon(importStatus)}
-                      <span className="text-sm capitalize">{importStatus === 'idle' ? 'Ready' : importStatus}</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-          </div>
-
-          {/* Recent Activity Section */}
+          {/* Unified WooCommerce Import Dashboard */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <AlertCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                Recent Activity
+                <ExternalLink className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                WooCommerce Import Dashboard
               </CardTitle>
               <CardDescription>
-                Latest import and product management activities
+                Complete WooCommerce integration with connection status, import controls, and activity tracking
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="space-y-3">
-                {overviewStats?.recentActivity?.length > 0 ? (
-                  overviewStats.recentActivity.map((activity: any, index: number) => (
-                    <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                      {getStatusIcon(activity.type)}
-                      <div className="flex-1">
-                        <p className="text-sm font-medium">{activity.message}</p>
-                        <p className="text-xs text-gray-500">{activity.timestamp}</p>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                {/* Connection Status Section */}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+                    <h3 className="font-medium">Connection Status</h3>
+                  </div>
+                  
+                  {testLoading ? (
+                    <div className="flex items-center gap-2 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded">
+                      <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
+                      <span className="text-sm">Testing connection...</span>
+                    </div>
+                  ) : connectionTest?.success ? (
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded">
+                        <CheckCircle className="w-4 h-4 text-green-600" />
+                        <span className="font-medium text-green-800 dark:text-green-200 text-sm">
+                          Connected Successfully
+                        </span>
+                      </div>
+                      <p className="text-xs text-gray-600 dark:text-gray-400 px-3">
+                        Found {connectionTest.sampleProducts} products available for import
+                      </p>
+                      <div className="px-3">
+                        <Badge variant="outline" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
+                          Connection Active
+                        </Badge>
                       </div>
                     </div>
-                  ))
-                ) : (
-                  <p className="text-gray-500 text-center py-4">No recent activity</p>
-                )}
+                  ) : (
+                    <div className="flex items-center gap-2 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded">
+                      <AlertCircle className="w-4 h-4 text-red-500" />
+                      <span className="text-red-600 dark:text-red-400 font-medium text-sm">
+                        Connection Failed
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Import Controls Section */}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+                    <h3 className="font-medium">Import Products</h3>
+                  </div>
+                  
+                  {connectionTest?.success && (
+                    <div className="space-y-3">
+                      <Button 
+                        onClick={handleImport} 
+                        disabled={!connectionTest?.success || importMutation.isPending}
+                        size="sm"
+                        className="w-full"
+                        style={{ 
+                          backgroundColor: 'var(--primary-color)', 
+                          borderColor: 'var(--primary-color)' 
+                        }}
+                      >
+                        {importMutation.isPending ? (
+                          <Loader2 className="w-3 h-3 mr-2 animate-spin" />
+                        ) : (
+                          <Download className="w-3 h-3 mr-2" />
+                        )}
+                        Import Current Page
+                      </Button>
+                      
+                      <div className="flex items-center justify-center gap-2 p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
+                        {getImportStatusIcon(importStatus)}
+                        <span className="text-xs capitalize">{importStatus === 'idle' ? 'Ready' : importStatus}</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Recent Activity Section */}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+                    <h3 className="font-medium">Recent Activity</h3>
+                  </div>
+                  
+                  <div className="space-y-2 max-h-32 overflow-y-auto">
+                    {overviewStats?.recentActivity?.length > 0 ? (
+                      overviewStats.recentActivity.slice(0, 3).map((activity: any, index: number) => (
+                        <div key={index} className="flex items-start gap-2 p-2 bg-gray-50 dark:bg-gray-800/50 rounded text-sm">
+                          <div className="w-1.5 h-1.5 rounded-full mt-2" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+                          <div className="flex-1">
+                            <p className="font-medium text-xs">{activity.message}</p>
+                            <p className="text-xs text-gray-500">{activity.timestamp}</p>
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <p className="text-gray-500 text-xs text-center py-2">No recent activity</p>
+                    )}
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>
