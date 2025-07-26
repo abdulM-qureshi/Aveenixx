@@ -1106,8 +1106,13 @@ export default function ProductManagement() {
                         Once you import products, they'll appear here temporarily before moving to your active catalog.
                       </p>
                       {/* Debug info */}
-                      <div className="text-xs text-gray-500 mb-6">
-                        Debug: Found {products.length} total products, {products.filter((p: Product) => p.approvalStatus === 'pending').length} pending, {products.filter((p: Product) => p.sourcePlatform === 'woocommerce').length} from WooCommerce
+                      <div className="text-xs text-gray-500 mb-6 p-3 bg-gray-100 dark:bg-gray-800 rounded">
+                        <strong>Debug Info:</strong><br/>
+                        Total products: {products.length}<br/>
+                        Pending products: {products.filter((p: Product) => p.approvalStatus === 'pending').length}<br/>
+                        WooCommerce products: {products.filter((p: Product) => p.sourcePlatform === 'woocommerce').length}<br/>
+                        Pending WooCommerce: {pendingImportedProducts.length}<br/>
+                        Loading: {isLoading ? 'Yes' : 'No'}
                       </div>
                       <div className="flex flex-col sm:flex-row gap-3 items-center justify-center">
                         <Button 
@@ -1144,15 +1149,15 @@ export default function ProductManagement() {
                 // When there are imported products pending processing
                 return (
                   <div className="space-y-6">
-                    <div className="flex items-center justify-between p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+                    <div className="flex items-center justify-between p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
                       <div className="flex items-center gap-3">
-                        <Clock className="w-5 h-5 text-blue-600" />
+                        <Package className="w-5 h-5 text-green-600" />
                         <div>
-                          <h4 className="font-medium text-blue-900 dark:text-blue-100">
-                            {pendingImportedProducts.length} Products Processing
+                          <h4 className="font-medium text-green-900 dark:text-green-100">
+                            ✅ {pendingImportedProducts.length} Products Ready for Processing
                           </h4>
-                          <p className="text-sm text-blue-700 dark:text-blue-300">
-                            Imported products awaiting approval - will clear when processed
+                          <p className="text-sm text-green-700 dark:text-green-300">
+                            Imported from WooCommerce - approve to make them live on your store
                           </p>
                         </div>
                       </div>
@@ -1161,7 +1166,7 @@ export default function ProductManagement() {
                         color: 'var(--primary-color)', 
                         borderColor: 'var(--primary-color)' 
                       }}>
-                        Processing: {pendingImportedProducts.length}
+                        Ready: {pendingImportedProducts.length}
                       </Badge>
                     </div>
                     
