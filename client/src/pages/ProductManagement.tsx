@@ -376,15 +376,6 @@ export default function ProductManagement() {
 
   const importedIds = importedData?.importedIds || [];
 
-  // Categories API query for live data
-  const { data: categoriesData = [], isLoading: isLoadingCategories } = useQuery({
-    queryKey: ['/api/categories'],
-    queryFn: async () => {
-      return fetch('/api/categories').then(res => res.json());
-    },
-    staleTime: 5 * 60 * 1000, // Cache for 5 minutes
-  });
-
   // Filter WooCommerce products based on import status
   const filteredWooProducts = wooProducts.filter((product: WooCommerceProduct) => {
     const isImported = importedIds.includes(product.id.toString());
@@ -1892,24 +1883,14 @@ export default function ProductManagement() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    {/* Live Categories Data */}
-                    {isLoadingCategories ? (
-                      <div className="space-y-3">
-                        {[1, 2, 3, 4, 5].map((i) => (
-                          <div key={i} className="flex items-center justify-between p-4 border rounded-lg">
-                            <div className="flex items-center gap-4">
-                              <div className="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-lg animate-pulse"></div>
-                              <div className="space-y-2">
-                                <div className="w-24 h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
-                                <div className="w-32 h-3 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
-                              </div>
-                            </div>
-                            <div className="w-16 h-6 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
-                          </div>
-                        ))}
-                      </div>
-                    ) : categoriesData && categoriesData.length > 0 ? (
-                      categoriesData.map((category: any) => (
+                    {/* Sample Categories */}
+                    {[
+                      { id: 1, name: "Electronics", subcategories: 12, products: 45, status: "Active" },
+                      { id: 2, name: "Fashion", subcategories: 8, products: 32, status: "Active" },
+                      { id: 3, name: "Home & Garden", subcategories: 15, products: 28, status: "Active" },
+                      { id: 4, name: "Sports & Outdoors", subcategories: 6, products: 19, status: "Active" },
+                      { id: 5, name: "Books", subcategories: 4, products: 67, status: "Inactive" }
+                    ].map((category) => (
                       <div key={category.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
                         <div className="flex items-center gap-4">
                           <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
@@ -1918,13 +1899,13 @@ export default function ProductManagement() {
                           <div>
                             <h3 className="font-medium">{category.name}</h3>
                             <p className="text-sm text-gray-500">
-                              {category.slug || 'no-slug'} • Active category
+                              {category.subcategories} subcategories • {category.products} products
                             </p>
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
-                          <Badge variant="default" style={{ backgroundColor: 'var(--primary-color)' }}>
-                            Active
+                          <Badge variant={category.status === 'Active' ? 'default' : 'secondary'}>
+                            {category.status}
                           </Badge>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
