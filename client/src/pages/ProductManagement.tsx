@@ -337,7 +337,7 @@ export default function ProductManagement() {
       }
     },
     staleTime: 0, // Always consider data stale
-    cacheTime: 0, // Don't cache data
+    gcTime: 0, // Don't cache data
   });
 
   // Fetch overview statistics - Always enabled for status dropdown
@@ -350,7 +350,7 @@ export default function ProductManagement() {
       }).then(res => res.json());
     },
     staleTime: 0, // Always consider data stale
-    cacheTime: 0, // Don't cache data
+    gcTime: 0, // Don't cache data
   });
 
   // WooCommerce connection test
@@ -562,9 +562,9 @@ export default function ProductManagement() {
   };
 
   return (
-    <div className="max-w-[1500px] mx-auto space-y-5 p-5 overflow-hidden">
+    <div className="max-w-[1500px] mx-auto space-y-4 p-4 overflow-hidden">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-blue-50 to-indigo-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-6 border border-blue-200 dark:border-gray-600 mb-6">
+      <div className="bg-gradient-to-r from-blue-50 to-indigo-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-5 border border-blue-200 dark:border-gray-600 mb-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className="p-3 bg-white dark:bg-gray-800 rounded-full shadow-sm">
@@ -631,9 +631,9 @@ export default function ProductManagement() {
         </div>
 
         {/* Statistics Section - Moved into Banner */}
-        <div className="mt-6 pt-4 border-t border-blue-200 dark:border-gray-600">
+        <div className="mt-5 pt-4 border-t border-blue-200 dark:border-gray-600">
           {isLoadingStats ? (
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2 sm:gap-3">
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div key={i} className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md px-3 py-2 min-w-[120px]">
                   <div className="animate-pulse flex items-center gap-2">
@@ -645,70 +645,70 @@ export default function ProductManagement() {
               ))}
             </div>
           ) : (
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2 sm:gap-3">
               <div 
-                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
+                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
                 onClick={() => setActiveTab('import')}
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   <Download className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                   <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{overviewStats?.importedProducts || 0}</span>
-                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Imported</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Imported</span>
                 </div>
               </div>
 
               <div 
-                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
+                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
                 onClick={() => setActiveTab('pending')}
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   <Clock className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                   <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{overviewStats?.pendingProducts || 0}</span>
-                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Pending</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Pending</span>
                 </div>
               </div>
 
               <div 
-                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
+                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
                 onClick={() => setActiveTab('approved')}
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   <CheckCircle className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                   <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{overviewStats?.approvedProducts || 0}</span>
-                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Approved</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Approved</span>
                 </div>
               </div>
 
               <div 
-                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
+                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
                 onClick={() => setActiveTab('rejected')}
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   <XCircle className="w-4 h-4 text-red-500" />
                   <span className="text-sm font-medium text-red-600 dark:text-red-400">{overviewStats?.rejectedProducts || 0}</span>
-                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Rejected</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Rejected</span>
                 </div>
               </div>
 
               <div 
-                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
+                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
                 onClick={() => setActiveTab('published')}
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   <Eye className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                   <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{overviewStats?.publishedProducts || 0}</span>
-                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Published</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Published</span>
                 </div>
               </div>
 
               <div 
-                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
+                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
                 onClick={() => setActiveTab('all-products')}
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   <Package className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                   <span className="text-sm text-gray-900 dark:text-white font-medium">{overviewStats?.totalProducts || 0}</span>
-                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Total Products</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Total Products</span>
                 </div>
               </div>
             </div>
@@ -725,7 +725,7 @@ export default function ProductManagement() {
 
       {/* Product Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <div className="flex flex-wrap items-center gap-4 mb-5">
+        <div className="flex flex-wrap items-center gap-3 mb-4">
           {/* Primary Tabs */}
           <TabsList className="grid grid-cols-1">
             <TabsTrigger value="import" className="flex items-center gap-2">
@@ -1174,8 +1174,8 @@ export default function ProductManagement() {
                   pendingProducts: products.filter((p: Product) => p.approvalStatus === 'pending').length,
                   wooCommerceProducts: products.filter((p: Product) => p.sourcePlatform === 'woocommerce').length,
                   pendingWooCommerce: pendingImportedProducts.length,
-                  sourcePlatforms: [...new Set(products.map((p: Product) => p.sourcePlatform))],
-                  approvalStatuses: [...new Set(products.map((p: Product) => p.approvalStatus))]
+                  sourcePlatforms: Array.from(new Set(products.map((p: Product) => p.sourcePlatform))),
+                  approvalStatuses: Array.from(new Set(products.map((p: Product) => p.approvalStatus)))
                 });
                 
                 if (pendingImportedProducts.length === 0) {
@@ -2239,7 +2239,7 @@ export default function ProductManagement() {
                     </Button>
                   </div>
                 ) : (
-                  products.map((product) => (
+                  products.map((product: Product) => (
                   <Card key={product.id} className="border-l-4" style={{ borderLeftColor: 'var(--primary-color)' }}>
                     <CardContent className="p-5">
                       <div className="space-y-4">
@@ -2279,7 +2279,7 @@ export default function ProductManagement() {
                               <p><span className="font-medium">Product Type:</span> {product.productType || 'Physical'}</p>
                             </div>
                             <div className="flex flex-wrap gap-1 mt-2">
-                              {(product.productTags || []).map((tag, index) => (
+                              {(product.productTags || []).map((tag: string, index: number) => (
                                 <Badge key={index} variant="secondary" className="text-xs">
                                   {tag}
                                 </Badge>
