@@ -1049,14 +1049,14 @@ export default function ProductManagement() {
                   </div>
                   
                   <div className="space-y-2">
-                    {/* Today's Imports - Real Data */}
+                    {/* Imported Today - Real Data */}
                     {(() => {
-                      const pendingCount = products.filter((product: Product) => product.approvalStatus === 'pending').length || 0;
+                      const totalImported = importedIds.length || 0;
                       
                       return (
                         <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
-                          <span className="text-green-800 dark:text-green-200 font-medium">✅ Pending Approval</span>
-                          <span className="text-green-800 dark:text-green-200 font-bold">{pendingCount}</span>
+                          <span className="text-green-800 dark:text-green-200 font-medium">✅ Imported Today</span>
+                          <span className="text-green-800 dark:text-green-200 font-bold">{totalImported}</span>
                         </div>
                       );
                     })()}
@@ -1070,13 +1070,13 @@ export default function ProductManagement() {
                       return (
                         <>
                           <div className="flex items-center justify-between p-2 bg-blue-50 dark:bg-blue-900/20 rounded text-sm">
-                            <span className="text-blue-800 dark:text-blue-200 font-medium">Total Products in Store</span>
-                            <span className="text-blue-800 dark:text-blue-200 font-bold">{importedIds.length}</span>
+                            <span className="text-blue-800 dark:text-blue-200 font-medium">Pending Approval</span>
+                            <span className="text-blue-800 dark:text-blue-200 font-bold">{products.filter((product: Product) => product.approvalStatus === 'pending').length}</span>
                           </div>
                           
-                          <div className="flex items-center justify-between p-2 bg-orange-50 dark:bg-orange-900/20 rounded text-sm">
-                            <span className="text-orange-800 dark:text-orange-200 font-medium">Ready to Import</span>
-                            <span className="text-orange-800 dark:text-orange-200 font-bold">{Math.max(0, availableCount)}</span>
+                          <div className="flex items-center justify-between p-2 bg-red-50 dark:bg-red-900/20 rounded text-sm">
+                            <span className="text-red-800 dark:text-red-200 font-medium">Rejected</span>
+                            <span className="text-red-800 dark:text-red-200 font-bold">{products.filter((product: Product) => product.approvalStatus === 'rejected').length}</span>
                           </div>
                           
                           <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
