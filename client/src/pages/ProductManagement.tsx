@@ -297,25 +297,7 @@ export default function ProductManagement() {
     priceRange: '',
     dateAdded: ''
   });
-  const [searchHistory, setSearchHistory] = useState<string[]>([]);
-  const [quickFilterChips, setQuickFilterChips] = useState<string[]>([]);
-  
-  // Universal Search Integration
-  const addToSearchHistory = (searchTerm: string) => {
-    if (searchTerm && !searchHistory.includes(searchTerm)) {
-      setSearchHistory(prev => [searchTerm, ...prev.slice(0, 4)]); // Keep last 5 searches
-    }
-  };
-  
-  const parseSearchOperators = (searchTerm: string) => {
-    const operators = {
-      status: searchTerm.match(/status:(\w+)/)?.[1] || '',
-      category: searchTerm.match(/category:(\w+)/)?.[1] || '',
-      price: searchTerm.match(/price:([<>]=?\d+)/)?.[1] || '',
-      stock: searchTerm.match(/stock:([<>]=?\d+)/)?.[1] || ''
-    };
-    return operators;
-  };
+
   
   // WooCommerce Import State
   const [currentPage, setCurrentPage] = useState(1);
@@ -603,79 +585,7 @@ export default function ProductManagement() {
 
 
 
-      {/* Universal Search Integration Panel */}
-      <Card className="mb-5">
-        <CardContent className="p-4">
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-medium">Universal Search Integration</h3>
-            <div className="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
-              <span>Context: Product Management</span>
-              <Badge variant="outline" style={{ color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
-                Enhanced Search Active
-              </Badge>
-            </div>
-          </div>
-          
-          {/* Quick Filter Chips */}
-          <div className="flex flex-wrap gap-2 mb-3">
-            <Button 
-              variant="outline" 
-              size="sm" 
-              onClick={() => addToSearchHistory("status:pending")}
-              className="h-7 text-xs"
-            >
-              status:pending
-            </Button>
-            <Button 
-              variant="outline" 
-              size="sm" 
-              onClick={() => addToSearchHistory("category:electronics")}
-              className="h-7 text-xs"
-            >
-              category:electronics
-            </Button>
-            <Button 
-              variant="outline" 
-              size="sm" 
-              onClick={() => addToSearchHistory("price:>100")}
-              className="h-7 text-xs"
-            >
-              price:&gt;100
-            </Button>
-            <Button 
-              variant="outline" 
-              size="sm" 
-              onClick={() => addToSearchHistory("stock:<10")}
-              className="h-7 text-xs"
-            >
-              stock:&lt;10
-            </Button>
-          </div>
-          
-          {/* Search History */}
-          {searchHistory.length > 0 && (
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-gray-600 dark:text-gray-400">Recent searches:</span>
-              {searchHistory.map((search, index) => (
-                <Badge 
-                  key={index} 
-                  variant="secondary" 
-                  className="text-xs cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-700"
-                  onClick={() => addToSearchHistory(search)}
-                >
-                  {search}
-                </Badge>
-              ))}
-            </div>
-          )}
-          
-          {/* Smart Auto-Complete Suggestions */}
-          <div className="text-xs text-gray-600 dark:text-gray-400 mt-2">
-            <span className="font-medium">Search operators available:</span>
-            <span className="ml-2">status:, category:, price:, stock:, brand:, date:</span>
-          </div>
-        </CardContent>
-      </Card>
+
 
       {/* Product Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
