@@ -1021,27 +1021,48 @@ export default function ProductManagement() {
                   )}
                 </div>
 
-                {/* Recent Activity Section */}
+                {/* Import Summary Section */}
                 <div className="space-y-3">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-                    <h3 className="font-medium">Recent Activity</h3>
+                    <h3 className="font-medium">Import Summary</h3>
                   </div>
                   
                   <div className="space-y-2">
-                    {overviewStats?.recentActivity?.length > 0 ? (
-                      overviewStats.recentActivity.slice(0, 3).map((activity: any, index: number) => (
-                        <div key={index} className="flex items-start gap-2 p-2 bg-gray-50 dark:bg-gray-800/50 rounded text-sm">
-                          <div className="w-1.5 h-1.5 rounded-full mt-2" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-                          <div className="flex-1">
-                            <p className="font-medium text-xs">{activity.message}</p>
-                            <p className="text-xs text-gray-500">{activity.timestamp}</p>
+                    {(() => {
+                      const totalProducts = wooProducts?.length || 0;
+                      const importedCount = wooProducts?.filter(product => importedIds.includes(product.id.toString())).length || 0;
+                      const availableCount = totalProducts - importedCount;
+                      
+                      return (
+                        <>
+                          <div className="flex items-center justify-between p-2 bg-blue-50 dark:bg-blue-900/20 rounded text-sm">
+                            <span className="text-blue-800 dark:text-blue-200 font-medium">Total Products</span>
+                            <span className="text-blue-800 dark:text-blue-200 font-bold">{totalProducts}</span>
                           </div>
-                        </div>
-                      ))
-                    ) : (
-                      <p className="text-gray-500 text-xs text-center py-2">No recent activity</p>
-                    )}
+                          
+                          <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
+                            <span className="text-green-800 dark:text-green-200 font-medium">Already Imported</span>
+                            <span className="text-green-800 dark:text-green-200 font-bold">{importedCount}</span>
+                          </div>
+                          
+                          <div className="flex items-center justify-between p-2 bg-orange-50 dark:bg-orange-900/20 rounded text-sm">
+                            <span className="text-orange-800 dark:text-orange-200 font-medium">Available to Import</span>
+                            <span className="text-orange-800 dark:text-orange-200 font-bold">{availableCount}</span>
+                          </div>
+                          
+                          {importedCount > 0 && (
+                            <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
+                              <p className="text-xs text-gray-600 dark:text-gray-400">
+                                <span className="font-medium" style={{ color: 'var(--primary-color)' }}>
+                                  {importedCount} products
+                                </span> have been imported from WooCommerce
+                              </p>
+                            </div>
+                          )}
+                        </>
+                      );
+                    })()}
                   </div>
                 </div>
               </div>
@@ -1059,20 +1080,48 @@ export default function ProductManagement() {
                       WooCommerce Products (Page {currentPage})
                     </CardTitle>
                     <CardDescription>
-                      Preview of products available for import
+                      {(() => {
+                        const totalProducts = wooProducts?.length || 0;
+                        const importedCount = wooProducts?.filter(product => importedIds.includes(product.id.toString())).length || 0;
+                        const notImportedCount = totalProducts - importedCount;
+                        
+                        return `${totalProducts} total products • ${importedCount} already imported • ${notImportedCount} available for import`;
+                      })()}
                     </CardDescription>
                   </div>
                   <div className="flex items-center gap-3">
+                    {/* Import Statistics */}
+                    <div className="flex items-center gap-3 text-sm">
+                      <div className="flex items-center gap-1">
+                        <div className="w-2 h-2 rounded-full bg-blue-500"></div>
+                        <span className="text-gray-600 dark:text-gray-400">
+                          All ({wooProducts?.length || 0})
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <div className="w-2 h-2 rounded-full bg-green-600"></div>
+                        <span className="text-gray-600 dark:text-gray-400">
+                          Imported ({wooProducts?.filter(product => importedIds.includes(product.id.toString())).length || 0})
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <div className="w-2 h-2 rounded-full bg-orange-500"></div>
+                        <span className="text-gray-600 dark:text-gray-400">
+                          Available ({(wooProducts?.length || 0) - (wooProducts?.filter(product => importedIds.includes(product.id.toString())).length || 0)})
+                        </span>
+                      </div>
+                    </div>
+                    
                     <div className="flex items-center gap-2">
                       <label className="text-sm font-medium">Filter:</label>
                       <Select value={importFilter} onValueChange={(value: 'all' | 'unimported' | 'imported') => setImportFilter(value)}>
-                        <SelectTrigger className="w-40">
+                        <SelectTrigger className="w-48">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="all">All Products</SelectItem>
-                          <SelectItem value="unimported">Not Imported</SelectItem>
-                          <SelectItem value="imported">Already Imported</SelectItem>
+                          <SelectItem value="all">All Products ({wooProducts?.length || 0})</SelectItem>
+                          <SelectItem value="unimported">Available for Import ({(wooProducts?.length || 0) - (wooProducts?.filter(product => importedIds.includes(product.id.toString())).length || 0)})</SelectItem>
+                          <SelectItem value="imported">Already Imported ({wooProducts?.filter(product => importedIds.includes(product.id.toString())).length || 0})</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
