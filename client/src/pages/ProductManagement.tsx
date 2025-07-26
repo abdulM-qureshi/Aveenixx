@@ -1131,6 +1131,16 @@ export default function ProductManagement() {
                 const pendingImportedProducts = products.filter((product: Product) => 
                   product.approvalStatus === 'pending' && product.sourcePlatform === 'woocommerce'
                 );
+
+                // Debug logging for Import Manager
+                console.log('Import Manager Debug:', {
+                  totalProducts: products.length,
+                  pendingProducts: products.filter((p: Product) => p.approvalStatus === 'pending').length,
+                  wooCommerceProducts: products.filter((p: Product) => p.sourcePlatform === 'woocommerce').length,
+                  pendingWooCommerce: pendingImportedProducts.length,
+                  sourcePlatforms: [...new Set(products.map((p: Product) => p.sourcePlatform))],
+                  approvalStatuses: [...new Set(products.map((p: Product) => p.approvalStatus))]
+                });
                 
                 if (pendingImportedProducts.length === 0) {
                   return (

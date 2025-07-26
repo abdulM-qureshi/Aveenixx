@@ -581,6 +581,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const status = req.query.status as string || 'pending';
       
+      // Set cache-busting headers to ensure fresh data after imports
+      res.set({
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'Pragma': 'no-cache',
+        'Expires': '0'
+      });
+      
       // Handle "all" status by getting all products regardless of approval status
       if (status === 'all') {
         const products = await storage.getAllProductsForManagement();
@@ -668,6 +675,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Product Management Overview API Route
   app.get('/api/product-management/overview', async (req, res) => {
     try {
+      // Set cache-busting headers to ensure fresh data after imports
+      res.set({
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'Pragma': 'no-cache',
+        'Expires': '0'
+      });
+      
       // Get product counts by status
       const pendingProducts = await storage.getProductsByApprovalStatus('pending');
       const approvedProducts = await storage.getProductsByApprovalStatus('approved');
