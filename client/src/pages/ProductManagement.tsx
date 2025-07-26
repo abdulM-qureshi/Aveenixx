@@ -305,6 +305,17 @@ export default function ProductManagement() {
   const [rejectionDialog, setRejectionDialog] = useState<{ open: boolean; productId?: string }>({ open: false });
   const [rejectionReason, setRejectionReason] = useState('');
   const [contextualFilter, setContextualFilter] = useState(false);
+  
+  // State for product detail modal
+  const [productDetailModal, setProductDetailModal] = useState<{ 
+    open: boolean; 
+    product: Product | null; 
+    editMode?: boolean 
+  }>({ 
+    open: false, 
+    product: null, 
+    editMode: false 
+  });
   const [searchFilters, setSearchFilters] = useState({
     status: '',
     category: '',
@@ -2590,9 +2601,32 @@ export default function ProductManagement() {
                                 
                                 <div className="flex flex-col gap-2 ml-4">
                                   {getStatusIcon(product.approvalStatus)}
-                                  <div className="flex gap-1">
+                                  <div className="flex flex-col gap-1">
+                                    {/* Primary Actions */}
+                                    <div className="flex gap-1">
+                                      <Button 
+                                        size="sm" 
+                                        variant="outline"
+                                        onClick={() => setProductDetailModal({ open: true, product })}
+                                        className="text-xs"
+                                      >
+                                        <Eye className="w-3 h-3 mr-1" />
+                                        Details
+                                      </Button>
+                                      <Button 
+                                        size="sm" 
+                                        variant="outline"
+                                        onClick={() => setProductDetailModal({ open: true, product, editMode: true })}
+                                        className="text-xs"
+                                      >
+                                        <Edit className="w-3 h-3 mr-1" />
+                                        Edit
+                                      </Button>
+                                    </div>
+                                    
+                                    {/* Approval Actions */}
                                     {(product.approvalStatus === 'pending' || !product.approvalStatus) && (
-                                      <>
+                                      <div className="flex gap-1">
                                         <Button 
                                           size="sm" 
                                           onClick={() => approveMutation.mutate([product.id])}
@@ -2600,20 +2634,21 @@ export default function ProductManagement() {
                                             backgroundColor: 'var(--primary-color)', 
                                             borderColor: 'var(--primary-color)' 
                                           }}
-                                          className="hover:opacity-90"
+                                          className="hover:opacity-90 text-xs"
                                         >
-                                          <CheckCircle className="w-4 h-4 mr-1" />
+                                          <CheckCircle className="w-3 h-3 mr-1" />
                                           Approve
                                         </Button>
                                         <Button 
                                           size="sm" 
                                           variant="destructive"
                                           onClick={() => setRejectionDialog({ open: true, productId: product.id })}
+                                          className="text-xs"
                                         >
-                                          <XCircle className="w-4 h-4 mr-1" />
+                                          <XCircle className="w-3 h-3 mr-1" />
                                           Reject
                                         </Button>
-                                      </>
+                                      </div>
                                     )}
                                   </div>
                                 </div>
@@ -2671,6 +2706,357 @@ export default function ProductManagement() {
               Reject
             </Button>
           </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Product Detail Modal */}
+      <Dialog 
+        open={productDetailModal.open} 
+        onOpenChange={(open) => setProductDetailModal({ open, product: null, editMode: false })}
+      >
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          {productDetailModal.product && (
+            <>
+              <DialogHeader>
+                <DialogTitle className="flex items-center justify-between">
+                  <span className="flex items-center gap-2">
+                    <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    {productDetailModal.editMode ? 'Edit Product' : 'Product Details'}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    {getStatusBadge(productDetailModal.product.approvalStatus)}
+                    <Badge variant="outline">{productDetailModal.product.sourcePlatform}</Badge>
+                  </div>
+                </DialogTitle>
+                <DialogDescription>
+                  {productDetailModal.editMode 
+                    ? 'Edit product information and save changes'
+                    : 'Complete product information from all connected sources'
+                  }
+                </DialogDescription>
+              </DialogHeader>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 py-4">
+                {/* Product Image */}
+                <div className="lg:col-span-1">
+                  <Card>
+                    <CardContent className="p-4">
+                      <img
+                        src={productDetailModal.product.imageUrl}
+                        alt={productDetailModal.product.name}
+                        className="w-full aspect-square object-cover rounded-lg mb-4"
+                      />
+                      <div className="text-center space-y-2">
+                        <Button variant="outline" size="sm" className="w-full">
+                          <Upload className="w-4 h-4 mr-2" />
+                          Change Image
+                        </Button>
+                        {productDetailModal.product.affiliateUrl && (
+                          <Button variant="outline" size="sm" className="w-full" asChild>
+                            <a href={productDetailModal.product.affiliateUrl} target="_blank" rel="noopener noreferrer">
+                              <ExternalLink className="w-4 h-4 mr-2" />
+                              View Original
+                            </a>
+                          </Button>
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Product Details */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Basic Information */}
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">Basic Information</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Product Name</label>
+                          <Input 
+                            value={productDetailModal.product.name} 
+                            readOnly={!productDetailModal.editMode}
+                            className={!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Brand</label>
+                          <Input 
+                            value={productDetailModal.product.brand || 'N/A'} 
+                            readOnly={!productDetailModal.editMode}
+                            className={!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Category</label>
+                          <Input 
+                            value={productDetailModal.product.category} 
+                            readOnly={!productDetailModal.editMode}
+                            className={!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Product Type</label>
+                          <Input 
+                            value={productDetailModal.product.productType || 'physical'} 
+                            readOnly={!productDetailModal.editMode}
+                            className={!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}
+                          />
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Description</label>
+                        <Textarea 
+                          value={productDetailModal.product.description || 'No description available'} 
+                          readOnly={!productDetailModal.editMode}
+                          className={!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}
+                          rows={4}
+                        />
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Pricing & Inventory */}
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">Pricing & Inventory</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Current Price</label>
+                          <Input 
+                            value={`$${productDetailModal.product.price}`} 
+                            readOnly={!productDetailModal.editMode}
+                            className={!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Original Price</label>
+                          <Input 
+                            value={productDetailModal.product.originalPrice ? `$${productDetailModal.product.originalPrice}` : 'N/A'} 
+                            readOnly={!productDetailModal.editMode}
+                            className={!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Discount</label>
+                          <Input 
+                            value={productDetailModal.product.discountPercentage ? `${productDetailModal.product.discountPercentage}%` : '0%'} 
+                            readOnly={!productDetailModal.editMode}
+                            className={!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Stock Quantity</label>
+                          <Input 
+                            value={productDetailModal.product.stockQuantity?.toString() || '0'} 
+                            readOnly={!productDetailModal.editMode}
+                            className={!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Stock Status</label>
+                          <Input 
+                            value={productDetailModal.product.isInStock ? 'In Stock' : 'Out of Stock'} 
+                            readOnly={!productDetailModal.editMode}
+                            className={!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Rating</label>
+                          <div className="flex items-center gap-2">
+                            <Input 
+                              value={`${productDetailModal.product.rating}/5.0`} 
+                              readOnly={!productDetailModal.editMode}
+                              className={`flex-1 ${!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}`}
+                            />
+                            <span className="text-sm text-gray-600 dark:text-gray-400">
+                              ({productDetailModal.product.reviewCount} reviews)
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Product Identity & Metadata */}
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">Product Identity & Metadata</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">SKU</label>
+                          <Input 
+                            value={productDetailModal.product.sku || 'Not provided'} 
+                            readOnly={!productDetailModal.editMode}
+                            className={!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Product Code</label>
+                          <Input 
+                            value={productDetailModal.product.productCode || 'Not provided'} 
+                            readOnly={!productDetailModal.editMode}
+                            className={!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Barcode</label>
+                          <Input 
+                            value={productDetailModal.product.barcode || 'Not provided'} 
+                            readOnly={!productDetailModal.editMode}
+                            className={!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Manufacturer</label>
+                          <Input 
+                            value={productDetailModal.product.manufacturer || 'Not provided'} 
+                            readOnly={!productDetailModal.editMode}
+                            className={!productDetailModal.editMode ? "bg-gray-50 dark:bg-gray-800" : ""}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">External ID</label>
+                          <Input 
+                            value={productDetailModal.product.externalId || 'N/A'} 
+                            readOnly
+                            className="bg-gray-50 dark:bg-gray-800"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Source Platform</label>
+                          <Input 
+                            value={productDetailModal.product.sourcePlatform || 'aveenix'} 
+                            readOnly
+                            className="bg-gray-50 dark:bg-gray-800"
+                          />
+                        </div>
+                      </div>
+                      
+                      {productDetailModal.product.productTags && (
+                        <div className="mt-4">
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Product Tags</label>
+                          <div className="flex flex-wrap gap-2 mt-2">
+                            {(productDetailModal.product.productTags as string[]).map((tag, index) => (
+                              <Badge key={index} variant="outline">{tag}</Badge>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  {/* Approval Status & Workflow */}
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">Approval Status & Workflow</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Approval Status</label>
+                          <div className="flex items-center gap-2 mt-1">
+                            {getStatusBadge(productDetailModal.product.approvalStatus)}
+                            {getStatusIcon(productDetailModal.product.approvalStatus)}
+                          </div>
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Created Date</label>
+                          <Input 
+                            value={productDetailModal.product.createdAt ? new Date(productDetailModal.product.createdAt).toLocaleDateString() : 'N/A'} 
+                            readOnly
+                            className="bg-gray-50 dark:bg-gray-800"
+                          />
+                        </div>
+                        {productDetailModal.product.lastSyncedAt && (
+                          <div>
+                            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Last Synced</label>
+                            <Input 
+                              value={new Date(productDetailModal.product.lastSyncedAt).toLocaleString()} 
+                              readOnly
+                              className="bg-gray-50 dark:bg-gray-800"
+                            />
+                          </div>
+                        )}
+                      </div>
+                      
+                      {productDetailModal.product.rejectionReason && (
+                        <div className="mt-4">
+                          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Rejection Reason</label>
+                          <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md p-3 mt-2">
+                            <div className="flex items-start gap-2">
+                              <AlertCircle className="w-4 h-4 text-red-500 mt-0.5" />
+                              <p className="text-sm text-red-700 dark:text-red-300">{productDetailModal.product.rejectionReason}</p>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+
+              <DialogFooter className="flex justify-between">
+                <div className="flex gap-2">
+                  {productDetailModal.editMode ? (
+                    <>
+                      <Button variant="outline" onClick={() => setProductDetailModal(prev => ({ ...prev, editMode: false }))}>
+                        Cancel
+                      </Button>
+                      <Button style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
+                        <RefreshCw className="w-4 h-4 mr-2" />
+                        Save Changes
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <Button variant="outline" onClick={() => setProductDetailModal(prev => ({ ...prev, editMode: true }))}>
+                        <Edit className="w-4 h-4 mr-2" />
+                        Edit Product
+                      </Button>
+                      <Button variant="outline" onClick={() => setProductDetailModal({ open: false, product: null, editMode: false })}>
+                        Close
+                      </Button>
+                    </>
+                  )}
+                </div>
+                
+                <div className="flex gap-2">
+                  {(productDetailModal.product.approvalStatus === 'pending' || !productDetailModal.product.approvalStatus) && (
+                    <>
+                      <Button 
+                        onClick={() => {
+                          approveMutation.mutate([productDetailModal.product!.id]);
+                          setProductDetailModal({ open: false, product: null, editMode: false });
+                        }}
+                        style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+                      >
+                        <CheckCircle className="w-4 h-4 mr-2" />
+                        Approve
+                      </Button>
+                      <Button 
+                        variant="destructive"
+                        onClick={() => {
+                          setRejectionDialog({ open: true, productId: productDetailModal.product!.id });
+                          setProductDetailModal({ open: false, product: null, editMode: false });
+                        }}
+                      >
+                        <XCircle className="w-4 h-4 mr-2" />
+                        Reject
+                      </Button>
+                    </>
+                  )}
+                </div>
+              </DialogFooter>
+            </>
+          )}
         </DialogContent>
       </Dialog>
     </div>
