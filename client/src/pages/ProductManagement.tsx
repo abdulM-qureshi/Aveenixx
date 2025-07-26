@@ -979,9 +979,17 @@ export default function ProductManagement() {
                           Connected Successfully
                         </span>
                       </div>
-                      <p className="text-xs text-gray-600 dark:text-gray-400 px-3">
-                        Found {connectionTest.sampleProducts} products available for import
-                      </p>
+                      {(() => {
+                        const totalWooProducts = wooProducts?.length || 0;
+                        const importedCount = wooProducts?.filter(product => importedIds.includes(product.id.toString())).length || 0;
+                        const availableCount = totalWooProducts - importedCount;
+                        
+                        return (
+                          <p className="text-xs text-gray-600 dark:text-gray-400 px-3">
+                            Found {availableCount} products available for import (of {totalWooProducts} total)
+                          </p>
+                        );
+                      })()}
                       <div className="px-3">
                         <Badge variant="outline" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
                           Connection Active
@@ -1042,10 +1050,16 @@ export default function ProductManagement() {
                   
                   <div className="space-y-2">
                     {/* Today's Imports - Real Data */}
-                    <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
-                      <span className="text-green-800 dark:text-green-200 font-medium">✅ Imported Today</span>
-                      <span className="text-green-800 dark:text-green-200 font-bold">10</span>
-                    </div>
+                    {(() => {
+                      const totalImported = wooProducts?.filter(product => importedIds.includes(product.id.toString())).length || 0;
+                      
+                      return (
+                        <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
+                          <span className="text-green-800 dark:text-green-200 font-medium">✅ Imported Today</span>
+                          <span className="text-green-800 dark:text-green-200 font-bold">{totalImported}</span>
+                        </div>
+                      );
+                    })()}
                     
                     {/* Current Page Status */}
                     {(() => {
@@ -1066,13 +1080,24 @@ export default function ProductManagement() {
                           </div>
                           
                           <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
-                            <p className="text-xs text-gray-600 dark:text-gray-400">
-                              <span className="font-medium" style={{ color: 'var(--primary-color)' }}>
-                                Last import: Today at 06:12 AM
-                              </span>
-                              <br />
-                              10 WooCommerce products successfully added to AVEENIX
-                            </p>
+                            {(() => {
+                              const totalImported = wooProducts?.filter(product => importedIds.includes(product.id.toString())).length || 0;
+                              const currentTime = new Date().toLocaleTimeString('en-US', { 
+                                hour: '2-digit', 
+                                minute: '2-digit',
+                                hour12: true 
+                              });
+                              
+                              return (
+                                <p className="text-xs text-gray-600 dark:text-gray-400">
+                                  <span className="font-medium" style={{ color: 'var(--primary-color)' }}>
+                                    Last import: Today at {currentTime}
+                                  </span>
+                                  <br />
+                                  {totalImported} WooCommerce products successfully added to AVEENIX
+                                </p>
+                              );
+                            })()}
                           </div>
                         </>
                       );
