@@ -627,69 +627,62 @@ export default function ProductManagement() {
 
 
 
-      {/* Ultra Compact Overview Statistics Banner */}
+      {/* Inline Statistics Banner - Dashboard Style */}
       {isLoadingStats ? (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+        <div className="flex flex-wrap gap-3">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700 p-2">
-              <div className="animate-pulse">
-                <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded w-12 mb-1"></div>
-                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-6"></div>
+            <div key={i} className="bg-gray-800 rounded-md px-3 py-2 min-w-[120px]">
+              <div className="animate-pulse flex items-center gap-2">
+                <div className="w-4 h-4 bg-gray-600 rounded"></div>
+                <div className="h-3 bg-gray-600 rounded w-12"></div>
+                <div className="h-4 bg-gray-600 rounded w-6 ml-auto"></div>
               </div>
             </div>
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+        <div className="flex flex-wrap gap-3">
           <div 
-            className="bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700 p-2 cursor-pointer hover:shadow hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-150"
+            className="bg-gray-800 hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
             onClick={() => setActiveTab('all-products')}
           >
-            <div className="flex items-center gap-1.5">
-              <Package className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-              <div>
-                <p className="text-[10px] font-medium text-gray-600 dark:text-gray-400 leading-tight">Total Products</p>
-                <p className="text-base font-bold text-gray-900 dark:text-white leading-tight">{overviewStats?.totalProducts || 0}</p>
-              </div>
+            <div className="flex items-center gap-2">
+              <Package className="w-4 h-4 text-white" />
+              <span className="text-sm text-gray-300 font-medium">{overviewStats?.totalProducts || 0}</span>
+              <span className="text-xs text-gray-400 ml-1">Total Products</span>
             </div>
           </div>
 
           <div 
-            className="bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700 p-2 cursor-pointer hover:shadow hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-150"
+            className="bg-gray-800 hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
             onClick={() => setActiveTab('pending')}
           >
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <Clock className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-              <div>
-                <p className="text-[10px] font-medium text-gray-600 dark:text-gray-400 leading-tight">Pending Approval</p>
-                <p className="text-base font-bold leading-tight" style={{ color: 'var(--primary-color)' }}>{overviewStats?.pendingProducts || 0}</p>
-              </div>
+              <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{overviewStats?.pendingProducts || 0}</span>
+              <span className="text-xs text-gray-400 ml-1">Pending Approval</span>
             </div>
           </div>
 
           <div 
-            className="bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700 p-2 cursor-pointer hover:shadow hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-150"
+            className="bg-gray-800 hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
             onClick={() => setActiveTab('published')}
           >
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <Eye className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-              <div>
-                <p className="text-[10px] font-medium text-gray-600 dark:text-gray-400 leading-tight">Published</p>
-                <p className="text-base font-bold leading-tight" style={{ color: 'var(--primary-color)' }}>{overviewStats?.publishedProducts || 0}</p>
-              </div>
+              <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{overviewStats?.publishedProducts || 0}</span>
+              <span className="text-xs text-gray-400 ml-1">Published</span>
             </div>
           </div>
 
           <div 
-            className="bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700 p-2 cursor-pointer hover:shadow hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-150"
+            className="bg-gray-800 hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
             onClick={() => setActiveTab('rejected')}
           >
-            <div className="flex items-center gap-1.5">
-              <Filter className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-              <div>
-                <p className="text-[10px] font-medium text-gray-600 dark:text-gray-400 leading-tight">Categories</p>
-                <p className="text-base font-bold text-gray-900 dark:text-white leading-tight">{overviewStats?.totalCategories || 0}</p>
-              </div>
+            <div className="flex items-center gap-2">
+              <Filter className="w-4 h-4 text-white" />
+              <span className="text-sm text-white font-medium">{overviewStats?.totalCategories || 0}</span>
+              <span className="text-xs text-gray-400 ml-1">Categories</span>
             </div>
           </div>
         </div>
