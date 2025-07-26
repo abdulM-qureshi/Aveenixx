@@ -651,21 +651,37 @@ export default function ProductManagement() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-56">
-              <DropdownMenuItem onClick={() => setActiveTab('native')}>
-                <Package className="w-4 h-4 mr-2" />
-                Native Products
-              </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setActiveTab('affiliate')}>
                 <ExternalLink className="w-4 h-4 mr-2" />
-                Affiliate Products
+                Affiliate
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setActiveTab('dropship')}>
                 <RefreshCw className="w-4 h-4 mr-2" />
-                Dropship Products
+                Dropship
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('physical')}>
+                <Package className="w-4 h-4 mr-2" />
+                Physical
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('consumable')}>
+                <Activity className="w-4 h-4 mr-2" />
+                Consumable
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('service')}>
+                <Settings className="w-4 h-4 mr-2" />
+                Service
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('digital')}>
+                <Monitor className="w-4 h-4 mr-2" />
+                Digital
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('custom')}>
+                <Edit className="w-4 h-4 mr-2" />
+                Custom
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setActiveTab('multivendor')}>
                 <Settings className="w-4 h-4 mr-2" />
-                Multi-vendor Products
+                Multivendor
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -708,9 +724,124 @@ export default function ProductManagement() {
           <DropshipProductsTab />
         </TabsContent>
 
-        {/* Native Products Tab */}
-        <TabsContent value="native" className="space-y-5">
-          <NativeProductsTab />
+        {/* Physical Products Tab */}
+        <TabsContent value="physical" className="space-y-5">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                Physical Products
+              </CardTitle>
+              <CardDescription>
+                Tangible products that require inventory management and shipping
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="text-center py-8">
+                <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                <h3 className="text-lg font-medium mb-2">Physical Products</h3>
+                <p className="text-gray-600 dark:text-gray-400">
+                  Manage physical inventory, shipping, and fulfillment for tangible products
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Consumable Products Tab */}
+        <TabsContent value="consumable" className="space-y-5">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Activity className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                Consumable Products
+              </CardTitle>
+              <CardDescription>
+                Products that are used up and need regular replenishment
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="text-center py-8">
+                <Activity className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                <h3 className="text-lg font-medium mb-2">Consumable Products</h3>
+                <p className="text-gray-600 dark:text-gray-400">
+                  Manage consumables with expiration dates and automatic reorder points
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Service Products Tab */}
+        <TabsContent value="service" className="space-y-5">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Settings className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                Service Products
+              </CardTitle>
+              <CardDescription>
+                Service-based offerings like consultations, appointments, and bookings
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="text-center py-8">
+                <Settings className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                <h3 className="text-lg font-medium mb-2">Service Products</h3>
+                <p className="text-gray-600 dark:text-gray-400">
+                  Manage service bookings, appointments, and consultation packages
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Digital Products Tab */}
+        <TabsContent value="digital" className="space-y-5">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Monitor className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                Digital Products
+              </CardTitle>
+              <CardDescription>
+                Digital downloads, software, courses, and virtual products
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="text-center py-8">
+                <Monitor className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                <h3 className="text-lg font-medium mb-2">Digital Products</h3>
+                <p className="text-gray-600 dark:text-gray-400">
+                  Manage digital downloads, licensing, and automated delivery
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Custom Products Tab */}
+        <TabsContent value="custom" className="space-y-5">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Edit className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                Custom Products
+              </CardTitle>
+              <CardDescription>
+                Made-to-order products with customization options and specifications
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="text-center py-8">
+                <Edit className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                <h3 className="text-lg font-medium mb-2">Custom Products</h3>
+                <p className="text-gray-600 dark:text-gray-400">
+                  Manage custom orders, specifications, and personalized products
+                </p>
+              </div>
+            </CardContent>
+          </Card>
         </TabsContent>
 
         {/* Multi-vendor Products Tab */}

@@ -8,7 +8,7 @@ export const orderStatusEnum = pgEnum("order_status", ["pending", "confirmed", "
 export const paymentStatusEnum = pgEnum("payment_status", ["pending", "paid", "failed", "refunded"]);
 export const vendorStatusEnum = pgEnum("vendor_status", ["pending", "approved", "rejected", "suspended"]);
 export const sourcePlatformEnum = pgEnum("source_platform", ["aveenix", "amazon", "aliexpress", "walmart", "woocommerce"]);
-export const productTypeEnum = pgEnum("product_type", ["native", "affiliate", "dropship", "multivendor"]);
+export const productTypeEnum = pgEnum("product_type", ["affiliate", "dropship", "physical", "consumable", "service", "digital", "custom", "multivendor"]);
 export const approvalStatusEnum = pgEnum("approval_status", ["pending", "approved", "rejected", "published"]);
 export const notificationTypeEnum = pgEnum("notification_type", ["order", "message", "system", "promotion", "security"]);
 export const notificationPriorityEnum = pgEnum("notification_priority", ["low", "medium", "high", "urgent"]);
@@ -53,7 +53,7 @@ export const products = pgTable("products", {
   
   // Unified Import System Fields
   sourcePlatform: sourcePlatformEnum("source_platform").default("aveenix"),
-  productType: productTypeEnum("product_type").default("native"),
+  productType: productTypeEnum("product_type").default("physical"),
   externalId: text("external_id"), // Original product ID from source platform
   affiliateUrl: text("affiliate_url"), // Direct link to external platform
   categoryMapping: jsonb("category_mapping").$type<string[]>(), // Array of unified categories
