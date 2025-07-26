@@ -330,11 +330,10 @@ export default function ProductManagement() {
     },
   });
 
-  // Fetch overview statistics
+  // Fetch overview statistics - Always enabled for status dropdown
   const { data: overviewStats, isLoading: isLoadingStats } = useQuery({
     queryKey: ['/api/product-management/overview'],
     queryFn: () => fetch('/api/product-management/overview').then(res => res.json()),
-    enabled: activeTab === 'overview',
   });
 
   // WooCommerce connection test
@@ -385,6 +384,7 @@ export default function ProductManagement() {
         description: `Successfully approved ${data.count} products.`,
       });
       queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
       queryClient.invalidateQueries({ queryKey: ['/api/products'] });
       setSelectedProducts([]);
       setIsProcessing(false);
@@ -409,6 +409,7 @@ export default function ProductManagement() {
         description: `Rejected ${data.count} products.`,
       });
       queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
       setSelectedProducts([]);
       setRejectionDialog({ open: false });
       setRejectionReason('');
@@ -434,6 +435,7 @@ export default function ProductManagement() {
         description: `Successfully published ${data.count} products.`,
       });
       queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
       queryClient.invalidateQueries({ queryKey: ['/api/products'] });
       setSelectedProducts([]);
     },
