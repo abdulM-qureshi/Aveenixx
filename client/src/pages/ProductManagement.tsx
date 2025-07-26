@@ -629,38 +629,7 @@ export default function ProductManagement() {
             )}
           </div>
         </div>
-        
-        {/* Quick Actions */}
-        <div className="flex flex-wrap gap-2 mt-6 pt-4 border-t border-blue-200 dark:border-gray-600">
-          <button 
-            className="inline-flex items-center px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm"
-            onClick={() => setActiveTab('import')}
-          >
-            <Download className="w-4 h-4 mr-1.5" />
-            Import Products
-          </button>
-          <button 
-            className="inline-flex items-center px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm"
-            onClick={() => setActiveTab('all-products')}
-          >
-            <Eye className="w-4 h-4 mr-1.5" />
-            View All Products
-          </button>
-          <button 
-            className="inline-flex items-center px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm"
-            onClick={() => setActiveTab('pending')}
-          >
-            <Clock className="w-4 h-4 mr-1.5" />
-            Pending Reviews
-          </button>
-          <button 
-            className="inline-flex items-center px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm"
-            onClick={() => setActiveTab('published')}
-          >
-            <Package className="w-4 h-4 mr-1.5" />
-            Published Items
-          </button>
-        </div>
+
       </div>
 
 
