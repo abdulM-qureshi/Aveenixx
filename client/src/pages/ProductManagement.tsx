@@ -539,7 +539,7 @@ export default function ProductManagement() {
   };
 
   return (
-    <div className="max-w-[1500px] mx-auto space-y-5 p-5">
+    <div className="max-w-[1500px] mx-auto space-y-5 p-5 overflow-hidden">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold">Product Management</h2>
@@ -958,7 +958,7 @@ export default function ProductManagement() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
                 {/* Connection Status Section */}
                 <div className="space-y-3">
                   <div className="flex items-center gap-2">
