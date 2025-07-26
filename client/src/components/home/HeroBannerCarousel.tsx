@@ -68,9 +68,7 @@ export default function HeroBannerCarousel({ isCategoriesOpen = false }: HeroBan
 
   return (
     <div 
-      className={`relative mb-8 rounded-xl overflow-hidden shadow-lg group cursor-pointer transition-all duration-300 ${
-        isCategoriesOpen ? 'ml-64 w-[calc(100%-16rem)]' : 'w-full'
-      }`}
+      className="relative mb-8 overflow-hidden shadow-lg group cursor-pointer w-full"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -94,7 +92,9 @@ export default function HeroBannerCarousel({ isCategoriesOpen = false }: HeroBan
               <div className={`absolute inset-0 bg-gradient-to-r ${banner.gradient} opacity-75`}></div>
               
               {/* Content */}
-              <div className="absolute inset-0 flex items-center justify-center md:justify-start md:pl-12">
+              <div className={`absolute inset-0 flex items-center justify-center md:justify-start transition-all duration-300 ${
+                isCategoriesOpen ? 'md:pl-72' : 'md:pl-12'
+              }`}>
                 <div className="text-center md:text-left text-white max-w-lg">
                   <h1 className="text-3xl md:text-5xl font-bold mb-2">
                     {banner.title}
@@ -118,7 +118,9 @@ export default function HeroBannerCarousel({ isCategoriesOpen = false }: HeroBan
       {/* Navigation Arrows */}
       <button
         onClick={prevBanner}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100 hover:scale-110 active:scale-95"
+        className={`absolute top-1/2 transform -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100 hover:scale-110 active:scale-95 ${
+          isCategoriesOpen ? 'left-64' : 'left-4'
+        }`}
       >
         <i className="fas fa-chevron-left"></i>
       </button>
@@ -131,7 +133,9 @@ export default function HeroBannerCarousel({ isCategoriesOpen = false }: HeroBan
       </button>
 
       {/* Dots Indicator */}
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+      <div className={`absolute bottom-4 transform -translate-x-1/2 flex space-x-2 transition-all duration-300 ${
+        isCategoriesOpen ? 'left-1/2 md:left-[calc(50%+8rem)]' : 'left-1/2'
+      }`}>
         {banners.map((_, index) => (
           <button
             key={index}

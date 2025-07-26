@@ -77,7 +77,7 @@ export default function AdvertisingTiles() {
       {tiles.map((tile, index) => (
         <div
           key={index}
-          className={`group ${tile.bgColor} rounded-lg p-2.5 md:p-3 relative overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 cursor-pointer h-24 md:h-28 text-white`}
+          className={`group ${tile.bgColor} p-2.5 md:p-3 relative overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 cursor-pointer h-24 md:h-28 text-white`}
         >
           {/* Limited Time Badge */}
           <div className="absolute top-1 right-1 bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full animate-pulse">
@@ -117,7 +117,7 @@ export default function AdvertisingTiles() {
           <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-300 bg-gradient-to-br from-white to-transparent"></div>
           
           {/* Animated border */}
-          <div className="absolute inset-0 border-2 border-transparent group-hover:border-yellow-300/50 rounded-lg transition-all duration-300"></div>
+          <div className="absolute inset-0 border-2 border-transparent group-hover:border-yellow-300/50 transition-all duration-300"></div>
         </div>
       ))}
     </div>
