@@ -1161,7 +1161,7 @@ export default function ProductManagement() {
           </Card>
 
           {/* Dynamic Import Page - Shows imported products or empty state */}
-          <Card className="w-full overflow-hidden">
+          <Card className="w-full">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
@@ -1171,8 +1171,8 @@ export default function ProductManagement() {
                 Dynamic import workflow - shows imported products awaiting processing, clears when products go live
               </CardDescription>
             </CardHeader>
-            <CardContent className="p-6 overflow-x-auto" style={{ maxWidth: '100%' }}>
-              <div className="min-w-0 w-full" style={{ maxWidth: '100%', overflow: 'hidden' }}>
+            <CardContent className="p-6">
+              <div className="w-full">
               {(() => {
                 // Show actual imported products that are pending processing
                 const pendingImportedProducts = products.filter((product: Product) => 
@@ -1262,9 +1262,9 @@ export default function ProductManagement() {
                       </Badge>
                     </div>
                     
-                    {/* Bulk Actions Bar */}
-                    <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg mb-4 w-full" style={{ maxWidth: '100%' }}>
-                      <div className="flex items-center gap-3 flex-1 min-w-0 overflow-hidden">
+                    {/* Bulk Actions Bar - Optimized */}
+                    <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border">
+                      <div className="flex items-center gap-4">
                         <Checkbox
                           checked={selectedProducts.length === pendingImportedProducts.length && pendingImportedProducts.length > 0}
                           onCheckedChange={(checked) => {
@@ -1275,7 +1275,7 @@ export default function ProductManagement() {
                             }
                           }}
                         />
-                        <span className="text-sm font-medium">
+                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                           Select All ({selectedProducts.length} of {pendingImportedProducts.length})
                         </span>
                       </div>
@@ -1316,10 +1316,10 @@ export default function ProductManagement() {
                       )}
                     </div>
 
-                    {/* Professional List Format */}
-                    <div className="space-y-3 w-full">
+                    {/* Professional List Format - Optimized Layout */}
+                    <div className="space-y-4">
                       {pendingImportedProducts.map((product: any) => (
-                        <div key={product.id} className="flex items-center gap-2 sm:gap-4 p-3 sm:p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors min-w-0 w-full" style={{ maxWidth: '100%', overflow: 'hidden' }}>
+                        <div key={product.id} className="flex items-center gap-4 p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors bg-white dark:bg-gray-900 shadow-sm">
                           {/* Checkbox */}
                           <Checkbox
                             checked={selectedProducts.includes(product.id)}
@@ -1339,34 +1339,32 @@ export default function ProductManagement() {
                             className="w-10 h-10 sm:w-12 sm:h-12 object-cover rounded flex-shrink-0"
                           />
                           
-                          {/* Product Details */}
-                          <div className="flex-1 min-w-0 overflow-hidden max-w-[200px] sm:max-w-[400px]">
-                            <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
-                            <div className="hidden sm:flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
-                              <span className="truncate">AVEENIX</span>
-                              <span>•</span>
-                              <span className="truncate">{product.category || 'Electronics'}</span>
-                              <span>•</span>
-                              <span className="whitespace-nowrap">${product.price}</span>
+                          {/* Product Details - Optimized for better space utilization */}
+                          <div className="flex-1 min-w-0 mr-4">
+                            <h4 className="font-medium text-sm mb-2 text-gray-900 dark:text-gray-100 leading-tight">{product.name}</h4>
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
+                                <span className="font-medium text-gray-700 dark:text-gray-300">AVEENIX</span>
+                                <span>•</span>
+                                <span className="text-gray-600 dark:text-gray-400">{product.category || 'Electronics'}</span>
+                              </div>
+                              <span className="font-semibold text-sm" style={{ color: 'var(--primary-color)' }}>${product.price}</span>
                             </div>
-                            <div className="sm:hidden text-xs text-gray-500 dark:text-gray-400 mb-1">
-                              ${product.price}
-                            </div>
-                            <div className="flex items-center gap-1 sm:gap-2 mt-1 flex-wrap">
-                              <Badge variant="secondary" className="text-xs px-1 sm:px-2 py-0.5 flex-shrink-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <Badge variant="secondary" className="text-xs px-2 py-1">
                                 Pending
                               </Badge>
-                              <Badge variant="outline" className="text-xs px-1 sm:px-2 py-0.5 flex-shrink-0">
+                              <Badge variant="outline" className="text-xs px-2 py-1 border-blue-200 text-blue-700 bg-blue-50 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800">
                                 woocommerce
                               </Badge>
-                              <Badge variant="outline" className="text-xs px-1 sm:px-2 py-0.5 hidden sm:inline-flex flex-shrink-0">
+                              <Badge variant="outline" className="text-xs px-2 py-1 border-green-200 text-green-700 bg-green-50 dark:bg-green-900/20 dark:text-green-300 dark:border-green-800">
                                 external
                               </Badge>
                             </div>
                           </div>
                           
-                          {/* Action Buttons */}
-                          <div className="flex items-center gap-1 flex-shrink-0 min-w-fit">
+                          {/* Action Buttons - Better Spacing */}
+                          <div className="flex items-center gap-2 ml-auto">
                             <Button
                               size="sm"
                               onClick={() => {
@@ -1375,7 +1373,7 @@ export default function ProductManagement() {
                               }}
                               disabled={isProcessing}
                               style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
-                              className="text-white text-xs px-2 py-1 h-auto min-w-0"
+                              className="text-white text-xs px-3 py-1.5 h-auto"
                             >
                               Approve
                             </Button>
@@ -1387,7 +1385,7 @@ export default function ProductManagement() {
                                 setRejectionDialog({ open: true, productId: product.id });
                               }}
                               disabled={isProcessing}
-                              className="text-xs px-2 py-1 h-auto min-w-0"
+                              className="text-xs px-3 py-1.5 h-auto"
                             >
                               Reject
                             </Button>
@@ -1400,7 +1398,7 @@ export default function ProductManagement() {
                                 }
                               }}
                               disabled={!product.affiliateUrl}
-                              className="text-xs px-1 py-1 h-auto min-w-0"
+                              className="text-xs px-2 py-1.5 h-auto"
                               title="View Original"
                             >
                               <ExternalLink className="w-3 h-3" />
@@ -1409,7 +1407,7 @@ export default function ProductManagement() {
                               size="sm"
                               variant="outline"
                               onClick={() => setIntelligenceProductId(product.id)}
-                              className="text-xs px-1 py-1 h-auto border-amber-300 text-amber-600 hover:bg-amber-50 min-w-0"
+                              className="text-xs px-2 py-1.5 h-auto border-amber-300 text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20"
                               title="Intelligence"
                             >
                               <Brain className="w-3 h-3" />
