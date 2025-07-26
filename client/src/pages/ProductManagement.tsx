@@ -591,7 +591,7 @@ export default function ProductManagement() {
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-4 mb-5">
           {/* Primary Tabs */}
-          <TabsList className="grid grid-cols-4">
+          <TabsList className="grid grid-cols-2">
             <TabsTrigger value="overview" className="flex items-center gap-2">
               <BarChart3 className="w-4 h-4" />
               Overview
@@ -599,10 +599,6 @@ export default function ProductManagement() {
             <TabsTrigger value="import" className="flex items-center gap-2">
               <Download className="w-4 h-4" />
               Import
-            </TabsTrigger>
-            <TabsTrigger value="all-products" className="flex items-center gap-2">
-              <Package className="w-4 h-4" />
-              All Products
             </TabsTrigger>
           </TabsList>
 
@@ -635,6 +631,16 @@ export default function ProductManagement() {
             </DropdownMenuContent>
           </DropdownMenu>
 
+          {/* All Products Button */}
+          <Button 
+            variant={activeTab === 'all-products' ? 'default' : 'outline'} 
+            onClick={() => setActiveTab('all-products')}
+            className="flex items-center gap-2"
+          >
+            <Package className="w-4 h-4" />
+            All Products
+          </Button>
+
           {/* Product Type Filter */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -663,6 +669,31 @@ export default function ProductManagement() {
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
+
+          {/* Add Categories Button */}
+          <Button 
+            variant="outline" 
+            onClick={() => setActiveTab('categories')}
+            className="flex items-center gap-2"
+          >
+            <Plus className="w-4 h-4" />
+            Add Categories
+          </Button>
+
+          {/* Products Button */}
+          <Button 
+            variant="outline" 
+            onClick={() => setActiveTab('products')}
+            className="flex items-center gap-2"
+            style={{ 
+              backgroundColor: activeTab === 'products' ? 'var(--primary-color)' : 'transparent',
+              borderColor: 'var(--primary-color)',
+              color: activeTab === 'products' ? 'white' : 'var(--primary-color)'
+            }}
+          >
+            <Package className="w-4 h-4" />
+            Products
+          </Button>
         </div>
 
 
@@ -1923,6 +1954,60 @@ export default function ProductManagement() {
 
 
 
+
+        {/* Categories Tab */}
+        <TabsContent value="categories" className="space-y-5">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Filter className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                Category Management
+              </CardTitle>
+              <CardDescription>
+                Manage product categories and organize your inventory
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="text-center py-8">
+                <Filter className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                <h3 className="text-lg font-medium mb-2">Category Management</h3>
+                <p className="text-gray-600 dark:text-gray-400 mb-4">
+                  Create and manage product categories for better organization
+                </p>
+                <Button variant="outline" style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}>
+                  Coming Soon
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Products Tab */}
+        <TabsContent value="products" className="space-y-5">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                Product Creation & Management
+              </CardTitle>
+              <CardDescription>
+                Create new products and manage existing inventory
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="text-center py-8">
+                <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                <h3 className="text-lg font-medium mb-2">Product Management</h3>
+                <p className="text-gray-600 dark:text-gray-400 mb-4">
+                  Create new products, edit existing ones, and manage your inventory
+                </p>
+                <Button variant="outline" style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}>
+                  Coming Soon
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
 
       </Tabs>
 
