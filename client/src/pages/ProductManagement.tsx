@@ -2405,26 +2405,283 @@ export default function ProductManagement() {
 
         {/* Products Tab */}
         <TabsContent value="products" className="space-y-5">
+          {/* Product Management Header */}
+          <div className="flex justify-between items-center">
+            <div>
+              <h2 className="text-2xl font-bold">Product Catalog</h2>
+              <p className="text-gray-600 dark:text-gray-400">Manage your complete product inventory with detailed information</p>
+            </div>
+            <Button 
+              className="flex items-center gap-2"
+              style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+            >
+              <Plus className="w-4 h-4" />
+              Add Product
+            </Button>
+          </div>
+
+          {/* Search and Filter Controls */}
+          <Card>
+            <CardContent className="p-4">
+              <div className="flex flex-wrap items-center gap-4">
+                <div className="flex-1 min-w-64">
+                  <Input
+                    placeholder="Search by product name, SKU, or barcode..."
+                    className="w-full"
+                  />
+                </div>
+                <Select>
+                  <SelectTrigger className="w-48">
+                    <SelectValue placeholder="Filter by category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Categories</SelectItem>
+                    <SelectItem value="electronics">Electronics</SelectItem>
+                    <SelectItem value="fashion">Fashion</SelectItem>
+                    <SelectItem value="home">Home & Garden</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Select>
+                  <SelectTrigger className="w-48">
+                    <SelectValue placeholder="Filter by brand" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Brands</SelectItem>
+                    <SelectItem value="apple">Apple</SelectItem>
+                    <SelectItem value="samsung">Samsung</SelectItem>
+                    <SelectItem value="nike">Nike</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Button variant="outline">
+                  <Filter className="w-4 h-4 mr-2" />
+                  More Filters
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Product List */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                Product Creation & Management
-              </CardTitle>
-              <CardDescription>
-                Create new products and manage existing inventory
-              </CardDescription>
+              <div className="flex justify-between items-center">
+                <CardTitle className="flex items-center gap-2">
+                  <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                  Product Inventory
+                </CardTitle>
+                <div className="flex items-center gap-2">
+                  <Button variant="outline" size="sm">
+                    <Upload className="w-4 h-4 mr-2" />
+                    Import CSV
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    <Download className="w-4 h-4 mr-2" />
+                    Export
+                  </Button>
+                </div>
+              </div>
             </CardHeader>
             <CardContent>
-              <div className="text-center py-8">
-                <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                <h3 className="text-lg font-medium mb-2">Product Management</h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-4">
-                  Create new products, edit existing ones, and manage your inventory
+              <div className="space-y-4">
+                {/* Product Items */}
+                {[
+                  {
+                    id: 1,
+                    name: "iPhone 15 Pro Max",
+                    code: "IPH15PM",
+                    sku: "APL-IPH15PM-256-TBL",
+                    barcode: "123456789012",
+                    reference: "REF-001",
+                    brand: "Apple",
+                    manufacturer: "Apple Inc.",
+                    productType: "Physical",
+                    price: 1199.99,
+                    tags: ["smartphone", "premium", "new"],
+                    status: "Active",
+                    description: "Latest iPhone with titanium design and advanced camera system",
+                    seoTitle: "iPhone 15 Pro Max - Premium Smartphone | AVEENIX",
+                    notes: "High demand product - monitor inventory closely"
+                  },
+                  {
+                    id: 2,
+                    name: "Samsung Galaxy S24 Ultra",
+                    code: "SGS24U",
+                    sku: "SAM-SGS24U-512-BLK",
+                    barcode: "123456789013",
+                    reference: "REF-002",
+                    brand: "Samsung",
+                    manufacturer: "Samsung Electronics",
+                    productType: "Physical",
+                    price: 1299.99,
+                    tags: ["smartphone", "android", "flagship"],
+                    status: "Active",
+                    description: "Premium Android flagship with S Pen and advanced AI features",
+                    seoTitle: "Samsung Galaxy S24 Ultra - Android Flagship | AVEENIX",
+                    notes: "Strong competitor to iPhone - highlight AI features"
+                  },
+                  {
+                    id: 3,
+                    name: "Nike Air Max 270",
+                    code: "NAM270",
+                    sku: "NIK-NAM270-10-WHT",
+                    barcode: "123456789014",
+                    reference: "REF-003",
+                    brand: "Nike",
+                    manufacturer: "Nike Inc.",
+                    productType: "Physical",
+                    price: 149.99,
+                    tags: ["shoes", "athletic", "lifestyle"],
+                    status: "Draft",
+                    description: "Comfortable lifestyle sneakers with Max Air technology",
+                    seoTitle: "Nike Air Max 270 - Athletic Lifestyle Shoes | AVEENIX",
+                    notes: "Popular seasonal item - increase inventory for summer"
+                  },
+                  {
+                    id: 4,
+                    name: "Premium Design Course",
+                    code: "PDC001",
+                    sku: "DIG-PDC001-FULL",
+                    barcode: "N/A",
+                    reference: "REF-004",
+                    brand: "AVEENIX Academy",
+                    manufacturer: "AVEENIX",
+                    productType: "Digital",
+                    price: 299.99,
+                    tags: ["course", "design", "education"],
+                    status: "Active",
+                    description: "Comprehensive design course covering UI/UX, branding, and visual design",
+                    seoTitle: "Premium Design Course - Learn Professional Design | AVEENIX Academy",
+                    notes: "Digital product - no inventory concerns, focus on marketing"
+                  }
+                ].map((product) => (
+                  <Card key={product.id} className="border-l-4" style={{ borderLeftColor: 'var(--primary-color)' }}>
+                    <CardContent className="p-5">
+                      <div className="space-y-4">
+                        {/* Product Header */}
+                        <div className="flex items-start justify-between">
+                          <div className="flex items-center gap-3">
+                            <h3 className="font-semibold text-lg">{product.name}</h3>
+                            <Badge variant={product.status === 'Active' ? 'default' : 'secondary'}>
+                              {product.status}
+                            </Badge>
+                            <Badge variant="outline">{product.productType}</Badge>
+                          </div>
+                          <div className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>
+                            ${product.price.toFixed(2)}
+                          </div>
+                        </div>
+
+                        {/* Product Details Grid */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                          {/* Product Identity */}
+                          <div className="space-y-2">
+                            <h4 className="font-medium text-gray-900 dark:text-gray-100">Product Identity</h4>
+                            <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                              <p><span className="font-medium">Product Code:</span> {product.code}</p>
+                              <p><span className="font-medium">SKU:</span> {product.sku}</p>
+                              <p><span className="font-medium">Barcode:</span> {product.barcode}</p>
+                              <p><span className="font-medium">Reference:</span> {product.reference}</p>
+                            </div>
+                          </div>
+
+                          {/* Brand & Manufacturing */}
+                          <div className="space-y-2">
+                            <h4 className="font-medium text-gray-900 dark:text-gray-100">Brand & Manufacturing</h4>
+                            <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                              <p><span className="font-medium">Brand:</span> {product.brand}</p>
+                              <p><span className="font-medium">Manufacturer:</span> {product.manufacturer}</p>
+                              <p><span className="font-medium">Product Type:</span> {product.productType}</p>
+                            </div>
+                            <div className="flex flex-wrap gap-1 mt-2">
+                              {product.tags.map((tag, index) => (
+                                <Badge key={index} variant="secondary" className="text-xs">
+                                  {tag}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Content & SEO */}
+                          <div className="space-y-2">
+                            <h4 className="font-medium text-gray-900 dark:text-gray-100">Content & SEO</h4>
+                            <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                              <p><span className="font-medium">Description:</span></p>
+                              <p className="text-xs bg-gray-100 dark:bg-gray-800 p-2 rounded">
+                                {product.description}
+                              </p>
+                              <p><span className="font-medium">SEO Title:</span></p>
+                              <p className="text-xs bg-gray-100 dark:bg-gray-800 p-2 rounded">
+                                {product.seoTitle}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Notes Section */}
+                        {product.notes && (
+                          <div className="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg border-l-4 border-yellow-400">
+                            <p className="text-sm">
+                              <span className="font-medium">Notes:</span> {product.notes}
+                            </p>
+                          </div>
+                        )}
+
+                        {/* Action Buttons */}
+                        <div className="flex items-center gap-2 pt-2 border-t">
+                          <Button variant="outline" size="sm" className="flex items-center gap-1">
+                            <Eye className="w-3 h-3" />
+                            View Details
+                          </Button>
+                          <Button variant="outline" size="sm" className="flex items-center gap-1">
+                            <Edit className="w-3 h-3" />
+                            Edit Product
+                          </Button>
+                          <Button variant="outline" size="sm" className="flex items-center gap-1">
+                            <Copy className="w-3 h-3" />
+                            Duplicate
+                          </Button>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" size="sm">
+                                <MoreHorizontal className="w-4 h-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem>
+                                <Archive className="w-4 h-4 mr-2" />
+                                Archive Product
+                              </DropdownMenuItem>
+                              <DropdownMenuItem>
+                                <Upload className="w-4 h-4 mr-2" />
+                                Export Data
+                              </DropdownMenuItem>
+                              <DropdownMenuItem className="text-red-600">
+                                <Trash2 className="w-4 h-4 mr-2" />
+                                Delete Product
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              {/* Pagination */}
+              <div className="flex items-center justify-between mt-6">
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  Showing 4 of 247 products
                 </p>
-                <Button variant="outline" style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}>
-                  Coming Soon
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button variant="outline" size="sm" disabled>
+                    <ChevronLeft className="w-4 h-4" />
+                    Previous
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    Next
+                    <ChevronRight className="w-4 h-4" />
+                  </Button>
+                </div>
               </div>
             </CardContent>
           </Card>

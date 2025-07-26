@@ -59,6 +59,16 @@ export const products = pgTable("products", {
   categoryMapping: jsonb("category_mapping").$type<string[]>(), // Array of unified categories
   platformSpecificData: jsonb("platform_specific_data").$type<Record<string, any>>(), // Store platform-specific fields
   
+  // Additional Product Identity Fields (as requested)
+  productCode: text("product_code"), // Product Code
+  sku: text("sku"), // SKU
+  barcode: text("barcode"), // Barcode
+  reference: text("reference"), // Reference
+  manufacturer: text("manufacturer"), // Manufacturer
+  productTags: jsonb("product_tags").$type<string[]>(), // Product Tags as array
+  seoField: text("seo_field"), // SEO Field
+  notes: text("notes"), // Notes
+  
   // Inventory & Sync Management
   stockQuantity: integer("stock_quantity").default(0),
   isInStock: boolean("is_in_stock").default(true),
