@@ -1009,152 +1009,133 @@ export default function ProductManagement() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 min-w-0">
-                {/* Connection Status Section */}
-                <div className="space-y-3 min-w-0 overflow-hidden">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-                    <h3 className="font-medium truncate">Connection Status</h3>
-                  </div>
-                  
-                  {testLoading ? (
-                    <div className="flex items-center gap-2 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded">
-                      <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
-                      <span className="text-sm">Testing connection...</span>
+              <div className="space-y-4">
+                {/* Top Row - Connection Status and Import Controls */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Connection Status Section */}
+                  <div className="space-y-3 min-w-0 overflow-hidden">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+                      <h3 className="font-medium truncate">Connection Status</h3>
                     </div>
-                  ) : connectionTest?.success ? (
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded">
-                        <CheckCircle className="w-4 h-4 text-green-600" />
-                        <span className="font-medium text-green-800 dark:text-green-200 text-sm">
-                          Connected Successfully
+                    
+                    {testLoading ? (
+                      <div className="flex items-center gap-2 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded">
+                        <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
+                        <span className="text-sm">Testing connection...</span>
+                      </div>
+                    ) : connectionTest?.success ? (
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded">
+                          <CheckCircle className="w-4 h-4 text-green-600" />
+                          <span className="font-medium text-green-800 dark:text-green-200 text-sm">
+                            Connected Successfully
+                          </span>
+                        </div>
+                        {(() => {
+                          // Use real overview statistics instead of filtered products array
+                          const totalImported = overviewStats?.totalProducts || 0;
+                          const pendingCount = overviewStats?.pendingProducts || 0;
+                          const publishedCount = overviewStats?.publishedProducts || 0;
+                          
+                          return (
+                            <p className="text-xs text-gray-600 dark:text-gray-400 px-3 truncate">
+                              {totalImported} imported • {pendingCount} pending • {publishedCount} published
+                            </p>
+                          );
+                        })()}
+                        <div className="px-3">
+                          <Badge variant="outline" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
+                            Connection Active
+                          </Badge>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-2 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded">
+                        <AlertCircle className="w-4 h-4 text-red-500" />
+                        <span className="text-red-600 dark:text-red-400 font-medium text-sm">
+                          Connection Failed
                         </span>
                       </div>
-                      {(() => {
-                        // Use real overview statistics instead of filtered products array
-                        const totalImported = overviewStats?.totalProducts || 0;
-                        const pendingCount = overviewStats?.pendingProducts || 0;
-                        const publishedCount = overviewStats?.publishedProducts || 0;
-                        
-                        return (
-                          <p className="text-xs text-gray-600 dark:text-gray-400 px-3 truncate">
-                            {totalImported} imported • {pendingCount} pending • {publishedCount} published
-                          </p>
-                        );
-                      })()}
-                      <div className="px-3">
-                        <Badge variant="outline" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
-                          Connection Active
-                        </Badge>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="flex items-center gap-2 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded">
-                      <AlertCircle className="w-4 h-4 text-red-500" />
-                      <span className="text-red-600 dark:text-red-400 font-medium text-sm">
-                        Connection Failed
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Import Controls Section */}
-                <div className="space-y-3 min-w-0 overflow-hidden">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-                    <h3 className="font-medium truncate">Import Products</h3>
+                    )}
                   </div>
-                  
-                  {connectionTest?.success && (
-                    <div className="space-y-3">
-                      <Button 
-                        onClick={handleImport} 
-                        disabled={!connectionTest?.success || importMutation.isPending}
-                        size="sm"
-                        className="w-full"
-                        style={{ 
-                          backgroundColor: 'var(--primary-color)', 
-                          borderColor: 'var(--primary-color)' 
-                        }}
-                      >
-                        {importMutation.isPending ? (
-                          <Loader2 className="w-3 h-3 mr-2 animate-spin" />
-                        ) : (
-                          <Download className="w-3 h-3 mr-2" />
-                        )}
-                        Import Products
-                      </Button>
-                      
-                      <div className="flex items-center justify-center gap-2 p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
-                        {getImportStatusIcon(importStatus)}
-                        <span className="text-xs capitalize">{importStatus === 'idle' ? 'Ready' : importStatus}</span>
-                      </div>
+
+                  {/* Import Controls Section */}
+                  <div className="space-y-3 min-w-0 overflow-hidden">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+                      <h3 className="font-medium truncate">Import Products</h3>
                     </div>
-                  )}
+                    
+                    {connectionTest?.success && (
+                      <div className="space-y-3">
+                        <Button 
+                          onClick={handleImport} 
+                          disabled={!connectionTest?.success || importMutation.isPending}
+                          size="sm"
+                          className="w-full"
+                          style={{ 
+                            backgroundColor: 'var(--primary-color)', 
+                            borderColor: 'var(--primary-color)' 
+                          }}
+                        >
+                          {importMutation.isPending ? (
+                            <Loader2 className="w-3 h-3 mr-2 animate-spin" />
+                          ) : (
+                            <Download className="w-3 h-3 mr-2" />
+                          )}
+                          Import Products
+                        </Button>
+                        
+                        <div className="flex items-center justify-center gap-2 p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
+                          {getImportStatusIcon(importStatus)}
+                          <span className="text-xs capitalize">{importStatus === 'idle' ? 'Ready' : importStatus}</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
-                {/* Today's Import Activity */}
+                {/* Bottom Row - Today's Import Activity (Full Width) */}
                 <div className="space-y-3 min-w-0 overflow-hidden">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
                     <h3 className="font-medium truncate">Today's Import Activity</h3>
                   </div>
                   
-                  <div className="space-y-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     {/* Imported Today - Real Data */}
                     {(() => {
                       const totalImported = importedIds.length || 0;
                       
                       return (
-                        <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm min-w-0">
+                        <div className="flex items-center justify-between p-3 bg-green-50 dark:bg-green-900/20 rounded text-sm min-w-0">
                           <span className="text-green-800 dark:text-green-200 font-medium truncate">✅ Imported Today</span>
                           <span className="text-green-800 dark:text-green-200 font-bold flex-shrink-0 ml-2">{totalImported}</span>
                         </div>
                       );
                     })()}
                     
-                    {/* Current Page Status */}
-                    {(() => {
-                      const totalProducts = wooProducts?.length || 0;
-                      const importedCount = wooProducts?.filter((product: WooCommerceProduct) => importedIds.includes(product.id.toString())).length || 0;
-                      const availableCount = totalProducts - importedCount;
-                      
-                      return (
-                        <>
-                          <div className="flex items-center justify-between p-2 bg-blue-50 dark:bg-blue-900/20 rounded text-sm min-w-0">
-                            <span className="text-blue-800 dark:text-blue-200 font-medium truncate">Pending Approval</span>
-                            <span className="text-blue-800 dark:text-blue-200 font-bold flex-shrink-0 ml-2">{overviewStats?.pendingProducts || 0}</span>
-                          </div>
-                          
-                          <div className="flex items-center justify-between p-2 bg-red-50 dark:bg-red-900/20 rounded text-sm min-w-0">
-                            <span className="text-red-800 dark:text-red-200 font-medium truncate">Rejected</span>
-                            <span className="text-red-800 dark:text-red-200 font-bold flex-shrink-0 ml-2">{overviewStats?.rejectedProducts || 0}</span>
-                          </div>
-                          
-                          <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
-                            {(() => {
-                              const totalImported = wooProducts?.filter((product: WooCommerceProduct) => importedIds.includes(product.id.toString())).length || 0;
-                              const currentTime = new Date().toLocaleTimeString('en-US', { 
-                                hour: '2-digit', 
-                                minute: '2-digit',
-                                hour12: true 
-                              });
-                              
-                              return (
-                                <p className="text-xs text-gray-600 dark:text-gray-400">
-                                  <span className="font-medium truncate block" style={{ color: 'var(--primary-color)' }}>
-                                    Live Connection Active
-                                  </span>
-                                  <span className="truncate block">
-                                    {overviewStats?.publishedProducts || 0} products published
-                                  </span>
-                                </p>
-                              );
-                            })()}
-                          </div>
-                        </>
-                      );
-                    })()}
+                    <div className="flex items-center justify-between p-3 bg-blue-50 dark:bg-blue-900/20 rounded text-sm min-w-0">
+                      <span className="text-blue-800 dark:text-blue-200 font-medium truncate">Pending Approval</span>
+                      <span className="text-blue-800 dark:text-blue-200 font-bold flex-shrink-0 ml-2">{overviewStats?.pendingProducts || 0}</span>
+                    </div>
+                    
+                    <div className="flex items-center justify-between p-3 bg-red-50 dark:bg-red-900/20 rounded text-sm min-w-0">
+                      <span className="text-red-800 dark:text-red-200 font-medium truncate">Rejected</span>
+                      <span className="text-red-800 dark:text-red-200 font-bold flex-shrink-0 ml-2">{overviewStats?.rejectedProducts || 0}</span>
+                    </div>
+                    
+                    <div className="p-3 bg-gray-50 dark:bg-gray-800/50 rounded min-w-0">
+                      <p className="text-xs text-gray-600 dark:text-gray-400">
+                        <span className="font-medium truncate block" style={{ color: 'var(--primary-color)' }}>
+                          Live Connection
+                        </span>
+                        <span className="truncate block">
+                          {overviewStats?.publishedProducts || 0} published
+                        </span>
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
