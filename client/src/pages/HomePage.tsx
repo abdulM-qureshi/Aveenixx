@@ -214,8 +214,8 @@ export default function HomePage() {
               <section>
                 <SectionHeader title="Recently Added" icon={Zap} viewAllLink="/shop" />
                 {isLoadingRecent ? (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-6">
-                    {[...Array(5)].map((_, i) => (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-6">
+                    {[...Array(6)].map((_, i) => (
                       <div key={i} className="bg-white dark:bg-gray-800 rounded-lg p-4 animate-pulse">
                         <div className="aspect-square bg-gray-200 dark:bg-gray-700 rounded-md mb-3"></div>
                         <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded mb-2"></div>
@@ -224,8 +224,8 @@ export default function HomePage() {
                     ))}
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-6">
-                    {recentProducts.slice(0, isMobile ? 4 : 5).map((product: any) => (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-6">
+                    {recentProducts.slice(0, isMobile ? 4 : 6).map((product: any) => (
                       <ProductCard 
                         key={product.id} 
                         product={product}
