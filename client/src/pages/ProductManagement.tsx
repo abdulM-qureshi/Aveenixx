@@ -1506,9 +1506,24 @@ export default function ProductManagement() {
                         Import Workspace Ready
                       </h3>
                       <p className="text-gray-600 dark:text-gray-400 mb-4 max-w-lg mx-auto leading-relaxed">
-                        This workspace will populate with imported products awaiting processing. 
-                        Once you import products, they'll appear here temporarily before moving to your active catalog.
+                        Universal product gateway for all product types: Affiliate, Dropship, Physical, Consumable, Service, Digital, Custom, and Multivendor. 
+                        All imported products appear here before moving to your active catalog.
                       </p>
+                      
+                      {/* Product Type Legend */}
+                      <div className="mb-6 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                        <h4 className="text-sm font-medium mb-3 text-gray-700 dark:text-gray-300">Supported Product Types:</h4>
+                        <div className="flex flex-wrap gap-2 justify-center">
+                          <Badge className="bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 text-xs">🔗 Affiliate</Badge>
+                          <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 text-xs">📦 Dropship</Badge>
+                          <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 text-xs">📋 Physical</Badge>
+                          <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200 text-xs">🔄 Consumable</Badge>
+                          <Badge className="bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200 text-xs">⚙️ Service</Badge>
+                          <Badge className="bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200 text-xs">💾 Digital</Badge>
+                          <Badge className="bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200 text-xs">🔧 Custom</Badge>
+                          <Badge className="bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200 text-xs">🏪 Multivendor</Badge>
+                        </div>
+                      </div>
                       {/* Debug info */}
                       <div className="text-xs text-gray-500 mb-6 p-3 bg-gray-100 dark:bg-gray-800 rounded">
                         <strong>Debug Info:</strong><br/>
