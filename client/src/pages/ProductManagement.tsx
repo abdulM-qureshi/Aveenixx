@@ -309,6 +309,7 @@ export default function ProductManagement() {
   const [importStatus, setImportStatus] = useState<'idle' | 'importing' | 'success' | 'error'>('idle');
   const [importFilter, setImportFilter] = useState<'all' | 'unimported' | 'imported'>('all');
   const [showSourceProducts, setShowSourceProducts] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
   
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -386,6 +387,10 @@ export default function ProductManagement() {
       queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
       queryClient.invalidateQueries({ queryKey: ['/api/products'] });
       setSelectedProducts([]);
+      setIsProcessing(false);
+    },
+    onError: () => {
+      setIsProcessing(false);
     },
   });
 
@@ -407,6 +412,10 @@ export default function ProductManagement() {
       setSelectedProducts([]);
       setRejectionDialog({ open: false });
       setRejectionReason('');
+      setIsProcessing(false);
+    },
+    onError: () => {
+      setIsProcessing(false);
     },
   });
 
@@ -1170,11 +1179,74 @@ export default function ProductManagement() {
                       </Badge>
                     </div>
                     
+                    {/* Bulk Actions Bar */}
+                    <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg mb-4">
+                      <div className="flex items-center gap-3">
+                        <Checkbox
+                          checked={selectedProducts.length === pendingImportedProducts.length && pendingImportedProducts.length > 0}
+                          onCheckedChange={(checked) => {
+                            if (checked) {
+                              setSelectedProducts(pendingImportedProducts.map((p: any) => p.id));
+                            } else {
+                              setSelectedProducts([]);
+                            }
+                          }}
+                        />
+                        <span className="text-sm font-medium">
+                          Select All ({selectedProducts.length} of {pendingImportedProducts.length})
+                        </span>
+                      </div>
+                      
+                      {selectedProducts.length > 0 && (
+                        <div className="flex items-center gap-2">
+                          <Button
+                            size="sm"
+                            onClick={() => {
+                              setIsProcessing(true);
+                              approveMutation.mutate(selectedProducts);
+                            }}
+                            disabled={isProcessing || approveMutation.isPending}
+                            style={{ 
+                              backgroundColor: 'var(--primary-color)', 
+                              borderColor: 'var(--primary-color)' 
+                            }}
+                          >
+                            {approveMutation.isPending ? (
+                              <Loader2 className="w-4 h-4 mr-1 animate-spin" />
+                            ) : (
+                              <CheckCircle className="w-4 h-4 mr-1" />
+                            )}
+                            Bulk Approve ({selectedProducts.length})
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="destructive"
+                            onClick={() => setRejectionDialog({ open: true })}
+                            disabled={isProcessing}
+                          >
+                            <XCircle className="w-4 h-4 mr-1" />
+                            Bulk Reject ({selectedProducts.length})
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {pendingImportedProducts.map((product: any) => (
                         <Card key={product.id} className="hover:shadow-md transition-shadow">
                           <CardContent className="p-4">
                             <div className="flex items-start gap-3">
+                              <Checkbox
+                                checked={selectedProducts.includes(product.id)}
+                                onCheckedChange={(checked) => {
+                                  if (checked) {
+                                    setSelectedProducts(prev => [...prev, product.id]);
+                                  } else {
+                                    setSelectedProducts(prev => prev.filter(id => id !== product.id));
+                                  }
+                                }}
+                                className="mt-1"
+                              />
                               <img
                                 src={product.imageUrl || '/placeholder-product.jpg'}
                                 alt={product.name}
@@ -1183,10 +1255,64 @@ export default function ProductManagement() {
                               <div className="flex-1 min-w-0">
                                 <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
                                 <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">${product.price}</p>
-                                <Badge variant="secondary" className="text-xs">
+                                <Badge variant="secondary" className="text-xs mb-2">
                                   <Clock className="w-3 h-3 mr-1" />
                                   Pending Processing
                                 </Badge>
+                                
+                                {/* Individual Action Buttons */}
+                                <div className="flex items-center gap-1 mt-2 flex-wrap">
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => {
+                                      setIsProcessing(true);
+                                      approveMutation.mutate([product.id]);
+                                    }}
+                                    disabled={isProcessing}
+                                    className="text-xs px-2 py-1 h-auto"
+                                    style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                                  >
+                                    <CheckCircle className="w-3 h-3 mr-1" />
+                                    Approve
+                                  </Button>
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => {
+                                      setSelectedProducts([product.id]);
+                                      setRejectionDialog({ open: true, productId: product.id });
+                                    }}
+                                    disabled={isProcessing}
+                                    className="text-xs px-2 py-1 h-auto border-red-300 text-red-600 hover:bg-red-50"
+                                  >
+                                    <XCircle className="w-3 h-3 mr-1" />
+                                    Reject
+                                  </Button>
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => {
+                                      if (product.affiliateUrl) {
+                                        window.open(product.affiliateUrl, '_blank');
+                                      }
+                                    }}
+                                    disabled={!product.affiliateUrl}
+                                    className="text-xs px-2 py-1 h-auto"
+                                  >
+                                    <ExternalLink className="w-3 h-3 mr-1" />
+                                    View Original
+                                  </Button>
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => setIntelligenceProductId(product.id)}
+                                    className="text-xs px-2 py-1 h-auto border-amber-300 text-amber-600 hover:bg-amber-50"
+                                  >
+                                    <Brain className="w-3 h-3 mr-1" />
+                                    Intelligence
+                                  </Button>
+                                </div>
                               </div>
                             </div>
                           </CardContent>
