@@ -321,6 +321,8 @@ export default function ProductManagement() {
         return fetch('/api/product-management/products?status=all').then(res => res.json());
       } else if (activeTab === 'overview') {
         return Promise.resolve([]); // Overview doesn't need product list
+      } else if (activeTab === 'import') {
+        return fetch('/api/product-management/products?status=pending').then(res => res.json()); // Show pending products in import tab
       } else {
         return fetch(`/api/product-management/products?status=${activeTab}`).then(res => res.json());
       }
@@ -1085,8 +1087,10 @@ export default function ProductManagement() {
             </CardHeader>
             <CardContent>
               {(() => {
-                // Check if there are any imported products in pending status
-                const pendingImportedProducts: any[] = []; // This will show imported products awaiting approval
+                // Show actual imported products that are pending processing
+                const pendingImportedProducts = products.filter((product: Product) => 
+                  product.approvalStatus === 'pending' && product.sourcePlatform === 'woocommerce'
+                );
                 
                 if (pendingImportedProducts.length === 0) {
                   return (
@@ -1097,10 +1101,14 @@ export default function ProductManagement() {
                       <h3 className="text-xl font-semibold mb-3 text-gray-900 dark:text-gray-100">
                         Import Workspace Ready
                       </h3>
-                      <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-lg mx-auto leading-relaxed">
+                      <p className="text-gray-600 dark:text-gray-400 mb-4 max-w-lg mx-auto leading-relaxed">
                         This workspace will populate with imported products awaiting processing. 
                         Once you import products, they'll appear here temporarily before moving to your active catalog.
                       </p>
+                      {/* Debug info */}
+                      <div className="text-xs text-gray-500 mb-6">
+                        Debug: Found {products.length} total products, {products.filter((p: Product) => p.approvalStatus === 'pending').length} pending, {products.filter((p: Product) => p.sourcePlatform === 'woocommerce').length} from WooCommerce
+                      </div>
                       <div className="flex flex-col sm:flex-row gap-3 items-center justify-center">
                         <Button 
                           onClick={handleImport}
