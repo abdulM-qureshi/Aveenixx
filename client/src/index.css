@@ -65,18 +65,6 @@ body {
   box-sizing: border-box;
 }
 
-/* Force content containment in product management */
-.product-management-container {
-  overflow-x: hidden !important;
-  max-width: 100% !important;
-  width: 100% !important;
-}
-
-.product-management-container * {
-  overflow-x: hidden !important;
-  max-width: 100% !important;
-}
-
 /* Smooth theme color transitions */
 :root {
   --theme-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
