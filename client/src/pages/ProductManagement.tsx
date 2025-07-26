@@ -458,8 +458,12 @@ export default function ProductManagement() {
           title: "Import Successful",
           description: `Successfully imported ${data.imported} products from WooCommerce.`,
         });
-        queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
-        queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
+        // Add small delay then invalidate cache to ensure data is saved
+        setTimeout(() => {
+          queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+          queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
+          queryClient.invalidateQueries({ queryKey: ['/api/woocommerce/imported-ids'] });
+        }, 100);
       } else {
         setImportStatus('error');
         toast({
@@ -1146,13 +1150,11 @@ export default function ProductManagement() {
                         <strong>Debug Info:</strong><br/>
                         Total products in system: {products.length}<br/>
                         Pending products: {products.filter((p: Product) => p.approvalStatus === 'pending').length}<br/>
-                        Approved products: {products.filter((p: Product) => p.approvalStatus === 'approved').length}<br/>
-                        Published products: {products.filter((p: Product) => p.approvalStatus === 'published').length}<br/>
                         WooCommerce products: {products.filter((p: Product) => p.sourcePlatform === 'woocommerce').length}<br/>
-                        Pending WooCommerce: {pendingImportedProducts.length}<br/>
-                        WooCommerce API products: {wooProducts?.length || 0}<br/>
-                        Imported IDs count: {importedIds.length}<br/>
-                        Loading: {isLoading ? 'Yes' : 'No'}
+                        <strong>TARGET: Pending WooCommerce: {pendingImportedProducts.length}</strong><br/>
+                        Products with sourcePlatform: {products.map((p: Product) => p.sourcePlatform).join(', ')}<br/>
+                        Loading: {isLoading ? 'Yes' : 'No'}<br/>
+                        Last import status: {importStatus}
                       </div>
                       <div className="flex flex-col sm:flex-row gap-3 items-center justify-center">
                         <Button 
