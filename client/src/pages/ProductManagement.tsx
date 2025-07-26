@@ -925,92 +925,7 @@ export default function ProductManagement() {
                 </Card>
               </div>
 
-              {/* WooCommerce Connection Status & Recent Activity - Two Column Layout */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                {/* WooCommerce Connection Status */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <ExternalLink className="w-5 h-5" />
-                      WooCommerce Connection Status
-                    </CardTitle>
-                    <CardDescription>
-                      Store connection and import readiness
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    {testLoading ? (
-                      <div className="flex items-center gap-2">
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Testing connection...</span>
-                      </div>
-                    ) : connectionTest?.success ? (
-                      <div className="space-y-3">
-                        <div className="flex items-center gap-2">
-                          <CheckCircle className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-                          <span className="font-medium" style={{ color: 'var(--primary-color)' }}>
-                            Connected Successfully
-                          </span>
-                        </div>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
-                          Found {connectionTest.sampleProducts} products available for import
-                        </p>
-                        <div className="flex items-center gap-2">
-                          <Badge variant="outline" className="border-current" style={{ color: 'var(--primary-color)', backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
-                            Connection Active
-                          </Badge>
-                          <Button 
-                            size="sm" 
-                            onClick={() => setActiveTab('import')}
-                            style={{ 
-                              backgroundColor: 'var(--primary-color)', 
-                              borderColor: 'var(--primary-color)' 
-                            }}
-                            className="hover:opacity-90"
-                          >
-                            <Download className="w-4 h-4 mr-2" />
-                            Import Products
-                          </Button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-2">
-                        <AlertCircle className="w-4 h-4 text-red-500" />
-                        <span className="text-red-600 dark:text-red-400 font-medium">
-                          Connection Failed
-                        </span>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
 
-                {/* Recent Activity */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <AlertCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                      Recent Activity
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      {overviewStats?.recentActivity?.length > 0 ? (
-                        overviewStats.recentActivity.map((activity: any, index: number) => (
-                          <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                            {getStatusIcon(activity.type)}
-                            <div className="flex-1">
-                              <p className="text-sm font-medium">{activity.message}</p>
-                              <p className="text-xs text-gray-500">{activity.timestamp}</p>
-                            </div>
-                          </div>
-                        ))
-                      ) : (
-                        <p className="text-gray-500 text-center py-4">No recent activity</p>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
             </div>
           )}
         </TabsContent>
@@ -1344,6 +1259,36 @@ export default function ProductManagement() {
               </Card>
             )}
           </div>
+
+          {/* Recent Activity Section */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <AlertCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                Recent Activity
+              </CardTitle>
+              <CardDescription>
+                Latest import and product management activities
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {overviewStats?.recentActivity?.length > 0 ? (
+                  overviewStats.recentActivity.map((activity: any, index: number) => (
+                    <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                      {getStatusIcon(activity.type)}
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">{activity.message}</p>
+                        <p className="text-xs text-gray-500">{activity.timestamp}</p>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-gray-500 text-center py-4">No recent activity</p>
+                )}
+              </div>
+            </CardContent>
+          </Card>
 
           {/* WooCommerce Products Preview */}
           {connectionTest?.success && (
