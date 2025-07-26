@@ -37,7 +37,12 @@ import {
   RefreshCw,
   Calendar,
   Settings,
-  Plus
+  Plus,
+  Copy,
+  Archive,
+  MoreHorizontal,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 
 import { Input } from '@/components/ui/input';
