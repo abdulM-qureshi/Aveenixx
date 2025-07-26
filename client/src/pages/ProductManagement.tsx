@@ -563,63 +563,103 @@ export default function ProductManagement() {
 
   return (
     <div className="max-w-[1500px] mx-auto space-y-5 p-5 overflow-hidden">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold">Product Management</h2>
-          <p className="text-gray-600 dark:text-gray-400">
-            Manage imported products and approval workflow
-          </p>
-        </div>
-        
-        <div className="flex items-center gap-2">
-          {selectedProducts.length > 0 && (
-            <>
-              <Button 
-                onClick={() => approveMutation.mutate(selectedProducts)}
-                disabled={approveMutation.isPending}
-                style={{ 
-                  backgroundColor: 'var(--primary-color)', 
-                  borderColor: 'var(--primary-color)' 
-                }}
-                className="hover:opacity-90"
-              >
-                {approveMutation.isPending ? (
-                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                ) : (
-                  <CheckCircle className="w-4 h-4 mr-2" />
-                )}
-                Approve ({selectedProducts.length})
-              </Button>
-              
-              <Button 
-                onClick={() => setRejectionDialog({ open: true })}
-                disabled={rejectMutation.isPending}
-                variant="destructive"
-              >
-                <XCircle className="w-4 h-4 mr-2" />
-                Reject ({selectedProducts.length})
-              </Button>
-              
-              {activeTab === 'approved' && (
+      {/* Welcome Banner */}
+      <div className="bg-gradient-to-r from-blue-50 to-indigo-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-6 border border-blue-200 dark:border-gray-600 mb-6">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="p-3 bg-white dark:bg-gray-800 rounded-full shadow-sm">
+              <Package className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Product Management</h2>
+              <p className="text-gray-600 dark:text-gray-300 mt-1">
+                Manage imported products and approval workflow with comprehensive tools
+              </p>
+            </div>
+          </div>
+          
+          <div className="hidden md:flex items-center gap-2">
+            {selectedProducts.length > 0 && (
+              <>
                 <Button 
-                  onClick={() => publishMutation.mutate(selectedProducts)}
-                  disabled={publishMutation.isPending}
+                  onClick={() => approveMutation.mutate(selectedProducts)}
+                  disabled={approveMutation.isPending}
                   style={{ 
                     backgroundColor: 'var(--primary-color)', 
                     borderColor: 'var(--primary-color)' 
                   }}
                   className="hover:opacity-90"
                 >
-                  {publishMutation.isPending ? (
+                  {approveMutation.isPending ? (
                     <Loader2 className="w-4 h-4 animate-spin mr-2" />
                   ) : (
-                    <Eye className="w-4 h-4 mr-2" />
+                    <CheckCircle className="w-4 h-4 mr-2" />
                   )}
-                  Publish ({selectedProducts.length})
+                  Approve ({selectedProducts.length})
                 </Button>
-              )}
-            </>
-          )}
+                
+                <Button 
+                  onClick={() => setRejectionDialog({ open: true })}
+                  disabled={rejectMutation.isPending}
+                  variant="destructive"
+                >
+                  <XCircle className="w-4 h-4 mr-2" />
+                  Reject ({selectedProducts.length})
+                </Button>
+                
+                {activeTab === 'approved' && (
+                  <Button 
+                    onClick={() => publishMutation.mutate(selectedProducts)}
+                    disabled={publishMutation.isPending}
+                    style={{ 
+                      backgroundColor: 'var(--primary-color)', 
+                      borderColor: 'var(--primary-color)' 
+                    }}
+                    className="hover:opacity-90"
+                  >
+                    {publishMutation.isPending ? (
+                      <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                    ) : (
+                      <Eye className="w-4 h-4 mr-2" />
+                    )}
+                    Publish ({selectedProducts.length})
+                  </Button>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+        
+        {/* Quick Actions */}
+        <div className="flex flex-wrap gap-2 mt-6 pt-4 border-t border-blue-200 dark:border-gray-600">
+          <button 
+            className="inline-flex items-center px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm"
+            onClick={() => setActiveTab('import')}
+          >
+            <Download className="w-4 h-4 mr-1.5" />
+            Import Products
+          </button>
+          <button 
+            className="inline-flex items-center px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm"
+            onClick={() => setActiveTab('all-products')}
+          >
+            <Eye className="w-4 h-4 mr-1.5" />
+            View All Products
+          </button>
+          <button 
+            className="inline-flex items-center px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm"
+            onClick={() => setActiveTab('pending')}
+          >
+            <Clock className="w-4 h-4 mr-1.5" />
+            Pending Reviews
+          </button>
+          <button 
+            className="inline-flex items-center px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm"
+            onClick={() => setActiveTab('published')}
+          >
+            <Package className="w-4 h-4 mr-1.5" />
+            Published Items
+          </button>
         </div>
       </div>
 
