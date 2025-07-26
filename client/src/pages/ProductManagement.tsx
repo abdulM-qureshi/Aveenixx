@@ -1429,252 +1429,273 @@ export default function ProductManagement() {
 
         {/* Standard Product Management Tabs */}
         <TabsContent value={activeTab} className="space-y-4" style={{display: ['intelligence'].includes(activeTab) ? 'none' : 'block'}}>
-          {/* Bulk Actions */}
-          {products.length > 0 && (
+          {/* This section is now empty for Import tab - all functionality handled by Import Manager above */}
+          {activeTab === 'import' ? (
             <Card>
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <Checkbox
-                      checked={selectedProducts.length === products.length}
-                      onCheckedChange={handleSelectAll}
-                    />
-                    <span className="text-sm text-gray-600 dark:text-gray-400">
-                      {selectedProducts.length > 0 
-                        ? `${selectedProducts.length} of ${products.length} selected`
-                        : `${products.length} products`
-                      }
-                    </span>
-                  </div>
-                  
-                  {selectedProducts.length > 0 && (
-                    <Button variant="outline" size="sm" onClick={() => setSelectedProducts([])}>
-                      Clear Selection
-                    </Button>
-                  )}
+              <CardContent className="p-5">
+                <div className="text-center py-8">
+                  <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                  <h3 className="text-lg font-medium mb-2">Import Products</h3>
+                  <p className="text-gray-600 dark:text-gray-400 mb-4">
+                    Products imported from WooCommerce will appear in the Import Manager above for approval processing.
+                  </p>
+                  <Button variant="outline" onClick={() => setActiveTab('import')} style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}>
+                    <Plus className="w-4 h-4 mr-2" />
+                    Go to Import Section
+                  </Button>
                 </div>
               </CardContent>
             </Card>
-          )}
-
-          {/* Products List */}
-          {isLoading ? (
-            <Card>
-              <CardContent className="p-8 text-center">
-                <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
-                <p>Loading products...</p>
-              </CardContent>
-            </Card>
-          ) : products.length === 0 ? (
-            <Card>
-              <CardContent className="p-8 text-center">
-                <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                <h3 className="text-lg font-medium mb-2">No products found</h3>
-                <p className="text-gray-600 dark:text-gray-400">
-                  {`No ${activeTab} products at the moment.`}
-                </p>
-              </CardContent>
-            </Card>
           ) : (
-            <div className="space-y-3">
-              {products.map((product: Product) => (
-                <Card key={product.id} className="hover:shadow-md transition-shadow">
+            <>
+              {/* Bulk Actions for non-import tabs */}
+              {products.length > 0 && (
+                <Card>
                   <CardContent className="p-4">
-                    <div className="flex items-start gap-4">
-                      <Checkbox
-                        checked={selectedProducts.includes(product.id)}
-                        onCheckedChange={() => handleSelectProduct(product.id)}
-                      />
-                      
-                      <img
-                        src={product.imageUrl}
-                        alt={product.name}
-                        className="w-16 h-16 object-cover rounded-md"
-                      />
-                      
-                      <div className="flex-1">
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <h3 className="font-medium text-lg mb-1 truncate max-w-md">{product.name}</h3>
-                            <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2">
-                              <span>{product.brand}</span>
-                              <span>•</span>
-                              <span>{product.category}</span>
-                              <span>•</span>
-                              <span>${product.price}</span>
-                            </div>
-                            <div className="flex items-center gap-2 mb-2">
-                              {getStatusBadge(product.approvalStatus)}
-                              <Badge variant="outline">{product.sourcePlatform}</Badge>
-                              <Badge variant="outline">{product.productType}</Badge>
-                            </div>
-                            {product.rejectionReason && (
-                              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md p-2 mt-2">
-                                <div className="flex items-start gap-2">
-                                  <AlertCircle className="w-4 h-4 text-red-500 mt-0.5" />
-                                  <div className="text-sm">
-                                    <p className="font-medium text-red-800 dark:text-red-200">Rejection Reason:</p>
-                                    <p className="text-red-700 dark:text-red-300">{product.rejectionReason}</p>
-                                  </div>
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                          
-                          <div className="flex items-center gap-2">
-                            {product.approvalStatus === 'pending' && (
-                              <>
-                                <Button 
-                                  size="sm" 
-                                  onClick={() => approveMutation.mutate([product.id])}
-                                  style={{ 
-                                    backgroundColor: 'var(--primary-color)', 
-                                    borderColor: 'var(--primary-color)' 
-                                  }}
-                                  className="hover:opacity-90"
-                                >
-                                  <CheckCircle className="w-4 h-4 mr-1" />
-                                  Approve
-                                </Button>
-                                <Button 
-                                  size="sm" 
-                                  variant="destructive"
-                                  onClick={() => setRejectionDialog({ open: true, productId: product.id })}
-                                >
-                                  <XCircle className="w-4 h-4 mr-1" />
-                                  Reject
-                                </Button>
-                              </>
-                            )}
-
-                            {product.approvalStatus === 'rejected' && (
-                              <>
-                                <Button 
-                                  size="sm" 
-                                  onClick={() => approveMutation.mutate([product.id])}
-                                  style={{ 
-                                    backgroundColor: 'var(--primary-color)', 
-                                    borderColor: 'var(--primary-color)' 
-                                  }}
-                                  className="hover:opacity-90"
-                                >
-                                  <CheckCircle className="w-4 h-4 mr-1" />
-                                  Override Approve
-                                </Button>
-                                <Button 
-                                  size="sm" 
-                                  variant="outline"
-                                  onClick={() => {
-                                    // Move back to pending for re-review
-                                    const reconsiderMutation = async () => {
-                                      const response = await fetch('/api/product-management/reconsider', {
-                                        method: 'POST',
-                                        headers: { 'Content-Type': 'application/json' },
-                                        body: JSON.stringify({ productIds: [product.id] }),
-                                      });
-                                      if (response.ok) {
-                                        toast({
-                                          title: "Product Reconsidered",
-                                          description: "Product moved back to pending for review.",
-                                        });
-                                        queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
-                                      }
-                                    };
-                                    reconsiderMutation();
-                                  }}
-                                >
-                                  <RotateCcw className="w-4 h-4 mr-1" />
-                                  Reconsider
-                                </Button>
-                                <Button 
-                                  size="sm" 
-                                  variant="outline"
-                                  onClick={() => {
-                                    // Delete permanently
-                                    if (confirm('Are you sure you want to permanently delete this product?')) {
-                                      const deleteMutation = async () => {
-                                        const response = await fetch('/api/product-management/delete', {
-                                          method: 'DELETE',
-                                          headers: { 'Content-Type': 'application/json' },
-                                          body: JSON.stringify({ productIds: [product.id] }),
-                                        });
-                                        if (response.ok) {
-                                          toast({
-                                            title: "Product Deleted",
-                                            description: "Product permanently removed.",
-                                          });
-                                          queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
-                                        }
-                                      };
-                                      deleteMutation();
-                                    }
-                                  }}
-                                >
-                                  <Trash2 className="w-4 h-4 mr-1" />
-                                  Delete
-                                </Button>
-                              </>
-                            )}
-
-                            {(product.approvalStatus === 'approved' || product.approvalStatus === 'published') && (
-                              <Button 
-                                size="sm" 
-                                variant="outline"
-                                onClick={() => setRejectionDialog({ open: true, productId: product.id })}
-                              >
-                                <XCircle className="w-4 h-4 mr-1" />
-                                Reject
-                              </Button>
-                            )}
-                            {product.approvalStatus === 'approved' && (
-                              <Button 
-                                size="sm" 
-                                onClick={() => publishMutation.mutate([product.id])}
-                                style={{ 
-                                  backgroundColor: 'var(--primary-color)', 
-                                  borderColor: 'var(--primary-color)' 
-                                }}
-                                className="hover:opacity-90"
-                              >
-                                <Eye className="w-4 h-4 mr-1" />
-                                Publish
-                              </Button>
-                            )}
-                            {product.affiliateUrl && (
-                              <Button 
-                                size="sm" 
-                                variant="outline"
-                                onClick={() => window.open(product.affiliateUrl, '_blank')}
-                              >
-                                <Upload className="w-4 h-4 mr-1" />
-                                View Original
-                              </Button>
-                            )}
-                            <Button 
-                              size="sm" 
-                              variant="outline"
-                              onClick={() => {
-                                setIntelligenceProductId(product.id);
-                                setActiveTab('intelligence');
-                              }}
-                              style={{ 
-                                backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', 
-                                color: 'var(--primary-color)', 
-                                borderColor: 'var(--primary-color)' 
-                              }}
-                              className="hover:opacity-90"
-                            >
-                              <Brain className="w-4 h-4 mr-1" />
-                              Intelligence
-                            </Button>
-                          </div>
-                        </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <Checkbox
+                          checked={selectedProducts.length === products.length}
+                          onCheckedChange={handleSelectAll}
+                        />
+                        <span className="text-sm text-gray-600 dark:text-gray-400">
+                          {selectedProducts.length > 0 
+                            ? `${selectedProducts.length} of ${products.length} selected`
+                            : `${products.length} products`
+                          }
+                        </span>
                       </div>
+                      
+                      {selectedProducts.length > 0 && (
+                        <Button variant="outline" size="sm" onClick={() => setSelectedProducts([])}>
+                          Clear Selection
+                        </Button>
+                      )}
                     </div>
                   </CardContent>
                 </Card>
-              ))}
-            </div>
+              )}
+
+              {/* Products List for non-import tabs */}
+              {isLoading ? (
+                <Card>
+                  <CardContent className="p-8 text-center">
+                    <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
+                    <p>Loading products...</p>
+                  </CardContent>
+                </Card>
+              ) : products.length === 0 ? (
+                <Card>
+                  <CardContent className="p-8 text-center">
+                    <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                    <h3 className="text-lg font-medium mb-2">No products found</h3>
+                    <p className="text-gray-600 dark:text-gray-400">
+                      {`No ${activeTab} products at the moment.`}
+                    </p>
+                  </CardContent>
+                </Card>
+              ) : (
+                <div className="space-y-3">
+                  {products.map((product: Product) => (
+                    <Card key={product.id} className="hover:shadow-md transition-shadow">
+                      <CardContent className="p-4">
+                        <div className="flex items-start gap-4">
+                          <Checkbox
+                            checked={selectedProducts.includes(product.id)}
+                            onCheckedChange={() => handleSelectProduct(product.id)}
+                          />
+                          
+                          <img
+                            src={product.imageUrl}
+                            alt={product.name}
+                            className="w-16 h-16 object-cover rounded-md"
+                          />
+                          
+                          <div className="flex-1">
+                            <div className="flex items-start justify-between">
+                              <div>
+                                <h3 className="font-medium text-lg mb-1 truncate max-w-md">{product.name}</h3>
+                                <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2">
+                                  <span>{product.brand}</span>
+                                  <span>•</span>
+                                  <span>{product.category}</span>
+                                  <span>•</span>
+                                  <span>${product.price}</span>
+                                </div>
+                                <div className="flex items-center gap-2 mb-2">
+                                  {getStatusBadge(product.approvalStatus)}
+                                  <Badge variant="outline">{product.sourcePlatform}</Badge>
+                                  <Badge variant="outline">{product.productType}</Badge>
+                                </div>
+                                {product.rejectionReason && (
+                                  <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md p-2 mt-2">
+                                    <div className="flex items-start gap-2">
+                                      <AlertCircle className="w-4 h-4 text-red-500 mt-0.5" />
+                                      <div className="text-sm">
+                                        <p className="font-medium text-red-800 dark:text-red-200">Rejection Reason:</p>
+                                        <p className="text-red-700 dark:text-red-300">{product.rejectionReason}</p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                              
+                              <div className="flex items-center gap-2">
+                                {product.approvalStatus === 'pending' && (
+                                  <>
+                                    <Button 
+                                      size="sm" 
+                                      onClick={() => approveMutation.mutate([product.id])}
+                                      style={{ 
+                                        backgroundColor: 'var(--primary-color)', 
+                                        borderColor: 'var(--primary-color)' 
+                                      }}
+                                      className="hover:opacity-90"
+                                    >
+                                      <CheckCircle className="w-4 h-4 mr-1" />
+                                      Approve
+                                    </Button>
+                                    <Button 
+                                      size="sm" 
+                                      variant="destructive"
+                                      onClick={() => setRejectionDialog({ open: true, productId: product.id })}
+                                    >
+                                      <XCircle className="w-4 h-4 mr-1" />
+                                      Reject
+                                    </Button>
+                                  </>
+                                )}
+
+                                {product.approvalStatus === 'rejected' && (
+                                  <>
+                                    <Button 
+                                      size="sm" 
+                                      onClick={() => approveMutation.mutate([product.id])}
+                                      style={{ 
+                                        backgroundColor: 'var(--primary-color)', 
+                                        borderColor: 'var(--primary-color)' 
+                                      }}
+                                      className="hover:opacity-90"
+                                    >
+                                      <CheckCircle className="w-4 h-4 mr-1" />
+                                      Override Approve
+                                    </Button>
+                                    <Button 
+                                      size="sm" 
+                                      variant="outline"
+                                      onClick={() => {
+                                        // Move back to pending for re-review
+                                        const reconsiderMutation = async () => {
+                                          const response = await fetch('/api/product-management/reconsider', {
+                                            method: 'POST',
+                                            headers: { 'Content-Type': 'application/json' },
+                                            body: JSON.stringify({ productIds: [product.id] }),
+                                          });
+                                          if (response.ok) {
+                                            toast({
+                                              title: "Product Reconsidered",
+                                              description: "Product moved back to pending for review.",
+                                            });
+                                            queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+                                          }
+                                        };
+                                        reconsiderMutation();
+                                      }}
+                                    >
+                                      <RotateCcw className="w-4 h-4 mr-1" />
+                                      Reconsider
+                                    </Button>
+                                    <Button 
+                                      size="sm" 
+                                      variant="outline"
+                                      onClick={() => {
+                                        // Delete permanently
+                                        if (confirm('Are you sure you want to permanently delete this product?')) {
+                                          const deleteMutation = async () => {
+                                            const response = await fetch('/api/product-management/delete', {
+                                              method: 'DELETE',
+                                              headers: { 'Content-Type': 'application/json' },
+                                              body: JSON.stringify({ productIds: [product.id] }),
+                                            });
+                                            if (response.ok) {
+                                              toast({
+                                                title: "Product Deleted",
+                                                description: "Product permanently removed.",
+                                              });
+                                              queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+                                            }
+                                          };
+                                          deleteMutation();
+                                        }
+                                      }}
+                                    >
+                                      <Trash2 className="w-4 h-4 mr-1" />
+                                      Delete
+                                    </Button>
+                                  </>
+                                )}
+
+                                {(product.approvalStatus === 'approved' || product.approvalStatus === 'published') && (
+                                  <Button 
+                                    size="sm" 
+                                    variant="outline"
+                                    onClick={() => setRejectionDialog({ open: true, productId: product.id })}
+                                  >
+                                    <XCircle className="w-4 h-4 mr-1" />
+                                    Reject
+                                  </Button>
+                                )}
+                                {product.approvalStatus === 'approved' && (
+                                  <Button 
+                                    size="sm" 
+                                    onClick={() => publishMutation.mutate([product.id])}
+                                    style={{ 
+                                      backgroundColor: 'var(--primary-color)', 
+                                      borderColor: 'var(--primary-color)' 
+                                    }}
+                                    className="hover:opacity-90"
+                                  >
+                                    <Eye className="w-4 h-4 mr-1" />
+                                    Publish
+                                  </Button>
+                                )}
+                                {product.affiliateUrl && (
+                                  <Button 
+                                    size="sm" 
+                                    variant="outline"
+                                    onClick={() => window.open(product.affiliateUrl, '_blank')}
+                                  >
+                                    <Upload className="w-4 h-4 mr-1" />
+                                    View Original
+                                  </Button>
+                                )}
+                                <Button 
+                                  size="sm" 
+                                  variant="outline"
+                                  onClick={() => {
+                                    setIntelligenceProductId(product.id);
+                                    setActiveTab('intelligence');
+                                  }}
+                                  style={{ 
+                                    backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', 
+                                    color: 'var(--primary-color)', 
+                                    borderColor: 'var(--primary-color)' 
+                                  }}
+                                  className="hover:opacity-90"
+                                >
+                                  <Brain className="w-4 h-4 mr-1" />
+                                  Intelligence
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              )}
+            </>
           )}
         </TabsContent>
 
