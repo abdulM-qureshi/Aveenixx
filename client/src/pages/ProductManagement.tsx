@@ -697,7 +697,7 @@ export default function ProductManagement() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-1 gap-4">
                     <Button 
                       onClick={() => setActiveTab('import')}
                       className="h-16 flex flex-col gap-2 hover:opacity-90"
@@ -709,82 +709,9 @@ export default function ProductManagement() {
                       <Download className="w-5 h-5" />
                       <span>Import Now</span>
                     </Button>
-                    <Button 
-                      onClick={() => {
-                        if (selectedProducts.length > 0) {
-                          approveMutation.mutate(selectedProducts);
-                        }
-                      }}
-                      variant="outline"
-                      className="h-16 flex flex-col gap-2"
-                      style={{ 
-                        color: 'var(--primary-color)', 
-                        borderColor: 'var(--primary-color)' 
-                      }}
-                      disabled={selectedProducts.length === 0}
-                    >
-                      <CheckCircle className="w-5 h-5" />
-                      <span>Bulk Approve ({selectedProducts.length})</span>
-                    </Button>
-                    <Button 
-                      variant="outline"
-                      className="h-16 flex flex-col gap-2"
-                      style={{ 
-                        color: 'var(--primary-color)', 
-                        borderColor: 'var(--primary-color)' 
-                      }}
-                    >
-                      <FileText className="w-5 h-5" />
-                      <span>Export Report</span>
-                    </Button>
                   </div>
                 </CardContent>
               </Card>
-
-              {/* Alert Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <Card className="border-yellow-200 bg-yellow-50 dark:bg-yellow-900/10 dark:border-yellow-800">
-                  <CardContent className="p-4">
-                    <div className="flex items-center gap-3">
-                      <AlertTriangle className="w-6 h-6 text-yellow-600" />
-                      <div>
-                        <p className="font-medium text-yellow-800 dark:text-yellow-200">Low Stock Warning</p>
-                        <p className="text-sm text-yellow-600 dark:text-yellow-300">
-                          {products.filter((p: any) => parseInt(p.stock || '0') < 10).length} products below threshold
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-orange-200 bg-orange-50 dark:bg-orange-900/10 dark:border-orange-800">
-                  <CardContent className="p-4">
-                    <div className="flex items-center gap-3">
-                      <Clock className="w-6 h-6 text-orange-600" />
-                      <div>
-                        <p className="font-medium text-orange-800 dark:text-orange-200">Pending Reviews</p>
-                        <p className="text-sm text-orange-600 dark:text-orange-300">
-                          {products.filter((p: any) => p.approvalStatus === 'pending').length} products awaiting review
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-red-200 bg-red-50 dark:bg-red-900/10 dark:border-red-800">
-                  <CardContent className="p-4">
-                    <div className="flex items-center gap-3">
-                      <AlertCircle className="w-6 h-6 text-red-600" />
-                      <div>
-                        <p className="font-medium text-red-800 dark:text-red-200">Quality Issues</p>
-                        <p className="text-sm text-red-600 dark:text-red-300">
-                          {products.filter((p: any) => !p.description || p.description.length < 50).length} products need attention
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
 
               {/* Overview Statistics */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
