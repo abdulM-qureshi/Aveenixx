@@ -1161,7 +1161,7 @@ export default function ProductManagement() {
           </Card>
 
           {/* Dynamic Import Page - Shows imported products or empty state */}
-          <Card className="w-full max-w-full overflow-hidden">
+          <Card className="w-full overflow-hidden" style={{ maxWidth: '100%', width: '100%' }}>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
@@ -1171,8 +1171,8 @@ export default function ProductManagement() {
                 Dynamic import workflow - shows imported products awaiting processing, clears when products go live
               </CardDescription>
             </CardHeader>
-            <CardContent className="p-6 overflow-x-auto">
-              <div className="min-w-0 w-full">
+            <CardContent className="p-6 overflow-x-auto" style={{ maxWidth: '100%' }}>
+              <div className="min-w-0 w-full" style={{ maxWidth: '100%', overflow: 'hidden' }}>
               {(() => {
                 // Show actual imported products that are pending processing
                 const pendingImportedProducts = products.filter((product: Product) => 
@@ -1263,8 +1263,8 @@ export default function ProductManagement() {
                     </div>
                     
                     {/* Bulk Actions Bar */}
-                    <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg mb-4">
-                      <div className="flex items-center gap-3 flex-1 min-w-0">
+                    <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg mb-4 w-full" style={{ maxWidth: '100%' }}>
+                      <div className="flex items-center gap-3 flex-1 min-w-0 overflow-hidden">
                         <Checkbox
                           checked={selectedProducts.length === pendingImportedProducts.length && pendingImportedProducts.length > 0}
                           onCheckedChange={(checked) => {
@@ -1281,7 +1281,7 @@ export default function ProductManagement() {
                       </div>
                       
                       {selectedProducts.length > 0 && (
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 flex-shrink-0">
                           <Button
                             size="sm"
                             onClick={() => {
@@ -1293,22 +1293,24 @@ export default function ProductManagement() {
                               backgroundColor: 'var(--primary-color)', 
                               borderColor: 'var(--primary-color)' 
                             }}
+                            className="text-xs px-2 whitespace-nowrap"
                           >
                             {approveMutation.isPending ? (
                               <Loader2 className="w-4 h-4 mr-1 animate-spin" />
                             ) : (
                               <CheckCircle className="w-4 h-4 mr-1" />
                             )}
-                            Bulk Approve ({selectedProducts.length})
+                            Approve ({selectedProducts.length})
                           </Button>
                           <Button
                             size="sm"
                             variant="destructive"
                             onClick={() => setRejectionDialog({ open: true })}
                             disabled={isProcessing}
+                            className="text-xs px-2 whitespace-nowrap"
                           >
                             <XCircle className="w-4 h-4 mr-1" />
-                            Bulk Reject ({selectedProducts.length})
+                            Reject ({selectedProducts.length})
                           </Button>
                         </div>
                       )}
@@ -1317,7 +1319,7 @@ export default function ProductManagement() {
                     {/* Professional List Format */}
                     <div className="space-y-3 w-full">
                       {pendingImportedProducts.map((product: any) => (
-                        <div key={product.id} className="flex items-center gap-2 sm:gap-4 p-3 sm:p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors min-w-0">
+                        <div key={product.id} className="flex items-center gap-2 sm:gap-4 p-3 sm:p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors min-w-0 w-full" style={{ maxWidth: '100%', overflow: 'hidden' }}>
                           {/* Checkbox */}
                           <Checkbox
                             checked={selectedProducts.includes(product.id)}
