@@ -1261,9 +1261,9 @@ export default function ProductManagement() {
                     </div>
 
                     {/* Professional List Format */}
-                    <div className="space-y-3">
+                    <div className="space-y-3 w-full overflow-hidden">
                       {pendingImportedProducts.map((product: any) => (
-                        <div key={product.id} className="flex items-center gap-4 p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                        <div key={product.id} className="flex items-center gap-2 sm:gap-4 p-3 sm:p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors min-w-0 w-full">
                           {/* Checkbox */}
                           <Checkbox
                             checked={selectedProducts.includes(product.id)}
@@ -1280,34 +1280,37 @@ export default function ProductManagement() {
                           <img
                             src={product.imageUrl || '/placeholder-product.jpg'}
                             alt={product.name}
-                            className="w-12 h-12 object-cover rounded"
+                            className="w-10 h-10 sm:w-12 sm:h-12 object-cover rounded flex-shrink-0"
                           />
                           
                           {/* Product Details */}
-                          <div className="flex-1 min-w-0">
+                          <div className="flex-1 min-w-0 overflow-hidden">
                             <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
-                            <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
+                            <div className="hidden sm:flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
                               <span>AVEENIX</span>
                               <span>•</span>
                               <span>{product.category || 'Electronics'}</span>
                               <span>•</span>
                               <span>${product.price}</span>
                             </div>
-                            <div className="flex items-center gap-2 mt-1">
-                              <Badge variant="secondary" className="text-xs px-2 py-0.5">
+                            <div className="sm:hidden text-xs text-gray-500 dark:text-gray-400 mb-1">
+                              ${product.price}
+                            </div>
+                            <div className="flex items-center gap-1 sm:gap-2 mt-1 flex-wrap">
+                              <Badge variant="secondary" className="text-xs px-1 sm:px-2 py-0.5">
                                 Pending
                               </Badge>
-                              <Badge variant="outline" className="text-xs px-2 py-0.5">
+                              <Badge variant="outline" className="text-xs px-1 sm:px-2 py-0.5">
                                 woocommerce
                               </Badge>
-                              <Badge variant="outline" className="text-xs px-2 py-0.5">
+                              <Badge variant="outline" className="text-xs px-1 sm:px-2 py-0.5 hidden sm:inline-flex">
                                 external
                               </Badge>
                             </div>
                           </div>
                           
                           {/* Action Buttons */}
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1 flex-shrink-0">
                             <Button
                               size="sm"
                               onClick={() => {
@@ -1316,7 +1319,7 @@ export default function ProductManagement() {
                               }}
                               disabled={isProcessing}
                               style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
-                              className="text-white text-xs px-3 py-1 h-auto"
+                              className="text-white text-xs px-2 py-1 h-auto min-w-0"
                             >
                               Approve
                             </Button>
@@ -1328,7 +1331,7 @@ export default function ProductManagement() {
                                 setRejectionDialog({ open: true, productId: product.id });
                               }}
                               disabled={isProcessing}
-                              className="text-xs px-3 py-1 h-auto"
+                              className="text-xs px-2 py-1 h-auto min-w-0"
                             >
                               Reject
                             </Button>
@@ -1341,19 +1344,19 @@ export default function ProductManagement() {
                                 }
                               }}
                               disabled={!product.affiliateUrl}
-                              className="text-xs px-2 py-1 h-auto"
+                              className="text-xs px-1 py-1 h-auto min-w-0"
+                              title="View Original"
                             >
-                              <ExternalLink className="w-3 h-3 mr-1" />
-                              View Original
+                              <ExternalLink className="w-3 h-3" />
                             </Button>
                             <Button
                               size="sm"
                               variant="outline"
                               onClick={() => setIntelligenceProductId(product.id)}
-                              className="text-xs px-2 py-1 h-auto border-amber-300 text-amber-600 hover:bg-amber-50"
+                              className="text-xs px-1 py-1 h-auto border-amber-300 text-amber-600 hover:bg-amber-50 min-w-0"
+                              title="Intelligence"
                             >
-                              <Brain className="w-3 h-3 mr-1" />
-                              Intelligence
+                              <Brain className="w-3 h-3" />
                             </Button>
                           </div>
                         </div>
