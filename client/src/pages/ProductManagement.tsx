@@ -986,7 +986,7 @@ export default function ProductManagement() {
                         
                         return (
                           <p className="text-xs text-gray-600 dark:text-gray-400 px-3">
-                            Found {availableCount} products available for import (of {totalWooProducts} total)
+                            Current page: {availableCount} available to import (of {totalWooProducts} products loaded)
                           </p>
                         );
                       })()}
@@ -1051,12 +1051,12 @@ export default function ProductManagement() {
                   <div className="space-y-2">
                     {/* Today's Imports - Real Data */}
                     {(() => {
-                      const totalImported = wooProducts?.filter((product: WooCommerceProduct) => importedIds.includes(product.id.toString())).length || 0;
+                      const totalImportedEverything = importedIds.length || 0;
                       
                       return (
                         <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
                           <span className="text-green-800 dark:text-green-200 font-medium">✅ Imported Today</span>
-                          <span className="text-green-800 dark:text-green-200 font-bold">{totalImported}</span>
+                          <span className="text-green-800 dark:text-green-200 font-bold">{totalImportedEverything}</span>
                         </div>
                       );
                     })()}
@@ -1076,7 +1076,7 @@ export default function ProductManagement() {
                           
                           <div className="flex items-center justify-between p-2 bg-orange-50 dark:bg-orange-900/20 rounded text-sm">
                             <span className="text-orange-800 dark:text-orange-200 font-medium">Available to Import</span>
-                            <span className="text-orange-800 dark:text-orange-200 font-bold">{availableCount}</span>
+                            <span className="text-orange-800 dark:text-orange-200 font-bold">{Math.max(0, availableCount)}</span>
                           </div>
                           
                           <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
@@ -1094,7 +1094,7 @@ export default function ProductManagement() {
                                     Last import: Today at {currentTime}
                                   </span>
                                   <br />
-                                  {totalImported} WooCommerce products successfully added to AVEENIX
+                                  {importedIds.length} total WooCommerce products in system
                                 </p>
                               );
                             })()}
