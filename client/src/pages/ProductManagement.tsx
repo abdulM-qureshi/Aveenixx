@@ -1051,12 +1051,12 @@ export default function ProductManagement() {
                   <div className="space-y-2">
                     {/* Today's Imports - Real Data */}
                     {(() => {
-                      const totalImportedEverything = importedIds.length || 0;
+                      const pendingCount = products.filter((product: Product) => product.approvalStatus === 'pending').length || 0;
                       
                       return (
                         <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
-                          <span className="text-green-800 dark:text-green-200 font-medium">✅ Imported Today</span>
-                          <span className="text-green-800 dark:text-green-200 font-bold">{totalImportedEverything}</span>
+                          <span className="text-green-800 dark:text-green-200 font-medium">✅ Pending Approval</span>
+                          <span className="text-green-800 dark:text-green-200 font-bold">{pendingCount}</span>
                         </div>
                       );
                     })()}
@@ -1070,12 +1070,12 @@ export default function ProductManagement() {
                       return (
                         <>
                           <div className="flex items-center justify-between p-2 bg-blue-50 dark:bg-blue-900/20 rounded text-sm">
-                            <span className="text-blue-800 dark:text-blue-200 font-medium">Current Page Total</span>
-                            <span className="text-blue-800 dark:text-blue-200 font-bold">{totalProducts}</span>
+                            <span className="text-blue-800 dark:text-blue-200 font-medium">Total Products in Store</span>
+                            <span className="text-blue-800 dark:text-blue-200 font-bold">{importedIds.length}</span>
                           </div>
                           
                           <div className="flex items-center justify-between p-2 bg-orange-50 dark:bg-orange-900/20 rounded text-sm">
-                            <span className="text-orange-800 dark:text-orange-200 font-medium">Available to Import</span>
+                            <span className="text-orange-800 dark:text-orange-200 font-medium">Ready to Import</span>
                             <span className="text-orange-800 dark:text-orange-200 font-bold">{Math.max(0, availableCount)}</span>
                           </div>
                           
@@ -1091,10 +1091,10 @@ export default function ProductManagement() {
                               return (
                                 <p className="text-xs text-gray-600 dark:text-gray-400">
                                   <span className="font-medium" style={{ color: 'var(--primary-color)' }}>
-                                    Last import: Today at {currentTime}
+                                    Live Connection Active
                                   </span>
                                   <br />
-                                  {importedIds.length} total WooCommerce products in system
+                                  {products.filter((product: Product) => product.approvalStatus === 'published').length} products published to store
                                 </p>
                               );
                             })()}
