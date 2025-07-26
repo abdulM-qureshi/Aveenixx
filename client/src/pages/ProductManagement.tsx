@@ -685,34 +685,6 @@ export default function ProductManagement() {
             </Card>
           ) : (
             <div className="space-y-5">
-              {/* Quick Actions Panel */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Zap className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                    Quick Actions
-                  </CardTitle>
-                  <CardDescription>
-                    Most common tasks for efficient product management
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-1 gap-4">
-                    <Button 
-                      onClick={() => setActiveTab('import')}
-                      className="h-16 flex flex-col gap-2 hover:opacity-90"
-                      style={{ 
-                        backgroundColor: 'var(--primary-color)', 
-                        borderColor: 'var(--primary-color)' 
-                      }}
-                    >
-                      <Download className="w-5 h-5" />
-                      <span>Import Now</span>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-
               {/* Overview Statistics */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <Card>
@@ -850,60 +822,6 @@ export default function ProductManagement() {
                   </CardContent>
                 </Card>
               </div>
-
-              {/* Quick Actions */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Target className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                    Quick Actions
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <Button 
-                      onClick={() => setActiveTab('pending')}
-                      style={{ 
-                        backgroundColor: 'var(--primary-color)', 
-                        borderColor: 'var(--primary-color)' 
-                      }}
-                      className="flex items-center gap-2 h-auto p-4 flex-col hover:opacity-90"
-                    >
-                      <Clock className="w-6 h-6" />
-                      <span>Review Pending</span>
-                      <span className="text-xs opacity-75">{overviewStats?.pendingProducts || 0} items</span>
-                    </Button>
-                    
-                    <Button 
-                      onClick={() => setActiveTab('all-products')}
-                      variant="outline"
-                      style={{ 
-                        borderColor: 'var(--primary-color)', 
-                        color: 'var(--primary-color)' 
-                      }}
-                      className="flex items-center gap-2 h-auto p-4 flex-col hover:opacity-90"
-                    >
-                      <Package className="w-6 h-6" />
-                      <span>Browse All Products</span>
-                      <span className="text-xs opacity-75">{overviewStats?.totalProducts || 0} total</span>
-                    </Button>
-
-                    <Button 
-                      onClick={() => setActiveTab('intelligence')}
-                      variant="outline"
-                      style={{ 
-                        borderColor: 'var(--primary-color)', 
-                        color: 'var(--primary-color)' 
-                      }}
-                      className="flex items-center gap-2 h-auto p-4 flex-col hover:opacity-90"
-                    >
-                      <Brain className="w-6 h-6" />
-                      <span>AI Intelligence</span>
-                      <span className="text-xs opacity-75">Analyze products</span>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
             </div>
           )}
         </TabsContent>
