@@ -1071,26 +1071,116 @@ export default function ProductManagement() {
             </CardContent>
           </Card>
 
-          {/* WooCommerce Products Preview */}
-          {connectionTest?.success && (
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle className="flex items-center gap-2">
-                      <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                      WooCommerce Products (Page {currentPage})
-                    </CardTitle>
-                    <CardDescription>
-                      {(() => {
-                        const totalProducts = wooProducts?.length || 0;
-                        const importedCount = wooProducts?.filter(product => importedIds.includes(product.id.toString())).length || 0;
-                        const notImportedCount = totalProducts - importedCount;
-                        
-                        return `${totalProducts} total products • ${importedCount} already imported • ${notImportedCount} available for import`;
-                      })()}
-                    </CardDescription>
+          {/* Dynamic Import Queue - Shows Imported Products Waiting for Processing */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Clock className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                Import Processing Queue
+              </CardTitle>
+              <CardDescription>
+                Products imported and waiting to be processed from pending to active status
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {(() => {
+                // Show empty state by default - this will be populated with real import queue later
+                const importQueueProducts: any[] = []; // This will be replaced with actual pending imported products
+                
+                if (importQueueProducts.length === 0) {
+                  return (
+                    <div className="text-center py-12">
+                      <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                        <Package className="w-8 h-8 text-gray-400" />
+                      </div>
+                      <h3 className="text-lg font-medium mb-2 text-gray-900 dark:text-gray-100">
+                        Import Queue Empty
+                      </h3>
+                      <p className="text-gray-600 dark:text-gray-400 mb-4 max-w-md mx-auto">
+                        This page will show imported products waiting for processing. 
+                        Import new products to see them appear here, then they'll clear when processed to active status.
+                      </p>
+                      <Button 
+                        onClick={handleImport}
+                        disabled={!connectionTest?.success || importMutation.isPending}
+                        style={{ backgroundColor: 'var(--primary-color)' }}
+                        className="text-white hover:opacity-90"
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        Import Products to Queue
+                      </Button>
+                    </div>
+                  );
+                }
+                
+                // When products are in queue, show them here
+                return (
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        {importQueueProducts.length} products in processing queue
+                      </p>
+                      <Badge variant="outline" style={{ 
+                        backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', 
+                        color: 'var(--primary-color)', 
+                        borderColor: 'var(--primary-color)' 
+                      }}>
+                        Processing: {importQueueProducts.length}
+                      </Badge>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {importQueueProducts.map((product: any) => (
+                        <Card key={product.id} className="p-4">
+                          <div className="flex items-start gap-3">
+                            <img
+                              src={product.imageUrl || '/placeholder-product.jpg'}
+                              alt={product.name}
+                              className="w-16 h-16 object-cover rounded-lg"
+                            />
+                            <div className="flex-1 min-w-0">
+                              <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
+                              <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">${product.price}</p>
+                              <Badge variant="secondary" className="text-xs">
+                                Pending Processing
+                              </Badge>
+                            </div>
+                          </div>
+                        </Card>
+                      ))}
+                    </div>
                   </div>
+                );
+              })()}
+            </CardContent>
+          </Card>
+
+          {/* WooCommerce Source Catalog - Collapsed by default */}
+          {connectionTest?.success && (
+            <details>
+              <summary className="cursor-pointer p-4 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <div className="flex items-center gap-2 font-medium">
+                  <ChevronRight className="w-4 h-4" />
+                  <Package className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                  Browse WooCommerce Source Catalog
+                  <Badge variant="outline" className="ml-auto">
+                    {wooProducts?.length || 0} products available
+                  </Badge>
+                </div>
+              </summary>
+              
+              <Card className="mt-2">
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <CardTitle className="flex items-center gap-2">
+                        <ExternalLink className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                        WooCommerce Source Products
+                      </CardTitle>
+                      <CardDescription>
+                        Browse and select products from your WooCommerce store to import
+                      </CardDescription>
+                    </div>
                   <div className="flex items-center gap-3">
                     {/* Import Statistics */}
                     <div className="flex items-center gap-3 text-sm">
@@ -1209,6 +1299,7 @@ export default function ProductManagement() {
                 )}
               </CardContent>
             </Card>
+            </details>
           )}
         </TabsContent>
 
