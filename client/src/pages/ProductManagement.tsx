@@ -687,7 +687,10 @@ export default function ProductManagement() {
             <div className="space-y-5">
               {/* Overview Statistics */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <Card>
+                <Card 
+                  className="cursor-pointer hover:shadow-md transition-shadow"
+                  onClick={() => setActiveTab('all-products')}
+                >
                   <CardContent className="p-5">
                     <div className="flex items-center justify-between">
                       <div>
@@ -699,7 +702,10 @@ export default function ProductManagement() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card 
+                  className="cursor-pointer hover:shadow-md transition-shadow"
+                  onClick={() => setActiveTab('pending')}
+                >
                   <CardContent className="p-5">
                     <div className="flex items-center justify-between">
                       <div>
@@ -711,7 +717,10 @@ export default function ProductManagement() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card 
+                  className="cursor-pointer hover:shadow-md transition-shadow"
+                  onClick={() => setActiveTab('published')}
+                >
                   <CardContent className="p-5">
                     <div className="flex items-center justify-between">
                       <div>
