@@ -288,7 +288,7 @@ function MultivendorProductsTab() {
 }
 
 export default function ProductManagement() {
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState('import');
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
 
@@ -326,8 +326,6 @@ export default function ProductManagement() {
           console.log(`[DEBUG Frontend] All products API returned ${data.length} products`);
           return data;
         });
-      } else if (activeTab === 'overview') {
-        return Promise.resolve([]); // Overview doesn't need product list
       } else if (activeTab === 'import') {
         return fetch(`/api/product-management/products?status=pending&_t=${timestamp}`, {
           headers: { 'Cache-Control': 'no-cache' }
@@ -629,15 +627,89 @@ export default function ProductManagement() {
 
 
 
+      {/* Overview Statistics Banner */}
+      {isLoadingStats ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[1, 2, 3, 4].map((i) => (
+            <Card key={i}>
+              <CardContent className="p-5">
+                <div className="animate-pulse">
+                  <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-20 mb-2"></div>
+                  <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded w-12"></div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Card 
+            className="cursor-pointer hover:shadow-md transition-shadow"
+            onClick={() => setActiveTab('all-products')}
+          >
+            <CardContent className="p-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Products</p>
+                  <p className="text-2xl font-bold">{overviewStats?.totalProducts || 0}</p>
+                </div>
+                <Package className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card 
+            className="cursor-pointer hover:shadow-md transition-shadow"
+            onClick={() => setActiveTab('pending')}
+          >
+            <CardContent className="p-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Pending Approval</p>
+                  <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.pendingProducts || 0}</p>
+                </div>
+                <Clock className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card 
+            className="cursor-pointer hover:shadow-md transition-shadow"
+            onClick={() => setActiveTab('published')}
+          >
+            <CardContent className="p-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Published</p>
+                  <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.publishedProducts || 0}</p>
+                </div>
+                <Eye className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card 
+            className="cursor-pointer hover:shadow-md transition-shadow"
+            onClick={() => setActiveTab('rejected')}
+          >
+            <CardContent className="p-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Categories</p>
+                  <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.totalCategories || 0}</p>
+                </div>
+                <Filter className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
       {/* Product Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-4 mb-5">
           {/* Primary Tabs */}
-          <TabsList className="grid grid-cols-2">
-            <TabsTrigger value="overview" className="flex items-center gap-2">
-              <BarChart3 className="w-4 h-4" />
-              Overview
-            </TabsTrigger>
+          <TabsList className="grid grid-cols-1">
             <TabsTrigger value="import" className="flex items-center gap-2">
               <Download className="w-4 h-4" />
               Import
@@ -891,81 +963,7 @@ export default function ProductManagement() {
           <MultivendorProductsTab />
         </TabsContent>
 
-        {/* Overview Tab */}
-        <TabsContent value="overview" className="space-y-5">
-          {isLoadingStats ? (
-            <Card>
-              <CardContent className="p-8 text-center">
-                <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
-                <p>Loading overview...</p>
-              </CardContent>
-            </Card>
-          ) : (
-            <div className="space-y-5">
-              {/* Overview Statistics */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <Card 
-                  className="cursor-pointer hover:shadow-md transition-shadow"
-                  onClick={() => setActiveTab('all-products')}
-                >
-                  <CardContent className="p-5">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Products</p>
-                        <p className="text-2xl font-bold">{overviewStats?.totalProducts || 0}</p>
-                      </div>
-                      <Package className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
-                    </div>
-                  </CardContent>
-                </Card>
 
-                <Card 
-                  className="cursor-pointer hover:shadow-md transition-shadow"
-                  onClick={() => setActiveTab('pending')}
-                >
-                  <CardContent className="p-5">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Pending Approval</p>
-                        <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.pendingProducts || 0}</p>
-                      </div>
-                      <Clock className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card 
-                  className="cursor-pointer hover:shadow-md transition-shadow"
-                  onClick={() => setActiveTab('published')}
-                >
-                  <CardContent className="p-5">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Published</p>
-                        <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.publishedProducts || 0}</p>
-                      </div>
-                      <Eye className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardContent className="p-5">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Categories</p>
-                        <p className="text-2xl font-bold">{overviewStats?.totalCategories || 0}</p>
-                      </div>
-                      <Filter className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-
-
-            </div>
-          )}
-        </TabsContent>
 
         {/* Import Tab */}
         <TabsContent value="import" className="space-y-5">
@@ -1402,7 +1400,7 @@ export default function ProductManagement() {
 
 
         {/* Standard Product Management Tabs */}
-        <TabsContent value={activeTab} className="space-y-4" style={{display: ['intelligence', 'overview'].includes(activeTab) ? 'none' : 'block'}}>
+        <TabsContent value={activeTab} className="space-y-4" style={{display: ['intelligence'].includes(activeTab) ? 'none' : 'block'}}>
           {/* Bulk Actions */}
           {products.length > 0 && (
             <Card>
