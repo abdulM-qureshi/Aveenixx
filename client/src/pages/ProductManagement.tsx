@@ -298,7 +298,7 @@ function MultivendorProductsTab() {
 }
 
 export default function ProductManagement() {
-  const [activeTab, setActiveTab] = useState('import');
+  const [activeTab, setActiveTab] = useState('overview');
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
 
@@ -329,7 +329,7 @@ export default function ProductManagement() {
     queryKey: ['/api/product-management/products', activeTab],
     queryFn: () => {
       const timestamp = Date.now();
-      if (activeTab === 'all-products') {
+      if (activeTab === 'products') {
         return fetch(`/api/product-management/products?status=all&_t=${timestamp}`, {
           headers: { 'Cache-Control': 'no-cache' }
         }).then(res => res.json()).then(data => {
@@ -713,7 +713,7 @@ export default function ProductManagement() {
 
               <div 
                 className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
-                onClick={() => setActiveTab('all-products')}
+                onClick={() => setActiveTab('products')}
               >
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <Package className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
@@ -736,15 +736,31 @@ export default function ProductManagement() {
       {/* Product Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-3 mb-4">
-          {/* Primary Tabs */}
-          <TabsList className="grid grid-cols-1">
+          {/* Main Navigation Tabs - New Logical Order */}
+          <TabsList className="grid grid-cols-5">
+            <TabsTrigger value="overview" className="flex items-center gap-2">
+              <BarChart3 className="w-4 h-4" />
+              Overview
+            </TabsTrigger>
+            <TabsTrigger value="categories" className="flex items-center gap-2">
+              <Filter className="w-4 h-4" />
+              Categories
+            </TabsTrigger>
+            <TabsTrigger value="product-types" className="flex items-center gap-2">
+              <Package className="w-4 h-4" />
+              Product Types
+            </TabsTrigger>
+            <TabsTrigger value="products" className="flex items-center gap-2">
+              <Package className="w-4 h-4" />
+              Products
+            </TabsTrigger>
             <TabsTrigger value="import" className="flex items-center gap-2">
               <Download className="w-4 h-4" />
               Import
             </TabsTrigger>
           </TabsList>
 
-          {/* Status Filter Dropdown */}
+          {/* Status Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" className="flex items-center gap-2">
@@ -772,89 +788,360 @@ export default function ProductManagement() {
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-
-          {/* All Products Button */}
-          <Button 
-            variant={activeTab === 'all-products' ? 'default' : 'outline'} 
-            onClick={() => setActiveTab('all-products')}
-            className="flex items-center gap-2"
-          >
-            <Package className="w-4 h-4" />
-            All Products
-          </Button>
-
-          {/* Product Type Filter */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="flex items-center gap-2">
-                <Package className="w-4 h-4" />
-                Product Types
-                <ChevronDown className="w-4 h-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-56">
-              <DropdownMenuItem onClick={() => setActiveTab('affiliate')}>
-                <ExternalLink className="w-4 h-4 mr-2" />
-                Affiliate
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('dropship')}>
-                <RefreshCw className="w-4 h-4 mr-2" />
-                Dropship
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('physical')}>
-                <Package className="w-4 h-4 mr-2" />
-                Physical
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('consumable')}>
-                <Activity className="w-4 h-4 mr-2" />
-                Consumable
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('service')}>
-                <Settings className="w-4 h-4 mr-2" />
-                Service
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('digital')}>
-                <Monitor className="w-4 h-4 mr-2" />
-                Digital
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('custom')}>
-                <Edit className="w-4 h-4 mr-2" />
-                Custom
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('multivendor')}>
-                <Settings className="w-4 h-4 mr-2" />
-                Multivendor
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          {/* Add Categories Button */}
-          <Button 
-            variant="outline" 
-            onClick={() => setActiveTab('categories')}
-            className="flex items-center gap-2"
-          >
-            <Plus className="w-4 h-4" />
-            Add Categories
-          </Button>
-
-          {/* Products Button */}
-          <Button 
-            variant="outline" 
-            onClick={() => setActiveTab('products')}
-            className="flex items-center gap-2"
-            style={{ 
-              backgroundColor: activeTab === 'products' ? 'var(--primary-color)' : 'transparent',
-              borderColor: 'var(--primary-color)',
-              color: activeTab === 'products' ? 'white' : 'var(--primary-color)'
-            }}
-          >
-            <Package className="w-4 h-4" />
-            Products
-          </Button>
         </div>
 
+        {/* Overview Tab */}
+        <TabsContent value="overview" className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <Card 
+              className="cursor-pointer hover:shadow-md transition-shadow"
+              onClick={() => setActiveTab('pending')}
+            >
+              <CardContent className="p-5">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Pending</p>
+                    <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.pendingProducts || 0}</p>
+                  </div>
+                  <Clock className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+                </div>
+              </CardContent>
+            </Card>
 
+            <Card 
+              className="cursor-pointer hover:shadow-md transition-shadow"
+              onClick={() => setActiveTab('approved')}
+            >
+              <CardContent className="p-5">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Approved</p>
+                    <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.approvedProducts || 0}</p>
+                  </div>
+                  <CheckCircle className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="cursor-pointer hover:shadow-md transition-shadow"
+              onClick={() => setActiveTab('published')}
+            >
+              <CardContent className="p-5">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Published</p>
+                    <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.publishedProducts || 0}</p>
+                  </div>
+                  <Eye className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-5">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Products</p>
+                    <p className="text-2xl font-bold">{overviewStats?.totalProducts || 0}</p>
+                  </div>
+                  <Package className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Quick Actions */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Zap className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                Quick Actions
+              </CardTitle>
+              <CardDescription>
+                Common product management tasks and shortcuts
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <Button 
+                  variant="outline" 
+                  className="h-20 flex flex-col gap-2"
+                  onClick={() => setActiveTab('import')}
+                >
+                  <Download className="w-6 h-6" />
+                  Import Products
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="h-20 flex flex-col gap-2"
+                  onClick={() => setActiveTab('categories')}
+                >
+                  <Filter className="w-6 h-6" />
+                  Manage Categories
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="h-20 flex flex-col gap-2"
+                  onClick={() => setActiveTab('products')}
+                >
+                  <Package className="w-6 h-6" />
+                  View All Products
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Product Types Tab */}
+        <TabsContent value="product-types" className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <Card 
+              className="cursor-pointer hover:shadow-md transition-shadow"
+              onClick={() => setActiveTab('affiliate')}
+            >
+              <CardContent className="p-4 text-center">
+                <ExternalLink className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
+                <h3 className="font-medium">Affiliate</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">External products with commission</p>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="cursor-pointer hover:shadow-md transition-shadow"
+              onClick={() => setActiveTab('dropship')}
+            >
+              <CardContent className="p-4 text-center">
+                <RefreshCw className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
+                <h3 className="font-medium">Dropship</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Supplier fulfillment products</p>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="cursor-pointer hover:shadow-md transition-shadow"
+              onClick={() => setActiveTab('physical')}
+            >
+              <CardContent className="p-4 text-center">
+                <Package className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
+                <h3 className="font-medium">Physical</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Tangible inventory products</p>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="cursor-pointer hover:shadow-md transition-shadow"
+              onClick={() => setActiveTab('consumable')}
+            >
+              <CardContent className="p-4 text-center">
+                <Activity className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
+                <h3 className="font-medium">Consumable</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Products requiring replenishment</p>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="cursor-pointer hover:shadow-md transition-shadow"
+              onClick={() => setActiveTab('service')}
+            >
+              <CardContent className="p-4 text-center">
+                <Settings className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
+                <h3 className="font-medium">Service</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Bookings and consultations</p>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="cursor-pointer hover:shadow-md transition-shadow"
+              onClick={() => setActiveTab('digital')}
+            >
+              <CardContent className="p-4 text-center">
+                <Monitor className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
+                <h3 className="font-medium">Digital</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Downloads and digital content</p>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="cursor-pointer hover:shadow-md transition-shadow"
+              onClick={() => setActiveTab('custom')}
+            >
+              <CardContent className="p-4 text-center">
+                <Edit className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
+                <h3 className="font-medium">Custom</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Made-to-order products</p>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="cursor-pointer hover:shadow-md transition-shadow"
+              onClick={() => setActiveTab('multivendor')}
+            >
+              <CardContent className="p-4 text-center">
+                <Settings className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
+                <h3 className="font-medium">Multivendor</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Multiple seller products</p>
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+
+        {/* Products Tab */}
+        <TabsContent value="products" className="space-y-5">
+          <div className="flex justify-between items-center">
+            <div>
+              <h2 className="text-2xl font-bold">All Products</h2>
+              <p className="text-gray-600 dark:text-gray-400">View and manage all products in your store</p>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
+                <Input
+                  placeholder="Search products..."
+                  className="w-64"
+                />
+                <Button variant="outline" size="icon">
+                  <Search className="w-4 h-4" />
+                </Button>
+              </div>
+              <Button 
+                className="flex items-center gap-2"
+                style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+              >
+                <Plus className="w-4 h-4" />
+                Add Product
+              </Button>
+            </div>
+          </div>
+
+          {/* Product List */}
+          {isLoading ? (
+            <Card>
+              <CardContent className="p-8">
+                <div className="flex items-center justify-center">
+                  <Loader2 className="w-8 h-8 animate-spin" />
+                  <span className="ml-2">Loading products...</span>
+                </div>
+              </CardContent>
+            </Card>
+          ) : products.length === 0 ? (
+            <Card>
+              <CardContent className="p-8 text-center">
+                <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                <h3 className="text-lg font-medium mb-2">No products found</h3>
+                <p className="text-gray-600 dark:text-gray-400 mb-4">
+                  Start building your store by adding your first product
+                </p>
+                <Button style={{ backgroundColor: 'var(--primary-color)' }}>
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add First Product
+                </Button>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="space-y-3">
+              {products.map((product: Product) => (
+                <Card key={product.id} className="hover:shadow-md transition-shadow">
+                  <CardContent className="p-4">
+                    <div className="flex items-start gap-4">
+                      <Checkbox
+                        checked={selectedProducts.includes(product.id)}
+                        onCheckedChange={() => handleSelectProduct(product.id)}
+                      />
+                      <img
+                        src={product.imageUrl || '/placeholder-product.jpg'}
+                        alt={product.name}
+                        className="w-16 h-16 object-cover rounded-lg"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{product.category}</p>
+                            <p className="text-sm font-semibold mb-2" style={{ color: 'var(--primary-color)' }}>
+                              ${typeof product.price === 'number' ? product.price.toFixed(2) : product.price}
+                            </p>
+                            <div className="flex items-center gap-2">
+                              <Badge variant={product.approvalStatus === 'published' ? 'default' : 
+                                            product.approvalStatus === 'approved' ? 'secondary' : 
+                                            product.approvalStatus === 'pending' ? 'outline' : 'destructive'}>
+                                {product.approvalStatus}
+                              </Badge>
+                              {product.productType && (
+                                <Badge variant="outline" className="text-xs">
+                                  {product.productType}
+                                </Badge>
+                              )}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Button variant="ghost" size="icon">
+                              <Eye className="w-4 h-4" />
+                            </Button>
+                            <Button variant="ghost" size="icon">
+                              <Edit className="w-4 h-4" />
+                            </Button>
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="icon">
+                                  <Settings className="w-4 h-4" />
+                                </Button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end">
+                                <DropdownMenuItem>
+                                  <Edit className="w-4 h-4 mr-2" />
+                                  Edit Product
+                                </DropdownMenuItem>
+                                <DropdownMenuItem>
+                                  <Eye className="w-4 h-4 mr-2" />
+                                  View Details
+                                </DropdownMenuItem>
+                                <DropdownMenuItem>
+                                  <Package className="w-4 h-4 mr-2" />
+                                  Duplicate
+                                </DropdownMenuItem>
+                                <DropdownMenuItem className="text-red-600">
+                                  <Trash2 className="w-4 h-4 mr-2" />
+                                  Delete Product
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+
+          {/* Selection Actions */}
+          {selectedProducts.length > 0 && (
+            <Card>
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    {selectedProducts.length} product(s) selected
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <Button variant="outline" size="sm">
+                      <Download className="w-4 h-4 mr-2" />
+                      Export Selected
+                    </Button>
+                    <Button variant="outline" size="sm">
+                      <Edit className="w-4 h-4 mr-2" />
+                      Bulk Edit
+                    </Button>
+                    <Button variant="destructive" size="sm">
+                      <Trash2 className="w-4 h-4 mr-2" />
+                      Delete Selected
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+        </TabsContent>
 
         {/* Affiliate Products Tab */}
         <TabsContent value="affiliate" className="space-y-5">
