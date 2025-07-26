@@ -1432,25 +1432,9 @@ export default function ProductManagement() {
 
 
         {/* Standard Product Management Tabs */}
-        <TabsContent value={activeTab} className="space-y-4" style={{display: ['intelligence'].includes(activeTab) ? 'none' : 'block'}}>
-          {/* This section is now empty for Import tab - all functionality handled by Import Manager above */}
-          {activeTab === 'import' ? (
-            <Card>
-              <CardContent className="p-5">
-                <div className="text-center py-8">
-                  <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                  <h3 className="text-lg font-medium mb-2">Import Products</h3>
-                  <p className="text-gray-600 dark:text-gray-400 mb-4">
-                    Products imported from WooCommerce will appear in the Import Manager above for approval processing.
-                  </p>
-                  <Button variant="outline" onClick={() => setActiveTab('import')} style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}>
-                    <Plus className="w-4 h-4 mr-2" />
-                    Go to Import Section
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ) : (
+        <TabsContent value={activeTab} className="space-y-4" style={{display: ['intelligence', 'import'].includes(activeTab) ? 'none' : 'block'}}>
+          {/* Import tab functionality is handled by dedicated Import TabsContent above */}
+          {(
             <>
               {/* Bulk Actions for non-import tabs */}
               {products.length > 0 && (
