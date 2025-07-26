@@ -408,30 +408,6 @@ export default function EnterpriseDashboard() {
         ]
       },
       {
-        id: 'inventory',
-        label: 'Inventory',
-        icon: Archive,
-        items: [
-          { icon: Archive, label: 'Stock Management', key: 'stock-management', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: AlertTriangle, label: 'Low Stock Alerts', key: 'low-stock-alerts', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: RefreshCw, label: 'Reorder Points', key: 'reorder-points', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: TrendingUp, label: 'Stock Movements', key: 'stock-movements', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Building, label: 'Warehouses', key: 'warehouses', roles: ['superadmin', 'admin', 'vendor'] }
-        ]
-      },
-      {
-        id: 'sales',
-        label: 'Sales',
-        icon: DollarSign,
-        items: [
-          { icon: TrendingUp, label: 'Sales Analytics', key: 'sales-analytics', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Target, label: 'Sales Targets', key: 'sales-targets', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Users, label: 'Customer Insights', key: 'customer-insights', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: BarChart3, label: 'Performance Reports', key: 'performance-reports', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: DollarSign, label: 'Revenue Tracking', key: 'revenue-tracking', roles: ['superadmin', 'admin', 'vendor'] }
-        ]
-      },
-      {
         id: 'directory',
         label: 'Network',
         icon: Building,
@@ -491,6 +467,16 @@ export default function EnterpriseDashboard() {
           { icon: Building, label: 'Module Management', key: 'module-management', roles: ['superadmin'] },
           { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] },
           { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] },
+          { icon: Archive, label: 'Stock Management', key: 'stock-management', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: AlertTriangle, label: 'Low Stock Alerts', key: 'low-stock-alerts', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: RefreshCw, label: 'Reorder Points', key: 'reorder-points', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: TrendingUp, label: 'Stock Movements', key: 'stock-movements', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Building, label: 'Warehouses', key: 'warehouses', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: TrendingUp, label: 'Sales Analytics', key: 'sales-analytics', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Target, label: 'Sales Targets', key: 'sales-targets', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Users, label: 'Customer Insights', key: 'customer-insights', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: BarChart3, label: 'Performance Reports', key: 'performance-reports', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: DollarSign, label: 'Revenue Tracking', key: 'revenue-tracking', roles: ['superadmin', 'admin', 'vendor'] },
           { icon: Shield, label: 'System Admin', key: 'system-admin', roles: ['superadmin'] },
           { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
           { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] }
@@ -519,7 +505,7 @@ export default function EnterpriseDashboard() {
         case 'admin':
           return true; // Admin sees all sections except superadmin-only features
         case 'vendor':
-          return ['main', 'ecommerce', 'directory', 'vendor', 'account', 'settings'].includes(section.id);
+          return ['main', 'ecommerce', 'directory', 'vendor', 'account', 'settings', 'admin'].includes(section.id);
         case 'customer':
           return ['main', 'ecommerce', 'workshop', 'account', 'settings'].includes(section.id);
         case 'business':
