@@ -318,22 +318,38 @@ export default function ProductManagement() {
   const { data: products = [], isLoading } = useQuery({
     queryKey: ['/api/product-management/products', activeTab],
     queryFn: () => {
+      const timestamp = Date.now();
       if (activeTab === 'all-products') {
-        return fetch('/api/product-management/products?status=all').then(res => res.json());
+        return fetch(`/api/product-management/products?status=all&_t=${timestamp}`, {
+          headers: { 'Cache-Control': 'no-cache' }
+        }).then(res => res.json());
       } else if (activeTab === 'overview') {
         return Promise.resolve([]); // Overview doesn't need product list
       } else if (activeTab === 'import') {
-        return fetch('/api/product-management/products?status=pending').then(res => res.json()); // Show pending products in import tab
+        return fetch(`/api/product-management/products?status=pending&_t=${timestamp}`, {
+          headers: { 'Cache-Control': 'no-cache' }
+        }).then(res => res.json()); // Show pending products in import tab
       } else {
-        return fetch(`/api/product-management/products?status=${activeTab}`).then(res => res.json());
+        return fetch(`/api/product-management/products?status=${activeTab}&_t=${timestamp}`, {
+          headers: { 'Cache-Control': 'no-cache' }
+        }).then(res => res.json());
       }
     },
+    staleTime: 0, // Always consider data stale
+    cacheTime: 0, // Don't cache data
   });
 
   // Fetch overview statistics - Always enabled for status dropdown
   const { data: overviewStats, isLoading: isLoadingStats } = useQuery({
     queryKey: ['/api/product-management/overview'],
-    queryFn: () => fetch('/api/product-management/overview').then(res => res.json()),
+    queryFn: () => {
+      const timestamp = Date.now();
+      return fetch(`/api/product-management/overview?_t=${timestamp}`, {
+        headers: { 'Cache-Control': 'no-cache' }
+      }).then(res => res.json());
+    },
+    staleTime: 0, // Always consider data stale
+    cacheTime: 0, // Don't cache data
   });
 
   // WooCommerce connection test
