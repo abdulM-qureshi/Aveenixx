@@ -1161,7 +1161,7 @@ export default function ProductManagement() {
           </Card>
 
           {/* Dynamic Import Page - Shows imported products or empty state */}
-          <Card className="overflow-hidden">
+          <Card className="w-full max-w-full overflow-hidden">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
@@ -1171,8 +1171,8 @@ export default function ProductManagement() {
                 Dynamic import workflow - shows imported products awaiting processing, clears when products go live
               </CardDescription>
             </CardHeader>
-            <CardContent className="p-0 overflow-hidden">
-              <div className="p-6 overflow-x-auto">
+            <CardContent className="p-6 overflow-x-auto">
+              <div className="min-w-0 w-full">
               {(() => {
                 // Show actual imported products that are pending processing
                 const pendingImportedProducts = products.filter((product: Product) => 
@@ -1263,8 +1263,8 @@ export default function ProductManagement() {
                     </div>
                     
                     {/* Bulk Actions Bar */}
-                    <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg mb-4 min-w-[600px] max-w-full overflow-x-auto">
-                      <div className="flex items-center gap-3">
+                    <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg mb-4">
+                      <div className="flex items-center gap-3 flex-1 min-w-0">
                         <Checkbox
                           checked={selectedProducts.length === pendingImportedProducts.length && pendingImportedProducts.length > 0}
                           onCheckedChange={(checked) => {
@@ -1315,9 +1315,9 @@ export default function ProductManagement() {
                     </div>
 
                     {/* Professional List Format */}
-                    <div className="space-y-3 w-full overflow-x-auto">
+                    <div className="space-y-3 w-full">
                       {pendingImportedProducts.map((product: any) => (
-                        <div key={product.id} className="flex items-center gap-2 sm:gap-4 p-3 sm:p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors min-w-[600px] max-w-full">
+                        <div key={product.id} className="flex items-center gap-2 sm:gap-4 p-3 sm:p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors min-w-0">
                           {/* Checkbox */}
                           <Checkbox
                             checked={selectedProducts.includes(product.id)}
