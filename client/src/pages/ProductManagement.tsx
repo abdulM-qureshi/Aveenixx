@@ -1032,7 +1032,7 @@ export default function ProductManagement() {
                         ) : (
                           <Download className="w-3 h-3 mr-2" />
                         )}
-                        Import Current Page
+                        Import Products
                       </Button>
                       
                       <div className="flex items-center justify-center gap-2 p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
