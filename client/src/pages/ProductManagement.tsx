@@ -1399,7 +1399,7 @@ export default function ProductManagement() {
 
 
         {/* Standard Product Management Tabs */}
-        <TabsContent value={activeTab} className="space-y-4" style={{display: ['intelligence', 'overview', 'all-products'].includes(activeTab) ? 'none' : 'block'}}>
+        <TabsContent value={activeTab} className="space-y-4" style={{display: ['intelligence', 'overview'].includes(activeTab) ? 'none' : 'block'}}>
           {/* Bulk Actions */}
           {products.length > 0 && (
             <Card>
