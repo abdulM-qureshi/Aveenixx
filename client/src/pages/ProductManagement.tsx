@@ -2617,19 +2617,46 @@ export default function ProductManagement() {
                                         size="sm" 
                                         variant="outline"
                                         onClick={() => setProductDetailModal({ open: true, product })}
-                                        className="text-xs"
+                                        className="text-xs px-2 py-1"
                                       >
-                                        <Eye className="w-3 h-3 mr-1" />
-                                        Details
+                                        <Eye className="w-3 h-3" />
                                       </Button>
                                       <Button 
                                         size="sm" 
                                         variant="outline"
                                         onClick={() => setProductDetailModal({ open: true, product, editMode: true })}
-                                        className="text-xs"
+                                        className="text-xs px-2 py-1"
                                       >
-                                        <Edit className="w-3 h-3 mr-1" />
-                                        Edit
+                                        <Edit className="w-3 h-3" />
+                                      </Button>
+                                      <Button 
+                                        size="sm" 
+                                        variant="outline"
+                                        onClick={async () => {
+                                          if (window.confirm('Are you sure you want to delete this product?')) {
+                                            try {
+                                              const response = await fetch(`/api/product-management/products/${product.id}`, {
+                                                method: 'DELETE',
+                                                headers: { 'Content-Type': 'application/json' }
+                                              });
+                                              if (response.ok) {
+                                                queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+                                                toast({ title: "Product deleted successfully" });
+                                              } else {
+                                                throw new Error('Delete failed');
+                                              }
+                                            } catch (error) {
+                                              toast({ 
+                                                title: "Error deleting product", 
+                                                description: "Please try again later.",
+                                                variant: "destructive" 
+                                              });
+                                            }
+                                          }
+                                        }}
+                                        className="text-xs px-2 py-1 text-red-600 hover:text-red-700"
+                                      >
+                                        <Trash2 className="w-3 h-3" />
                                       </Button>
                                     </div>
                                     
@@ -2639,23 +2666,26 @@ export default function ProductManagement() {
                                         <Button 
                                           size="sm" 
                                           onClick={() => approveMutation.mutate([product.id])}
+                                          disabled={approveMutation.isPending}
                                           style={{ 
                                             backgroundColor: 'var(--primary-color)', 
                                             borderColor: 'var(--primary-color)' 
                                           }}
-                                          className="hover:opacity-90 text-xs"
+                                          className="hover:opacity-90 text-xs px-2 py-1"
                                         >
-                                          <CheckCircle className="w-3 h-3 mr-1" />
-                                          Approve
+                                          {approveMutation.isPending ? (
+                                            <Loader2 className="w-3 h-3 animate-spin" />
+                                          ) : (
+                                            <CheckCircle className="w-3 h-3" />
+                                          )}
                                         </Button>
                                         <Button 
                                           size="sm" 
                                           variant="destructive"
                                           onClick={() => setRejectionDialog({ open: true, productId: product.id })}
-                                          className="text-xs"
+                                          className="text-xs px-2 py-1"
                                         >
-                                          <XCircle className="w-3 h-3 mr-1" />
-                                          Reject
+                                          <XCircle className="w-3 h-3" />
                                         </Button>
                                       </div>
                                     )}

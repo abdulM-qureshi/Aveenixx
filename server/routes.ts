@@ -2195,6 +2195,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Delete single product endpoint
+  app.delete('/api/product-management/products/:id', async (req, res) => {
+    try {
+      const { id } = req.params;
+      
+      if (!id) {
+        return res.status(400).json({ error: 'Product ID is required' });
+      }
+
+      console.log(`[DEBUG] Deleting product with ID: ${id}`);
+      
+      const success = await storage.deleteProduct(id);
+      
+      if (!success) {
+        return res.status(404).json({ error: 'Product not found' });
+      }
+
+      console.log(`[DEBUG] Successfully deleted product: ${id}`);
+      res.json({ success: true, message: 'Product deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting product:', error);
+      res.status(500).json({ error: 'Failed to delete product' });
+    }
+  });
+
   // Register specialized route modules
   app.use('/api/vendor', vendorRoutes);
   app.use('/api/user', userPreferencesRoutes);
