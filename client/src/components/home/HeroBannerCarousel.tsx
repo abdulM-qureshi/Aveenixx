@@ -68,11 +68,11 @@ export default function HeroBannerCarousel({ isCategoriesOpen = false }: HeroBan
 
   return (
     <div 
-      className="relative mb-8 overflow-hidden shadow-lg group cursor-pointer w-full"
+      className="relative mb-6 overflow-hidden shadow-lg group cursor-pointer w-full"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="relative h-[17.75rem] sm:h-[19.75rem] md:h-[21.75rem] lg:h-[27.25rem]">
+      <div className="relative h-[16rem] sm:h-[18rem] md:h-[20rem] lg:h-[26rem]">
         {banners.map((banner, index) => (
           <div
             key={banner.id}
@@ -85,7 +85,6 @@ export default function HeroBannerCarousel({ isCategoriesOpen = false }: HeroBan
                 src={banner.image}
                 alt={banner.title}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                style={{ minWidth: '100%', maxWidth: '100%' }}
               />
               
               {/* Gradient Overlay */}
@@ -105,7 +104,15 @@ export default function HeroBannerCarousel({ isCategoriesOpen = false }: HeroBan
                   <p className="text-lg mb-6 opacity-90">
                     {banner.description}
                   </p>
-                  <button className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 hover:shadow-lg active:scale-95">
+                  <button 
+                    className="font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 hover:shadow-lg active:scale-95 text-gray-900 dark:text-white"
+                    style={{ 
+                      backgroundColor: 'var(--primary-color, #FACC15)', 
+                      opacity: '0.95'
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.opacity = '0.85'}
+                    onMouseLeave={(e) => e.currentTarget.style.opacity = '0.95'}
+                  >
                     {banner.buttonText}
                   </button>
                 </div>

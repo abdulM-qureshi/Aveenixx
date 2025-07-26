@@ -200,10 +200,10 @@ export default function HomePage() {
         {/* Main Content */}
         <div className={`mx-auto px-3 md:px-4 py-3 md:py-6 max-w-full md:max-w-1500 ${isActualMobile ? 'pt-[86px] pb-20' : ''}`}>
           <div className="flex flex-col lg:flex-row gap-4 md:gap-6 lg:gap-8">
-            <main className="flex-1 space-y-4 md:space-y-8 w-full lg:w-auto">
+            <main className="flex-1 space-y-5 md:space-y-6 w-full lg:w-auto">
               <HeroBannerCarousel isCategoriesOpen={isCategoriesOpen} />
               
-              <div className="-mt-6 md:-mt-12">
+              <div className="-mt-4 md:-mt-6">
                 <AdvertisingTiles />
               </div>
               

@@ -73,7 +73,7 @@ export default function AdvertisingTiles() {
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-5">
       {tiles.map((tile, index) => (
         <div
           key={index}
@@ -86,7 +86,7 @@ export default function AdvertisingTiles() {
           
           <div className="flex items-center justify-between h-full">
             <div className="flex-1">
-              <h3 className="font-bold text-xs mb-0.5 leading-tight text-white group-hover:text-yellow-200 transition-colors duration-200">{tile.title}</h3>
+              <h3 className="font-bold text-xs mb-0.5 leading-tight text-white group-hover:text-yellow-200 transition-colors duration-200" style={{ color: 'inherit' }}>{tile.title}</h3>
               <p className="text-sm font-bold leading-tight text-white/90">{tile.subtitle}</p>
               <p className="text-xs font-semibold text-orange-200 mb-0.5">{tile.discount}</p>
               
@@ -98,7 +98,7 @@ export default function AdvertisingTiles() {
                 </span>
               </div>
               
-              <button className="text-xs font-semibold underline hover:no-underline transition-all text-white hover:text-yellow-200">
+              <button className="text-xs font-semibold underline hover:no-underline transition-all text-white hover:opacity-80">
                 {tile.buttonText}
               </button>
             </div>
@@ -117,7 +117,7 @@ export default function AdvertisingTiles() {
           <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-300 bg-gradient-to-br from-white to-transparent"></div>
           
           {/* Animated border */}
-          <div className="absolute inset-0 border-2 border-transparent group-hover:border-yellow-300/50 transition-all duration-300"></div>
+          <div className="absolute inset-0 border-2 border-transparent group-hover:border-white/30 transition-all duration-300"></div>
         </div>
       ))}
     </div>
