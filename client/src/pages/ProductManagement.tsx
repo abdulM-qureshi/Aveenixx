@@ -592,7 +592,7 @@ export default function ProductManagement() {
   };
 
   return (
-    <div className="max-w-[1500px] mx-auto space-y-4 p-4 overflow-hidden">
+    <div className="w-full space-y-4 overflow-x-hidden">
       {/* Welcome Banner */}
       <div className="bg-gradient-to-r from-blue-50 to-indigo-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-5 border border-blue-200 dark:border-gray-600 mb-5">
         <div className="flex items-center justify-between">
@@ -2567,7 +2567,7 @@ export default function ProductManagement() {
                     {products.map((product: Product) => (
                       <Card key={product.id} className="hover:shadow-md transition-shadow max-w-full">
                         <CardContent className="p-4 max-w-full overflow-hidden">
-                          <div className="flex items-start gap-4 max-w-full">
+                          <div className="flex items-start gap-4 w-full overflow-hidden">
                             <Checkbox
                               checked={selectedProducts.includes(product.id)}
                               onCheckedChange={() => handleSelectProduct(product.id)}
@@ -2608,11 +2608,11 @@ export default function ProductManagement() {
                                   )}
                                 </div>
                                 
-                                <div className="flex flex-col gap-2 ml-2 flex-shrink-0">
+                                <div className="flex flex-col gap-2 ml-2 flex-shrink-0 min-w-[200px] max-w-[200px]">
                                   {getStatusIcon(product.approvalStatus)}
                                   <div className="flex flex-col gap-1">
                                     {/* Primary Actions */}
-                                    <div className="flex gap-1 flex-nowrap">
+                                    <div className="flex gap-1 flex-nowrap overflow-hidden">
                                       <Button 
                                         size="sm" 
                                         variant="outline"
@@ -2635,7 +2635,7 @@ export default function ProductManagement() {
                                     
                                     {/* Approval Actions */}
                                     {(product.approvalStatus === 'pending' || !product.approvalStatus) && (
-                                      <div className="flex gap-1 flex-nowrap">
+                                      <div className="flex gap-1 flex-nowrap overflow-hidden">
                                         <Button 
                                           size="sm" 
                                           onClick={() => approveMutation.mutate([product.id])}
