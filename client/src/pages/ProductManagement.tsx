@@ -1161,7 +1161,7 @@ export default function ProductManagement() {
           </Card>
 
           {/* Dynamic Import Page - Shows imported products or empty state */}
-          <Card className="w-full overflow-hidden" style={{ maxWidth: '100%', width: '100%' }}>
+          <Card className="w-full overflow-hidden">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
@@ -1340,26 +1340,26 @@ export default function ProductManagement() {
                           />
                           
                           {/* Product Details */}
-                          <div className="flex-1 min-w-0 overflow-hidden">
+                          <div className="flex-1 min-w-0 overflow-hidden max-w-[200px] sm:max-w-[400px]">
                             <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
                             <div className="hidden sm:flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
-                              <span>AVEENIX</span>
+                              <span className="truncate">AVEENIX</span>
                               <span>•</span>
-                              <span>{product.category || 'Electronics'}</span>
+                              <span className="truncate">{product.category || 'Electronics'}</span>
                               <span>•</span>
-                              <span>${product.price}</span>
+                              <span className="whitespace-nowrap">${product.price}</span>
                             </div>
                             <div className="sm:hidden text-xs text-gray-500 dark:text-gray-400 mb-1">
                               ${product.price}
                             </div>
                             <div className="flex items-center gap-1 sm:gap-2 mt-1 flex-wrap">
-                              <Badge variant="secondary" className="text-xs px-1 sm:px-2 py-0.5">
+                              <Badge variant="secondary" className="text-xs px-1 sm:px-2 py-0.5 flex-shrink-0">
                                 Pending
                               </Badge>
-                              <Badge variant="outline" className="text-xs px-1 sm:px-2 py-0.5">
+                              <Badge variant="outline" className="text-xs px-1 sm:px-2 py-0.5 flex-shrink-0">
                                 woocommerce
                               </Badge>
-                              <Badge variant="outline" className="text-xs px-1 sm:px-2 py-0.5 hidden sm:inline-flex">
+                              <Badge variant="outline" className="text-xs px-1 sm:px-2 py-0.5 hidden sm:inline-flex flex-shrink-0">
                                 external
                               </Badge>
                             </div>
