@@ -980,13 +980,13 @@ export default function ProductManagement() {
                         </span>
                       </div>
                       {(() => {
-                        const totalWooProducts = wooProducts?.length || 0;
-                        const importedCount = wooProducts?.filter((product: WooCommerceProduct) => importedIds.includes(product.id.toString())).length || 0;
-                        const availableCount = totalWooProducts - importedCount;
+                        const totalImported = importedIds.length || 0;
+                        const pendingCount = products.filter((product: Product) => product.approvalStatus === 'pending').length || 0;
+                        const publishedCount = products.filter((product: Product) => product.approvalStatus === 'published').length || 0;
                         
                         return (
                           <p className="text-xs text-gray-600 dark:text-gray-400 px-3">
-                            Current page: {availableCount} available to import (of {totalWooProducts} products loaded)
+                            {totalImported} imported • {pendingCount} pending • {publishedCount} published
                           </p>
                         );
                       })()}
