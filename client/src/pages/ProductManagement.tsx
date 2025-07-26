@@ -1260,92 +1260,103 @@ export default function ProductManagement() {
                       )}
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {/* Professional List Format */}
+                    <div className="space-y-3">
                       {pendingImportedProducts.map((product: any) => (
-                        <Card key={product.id} className="hover:shadow-md transition-shadow">
-                          <CardContent className="p-4">
-                            <div className="flex items-start gap-3">
-                              <Checkbox
-                                checked={selectedProducts.includes(product.id)}
-                                onCheckedChange={(checked) => {
-                                  if (checked) {
-                                    setSelectedProducts(prev => [...prev, product.id]);
-                                  } else {
-                                    setSelectedProducts(prev => prev.filter(id => id !== product.id));
-                                  }
-                                }}
-                                className="mt-1"
-                              />
-                              <img
-                                src={product.imageUrl || '/placeholder-product.jpg'}
-                                alt={product.name}
-                                className="w-16 h-16 object-cover rounded-lg"
-                              />
-                              <div className="flex-1 min-w-0">
-                                <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
-                                <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">${product.price}</p>
-                                <Badge variant="secondary" className="text-xs mb-2">
-                                  <Clock className="w-3 h-3 mr-1" />
-                                  Pending Processing
-                                </Badge>
-                                
-                                {/* Individual Action Buttons */}
-                                <div className="flex items-center gap-1 mt-2 flex-wrap">
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    onClick={() => {
-                                      setIsProcessing(true);
-                                      approveMutation.mutate([product.id]);
-                                    }}
-                                    disabled={isProcessing}
-                                    className="text-xs px-2 py-1 h-auto"
-                                    style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
-                                  >
-                                    <CheckCircle className="w-3 h-3 mr-1" />
-                                    Approve
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    onClick={() => {
-                                      setSelectedProducts([product.id]);
-                                      setRejectionDialog({ open: true, productId: product.id });
-                                    }}
-                                    disabled={isProcessing}
-                                    className="text-xs px-2 py-1 h-auto border-red-300 text-red-600 hover:bg-red-50"
-                                  >
-                                    <XCircle className="w-3 h-3 mr-1" />
-                                    Reject
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    onClick={() => {
-                                      if (product.affiliateUrl) {
-                                        window.open(product.affiliateUrl, '_blank');
-                                      }
-                                    }}
-                                    disabled={!product.affiliateUrl}
-                                    className="text-xs px-2 py-1 h-auto"
-                                  >
-                                    <ExternalLink className="w-3 h-3 mr-1" />
-                                    View Original
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    onClick={() => setIntelligenceProductId(product.id)}
-                                    className="text-xs px-2 py-1 h-auto border-amber-300 text-amber-600 hover:bg-amber-50"
-                                  >
-                                    <Brain className="w-3 h-3 mr-1" />
-                                    Intelligence
-                                  </Button>
-                                </div>
-                              </div>
+                        <div key={product.id} className="flex items-center gap-4 p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                          {/* Checkbox */}
+                          <Checkbox
+                            checked={selectedProducts.includes(product.id)}
+                            onCheckedChange={(checked) => {
+                              if (checked) {
+                                setSelectedProducts(prev => [...prev, product.id]);
+                              } else {
+                                setSelectedProducts(prev => prev.filter(id => id !== product.id));
+                              }
+                            }}
+                          />
+                          
+                          {/* Product Image */}
+                          <img
+                            src={product.imageUrl || '/placeholder-product.jpg'}
+                            alt={product.name}
+                            className="w-12 h-12 object-cover rounded"
+                          />
+                          
+                          {/* Product Details */}
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
+                            <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
+                              <span>AVEENIX</span>
+                              <span>•</span>
+                              <span>{product.category || 'Electronics'}</span>
+                              <span>•</span>
+                              <span>${product.price}</span>
                             </div>
-                          </CardContent>
-                        </Card>
+                            <div className="flex items-center gap-2 mt-1">
+                              <Badge variant="secondary" className="text-xs px-2 py-0.5">
+                                Pending
+                              </Badge>
+                              <Badge variant="outline" className="text-xs px-2 py-0.5">
+                                woocommerce
+                              </Badge>
+                              <Badge variant="outline" className="text-xs px-2 py-0.5">
+                                external
+                              </Badge>
+                            </div>
+                          </div>
+                          
+                          {/* Action Buttons */}
+                          <div className="flex items-center gap-2">
+                            <Button
+                              size="sm"
+                              onClick={() => {
+                                setIsProcessing(true);
+                                approveMutation.mutate([product.id]);
+                              }}
+                              disabled={isProcessing}
+                              style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+                              className="text-white text-xs px-3 py-1 h-auto"
+                            >
+                              Approve
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="destructive"
+                              onClick={() => {
+                                setSelectedProducts([product.id]);
+                                setRejectionDialog({ open: true, productId: product.id });
+                              }}
+                              disabled={isProcessing}
+                              className="text-xs px-3 py-1 h-auto"
+                            >
+                              Reject
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => {
+                                if (product.affiliateUrl) {
+                                  window.open(product.affiliateUrl, '_blank');
+                                }
+                              }}
+                              disabled={!product.affiliateUrl}
+                              className="text-xs px-2 py-1 h-auto"
+                            >
+                              <ExternalLink className="w-3 h-3 mr-1" />
+                              View Original
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => setIntelligenceProductId(product.id)}
+                              className="text-xs px-2 py-1 h-auto border-amber-300 text-amber-600 hover:bg-amber-50"
+                            >
+                              <Brain className="w-3 h-3 mr-1" />
+                              Intelligence
+                            </Button>
+                          </div>
+                        </div>
                       ))}
                     </div>
                   </div>
