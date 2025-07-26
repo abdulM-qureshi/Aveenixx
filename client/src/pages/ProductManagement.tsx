@@ -1512,7 +1512,7 @@ export default function ProductManagement() {
                       
                       {/* Product Type Legend */}
                       <div className="mb-6 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                        <h4 className="text-sm font-medium mb-3 text-gray-700 dark:text-gray-300">Supported Product Types:</h4>
+                        <h4 className="text-sm font-medium mb-3 text-gray-700 dark:text-gray-300">✨ Universal Product Gateway - All Product Types Supported:</h4>
                         <div className="flex flex-wrap gap-2 justify-center">
                           <Badge className="bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 text-xs">🔗 Affiliate</Badge>
                           <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 text-xs">📦 Dropship</Badge>
@@ -1523,6 +1523,9 @@ export default function ProductManagement() {
                           <Badge className="bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200 text-xs">🔧 Custom</Badge>
                           <Badge className="bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200 text-xs">🏪 Multivendor</Badge>
                         </div>
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-3 text-center">
+                          💡 <strong>Note:</strong> Currently showing pending products. To see the universal gateway message, approve or reject all pending products above.
+                        </p>
                       </div>
                       {/* Debug info */}
                       <div className="text-xs text-gray-500 mb-6 p-3 bg-gray-100 dark:bg-gray-800 rounded">
@@ -1676,11 +1679,29 @@ export default function ProductManagement() {
                               <Badge variant="secondary" className="text-xs px-2 py-1">
                                 Pending
                               </Badge>
+                              {/* Product Type Badge */}
+                              {(() => {
+                                const productType = product.productType || 'physical';
+                                const typeConfig = {
+                                  'affiliate': { color: 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200', icon: '🔗' },
+                                  'dropship': { color: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200', icon: '📦' },
+                                  'physical': { color: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200', icon: '📋' },
+                                  'consumable': { color: 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200', icon: '🔄' },
+                                  'service': { color: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200', icon: '⚙️' },
+                                  'digital': { color: 'bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200', icon: '💾' },
+                                  'custom': { color: 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200', icon: '🔧' },
+                                  'multivendor': { color: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200', icon: '🏪' }
+                                };
+                                const config = typeConfig[productType.toLowerCase() as keyof typeof typeConfig] || typeConfig.physical;
+                                return (
+                                  <Badge className={`${config.color} text-xs px-2 py-1`}>
+                                    <span className="mr-1">{config.icon}</span>
+                                    {productType.charAt(0).toUpperCase() + productType.slice(1)}
+                                  </Badge>
+                                );
+                              })()}
                               <Badge variant="outline" className="text-xs px-2 py-1 border-blue-200 text-blue-700 bg-blue-50 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800">
-                                woocommerce
-                              </Badge>
-                              <Badge variant="outline" className="text-xs px-2 py-1 border-green-200 text-green-700 bg-green-50 dark:bg-green-900/20 dark:text-green-300 dark:border-green-800">
-                                external
+                                {product.sourcePlatform}
                               </Badge>
                             </div>
                           </div>
