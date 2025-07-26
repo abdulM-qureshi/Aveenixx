@@ -308,7 +308,7 @@ export default function ProductManagement() {
   const [currentPage, setCurrentPage] = useState(1);
   const [importStatus, setImportStatus] = useState<'idle' | 'importing' | 'success' | 'error'>('idle');
   const [importFilter, setImportFilter] = useState<'all' | 'unimported' | 'imported'>('all');
-  const [showSourceProducts, setShowSourceProducts] = useState(false);
+
   const [isProcessing, setIsProcessing] = useState(false);
   
   const { toast } = useToast();
@@ -981,7 +981,7 @@ export default function ProductManagement() {
                       </div>
                       {(() => {
                         const totalWooProducts = wooProducts?.length || 0;
-                        const importedCount = wooProducts?.filter(product => importedIds.includes(product.id.toString())).length || 0;
+                        const importedCount = wooProducts?.filter((product: WooCommerceProduct) => importedIds.includes(product.id.toString())).length || 0;
                         const availableCount = totalWooProducts - importedCount;
                         
                         return (
@@ -1051,7 +1051,7 @@ export default function ProductManagement() {
                   <div className="space-y-2">
                     {/* Today's Imports - Real Data */}
                     {(() => {
-                      const totalImported = wooProducts?.filter(product => importedIds.includes(product.id.toString())).length || 0;
+                      const totalImported = wooProducts?.filter((product: WooCommerceProduct) => importedIds.includes(product.id.toString())).length || 0;
                       
                       return (
                         <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
@@ -1064,7 +1064,7 @@ export default function ProductManagement() {
                     {/* Current Page Status */}
                     {(() => {
                       const totalProducts = wooProducts?.length || 0;
-                      const importedCount = wooProducts?.filter(product => importedIds.includes(product.id.toString())).length || 0;
+                      const importedCount = wooProducts?.filter((product: WooCommerceProduct) => importedIds.includes(product.id.toString())).length || 0;
                       const availableCount = totalProducts - importedCount;
                       
                       return (
@@ -1081,7 +1081,7 @@ export default function ProductManagement() {
                           
                           <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
                             {(() => {
-                              const totalImported = wooProducts?.filter(product => importedIds.includes(product.id.toString())).length || 0;
+                              const totalImported = wooProducts?.filter((product: WooCommerceProduct) => importedIds.includes(product.id.toString())).length || 0;
                               const currentTime = new Date().toLocaleTimeString('en-US', { 
                                 hour: '2-digit', 
                                 minute: '2-digit',
@@ -1171,14 +1171,7 @@ export default function ProductManagement() {
                             </>
                           )}
                         </Button>
-                        <Button 
-                          variant="outline"
-                          onClick={() => setShowSourceProducts(!showSourceProducts)}
-                          className="px-6 py-2"
-                        >
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          Browse Source Catalog
-                        </Button>
+
                       </div>
                     </div>
                   );
@@ -1372,231 +1365,7 @@ export default function ProductManagement() {
 
 
 
-        {/* All Products Tab */}
-        <TabsContent value="all-products" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <div>
-                  <CardTitle className="flex items-center gap-2">
-                    <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                    All Products
-                  </CardTitle>
-                  <CardDescription>
-                    Complete product catalog across all approval statuses
-                  </CardDescription>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Button 
-                    variant="outline" 
-                    onClick={() => setContextualFilter(!contextualFilter)}
-                    className="flex items-center gap-2"
-                  >
-                    <Filter className="w-4 h-4" />
-                    Advanced Filters
-                    <ChevronDown className="w-4 h-4" />
-                  </Button>
-                  {selectedProducts.length > 0 && (
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button 
-                          variant="outline"
-                          className="flex items-center gap-2"
-                          style={{ 
-                            backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', 
-                            color: 'var(--primary-color)', 
-                            borderColor: 'var(--primary-color)' 
-                          }}
-                        >
-                          Bulk Actions ({selectedProducts.length})
-                          <ChevronDown className="w-4 h-4" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="w-48">
-                        <DropdownMenuItem onClick={() => approveMutation.mutate(selectedProducts)}>
-                          <CheckCircle className="w-4 h-4 mr-2" />
-                          Bulk Approve
-                        </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setRejectionDialog({ open: true })}>
-                          <XCircle className="w-4 h-4 mr-2" />
-                          Bulk Reject
-                        </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => publishMutation.mutate(selectedProducts)}>
-                          <Eye className="w-4 h-4 mr-2" />
-                          Bulk Publish
-                        </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setSelectedProducts([])}>
-                          <Package className="w-4 h-4 mr-2" />
-                          Clear Selection
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  )}
-                </div>
-              </div>
-            </CardHeader>
-            
-            {/* Contextual Filter Panel */}
-            {contextualFilter && (
-              <CardContent className="border-t bg-gray-50 dark:bg-gray-900/20">
-                <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 py-4">
-                  <Select value={searchFilters.status} onValueChange={(value) => setSearchFilters(prev => ({...prev, status: value}))}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Status" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="">All Statuses</SelectItem>
-                      <SelectItem value="pending">Pending</SelectItem>
-                      <SelectItem value="approved">Approved</SelectItem>
-                      <SelectItem value="published">Published</SelectItem>
-                      <SelectItem value="rejected">Rejected</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  
-                  <Select value={searchFilters.category} onValueChange={(value) => setSearchFilters(prev => ({...prev, category: value}))}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Category" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="">All Categories</SelectItem>
-                      <SelectItem value="Electronics">Electronics</SelectItem>
-                      <SelectItem value="Fashion">Fashion</SelectItem>
-                      <SelectItem value="Home & Garden">Home & Garden</SelectItem>
-                      <SelectItem value="Sports">Sports</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  
-                  <Select value={searchFilters.stockLevel} onValueChange={(value) => setSearchFilters(prev => ({...prev, stockLevel: value}))}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Stock Level" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="">All Stock Levels</SelectItem>
-                      <SelectItem value="in-stock">In Stock</SelectItem>
-                      <SelectItem value="low-stock">Low Stock</SelectItem>
-                      <SelectItem value="out-of-stock">Out of Stock</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  
-                  <Select value={searchFilters.priceRange} onValueChange={(value) => setSearchFilters(prev => ({...prev, priceRange: value}))}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Price Range" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="">All Prices</SelectItem>
-                      <SelectItem value="0-25">$0 - $25</SelectItem>
-                      <SelectItem value="25-100">$25 - $100</SelectItem>
-                      <SelectItem value="100-500">$100 - $500</SelectItem>
-                      <SelectItem value="500+">$500+</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  
-                  <Select value={searchFilters.dateAdded} onValueChange={(value) => setSearchFilters(prev => ({...prev, dateAdded: value}))}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Date Added" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="">All Dates</SelectItem>
-                      <SelectItem value="today">Today</SelectItem>
-                      <SelectItem value="week">This Week</SelectItem>
-                      <SelectItem value="month">This Month</SelectItem>
-                      <SelectItem value="quarter">This Quarter</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                
-                <div className="flex items-center justify-between pt-4 border-t">
-                  <div className="flex items-center gap-2">
-                    <Button 
-                      variant="outline" 
-                      size="sm"
-                      onClick={() => setSearchFilters({status: '', category: '', stockLevel: '', priceRange: '', dateAdded: ''})}
-                    >
-                      Clear Filters
-                    </Button>
-                    <span className="text-sm text-gray-600 dark:text-gray-400">
-                      {products.length} products found
-                    </span>
-                  </div>
-                  
-                  <div className="flex items-center gap-2">
-                    <Button variant="outline" size="sm">
-                      <Download className="w-4 h-4 mr-1" />
-                      Export Filtered
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      size="sm"
-                      onClick={() => setContextualFilter(false)}
-                    >
-                      Hide Filters
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            )}
-          </Card>
 
-          {/* Products List for All Products Tab */}
-          {isLoading ? (
-            <Card>
-              <CardContent className="p-8 text-center">
-                <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
-                <p>Loading all products...</p>
-              </CardContent>
-            </Card>
-          ) : products.length === 0 ? (
-            <Card>
-              <CardContent className="p-8 text-center">
-                <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                <h3 className="text-lg font-medium mb-2">No products found</h3>
-                <p className="text-gray-600 dark:text-gray-400">
-                  No products have been imported yet.
-                </p>
-              </CardContent>
-            </Card>
-          ) : (
-            <div className="space-y-3">
-              {products.map((product: Product) => (
-                <Card key={product.id} className="hover:shadow-md transition-shadow">
-                  <CardContent className="p-4">
-                    <div className="flex items-center gap-4">
-                      <Checkbox
-                        checked={selectedProducts.includes(product.id)}
-                        onCheckedChange={() => handleSelectProduct(product.id)}
-                      />
-                      
-                      <img
-                        src={product.imageUrl}
-                        alt={product.name}
-                        className="w-16 h-16 object-cover rounded-lg"
-                      />
-                      
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-start justify-between">
-                          <div className="flex-1 min-w-0">
-                            <h3 className="font-medium text-sm mb-1 truncate max-w-xs">{product.name}</h3>
-                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
-                              {product.category} • {product.brand}
-                            </p>
-                            <p className="text-sm font-semibold" style={{ color: 'var(--primary-color)' }}>${product.price}</p>
-                          </div>
-                          
-                          <div className="flex items-center gap-2 ml-4">
-                            {getStatusBadge(product.approvalStatus)}
-                            <Badge variant="outline" className="text-xs">
-                              {product.sourcePlatform}
-                            </Badge>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
-        </TabsContent>
 
         {/* Standard Product Management Tabs */}
         <TabsContent value={activeTab} className="space-y-4" style={{display: ['intelligence', 'overview', 'all-products'].includes(activeTab) ? 'none' : 'block'}}>
