@@ -7543,9 +7543,8 @@ export default function EnterpriseDashboard() {
       {/* Header Utility Bar */}
       <HeaderUtility />
       
-      <div className="flex flex-1 bg-gray-100 dark:bg-gray-900 justify-center">
-        <div className="max-w-[1500px] w-full flex bg-gray-100 dark:bg-gray-900">
-      {/* Sidebar */}
+      <div className="flex flex-1 bg-gray-100 dark:bg-gray-900">
+        {/* Sidebar */}
       <div className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-gray-50 dark:bg-gray-800 shadow-lg transition-all duration-300 flex flex-col`}>
         {/* Sidebar Header */}
         <div className="h-16 px-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
@@ -7744,13 +7743,10 @@ export default function EnterpriseDashboard() {
             ))}
           </div>
         </nav>
-
-
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex justify-center min-h-0">
-        <div className="w-full max-w-[1500px] flex flex-col min-h-0">
+      <div className="flex-1 flex flex-col min-h-0">
           {/* Top Header */}
           <header className="bg-gray-50 dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
             <div className="flex items-center justify-between h-16 px-6">
@@ -8014,13 +8010,12 @@ export default function EnterpriseDashboard() {
             </div>
           </footer>
         </div>
-        </div>
-        </div>
       </div>
     </div>
   );
+};
 
-  // Inventory Section Render Functions
+// Inventory Section Render Functions
   const renderStockManagement = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -8643,5 +8638,3 @@ export default function EnterpriseDashboard() {
       </Card>
     </div>
   );
-}
-
