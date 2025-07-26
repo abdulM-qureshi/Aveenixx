@@ -627,81 +627,71 @@ export default function ProductManagement() {
 
 
 
-      {/* Overview Statistics Banner */}
+      {/* Compact Overview Statistics Banner */}
       {isLoadingStats ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[1, 2, 3, 4].map((i) => (
-            <Card key={i}>
-              <CardContent className="p-5">
-                <div className="animate-pulse">
-                  <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-20 mb-2"></div>
-                  <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded w-12"></div>
-                </div>
-              </CardContent>
-            </Card>
+            <div key={i} className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3">
+              <div className="animate-pulse">
+                <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-16 mb-1"></div>
+                <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-8"></div>
+              </div>
+            </div>
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card 
-            className="cursor-pointer hover:shadow-md transition-shadow"
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div 
+            className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3 cursor-pointer hover:shadow-md hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-200"
             onClick={() => setActiveTab('all-products')}
           >
-            <CardContent className="p-5">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Products</p>
-                  <p className="text-2xl font-bold">{overviewStats?.totalProducts || 0}</p>
-                </div>
-                <Package className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+            <div className="flex items-center gap-2">
+              <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+              <div>
+                <p className="text-xs font-medium text-gray-600 dark:text-gray-400">Total Products</p>
+                <p className="text-lg font-bold text-gray-900 dark:text-white">{overviewStats?.totalProducts || 0}</p>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
-          <Card 
-            className="cursor-pointer hover:shadow-md transition-shadow"
+          <div 
+            className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3 cursor-pointer hover:shadow-md hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-200"
             onClick={() => setActiveTab('pending')}
           >
-            <CardContent className="p-5">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Pending Approval</p>
-                  <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.pendingProducts || 0}</p>
-                </div>
-                <Clock className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+            <div className="flex items-center gap-2">
+              <Clock className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+              <div>
+                <p className="text-xs font-medium text-gray-600 dark:text-gray-400">Pending Approval</p>
+                <p className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.pendingProducts || 0}</p>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
-          <Card 
-            className="cursor-pointer hover:shadow-md transition-shadow"
+          <div 
+            className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3 cursor-pointer hover:shadow-md hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-200"
             onClick={() => setActiveTab('published')}
           >
-            <CardContent className="p-5">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Published</p>
-                  <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.publishedProducts || 0}</p>
-                </div>
-                <Eye className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+            <div className="flex items-center gap-2">
+              <Eye className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+              <div>
+                <p className="text-xs font-medium text-gray-600 dark:text-gray-400">Published</p>
+                <p className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.publishedProducts || 0}</p>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
-          <Card 
-            className="cursor-pointer hover:shadow-md transition-shadow"
+          <div 
+            className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3 cursor-pointer hover:shadow-md hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-200"
             onClick={() => setActiveTab('rejected')}
           >
-            <CardContent className="p-5">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Categories</p>
-                  <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.totalCategories || 0}</p>
-                </div>
-                <Filter className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+            <div className="flex items-center gap-2">
+              <Filter className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+              <div>
+                <p className="text-xs font-medium text-gray-600 dark:text-gray-400">Categories</p>
+                <p className="text-lg font-bold text-gray-900 dark:text-white">{overviewStats?.totalCategories || 0}</p>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
       )}
 
