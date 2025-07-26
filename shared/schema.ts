@@ -148,6 +148,46 @@ export const categories = pgTable("categories", {
   parentIdIdx: index("categories_parent_id_idx").on(table.parentId),
 }));
 
+export const productAttributes = pgTable("product_attributes", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  slug: text("slug").notNull().unique(),
+  type: text("type").notNull(), // "text", "number", "selection", "color", "boolean"
+  isRequired: boolean("is_required").default(false),
+  isFilterable: boolean("is_filterable").default(true),
+  sortOrder: integer("sort_order").default(0),
+  categoryId: integer("category_id").references(() => categories.id), // Attribute applies to specific category
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  slugIdx: index("attributes_slug_idx").on(table.slug),
+  categoryIdIdx: index("attributes_category_id_idx").on(table.categoryId),
+}));
+
+export const attributeValues = pgTable("attribute_values", {
+  id: serial("id").primaryKey(),
+  attributeId: integer("attribute_id").references(() => productAttributes.id, { onDelete: 'cascade' }).notNull(),
+  value: text("value").notNull(),
+  colorCode: text("color_code"), // For color attributes
+  sortOrder: integer("sort_order").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => ({
+  attributeIdIdx: index("attribute_values_attribute_id_idx").on(table.attributeId),
+}));
+
+export const productAttributeValues = pgTable("product_attribute_values", {
+  id: serial("id").primaryKey(),
+  productId: text("product_id").references(() => products.id, { onDelete: 'cascade' }).notNull(),
+  attributeId: integer("attribute_id").references(() => productAttributes.id, { onDelete: 'cascade' }).notNull(),
+  valueId: integer("value_id").references(() => attributeValues.id, { onDelete: 'cascade' }),
+  customValue: text("custom_value"), // For text/number attributes
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => ({
+  productIdIdx: index("product_attributes_product_id_idx").on(table.productId),
+  attributeIdIdx: index("product_attributes_attribute_id_idx").on(table.attributeId),
+  uniqueProductAttribute: index("unique_product_attribute").on(table.productId, table.attributeId),
+}));
+
 export const addresses = pgTable("addresses", {
   id: serial("id").primaryKey(),
   userId: integer("user_id").notNull(),
@@ -415,6 +455,29 @@ export type PlatformSyncLog = typeof platformSyncLogs.$inferSelect;
 export type InsertPlatformSyncLog = z.infer<typeof insertPlatformSyncLogSchema>;
 export type CategoryMapping = typeof categoryMappings.$inferSelect;
 export type InsertCategoryMapping = z.infer<typeof insertCategoryMappingSchema>;
+
+// Product Attribute schemas
+export const insertProductAttributeSchema = createInsertSchema(productAttributes).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+export type InsertProductAttribute = z.infer<typeof insertProductAttributeSchema>;
+export type ProductAttribute = typeof productAttributes.$inferSelect;
+
+export const insertAttributeValueSchema = createInsertSchema(attributeValues).omit({
+  id: true,
+  createdAt: true,
+});
+export type InsertAttributeValue = z.infer<typeof insertAttributeValueSchema>;
+export type AttributeValue = typeof attributeValues.$inferSelect;
+
+export const insertProductAttributeValueSchema = createInsertSchema(productAttributeValues).omit({
+  id: true,
+  createdAt: true,
+});
+export type InsertProductAttributeValue = z.infer<typeof insertProductAttributeValueSchema>;
+export type ProductAttributeValue = typeof productAttributeValues.$inferSelect;
 
 // Extended types for API responses
 export type OrderWithItems = Order & {

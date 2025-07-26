@@ -2088,29 +2088,319 @@ export default function ProductManagement() {
 
         {/* Categories Tab */}
         <TabsContent value="categories" className="space-y-5">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Filter className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                Category Management
-              </CardTitle>
-              <CardDescription>
-                Manage product categories and organize your inventory
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="text-center py-8">
-                <Filter className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                <h3 className="text-lg font-medium mb-2">Category Management</h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-4">
-                  Create and manage product categories for better organization
-                </p>
-                <Button variant="outline" style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}>
-                  Coming Soon
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+          {/* Category Management Header */}
+          <div className="flex justify-between items-center">
+            <div>
+              <h2 className="text-2xl font-bold">Category Management</h2>
+              <p className="text-gray-600 dark:text-gray-400">Manage categories, subcategories, and product attributes</p>
+            </div>
+            <Button 
+              className="flex items-center gap-2"
+              style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+            >
+              <Plus className="w-4 h-4" />
+              Add Category
+            </Button>
+          </div>
+
+          {/* Category Management Tabs */}
+          <Tabs defaultValue="categories" className="w-full">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="categories" className="flex items-center gap-2">
+                <Filter className="w-4 h-4" />
+                Categories
+              </TabsTrigger>
+              <TabsTrigger value="subcategories" className="flex items-center gap-2">
+                <Settings className="w-4 h-4" />
+                Subcategories
+              </TabsTrigger>
+              <TabsTrigger value="attributes" className="flex items-center gap-2">
+                <Edit className="w-4 h-4" />
+                Variants / Attributes
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Categories Tab */}
+            <TabsContent value="categories" className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <CardTitle className="flex items-center gap-2">
+                        <Filter className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                        Main Categories
+                      </CardTitle>
+                      <CardDescription>Manage primary product categories</CardDescription>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Input
+                        placeholder="Search categories..."
+                        className="w-64"
+                      />
+                      <Button variant="outline" size="icon">
+                        <Search className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {/* Sample Categories */}
+                    {[
+                      { id: 1, name: "Electronics", subcategories: 12, products: 45, status: "Active" },
+                      { id: 2, name: "Fashion", subcategories: 8, products: 32, status: "Active" },
+                      { id: 3, name: "Home & Garden", subcategories: 15, products: 28, status: "Active" },
+                      { id: 4, name: "Sports & Outdoors", subcategories: 6, products: 19, status: "Active" },
+                      { id: 5, name: "Books", subcategories: 4, products: 67, status: "Inactive" }
+                    ].map((category) => (
+                      <div key={category.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
+                        <div className="flex items-center gap-4">
+                          <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                            <Filter className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                          </div>
+                          <div>
+                            <h3 className="font-medium">{category.name}</h3>
+                            <p className="text-sm text-gray-500">
+                              {category.subcategories} subcategories • {category.products} products
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <Badge variant={category.status === 'Active' ? 'default' : 'secondary'}>
+                            {category.status}
+                          </Badge>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" size="icon">
+                                <Settings className="w-4 h-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem>
+                                <Edit className="w-4 h-4 mr-2" />
+                                Edit Category
+                              </DropdownMenuItem>
+                              <DropdownMenuItem>
+                                <Eye className="w-4 h-4 mr-2" />
+                                View Products
+                              </DropdownMenuItem>
+                              <DropdownMenuItem className="text-red-600">
+                                <Trash2 className="w-4 h-4 mr-2" />
+                                Delete Category
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Subcategories Tab */}
+            <TabsContent value="subcategories" className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <CardTitle className="flex items-center gap-2">
+                        <Settings className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                        Subcategories
+                      </CardTitle>
+                      <CardDescription>Manage category subdivisions</CardDescription>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Select>
+                        <SelectTrigger className="w-48">
+                          <SelectValue placeholder="Filter by category" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Categories</SelectItem>
+                          <SelectItem value="electronics">Electronics</SelectItem>
+                          <SelectItem value="fashion">Fashion</SelectItem>
+                          <SelectItem value="home">Home & Garden</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <Button 
+                        className="flex items-center gap-2"
+                        style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+                      >
+                        <Plus className="w-4 h-4" />
+                        Add Subcategory
+                      </Button>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {/* Sample Subcategories */}
+                    {[
+                      { id: 1, name: "Smartphones", parent: "Electronics", products: 15, status: "Active" },
+                      { id: 2, name: "Laptops", parent: "Electronics", products: 12, status: "Active" },
+                      { id: 3, name: "Men's Clothing", parent: "Fashion", products: 18, status: "Active" },
+                      { id: 4, name: "Women's Clothing", parent: "Fashion", products: 14, status: "Active" },
+                      { id: 5, name: "Furniture", parent: "Home & Garden", products: 9, status: "Inactive" }
+                    ].map((subcategory) => (
+                      <div key={subcategory.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
+                        <div className="flex items-center gap-4">
+                          <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                            <Settings className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                          </div>
+                          <div>
+                            <h3 className="font-medium">{subcategory.name}</h3>
+                            <p className="text-sm text-gray-500">
+                              Parent: {subcategory.parent} • {subcategory.products} products
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <Badge variant={subcategory.status === 'Active' ? 'default' : 'secondary'}>
+                            {subcategory.status}
+                          </Badge>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" size="icon">
+                                <Settings className="w-4 h-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem>
+                                <Edit className="w-4 h-4 mr-2" />
+                                Edit Subcategory
+                              </DropdownMenuItem>
+                              <DropdownMenuItem>
+                                <Eye className="w-4 h-4 mr-2" />
+                                View Products
+                              </DropdownMenuItem>
+                              <DropdownMenuItem className="text-red-600">
+                                <Trash2 className="w-4 h-4 mr-2" />
+                                Delete Subcategory
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Variants/Attributes Tab */}
+            <TabsContent value="attributes" className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <CardTitle className="flex items-center gap-2">
+                        <Edit className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                        Product Variants & Attributes
+                      </CardTitle>
+                      <CardDescription>Manage product variations and custom attributes</CardDescription>
+                    </div>
+                    <Button 
+                      className="flex items-center gap-2"
+                      style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+                    >
+                      <Plus className="w-4 h-4" />
+                      Add Attribute
+                    </Button>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {/* Attribute Groups */}
+                    {[
+                      { 
+                        id: 1, 
+                        name: "Size", 
+                        type: "Selection", 
+                        values: ["XS", "S", "M", "L", "XL", "XXL"], 
+                        products: 23,
+                        required: true
+                      },
+                      { 
+                        id: 2, 
+                        name: "Color", 
+                        type: "Color Picker", 
+                        values: ["Red", "Blue", "Green", "Black", "White"], 
+                        products: 18,
+                        required: true
+                      },
+                      { 
+                        id: 3, 
+                        name: "Material", 
+                        type: "Text", 
+                        values: ["Cotton", "Polyester", "Wool", "Silk"], 
+                        products: 15,
+                        required: false
+                      },
+                      { 
+                        id: 4, 
+                        name: "Storage", 
+                        type: "Selection", 
+                        values: ["64GB", "128GB", "256GB", "512GB", "1TB"], 
+                        products: 8,
+                        required: false
+                      }
+                    ].map((attribute) => (
+                      <Card key={attribute.id} className="border-l-4" style={{ borderLeftColor: 'var(--primary-color)' }}>
+                        <CardContent className="p-4">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-3 mb-2">
+                                <h3 className="font-medium text-lg">{attribute.name}</h3>
+                                <Badge variant="outline">{attribute.type}</Badge>
+                                {attribute.required && (
+                                  <Badge variant="destructive" className="text-xs">Required</Badge>
+                                )}
+                              </div>
+                              <p className="text-sm text-gray-500 mb-3">
+                                Used in {attribute.products} products
+                              </p>
+                              <div className="flex flex-wrap gap-2">
+                                {attribute.values.map((value, index) => (
+                                  <Badge key={index} variant="secondary" className="text-xs">
+                                    {value}
+                                  </Badge>
+                                ))}
+                              </div>
+                            </div>
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="icon">
+                                  <Settings className="w-4 h-4" />
+                                </Button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end">
+                                <DropdownMenuItem>
+                                  <Edit className="w-4 h-4 mr-2" />
+                                  Edit Attribute
+                                </DropdownMenuItem>
+                                <DropdownMenuItem>
+                                  <Plus className="w-4 h-4 mr-2" />
+                                  Add Values
+                                </DropdownMenuItem>
+                                <DropdownMenuItem>
+                                  <Eye className="w-4 h-4 mr-2" />
+                                  View Usage
+                                </DropdownMenuItem>
+                                <DropdownMenuItem className="text-red-600">
+                                  <Trash2 className="w-4 h-4 mr-2" />
+                                  Delete Attribute
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
         </TabsContent>
 
         {/* Products Tab */}
