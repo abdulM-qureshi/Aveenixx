@@ -994,11 +994,11 @@ export default function ProductManagement() {
 
 
         {/* Import Tab */}
-        <TabsContent value="import" className="space-y-5">
+        <TabsContent value="import" className="space-y-5 w-full max-w-full overflow-x-hidden">
 
 
           {/* Unified WooCommerce Import Dashboard */}
-          <Card>
+          <Card className="w-full max-w-full overflow-hidden product-management-container">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <ExternalLink className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
@@ -1008,12 +1008,12 @@ export default function ProductManagement() {
                 Complete WooCommerce integration with connection status, import controls, and activity tracking
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
+            <CardContent className="w-full max-w-full overflow-hidden product-management-container">
+              <div className="space-y-4 w-full">
                 {/* Top Row - Connection Status and Import Controls */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex flex-col md:flex-row gap-4 w-full">
                   {/* Connection Status Section */}
-                  <div className="space-y-3 min-w-0 overflow-hidden">
+                  <div className="flex-1 space-y-3 min-w-0 overflow-hidden max-w-[calc(50%-0.5rem)]">
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
                       <h3 className="font-medium truncate">Connection Status</h3>
@@ -1061,7 +1061,7 @@ export default function ProductManagement() {
                   </div>
 
                   {/* Import Controls Section */}
-                  <div className="space-y-3 min-w-0 overflow-hidden">
+                  <div className="flex-1 space-y-3 min-w-0 overflow-hidden max-w-[calc(50%-0.5rem)]">
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
                       <h3 className="font-medium truncate">Import Products</h3>
@@ -1103,30 +1103,30 @@ export default function ProductManagement() {
                     <h3 className="font-medium truncate">Today's Import Activity</h3>
                   </div>
                   
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
                     {/* Imported Today - Real Data */}
                     {(() => {
                       const totalImported = importedIds.length || 0;
                       
                       return (
-                        <div className="flex items-center justify-between p-3 bg-green-50 dark:bg-green-900/20 rounded text-sm min-w-0">
-                          <span className="text-green-800 dark:text-green-200 font-medium truncate">✅ Imported Today</span>
+                        <div className="flex items-center justify-between p-3 bg-green-50 dark:bg-green-900/20 rounded text-sm min-w-0 max-w-full">
+                          <span className="text-green-800 dark:text-green-200 font-medium truncate flex-1">✅ Imported Today</span>
                           <span className="text-green-800 dark:text-green-200 font-bold flex-shrink-0 ml-2">{totalImported}</span>
                         </div>
                       );
                     })()}
                     
-                    <div className="flex items-center justify-between p-3 bg-blue-50 dark:bg-blue-900/20 rounded text-sm min-w-0">
-                      <span className="text-blue-800 dark:text-blue-200 font-medium truncate">Pending Approval</span>
+                    <div className="flex items-center justify-between p-3 bg-blue-50 dark:bg-blue-900/20 rounded text-sm min-w-0 max-w-full">
+                      <span className="text-blue-800 dark:text-blue-200 font-medium truncate flex-1">Pending Approval</span>
                       <span className="text-blue-800 dark:text-blue-200 font-bold flex-shrink-0 ml-2">{overviewStats?.pendingProducts || 0}</span>
                     </div>
                     
-                    <div className="flex items-center justify-between p-3 bg-red-50 dark:bg-red-900/20 rounded text-sm min-w-0">
-                      <span className="text-red-800 dark:text-red-200 font-medium truncate">Rejected</span>
+                    <div className="flex items-center justify-between p-3 bg-red-50 dark:bg-red-900/20 rounded text-sm min-w-0 max-w-full">
+                      <span className="text-red-800 dark:text-red-200 font-medium truncate flex-1">Rejected</span>
                       <span className="text-red-800 dark:text-red-200 font-bold flex-shrink-0 ml-2">{overviewStats?.rejectedProducts || 0}</span>
                     </div>
                     
-                    <div className="p-3 bg-gray-50 dark:bg-gray-800/50 rounded min-w-0">
+                    <div className="p-3 bg-gray-50 dark:bg-gray-800/50 rounded min-w-0 max-w-full">
                       <p className="text-xs text-gray-600 dark:text-gray-400">
                         <span className="font-medium truncate block" style={{ color: 'var(--primary-color)' }}>
                           Live Connection
