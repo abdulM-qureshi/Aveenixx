@@ -580,8 +580,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/product-management/products', async (req, res) => {
     try {
       const status = req.query.status as string || 'pending';
-      const products = await storage.getProductsByApprovalStatus(status);
-      res.json(products);
+      
+      // Handle "all" status by getting all products regardless of approval status
+      if (status === 'all') {
+        const products = await storage.getProducts({});
+        res.json(products);
+      } else {
+        const products = await storage.getProductsByApprovalStatus(status);
+        res.json(products);
+      }
     } catch (error) {
       console.error('Error fetching products by approval status:', error);
       res.status(500).json({ error: 'Failed to fetch products' });
