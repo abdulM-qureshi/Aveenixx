@@ -2249,139 +2249,19 @@ export default function ProductManagement() {
                     </Button>
                   </div>
                 ) : (
-                  products.map((product: Product) => (
-                  <Card key={product.id} className="border-l-4" style={{ borderLeftColor: 'var(--primary-color)' }}>
-                    <CardContent className="p-5">
-                      <div className="space-y-4">
-                        {/* Product Header */}
-                        <div className="flex items-start justify-between">
-                          <div className="flex items-center gap-3">
-                            <h3 className="font-semibold text-lg">{product.name}</h3>
-                            <Badge variant={product.approvalStatus === 'published' ? 'default' : 'secondary'}>
-                              {product.approvalStatus}
-                            </Badge>
-                            <Badge variant="outline">{product.productType || 'Physical'}</Badge>
-                          </div>
-                          <div className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>
-                            ${Number(product.price).toFixed(2)}
-                          </div>
-                        </div>
-
-                        {/* Product Details Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                          {/* Product Identity */}
-                          <div className="space-y-2">
-                            <h4 className="font-medium text-gray-900 dark:text-gray-100">Product Identity</h4>
-                            <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                              <p><span className="font-medium">Product Code:</span> {product.productCode || 'N/A'}</p>
-                              <p><span className="font-medium">SKU:</span> {product.sku || 'N/A'}</p>
-                              <p><span className="font-medium">Barcode:</span> {product.barcode || 'N/A'}</p>
-                              <p><span className="font-medium">Reference:</span> {product.reference || 'N/A'}</p>
-                            </div>
-                          </div>
-
-                          {/* Brand & Manufacturing */}
-                          <div className="space-y-2">
-                            <h4 className="font-medium text-gray-900 dark:text-gray-100">Brand & Manufacturing</h4>
-                            <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                              <p><span className="font-medium">Brand:</span> {product.brand || 'N/A'}</p>
-                              <p><span className="font-medium">Manufacturer:</span> {product.manufacturer || 'N/A'}</p>
-                              <p><span className="font-medium">Product Type:</span> {product.productType || 'Physical'}</p>
-                            </div>
-                            <div className="flex flex-wrap gap-1 mt-2">
-                              {(product.productTags || []).map((tag: string, index: number) => (
-                                <Badge key={index} variant="secondary" className="text-xs">
-                                  {tag}
-                                </Badge>
-                              ))}
-                            </div>
-                          </div>
-
-                          {/* Content & SEO */}
-                          <div className="space-y-2">
-                            <h4 className="font-medium text-gray-900 dark:text-gray-100">Content & SEO</h4>
-                            <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                              <p><span className="font-medium">Description:</span></p>
-                              <p className="text-xs bg-gray-100 dark:bg-gray-800 p-2 rounded">
-                                {product.description || 'No description available'}
-                              </p>
-                              <p><span className="font-medium">SEO Field:</span></p>
-                              <p className="text-xs bg-gray-100 dark:bg-gray-800 p-2 rounded">
-                                {product.seoField || 'No SEO data'}
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Notes Section */}
-                        {product.notes && (
-                          <div className="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg border-l-4 border-yellow-400">
-                            <p className="text-sm">
-                              <span className="font-medium">Notes:</span> {product.notes}
-                            </p>
-                          </div>
-                        )}
-
-                        {/* Action Buttons */}
-                        <div className="flex items-center gap-2 pt-2 border-t">
-                          <Button variant="outline" size="sm" className="flex items-center gap-1">
-                            <Eye className="w-3 h-3" />
-                            View Details
-                          </Button>
-                          <Button variant="outline" size="sm" className="flex items-center gap-1">
-                            <Edit className="w-3 h-3" />
-                            Edit Product
-                          </Button>
-                          <Button variant="outline" size="sm" className="flex items-center gap-1">
-                            <Copy className="w-3 h-3" />
-                            Duplicate
-                          </Button>
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button variant="ghost" size="sm">
-                                <MoreHorizontal className="w-4 h-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                              <DropdownMenuItem>
-                                <Archive className="w-4 h-4 mr-2" />
-                                Archive Product
-                              </DropdownMenuItem>
-                              <DropdownMenuItem>
-                                <Upload className="w-4 h-4 mr-2" />
-                                Export Data
-                              </DropdownMenuItem>
-                              <DropdownMenuItem className="text-red-600">
-                                <Trash2 className="w-4 h-4 mr-2" />
-                                Delete Product
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                )))}
-              </div>
-
-              {/* Pagination */}
-              {products.length > 0 && (
-                <div className="flex items-center justify-between mt-6">
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Showing {products.length} products
-                  </p>
-                  <div className="flex items-center gap-2">
-                    <Button variant="outline" size="sm" disabled>
-                      <ChevronLeft className="w-4 h-4" />
-                      Previous
-                    </Button>
-                    <Button variant="outline" size="sm" disabled>
-                      Next
-                      <ChevronRight className="w-4 h-4" />
+                  <div className="text-center py-8">
+                    <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                    <h3 className="text-lg font-medium mb-2">Import Products</h3>
+                    <p className="text-gray-600 dark:text-gray-400 mb-4">
+                      Products imported from WooCommerce will appear in the Import Manager above for approval processing.
+                    </p>
+                    <Button variant="outline" onClick={() => setActiveTab('import')} style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}>
+                      <Plus className="w-4 h-4 mr-2" />
+                      Go to Import Section
                     </Button>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
