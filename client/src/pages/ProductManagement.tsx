@@ -308,6 +308,7 @@ function MultivendorProductsTab() {
 
 export default function ProductManagement() {
   const [activeTab, setActiveTab] = useState('overview');
+  const [importSubTab, setImportSubTab] = useState('pending');
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
 
@@ -346,7 +347,7 @@ export default function ProductManagement() {
 
   // Fetch products by approval status or all products
   const { data: products = [], isLoading } = useQuery({
-    queryKey: ['/api/product-management/products', activeTab],
+    queryKey: ['/api/product-management/products', activeTab === 'import' ? importSubTab : activeTab],
     queryFn: () => {
       const timestamp = Date.now();
       if (activeTab === 'products') {
@@ -357,9 +358,10 @@ export default function ProductManagement() {
           return data;
         });
       } else if (activeTab === 'import') {
-        return fetch(`/api/product-management/products?status=pending&_t=${timestamp}`, {
+        // Use importSubTab status for import manager
+        return fetch(`/api/product-management/products?status=${importSubTab}&_t=${timestamp}`, {
           headers: { 'Cache-Control': 'no-cache' }
-        }).then(res => res.json()); // Show pending products in import tab
+        }).then(res => res.json());
       } else {
         return fetch(`/api/product-management/products?status=${activeTab}&_t=${timestamp}`, {
           headers: { 'Cache-Control': 'no-cache' }
@@ -591,6 +593,218 @@ export default function ProductManagement() {
     }
   };
 
+  const getProductTypeIcon = (productType: string) => {
+    switch (productType) {
+      case 'affiliate':
+        return '🔗';
+      case 'dropship':
+        return '🚚';
+      case 'physical':
+        return '📦';
+      case 'consumable':
+        return '🍎';
+      case 'service':
+        return '⚙️';
+      case 'digital':
+        return '💻';
+      case 'custom':
+        return '🎨';
+      case 'multivendor':
+        return '🏪';
+      default:
+        return '📦';
+    }
+  };
+
+  // Render functions for Import Manager sub-tabs
+  const renderPendingProducts = () => {
+    const pendingProducts = products.filter((p: Product) => p.approvalStatus === 'pending');
+    
+    if (pendingProducts.length === 0) {
+      return (
+        <div className="text-center py-12">
+          <Clock className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+          <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">No Pending Products</h3>
+          <p className="text-gray-600 dark:text-gray-400">
+            All imported products have been reviewed. Import new products to see them here.
+          </p>
+        </div>
+      );
+    }
+
+    return renderProductGrid(pendingProducts);
+  };
+
+  const renderApprovedProducts = () => {
+    const approvedProducts = products.filter((p: Product) => p.approvalStatus === 'approved');
+    
+    if (approvedProducts.length === 0) {
+      return (
+        <div className="text-center py-12">
+          <CheckCircle className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+          <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">No Approved Products</h3>
+          <p className="text-gray-600 dark:text-gray-400">
+            Approved products will appear here. Review pending products to approve them.
+          </p>
+        </div>
+      );
+    }
+
+    return renderProductGrid(approvedProducts);
+  };
+
+  const renderPublishedProducts = () => {
+    const publishedProducts = products.filter((p: Product) => p.approvalStatus === 'published');
+    
+    if (publishedProducts.length === 0) {
+      return (
+        <div className="text-center py-12">
+          <Eye className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+          <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">No Published Products</h3>
+          <p className="text-gray-600 dark:text-gray-400">
+            Published products will appear here. Publish approved products to make them live.
+          </p>
+        </div>
+      );
+    }
+
+    return renderProductGrid(publishedProducts);
+  };
+
+  const renderRejectedProducts = () => {
+    const rejectedProducts = products.filter((p: Product) => p.approvalStatus === 'rejected');
+    
+    if (rejectedProducts.length === 0) {
+      return (
+        <div className="text-center py-12">
+          <XCircle className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+          <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">No Rejected Products</h3>
+          <p className="text-gray-600 dark:text-gray-400">
+            Rejected products will appear here with reasons for rejection.
+          </p>
+        </div>
+      );
+    }
+
+    return renderProductGrid(rejectedProducts);
+  };
+
+  const renderProductGrid = (productList: Product[]) => {
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {productList.map((product: Product) => (
+          <Card key={product.id} className="overflow-hidden hover:shadow-lg transition-shadow">
+            <div className="aspect-video bg-gray-100 dark:bg-gray-800 relative">
+              {product.imageUrl ? (
+                <img
+                  src={product.imageUrl}
+                  alt={product.name || 'Product'}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="flex items-center justify-center h-full">
+                  <Package className="w-12 h-12 text-gray-400" />
+                </div>
+              )}
+              
+              {/* Product Type Badge */}
+              {product.productType && (
+                <div className="absolute top-2 left-2">
+                  <Badge variant="secondary" className="text-xs">
+                    {getProductTypeIcon(product.productType)} {product.productType}
+                  </Badge>
+                </div>
+              )}
+              
+              {/* Selection Checkbox */}
+              <div className="absolute top-2 right-2">
+                <input
+                  type="checkbox"
+                  checked={selectedProducts.includes(product.id)}
+                  onChange={() => handleSelectProduct(product.id)}
+                  className="w-4 h-4 rounded"
+                />
+              </div>
+            </div>
+            
+            <CardContent className="p-4">
+              <div className="flex items-start justify-between gap-2 mb-2">
+                <h3 className="font-medium text-sm text-gray-900 dark:text-white line-clamp-2 flex-1">
+                  {product.name || 'Untitled Product'}
+                </h3>
+                {getStatusIcon(product.approvalStatus || 'pending')}
+              </div>
+              
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>
+                    ${typeof product.price === 'number' ? product.price.toFixed(2) : product.price || '0.00'}
+                  </span>
+                  {product.originalPrice && parseFloat(product.originalPrice) > parseFloat(product.price || '0') && (
+                    <span className="text-sm text-gray-500 line-through">
+                      ${parseFloat(product.originalPrice).toFixed(2)}
+                    </span>
+                  )}
+                </div>
+                {getStatusBadge(product.approvalStatus || 'pending')}
+              </div>
+              
+              <div className="flex items-center gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setProductDetailModal({ open: true, product })}
+                  className="flex-1"
+                >
+                  <Eye className="w-4 h-4 mr-1" />
+                  View
+                </Button>
+                
+                {product.approvalStatus === 'pending' && (
+                  <>
+                    <Button
+                      size="sm"
+                      onClick={() => approveMutation.mutate([product.id])}
+                      disabled={approveMutation.isPending}
+                      style={{ 
+                        backgroundColor: 'var(--primary-color)', 
+                        borderColor: 'var(--primary-color)' 
+                      }}
+                    >
+                      <CheckCircle className="w-4 h-4" />
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="destructive"
+                      onClick={() => setRejectionDialog({ open: true, productId: product.id })}
+                      disabled={rejectMutation.isPending}
+                    >
+                      <XCircle className="w-4 h-4" />
+                    </Button>
+                  </>
+                )}
+                
+                {product.approvalStatus === 'approved' && (
+                  <Button
+                    size="sm"
+                    onClick={() => publishMutation.mutate([product.id])}
+                    disabled={publishMutation.isPending}
+                    style={{ 
+                      backgroundColor: 'var(--primary-color)', 
+                      borderColor: 'var(--primary-color)' 
+                    }}
+                  >
+                    <Eye className="w-4 h-4" />
+                  </Button>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    );
+  };
+
   return (
     <div className="w-full max-w-[1500px] mx-auto space-y-4 overflow-x-hidden">
       {/* Welcome Banner */}
@@ -637,7 +851,7 @@ export default function ProductManagement() {
                   Reject ({selectedProducts.length})
                 </Button>
                 
-                {activeTab === 'approved' && (
+                {(activeTab === 'import' && importSubTab === 'approved') && (
                   <Button 
                     onClick={() => publishMutation.mutate(selectedProducts)}
                     disabled={publishMutation.isPending}
@@ -689,7 +903,7 @@ export default function ProductManagement() {
 
               <div 
                 className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
-                onClick={() => setActiveTab('pending')}
+                onClick={() => {setActiveTab('import'); setImportSubTab('pending');}}
               >
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <Clock className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
@@ -700,7 +914,7 @@ export default function ProductManagement() {
 
               <div 
                 className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
-                onClick={() => setActiveTab('approved')}
+                onClick={() => {setActiveTab('import'); setImportSubTab('approved');}}
               >
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <CheckCircle className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
@@ -711,7 +925,7 @@ export default function ProductManagement() {
 
               <div 
                 className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
-                onClick={() => setActiveTab('rejected')}
+                onClick={() => {setActiveTab('import'); setImportSubTab('rejected');}}
               >
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <XCircle className="w-4 h-4 text-red-500" />
@@ -722,7 +936,7 @@ export default function ProductManagement() {
 
               <div 
                 className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
-                onClick={() => setActiveTab('published')}
+                onClick={() => {setActiveTab('import'); setImportSubTab('published');}}
               >
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <Eye className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
@@ -776,38 +990,9 @@ export default function ProductManagement() {
             </TabsTrigger>
             <TabsTrigger value="import" className="flex items-center gap-2">
               <Download className="w-4 h-4" />
-              Import
+              Import Manager
             </TabsTrigger>
           </TabsList>
-
-          {/* Status Dropdown */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="flex items-center gap-2">
-                <Clock className="w-4 h-4" />
-                Status
-                <ChevronDown className="w-4 h-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-56">
-              <DropdownMenuItem onClick={() => setActiveTab('pending')}>
-                <Clock className="w-4 h-4 mr-2" />
-                Pending ({overviewStats?.pendingProducts || 0})
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('approved')}>
-                <CheckCircle className="w-4 h-4 mr-2" />
-                Approved ({overviewStats?.approvedProducts || 0})
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('published')}>
-                <Eye className="w-4 h-4 mr-2" />
-                Published ({overviewStats?.publishedProducts || 0})
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('rejected')}>
-                <XCircle className="w-4 h-4 mr-2" />
-                Rejected ({overviewStats?.rejectedProducts || 0})
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
         </div>
 
         {/* Overview Tab */}
@@ -815,7 +1000,7 @@ export default function ProductManagement() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             <Card 
               className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setActiveTab('pending')}
+              onClick={() => {setActiveTab('import'); setImportSubTab('pending');}}
             >
               <CardContent className="p-5">
                 <div className="flex items-center justify-between">
@@ -830,7 +1015,7 @@ export default function ProductManagement() {
 
             <Card 
               className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setActiveTab('approved')}
+              onClick={() => {setActiveTab('import'); setImportSubTab('approved');}}
             >
               <CardContent className="p-5">
                 <div className="flex items-center justify-between">
@@ -845,7 +1030,7 @@ export default function ProductManagement() {
 
             <Card 
               className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setActiveTab('published')}
+              onClick={() => {setActiveTab('import'); setImportSubTab('published');}}
             >
               <CardContent className="p-5">
                 <div className="flex items-center justify-between">
@@ -1300,11 +1485,153 @@ export default function ProductManagement() {
 
 
 
-        {/* Import Tab */}
+        {/* Import Manager Tab */}
         <TabsContent value="import" className="space-y-5">
+          {/* Import Manager Header */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Download className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                Import Manager
+              </CardTitle>
+              <CardDescription>
+                Unified product import system with comprehensive approval workflow
+              </CardDescription>
+            </CardHeader>
+          </Card>
 
+          {/* Import Sub-Navigation */}
+          <div className="bg-white dark:bg-gray-900 rounded-lg border p-1">
+            <div className="flex items-center gap-1">
+              <Button
+                variant={importSubTab === 'pending' ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => setImportSubTab('pending')}
+                className="flex items-center gap-2"
+                style={importSubTab === 'pending' ? {
+                  backgroundColor: 'var(--primary-color)',
+                  borderColor: 'var(--primary-color)',
+                  color: 'white'
+                } : {}}
+              >
+                <Clock className="w-4 h-4" />
+                Pending ({overviewStats?.pendingProducts || 0})
+              </Button>
+              <Button
+                variant={importSubTab === 'approved' ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => setImportSubTab('approved')}
+                className="flex items-center gap-2"
+                style={importSubTab === 'approved' ? {
+                  backgroundColor: 'var(--primary-color)',
+                  borderColor: 'var(--primary-color)',
+                  color: 'white'
+                } : {}}
+              >
+                <CheckCircle className="w-4 h-4" />
+                Approved ({overviewStats?.approvedProducts || 0})
+              </Button>
+              <Button
+                variant={importSubTab === 'published' ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => setImportSubTab('published')}
+                className="flex items-center gap-2"
+                style={importSubTab === 'published' ? {
+                  backgroundColor: 'var(--primary-color)',
+                  borderColor: 'var(--primary-color)',
+                  color: 'white'
+                } : {}}
+              >
+                <Eye className="w-4 h-4" />
+                Published ({overviewStats?.publishedProducts || 0})
+              </Button>
+              <Button
+                variant={importSubTab === 'rejected' ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => setImportSubTab('rejected')}
+                className="flex items-center gap-2"
+                style={importSubTab === 'rejected' ? {
+                  backgroundColor: 'var(--primary-color)',
+                  borderColor: 'var(--primary-color)',
+                  color: 'white'
+                } : {}}
+              >
+                <XCircle className="w-4 h-4" />
+                Rejected ({overviewStats?.rejectedProducts || 0})
+              </Button>
+            </div>
+          </div>
 
-          {/* Unified WooCommerce Import Dashboard */}
+          {/* Status-Based Content */}
+          {importSubTab === 'pending' && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Clock className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                  Pending Products - Awaiting Approval
+                </CardTitle>
+                <CardDescription>
+                  Review and approve imported products before they go live
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {renderPendingProducts()}
+              </CardContent>
+            </Card>
+          )}
+
+          {importSubTab === 'approved' && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <CheckCircle className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                  Approved Products - Ready to Publish
+                </CardTitle>
+                <CardDescription>
+                  Approved products ready for publication to your store
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {renderApprovedProducts()}
+              </CardContent>
+            </Card>
+          )}
+
+          {importSubTab === 'published' && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Eye className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                  Published Products - Live on Store
+                </CardTitle>
+                <CardDescription>
+                  Products that are live and available for purchase
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {renderPublishedProducts()}
+              </CardContent>
+            </Card>
+          )}
+
+          {importSubTab === 'rejected' && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <XCircle className="w-5 h-5 text-red-500" />
+                  Rejected Products - Issues Found
+                </CardTitle>
+                <CardDescription>
+                  Products that were rejected during review process
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {renderRejectedProducts()}
+              </CardContent>
+            </Card>
+          )}
+
+          {/* WooCommerce Import Dashboard - Always Visible */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
