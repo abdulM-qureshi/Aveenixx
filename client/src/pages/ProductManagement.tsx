@@ -322,7 +322,10 @@ export default function ProductManagement() {
       if (activeTab === 'all-products') {
         return fetch(`/api/product-management/products?status=all&_t=${timestamp}`, {
           headers: { 'Cache-Control': 'no-cache' }
-        }).then(res => res.json());
+        }).then(res => res.json()).then(data => {
+          console.log(`[DEBUG Frontend] All products API returned ${data.length} products`);
+          return data;
+        });
       } else if (activeTab === 'overview') {
         return Promise.resolve([]); // Overview doesn't need product list
       } else if (activeTab === 'import') {

@@ -591,9 +591,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Handle "all" status by getting all products regardless of approval status
       if (status === 'all') {
         const products = await storage.getAllProductsForManagement();
+        console.log(`[DEBUG] getAllProductsForManagement returned ${products.length} products`);
         res.json(products);
       } else {
         const products = await storage.getProductsByApprovalStatus(status);
+        console.log(`[DEBUG] getProductsByApprovalStatus(${status}) returned ${products.length} products`);
         res.json(products);
       }
     } catch (error) {

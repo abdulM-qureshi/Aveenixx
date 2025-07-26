@@ -169,7 +169,15 @@ export class DatabaseStorage implements IStorage {
 
   // Get ALL products regardless of approval status for admin management
   async getAllProductsForManagement(): Promise<Product[]> {
-    return await db.select().from(products).orderBy(asc(products.name));
+    console.log('[DEBUG] getAllProductsForManagement: Starting query...');
+    try {
+      const result = await db.select().from(products).orderBy(asc(products.name));
+      console.log(`[DEBUG] getAllProductsForManagement: Query completed, found ${result.length} products`);
+      return result;
+    } catch (error) {
+      console.error('[ERROR] getAllProductsForManagement:', error);
+      throw error;
+    }
   }
 
   async createProduct(productData: InsertProduct): Promise<Product> {
