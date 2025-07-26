@@ -1002,9 +1002,10 @@ export default function ProductManagement() {
                         </span>
                       </div>
                       {(() => {
-                        const totalImported = importedIds.length || 0;
-                        const pendingCount = products.filter((product: Product) => product.approvalStatus === 'pending').length || 0;
-                        const publishedCount = products.filter((product: Product) => product.approvalStatus === 'published').length || 0;
+                        // Use real overview statistics instead of filtered products array
+                        const totalImported = overviewStats?.totalProducts || 0;
+                        const pendingCount = overviewStats?.pendingProducts || 0;
+                        const publishedCount = overviewStats?.publishedProducts || 0;
                         
                         return (
                           <p className="text-xs text-gray-600 dark:text-gray-400 px-3">
@@ -1093,12 +1094,12 @@ export default function ProductManagement() {
                         <>
                           <div className="flex items-center justify-between p-2 bg-blue-50 dark:bg-blue-900/20 rounded text-sm">
                             <span className="text-blue-800 dark:text-blue-200 font-medium">Pending Approval</span>
-                            <span className="text-blue-800 dark:text-blue-200 font-bold">{products.filter((product: Product) => product.approvalStatus === 'pending').length}</span>
+                            <span className="text-blue-800 dark:text-blue-200 font-bold">{overviewStats?.pendingProducts || 0}</span>
                           </div>
                           
                           <div className="flex items-center justify-between p-2 bg-red-50 dark:bg-red-900/20 rounded text-sm">
                             <span className="text-red-800 dark:text-red-200 font-medium">Rejected</span>
-                            <span className="text-red-800 dark:text-red-200 font-bold">{products.filter((product: Product) => product.approvalStatus === 'rejected').length}</span>
+                            <span className="text-red-800 dark:text-red-200 font-bold">{overviewStats?.rejectedProducts || 0}</span>
                           </div>
                           
                           <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
@@ -1116,7 +1117,7 @@ export default function ProductManagement() {
                                     Live Connection Active
                                   </span>
                                   <br />
-                                  {products.filter((product: Product) => product.approvalStatus === 'published').length} products published to store
+                                  {overviewStats?.publishedProducts || 0} products published to store
                                 </p>
                               );
                             })()}
