@@ -591,7 +591,7 @@ export default function ProductManagement() {
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-4 mb-5">
           {/* Primary Tabs */}
-          <TabsList className="grid grid-cols-7">
+          <TabsList className="grid grid-cols-4">
             <TabsTrigger value="overview" className="flex items-center gap-2">
               <BarChart3 className="w-4 h-4" />
               Overview
@@ -604,23 +604,36 @@ export default function ProductManagement() {
               <Package className="w-4 h-4" />
               All Products
             </TabsTrigger>
-            <TabsTrigger value="pending" className="flex items-center gap-2">
-              <Clock className="w-4 h-4" />
-              Pending
-            </TabsTrigger>
-            <TabsTrigger value="approved" className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4" />
-              Approved
-            </TabsTrigger>
-            <TabsTrigger value="published" className="flex items-center gap-2">
-              <Eye className="w-4 h-4" />
-              Published
-            </TabsTrigger>
-            <TabsTrigger value="rejected" className="flex items-center gap-2">
-              <XCircle className="w-4 h-4" />
-              Rejected
-            </TabsTrigger>
           </TabsList>
+
+          {/* Status Filter Dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" className="flex items-center gap-2">
+                <Clock className="w-4 h-4" />
+                Status
+                <ChevronDown className="w-4 h-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-56">
+              <DropdownMenuItem onClick={() => setActiveTab('pending')}>
+                <Clock className="w-4 h-4 mr-2" />
+                Pending ({overviewStats?.pendingProducts || 0})
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('approved')}>
+                <CheckCircle className="w-4 h-4 mr-2" />
+                Approved ({overviewStats?.approvedProducts || 0})
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('published')}>
+                <Eye className="w-4 h-4 mr-2" />
+                Published ({overviewStats?.publishedProducts || 0})
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setActiveTab('rejected')}>
+                <XCircle className="w-4 h-4 mr-2" />
+                Rejected ({overviewStats?.rejectedProducts || 0})
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           {/* Product Type Filter */}
           <DropdownMenu>
