@@ -627,15 +627,15 @@ export default function ProductManagement() {
 
 
 
-      {/* Inline Statistics Banner - Dashboard Style */}
+      {/* Inline Statistics Banner - Light Style */}
       {isLoadingStats ? (
         <div className="flex flex-wrap gap-3">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="bg-gray-800 rounded-md px-3 py-2 min-w-[120px]">
+            <div key={i} className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md px-3 py-2 min-w-[120px]">
               <div className="animate-pulse flex items-center gap-2">
-                <div className="w-4 h-4 bg-gray-600 rounded"></div>
-                <div className="h-3 bg-gray-600 rounded w-12"></div>
-                <div className="h-4 bg-gray-600 rounded w-6 ml-auto"></div>
+                <div className="w-4 h-4 bg-gray-300 dark:bg-gray-600 rounded"></div>
+                <div className="h-3 bg-gray-300 dark:bg-gray-600 rounded w-12"></div>
+                <div className="h-4 bg-gray-300 dark:bg-gray-600 rounded w-6 ml-auto"></div>
               </div>
             </div>
           ))}
@@ -643,46 +643,46 @@ export default function ProductManagement() {
       ) : (
         <div className="flex flex-wrap gap-3">
           <div 
-            className="bg-gray-800 hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
+            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
             onClick={() => setActiveTab('all-products')}
           >
             <div className="flex items-center gap-2">
-              <Package className="w-4 h-4 text-white" />
-              <span className="text-sm text-gray-300 font-medium">{overviewStats?.totalProducts || 0}</span>
-              <span className="text-xs text-gray-400 ml-1">Total Products</span>
+              <Package className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+              <span className="text-sm text-gray-900 dark:text-white font-medium">{overviewStats?.totalProducts || 0}</span>
+              <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Total Products</span>
             </div>
           </div>
 
           <div 
-            className="bg-gray-800 hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
+            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
             onClick={() => setActiveTab('pending')}
           >
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
               <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{overviewStats?.pendingProducts || 0}</span>
-              <span className="text-xs text-gray-400 ml-1">Pending Approval</span>
+              <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Pending Approval</span>
             </div>
           </div>
 
           <div 
-            className="bg-gray-800 hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
+            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
             onClick={() => setActiveTab('published')}
           >
             <div className="flex items-center gap-2">
               <Eye className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
               <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{overviewStats?.publishedProducts || 0}</span>
-              <span className="text-xs text-gray-400 ml-1">Published</span>
+              <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Published</span>
             </div>
           </div>
 
           <div 
-            className="bg-gray-800 hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
+            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
             onClick={() => setActiveTab('rejected')}
           >
             <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-white" />
-              <span className="text-sm text-white font-medium">{overviewStats?.totalCategories || 0}</span>
-              <span className="text-xs text-gray-400 ml-1">Categories</span>
+              <Filter className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+              <span className="text-sm text-gray-900 dark:text-white font-medium">{overviewStats?.totalCategories || 0}</span>
+              <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Categories</span>
             </div>
           </div>
         </div>
