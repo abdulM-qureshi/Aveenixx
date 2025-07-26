@@ -667,10 +667,10 @@ export default function ProductManagement() {
 
 
 
-      {/* Inline Statistics Banner - Light Style */}
+      {/* Inline Statistics Banner - Live Data */}
       {isLoadingStats ? (
         <div className="flex flex-wrap gap-3">
-          {[1, 2, 3, 4].map((i) => (
+          {[1, 2, 3, 4, 5].map((i) => (
             <div key={i} className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md px-3 py-2 min-w-[120px]">
               <div className="animate-pulse flex items-center gap-2">
                 <div className="w-4 h-4 bg-gray-300 dark:bg-gray-600 rounded"></div>
@@ -684,23 +684,34 @@ export default function ProductManagement() {
         <div className="flex flex-wrap gap-3">
           <div 
             className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
-            onClick={() => setActiveTab('all-products')}
-          >
-            <div className="flex items-center gap-2">
-              <Package className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-              <span className="text-sm text-gray-900 dark:text-white font-medium">{overviewStats?.totalProducts || 0}</span>
-              <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Total Products</span>
-            </div>
-          </div>
-
-          <div 
-            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
             onClick={() => setActiveTab('pending')}
           >
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
               <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{overviewStats?.pendingProducts || 0}</span>
-              <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Pending Approval</span>
+              <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Pending</span>
+            </div>
+          </div>
+
+          <div 
+            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
+            onClick={() => setActiveTab('approved')}
+          >
+            <div className="flex items-center gap-2">
+              <CheckCircle className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+              <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{overviewStats?.approvedProducts || 0}</span>
+              <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Approved</span>
+            </div>
+          </div>
+
+          <div 
+            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
+            onClick={() => setActiveTab('rejected')}
+          >
+            <div className="flex items-center gap-2">
+              <XCircle className="w-4 h-4 text-red-500" />
+              <span className="text-sm font-medium text-red-600 dark:text-red-400">{overviewStats?.rejectedProducts || 0}</span>
+              <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Rejected</span>
             </div>
           </div>
 
@@ -717,12 +728,12 @@ export default function ProductManagement() {
 
           <div 
             className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
-            onClick={() => setActiveTab('rejected')}
+            onClick={() => setActiveTab('all-products')}
           >
             <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-              <span className="text-sm text-gray-900 dark:text-white font-medium">{overviewStats?.totalCategories || 0}</span>
-              <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Categories</span>
+              <Package className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+              <span className="text-sm text-gray-900 dark:text-white font-medium">{overviewStats?.totalProducts || 0}</span>
+              <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Total Products</span>
             </div>
           </div>
         </div>
