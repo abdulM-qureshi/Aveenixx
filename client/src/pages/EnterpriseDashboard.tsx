@@ -97,6 +97,7 @@ export default function EnterpriseDashboard() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [userRole, setUserRole] = useState<'superadmin' | 'admin' | 'vendor' | 'customer' | 'business'>('superadmin');
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
+  const [expandedSubsections, setExpandedSubsections] = useState<string[]>([]);
   const [showColorPicker, setShowColorPicker] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showExportDropdown, setShowExportDropdown] = useState(false);
@@ -467,16 +468,34 @@ export default function EnterpriseDashboard() {
           { icon: Building, label: 'Module Management', key: 'module-management', roles: ['superadmin'] },
           { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] },
           { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] },
-          { icon: Archive, label: 'Stock Management', key: 'stock-management', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: AlertTriangle, label: 'Low Stock Alerts', key: 'low-stock-alerts', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: RefreshCw, label: 'Reorder Points', key: 'reorder-points', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: TrendingUp, label: 'Stock Movements', key: 'stock-movements', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Building, label: 'Warehouses', key: 'warehouses', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: TrendingUp, label: 'Sales Analytics', key: 'sales-analytics', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Target, label: 'Sales Targets', key: 'sales-targets', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Users, label: 'Customer Insights', key: 'customer-insights', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: BarChart3, label: 'Performance Reports', key: 'performance-reports', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: DollarSign, label: 'Revenue Tracking', key: 'revenue-tracking', roles: ['superadmin', 'admin', 'vendor'] },
+          { 
+            icon: Archive, 
+            label: 'Inventory', 
+            key: 'inventory-section', 
+            roles: ['superadmin', 'admin', 'vendor'],
+            isSubsection: true,
+            items: [
+              { icon: Archive, label: 'Stock Management', key: 'stock-management', roles: ['superadmin', 'admin', 'vendor'] },
+              { icon: AlertTriangle, label: 'Low Stock Alerts', key: 'low-stock-alerts', roles: ['superadmin', 'admin', 'vendor'] },
+              { icon: RefreshCw, label: 'Reorder Points', key: 'reorder-points', roles: ['superadmin', 'admin', 'vendor'] },
+              { icon: TrendingUp, label: 'Stock Movements', key: 'stock-movements', roles: ['superadmin', 'admin', 'vendor'] },
+              { icon: Building, label: 'Warehouses', key: 'warehouses', roles: ['superadmin', 'admin', 'vendor'] }
+            ]
+          },
+          { 
+            icon: DollarSign, 
+            label: 'Sales', 
+            key: 'sales-section', 
+            roles: ['superadmin', 'admin', 'vendor'],
+            isSubsection: true,
+            items: [
+              { icon: TrendingUp, label: 'Sales Analytics', key: 'sales-analytics', roles: ['superadmin', 'admin', 'vendor'] },
+              { icon: Target, label: 'Sales Targets', key: 'sales-targets', roles: ['superadmin', 'admin', 'vendor'] },
+              { icon: Users, label: 'Customer Insights', key: 'customer-insights', roles: ['superadmin', 'admin', 'vendor'] },
+              { icon: BarChart3, label: 'Performance Reports', key: 'performance-reports', roles: ['superadmin', 'admin', 'vendor'] },
+              { icon: DollarSign, label: 'Revenue Tracking', key: 'revenue-tracking', roles: ['superadmin', 'admin', 'vendor'] }
+            ]
+          },
           { icon: Shield, label: 'System Admin', key: 'system-admin', roles: ['superadmin'] },
           { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
           { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] }
@@ -528,6 +547,14 @@ export default function EnterpriseDashboard() {
       prev.includes(sectionId) 
         ? prev.filter(id => id !== sectionId)
         : [...prev, sectionId]
+    );
+  };
+
+  const toggleSubsection = (subsectionId: string) => {
+    setExpandedSubsections(prev => 
+      prev.includes(subsectionId) 
+        ? prev.filter(id => id !== subsectionId)
+        : [...prev, subsectionId]
     );
   };
 
@@ -7624,42 +7651,92 @@ export default function EnterpriseDashboard() {
                 {(sidebarCollapsed || expandedSections.includes(section.id)) && (
                   <div className={`space-y-1 ${!sidebarCollapsed ? 'ml-4' : ''}`}>
                     {section.items.map((item) => (
-                      <Button
-                        key={item.key}
-                        variant={activeTab === item.key ? "default" : "ghost"}
-                        size="sm"
-                        onClick={() => {
-                          // Handle vendor-specific navigation
-                          if (item.key === 'products' && userRole === 'vendor') {
-                            setLocation('/vendor/products');
-                          } else if (item.key === 'upload-product') {
-                            setLocation('/vendor/upload');
-                          } else if (item.key === 'product-gallery') {
-                            setLocation('/vendor/products/listing');
-                          } else if (item.key === 'vendor-orders') {
-                            setLocation('/vendor/orders');
-                          } else if (item.key === 'vendor-analytics') {
-                            setLocation('/vendor/analytics');
-                          } else if (item.key === 'customers' && userRole === 'vendor') {
-                            setLocation('/vendor/customers');
-                          } else if (item.key === 'payouts') {
-                            setLocation('/vendor/payouts');
-                          } else if (item.key === 'reports') {
-                            setLocation('/vendor/reports');
-                          } else {
-                            setActiveTab(item.key);
-                          }
-                        }}
-                        className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
-                        style={activeTab === item.key ? { 
-                          backgroundColor: 'var(--primary-color)', 
-                          borderColor: 'var(--primary-color)',
-                          color: 'white'
-                        } : {}}
-                      >
-                        <item.icon className="w-3 h-3 mr-2" />
-                        {!sidebarCollapsed && item.label}
-                      </Button>
+                      <div key={item.key}>
+                        {/* Check if item is a subsection */}
+                        {item.isSubsection ? (
+                          <div className="space-y-1">
+                            {/* Subsection Header */}
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => toggleSubsection(item.key)}
+                              className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-between'} text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700`}
+                            >
+                              <div className="flex items-center">
+                                <item.icon className="w-3 h-3 mr-2" />
+                                {!sidebarCollapsed && (
+                                  <span className="text-sm">{item.label}</span>
+                                )}
+                              </div>
+                              {!sidebarCollapsed && (
+                                <ChevronDown className={`w-3 h-3 transition-transform ${
+                                  expandedSubsections.includes(item.key) ? 'transform rotate-180' : ''
+                                }`} />
+                              )}
+                            </Button>
+                            
+                            {/* Subsection Items */}
+                            {(sidebarCollapsed || expandedSubsections.includes(item.key)) && (
+                              <div className={`space-y-1 ${!sidebarCollapsed ? 'ml-4' : ''}`}>
+                                {item.items?.map((subItem) => (
+                                  <Button
+                                    key={subItem.key}
+                                    variant={activeTab === subItem.key ? "default" : "ghost"}
+                                    size="sm"
+                                    onClick={() => setActiveTab(subItem.key)}
+                                    className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
+                                    style={activeTab === subItem.key ? { 
+                                      backgroundColor: 'var(--primary-color)', 
+                                      borderColor: 'var(--primary-color)',
+                                      color: 'white'
+                                    } : {}}
+                                  >
+                                    <subItem.icon className="w-3 h-3 mr-2" />
+                                    {!sidebarCollapsed && subItem.label}
+                                  </Button>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          /* Regular Item */
+                          <Button
+                            variant={activeTab === item.key ? "default" : "ghost"}
+                            size="sm"
+                            onClick={() => {
+                              // Handle vendor-specific navigation
+                              if (item.key === 'products' && userRole === 'vendor') {
+                                setLocation('/vendor/products');
+                              } else if (item.key === 'upload-product') {
+                                setLocation('/vendor/upload');
+                              } else if (item.key === 'product-gallery') {
+                                setLocation('/vendor/products/listing');
+                              } else if (item.key === 'vendor-orders') {
+                                setLocation('/vendor/orders');
+                              } else if (item.key === 'vendor-analytics') {
+                                setLocation('/vendor/analytics');
+                              } else if (item.key === 'customers' && userRole === 'vendor') {
+                                setLocation('/vendor/customers');
+                              } else if (item.key === 'payouts') {
+                                setLocation('/vendor/payouts');
+                              } else if (item.key === 'reports') {
+                                setLocation('/vendor/reports');
+                              } else {
+                                setActiveTab(item.key);
+                              }
+                            }}
+                            className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
+                            style={activeTab === item.key ? { 
+                              backgroundColor: 'var(--primary-color)', 
+                              borderColor: 'var(--primary-color)',
+                              color: 'white'
+                            } : {}}
+                          >
+                            <item.icon className="w-3 h-3 mr-2" />
+                            {!sidebarCollapsed && item.label}
+                          </Button>
+                        )}
+                      </div>
                     ))}
                   </div>
                 )}
