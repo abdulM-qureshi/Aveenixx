@@ -73,6 +73,7 @@ import {
 interface Product {
   id: string;
   name: string;
+  description?: string;
   price: string;
   category: string;
   brand: string;
@@ -87,6 +88,15 @@ interface Product {
   rejectionReason?: string;
   rejectionDate?: string;
   createdAt: string;
+  // Additional Product Identity Fields
+  productCode?: string;
+  sku?: string;
+  barcode?: string;
+  reference?: string;
+  manufacturer?: string;
+  productTags?: string[];
+  seoField?: string;
+  notes?: string;
 }
 
 interface WooCommerceProduct {

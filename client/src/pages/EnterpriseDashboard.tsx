@@ -60,6 +60,7 @@ import {
   Download,
   Upload,
   Archive,
+  AlertTriangle,
   ArrowLeft,
   MessageCircle,
   Plus,
@@ -404,6 +405,30 @@ export default function EnterpriseDashboard() {
           { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'customer'] },
           { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
           { icon: Star, label: 'Wishlist', key: 'wishlist', roles: ['superadmin', 'admin', 'customer'] }
+        ]
+      },
+      {
+        id: 'inventory',
+        label: 'Inventory',
+        icon: Archive,
+        items: [
+          { icon: Archive, label: 'Stock Management', key: 'stock-management', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: AlertTriangle, label: 'Low Stock Alerts', key: 'low-stock-alerts', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: RefreshCw, label: 'Reorder Points', key: 'reorder-points', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: TrendingUp, label: 'Stock Movements', key: 'stock-movements', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Building, label: 'Warehouses', key: 'warehouses', roles: ['superadmin', 'admin', 'vendor'] }
+        ]
+      },
+      {
+        id: 'sales',
+        label: 'Sales',
+        icon: DollarSign,
+        items: [
+          { icon: TrendingUp, label: 'Sales Analytics', key: 'sales-analytics', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Target, label: 'Sales Targets', key: 'sales-targets', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Users, label: 'Customer Insights', key: 'customer-insights', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: BarChart3, label: 'Performance Reports', key: 'performance-reports', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: DollarSign, label: 'Revenue Tracking', key: 'revenue-tracking', roles: ['superadmin', 'admin', 'vendor'] }
         ]
       },
       {
@@ -2063,6 +2088,18 @@ export default function EnterpriseDashboard() {
       case 'notifications': return renderNotifications();
       case 'security': return renderSecurity();
       case 'system-admin': return renderSystemAdmin();
+      // Inventory Section
+      case 'stock-management': return renderStockManagement();
+      case 'low-stock-alerts': return renderLowStockAlerts();
+      case 'reorder-points': return renderReorderPoints();
+      case 'stock-movements': return renderStockMovements();
+      case 'warehouses': return renderWarehouses();
+      // Sales Section
+      case 'sales-analytics': return renderSalesAnalytics();
+      case 'sales-targets': return renderSalesTargets();
+      case 'customer-insights': return renderCustomerInsights();
+      case 'performance-reports': return renderPerformanceReports();
+      case 'revenue-tracking': return renderRevenueTracking();
       case 'database': return renderDatabase();
       case 'user-management': return renderUserManagement();
       case 'module-management': return renderModuleManagement();
@@ -7919,4 +7956,629 @@ export default function EnterpriseDashboard() {
       </div>
     </div>
   );
+
+  // Inventory Section Render Functions
+  const renderStockManagement = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Stock Management</h2>
+        <Button style={{ backgroundColor: 'var(--primary-color)' }}>
+          <Plus className="w-4 h-4 mr-2" />
+          Add Stock Entry
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Total Products</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">1,247</div>
+            <div className="text-xs text-gray-500">+23 this week</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Low Stock Items</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-orange-600">45</div>
+            <div className="text-xs text-gray-500">Needs attention</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Out of Stock</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-red-600">8</div>
+            <div className="text-xs text-gray-500">Reorder required</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Total Value</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">$248,576</div>
+            <div className="text-xs text-gray-500">Current inventory</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Stock Levels by Category</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {[
+              { category: 'Electronics', stock: 456, lowStock: 12, outOfStock: 2 },
+              { category: 'Clothing', stock: 324, lowStock: 8, outOfStock: 1 },
+              { category: 'Books', stock: 267, lowStock: 15, outOfStock: 3 },
+              { category: 'Home & Garden', stock: 200, lowStock: 10, outOfStock: 2 }
+            ].map((item, index) => (
+              <div key={index} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                <div>
+                  <div className="font-medium text-gray-900 dark:text-white">{item.category}</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">
+                    {item.stock} items in stock
+                  </div>
+                </div>
+                <div className="flex space-x-4 text-sm">
+                  <span className="text-orange-600">{item.lowStock} low stock</span>
+                  <span className="text-red-600">{item.outOfStock} out of stock</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderLowStockAlerts = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Low Stock Alerts</h2>
+        <Button variant="outline">
+          <Settings className="w-4 h-4 mr-2" />
+          Configure Alerts
+        </Button>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Critical Stock Levels</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {[
+              { name: 'Wireless Headphones', sku: 'WH-001', current: 5, minimum: 20, status: 'critical' },
+              { name: 'Smart Watch Pro', sku: 'SW-234', current: 12, minimum: 25, status: 'low' },
+              { name: 'Bluetooth Speaker', sku: 'BS-456', current: 8, minimum: 15, status: 'low' },
+              { name: 'Phone Case Set', sku: 'PC-789', current: 3, minimum: 30, status: 'critical' }
+            ].map((item, index) => (
+              <div key={index} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                <div className="flex items-center space-x-4">
+                  <div className={`w-3 h-3 rounded-full ${item.status === 'critical' ? 'bg-red-500' : 'bg-orange-500'}`} />
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{item.name}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">SKU: {item.sku}</div>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="font-medium text-gray-900 dark:text-white">
+                    {item.current} / {item.minimum}
+                  </div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Current / Minimum</div>
+                </div>
+                <Button size="sm" style={{ backgroundColor: 'var(--primary-color)' }}>
+                  Reorder
+                </Button>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderReorderPoints = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Reorder Points</h2>
+        <Button style={{ backgroundColor: 'var(--primary-color)' }}>
+          <Plus className="w-4 h-4 mr-2" />
+          Set Reorder Point
+        </Button>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Automated Reorder Suggestions</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {[
+              { name: 'Gaming Mouse', demand: 'High', leadTime: '7 days', suggestedOrder: 100, cost: '$2,500' },
+              { name: 'USB Cables', demand: 'Medium', leadTime: '5 days', suggestedOrder: 250, cost: '$1,875' },
+              { name: 'Screen Protectors', demand: 'High', leadTime: '10 days', suggestedOrder: 500, cost: '$3,750' }
+            ].map((item, index) => (
+              <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="font-medium text-gray-900 dark:text-white">{item.name}</div>
+                  <Badge variant={item.demand === 'High' ? 'destructive' : 'secondary'}>
+                    {item.demand} Demand
+                  </Badge>
+                </div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                  <div>
+                    <div className="text-gray-600 dark:text-gray-400">Lead Time</div>
+                    <div className="font-medium">{item.leadTime}</div>
+                  </div>
+                  <div>
+                    <div className="text-gray-600 dark:text-gray-400">Suggested Order</div>
+                    <div className="font-medium">{item.suggestedOrder} units</div>
+                  </div>
+                  <div>
+                    <div className="text-gray-600 dark:text-gray-400">Estimated Cost</div>
+                    <div className="font-medium">{item.cost}</div>
+                  </div>
+                  <div>
+                    <Button size="sm" variant="outline">
+                      Create Order
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderStockMovements = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Stock Movements</h2>
+        <div className="flex space-x-2">
+          <Button variant="outline">
+            <Download className="w-4 h-4 mr-2" />
+            Export
+          </Button>
+          <Button style={{ backgroundColor: 'var(--primary-color)' }}>
+            <Plus className="w-4 h-4 mr-2" />
+            Add Movement
+          </Button>
+        </div>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Recent Stock Movements</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {[
+              { type: 'IN', product: 'Wireless Charger', quantity: 50, date: '2 hours ago', reference: 'PO-2024-001' },
+              { type: 'OUT', product: 'Phone Case', quantity: 25, date: '4 hours ago', reference: 'SO-2024-156' },
+              { type: 'IN', product: 'Bluetooth Earbuds', quantity: 100, date: '1 day ago', reference: 'PO-2024-002' },
+              { type: 'OUT', product: 'Screen Protector', quantity: 75, date: '1 day ago', reference: 'SO-2024-157' }
+            ].map((movement, index) => (
+              <div key={index} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                <div className="flex items-center space-x-4">
+                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                    movement.type === 'IN' ? 'bg-green-100 dark:bg-green-900' : 'bg-red-100 dark:bg-red-900'
+                  }`}>
+                    {movement.type === 'IN' ? (
+                      <ArrowUp className="w-5 h-5 text-green-600" />
+                    ) : (
+                      <ArrowDown className="w-5 h-5 text-red-600" />
+                    )}
+                  </div>
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{movement.product}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">
+                      {movement.type === 'IN' ? '+' : '-'}{movement.quantity} units • {movement.reference}
+                    </div>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="text-sm text-gray-600 dark:text-gray-400">{movement.date}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderWarehouses = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Warehouse Management</h2>
+        <Button style={{ backgroundColor: 'var(--primary-color)' }}>
+          <Plus className="w-4 h-4 mr-2" />
+          Add Warehouse
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[
+          { name: 'Main Warehouse', location: 'New York', capacity: '85%', products: 847 },
+          { name: 'West Coast Hub', location: 'Los Angeles', capacity: '62%', products: 523 },
+          { name: 'Distribution Center', location: 'Chicago', capacity: '91%', products: 692 }
+        ].map((warehouse, index) => (
+          <Card key={index}>
+            <CardHeader>
+              <CardTitle className="flex items-center justify-between">
+                <span>{warehouse.name}</span>
+                <Badge>{warehouse.capacity}</Badge>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <div className="flex items-center space-x-2">
+                  <MapPin className="w-4 h-4 text-gray-500" />
+                  <span className="text-sm text-gray-600 dark:text-gray-400">{warehouse.location}</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Package className="w-4 h-4 text-gray-500" />
+                  <span className="text-sm text-gray-600 dark:text-gray-400">{warehouse.products} products</span>
+                </div>
+                <div className="mt-4">
+                  <div className="flex justify-between text-sm mb-1">
+                    <span>Capacity</span>
+                    <span>{warehouse.capacity}</span>
+                  </div>
+                  <Progress value={parseInt(warehouse.capacity)} className="h-2" />
+                </div>
+                <div className="flex space-x-2 mt-4">
+                  <Button size="sm" variant="outline" className="flex-1">
+                    <Eye className="w-4 h-4 mr-1" />
+                    View
+                  </Button>
+                  <Button size="sm" variant="outline" className="flex-1">
+                    <Settings className="w-4 h-4 mr-1" />
+                    Manage
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+
+  // Sales Section Render Functions
+  const renderSalesAnalytics = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Sales Analytics</h2>
+        <div className="flex space-x-2">
+          <Button variant="outline">
+            <Download className="w-4 h-4 mr-2" />
+            Export Report
+          </Button>
+          <Button style={{ backgroundColor: 'var(--primary-color)' }}>
+            <BarChart3 className="w-4 h-4 mr-2" />
+            Custom Report
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Total Revenue</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">$156,750</div>
+            <div className="text-xs text-gray-500">+12.5% vs last month</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Orders</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">1,247</div>
+            <div className="text-xs text-gray-500">+8.3% vs last month</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Avg Order Value</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-purple-600">$125.80</div>
+            <div className="text-xs text-gray-500">+3.7% vs last month</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Conversion Rate</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-orange-600">3.42%</div>
+            <div className="text-xs text-gray-500">+0.8% vs last month</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Sales Performance by Product Category</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {[
+              { category: 'Electronics', revenue: '$78,400', orders: 567, growth: '+15.2%' },
+              { category: 'Clothing', revenue: '$45,320', orders: 423, growth: '+8.7%' },
+              { category: 'Books', revenue: '$23,180', orders: 234, growth: '+5.3%' },
+              { category: 'Home & Garden', revenue: '$19,850', orders: 156, growth: '+12.1%' }
+            ].map((item, index) => (
+              <div key={index} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                <div className="flex items-center space-x-4">
+                  <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                    <BarChart3 className="w-5 h-5 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{item.category}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{item.orders} orders</div>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="font-medium text-gray-900 dark:text-white">{item.revenue}</div>
+                  <div className="text-sm text-green-600">{item.growth}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderSalesTargets = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Sales Targets</h2>
+        <Button style={{ backgroundColor: 'var(--primary-color)' }}>
+          <Target className="w-4 h-4 mr-2" />
+          Set New Target
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          { title: 'Monthly Revenue', target: '$200,000', current: '$156,750', progress: 78 },
+          { title: 'Orders Target', target: '1,500', current: '1,247', progress: 83 },
+          { title: 'New Customers', target: '250', current: '198', progress: 79 }
+        ].map((target, index) => (
+          <Card key={index}>
+            <CardHeader>
+              <CardTitle className="text-lg">{target.title}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-gray-600 dark:text-gray-400">Progress</span>
+                  <span className="font-medium">{target.progress}%</span>
+                </div>
+                <Progress value={target.progress} className="h-3" />
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600 dark:text-gray-400">Current: {target.current}</span>
+                  <span className="font-medium">Target: {target.target}</span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+
+  const renderCustomerInsights = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Customer Insights</h2>
+        <Button variant="outline">
+          <Users className="w-4 h-4 mr-2" />
+          Customer Segments
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Top Customers</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { name: 'Sarah Johnson', orders: 23, spent: '$2,847', status: 'VIP' },
+                { name: 'Mike Wilson', orders: 18, spent: '$2,156', status: 'Premium' },
+                { name: 'Emily Davis', orders: 15, spent: '$1,923', status: 'Premium' },
+                { name: 'John Smith', orders: 12, spent: '$1,567', status: 'Regular' }
+              ].map((customer, index) => (
+                <div key={index} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{customer.name}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{customer.orders} orders • {customer.spent}</div>
+                  </div>
+                  <Badge variant={customer.status === 'VIP' ? 'destructive' : customer.status === 'Premium' ? 'default' : 'secondary'}>
+                    {customer.status}
+                  </Badge>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Customer Behavior</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div className="flex justify-between">
+                <span className="text-sm text-gray-600 dark:text-gray-400">Repeat Purchase Rate</span>
+                <span className="font-medium">68.5%</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-sm text-gray-600 dark:text-gray-400">Avg. Time Between Orders</span>
+                <span className="font-medium">23 days</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-sm text-gray-600 dark:text-gray-400">Customer Lifetime Value</span>
+                <span className="font-medium">$1,247</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-sm text-gray-600 dark:text-gray-400">Churn Rate</span>
+                <span className="font-medium text-red-600">12.3%</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+
+  const renderPerformanceReports = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Performance Reports</h2>
+        <Button style={{ backgroundColor: 'var(--primary-color)' }}>
+          <FileText className="w-4 h-4 mr-2" />
+          Generate Report
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Sales Performance</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-sm">This Month vs Last Month</span>
+                <span className="text-green-600 font-medium">+12.5%</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm">This Quarter vs Last Quarter</span>
+                <span className="text-green-600 font-medium">+8.7%</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm">Year over Year</span>
+                <span className="text-green-600 font-medium">+23.4%</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Product Performance</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {[
+                { name: 'Wireless Headphones', sales: '$12,450', trend: '+15%' },
+                { name: 'Smart Watch', sales: '$9,870', trend: '+8%' },
+                { name: 'Phone Case Set', sales: '$6,540', trend: '+22%' }
+              ].map((product, index) => (
+                <div key={index} className="flex items-center justify-between">
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{product.name}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">{product.sales}</div>
+                  </div>
+                  <span className="text-green-600 font-medium">{product.trend}</span>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+
+  const renderRevenueTracking = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Revenue Tracking</h2>
+        <div className="flex space-x-2">
+          <Button variant="outline">
+            <Calendar className="w-4 h-4 mr-2" />
+            Date Range
+          </Button>
+          <Button style={{ backgroundColor: 'var(--primary-color)' }}>
+            <TrendingUp className="w-4 h-4 mr-2" />
+            Forecast
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Today's Revenue</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">$5,247</div>
+            <div className="text-xs text-gray-500">23 orders completed</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">This Week</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">$32,567</div>
+            <div className="text-xs text-gray-500">156 orders completed</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">This Month</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-purple-600">$156,750</div>
+            <div className="text-xs text-gray-500">1,247 orders completed</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Revenue Breakdown</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {[
+              { source: 'Direct Sales', amount: '$89,450', percentage: '57%' },
+              { source: 'Marketplace', amount: '$45,230', percentage: '29%' },
+              { source: 'Wholesale', amount: '$15,670', percentage: '10%' },
+              { source: 'Affiliate', amount: '$6,400', percentage: '4%' }
+            ].map((source, index) => (
+              <div key={index} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                <div>
+                  <div className="font-medium text-gray-900 dark:text-white">{source.source}</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">{source.percentage} of total revenue</div>
+                </div>
+                <div className="font-medium text-gray-900 dark:text-white">{source.amount}</div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
 }
+
