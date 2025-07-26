@@ -1142,10 +1142,14 @@ export default function ProductManagement() {
                       {/* Debug info */}
                       <div className="text-xs text-gray-500 mb-6 p-3 bg-gray-100 dark:bg-gray-800 rounded">
                         <strong>Debug Info:</strong><br/>
-                        Total products: {products.length}<br/>
+                        Total products in system: {products.length}<br/>
                         Pending products: {products.filter((p: Product) => p.approvalStatus === 'pending').length}<br/>
+                        Approved products: {products.filter((p: Product) => p.approvalStatus === 'approved').length}<br/>
+                        Published products: {products.filter((p: Product) => p.approvalStatus === 'published').length}<br/>
                         WooCommerce products: {products.filter((p: Product) => p.sourcePlatform === 'woocommerce').length}<br/>
                         Pending WooCommerce: {pendingImportedProducts.length}<br/>
+                        WooCommerce API products: {wooProducts?.length || 0}<br/>
+                        Imported IDs count: {importedIds.length}<br/>
                         Loading: {isLoading ? 'Yes' : 'No'}
                       </div>
                       <div className="flex flex-col sm:flex-row gap-3 items-center justify-center">
