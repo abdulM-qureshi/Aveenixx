@@ -30,6 +30,7 @@ export interface IStorage {
   // Product management
   getProduct(id: string): Promise<Product | undefined>;
   getProducts(filters?: any, page?: number, limit?: number, sortBy?: string, sortOrder?: string): Promise<Product[]>;
+  getAllProductsForManagement(): Promise<Product[]>; // Get ALL products regardless of approval status for admin management
   createProduct(product: InsertProduct): Promise<Product>;
   updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product | undefined>;
   deleteProduct(id: string): Promise<boolean>;
@@ -164,6 +165,11 @@ export class DatabaseStorage implements IStorage {
     query = query.limit(limit).offset((page - 1) * limit);
     
     return await query;
+  }
+
+  // Get ALL products regardless of approval status for admin management
+  async getAllProductsForManagement(): Promise<Product[]> {
+    return await db.select().from(products).orderBy(asc(products.name));
   }
 
   async createProduct(productData: InsertProduct): Promise<Product> {

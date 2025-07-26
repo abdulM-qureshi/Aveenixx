@@ -583,7 +583,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Handle "all" status by getting all products regardless of approval status
       if (status === 'all') {
-        const products = await storage.getProducts({});
+        const products = await storage.getAllProductsForManagement();
         res.json(products);
       } else {
         const products = await storage.getProductsByApprovalStatus(status);
@@ -674,8 +674,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const publishedProducts = await storage.getProductsByApprovalStatus('published');
       const rejectedProducts = await storage.getProductsByApprovalStatus('rejected');
       
-      // Get all products for total count
-      const allProducts = await storage.getProducts({});
+      // Get all products for total count (regardless of approval status)
+      const allProducts = await storage.getAllProductsForManagement();
       
       // Get categories count
       const categories = await storage.getCategories();
