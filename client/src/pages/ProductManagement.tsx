@@ -155,7 +155,7 @@ function AffiliateProductsTab() {
             </Button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-full overflow-hidden">
             {affiliateProducts.map((product: any) => (
               <Card key={product.id} className="hover:shadow-md transition-shadow">
                 <CardContent className="p-4">
@@ -219,7 +219,7 @@ function DropshipProductsTab() {
             </Button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-full overflow-hidden">
             {dropshipProducts.map((product: any) => (
               <Card key={product.id} className="hover:shadow-md transition-shadow">
                 <CardContent className="p-4">
@@ -1624,9 +1624,9 @@ export default function ProductManagement() {
                     </div>
 
                     {/* Professional List Format - Optimized Layout */}
-                    <div className="space-y-4">
+<div className="space-y-4 max-w-full overflow-hidden">
                       {pendingImportedProducts.map((product: any) => (
-                        <div key={product.id} className="flex items-center gap-4 p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors bg-white dark:bg-gray-900 shadow-sm">
+                        <div key={product.id} className="flex items-center gap-4 p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors bg-white dark:bg-gray-900 shadow-sm max-w-full overflow-hidden">
                           {/* Checkbox */}
                           <Checkbox
                             checked={selectedProducts.includes(product.id)}
@@ -1671,7 +1671,7 @@ export default function ProductManagement() {
                           </div>
                           
                           {/* Action Buttons - Better Spacing */}
-                          <div className="flex items-center gap-2 ml-auto">
+                          <div className="flex items-center gap-2 ml-auto flex-shrink-0">
                             <Button
                               size="sm"
                               onClick={() => {
@@ -2563,7 +2563,7 @@ export default function ProductManagement() {
                     </Button>
                   </div>
                 ) : (
-                  <div className="space-y-3">
+                  <div className="space-y-3 max-w-full overflow-hidden">
                     {products.map((product: Product) => (
                       <Card key={product.id} className="hover:shadow-md transition-shadow max-w-full">
                         <CardContent className="p-4 max-w-full overflow-hidden">

@@ -7543,7 +7543,7 @@ export default function EnterpriseDashboard() {
       {/* Header Utility Bar */}
       <HeaderUtility />
       
-      <div className="flex flex-1 bg-gray-100 dark:bg-gray-900">
+      <div className="flex flex-1 bg-gray-100 dark:bg-gray-900 max-w-none">
         {/* Sidebar */}
       <div className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-gray-50 dark:bg-gray-800 shadow-lg transition-all duration-300 flex flex-col`}>
         {/* Sidebar Header */}
@@ -7746,7 +7746,7 @@ export default function EnterpriseDashboard() {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col min-h-0 max-w-[1500px] mx-auto w-full">
+      <div className="flex-1 flex flex-col min-h-0 max-w-[calc(100vw-16rem)] overflow-hidden">
           {/* Top Header */}
           <header className="bg-gray-50 dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
             <div className="flex items-center justify-between h-16 px-6">
@@ -7946,7 +7946,7 @@ export default function EnterpriseDashboard() {
         </header>
 
           {/* Main Content Area */}
-          <main className="flex-1 min-h-0 overflow-y-auto p-6">
+          <main className="flex-1 min-h-0 overflow-y-auto p-6 max-w-full">
             {renderContent()}
           </main>
 
