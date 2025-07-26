@@ -592,7 +592,7 @@ export default function ProductManagement() {
   };
 
   return (
-    <div className="w-full space-y-4 overflow-x-hidden">
+    <div className="w-full max-w-[1500px] mx-auto space-y-4 overflow-x-hidden">
       {/* Welcome Banner */}
       <div className="bg-gradient-to-r from-blue-50 to-indigo-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-5 border border-blue-200 dark:border-gray-600 mb-5">
         <div className="flex items-center justify-between">
@@ -2567,7 +2567,7 @@ export default function ProductManagement() {
                     {products.map((product: Product) => (
                       <Card key={product.id} className="hover:shadow-md transition-shadow max-w-full">
                         <CardContent className="p-4 max-w-full overflow-hidden">
-                          <div className="flex items-start gap-4 w-full overflow-hidden">
+                          <div className="flex items-start gap-4 w-full max-w-full overflow-hidden">
                             <Checkbox
                               checked={selectedProducts.includes(product.id)}
                               onCheckedChange={() => handleSelectProduct(product.id)}
@@ -2579,9 +2579,9 @@ export default function ProductManagement() {
                               className="w-16 h-16 object-cover rounded-md"
                             />
                             
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-start justify-between w-full">
-                                <div className="flex-1 min-w-0 pr-4">
+                            <div className="flex-1 min-w-0 max-w-[calc(100%-220px)]">
+                              <div className="flex items-start justify-between w-full max-w-full">
+                                <div className="flex-1 min-w-0 pr-4 max-w-[calc(100%-220px)] overflow-hidden">
                                   <h3 className="font-medium text-lg mb-1 truncate">{product.name}</h3>
                                   <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2">
                                     <span>{product.brand}</span>
@@ -2608,44 +2608,60 @@ export default function ProductManagement() {
                                   )}
                                 </div>
                                 
-                                <div className="flex flex-col gap-2 ml-2 flex-shrink-0 min-w-[200px] max-w-[200px]">
+                                <div className="flex flex-col gap-2 ml-2 flex-shrink-0 min-w-[200px] max-w-[200px] z-10">
                                   {getStatusIcon(product.approvalStatus)}
                                   <div className="flex flex-col gap-1">
                                     {/* Primary Actions */}
-                                    <div className="flex gap-1 flex-nowrap overflow-hidden">
+                                    <div className="flex gap-1 flex-nowrap overflow-visible relative z-20">
                                       <Button 
                                         size="sm" 
                                         variant="outline"
-                                        onClick={() => setProductDetailModal({ open: true, product })}
-                                        className="text-xs px-2 py-1"
+                                        onClick={(e) => {
+                                          e.preventDefault();
+                                          e.stopPropagation();
+                                          console.log('View button clicked for product:', product.name);
+                                          setProductDetailModal({ open: true, product });
+                                        }}
+                                        className="text-xs px-2 py-1 relative z-30 cursor-pointer"
                                       >
                                         <Eye className="w-3 h-3" />
                                       </Button>
                                       <Button 
                                         size="sm" 
                                         variant="outline"
-                                        onClick={() => setProductDetailModal({ open: true, product, editMode: true })}
-                                        className="text-xs px-2 py-1"
+                                        onClick={(e) => {
+                                          e.preventDefault();
+                                          e.stopPropagation();
+                                          console.log('Edit button clicked for product:', product.name);
+                                          setProductDetailModal({ open: true, product, editMode: true });
+                                        }}
+                                        className="text-xs px-2 py-1 relative z-30 cursor-pointer"
                                       >
                                         <Edit className="w-3 h-3" />
                                       </Button>
                                       <Button 
                                         size="sm" 
                                         variant="outline"
-                                        onClick={async () => {
-                                          if (window.confirm('Are you sure you want to delete this product?')) {
+                                        onClick={async (e) => {
+                                          e.preventDefault();
+                                          e.stopPropagation();
+                                          console.log('Delete button clicked for product:', product.name);
+                                          if (window.confirm(`Are you sure you want to delete "${product.name}"?`)) {
                                             try {
+                                              console.log('Sending DELETE request for product:', product.id);
                                               const response = await fetch(`/api/product-management/products/${product.id}`, {
                                                 method: 'DELETE',
                                                 headers: { 'Content-Type': 'application/json' }
                                               });
                                               if (response.ok) {
+                                                console.log('Delete successful, refreshing data');
                                                 queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
                                                 toast({ title: "Product deleted successfully" });
                                               } else {
                                                 throw new Error('Delete failed');
                                               }
                                             } catch (error) {
+                                              console.error('Delete error:', error);
                                               toast({ 
                                                 title: "Error deleting product", 
                                                 description: "Please try again later.",
@@ -2654,7 +2670,7 @@ export default function ProductManagement() {
                                             }
                                           }
                                         }}
-                                        className="text-xs px-2 py-1 text-red-600 hover:text-red-700"
+                                        className="text-xs px-2 py-1 text-red-600 hover:text-red-700 relative z-30 cursor-pointer"
                                       >
                                         <Trash2 className="w-3 h-3" />
                                       </Button>
