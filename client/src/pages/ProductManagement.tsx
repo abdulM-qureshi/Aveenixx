@@ -1028,7 +1028,7 @@ export default function ProductManagement() {
                     <h3 className="font-medium">Recent Activity</h3>
                   </div>
                   
-                  <div className="space-y-2 max-h-32 overflow-y-auto">
+                  <div className="space-y-2">
                     {overviewStats?.recentActivity?.length > 0 ? (
                       overviewStats.recentActivity.slice(0, 3).map((activity: any, index: number) => (
                         <div key={index} className="flex items-start gap-2 p-2 bg-gray-50 dark:bg-gray-800/50 rounded text-sm">
