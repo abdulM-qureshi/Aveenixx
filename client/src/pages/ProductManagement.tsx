@@ -627,68 +627,68 @@ export default function ProductManagement() {
 
 
 
-      {/* Compact Overview Statistics Banner */}
+      {/* Ultra Compact Overview Statistics Banner */}
       {isLoadingStats ? (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3">
+            <div key={i} className="bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700 p-2">
               <div className="animate-pulse">
-                <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-16 mb-1"></div>
-                <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-8"></div>
+                <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded w-12 mb-1"></div>
+                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-6"></div>
               </div>
             </div>
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           <div 
-            className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3 cursor-pointer hover:shadow-md hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-200"
+            className="bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700 p-2 cursor-pointer hover:shadow hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-150"
             onClick={() => setActiveTab('all-products')}
           >
-            <div className="flex items-center gap-2">
-              <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+            <div className="flex items-center gap-1.5">
+              <Package className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
               <div>
-                <p className="text-xs font-medium text-gray-600 dark:text-gray-400">Total Products</p>
-                <p className="text-lg font-bold text-gray-900 dark:text-white">{overviewStats?.totalProducts || 0}</p>
+                <p className="text-[10px] font-medium text-gray-600 dark:text-gray-400 leading-tight">Total Products</p>
+                <p className="text-base font-bold text-gray-900 dark:text-white leading-tight">{overviewStats?.totalProducts || 0}</p>
               </div>
             </div>
           </div>
 
           <div 
-            className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3 cursor-pointer hover:shadow-md hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-200"
+            className="bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700 p-2 cursor-pointer hover:shadow hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-150"
             onClick={() => setActiveTab('pending')}
           >
-            <div className="flex items-center gap-2">
-              <Clock className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+            <div className="flex items-center gap-1.5">
+              <Clock className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
               <div>
-                <p className="text-xs font-medium text-gray-600 dark:text-gray-400">Pending Approval</p>
-                <p className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.pendingProducts || 0}</p>
+                <p className="text-[10px] font-medium text-gray-600 dark:text-gray-400 leading-tight">Pending Approval</p>
+                <p className="text-base font-bold leading-tight" style={{ color: 'var(--primary-color)' }}>{overviewStats?.pendingProducts || 0}</p>
               </div>
             </div>
           </div>
 
           <div 
-            className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3 cursor-pointer hover:shadow-md hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-200"
+            className="bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700 p-2 cursor-pointer hover:shadow hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-150"
             onClick={() => setActiveTab('published')}
           >
-            <div className="flex items-center gap-2">
-              <Eye className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+            <div className="flex items-center gap-1.5">
+              <Eye className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
               <div>
-                <p className="text-xs font-medium text-gray-600 dark:text-gray-400">Published</p>
-                <p className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.publishedProducts || 0}</p>
+                <p className="text-[10px] font-medium text-gray-600 dark:text-gray-400 leading-tight">Published</p>
+                <p className="text-base font-bold leading-tight" style={{ color: 'var(--primary-color)' }}>{overviewStats?.publishedProducts || 0}</p>
               </div>
             </div>
           </div>
 
           <div 
-            className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3 cursor-pointer hover:shadow-md hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-200"
+            className="bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700 p-2 cursor-pointer hover:shadow hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-150"
             onClick={() => setActiveTab('rejected')}
           >
-            <div className="flex items-center gap-2">
-              <Filter className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+            <div className="flex items-center gap-1.5">
+              <Filter className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
               <div>
-                <p className="text-xs font-medium text-gray-600 dark:text-gray-400">Categories</p>
-                <p className="text-lg font-bold text-gray-900 dark:text-white">{overviewStats?.totalCategories || 0}</p>
+                <p className="text-[10px] font-medium text-gray-600 dark:text-gray-400 leading-tight">Categories</p>
+                <p className="text-base font-bold text-gray-900 dark:text-white leading-tight">{overviewStats?.totalCategories || 0}</p>
               </div>
             </div>
           </div>
