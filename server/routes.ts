@@ -717,6 +717,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const overview = {
         totalProducts: allProducts.length,
+        importedProducts: allProducts.length, // All products are imported, so this equals totalProducts
         pendingProducts: pendingProducts.length,
         approvedProducts: approvedProducts.length,
         publishedProducts: publishedProducts.length,

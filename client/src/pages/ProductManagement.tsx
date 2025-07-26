@@ -670,7 +670,7 @@ export default function ProductManagement() {
       {/* Inline Statistics Banner - Live Data */}
       {isLoadingStats ? (
         <div className="flex flex-wrap gap-3">
-          {[1, 2, 3, 4, 5].map((i) => (
+          {[1, 2, 3, 4, 5, 6].map((i) => (
             <div key={i} className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md px-3 py-2 min-w-[120px]">
               <div className="animate-pulse flex items-center gap-2">
                 <div className="w-4 h-4 bg-gray-300 dark:bg-gray-600 rounded"></div>
@@ -682,6 +682,17 @@ export default function ProductManagement() {
         </div>
       ) : (
         <div className="flex flex-wrap gap-3">
+          <div 
+            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
+            onClick={() => setActiveTab('import')}
+          >
+            <div className="flex items-center gap-2">
+              <Download className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+              <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{overviewStats?.importedProducts || 0}</span>
+              <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Imported</span>
+            </div>
+          </div>
+
           <div 
             className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[120px]"
             onClick={() => setActiveTab('pending')}
