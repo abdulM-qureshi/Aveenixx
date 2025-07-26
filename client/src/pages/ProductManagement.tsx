@@ -1009,12 +1009,12 @@ export default function ProductManagement() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 min-w-0">
                 {/* Connection Status Section */}
-                <div className="space-y-3">
+                <div className="space-y-3 min-w-0 overflow-hidden">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-                    <h3 className="font-medium">Connection Status</h3>
+                    <h3 className="font-medium truncate">Connection Status</h3>
                   </div>
                   
                   {testLoading ? (
@@ -1037,7 +1037,7 @@ export default function ProductManagement() {
                         const publishedCount = overviewStats?.publishedProducts || 0;
                         
                         return (
-                          <p className="text-xs text-gray-600 dark:text-gray-400 px-3">
+                          <p className="text-xs text-gray-600 dark:text-gray-400 px-3 truncate">
                             {totalImported} imported • {pendingCount} pending • {publishedCount} published
                           </p>
                         );
@@ -1059,10 +1059,10 @@ export default function ProductManagement() {
                 </div>
 
                 {/* Import Controls Section */}
-                <div className="space-y-3">
+                <div className="space-y-3 min-w-0 overflow-hidden">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-                    <h3 className="font-medium">Import Products</h3>
+                    <h3 className="font-medium truncate">Import Products</h3>
                   </div>
                   
                   {connectionTest?.success && (
@@ -1094,10 +1094,10 @@ export default function ProductManagement() {
                 </div>
 
                 {/* Today's Import Activity */}
-                <div className="space-y-3">
+                <div className="space-y-3 min-w-0 overflow-hidden">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-                    <h3 className="font-medium">Today's Import Activity</h3>
+                    <h3 className="font-medium truncate">Today's Import Activity</h3>
                   </div>
                   
                   <div className="space-y-2">
@@ -1106,9 +1106,9 @@ export default function ProductManagement() {
                       const totalImported = importedIds.length || 0;
                       
                       return (
-                        <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
-                          <span className="text-green-800 dark:text-green-200 font-medium">✅ Imported Today</span>
-                          <span className="text-green-800 dark:text-green-200 font-bold">{totalImported}</span>
+                        <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm min-w-0">
+                          <span className="text-green-800 dark:text-green-200 font-medium truncate">✅ Imported Today</span>
+                          <span className="text-green-800 dark:text-green-200 font-bold flex-shrink-0 ml-2">{totalImported}</span>
                         </div>
                       );
                     })()}
@@ -1121,14 +1121,14 @@ export default function ProductManagement() {
                       
                       return (
                         <>
-                          <div className="flex items-center justify-between p-2 bg-blue-50 dark:bg-blue-900/20 rounded text-sm">
-                            <span className="text-blue-800 dark:text-blue-200 font-medium">Pending Approval</span>
-                            <span className="text-blue-800 dark:text-blue-200 font-bold">{overviewStats?.pendingProducts || 0}</span>
+                          <div className="flex items-center justify-between p-2 bg-blue-50 dark:bg-blue-900/20 rounded text-sm min-w-0">
+                            <span className="text-blue-800 dark:text-blue-200 font-medium truncate">Pending Approval</span>
+                            <span className="text-blue-800 dark:text-blue-200 font-bold flex-shrink-0 ml-2">{overviewStats?.pendingProducts || 0}</span>
                           </div>
                           
-                          <div className="flex items-center justify-between p-2 bg-red-50 dark:bg-red-900/20 rounded text-sm">
-                            <span className="text-red-800 dark:text-red-200 font-medium">Rejected</span>
-                            <span className="text-red-800 dark:text-red-200 font-bold">{overviewStats?.rejectedProducts || 0}</span>
+                          <div className="flex items-center justify-between p-2 bg-red-50 dark:bg-red-900/20 rounded text-sm min-w-0">
+                            <span className="text-red-800 dark:text-red-200 font-medium truncate">Rejected</span>
+                            <span className="text-red-800 dark:text-red-200 font-bold flex-shrink-0 ml-2">{overviewStats?.rejectedProducts || 0}</span>
                           </div>
                           
                           <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
@@ -1142,11 +1142,12 @@ export default function ProductManagement() {
                               
                               return (
                                 <p className="text-xs text-gray-600 dark:text-gray-400">
-                                  <span className="font-medium" style={{ color: 'var(--primary-color)' }}>
+                                  <span className="font-medium truncate block" style={{ color: 'var(--primary-color)' }}>
                                     Live Connection Active
                                   </span>
-                                  <br />
-                                  {overviewStats?.publishedProducts || 0} products published to store
+                                  <span className="truncate block">
+                                    {overviewStats?.publishedProducts || 0} products published
+                                  </span>
                                 </p>
                               );
                             })()}
