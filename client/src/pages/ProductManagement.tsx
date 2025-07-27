@@ -2944,14 +2944,6 @@ export default function ProductManagement() {
                         <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" style={{ color: 'var(--primary-color)' }} />
                         <p>Loading products...</p>
                       </div>
-                    ) : categoryProducts.length === 0 ? (
-                      <div className="text-center py-8">
-                        <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                        <h3 className="text-lg font-medium mb-2">No Products Found</h3>
-                        <p className="text-gray-600 dark:text-gray-400 mb-4">
-                          This category doesn't have any products yet.
-                        </p>
-                      </div>
                     ) : (
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {categoryProducts.map((product: any) => (
