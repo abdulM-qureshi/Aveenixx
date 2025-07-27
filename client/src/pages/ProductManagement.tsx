@@ -1067,7 +1067,8 @@ export default function ProductManagement() {
             ].map((productType) => {
               const IconComponent = productType.icon;
               const { data: typeProducts = [] } = useQuery({
-                queryKey: ['/api/product-management/products', { type: productType.type }],
+                queryKey: ['/api/product-management/products', productType.type],
+                queryFn: () => fetch(`/api/product-management/products?status=${productType.type}`).then(res => res.json()),
                 enabled: true
               });
               
