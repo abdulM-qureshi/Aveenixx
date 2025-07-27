@@ -799,34 +799,7 @@ export default function ProductManagement() {
             </TabsTrigger>
           </TabsList>
 
-          {/* Status Dropdown */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="flex items-center gap-2">
-                <Clock className="w-4 h-4" />
-                Status
-                <ChevronDown className="w-4 h-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-56">
-              <DropdownMenuItem onClick={() => setActiveTab('pending')}>
-                <Clock className="w-4 h-4 mr-2" />
-                Pending ({overviewStats?.pendingProducts || 0})
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('approved')}>
-                <CheckCircle className="w-4 h-4 mr-2" />
-                Approved ({overviewStats?.approvedProducts || 0})
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('published')}>
-                <Eye className="w-4 h-4 mr-2" />
-                Published ({overviewStats?.publishedProducts || 0})
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setActiveTab('rejected')}>
-                <XCircle className="w-4 h-4 mr-2" />
-                Rejected ({overviewStats?.rejectedProducts || 0})
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+
         </div>
 
         {/* Overview Tab */}
