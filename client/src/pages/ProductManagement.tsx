@@ -53,6 +53,9 @@ import {
   Car,
   Book,
   Gamepad2,
+  Tag,
+  Image,
+  Database,
   Coffee,
   Building2,
   Palette,
@@ -133,6 +136,57 @@ interface Product {
   productTags?: string[];
   seoField?: string;
   notes?: string;
+  // Enhanced WooCommerce fields
+  platformSpecificData?: {
+    woocommerce?: {
+      slug?: string;
+      type?: string;
+      virtual?: boolean;
+      downloadable?: boolean;
+      manage_stock?: boolean;
+      tax_status?: string;
+      tax_class?: string;
+      backorders?: string;
+      backorders_allowed?: boolean;
+      backordered?: boolean;
+      sold_individually?: boolean;
+      shipping_required?: boolean;
+      shipping_taxable?: boolean;
+      shipping_class?: string;
+      reviews_allowed?: boolean;
+      upsell_ids?: number[];
+      cross_sell_ids?: number[];
+      parent_id?: number;
+      purchase_note?: string;
+      default_attributes?: any[];
+      variations?: number[];
+      grouped_products?: number[];
+      button_text?: string;
+      product_url?: string;
+      image_gallery?: Array<{
+        id: number;
+        src: string;
+        alt: string;
+        name: string;
+      }>;
+      attributes?: Array<{
+        id: number;
+        name: string;
+        options: string[];
+        visible: boolean;
+        variation: boolean;
+        position: number;
+      }>;
+      dimensions?: {
+        length: string;
+        width: string;
+        height: string;
+      };
+      weight?: string;
+      meta_data?: Record<string, any>;
+      short_description?: string;
+    };
+  };
 }
 
 interface WooCommerceProduct {
@@ -3414,6 +3468,208 @@ export default function ProductManagement() {
                       )}
                     </CardContent>
                   </Card>
+
+                  {/* Enhanced WooCommerce Data Sections */}
+                  {productDetailModal.product.sourcePlatform === 'woocommerce' && productDetailModal.product.platformSpecificData?.woocommerce && (
+                    <>
+                      {/* Product Tags */}
+                      {productDetailModal.product.productTags && productDetailModal.product.productTags.length > 0 && (
+                        <Card>
+                          <CardHeader>
+                            <CardTitle className="text-lg flex items-center gap-2">
+                              <Tag className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                              Product Tags
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="flex flex-wrap gap-2">
+                              {productDetailModal.product.productTags.map((tag, index) => (
+                                <Badge key={index} variant="secondary" className="text-xs">
+                                  {tag}
+                                </Badge>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      )}
+
+                      {/* Image Gallery */}
+                      {productDetailModal.product.platformSpecificData.woocommerce.image_gallery && 
+                       productDetailModal.product.platformSpecificData.woocommerce.image_gallery.length > 1 && (
+                        <Card>
+                          <CardHeader>
+                            <CardTitle className="text-lg flex items-center gap-2">
+                              <Image className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                              Image Gallery ({productDetailModal.product.platformSpecificData.woocommerce.image_gallery.length} images)
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                              {productDetailModal.product.platformSpecificData.woocommerce.image_gallery.map((img, index) => (
+                                <div key={index} className="aspect-square relative">
+                                  <img
+                                    src={img.src}
+                                    alt={img.alt || productDetailModal.product.name}
+                                    className="w-full h-full object-cover rounded-lg border"
+                                  />
+                                  <div className="absolute bottom-1 right-1 bg-black/50 text-white text-xs px-1 rounded">
+                                    {index + 1}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      )}
+
+                      {/* Product Attributes */}
+                      {productDetailModal.product.platformSpecificData.woocommerce.attributes && 
+                       productDetailModal.product.platformSpecificData.woocommerce.attributes.length > 0 && (
+                        <Card>
+                          <CardHeader>
+                            <CardTitle className="text-lg flex items-center gap-2">
+                              <Settings className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                              Product Attributes
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-3">
+                              {productDetailModal.product.platformSpecificData.woocommerce.attributes.map((attr, index) => (
+                                <div key={index} className="border rounded-lg p-3">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <h4 className="font-medium">{attr.name}</h4>
+                                    <div className="flex gap-2">
+                                      {attr.visible && <Badge variant="outline" className="text-xs">Visible</Badge>}
+                                      {attr.variation && <Badge variant="outline" className="text-xs">Variation</Badge>}
+                                    </div>
+                                  </div>
+                                  <div className="flex flex-wrap gap-1">
+                                    {attr.options.map((option, optIndex) => (
+                                      <Badge key={optIndex} variant="secondary" className="text-xs">
+                                        {option}
+                                      </Badge>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      )}
+
+                      {/* Dimensions and Weight */}
+                      {(productDetailModal.product.platformSpecificData.woocommerce.dimensions || 
+                        productDetailModal.product.platformSpecificData.woocommerce.weight) && (
+                        <Card>
+                          <CardHeader>
+                            <CardTitle className="text-lg flex items-center gap-2">
+                              <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                              Physical Specifications
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                              {productDetailModal.product.platformSpecificData.woocommerce.weight && (
+                                <div>
+                                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Weight</label>
+                                  <Input 
+                                    value={`${productDetailModal.product.platformSpecificData.woocommerce.weight}`} 
+                                    readOnly
+                                    className="bg-gray-50 dark:bg-gray-800"
+                                  />
+                                </div>
+                              )}
+                              {productDetailModal.product.platformSpecificData.woocommerce.dimensions && (
+                                <>
+                                  <div>
+                                    <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Length</label>
+                                    <Input 
+                                      value={productDetailModal.product.platformSpecificData.woocommerce.dimensions.length || 'Not specified'} 
+                                      readOnly
+                                      className="bg-gray-50 dark:bg-gray-800"
+                                    />
+                                  </div>
+                                  <div>
+                                    <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Width</label>
+                                    <Input 
+                                      value={productDetailModal.product.platformSpecificData.woocommerce.dimensions.width || 'Not specified'} 
+                                      readOnly
+                                      className="bg-gray-50 dark:bg-gray-800"
+                                    />
+                                  </div>
+                                  <div>
+                                    <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Height</label>
+                                    <Input 
+                                      value={productDetailModal.product.platformSpecificData.woocommerce.dimensions.height || 'Not specified'} 
+                                      readOnly
+                                      className="bg-gray-50 dark:bg-gray-800"
+                                    />
+                                  </div>
+                                </>
+                              )}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      )}
+
+                      {/* WooCommerce Specific Settings */}
+                      <Card>
+                        <CardHeader>
+                          <CardTitle className="text-lg flex items-center gap-2">
+                            <Database className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                            WooCommerce Settings
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                              <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Product Type</label>
+                              <Input 
+                                value={productDetailModal.product.platformSpecificData.woocommerce.type || 'simple'} 
+                                readOnly
+                                className="bg-gray-50 dark:bg-gray-800"
+                              />
+                            </div>
+                            <div>
+                              <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Tax Status</label>
+                              <Input 
+                                value={productDetailModal.product.platformSpecificData.woocommerce.tax_status || 'taxable'} 
+                                readOnly
+                                className="bg-gray-50 dark:bg-gray-800"
+                              />
+                            </div>
+                            <div>
+                              <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Shipping Required</label>
+                              <Input 
+                                value={productDetailModal.product.platformSpecificData.woocommerce.shipping_required ? 'Yes' : 'No'} 
+                                readOnly
+                                className="bg-gray-50 dark:bg-gray-800"
+                              />
+                            </div>
+                            <div>
+                              <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Reviews Allowed</label>
+                              <Input 
+                                value={productDetailModal.product.platformSpecificData.woocommerce.reviews_allowed ? 'Yes' : 'No'} 
+                                readOnly
+                                className="bg-gray-50 dark:bg-gray-800"
+                              />
+                            </div>
+                            {productDetailModal.product.platformSpecificData.woocommerce.short_description && (
+                              <div className="md:col-span-2">
+                                <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Short Description</label>
+                                <textarea 
+                                  value={productDetailModal.product.platformSpecificData.woocommerce.short_description.replace(/<[^>]*>/g, '')} 
+                                  readOnly
+                                  className="w-full mt-1 p-2 border rounded-md bg-gray-50 dark:bg-gray-800 dark:border-gray-600 resize-none"
+                                  rows={3}
+                                />
+                              </div>
+                            )}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </>
+                  )}
                 </div>
               </div>
 

@@ -11,7 +11,7 @@ interface WooCommerceProduct {
   regular_price: string;
   sale_price: string;
   categories: { id: number; name: string; slug: string }[];
-  images: { src: string; alt: string }[];
+  images: { id: number; src: string; alt: string; name: string }[];
   stock_status: string;
   stock_quantity: number | null;
   rating_count: number;
@@ -22,6 +22,32 @@ interface WooCommerceProduct {
   virtual?: boolean;
   downloadable?: boolean;
   manage_stock?: boolean;
+  // Enhanced fields available from WooCommerce API
+  sku?: string;
+  tags: { id: number; name: string; slug: string }[];
+  attributes: { id: number; name: string; position: number; visible: boolean; variation: boolean; options: string[] }[];
+  dimensions: { length: string; width: string; height: string };
+  weight?: string;
+  meta_data: { id: number; key: string; value: any }[];
+  product_url?: string;
+  button_text?: string;
+  tax_status: string;
+  tax_class: string;
+  backorders: string;
+  backorders_allowed: boolean;
+  backordered: boolean;
+  sold_individually: boolean;
+  shipping_required: boolean;
+  shipping_taxable: boolean;
+  shipping_class: string;
+  reviews_allowed: boolean;
+  upsell_ids: number[];
+  cross_sell_ids: number[];
+  parent_id: number;
+  purchase_note?: string;
+  default_attributes: any[];
+  variations: number[];
+  grouped_products: number[];
 }
 
 export class WooCommerceService {
@@ -171,7 +197,79 @@ export class WooCommerceService {
 
     const detectedProductType = detectProductType(wooProduct);
 
-    return {
+    // Extract image gallery - capture multiple images
+    const imageGallery = wooProduct.images?.map(img => ({
+      id: img.id,
+      src: img.src,
+      alt: img.alt || wooProduct.name,
+      name: img.name || ''
+    })) || [];
+
+    // Extract product tags
+    const productTags = wooProduct.tags?.map(tag => tag.name) || [];
+
+    // Extract product attributes for detailed specifications
+    const productAttributes = wooProduct.attributes?.map(attr => ({
+      id: attr.id,
+      name: attr.name,
+      options: attr.options,
+      visible: attr.visible,
+      variation: attr.variation,
+      position: attr.position
+    })) || [];
+
+    // Extract dimensions and weight
+    const dimensions = wooProduct.dimensions ? {
+      length: wooProduct.dimensions.length || '',
+      width: wooProduct.dimensions.width || '',
+      height: wooProduct.dimensions.height || ''
+    } : null;
+
+    // Extract meta data for additional product information
+    const metaData = wooProduct.meta_data?.reduce((acc, meta) => {
+      if (meta.key && meta.value) {
+        acc[meta.key] = meta.value;
+      }
+      return acc;
+    }, {} as Record<string, any>) || {};
+
+    // Build platform-specific data to preserve all WooCommerce fields
+    const platformSpecificData = {
+      woocommerce: {
+        slug: wooProduct.slug,
+        type: wooProduct.type,
+        virtual: wooProduct.virtual,
+        downloadable: wooProduct.downloadable,
+        manage_stock: wooProduct.manage_stock,
+        tax_status: wooProduct.tax_status,
+        tax_class: wooProduct.tax_class,
+        backorders: wooProduct.backorders,
+        backorders_allowed: wooProduct.backorders_allowed,
+        backordered: wooProduct.backordered,
+        sold_individually: wooProduct.sold_individually,
+        shipping_required: wooProduct.shipping_required,
+        shipping_taxable: wooProduct.shipping_taxable,
+        shipping_class: wooProduct.shipping_class,
+        reviews_allowed: wooProduct.reviews_allowed,
+        upsell_ids: wooProduct.upsell_ids || [],
+        cross_sell_ids: wooProduct.cross_sell_ids || [],
+        parent_id: wooProduct.parent_id,
+        purchase_note: wooProduct.purchase_note,
+        default_attributes: wooProduct.default_attributes || [],
+        variations: wooProduct.variations || [],
+        grouped_products: wooProduct.grouped_products || [],
+        button_text: wooProduct.button_text,
+        product_url: wooProduct.product_url,
+        image_gallery: imageGallery,
+        attributes: productAttributes,
+        dimensions: dimensions,
+        weight: wooProduct.weight,
+        meta_data: metaData,
+        short_description: wooProduct.short_description
+      }
+    };
+
+    const transformedProduct = {
       id: `woo-${wooProduct.id}`,
       name: wooProduct.name,
       description: wooProduct.description || wooProduct.short_description,
@@ -195,9 +293,35 @@ export class WooCommerceService {
       affiliateUrl: wooProduct.external_url || '',
       productType: detectedProductType,
       approvalStatus: 'pending',
-      createdAt: new Date(),
-      updatedAt: new Date(),
+      
+      // Enhanced fields from WooCommerce API
+      sku: wooProduct.sku || '',
+      productTags: productTags,
+      platformSpecificData: platformSpecificData,
+      
+      // Additional product identity fields
+      productCode: wooProduct.sku || `WOO-${wooProduct.id}`, // Use SKU as product code or generate one
+      barcode: metaData._barcode || metaData.barcode || '', // Check meta data for barcode
+      reference: `WOO-REF-${wooProduct.id}`, // Generate reference
+      manufacturer: 'AVEENIX', // Set manufacturer
+      seoField: wooProduct.name.toLowerCase().replace(/\s+/g, '-'), // Generate SEO field
+      notes: `Imported from WooCommerce on ${new Date().toISOString()}`
     };
+
+    // Debug logging to track what's being transformed
+    console.log(`[WooCommerce Transform] Product ${wooProduct.id}:`);
+    console.log(`  - Name: ${wooProduct.name}`);
+    console.log(`  - SKU: "${wooProduct.sku || '(empty)'}"`);
+    console.log(`  - Tags: ${wooProduct.tags?.length || 0} tags`);
+    console.log(`  - Images: ${wooProduct.images?.length || 0} images`);
+    console.log(`  - Attributes: ${wooProduct.attributes?.length || 0} attributes`);
+    console.log(`  - Weight: "${wooProduct.weight || '(empty)'}"`);
+    console.log(`  - Platform Data Keys: ${Object.keys(platformSpecificData.woocommerce).length} keys`);
+    console.log(`  - Product Tags Array: [${productTags.join(', ')}]`);
+    console.log(`  - Transformed productTags:`, JSON.stringify(transformedProduct.productTags));
+    console.log(`  - Transformed platformSpecificData exists:`, !!transformedProduct.platformSpecificData);
+
+    return transformedProduct;
   }
 
   async importProducts(page: number = 1, perPage: number = 20, saveToDatabase: boolean = true) {
@@ -243,6 +367,16 @@ export class WooCommerceService {
                   stockQuantity: product.stockQuantity,
                   isInStock: product.isInStock,
                   affiliateUrl: product.affiliateUrl,
+                  // Enhanced WooCommerce fields
+                  sku: product.sku,
+                  productTags: product.productTags,
+                  platformSpecificData: product.platformSpecificData,
+                  productCode: product.productCode,
+                  barcode: product.barcode,
+                  reference: product.reference,
+                  manufacturer: product.manufacturer,
+                  seoField: product.seoField,
+                  notes: product.notes,
                   lastSyncedAt: new Date(),
                   updatedAt: new Date(),
                   // Don't update approval status for existing products
