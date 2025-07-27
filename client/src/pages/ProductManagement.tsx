@@ -44,6 +44,7 @@ import {
   MoreHorizontal,
   ChevronLeft,
   ChevronRight,
+  ArrowLeft,
   // Category Icons
   Laptop,
   Shirt,
@@ -1092,6 +1093,106 @@ export default function ProductManagement() {
             })}
           </div>
         </TabsContent>
+
+        {/* Individual Product Type Tabs */}
+        {[
+          { type: 'affiliate', icon: ExternalLink, description: 'Manage products that redirect customers to external affiliate links for commissions' },
+          { type: 'dropship', icon: RefreshCw, description: 'Manage products fulfilled directly by suppliers without inventory handling' },
+          { type: 'physical', icon: Package, description: 'Manage tangible products stored in your inventory for direct fulfillment' },
+          { type: 'consumable', icon: Activity, description: 'Manage products that require regular replenishment and repeat purchases' },
+          { type: 'service', icon: Settings, description: 'Manage bookable services, consultations, and appointment-based offerings' },
+          { type: 'digital', icon: Monitor, description: 'Manage downloadable content, software, and digital products' },
+          { type: 'custom', icon: Edit, description: 'Manage made-to-order products with custom specifications and personalization' },
+          { type: 'multivendor', icon: Settings, description: 'Manage products from multiple sellers on your marketplace platform' }
+        ].map((productTypeConfig) => {
+          const { data: typeProducts = [] } = useQuery({
+            queryKey: ['/api/product-management/products', productTypeConfig.type],
+            queryFn: () => fetch(`/api/product-management/products?status=${productTypeConfig.type}`).then(res => res.json()),
+            enabled: true
+          });
+          
+          const typedProducts = Array.isArray(typeProducts) ? typeProducts : [];
+          const typeLabel = productTypeConfig.type.charAt(0).toUpperCase() + productTypeConfig.type.slice(1);
+          const IconComponent = productTypeConfig.icon;
+          
+          return (
+            <TabsContent key={productTypeConfig.type} value={productTypeConfig.type} className="space-y-5">
+              <div className="flex justify-between items-center">
+                <div>
+                  <h2 className="text-2xl font-bold flex items-center gap-2">
+                    <IconComponent className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                    {typeLabel} Products
+                  </h2>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    {productTypeConfig.description}
+                  </p>
+                </div>
+                <Button 
+                  variant="outline"
+                  onClick={() => setActiveTab('product-types')}
+                  className="flex items-center gap-2"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  Back to Product Types
+                </Button>
+              </div>
+
+              {/* Product List */}
+              {typedProducts.length === 0 ? (
+                <Card>
+                  <CardContent className="p-8 text-center">
+                    <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                    <h3 className="text-lg font-medium mb-2">No {typeLabel.toLowerCase()} products found</h3>
+                    <p className="text-gray-600 dark:text-gray-400 mb-4">
+                      No {typeLabel.toLowerCase()} products have been imported yet.
+                    </p>
+                    <Button 
+                      onClick={() => setActiveTab('import')}
+                      style={{ backgroundColor: 'var(--primary-color)' }}
+                    >
+                      <Plus className="w-4 h-4 mr-2" />
+                      Import Products
+                    </Button>
+                  </CardContent>
+                </Card>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {typedProducts.map((product: any) => (
+                    <Card key={product.id} className="hover:shadow-md transition-shadow">
+                      <CardContent className="p-4">
+                        <div className="flex items-start gap-3">
+                          <img
+                            src={product.imageUrl || '/placeholder-product.jpg'}
+                            alt={product.name}
+                            className="w-16 h-16 object-cover rounded-lg"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{product.category}</p>
+                            <p className="text-sm font-semibold mb-2" style={{ color: 'var(--primary-color)' }}>
+                              ${product.price}
+                            </p>
+                            <div className="flex items-center gap-2 mb-2">
+                              {getStatusBadge(product.approvalStatus)}
+                              <Badge variant="outline" className="text-xs">
+                                {product.sourcePlatform}
+                              </Badge>
+                            </div>
+                            {product.productType === 'affiliate' && (
+                              <p className="text-xs text-green-600 dark:text-green-400">
+                                Commission: 0.00%
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              )}
+            </TabsContent>
+          );
+        })}
 
         {/* Products Tab */}
         <TabsContent value="products" className="space-y-5">
