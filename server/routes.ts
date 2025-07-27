@@ -2232,11 +2232,60 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Hybrid Category Management API Routes
   
-  // Get all master categories with mapping info
+  // Get all master categories with real product counts
   app.get('/api/categories/master', async (req, res) => {
     try {
       const categories = await categoryService.getAllCategories();
-      res.json(categories);
+      
+      // Get all products to calculate real counts
+      const allProducts = await storage.getAllProducts();
+      
+      // Map existing product categories to master categories
+      const categoryMapping = {
+        'Electronics': 'Electronics & Technology',
+        'Computers': 'Electronics & Technology', 
+        'Smartphones': 'Electronics & Technology',
+        'Photography': 'Electronics & Technology',
+        'Wearables': 'Electronics & Technology',
+        'Clothing': 'Fashion & Apparel',
+        'Footwear': 'Fashion & Apparel',
+        'Home Appliances': 'Home & Garden',
+        'Sports': 'Sports & Outdoors',
+        'Health': 'Health & Beauty',
+        'Beauty': 'Health & Beauty',
+        'Books': 'Books & Media',
+        'Toys': 'Toys & Games',
+        'Automotive': 'Automotive',
+        'Office': 'Office & Business',
+        'Pet': 'Pet Supplies',
+        'Baby': 'Baby & Kids',
+        'Food': 'Food & Beverages',
+        'Jewelry': 'Jewelry & Accessories',
+        'Tools': 'Tools & Hardware',
+        'Arts': 'Arts & Crafts'
+      };
+      
+      // Calculate product counts for each master category
+      const categoriesWithCounts = categories.map(category => {
+        const productCount = allProducts.filter(product => {
+          if (!product.category) return false;
+          
+          // Direct match
+          if (product.category === category.name) return true;
+          
+          // Mapped match
+          const mappedCategory = categoryMapping[product.category];
+          return mappedCategory === category.name;
+        }).length;
+        
+        return {
+          ...category,
+          productCount,
+          description: category.description || `Manage ${category.name.toLowerCase()} products`
+        };
+      });
+      
+      res.json(categoriesWithCounts);
     } catch (error) {
       console.error('Error fetching master categories:', error);
       res.status(500).json({ error: 'Failed to fetch categories' });
