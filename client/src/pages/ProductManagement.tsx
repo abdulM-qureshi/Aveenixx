@@ -757,11 +757,14 @@ export default function ProductManagement() {
   };
 
   const handleSelectProduct = (productId: string) => {
-    setSelectedProducts(prev => 
-      prev.includes(productId) 
+    console.log('Selecting product:', productId);
+    setSelectedProducts(prev => {
+      const newSelection = prev.includes(productId) 
         ? prev.filter(id => id !== productId)
-        : [...prev, productId]
-    );
+        : [...prev, productId];
+      console.log('New selection:', newSelection);
+      return newSelection;
+    });
   };
 
   // WooCommerce helper functions
@@ -1269,7 +1272,10 @@ export default function ProductManagement() {
           </div>
 
           {/* Selection Actions */}
-          {selectedProducts.length > 0 && (
+          {(() => {
+            console.log('Current selectedProducts:', selectedProducts, 'Length:', selectedProducts.length);
+            return selectedProducts.length > 0;
+          })() && (
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
