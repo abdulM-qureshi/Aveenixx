@@ -307,7 +307,7 @@ function MultivendorProductsTab() {
 }
 
 export default function ProductManagement() {
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState('categories');
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
 
@@ -388,7 +388,7 @@ export default function ProductManagement() {
   const { data: connectionTest, isLoading: testLoading } = useQuery({
     queryKey: ['/api/woocommerce/test'],
     queryFn: () => fetch('/api/woocommerce/test').then(res => res.json()),
-    enabled: activeTab === 'overview' || activeTab === 'import',
+    enabled: activeTab === 'import',
   });
 
   // Fetch WooCommerce products for import
@@ -775,12 +775,8 @@ export default function ProductManagement() {
       {/* Product Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-3 mb-4">
-          {/* Main Navigation Tabs - New Logical Order */}
-          <TabsList className="grid grid-cols-5">
-            <TabsTrigger value="overview" className="flex items-center gap-2">
-              <BarChart3 className="w-4 h-4" />
-              Overview
-            </TabsTrigger>
+          {/* Main Navigation Tabs - Streamlined Order */}
+          <TabsList className="grid grid-cols-4">
             <TabsTrigger value="categories" className="flex items-center gap-2">
               <Filter className="w-4 h-4" />
               Categories
@@ -802,108 +798,7 @@ export default function ProductManagement() {
 
         </div>
 
-        {/* Overview Tab */}
-        <TabsContent value="overview" className="space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            <Card 
-              className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setActiveTab('pending')}
-            >
-              <CardContent className="p-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Pending</p>
-                    <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.pendingProducts || 0}</p>
-                  </div>
-                  <Clock className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
-                </div>
-              </CardContent>
-            </Card>
 
-            <Card 
-              className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setActiveTab('approved')}
-            >
-              <CardContent className="p-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Approved</p>
-                    <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.approvedProducts || 0}</p>
-                  </div>
-                  <CheckCircle className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card 
-              className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setActiveTab('published')}
-            >
-              <CardContent className="p-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Published</p>
-                    <p className="text-2xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats?.publishedProducts || 0}</p>
-                  </div>
-                  <Eye className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="p-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Products</p>
-                    <p className="text-2xl font-bold">{overviewStats?.totalProducts || 0}</p>
-                  </div>
-                  <Package className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Quick Actions */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Zap className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                Quick Actions
-              </CardTitle>
-              <CardDescription>
-                Common product management tasks and shortcuts
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <Button 
-                  variant="outline" 
-                  className="h-20 flex flex-col gap-2"
-                  onClick={() => setActiveTab('import')}
-                >
-                  <Download className="w-6 h-6" />
-                  Import Products
-                </Button>
-                <Button 
-                  variant="outline" 
-                  className="h-20 flex flex-col gap-2"
-                  onClick={() => setActiveTab('categories')}
-                >
-                  <Filter className="w-6 h-6" />
-                  Manage Categories
-                </Button>
-                <Button 
-                  variant="outline" 
-                  className="h-20 flex flex-col gap-2"
-                  onClick={() => setActiveTab('products')}
-                >
-                  <Package className="w-6 h-6" />
-                  View All Products
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
 
         {/* Product Types Tab */}
         <TabsContent value="product-types" className="space-y-5">
