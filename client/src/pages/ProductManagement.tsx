@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -691,12 +692,10 @@ export default function ProductManagement() {
           <div className="hidden md:flex items-center gap-2">
             <Button 
               onClick={() => {
-                apiRequest('/api/product-management/fix-product-types', {
-                  method: 'POST'
-                }).then((result) => {
+                apiRequest('/api/product-management/fix-product-types', 'POST').then((result: any) => {
                   toast({ title: 'Product Types Fixed', description: result.message });
                   queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
-                }).catch((error) => {
+                }).catch((error: any) => {
                   toast({ title: 'Error', description: 'Failed to fix product types', variant: 'destructive' });
                 });
               }}
@@ -991,6 +990,11 @@ export default function ProductManagement() {
               </div>
               <Button 
                 className="flex items-center gap-2"
+                onClick={() => {
+                  console.log('Add Product button clicked - redirecting to import');
+                  setActiveTab('import');
+                  toast({ title: "Import Products", description: "Use the Import tab to add products from WooCommerce or other sources" });
+                }}
                 style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
               >
                 <Plus className="w-4 h-4" />
@@ -1017,7 +1021,14 @@ export default function ProductManagement() {
                 <p className="text-gray-600 dark:text-gray-400 mb-4">
                   Start building your store by adding your first product
                 </p>
-                <Button style={{ backgroundColor: 'var(--primary-color)' }}>
+                <Button 
+                  onClick={() => {
+                    console.log('Add First Product button clicked - redirecting to import');
+                    setActiveTab('import');
+                    toast({ title: "Import Products", description: "Use the Import tab to add products from WooCommerce or other sources" });
+                  }}
+                  style={{ backgroundColor: 'var(--primary-color)' }}
+                >
                   <Plus className="w-4 h-4 mr-2" />
                   Add First Product
                 </Button>
@@ -1060,10 +1071,18 @@ export default function ProductManagement() {
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Button variant="ghost" size="icon">
+                            <Button 
+                              variant="ghost" 
+                              size="icon"
+                              onClick={() => setProductDetailModal({ open: true, product, editMode: false })}
+                            >
                               <Eye className="w-4 h-4" />
                             </Button>
-                            <Button variant="ghost" size="icon">
+                            <Button 
+                              variant="ghost" 
+                              size="icon"
+                              onClick={() => setProductDetailModal({ open: true, product, editMode: true })}
+                            >
                               <Edit className="w-4 h-4" />
                             </Button>
                             <DropdownMenu>
@@ -1073,11 +1092,15 @@ export default function ProductManagement() {
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
-                                <DropdownMenuItem>
+                                <DropdownMenuItem
+                                  onClick={() => setProductDetailModal({ open: true, product, editMode: true })}
+                                >
                                   <Edit className="w-4 h-4 mr-2" />
                                   Edit Product
                                 </DropdownMenuItem>
-                                <DropdownMenuItem>
+                                <DropdownMenuItem
+                                  onClick={() => setProductDetailModal({ open: true, product, editMode: false })}
+                                >
                                   <Eye className="w-4 h-4 mr-2" />
                                   View Details
                                 </DropdownMenuItem>
@@ -2843,9 +2866,9 @@ export default function ProductManagement() {
                     {/* Dynamic brands from products */}
                     {Array.from(new Set(products.map((p: Product) => p.brand?.trim()).filter(Boolean)))
                       .sort()
-                      .map((brand: string) => (
-                        <SelectItem key={brand} value={brand.toLowerCase()}>
-                          {brand}
+                      .map((brand) => (
+                        <SelectItem key={brand as string} value={(brand as string).toLowerCase()}>
+                          {brand as string}
                         </SelectItem>
                       ))}
                   </SelectContent>
