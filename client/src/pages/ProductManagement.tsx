@@ -2377,33 +2377,7 @@ export default function ProductManagement() {
           {/* Import tab functionality is handled by dedicated Import TabsContent above */}
           {(
             <>
-              {/* Bulk Actions for non-import tabs */}
-              {products.length > 0 && (
-                <Card>
-                  <CardContent className="p-4">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-4">
-                        <Checkbox
-                          checked={selectedProducts.length === products.length}
-                          onCheckedChange={handleSelectAll}
-                        />
-                        <span className="text-sm text-gray-600 dark:text-gray-400">
-                          {selectedProducts.length > 0 
-                            ? `${selectedProducts.length} of ${products.length} selected`
-                            : `${products.length} products`
-                          }
-                        </span>
-                      </div>
-                      
-                      {selectedProducts.length > 0 && (
-                        <Button variant="outline" size="sm" onClick={() => setSelectedProducts([])}>
-                          Clear Selection
-                        </Button>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
+
 
               {/* Products List for Import Manager status tabs only (exclude main tabs and management interface tabs) */}
               {activeTab !== 'categories' && activeTab !== 'product-types' && activeTab !== 'products' && activeTab !== 'import' && (
