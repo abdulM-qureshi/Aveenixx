@@ -735,7 +735,7 @@ export default function ProductManagement() {
                   Reject ({selectedProducts.length})
                 </Button>
                 
-                {activeTab === 'approved' && (
+                {(activeTab === 'approved' || importManagerStatus === 'approved') && (
                   <Button 
                     onClick={() => publishMutation.mutate(selectedProducts)}
                     disabled={publishMutation.isPending}
@@ -1825,13 +1825,8 @@ export default function ProductManagement() {
                                     <>
                                       <Button
                                         size="sm"
-                                        onClick={() => {
-                                          // Publish approved product
-                                          setIsProcessing(true);
-                                          // TODO: Add publish mutation
-                                          console.log('Publishing product:', product.id);
-                                        }}
-                                        disabled={isProcessing}
+                                        onClick={() => publishMutation.mutate([product.id])}
+                                        disabled={publishMutation.isPending}
                                         style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
                                         className="text-white text-xs px-3 py-1.5 h-auto"
                                       >
