@@ -453,8 +453,8 @@ export default function ProductManagement() {
         return fetch(`/api/product-management/products?status=${importManagerStatus}&_t=${timestamp}`, {
           headers: { 'Cache-Control': 'no-cache' }
         }).then(res => res.json()); // Show products based on Import Manager status tab
-      } else if (activeTab === 'categories') {
-        // Categories tab doesn't need products data - it shows category management interface
+      } else if (activeTab === 'categories' || activeTab === 'product-types') {
+        // Categories and product-types tabs don't need products data - they show management interfaces
         return [];
       } else {
         return fetch(`/api/product-management/products?status=${activeTab}&_t=${timestamp}`, {
@@ -462,6 +462,7 @@ export default function ProductManagement() {
         }).then(res => res.json());
       }
     },
+    enabled: activeTab !== 'categories' && activeTab !== 'product-types', // Don't fetch for management interface tabs
     staleTime: 0, // Always consider data stale
     gcTime: 0, // Don't cache data
   });
