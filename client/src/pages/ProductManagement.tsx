@@ -3038,7 +3038,7 @@ export default function ProductManagement() {
                     <div>
                       <CardTitle className="flex items-center gap-2">
                         <Edit className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                        Product Variants & Attributes (4)
+                        Product Variants & Attributes (0)
                       </CardTitle>
                       <CardDescription>Manage product variations and custom attributes</CardDescription>
                     </div>
