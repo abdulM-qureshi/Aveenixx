@@ -490,6 +490,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Product Attributes API
+  app.get('/api/product-attributes', async (req, res) => {
+    try {
+      const attributes = await storage.getProductAttributes();
+      res.json(attributes);
+    } catch (error) {
+      console.error('Error fetching product attributes:', error);
+      res.status(500).json({ error: 'Failed to fetch product attributes' });
+    }
+  });
+
+  app.post('/api/product-attributes', async (req, res) => {
+    try {
+      const attributeData = req.body;
+      const newAttribute = await storage.createProductAttribute(attributeData);
+      res.status(201).json(newAttribute);
+    } catch (error) {
+      console.error('Error creating product attribute:', error);
+      res.status(500).json({ error: 'Failed to create product attribute' });
+    }
+  });
+
+  app.get('/api/product-attributes/:id/values', async (req, res) => {
+    try {
+      const { id } = req.params;
+      const values = await storage.getAttributeValues(parseInt(id));
+      res.json(values);
+    } catch (error) {
+      console.error('Error fetching attribute values:', error);
+      res.status(500).json({ error: 'Failed to fetch attribute values' });
+    }
+  });
+
   // WooCommerce Integration Routes
   const wooCommerceService = new WooCommerceService();
 

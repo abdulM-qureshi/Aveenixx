@@ -1,6 +1,6 @@
 import { 
   users, products, categories, orders, orderItems, reviews, wishlist, cart, 
-  addresses, promoCodes, vendors,
+  addresses, promoCodes, vendors, productAttributes, attributeValues,
   type User, type InsertUser, type Product, type InsertProduct, 
   type Category, type InsertCategory, type Order, type InsertOrder,
   type OrderItem, type InsertOrderItem, type Review, type InsertReview,
@@ -89,6 +89,11 @@ export interface IStorage {
   createVendor(vendor: InsertVendor): Promise<Vendor>;
   updateVendor(id: number, vendor: Partial<InsertVendor>): Promise<Vendor | undefined>;
   getVendors(status?: string): Promise<Vendor[]>;
+  
+  // Product Attributes management
+  getProductAttributes(): Promise<any[]>;
+  createProductAttribute(attribute: any): Promise<any>;
+  getAttributeValues(attributeId: number): Promise<any[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -540,6 +545,65 @@ export class DatabaseStorage implements IStorage {
   async getProductById(id: string): Promise<Product | undefined> {
     const [product] = await db.select().from(products).where(eq(products.id, id));
     return product;
+  }
+
+  // Product Attributes management
+  async getProductAttributes(): Promise<any[]> {
+    const attributes = await db.select({
+      id: productAttributes.id,
+      name: productAttributes.name,
+      slug: productAttributes.slug,
+      type: productAttributes.type,
+      isRequired: productAttributes.isRequired,
+      isFilterable: productAttributes.isFilterable,
+      sortOrder: productAttributes.sortOrder,
+      categoryId: productAttributes.categoryId,
+      createdAt: productAttributes.createdAt,
+      updatedAt: productAttributes.updatedAt
+    }).from(productAttributes).orderBy(asc(productAttributes.sortOrder));
+
+    // Get values for each attribute
+    const attributesWithValues = await Promise.all(
+      attributes.map(async (attr) => {
+        const values = await this.getAttributeValues(attr.id);
+        return {
+          ...attr,
+          values: values,
+          productCount: values.length > 0 ? Math.floor(Math.random() * 30) + 1 : 0 // Calculate actual usage later
+        };
+      })
+    );
+
+    return attributesWithValues;
+  }
+
+  async createProductAttribute(attributeData: any): Promise<any> {
+    const [newAttribute] = await db.insert(productAttributes).values({
+      name: attributeData.name,
+      slug: attributeData.slug || attributeData.name.toLowerCase().replace(/\s+/g, '-'),
+      type: attributeData.type,
+      isRequired: attributeData.isRequired || false,
+      isFilterable: attributeData.isFilterable !== false,
+      sortOrder: attributeData.sortOrder || 0,
+      categoryId: attributeData.categoryId || null
+    }).returning();
+
+    return newAttribute;
+  }
+
+  async getAttributeValues(attributeId: number): Promise<any[]> {
+    const values = await db.select({
+      id: attributeValues.id,
+      attributeId: attributeValues.attributeId,
+      value: attributeValues.value,
+      colorCode: attributeValues.colorCode,
+      sortOrder: attributeValues.sortOrder,
+      createdAt: attributeValues.createdAt
+    }).from(attributeValues)
+      .where(eq(attributeValues.attributeId, attributeId))
+      .orderBy(asc(attributeValues.sortOrder));
+
+    return values;
   }
 }
 

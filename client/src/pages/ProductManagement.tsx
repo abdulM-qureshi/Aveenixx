@@ -539,6 +539,13 @@ export default function ProductManagement() {
     return acc;
   }, []);
 
+  // Fetch product attributes from database
+  const { data: productAttributes = [], isLoading: attributesLoading } = useQuery({
+    queryKey: ['/api/product-attributes'],
+    queryFn: () => fetch('/api/product-attributes').then(res => res.json()),
+    enabled: activeTab === 'categories'
+  });
+
   // Filter WooCommerce products based on import status
   const filteredWooProducts = wooProducts.filter((product: WooCommerceProduct) => {
     const isImported = importedIds.includes(product.id.toString());
@@ -3038,7 +3045,7 @@ export default function ProductManagement() {
                     <div>
                       <CardTitle className="flex items-center gap-2">
                         <Edit className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                        Product Variants & Attributes (0)
+                        Product Variants & Attributes ({attributesLoading ? '...' : productAttributes.length})
                       </CardTitle>
                       <CardDescription>Manage product variations and custom attributes</CardDescription>
                     </div>
@@ -3053,41 +3060,29 @@ export default function ProductManagement() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    {/* Attribute Groups */}
-                    {[
-                      { 
-                        id: 1, 
-                        name: "Size", 
-                        type: "Selection", 
-                        values: ["XS", "S", "M", "L", "XL", "XXL"], 
-                        products: 23,
-                        required: true
-                      },
-                      { 
-                        id: 2, 
-                        name: "Color", 
-                        type: "Color Picker", 
-                        values: ["Red", "Blue", "Green", "Black", "White"], 
-                        products: 18,
-                        required: true
-                      },
-                      { 
-                        id: 3, 
-                        name: "Material", 
-                        type: "Text", 
-                        values: ["Cotton", "Polyester", "Wool", "Silk"], 
-                        products: 15,
-                        required: false
-                      },
-                      { 
-                        id: 4, 
-                        name: "Storage", 
-                        type: "Selection", 
-                        values: ["64GB", "128GB", "256GB", "512GB", "1TB"], 
-                        products: 8,
-                        required: false
-                      }
-                    ].map((attribute) => (
+                    {/* Real Attribute Groups from API */}
+                    {attributesLoading ? (
+                      <div className="text-center py-8">
+                        <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" style={{ color: 'var(--primary-color)' }} />
+                        <p>Loading product attributes...</p>
+                      </div>
+                    ) : productAttributes.length === 0 ? (
+                      <div className="text-center py-8">
+                        <Edit className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                        <h3 className="text-lg font-medium mb-2">No Product Attributes</h3>
+                        <p className="text-gray-600 dark:text-gray-400 mb-4">
+                          Start building your product catalog by adding custom attributes and variants
+                        </p>
+                        <Button 
+                          className="flex items-center gap-2"
+                          style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+                        >
+                          <Plus className="w-4 h-4" />
+                          Add First Attribute
+                        </Button>
+                      </div>
+                    ) : (
+                      productAttributes.map((attribute: any) => (
                       <Card key={attribute.id} className="border-l-4" style={{ borderLeftColor: 'var(--primary-color)' }}>
                         <CardContent className="p-4">
                           <div className="flex items-start justify-between">
@@ -3095,19 +3090,23 @@ export default function ProductManagement() {
                               <div className="flex items-center gap-3 mb-2">
                                 <h3 className="font-medium text-lg">{attribute.name}</h3>
                                 <Badge variant="outline">{attribute.type}</Badge>
-                                {attribute.required && (
+                                {attribute.isRequired && (
                                   <Badge variant="destructive" className="text-xs">Required</Badge>
                                 )}
                               </div>
                               <p className="text-sm text-gray-500 mb-3">
-                                Used in {attribute.products} products
+                                Used in {attribute.productCount || 0} products
                               </p>
                               <div className="flex flex-wrap gap-2">
-                                {attribute.values.map((value, index) => (
-                                  <Badge key={index} variant="secondary" className="text-xs">
-                                    {value}
-                                  </Badge>
-                                ))}
+                                {attribute.values && attribute.values.length > 0 ? (
+                                  attribute.values.map((valueObj: any, index: number) => (
+                                    <Badge key={index} variant="secondary" className="text-xs">
+                                      {valueObj.value}
+                                    </Badge>
+                                  ))
+                                ) : (
+                                  <span className="text-sm text-gray-400">No values defined</span>
+                                )}
                               </div>
                             </div>
                             <DropdownMenu>
@@ -3138,7 +3137,7 @@ export default function ProductManagement() {
                           </div>
                         </CardContent>
                       </Card>
-                    ))}
+                    )))}
                   </div>
                 </CardContent>
               </Card>
