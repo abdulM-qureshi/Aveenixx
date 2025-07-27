@@ -2396,8 +2396,8 @@ export default function ProductManagement() {
                 </Card>
               )}
 
-              {/* Products List for non-import tabs (exclude management interface tabs) */}
-              {activeTab !== 'categories' && activeTab !== 'product-types' && (
+              {/* Products List for Import Manager status tabs only (exclude main tabs and management interface tabs) */}
+              {activeTab !== 'categories' && activeTab !== 'product-types' && activeTab !== 'products' && activeTab !== 'import' && (
                 isLoading ? (
                   <Card>
                     <CardContent className="p-8 text-center">
