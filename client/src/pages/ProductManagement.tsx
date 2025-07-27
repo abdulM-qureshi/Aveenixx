@@ -438,7 +438,7 @@ export default function ProductManagement() {
   const queryClient = useQueryClient();
 
   // Fetch products by approval status or all products (exclude categories tab)
-  const { data: products = [], isLoading } = useQuery({
+  const { data: rawProducts = [], isLoading } = useQuery({
     queryKey: ['/api/product-management/products', activeTab, importManagerStatus],
     queryFn: () => {
       const timestamp = Date.now();
@@ -465,6 +465,22 @@ export default function ProductManagement() {
     staleTime: 0, // Always consider data stale
     gcTime: 0, // Don't cache data
   });
+
+  // Deduplicate products by ID to prevent duplicates in the display
+  const products = React.useMemo(() => {
+    if (!Array.isArray(rawProducts)) return [];
+    
+    const uniqueProducts = rawProducts.reduce((acc: Product[], current: Product) => {
+      const exists = acc.find(item => item.id === current.id);
+      if (!exists) {
+        acc.push(current);
+      }
+      return acc;
+    }, []);
+    
+    console.log(`[DEBUG Frontend] Deduplicated ${rawProducts.length} products to ${uniqueProducts.length} unique products`);
+    return uniqueProducts;
+  }, [rawProducts]);
 
   // Fetch overview statistics - Always enabled for status dropdown
   const { data: overviewStats, isLoading: isLoadingStats } = useQuery({
