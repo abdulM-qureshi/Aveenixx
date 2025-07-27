@@ -1313,6 +1313,19 @@ export default function ProductManagement() {
             </CardContent>
           </Card>
 
+          {/* Select All Bar */}
+          {products.length > 0 && (
+            <div className="flex items-center gap-3 py-3 px-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+              <Checkbox
+                checked={selectedProducts.length === products.length && products.length > 0}
+                onCheckedChange={handleSelectAll}
+              />
+              <span className="text-sm text-gray-600 dark:text-gray-400">
+                Select All ({selectedProducts.length} of {products.length})
+              </span>
+            </div>
+          )}
+
           {/* Product List */}
           {isLoading ? (
             <Card>
