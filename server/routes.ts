@@ -258,7 +258,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   registerCheckoutRoutes(app);
   
   // Register e-commerce routes (includes authenticated order endpoint)
-  // registerEcommerceRoutes(app); // Disabled to avoid conflicts with complete routes
+  registerEcommerceRoutes(app); // Re-enabled for subcategories functionality
 
   // Register complete e-commerce routes with full functionality
   registerCompleteEcommerceRoutes(app);

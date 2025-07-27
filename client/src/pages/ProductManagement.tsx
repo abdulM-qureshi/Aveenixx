@@ -450,10 +450,19 @@ export default function ProductManagement() {
   });
 
   // Fetch subcategories
-  const { data: subcategories = [], isLoading: subcategoriesLoading } = useQuery({
+  const { data: rawSubcategories = [], isLoading: subcategoriesLoading } = useQuery({
     queryKey: ['/api/subcategories'],
     queryFn: () => fetch('/api/subcategories').then(res => res.json())
   });
+
+  // Deduplicate subcategories by name (since we have duplicates)
+  const subcategories = rawSubcategories.reduce((acc: any[], current: any) => {
+    const exists = acc.find(item => item.name === current.name && item.parentName === current.parentName);
+    if (!exists) {
+      acc.push(current);
+    }
+    return acc;
+  }, []);
 
   // Filter WooCommerce products based on import status
   const filteredWooProducts = wooProducts.filter((product: WooCommerceProduct) => {
