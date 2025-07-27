@@ -727,9 +727,9 @@ export default function ProductManagement() {
   };
 
   return (
-    <div className="w-full max-w-[1500px] mx-auto space-y-4 overflow-x-hidden">
+    <div className="w-full max-w-[1500px] mx-auto space-y-3 overflow-x-hidden">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-blue-50 to-indigo-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-5 border border-blue-200 dark:border-gray-600 mb-5">
+      <div className="bg-gradient-to-r from-blue-50 to-indigo-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-4 border border-blue-200 dark:border-gray-600 mb-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className="p-3 bg-white dark:bg-gray-800 rounded-full shadow-sm">
@@ -812,7 +812,7 @@ export default function ProductManagement() {
         </div>
 
         {/* Statistics Section - Moved into Banner */}
-        <div className="mt-5 pt-4 border-t border-blue-200 dark:border-gray-600">
+        <div className="mt-4 pt-3 border-t border-blue-200 dark:border-gray-600">
           {isLoadingStats ? (
             <div className="flex flex-wrap gap-2 sm:gap-3">
               {[1, 2, 3, 4, 5, 6].map((i) => (
@@ -906,7 +906,7 @@ export default function ProductManagement() {
 
       {/* Product Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <div className="flex flex-wrap items-center gap-3 mb-4">
+        <div className="flex flex-wrap items-center gap-3 mb-3">
           {/* Main Navigation Tabs - User Requested Order */}
           <TabsList className="grid grid-cols-4">
             <TabsTrigger value="import" className="flex items-center gap-2">
@@ -933,7 +933,7 @@ export default function ProductManagement() {
 
 
         {/* Product Types Tab */}
-        <TabsContent value="product-types" className="space-y-5">
+        <TabsContent value="product-types" className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <Card 
               className="cursor-pointer hover:shadow-md transition-shadow"
@@ -1026,7 +1026,7 @@ export default function ProductManagement() {
         </TabsContent>
 
         {/* Products Tab */}
-        <TabsContent value="products" className="space-y-5">
+        <TabsContent value="products" className="space-y-4">
           <div className="flex justify-between items-center">
             <div>
               <h2 className="text-2xl font-bold">All Products</h2>
@@ -1207,17 +1207,17 @@ export default function ProductManagement() {
         </TabsContent>
 
         {/* Affiliate Products Tab */}
-        <TabsContent value="affiliate" className="space-y-5">
+        <TabsContent value="affiliate" className="space-y-4">
           <AffiliateProductsTab />
         </TabsContent>
 
         {/* Dropship Products Tab */}
-        <TabsContent value="dropship" className="space-y-5">
+        <TabsContent value="dropship" className="space-y-4">
           <DropshipProductsTab />
         </TabsContent>
 
         {/* Physical Products Tab */}
-        <TabsContent value="physical" className="space-y-5">
+        <TabsContent value="physical" className="space-y-4">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -1241,7 +1241,7 @@ export default function ProductManagement() {
         </TabsContent>
 
         {/* Consumable Products Tab */}
-        <TabsContent value="consumable" className="space-y-5">
+        <TabsContent value="consumable" className="space-y-4">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -1265,7 +1265,7 @@ export default function ProductManagement() {
         </TabsContent>
 
         {/* Service Products Tab */}
-        <TabsContent value="service" className="space-y-5">
+        <TabsContent value="service" className="space-y-4">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -1289,7 +1289,7 @@ export default function ProductManagement() {
         </TabsContent>
 
         {/* Digital Products Tab */}
-        <TabsContent value="digital" className="space-y-5">
+        <TabsContent value="digital" className="space-y-4">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -1313,7 +1313,7 @@ export default function ProductManagement() {
         </TabsContent>
 
         {/* Custom Products Tab */}
-        <TabsContent value="custom" className="space-y-5">
+        <TabsContent value="custom" className="space-y-4">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -1337,14 +1337,14 @@ export default function ProductManagement() {
         </TabsContent>
 
         {/* Multi-vendor Products Tab */}
-        <TabsContent value="multivendor" className="space-y-5">
+        <TabsContent value="multivendor" className="space-y-4">
           <MultivendorProductsTab />
         </TabsContent>
 
 
 
         {/* Import Tab */}
-        <TabsContent value="import" className="space-y-5">
+        <TabsContent value="import" className="space-y-4">
 
 
           {/* Unified WooCommerce Import Dashboard */}
@@ -1358,7 +1358,7 @@ export default function ProductManagement() {
                 Complete WooCommerce integration with connection status, import controls, and activity tracking
               </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-5">
               <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
                 {/* Connection Status Section */}
                 <div className="space-y-3">
@@ -1565,7 +1565,7 @@ export default function ProductManagement() {
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="p-6">
+            <CardContent className="p-5">
               <div className="w-full">
               {(() => {
                 // Show products based on selected Import Manager status
@@ -1586,7 +1586,7 @@ export default function ProductManagement() {
                 
                 if (importStatusProducts.length === 0) {
                   return (
-                    <div className="text-center py-16">
+                    <div className="text-center py-12">
                       <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 flex items-center justify-center">
                         <Package className="w-10 h-10 text-gray-400" />
                       </div>
@@ -1721,8 +1721,8 @@ export default function ProductManagement() {
                 const IconComponent = statusConfig.icon;
 
                 return (
-                  <div className="space-y-6">
-                    <div className={`flex items-center justify-between p-4 ${statusConfig.bgClass} border ${statusConfig.borderClass} rounded-lg`}>
+                  <div className="space-y-4">
+                    <div className={`flex items-center justify-between p-3 ${statusConfig.bgClass} border ${statusConfig.borderClass} rounded-lg`}>
                       <div className="flex items-center gap-3">
                         <IconComponent className={`w-5 h-5 ${statusConfig.iconClass}`} />
                         <div>
@@ -1744,7 +1744,7 @@ export default function ProductManagement() {
                     </div>
                     
                     {/* Bulk Actions Bar - Optimized */}
-                    <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border">
+                    <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg border">
                       <div className="flex items-center gap-4">
                         <Checkbox
                           checked={selectedProducts.length === importStatusProducts.length && importStatusProducts.length > 0}
@@ -1821,9 +1821,9 @@ export default function ProductManagement() {
                     </div>
 
                     {/* Professional List Format - Optimized Layout */}
-<div className="space-y-4 max-w-full overflow-hidden">
+<div className="space-y-3 max-w-full overflow-hidden">
                       {importStatusProducts.map((product: any) => (
-                        <div key={product.id} className="flex items-center gap-4 p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors bg-white dark:bg-gray-900 shadow-sm max-w-full overflow-hidden">
+                        <div key={product.id} className="flex items-center gap-4 p-3 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors bg-white dark:bg-gray-900 shadow-sm max-w-full overflow-hidden">
                           {/* Checkbox */}
                           <Checkbox
                             checked={selectedProducts.includes(product.id)}
@@ -2475,7 +2475,7 @@ export default function ProductManagement() {
 
 
         {/* Categories Tab */}
-        <TabsContent value="categories" className="space-y-5">
+        <TabsContent value="categories" className="space-y-4">
           {/* Category Overview Stats */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
             <Card className="p-4">
@@ -2872,12 +2872,12 @@ export default function ProductManagement() {
         </TabsContent>
 
         {/* Products Tab */}
-        <TabsContent value="products" className="space-y-5">
-          {/* Product Management Header */}
+        <TabsContent value="products" className="space-y-4">
+          {/* Product Management Header - Compact */}
           <div className="flex justify-between items-center">
             <div>
-              <h2 className="text-2xl font-bold">Product Catalog</h2>
-              <p className="text-gray-600 dark:text-gray-400">Manage your complete product inventory with detailed information</p>
+              <h2 className="text-xl font-bold">Product Catalog</h2>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Manage your product inventory</p>
             </div>
             <Button 
               className="flex items-center gap-2"
@@ -2888,19 +2888,19 @@ export default function ProductManagement() {
             </Button>
           </div>
 
-          {/* Search and Filter Controls */}
+          {/* Search and Filter Controls - Compact */}
           <Card>
-            <CardContent className="p-4">
-              <div className="flex flex-wrap items-center gap-4">
-                <div className="flex-1 min-w-64">
+            <CardContent className="p-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex-1 min-w-48">
                   <Input
-                    placeholder="Search by product name, SKU, or barcode..."
-                    className="w-full"
+                    placeholder="Search products..."
+                    className="w-full h-9"
                   />
                 </div>
                 <Select>
-                  <SelectTrigger className="w-48">
-                    <SelectValue placeholder="Filter by category" />
+                  <SelectTrigger className="w-36 h-9">
+                    <SelectValue placeholder="Category" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">All Categories</SelectItem>
@@ -2912,12 +2912,11 @@ export default function ProductManagement() {
                   </SelectContent>
                 </Select>
                 <Select>
-                  <SelectTrigger className="w-48">
-                    <SelectValue placeholder="Filter by brand" />
+                  <SelectTrigger className="w-32 h-9">
+                    <SelectValue placeholder="Brand" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">All Brands</SelectItem>
-                    {/* Dynamic brands from products */}
                     {Array.from(new Set(products.map((p: Product) => p.brand?.trim()).filter(Boolean)))
                       .sort()
                       .map((brand) => (
@@ -2927,9 +2926,8 @@ export default function ProductManagement() {
                       ))}
                   </SelectContent>
                 </Select>
-                <Button variant="outline">
-                  <Filter className="w-4 h-4 mr-2" />
-                  More Filters
+                <Button variant="outline" size="sm" className="h-9">
+                  <Filter className="w-4 h-4" />
                 </Button>
               </div>
             </CardContent>
@@ -2937,25 +2935,25 @@ export default function ProductManagement() {
 
           {/* Product List */}
           <Card>
-            <CardHeader>
+            <CardHeader className="pb-3">
               <div className="flex justify-between items-center">
-                <CardTitle className="flex items-center gap-2">
-                  <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                <CardTitle className="flex items-center gap-2 text-lg">
+                  <Package className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
                   Product Inventory
                 </CardTitle>
                 <div className="flex items-center gap-2">
-                  <Button variant="outline" size="sm">
-                    <Upload className="w-4 h-4 mr-2" />
-                    Import CSV
+                  <Button variant="outline" size="sm" className="h-8 text-xs">
+                    <Upload className="w-3.5 h-3.5 mr-1.5" />
+                    Import
                   </Button>
-                  <Button variant="outline" size="sm">
-                    <Download className="w-4 h-4 mr-2" />
+                  <Button variant="outline" size="sm" className="h-8 text-xs">
+                    <Download className="w-3.5 h-3.5 mr-1.5" />
                     Export
                   </Button>
                 </div>
               </div>
             </CardHeader>
-            <CardContent className="max-w-full overflow-hidden">
+            <CardContent className="pt-0 max-w-full overflow-hidden">
               <div className="space-y-4 max-w-full">
                 {/* Real Product Items from Database */}
                 {isLoading ? (
@@ -2976,122 +2974,118 @@ export default function ProductManagement() {
                     </Button>
                   </div>
                 ) : (
-                  <div className="space-y-3 max-w-full overflow-hidden">
+                  <div className="space-y-2 max-w-full overflow-hidden">
                     {products.map((product: Product) => (
-                      <Card key={product.id} className="hover:shadow-md transition-shadow max-w-full">
-                        <CardContent className="p-4 max-w-full overflow-hidden">
-                          <div className="flex items-start gap-4 w-full max-w-full overflow-hidden">
+                      <Card key={product.id} className="hover:shadow-sm transition-shadow max-w-full border border-gray-200 dark:border-gray-700">
+                        <CardContent className="p-3 max-w-full overflow-hidden">
+                          <div className="flex items-center gap-3 w-full max-w-full overflow-hidden">
                             <Checkbox
                               checked={selectedProducts.includes(product.id)}
                               onCheckedChange={() => handleSelectProduct(product.id)}
+                              className="flex-shrink-0"
                             />
                             
                             <img
                               src={product.imageUrl}
                               alt={product.name}
-                              className="w-16 h-16 object-cover rounded-md"
+                              className="w-12 h-12 object-cover rounded flex-shrink-0"
                             />
                             
-                            <div className="flex-1 min-w-0 max-w-[calc(100%-220px)]">
-                              <div className="flex items-start justify-between w-full max-w-full">
-                                <div className="flex-1 min-w-0 pr-4 max-w-[calc(100%-220px)] overflow-hidden">
-                                  <h3 className="font-medium text-lg mb-1 truncate">{product.name}</h3>
-                                  <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2">
-                                    <span>{product.brand}</span>
+                            <div className="flex-1 min-w-0 max-w-[calc(100%-280px)]">
+                              <div className="flex items-center justify-between w-full max-w-full">
+                                <div className="flex-1 min-w-0 pr-3 max-w-[calc(100%-280px)] overflow-hidden">
+                                  <h3 className="font-medium text-base mb-1 truncate leading-tight">{product.name}</h3>
+                                  <div className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400 mb-1">
+                                    <span className="truncate">{product.brand}</span>
                                     <span>•</span>
-                                    <span>{product.category}</span>
+                                    <span className="truncate">{product.category}</span>
                                     <span>•</span>
-                                    <span>${product.price}</span>
+                                    <span className="font-medium">${product.price}</span>
                                   </div>
-                                  <div className="flex items-center gap-2 mb-2">
+                                  <div className="flex items-center gap-1.5 flex-wrap">
                                     {getStatusBadge(product.approvalStatus)}
-                                    <Badge variant="outline">{product.sourcePlatform}</Badge>
-                                    <Badge variant="outline">{product.productType}</Badge>
+                                    <Badge variant="outline" className="text-xs px-1.5 py-0.5">{product.sourcePlatform}</Badge>
+                                    <Badge variant="outline" className="text-xs px-1.5 py-0.5">{product.productType}</Badge>
                                   </div>
                                   {product.rejectionReason && (
-                                    <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md p-2 mt-2">
-                                      <div className="flex items-start gap-2">
-                                        <AlertCircle className="w-4 h-4 text-red-500 mt-0.5" />
-                                        <div className="text-sm">
-                                          <p className="font-medium text-red-800 dark:text-red-200">Rejection Reason:</p>
-                                          <p className="text-red-700 dark:text-red-300">{product.rejectionReason}</p>
+                                    <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded p-1.5 mt-1">
+                                      <div className="flex items-start gap-1.5">
+                                        <AlertCircle className="w-3.5 h-3.5 text-red-500 mt-0.5 flex-shrink-0" />
+                                        <div className="text-xs">
+                                          <p className="font-medium text-red-800 dark:text-red-200">Rejected:</p>
+                                          <p className="text-red-700 dark:text-red-300 truncate">{product.rejectionReason}</p>
                                         </div>
                                       </div>
                                     </div>
                                   )}
                                 </div>
                                 
-                                <div className="flex flex-col gap-2 ml-2 flex-shrink-0 min-w-[200px] max-w-[200px] z-10">
-                                  {getStatusIcon(product.approvalStatus)}
-                                  <div className="flex flex-col gap-1">
+                                <div className="flex items-center gap-2 ml-2 flex-shrink-0 min-w-[240px] max-w-[240px]">
+                                  {/* Status and Actions Combined */}
+                                  <div className="flex items-center gap-1.5">
+                                    {getStatusIcon(product.approvalStatus)}
+                                    
                                     {/* Primary Actions */}
-                                    <div className="flex gap-1 flex-nowrap overflow-visible relative z-20">
-                                      <Button 
-                                        size="sm" 
-                                        variant="outline"
-                                        onClick={(e) => {
-                                          e.preventDefault();
-                                          e.stopPropagation();
-                                          console.log('View button clicked for product:', product.name);
-                                          setProductDetailModal({ open: true, product });
-                                        }}
-                                        className="text-xs px-2 py-1 relative z-30 cursor-pointer"
-                                      >
-                                        <Eye className="w-3 h-3" />
-                                      </Button>
-                                      <Button 
-                                        size="sm" 
-                                        variant="outline"
-                                        onClick={(e) => {
-                                          e.preventDefault();
-                                          e.stopPropagation();
-                                          console.log('Edit button clicked for product:', product.name);
-                                          setProductDetailModal({ open: true, product, editMode: true });
-                                        }}
-                                        className="text-xs px-2 py-1 relative z-30 cursor-pointer"
-                                      >
-                                        <Edit className="w-3 h-3" />
-                                      </Button>
-                                      <Button 
-                                        size="sm" 
-                                        variant="outline"
-                                        onClick={async (e) => {
-                                          e.preventDefault();
-                                          e.stopPropagation();
-                                          console.log('Delete button clicked for product:', product.name);
-                                          if (window.confirm(`Are you sure you want to delete "${product.name}"?`)) {
-                                            try {
-                                              console.log('Sending DELETE request for product:', product.id);
-                                              const response = await fetch(`/api/product-management/products/${product.id}`, {
-                                                method: 'DELETE',
-                                                headers: { 'Content-Type': 'application/json' }
-                                              });
-                                              if (response.ok) {
-                                                console.log('Delete successful, refreshing data');
-                                                queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
-                                                toast({ title: "Product deleted successfully" });
-                                              } else {
-                                                throw new Error('Delete failed');
-                                              }
-                                            } catch (error) {
-                                              console.error('Delete error:', error);
-                                              toast({ 
-                                                title: "Error deleting product", 
-                                                description: "Please try again later.",
-                                                variant: "destructive" 
-                                              });
+                                    <Button 
+                                      size="sm" 
+                                      variant="outline"
+                                      onClick={(e) => {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        setProductDetailModal({ open: true, product });
+                                      }}
+                                      className="h-8 w-8 p-0"
+                                    >
+                                      <Eye className="w-3.5 h-3.5" />
+                                    </Button>
+                                    <Button 
+                                      size="sm" 
+                                      variant="outline"
+                                      onClick={(e) => {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        setProductDetailModal({ open: true, product, editMode: true });
+                                      }}
+                                      className="h-8 w-8 p-0"
+                                    >
+                                      <Edit className="w-3.5 h-3.5" />
+                                    </Button>
+                                    <Button 
+                                      size="sm" 
+                                      variant="outline"
+                                      onClick={async (e) => {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        if (window.confirm(`Are you sure you want to delete "${product.name}"?`)) {
+                                          try {
+                                            const response = await fetch(`/api/product-management/products/${product.id}`, {
+                                              method: 'DELETE',
+                                              headers: { 'Content-Type': 'application/json' }
+                                            });
+                                            if (response.ok) {
+                                              queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+                                              toast({ title: "Product deleted successfully" });
+                                            } else {
+                                              throw new Error('Delete failed');
                                             }
+                                          } catch (error) {
+                                            toast({ 
+                                              title: "Error deleting product", 
+                                              description: "Please try again later.",
+                                              variant: "destructive" 
+                                            });
                                           }
-                                        }}
-                                        className="text-xs px-2 py-1 text-red-600 hover:text-red-700 relative z-30 cursor-pointer"
-                                      >
-                                        <Trash2 className="w-3 h-3" />
-                                      </Button>
-                                    </div>
+                                        }
+                                      }}
+                                      className="h-8 w-8 p-0 text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20"
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" />
+                                    </Button>
                                     
                                     {/* Approval Actions */}
                                     {(product.approvalStatus === 'pending' || !product.approvalStatus) && (
-                                      <div className="flex gap-1 flex-nowrap overflow-hidden">
+                                      <>
+                                        <div className="w-px h-6 bg-gray-300 dark:bg-gray-600 mx-1" />
                                         <Button 
                                           size="sm" 
                                           onClick={() => approveMutation.mutate([product.id])}
@@ -3100,23 +3094,23 @@ export default function ProductManagement() {
                                             backgroundColor: 'var(--primary-color)', 
                                             borderColor: 'var(--primary-color)' 
                                           }}
-                                          className="hover:opacity-90 text-xs px-2 py-1"
+                                          className="hover:opacity-90 h-8 w-8 p-0"
                                         >
                                           {approveMutation.isPending ? (
-                                            <Loader2 className="w-3 h-3 animate-spin" />
+                                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
                                           ) : (
-                                            <CheckCircle className="w-3 h-3" />
+                                            <CheckCircle className="w-3.5 h-3.5" />
                                           )}
                                         </Button>
                                         <Button 
                                           size="sm" 
                                           variant="destructive"
                                           onClick={() => setRejectionDialog({ open: true, productId: product.id })}
-                                          className="text-xs px-2 py-1"
+                                          className="h-8 w-8 p-0"
                                         >
-                                          <XCircle className="w-3 h-3" />
+                                          <XCircle className="w-3.5 h-3.5" />
                                         </Button>
-                                      </div>
+                                      </>
                                     )}
                                   </div>
                                 </div>
