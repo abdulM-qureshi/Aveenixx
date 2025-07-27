@@ -381,7 +381,7 @@ export default function ProductManagement() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Fetch products by approval status or all products
+  // Fetch products by approval status or all products (exclude categories tab)
   const { data: products = [], isLoading } = useQuery({
     queryKey: ['/api/product-management/products', activeTab, importManagerStatus],
     queryFn: () => {
@@ -397,6 +397,9 @@ export default function ProductManagement() {
         return fetch(`/api/product-management/products?status=${importManagerStatus}&_t=${timestamp}`, {
           headers: { 'Cache-Control': 'no-cache' }
         }).then(res => res.json()); // Show products based on Import Manager status tab
+      } else if (activeTab === 'categories') {
+        // Categories tab doesn't need products data - it shows category management interface
+        return [];
       } else {
         return fetch(`/api/product-management/products?status=${activeTab}&_t=${timestamp}`, {
           headers: { 'Cache-Control': 'no-cache' }
