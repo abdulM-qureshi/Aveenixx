@@ -43,8 +43,8 @@ import {
   Copy,
   MoreHorizontal,
   ChevronLeft,
-  ChevronRight,
   ArrowLeft,
+  ChevronRight,
   // Category Icons
   Laptop,
   Shirt,
@@ -544,6 +544,24 @@ export default function ProductManagement() {
     queryKey: ['/api/product-attributes'],
     queryFn: () => fetch('/api/product-attributes').then(res => res.json()),
     enabled: activeTab === 'categories'
+  });
+
+  // State for category drill-down
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null);
+
+  // Fetch products by category
+  const { data: categoryProducts = [], isLoading: categoryProductsLoading } = useQuery({
+    queryKey: ['/api/products/by-category', selectedCategory],
+    queryFn: () => fetch(`/api/products/by-category/${selectedCategory}`).then(res => res.json()),
+    enabled: !!selectedCategory
+  });
+
+  // Fetch products by subcategory
+  const { data: subcategoryProducts = [], isLoading: subcategoryProductsLoading } = useQuery({
+    queryKey: ['/api/products/by-subcategory', selectedSubcategory],
+    queryFn: () => fetch(`/api/products/by-subcategory/${selectedSubcategory}`).then(res => res.json()),
+    enabled: !!selectedSubcategory
   });
 
   // Filter WooCommerce products based on import status
@@ -2832,7 +2850,8 @@ export default function ProductManagement() {
 
             {/* Categories Tab */}
             <TabsContent value="categories" className="space-y-4">
-              <Card>
+              {!selectedCategory ? (
+                <Card>
                 <CardHeader>
                   <div className="flex justify-between items-center">
                     <div>
@@ -2877,7 +2896,8 @@ export default function ProductManagement() {
                       masterCategories.map((category: any) => {
                         const IconComponent = getIconComponent(category.icon);
                         return (
-                          <div key={category.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
+                          <div key={category.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer"
+                               onClick={() => setSelectedCategory(category.name)}>
                             <div className="flex items-center gap-4">
                               <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
                                 <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-400" />
@@ -2894,12 +2914,16 @@ export default function ProductManagement() {
                                 {category.isActive ? 'Active' : 'Inactive'}
                               </Badge>
                               <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
+                                <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
                                   <Button variant="ghost" size="icon">
                                     <Settings className="w-4 h-4" />
                                   </Button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end">
+                                  <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setSelectedCategory(category.name); }}>
+                                    <Eye className="w-4 h-4 mr-2" />
+                                    View Products
+                                  </DropdownMenuItem>
                                   <DropdownMenuItem>
                                     <Edit className="w-4 h-4 mr-2" />
                                     Edit Category
@@ -2930,6 +2954,80 @@ export default function ProductManagement() {
                   </div>
                 </CardContent>
               </Card>
+              ) : (
+                // Category Products View
+                <Card>
+                  <CardHeader>
+                    <div className="flex justify-between items-center">
+                      <div>
+                        <CardTitle className="flex items-center gap-2">
+                          <ArrowLeft className="w-5 h-5 cursor-pointer" style={{ color: 'var(--primary-color)' }} 
+                                     onClick={() => setSelectedCategory(null)} />
+                          <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          Products in "{selectedCategory}" ({categoryProductsLoading ? '...' : categoryProducts.length})
+                        </CardTitle>
+                        <CardDescription>Browse and manage products in this category</CardDescription>
+                      </div>
+                      <Button 
+                        variant="outline"
+                        onClick={() => setSelectedCategory(null)}
+                        className="flex items-center gap-2"
+                      >
+                        <ArrowLeft className="w-4 h-4" />
+                        Back to Categories
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    {categoryProductsLoading ? (
+                      <div className="text-center py-8">
+                        <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" style={{ color: 'var(--primary-color)' }} />
+                        <p>Loading products...</p>
+                      </div>
+                    ) : categoryProducts.length === 0 ? (
+                      <div className="text-center py-8">
+                        <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                        <h3 className="text-lg font-medium mb-2">No Products Found</h3>
+                        <p className="text-gray-600 dark:text-gray-400 mb-4">
+                          This category doesn't have any products yet.
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {categoryProducts.map((product: any) => (
+                          <Card key={product.id} className="hover:shadow-md transition-shadow">
+                            <CardContent className="p-4">
+                              <div className="flex items-start gap-3">
+                                <div className="w-16 h-16 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center flex-shrink-0">
+                                  {product.imageUrl ? (
+                                    <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover rounded-lg" />
+                                  ) : (
+                                    <Package className="w-8 h-8 text-gray-400" />
+                                  )}
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <h4 className="font-medium truncate">{product.name}</h4>
+                                  <p className="text-sm text-gray-600 dark:text-gray-400 truncate">
+                                    {product.description || 'No description'}
+                                  </p>
+                                  <div className="flex items-center justify-between mt-2">
+                                    <span className="font-semibold text-lg" style={{ color: 'var(--primary-color)' }}>
+                                      ${product.price}
+                                    </span>
+                                    <Badge variant={product.approvalStatus === 'published' ? 'default' : 'secondary'}>
+                                      {product.approvalStatus || 'pending'}
+                                    </Badge>
+                                  </div>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              )}
             </TabsContent>
 
             {/* Subcategories Tab */}

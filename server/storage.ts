@@ -94,6 +94,10 @@ export interface IStorage {
   getProductAttributes(): Promise<any[]>;
   createProductAttribute(attribute: any): Promise<any>;
   getAttributeValues(attributeId: number): Promise<any[]>;
+  
+  // Product category filtering
+  getProductsByCategory(category: string): Promise<Product[]>;
+  getProductsBySubcategory(subcategory: string): Promise<Product[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -575,6 +579,19 @@ export class DatabaseStorage implements IStorage {
     );
 
     return attributesWithValues;
+  }
+
+  async getProductsByCategory(category: string): Promise<Product[]> {
+    return await db.select().from(products)
+      .where(sql`LOWER(${products.category}) = LOWER(${category})`)
+      .limit(50);
+  }
+
+  async getProductsBySubcategory(subcategory: string): Promise<Product[]> {
+    return await db.select().from(products)
+      .where(sql`LOWER(${products.subcategory}) = LOWER(${subcategory}) OR 
+                 ${products.platformSpecificData}::jsonb @> ${'{"woocommerce": {"categories": [{"name": "' + subcategory + '"}]}}'}::jsonb`)
+      .limit(50);
   }
 
   async createProductAttribute(attributeData: any): Promise<any> {

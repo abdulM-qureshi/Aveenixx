@@ -523,6 +523,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get products by category
+  app.get('/api/products/by-category/:category', async (req, res) => {
+    try {
+      const { category } = req.params;
+      const products = await storage.getProductsByCategory(category);
+      res.json(products);
+    } catch (error) {
+      console.error('Error fetching products by category:', error);
+      res.status(500).json({ error: 'Failed to fetch products by category' });
+    }
+  });
+
+  // Get products by subcategory
+  app.get('/api/products/by-subcategory/:subcategory', async (req, res) => {
+    try {
+      const { subcategory } = req.params;
+      const products = await storage.getProductsBySubcategory(subcategory);
+      res.json(products);
+    } catch (error) {
+      console.error('Error fetching products by subcategory:', error);
+      res.status(500).json({ error: 'Failed to fetch products by subcategory' });
+    }
+  });
+
   // WooCommerce Integration Routes
   const wooCommerceService = new WooCommerceService();
 
