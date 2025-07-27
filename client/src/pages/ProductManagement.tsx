@@ -1198,7 +1198,7 @@ export default function ProductManagement() {
         <TabsContent value="products" className="space-y-5">
           <div className="flex justify-between items-center">
             <div>
-              <h2 className="text-2xl font-bold">All Products</h2>
+              <h2 className="text-2xl font-bold">All Products ({products.length})</h2>
               <p className="text-gray-600 dark:text-gray-400">View and manage all products in your store</p>
             </div>
             <div className="flex items-center gap-3">
