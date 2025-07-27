@@ -438,6 +438,47 @@ export function registerEcommerceRoutes(app: Express) {
     }
   });
 
+  // Get master categories
+  app.get("/api/categories/master", async (req, res) => {
+    try {
+      const categories = await storage.getCategories();
+      res.json(categories);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch master categories" });
+    }
+  });
+
+  // Get master categories with product counts
+  app.get("/api/categories/master-with-counts", async (req, res) => {
+    try {
+      const categories = await storage.getCategories();
+      
+      // Get product counts for each category
+      const categoriesWithCounts = await Promise.all(
+        categories.map(async (category) => {
+          try {
+            const productCount = await storage.getProductCountByCategory(category.name);
+            return {
+              ...category,
+              productCount: productCount || 0
+            };
+          } catch (error) {
+            console.error(`Error getting product count for category ${category.name}:`, error);
+            return {
+              ...category,
+              productCount: 0
+            };
+          }
+        })
+      );
+      
+      res.json(categoriesWithCounts);
+    } catch (error) {
+      console.error('Error fetching categories with counts:', error);
+      res.status(500).json({ error: "Failed to fetch categories with counts" });
+    }
+  });
+
   // Get subcategories for a parent category
   app.get('/api/categories/:parentId/subcategories', async (req, res) => {
     try {

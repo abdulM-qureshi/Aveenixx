@@ -46,6 +46,7 @@ export interface IStorage {
   getCategories(): Promise<Category[]>;
   getCategory(id: number): Promise<Category | undefined>;
   createCategory(category: InsertCategory): Promise<Category>;
+  getProductCountByCategory(categoryName: string): Promise<number>;
   
   // Order management
   getOrder(id: number): Promise<OrderWithItems | undefined>;
@@ -212,6 +213,20 @@ export class DatabaseStorage implements IStorage {
   async createCategory(categoryData: InsertCategory): Promise<Category> {
     const [category] = await db.insert(categories).values(categoryData).returning();
     return category;
+  }
+
+  async getProductCountByCategory(categoryName: string): Promise<number> {
+    try {
+      const result = await db
+        .select({ count: count() })
+        .from(products)
+        .where(eq(products.category, categoryName));
+      
+      return result[0]?.count || 0;
+    } catch (error) {
+      console.error(`Error getting product count for category ${categoryName}:`, error);
+      return 0;
+    }
   }
 
   // Order management
