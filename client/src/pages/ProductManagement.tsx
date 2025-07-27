@@ -1275,8 +1275,10 @@ export default function ProductManagement() {
             </Card>
           ) : (
             <div className="space-y-3">
-              {products.map((product: Product) => (
-                <Card key={product.id} className="hover:shadow-md transition-shadow">
+              {products.map((product: Product, index: number) => {
+                console.log(`[DEBUG Render] Product ${index}: ${product.id} - ${product.name}`);
+                return (
+                <Card key={`${product.id}-${index}`} className="hover:shadow-md transition-shadow">
                   <CardContent className="p-4">
                     <div className="flex items-start gap-4">
                       <Checkbox
@@ -1359,7 +1361,8 @@ export default function ProductManagement() {
                     </div>
                   </CardContent>
                 </Card>
-              ))}
+                );
+              })}
             </div>
           )}
 
