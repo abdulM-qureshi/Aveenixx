@@ -407,6 +407,12 @@ export default function ProductManagement() {
 
   const importedIds = importedData?.importedIds || [];
 
+  // Fetch master categories from hybrid category system
+  const { data: masterCategories = [], isLoading: categoriesLoading } = useQuery({
+    queryKey: ['/api/categories/master'],
+    queryFn: () => fetch('/api/categories/master').then(res => res.json())
+  });
+
   // Filter WooCommerce products based on import status
   const filteredWooProducts = wooProducts.filter((product: WooCommerceProduct) => {
     const isImported = importedIds.includes(product.id.toString());
@@ -2359,54 +2365,67 @@ export default function ProductManagement() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    {/* Sample Categories */}
-                    {[
-                      { id: 1, name: "Electronics", subcategories: 12, products: 45, status: "Active" },
-                      { id: 2, name: "Fashion", subcategories: 8, products: 32, status: "Active" },
-                      { id: 3, name: "Home & Garden", subcategories: 15, products: 28, status: "Active" },
-                      { id: 4, name: "Sports & Outdoors", subcategories: 6, products: 19, status: "Active" },
-                      { id: 5, name: "Books", subcategories: 4, products: 67, status: "Inactive" }
-                    ].map((category) => (
-                      <div key={category.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
-                        <div className="flex items-center gap-4">
-                          <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
-                            <Filter className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                    {categoriesLoading ? (
+                      <div className="space-y-3">
+                        {Array.from({ length: 5 }).map((_, index) => (
+                          <div key={index} className="flex items-center justify-between p-4 border rounded-lg animate-pulse">
+                            <div className="flex items-center gap-4">
+                              <div className="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-lg"></div>
+                              <div>
+                                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-32 mb-2"></div>
+                                <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-40"></div>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-16"></div>
+                              <div className="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded"></div>
+                            </div>
                           </div>
-                          <div>
-                            <h3 className="font-medium">{category.name}</h3>
-                            <p className="text-sm text-gray-500">
-                              {category.subcategories} subcategories • {category.products} products
-                            </p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <Badge variant={category.status === 'Active' ? 'default' : 'secondary'}>
-                            {category.status}
-                          </Badge>
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button variant="ghost" size="icon">
-                                <Settings className="w-4 h-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                              <DropdownMenuItem>
-                                <Edit className="w-4 h-4 mr-2" />
-                                Edit Category
-                              </DropdownMenuItem>
-                              <DropdownMenuItem>
-                                <Eye className="w-4 h-4 mr-2" />
-                                View Products
-                              </DropdownMenuItem>
-                              <DropdownMenuItem className="text-red-600">
-                                <Trash2 className="w-4 h-4 mr-2" />
-                                Delete Category
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </div>
+                        ))}
                       </div>
-                    ))}
+                    ) : (
+                      masterCategories.map((category: any) => (
+                        <div key={category.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
+                          <div className="flex items-center gap-4">
+                            <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                              <span className="text-lg">{category.icon}</span>
+                            </div>
+                            <div>
+                              <h3 className="font-medium">{category.name}</h3>
+                              <p className="text-sm text-gray-500">
+                                {category.description} • {category.productCount} products
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <Badge variant={category.isActive ? 'default' : 'secondary'}>
+                              {category.isActive ? 'Active' : 'Inactive'}
+                            </Badge>
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="icon">
+                                  <Settings className="w-4 h-4" />
+                                </Button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end">
+                                <DropdownMenuItem>
+                                  <Edit className="w-4 h-4 mr-2" />
+                                  Edit Category
+                                </DropdownMenuItem>
+                                <DropdownMenuItem>
+                                  <Eye className="w-4 h-4 mr-2" />
+                                  View Products
+                                </DropdownMenuItem>
+                                <DropdownMenuItem className="text-red-600">
+                                  <Trash2 className="w-4 h-4 mr-2" />
+                                  Delete Category
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                          </div>
+                        </div>
+                      ))
+                    )}
                   </div>
                 </CardContent>
               </Card>
