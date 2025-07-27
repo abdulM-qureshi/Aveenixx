@@ -657,6 +657,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Unpublish products (move back to approved status)
+  app.post('/api/product-management/unpublish', async (req, res) => {
+    try {
+      const { productIds } = req.body;
+      console.log('[DEBUG] Unpublishing products request:', { productIds, count: productIds?.length });
+      
+      if (!productIds || !Array.isArray(productIds) || productIds.length === 0) {
+        return res.status(400).json({ error: 'Invalid product IDs provided' });
+      }
+      
+      const count = await storage.unpublishProducts(productIds);
+      console.log('[DEBUG] Unpublished products result:', { count });
+      
+      res.json({ success: true, count });
+    } catch (error) {
+      console.error('Error unpublishing products:', error);
+      res.status(500).json({ error: 'Failed to unpublish products' });
+    }
+  });
+
   // Reconsider rejected products (move back to pending)
   app.post('/api/product-management/reconsider', async (req, res) => {
     try {
@@ -702,11 +722,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
         'Expires': '0'
       });
       
-      // Get product counts by status
+      // Get product counts by status (filter by woocommerce source to match displayed products)
       const pendingProducts = await storage.getProductsByApprovalStatus('pending');
       const approvedProducts = await storage.getProductsByApprovalStatus('approved');
       const publishedProducts = await storage.getProductsByApprovalStatus('published');
       const rejectedProducts = await storage.getProductsByApprovalStatus('rejected');
+      
+      // Filter to only WooCommerce products for consistent counts
+      const pendingWooProducts = pendingProducts.filter(p => p.sourcePlatform === 'woocommerce');
+      const approvedWooProducts = approvedProducts.filter(p => p.sourcePlatform === 'woocommerce');
+      const publishedWooProducts = publishedProducts.filter(p => p.sourcePlatform === 'woocommerce');
+      const rejectedWooProducts = rejectedProducts.filter(p => p.sourcePlatform === 'woocommerce');
       
       // Get all products for total count (regardless of approval status)
       const allProducts = await storage.getAllProductsForManagement();
@@ -736,10 +762,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const overview = {
         totalProducts: allProducts.length,
         importedProducts: allProducts.length, // All products are imported, so this equals totalProducts
-        pendingProducts: pendingProducts.length,
-        approvedProducts: approvedProducts.length,
-        publishedProducts: publishedProducts.length,
-        rejectedProducts: rejectedProducts.length,
+        pendingProducts: pendingWooProducts.length,
+        approvedProducts: approvedWooProducts.length,
+        publishedProducts: publishedWooProducts.length,
+        rejectedProducts: rejectedWooProducts.length,
         totalCategories: categories.length,
         recentActivity
       };

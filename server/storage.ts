@@ -434,6 +434,17 @@ export class DatabaseStorage implements IStorage {
     return result.rowCount || 0;
   }
 
+  async unpublishProducts(productIds: string[]): Promise<number> {
+    const result = await db.update(products)
+      .set({ 
+        approvalStatus: 'approved' as any,
+        updatedAt: new Date()
+      })
+      .where(inArray(products.id, productIds));
+    
+    return result.rowCount || 0;
+  }
+
   async reconsiderProducts(productIds: string[]): Promise<number> {
     const result = await db.update(products)
       .set({ 

@@ -623,6 +623,46 @@ export default function ProductManagement() {
     },
   });
 
+  const unpublishMutation = useMutation({
+    mutationFn: async (productIds: string[]) => {
+      console.log('[DEBUG] Unpublishing products:', productIds);
+      const response = await fetch('/api/product-management/unpublish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productIds }),
+      });
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        console.error('[DEBUG] Unpublish failed:', errorData);
+        throw new Error(errorData.error || 'Failed to unpublish products');
+      }
+      
+      const data = await response.json();
+      console.log('[DEBUG] Unpublish response:', data);
+      return data;
+    },
+    onSuccess: (data) => {
+      console.log('[DEBUG] Unpublish success:', data);
+      toast({
+        title: "Products Unpublished",
+        description: `Successfully unpublished ${data.count} products and moved them back to approved status.`,
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/products'] });
+      setSelectedProducts([]);
+    },
+    onError: (error) => {
+      console.error('[DEBUG] Unpublish error:', error);
+      toast({
+        title: "Unpublishing Failed",
+        description: error.message || "Failed to unpublish products.",
+        variant: "destructive",
+      });
+    },
+  });
+
   // WooCommerce import mutation
   const importMutation = useMutation({
     mutationFn: async ({ page, perPage }: { page: number; perPage: number }) => {
@@ -804,6 +844,25 @@ export default function ProductManagement() {
                       <Eye className="w-4 h-4 mr-2" />
                     )}
                     Publish ({selectedProducts.length})
+                  </Button>
+                )}
+                {(activeTab === 'published' || importManagerStatus === 'published') && (
+                  <Button 
+                    onClick={() => unpublishMutation.mutate(selectedProducts)}
+                    disabled={unpublishMutation.isPending}
+                    variant="outline"
+                    style={{ 
+                      borderColor: 'var(--primary-color)', 
+                      color: 'var(--primary-color)' 
+                    }}
+                    className="hover:opacity-90"
+                  >
+                    {unpublishMutation.isPending ? (
+                      <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                    ) : (
+                      <Archive className="w-4 h-4 mr-2" />
+                    )}
+                    Unpublish ({selectedProducts.length})
                   </Button>
                 )}
               </>
@@ -1970,14 +2029,16 @@ export default function ProductManagement() {
                                         size="sm"
                                         variant="outline"
                                         onClick={() => {
-                                          // Unpublish product
-                                          setIsProcessing(true);
-                                          console.log('Unpublishing product:', product.id);
+                                          unpublishMutation.mutate([product.id]);
                                         }}
-                                        disabled={isProcessing}
+                                        disabled={unpublishMutation.isPending}
                                         className="text-xs px-3 py-1.5 h-auto"
                                       >
-                                        <Archive className="w-3 h-3 mr-1" />
+                                        {unpublishMutation.isPending ? (
+                                          <Loader2 className="w-3 h-3 mr-1 animate-spin" />
+                                        ) : (
+                                          <Archive className="w-3 h-3 mr-1" />
+                                        )}
                                         Unpublish
                                       </Button>
                                     </>
