@@ -2933,7 +2933,7 @@ export default function ProductManagement() {
                     <div>
                       <CardTitle className="flex items-center gap-2">
                         <Settings className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                        Subcategories
+                        Subcategories ({subcategories.length})
                       </CardTitle>
                       <CardDescription>Manage category subdivisions</CardDescription>
                     </div>
@@ -3038,7 +3038,7 @@ export default function ProductManagement() {
                     <div>
                       <CardTitle className="flex items-center gap-2">
                         <Edit className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                        Product Variants & Attributes
+                        Product Variants & Attributes (4)
                       </CardTitle>
                       <CardDescription>Manage product variations and custom attributes</CardDescription>
                     </div>
