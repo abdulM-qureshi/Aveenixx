@@ -18,6 +18,9 @@ interface WooCommerceProduct {
   external_url?: string;
   type: string;
   status: string;
+  virtual?: boolean;
+  downloadable?: boolean;
+  manage_stock?: boolean;
 }
 
 export class WooCommerceService {
@@ -100,6 +103,39 @@ export class WooCommerceService {
     const primaryCategory = wooProduct.categories?.[0]?.slug || 'general';
     const aveenixCategory = categoryMapping[primaryCategory] || 'Electronics';
 
+    // Auto-detect product type based on WooCommerce product characteristics
+    const detectProductType = (product: WooCommerceProduct): string => {
+      // External/Affiliate products - redirect to external URL for purchase
+      if (product.type === 'external' || product.external_url) {
+        return 'affiliate';
+      }
+      
+      // Virtual products (downloadable, no shipping) - digital products
+      if (product.virtual || product.downloadable) {
+        return 'digital';
+      }
+      
+      // Grouped products or variable products - could be multivendor
+      if (product.type === 'grouped' || product.type === 'variable') {
+        return 'multivendor';
+      }
+      
+      // Simple products with stock management - physical inventory
+      if (product.type === 'simple' && product.manage_stock && (product.stock_quantity || 0) > 0) {
+        return 'physical';
+      }
+      
+      // Products without stock management but not external - likely dropship
+      if (product.type === 'simple' && !product.manage_stock && !product.external_url) {
+        return 'dropship';
+      }
+      
+      // Default to affiliate for external products, physical for others
+      return product.external_url ? 'affiliate' : 'physical';
+    };
+
+    const detectedProductType = detectProductType(wooProduct);
+
     return {
       id: `woo-${wooProduct.id}`,
       name: wooProduct.name,
@@ -122,7 +158,7 @@ export class WooCommerceService {
       sourcePlatform: 'woocommerce',
       externalId: wooProduct.id.toString(),
       affiliateUrl: wooProduct.external_url || '',
-      productType: wooProduct.type || 'affiliate',
+      productType: detectedProductType,
       approvalStatus: 'pending',
       createdAt: new Date(),
       updatedAt: new Date(),

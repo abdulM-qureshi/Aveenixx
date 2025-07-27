@@ -501,4 +501,47 @@ export function registerEcommerceRoutes(app: Express) {
       res.status(500).json({ error: "Failed to delete address" });
     }
   });
+
+  // Fix product types for existing imported products based on their characteristics
+  app.post('/api/product-management/fix-product-types', async (req, res) => {
+    try {
+      const allProducts = await db.select().from(products);
+      let updatedCount = 0;
+
+      for (const product of allProducts) {
+        let newProductType = product.productType;
+
+        // Auto-detect correct product type based on existing data
+        if (product.affiliateUrl || product.externalId) {
+          newProductType = 'affiliate';
+        } else if (product.stockQuantity && product.stockQuantity > 0) {
+          newProductType = 'physical';
+        } else if (!product.stockQuantity && product.sourcePlatform === 'woocommerce') {
+          newProductType = 'dropship';
+        }
+
+        // Update if product type changed
+        if (newProductType !== product.productType) {
+          await db
+            .update(products)
+            .set({ 
+              productType: newProductType,
+              updatedAt: new Date().toISOString()
+            })
+            .where(eq(products.id, product.id));
+          
+          updatedCount++;
+        }
+      }
+
+      res.json({ 
+        success: true, 
+        message: `Updated ${updatedCount} products with correct product types`,
+        updatedCount 
+      });
+    } catch (error) {
+      console.error('Error fixing product types:', error);
+      res.status(500).json({ success: false, message: 'Failed to fix product types' });
+    }
+  });
 }
