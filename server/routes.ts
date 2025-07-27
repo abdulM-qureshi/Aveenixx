@@ -588,12 +588,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         'Expires': '0'
       });
       
+      // Define product types for filtering
+      const productTypes = ['affiliate', 'dropship', 'physical', 'consumable', 'service', 'digital', 'custom', 'multivendor'];
+      
       // Handle "all" status by getting all products regardless of approval status
       if (status === 'all') {
         const products = await storage.getAllProductsForManagement();
         console.log(`[DEBUG] getAllProductsForManagement returned ${products.length} products`);
         res.json(products);
+      } else if (productTypes.includes(status)) {
+        // Filter by product type instead of approval status
+        const products = await storage.getProductsByType(status);
+        console.log(`[DEBUG] getProductsByType(${status}) returned ${products.length} products`);
+        res.json(products);
       } else {
+        // Filter by approval status (pending, approved, rejected, published)
         const products = await storage.getProductsByApprovalStatus(status);
         console.log(`[DEBUG] getProductsByApprovalStatus(${status}) returned ${products.length} products`);
         res.json(products);
