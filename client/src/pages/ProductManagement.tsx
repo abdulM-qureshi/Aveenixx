@@ -530,14 +530,25 @@ export default function ProductManagement() {
 
   const publishMutation = useMutation({
     mutationFn: async (productIds: string[]) => {
+      console.log('[DEBUG] Publishing products:', productIds);
       const response = await fetch('/api/product-management/publish', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ productIds }),
       });
-      return response.json();
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        console.error('[DEBUG] Publish failed:', errorData);
+        throw new Error(errorData.error || 'Failed to publish products');
+      }
+      
+      const data = await response.json();
+      console.log('[DEBUG] Publish response:', data);
+      return data;
     },
     onSuccess: (data) => {
+      console.log('[DEBUG] Publish success:', data);
       toast({
         title: "Products Published",
         description: `Successfully published ${data.count} products.`,
@@ -546,6 +557,14 @@ export default function ProductManagement() {
       queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
       queryClient.invalidateQueries({ queryKey: ['/api/products'] });
       setSelectedProducts([]);
+    },
+    onError: (error) => {
+      console.error('[DEBUG] Publish error:', error);
+      toast({
+        title: "Publishing Failed",
+        description: error.message || "Failed to publish products.",
+        variant: "destructive",
+      });
     },
   });
 

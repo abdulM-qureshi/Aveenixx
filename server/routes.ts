@@ -641,7 +641,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/product-management/publish', async (req, res) => {
     try {
       const { productIds } = req.body;
+      console.log('[DEBUG] Publishing products request:', { productIds, count: productIds?.length });
+      
+      if (!productIds || !Array.isArray(productIds) || productIds.length === 0) {
+        return res.status(400).json({ error: 'Invalid product IDs provided' });
+      }
+      
       const count = await storage.publishProducts(productIds);
+      console.log('[DEBUG] Published products result:', { count });
+      
       res.json({ success: true, count });
     } catch (error) {
       console.error('Error publishing products:', error);
