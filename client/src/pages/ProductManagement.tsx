@@ -1268,35 +1268,34 @@ export default function ProductManagement() {
             </div>
           </div>
 
-          {/* Bulk Selection Actions - Always Visible */}
-          <Card>
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  {selectedProducts.length} product(s) selected
-                </p>
+          {/* Consolidated Select All Bar with Bulk Actions */}
+          {products.length > 0 && (
+            <div className="flex items-center justify-between py-3 px-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+              <div className="flex items-center gap-3">
+                <Checkbox
+                  checked={selectedProducts.length === products.length && products.length > 0}
+                  onCheckedChange={handleSelectAll}
+                />
+                <span className="text-sm text-gray-600 dark:text-gray-400">
+                  {selectedProducts.length > 0 
+                    ? `${selectedProducts.length} product(s) selected`
+                    : `Select All (0 of ${products.length})`
+                  }
+                </span>
+              </div>
+              
+              {/* Bulk Action Buttons - Only show when products are selected */}
+              {selectedProducts.length > 0 && (
                 <div className="flex items-center gap-2">
-                  <Button 
-                    variant="outline" 
-                    size="sm"
-                    disabled={selectedProducts.length === 0}
-                  >
+                  <Button variant="outline" size="sm">
                     <Download className="w-4 h-4 mr-2" />
                     Export Selected
                   </Button>
-                  <Button 
-                    variant="outline" 
-                    size="sm"
-                    disabled={selectedProducts.length === 0}
-                  >
+                  <Button variant="outline" size="sm">
                     <Edit className="w-4 h-4 mr-2" />
                     Bulk Edit
                   </Button>
-                  <Button 
-                    variant="destructive" 
-                    size="sm"
-                    disabled={selectedProducts.length === 0}
-                  >
+                  <Button variant="destructive" size="sm">
                     <Trash2 className="w-4 h-4 mr-2" />
                     Delete Selected
                   </Button>
@@ -1304,25 +1303,11 @@ export default function ProductManagement() {
                     variant="outline" 
                     size="sm" 
                     onClick={() => setSelectedProducts([])}
-                    disabled={selectedProducts.length === 0}
                   >
                     Clear Selection
                   </Button>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Select All Bar */}
-          {products.length > 0 && (
-            <div className="flex items-center gap-3 py-3 px-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-              <Checkbox
-                checked={selectedProducts.length === products.length && products.length > 0}
-                onCheckedChange={handleSelectAll}
-              />
-              <span className="text-sm text-gray-600 dark:text-gray-400">
-                Select All ({selectedProducts.length} of {products.length})
-              </span>
+              )}
             </div>
           )}
 
