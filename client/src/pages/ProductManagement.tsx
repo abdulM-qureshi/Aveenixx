@@ -33,13 +33,13 @@ import {
   Zap,
   AlertTriangle,
   Activity,
+  Archive,
   Edit,
   RefreshCw,
   Calendar,
   Settings,
   Plus,
   Copy,
-  Archive,
   MoreHorizontal,
   ChevronLeft,
   ChevronRight
@@ -338,6 +338,7 @@ export default function ProductManagement() {
   const [currentPage, setCurrentPage] = useState(1);
   const [importStatus, setImportStatus] = useState<'idle' | 'importing' | 'success' | 'error'>('idle');
   const [importFilter, setImportFilter] = useState<'all' | 'unimported' | 'imported'>('all');
+  const [importManagerStatus, setImportManagerStatus] = useState<'pending' | 'approved' | 'published' | 'rejected'>('pending');
 
   const [isProcessing, setIsProcessing] = useState(false);
   
@@ -346,7 +347,7 @@ export default function ProductManagement() {
 
   // Fetch products by approval status or all products
   const { data: products = [], isLoading } = useQuery({
-    queryKey: ['/api/product-management/products', activeTab],
+    queryKey: ['/api/product-management/products', activeTab, importManagerStatus],
     queryFn: () => {
       const timestamp = Date.now();
       if (activeTab === 'products') {
@@ -357,9 +358,9 @@ export default function ProductManagement() {
           return data;
         });
       } else if (activeTab === 'import') {
-        return fetch(`/api/product-management/products?status=pending&_t=${timestamp}`, {
+        return fetch(`/api/product-management/products?status=${importManagerStatus}&_t=${timestamp}`, {
           headers: { 'Cache-Control': 'no-cache' }
-        }).then(res => res.json()); // Show pending products in import tab
+        }).then(res => res.json()); // Show products based on Import Manager status tab
       } else {
         return fetch(`/api/product-management/products?status=${activeTab}&_t=${timestamp}`, {
           headers: { 'Cache-Control': 'no-cache' }
@@ -1493,28 +1494,73 @@ export default function ProductManagement() {
                 Import Manager
               </CardTitle>
               <CardDescription>
-                Dynamic import workflow - shows imported products awaiting processing, clears when products go live
+                Dynamic import workflow - complete product lifecycle from import to publication
               </CardDescription>
+              
+              {/* Status Tabs for Import Manager */}
+              <div className="flex gap-2 mt-4">
+                <Button
+                  variant={importManagerStatus === 'pending' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setImportManagerStatus('pending')}
+                  className={importManagerStatus === 'pending' ? 'text-white' : ''}
+                  style={importManagerStatus === 'pending' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                >
+                  <Clock className="w-4 h-4 mr-2" />
+                  Pending ({overviewStats?.pendingProducts || 0})
+                </Button>
+                <Button
+                  variant={importManagerStatus === 'approved' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setImportManagerStatus('approved')}
+                  className={importManagerStatus === 'approved' ? 'text-white' : ''}
+                  style={importManagerStatus === 'approved' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Approved ({overviewStats?.approvedProducts || 0})
+                </Button>
+                <Button
+                  variant={importManagerStatus === 'published' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setImportManagerStatus('published')}
+                  className={importManagerStatus === 'published' ? 'text-white' : ''}
+                  style={importManagerStatus === 'published' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                >
+                  <Eye className="w-4 h-4 mr-2" />
+                  Published ({overviewStats?.publishedProducts || 0})
+                </Button>
+                <Button
+                  variant={importManagerStatus === 'rejected' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setImportManagerStatus('rejected')}
+                  className={importManagerStatus === 'rejected' ? 'text-white' : ''}
+                  style={importManagerStatus === 'rejected' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                >
+                  <XCircle className="w-4 h-4 mr-2" />
+                  Rejected ({overviewStats?.rejectedProducts || 0})
+                </Button>
+              </div>
             </CardHeader>
             <CardContent className="p-6">
               <div className="w-full">
               {(() => {
-                // Show actual imported products that are pending processing
-                const pendingImportedProducts = products.filter((product: Product) => 
-                  product.approvalStatus === 'pending' && product.sourcePlatform === 'woocommerce'
+                // Show products based on selected Import Manager status
+                const importStatusProducts = products.filter((product: Product) => 
+                  product.approvalStatus === importManagerStatus && product.sourcePlatform === 'woocommerce'
                 );
 
                 // Debug logging for Import Manager
                 console.log('Import Manager Debug:', {
                   totalProducts: products.length,
-                  pendingProducts: products.filter((p: Product) => p.approvalStatus === 'pending').length,
+                  currentStatus: importManagerStatus,
+                  statusProducts: products.filter((p: Product) => p.approvalStatus === importManagerStatus).length,
                   wooCommerceProducts: products.filter((p: Product) => p.sourcePlatform === 'woocommerce').length,
-                  pendingWooCommerce: pendingImportedProducts.length,
+                  statusWooCommerce: importStatusProducts.length,
                   sourcePlatforms: Array.from(new Set(products.map((p: Product) => p.sourcePlatform))),
                   approvalStatuses: Array.from(new Set(products.map((p: Product) => p.approvalStatus)))
                 });
                 
-                if (pendingImportedProducts.length === 0) {
+                if (importStatusProducts.length === 0) {
                   return (
                     <div className="text-center py-16">
                       <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 flex items-center justify-center">
@@ -1549,9 +1595,9 @@ export default function ProductManagement() {
                       <div className="text-xs text-gray-500 mb-6 p-3 bg-gray-100 dark:bg-gray-800 rounded">
                         <strong>Debug Info:</strong><br/>
                         Total products in system: {products.length}<br/>
-                        Pending products: {products.filter((p: Product) => p.approvalStatus === 'pending').length}<br/>
+                        Current status filter: {importManagerStatus}<br/>
                         WooCommerce products: {products.filter((p: Product) => p.sourcePlatform === 'woocommerce').length}<br/>
-                        <strong>TARGET: Pending WooCommerce: {pendingImportedProducts.length}</strong><br/>
+                        <strong>TARGET: {importManagerStatus} WooCommerce: {importStatusProducts.length}</strong><br/>
                         Products with sourcePlatform: {products.map((p: Product) => p.sourcePlatform).join(', ')}<br/>
                         Loading: {isLoading ? 'Yes' : 'No'}<br/>
                         Last import status: {importStatus}
@@ -1581,18 +1627,86 @@ export default function ProductManagement() {
                   );
                 }
                 
-                // When there are imported products pending processing
+                // When there are imported products in current status
+                const getStatusConfig = (status: string) => {
+                  switch (status) {
+                    case 'pending':
+                      return {
+                        bgClass: 'bg-green-50 dark:bg-green-900/20',
+                        borderClass: 'border-green-200 dark:border-green-800',
+                        iconClass: 'text-green-600',
+                        titleClass: 'text-green-900 dark:text-green-100',
+                        descClass: 'text-green-700 dark:text-green-300',
+                        icon: Clock,
+                        title: `⏳ ${importStatusProducts.length} Products Awaiting Approval`,
+                        description: 'Imported from WooCommerce - approve to move them to the next stage',
+                        badge: 'Pending'
+                      };
+                    case 'approved':
+                      return {
+                        bgClass: 'bg-blue-50 dark:bg-blue-900/20',
+                        borderClass: 'border-blue-200 dark:border-blue-800',
+                        iconClass: 'text-blue-600',
+                        titleClass: 'text-blue-900 dark:text-blue-100',
+                        descClass: 'text-blue-700 dark:text-blue-300',
+                        icon: CheckCircle,
+                        title: `✅ ${importStatusProducts.length} Products Approved`,
+                        description: 'Ready for publication - publish to make them live on your store',
+                        badge: 'Approved'
+                      };
+                    case 'published':
+                      return {
+                        bgClass: 'bg-purple-50 dark:bg-purple-900/20',
+                        borderClass: 'border-purple-200 dark:border-purple-800',
+                        iconClass: 'text-purple-600',
+                        titleClass: 'text-purple-900 dark:text-purple-100',
+                        descClass: 'text-purple-700 dark:text-purple-300',
+                        icon: Eye,
+                        title: `🚀 ${importStatusProducts.length} Products Live`,
+                        description: 'Currently published and visible to customers on your store',
+                        badge: 'Published'
+                      };
+                    case 'rejected':
+                      return {
+                        bgClass: 'bg-red-50 dark:bg-red-900/20',
+                        borderClass: 'border-red-200 dark:border-red-800',
+                        iconClass: 'text-red-600',
+                        titleClass: 'text-red-900 dark:text-red-100',
+                        descClass: 'text-red-700 dark:text-red-300',
+                        icon: XCircle,
+                        title: `❌ ${importStatusProducts.length} Products Rejected`,
+                        description: 'Not suitable for your store - review or reconsider for approval',
+                        badge: 'Rejected'
+                      };
+                    default:
+                      return {
+                        bgClass: 'bg-gray-50 dark:bg-gray-900/20',
+                        borderClass: 'border-gray-200 dark:border-gray-800',
+                        iconClass: 'text-gray-600',
+                        titleClass: 'text-gray-900 dark:text-gray-100',
+                        descClass: 'text-gray-700 dark:text-gray-300',
+                        icon: Package,
+                        title: `📦 ${importStatusProducts.length} Products`,
+                        description: 'Imported products in current status',
+                        badge: 'Unknown'
+                      };
+                  }
+                };
+
+                const statusConfig = getStatusConfig(importManagerStatus);
+                const IconComponent = statusConfig.icon;
+
                 return (
                   <div className="space-y-6">
-                    <div className="flex items-center justify-between p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+                    <div className={`flex items-center justify-between p-4 ${statusConfig.bgClass} border ${statusConfig.borderClass} rounded-lg`}>
                       <div className="flex items-center gap-3">
-                        <Package className="w-5 h-5 text-green-600" />
+                        <IconComponent className={`w-5 h-5 ${statusConfig.iconClass}`} />
                         <div>
-                          <h4 className="font-medium text-green-900 dark:text-green-100">
-                            ✅ {pendingImportedProducts.length} Products Ready for Processing
+                          <h4 className={`font-medium ${statusConfig.titleClass}`}>
+                            {statusConfig.title}
                           </h4>
-                          <p className="text-sm text-green-700 dark:text-green-300">
-                            Imported from WooCommerce - approve to make them live on your store
+                          <p className={`text-sm ${statusConfig.descClass}`}>
+                            {statusConfig.description}
                           </p>
                         </div>
                       </div>
@@ -1601,7 +1715,7 @@ export default function ProductManagement() {
                         color: 'var(--primary-color)', 
                         borderColor: 'var(--primary-color)' 
                       }}>
-                        Ready: {pendingImportedProducts.length}
+                        {statusConfig.badge}: {importStatusProducts.length}
                       </Badge>
                     </div>
                     
@@ -1609,17 +1723,17 @@ export default function ProductManagement() {
                     <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border">
                       <div className="flex items-center gap-4">
                         <Checkbox
-                          checked={selectedProducts.length === pendingImportedProducts.length && pendingImportedProducts.length > 0}
+                          checked={selectedProducts.length === importStatusProducts.length && importStatusProducts.length > 0}
                           onCheckedChange={(checked) => {
                             if (checked) {
-                              setSelectedProducts(pendingImportedProducts.map((p: any) => p.id));
+                              setSelectedProducts(importStatusProducts.map((p: any) => p.id));
                             } else {
                               setSelectedProducts([]);
                             }
                           }}
                         />
                         <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                          Select All ({selectedProducts.length} of {pendingImportedProducts.length})
+                          Select All ({selectedProducts.length} of {importStatusProducts.length})
                         </span>
                       </div>
                       
@@ -1661,7 +1775,7 @@ export default function ProductManagement() {
 
                     {/* Professional List Format - Optimized Layout */}
 <div className="space-y-4 max-w-full overflow-hidden">
-                      {pendingImportedProducts.map((product: any) => (
+                      {importStatusProducts.map((product: any) => (
                         <div key={product.id} className="flex items-center gap-4 p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors bg-white dark:bg-gray-900 shadow-sm max-w-full overflow-hidden">
                           {/* Checkbox */}
                           <Checkbox
@@ -1695,7 +1809,7 @@ export default function ProductManagement() {
                             </div>
                             <div className="flex items-center gap-2 flex-wrap">
                               <Badge variant="secondary" className="text-xs px-2 py-1">
-                                Pending
+                                {importManagerStatus.charAt(0).toUpperCase() + importManagerStatus.slice(1)}
                               </Badge>
                               {/* Product Type Badge */}
                               {(() => {
@@ -1724,32 +1838,148 @@ export default function ProductManagement() {
                             </div>
                           </div>
                           
-                          {/* Action Buttons - Better Spacing */}
+                          {/* Dynamic Action Buttons Based on Status */}
                           <div className="flex items-center gap-2 ml-auto flex-shrink-0">
-                            <Button
-                              size="sm"
-                              onClick={() => {
-                                setIsProcessing(true);
-                                approveMutation.mutate([product.id]);
-                              }}
-                              disabled={isProcessing}
-                              style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
-                              className="text-white text-xs px-3 py-1.5 h-auto"
-                            >
-                              Approve
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="destructive"
-                              onClick={() => {
-                                setSelectedProducts([product.id]);
-                                setRejectionDialog({ open: true, productId: product.id });
-                              }}
-                              disabled={isProcessing}
-                              className="text-xs px-3 py-1.5 h-auto"
-                            >
-                              Reject
-                            </Button>
+                            {(() => {
+                              switch (importManagerStatus) {
+                                case 'pending':
+                                  return (
+                                    <>
+                                      <Button
+                                        size="sm"
+                                        onClick={() => {
+                                          setIsProcessing(true);
+                                          approveMutation.mutate([product.id]);
+                                        }}
+                                        disabled={isProcessing}
+                                        style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+                                        className="text-white text-xs px-3 py-1.5 h-auto"
+                                      >
+                                        <CheckCircle className="w-3 h-3 mr-1" />
+                                        Approve
+                                      </Button>
+                                      <Button
+                                        size="sm"
+                                        variant="destructive"
+                                        onClick={() => {
+                                          setSelectedProducts([product.id]);
+                                          setRejectionDialog({ open: true, productId: product.id });
+                                        }}
+                                        disabled={isProcessing}
+                                        className="text-xs px-3 py-1.5 h-auto"
+                                      >
+                                        <XCircle className="w-3 h-3 mr-1" />
+                                        Reject
+                                      </Button>
+                                    </>
+                                  );
+                                case 'approved':
+                                  return (
+                                    <>
+                                      <Button
+                                        size="sm"
+                                        onClick={() => {
+                                          // Publish approved product
+                                          setIsProcessing(true);
+                                          // TODO: Add publish mutation
+                                          console.log('Publishing product:', product.id);
+                                        }}
+                                        disabled={isProcessing}
+                                        style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+                                        className="text-white text-xs px-3 py-1.5 h-auto"
+                                      >
+                                        <Eye className="w-3 h-3 mr-1" />
+                                        Publish
+                                      </Button>
+                                      <Button
+                                        size="sm"
+                                        variant="outline"
+                                        onClick={() => {
+                                          // Send back to pending
+                                          setIsProcessing(true);
+                                          // TODO: Add unapprove mutation
+                                          console.log('Unapproving product:', product.id);
+                                        }}
+                                        disabled={isProcessing}
+                                        className="text-xs px-3 py-1.5 h-auto"
+                                      >
+                                        <Clock className="w-3 h-3 mr-1" />
+                                        Unpublish
+                                      </Button>
+                                    </>
+                                  );
+                                case 'published':
+                                  return (
+                                    <>
+                                      <Button
+                                        size="sm"
+                                        variant="outline"
+                                        onClick={() => {
+                                          // View on store
+                                          console.log('Viewing published product:', product.id);
+                                          // TODO: Add view on store link
+                                        }}
+                                        className="text-xs px-3 py-1.5 h-auto"
+                                      >
+                                        <Eye className="w-3 h-3 mr-1" />
+                                        View Live
+                                      </Button>
+                                      <Button
+                                        size="sm"
+                                        variant="outline"
+                                        onClick={() => {
+                                          // Unpublish product
+                                          setIsProcessing(true);
+                                          console.log('Unpublishing product:', product.id);
+                                        }}
+                                        disabled={isProcessing}
+                                        className="text-xs px-3 py-1.5 h-auto"
+                                      >
+                                        <Archive className="w-3 h-3 mr-1" />
+                                        Unpublish
+                                      </Button>
+                                    </>
+                                  );
+                                case 'rejected':
+                                  return (
+                                    <>
+                                      <Button
+                                        size="sm"
+                                        onClick={() => {
+                                          // Reconsider (move back to pending)
+                                          setIsProcessing(true);
+                                          // TODO: Add reconsider mutation
+                                          console.log('Reconsidering product:', product.id);
+                                        }}
+                                        disabled={isProcessing}
+                                        style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+                                        className="text-white text-xs px-3 py-1.5 h-auto"
+                                      >
+                                        <RotateCcw className="w-3 h-3 mr-1" />
+                                        Reconsider
+                                      </Button>
+                                      <Button
+                                        size="sm"
+                                        variant="destructive"
+                                        onClick={() => {
+                                          // Delete product permanently
+                                          setIsProcessing(true);
+                                          console.log('Deleting product:', product.id);
+                                        }}
+                                        disabled={isProcessing}
+                                        className="text-xs px-3 py-1.5 h-auto"
+                                      >
+                                        <Trash2 className="w-3 h-3 mr-1" />
+                                        Delete
+                                      </Button>
+                                    </>
+                                  );
+                                default:
+                                  return null;
+                              }
+                            })()}
+                            
+                            {/* Universal Actions - Always Available */}
                             <Button
                               size="sm"
                               variant="outline"
