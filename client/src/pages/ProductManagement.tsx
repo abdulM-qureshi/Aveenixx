@@ -1686,36 +1686,59 @@ export default function ProductManagement() {
                       
                       {selectedProducts.length > 0 && (
                         <div className="flex items-center gap-2 flex-shrink-0">
-                          <Button
-                            size="sm"
-                            onClick={() => {
-                              setIsProcessing(true);
-                              approveMutation.mutate(selectedProducts);
-                            }}
-                            disabled={isProcessing || approveMutation.isPending}
-                            style={{ 
-                              backgroundColor: 'var(--primary-color)', 
-                              borderColor: 'var(--primary-color)' 
-                            }}
-                            className="text-xs px-2 whitespace-nowrap"
-                          >
-                            {approveMutation.isPending ? (
-                              <Loader2 className="w-4 h-4 mr-1 animate-spin" />
-                            ) : (
-                              <CheckCircle className="w-4 h-4 mr-1" />
-                            )}
-                            Approve ({selectedProducts.length})
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="destructive"
-                            onClick={() => setRejectionDialog({ open: true })}
-                            disabled={isProcessing}
-                            className="text-xs px-2 whitespace-nowrap"
-                          >
-                            <XCircle className="w-4 h-4 mr-1" />
-                            Reject ({selectedProducts.length})
-                          </Button>
+                          {importManagerStatus === 'pending' && (
+                            <>
+                              <Button
+                                size="sm"
+                                onClick={() => {
+                                  setIsProcessing(true);
+                                  approveMutation.mutate(selectedProducts);
+                                }}
+                                disabled={isProcessing || approveMutation.isPending}
+                                style={{ 
+                                  backgroundColor: 'var(--primary-color)', 
+                                  borderColor: 'var(--primary-color)' 
+                                }}
+                                className="text-xs px-2 whitespace-nowrap"
+                              >
+                                {approveMutation.isPending ? (
+                                  <Loader2 className="w-4 h-4 mr-1 animate-spin" />
+                                ) : (
+                                  <CheckCircle className="w-4 h-4 mr-1" />
+                                )}
+                                Approve ({selectedProducts.length})
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="destructive"
+                                onClick={() => setRejectionDialog({ open: true })}
+                                disabled={isProcessing}
+                                className="text-xs px-2 whitespace-nowrap"
+                              >
+                                <XCircle className="w-4 h-4 mr-1" />
+                                Reject ({selectedProducts.length})
+                              </Button>
+                            </>
+                          )}
+                          {importManagerStatus === 'approved' && (
+                            <Button
+                              size="sm"
+                              onClick={() => publishMutation.mutate(selectedProducts)}
+                              disabled={publishMutation.isPending}
+                              style={{ 
+                                backgroundColor: 'var(--primary-color)', 
+                                borderColor: 'var(--primary-color)' 
+                              }}
+                              className="text-xs px-2 whitespace-nowrap"
+                            >
+                              {publishMutation.isPending ? (
+                                <Loader2 className="w-4 h-4 mr-1 animate-spin" />
+                              ) : (
+                                <Eye className="w-4 h-4 mr-1" />
+                              )}
+                              Publish ({selectedProducts.length})
+                            </Button>
+                          )}
                         </div>
                       )}
                     </div>
