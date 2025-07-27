@@ -582,9 +582,38 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getProductsByCategory(category: string): Promise<Product[]> {
-    return await db.select().from(products)
-      .where(sql`LOWER(${products.category}) = LOWER(${category})`)
-      .limit(50);
+    console.log(`[DEBUG] getProductsByCategory called with: "${category}"`);
+    
+    // Map display category names to actual database values
+    const categoryMapping: { [key: string]: string[] } = {
+      'Electronics & Technology': ['Electronics', 'Computers', 'Smartphones'],
+      'Fashion & Apparel': ['Clothing', 'Footwear'],
+      'Home & Garden': ['Home & Garden', 'Home Appliances'],
+      'Automotive': ['Automotive'],
+      'Arts & Crafts': ['Arts & Crafts'],
+      'Health & Beauty': ['Health & Beauty'],
+      'Books & Media': ['Books & Media'],
+      'Baby & Kids': ['Baby & Kids'],
+      'Food & Beverages': ['Food & Beverages']
+    };
+
+    const mappedCategories = categoryMapping[category] || [category];
+    console.log(`[DEBUG] Mapped categories for "${category}":`, mappedCategories);
+    
+    if (mappedCategories.length === 1) {
+      return await db.select().from(products)
+        .where(eq(products.category, mappedCategories[0]))
+        .limit(50);
+    } else {
+      // For multiple categories, build OR conditions
+      const conditions = mappedCategories.map(cat => 
+        eq(products.category, cat)
+      );
+      
+      return await db.select().from(products)
+        .where(or(...conditions))
+        .limit(50);
+    }
   }
 
   async getProductsBySubcategory(subcategory: string): Promise<Product[]> {
