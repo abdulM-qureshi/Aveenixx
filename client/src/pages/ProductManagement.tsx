@@ -2776,46 +2776,6 @@ export default function ProductManagement() {
 
         {/* Categories Tab */}
         <TabsContent value="categories" className="space-y-5">
-          {/* Category Overview Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-            <Card className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Master Categories</p>
-                  <p className="text-2xl font-bold">{Array.isArray(masterCategories) ? masterCategories.length : 0}</p>
-                </div>
-                <Filter className="w-8 h-8 text-gray-400" />
-              </div>
-            </Card>
-            <Card className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Subcategories</p>
-                  <p className="text-2xl font-bold">{subcategories.length}</p>
-                </div>
-                <Settings className="w-8 h-8 text-gray-400" />
-              </div>
-            </Card>
-            <Card className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Active Categories</p>
-                  <p className="text-2xl font-bold">{Array.isArray(masterCategories) ? masterCategories.filter((cat: any) => cat.isActive !== false).length : 0}</p>
-                </div>
-                <CheckCircle className="w-8 h-8 text-green-500" />
-              </div>
-            </Card>
-            <Card className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Total Products</p>
-                  <p className="text-2xl font-bold">{overviewStats?.totalProducts || 0}</p>
-                </div>
-                <Package className="w-8 h-8 text-blue-500" />
-              </div>
-            </Card>
-          </div>
-
           {/* Category Management Header */}
           <div className="flex justify-between items-center">
             <div>

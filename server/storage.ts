@@ -582,8 +582,6 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getProductsByCategory(category: string): Promise<Product[]> {
-    console.log(`[DEBUG] getProductsByCategory called with: "${category}"`);
-    
     // Map display category names to actual database values
     const categoryMapping: { [key: string]: string[] } = {
       'Electronics & Technology': ['Electronics', 'Computers', 'Smartphones'],
@@ -598,7 +596,6 @@ export class DatabaseStorage implements IStorage {
     };
 
     const mappedCategories = categoryMapping[category] || [category];
-    console.log(`[DEBUG] Mapped categories for "${category}":`, mappedCategories);
     
     if (mappedCategories.length === 1) {
       return await db.select().from(products)
