@@ -42,7 +42,33 @@ import {
   Copy,
   MoreHorizontal,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  // Category Icons
+  Laptop,
+  Shirt,
+  Home,
+  Heart,
+  Dumbbell,
+  Car,
+  Book,
+  Gamepad2,
+  Coffee,
+  Building2,
+  Palette,
+  PawPrint,
+  Baby,
+  Gem,
+  Wrench,
+  HelpCircle,
+  // Subcategory Icons
+  Smartphone,
+  Headphones,
+  Camera,
+  Tv,
+  Watch,
+  MousePointer,
+  Keyboard,
+  Speaker
 } from 'lucide-react';
 
 import { Input } from '@/components/ui/input';
@@ -117,6 +143,16 @@ interface WooCommerceProduct {
   stock_status: string;
   type: string;
 }
+
+// Dynamic icon rendering function
+const getIconComponent = (iconName: string) => {
+  const iconMap: { [key: string]: any } = {
+    Laptop, Shirt, Home, Heart, Dumbbell, Car, Book, Gamepad2, Coffee, 
+    Building2, Palette, PawPrint, Baby, Gem, Wrench, HelpCircle,
+    Smartphone, Headphones, Camera, Tv, Watch, MousePointer, Keyboard, Speaker, Filter
+  };
+  return iconMap[iconName] || HelpCircle;
+};
 
 // Affiliate Products Tab Component
 function AffiliateProductsTab() {
@@ -2384,47 +2420,50 @@ export default function ProductManagement() {
                         ))}
                       </div>
                     ) : (
-                      masterCategories.map((category: any) => (
-                        <div key={category.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
-                          <div className="flex items-center gap-4">
-                            <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
-                              <span className="text-lg">{category.icon}</span>
+                      masterCategories.map((category: any) => {
+                        const IconComponent = getIconComponent(category.icon);
+                        return (
+                          <div key={category.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
+                            <div className="flex items-center gap-4">
+                              <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                                <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                              </div>
+                              <div>
+                                <h3 className="font-medium">{category.name}</h3>
+                                <p className="text-sm text-gray-500">
+                                  {category.description} • {category.productCount} products
+                                </p>
+                              </div>
                             </div>
-                            <div>
-                              <h3 className="font-medium">{category.name}</h3>
-                              <p className="text-sm text-gray-500">
-                                {category.description} • {category.productCount} products
-                              </p>
+                            <div className="flex items-center gap-3">
+                              <Badge variant={category.isActive ? 'default' : 'secondary'}>
+                                {category.isActive ? 'Active' : 'Inactive'}
+                              </Badge>
+                              <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                  <Button variant="ghost" size="icon">
+                                    <Settings className="w-4 h-4" />
+                                  </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                  <DropdownMenuItem>
+                                    <Edit className="w-4 h-4 mr-2" />
+                                    Edit Category
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem>
+                                    <Eye className="w-4 h-4 mr-2" />
+                                    View Products
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem className="text-red-600">
+                                    <Trash2 className="w-4 h-4 mr-2" />
+                                    Delete Category
+                                  </DropdownMenuItem>
+                                </DropdownMenuContent>
+                              </DropdownMenu>
                             </div>
                           </div>
-                          <div className="flex items-center gap-3">
-                            <Badge variant={category.isActive ? 'default' : 'secondary'}>
-                              {category.isActive ? 'Active' : 'Inactive'}
-                            </Badge>
-                            <DropdownMenu>
-                              <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="icon">
-                                  <Settings className="w-4 h-4" />
-                                </Button>
-                              </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end">
-                                <DropdownMenuItem>
-                                  <Edit className="w-4 h-4 mr-2" />
-                                  Edit Category
-                                </DropdownMenuItem>
-                                <DropdownMenuItem>
-                                  <Eye className="w-4 h-4 mr-2" />
-                                  View Products
-                                </DropdownMenuItem>
-                                <DropdownMenuItem className="text-red-600">
-                                  <Trash2 className="w-4 h-4 mr-2" />
-                                  Delete Category
-                                </DropdownMenuItem>
-                              </DropdownMenuContent>
-                            </DropdownMenu>
-                          </div>
-                        </div>
-                      ))
+                        );
+                      })
                     )}
                   </div>
                 </CardContent>
@@ -2450,9 +2489,11 @@ export default function ProductManagement() {
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="all">All Categories</SelectItem>
-                          <SelectItem value="electronics">Electronics</SelectItem>
-                          <SelectItem value="fashion">Fashion</SelectItem>
-                          <SelectItem value="home">Home & Garden</SelectItem>
+                          {masterCategories.map((category: any) => (
+                            <SelectItem key={category.id} value={category.slug}>
+                              {category.name}
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                       <Button 
@@ -2467,54 +2508,60 @@ export default function ProductManagement() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    {/* Sample Subcategories */}
+                    {/* Dynamic Subcategories */}
                     {[
-                      { id: 1, name: "Smartphones", parent: "Electronics", products: 15, status: "Active" },
-                      { id: 2, name: "Laptops", parent: "Electronics", products: 12, status: "Active" },
-                      { id: 3, name: "Men's Clothing", parent: "Fashion", products: 18, status: "Active" },
-                      { id: 4, name: "Women's Clothing", parent: "Fashion", products: 14, status: "Active" },
-                      { id: 5, name: "Furniture", parent: "Home & Garden", products: 9, status: "Inactive" }
-                    ].map((subcategory) => (
-                      <div key={subcategory.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
-                        <div className="flex items-center gap-4">
-                          <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
-                            <Settings className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                      { id: 1, name: "Smartphones", icon: "Smartphone", parent: "Electronics & Technology", products: 15, status: "Active" },
+                      { id: 2, name: "Laptops", icon: "Laptop", parent: "Electronics & Technology", products: 12, status: "Active" },
+                      { id: 3, name: "Headphones", icon: "Headphones", parent: "Electronics & Technology", products: 8, status: "Active" },
+                      { id: 4, name: "Cameras", icon: "Camera", parent: "Electronics & Technology", products: 6, status: "Active" },
+                      { id: 5, name: "Smart TVs", icon: "Tv", parent: "Electronics & Technology", products: 4, status: "Active" },
+                      { id: 6, name: "Smart Watches", icon: "Watch", parent: "Electronics & Technology", products: 7, status: "Active" },
+                      { id: 7, name: "Gaming Accessories", icon: "Gamepad2", parent: "Electronics & Technology", products: 9, status: "Active" },
+                      { id: 8, name: "Audio Equipment", icon: "Speaker", parent: "Electronics & Technology", products: 11, status: "Active" }
+                    ].map((subcategory) => {
+                      const IconComponent = getIconComponent(subcategory.icon);
+                      return (
+                        <div key={subcategory.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
+                          <div className="flex items-center gap-4">
+                            <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                              <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                            </div>
+                            <div>
+                              <h3 className="font-medium">{subcategory.name}</h3>
+                              <p className="text-sm text-gray-500">
+                                Parent: {subcategory.parent} • {subcategory.products} products
+                              </p>
+                            </div>
                           </div>
-                          <div>
-                            <h3 className="font-medium">{subcategory.name}</h3>
-                            <p className="text-sm text-gray-500">
-                              Parent: {subcategory.parent} • {subcategory.products} products
-                            </p>
+                          <div className="flex items-center gap-3">
+                            <Badge variant={subcategory.status === 'Active' ? 'default' : 'secondary'}>
+                              {subcategory.status}
+                            </Badge>
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="icon">
+                                  <Settings className="w-4 h-4" />
+                                </Button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end">
+                                <DropdownMenuItem>
+                                  <Edit className="w-4 h-4 mr-2" />
+                                  Edit Subcategory
+                                </DropdownMenuItem>
+                                <DropdownMenuItem>
+                                  <Eye className="w-4 h-4 mr-2" />
+                                  View Products
+                                </DropdownMenuItem>
+                                <DropdownMenuItem className="text-red-600">
+                                  <Trash2 className="w-4 h-4 mr-2" />
+                                  Delete Subcategory
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
                           </div>
                         </div>
-                        <div className="flex items-center gap-3">
-                          <Badge variant={subcategory.status === 'Active' ? 'default' : 'secondary'}>
-                            {subcategory.status}
-                          </Badge>
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button variant="ghost" size="icon">
-                                <Settings className="w-4 h-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                              <DropdownMenuItem>
-                                <Edit className="w-4 h-4 mr-2" />
-                                Edit Subcategory
-                              </DropdownMenuItem>
-                              <DropdownMenuItem>
-                                <Eye className="w-4 h-4 mr-2" />
-                                View Products
-                              </DropdownMenuItem>
-                              <DropdownMenuItem className="text-red-600">
-                                <Trash2 className="w-4 h-4 mr-2" />
-                                Delete Subcategory
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </CardContent>
               </Card>
