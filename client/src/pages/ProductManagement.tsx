@@ -2826,7 +2826,7 @@ export default function ProductManagement() {
               </TabsTrigger>
               <TabsTrigger value="attributes" className="flex items-center gap-2">
                 <Edit className="w-4 h-4" />
-                Variants / Attributes (0)
+                Variants / Attributes ({attributesLoading ? '...' : productAttributes.length})
               </TabsTrigger>
             </TabsList>
 
