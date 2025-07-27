@@ -1936,6 +1936,91 @@ export default function ProductManagement() {
                               Publish ({selectedProducts.length})
                             </Button>
                           )}
+                          {importManagerStatus === 'published' && (
+                            <Button
+                              size="sm"
+                              onClick={() => unpublishMutation.mutate(selectedProducts)}
+                              disabled={unpublishMutation.isPending}
+                              variant="outline"
+                              style={{ 
+                                borderColor: 'var(--primary-color)', 
+                                color: 'var(--primary-color)' 
+                              }}
+                              className="text-xs px-2 whitespace-nowrap hover:opacity-90"
+                            >
+                              {unpublishMutation.isPending ? (
+                                <Loader2 className="w-4 h-4 mr-1 animate-spin" />
+                              ) : (
+                                <Archive className="w-4 h-4 mr-1" />
+                              )}
+                              Unpublish ({selectedProducts.length})
+                            </Button>
+                          )}
+                          {importManagerStatus === 'rejected' && (
+                            <>
+                              <Button
+                                size="sm"
+                                onClick={() => {
+                                  // Bulk reconsider (move back to pending)
+                                  const reconsiderMutation = async () => {
+                                    const response = await fetch('/api/product-management/reconsider', {
+                                      method: 'POST',
+                                      headers: { 'Content-Type': 'application/json' },
+                                      body: JSON.stringify({ productIds: selectedProducts }),
+                                    });
+                                    if (response.ok) {
+                                      toast({
+                                        title: "Products Reconsidered",
+                                        description: `${selectedProducts.length} products moved back to pending for review.`,
+                                      });
+                                      queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+                                      queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
+                                      setSelectedProducts([]);
+                                    }
+                                  };
+                                  reconsiderMutation();
+                                }}
+                                style={{ 
+                                  backgroundColor: 'var(--primary-color)', 
+                                  borderColor: 'var(--primary-color)' 
+                                }}
+                                className="text-xs px-2 whitespace-nowrap hover:opacity-90"
+                              >
+                                <RotateCcw className="w-4 h-4 mr-1" />
+                                Reconsider ({selectedProducts.length})
+                              </Button>
+                              <Button
+                                size="sm"
+                                onClick={() => {
+                                  // Bulk delete permanently
+                                  if (confirm(`Are you sure you want to permanently delete ${selectedProducts.length} rejected products?`)) {
+                                    const deleteMutation = async () => {
+                                      const response = await fetch('/api/product-management/delete', {
+                                        method: 'DELETE',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ productIds: selectedProducts }),
+                                      });
+                                      if (response.ok) {
+                                        toast({
+                                          title: "Products Deleted",
+                                          description: `${selectedProducts.length} products permanently removed.`,
+                                        });
+                                        queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+                                        queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
+                                        setSelectedProducts([]);
+                                      }
+                                    };
+                                    deleteMutation();
+                                  }
+                                }}
+                                variant="destructive"
+                                className="text-xs px-2 whitespace-nowrap hover:opacity-90"
+                              >
+                                <Trash2 className="w-4 h-4 mr-1" />
+                                Delete ({selectedProducts.length})
+                              </Button>
+                            </>
+                          )}
                         </div>
                       )}
                     </div>
