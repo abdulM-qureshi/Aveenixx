@@ -2396,25 +2396,26 @@ export default function ProductManagement() {
                 </Card>
               )}
 
-              {/* Products List for non-import tabs */}
-              {isLoading ? (
-                <Card>
-                  <CardContent className="p-8 text-center">
-                    <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
-                    <p>Loading products...</p>
-                  </CardContent>
-                </Card>
-              ) : products.length === 0 ? (
-                <Card>
-                  <CardContent className="p-8 text-center">
-                    <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                    <h3 className="text-lg font-medium mb-2">No products found</h3>
-                    <p className="text-gray-600 dark:text-gray-400">
-                      {`No ${activeTab} products at the moment.`}
-                    </p>
-                  </CardContent>
-                </Card>
-              ) : (
+              {/* Products List for non-import tabs (exclude management interface tabs) */}
+              {activeTab !== 'categories' && activeTab !== 'product-types' && (
+                isLoading ? (
+                  <Card>
+                    <CardContent className="p-8 text-center">
+                      <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
+                      <p>Loading products...</p>
+                    </CardContent>
+                  </Card>
+                ) : products.length === 0 ? (
+                  <Card>
+                    <CardContent className="p-8 text-center">
+                      <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                      <h3 className="text-lg font-medium mb-2">No products found</h3>
+                      <p className="text-gray-600 dark:text-gray-400">
+                        {`No ${activeTab} products at the moment.`}
+                      </p>
+                    </CardContent>
+                  </Card>
+                ) : (
                 <div className="space-y-3">
                   {products.map((product: Product) => (
                     <Card key={product.id} className="hover:shadow-md transition-shadow">
@@ -2614,6 +2615,7 @@ export default function ProductManagement() {
                     </Card>
                   ))}
                 </div>
+                )
               )}
             </>
           )}
