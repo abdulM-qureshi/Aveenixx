@@ -1055,93 +1055,40 @@ export default function ProductManagement() {
         {/* Product Types Tab */}
         <TabsContent value="product-types" className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Card 
-              className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setActiveTab('affiliate')}
-            >
-              <CardContent className="p-4 text-center">
-                <ExternalLink className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
-                <h3 className="font-medium">Affiliate</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">External products with commission</p>
-              </CardContent>
-            </Card>
-
-            <Card 
-              className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setActiveTab('dropship')}
-            >
-              <CardContent className="p-4 text-center">
-                <RefreshCw className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
-                <h3 className="font-medium">Dropship</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Supplier fulfillment products</p>
-              </CardContent>
-            </Card>
-
-            <Card 
-              className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setActiveTab('physical')}
-            >
-              <CardContent className="p-4 text-center">
-                <Package className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
-                <h3 className="font-medium">Physical</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Tangible inventory products</p>
-              </CardContent>
-            </Card>
-
-            <Card 
-              className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setActiveTab('consumable')}
-            >
-              <CardContent className="p-4 text-center">
-                <Activity className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
-                <h3 className="font-medium">Consumable</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Products requiring replenishment</p>
-              </CardContent>
-            </Card>
-
-            <Card 
-              className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setActiveTab('service')}
-            >
-              <CardContent className="p-4 text-center">
-                <Settings className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
-                <h3 className="font-medium">Service</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Bookings and consultations</p>
-              </CardContent>
-            </Card>
-
-            <Card 
-              className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setActiveTab('digital')}
-            >
-              <CardContent className="p-4 text-center">
-                <Monitor className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
-                <h3 className="font-medium">Digital</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Downloads and digital content</p>
-              </CardContent>
-            </Card>
-
-            <Card 
-              className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setActiveTab('custom')}
-            >
-              <CardContent className="p-4 text-center">
-                <Edit className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
-                <h3 className="font-medium">Custom</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Made-to-order products</p>
-              </CardContent>
-            </Card>
-
-            <Card 
-              className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => setActiveTab('multivendor')}
-            >
-              <CardContent className="p-4 text-center">
-                <Settings className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
-                <h3 className="font-medium">Multivendor</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Multiple seller products</p>
-              </CardContent>
-            </Card>
+            {[
+              { type: 'affiliate', icon: ExternalLink, label: 'Affiliate', description: 'External products with commission' },
+              { type: 'dropship', icon: RefreshCw, label: 'Dropship', description: 'Supplier fulfillment products' },
+              { type: 'physical', icon: Package, label: 'Physical', description: 'Tangible inventory products' },
+              { type: 'consumable', icon: Activity, label: 'Consumable', description: 'Products requiring replenishment' },
+              { type: 'service', icon: Settings, label: 'Service', description: 'Bookings and consultations' },
+              { type: 'digital', icon: Monitor, label: 'Digital', description: 'Downloads and digital content' },
+              { type: 'custom', icon: Edit, label: 'Custom', description: 'Made-to-order products' },
+              { type: 'multivendor', icon: Settings, label: 'Multivendor', description: 'Multiple seller products' }
+            ].map((productType) => {
+              const IconComponent = productType.icon;
+              const { data: typeProducts = [] } = useQuery({
+                queryKey: ['/api/product-management/products', { type: productType.type }],
+                enabled: true
+              });
+              
+              const typedProducts = Array.isArray(typeProducts) ? typeProducts : [];
+              
+              return (
+                <Card 
+                  key={productType.type}
+                  className="cursor-pointer hover:shadow-md transition-shadow"
+                  onClick={() => setActiveTab(productType.type)}
+                >
+                  <CardContent className="p-4 text-center">
+                    <IconComponent className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--primary-color)' }} />
+                    <h3 className="font-medium">
+                      {productType.label} ({typedProducts.length})
+                    </h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">{productType.description}</p>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
         </TabsContent>
 
