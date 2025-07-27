@@ -1060,7 +1060,7 @@ export default function ProductManagement() {
             </TabsTrigger>
             <TabsTrigger value="categories" className="flex items-center gap-2">
               <Filter className="w-4 h-4" />
-              Categories
+              Categories ({Array.isArray(masterCategories) ? masterCategories.length : 0})
             </TabsTrigger>
           </TabsList>
 
