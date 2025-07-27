@@ -233,7 +233,7 @@ Users start with $0 investment and can grow to enterprise-level operations entir
 - ✓ **OVERVIEW TAB ELIMINATION**: Removed redundant Overview tab since banner statistics provide same information (Imported, Pending, Approved, Rejected, Published, Total Products)
 - ✓ **INTERFACE STREAMLINING**: Import Manager (Pending, Approved, Published, Rejected tabs) now serves as single hub for all status filtering and management
 - ✓ **DUPLICATE NAVIGATION ELIMINATION**: Removed confusion between multiple methods for accessing same status and overview functionality
-- ✓ **CLEANER TAB NAVIGATION**: Main navigation now focuses on logical workflow (Categories → Product Types → Products → Import) without redundant overview/status controls
+- ✓ **CLEANER TAB NAVIGATION**: Main navigation now focuses on logical workflow (Import → Products → Product Types → Categories) without redundant overview/status controls
 - ✓ **IMPROVED USER EXPERIENCE**: Consolidated all status management into dedicated Import Manager section with contextual banners, messaging, and smart action buttons
 - ✓ **WORKFLOW OPTIMIZATION**: Users now have single clear path for product approval pipeline instead of multiple overlapping navigation options
 - ✓ **BANNER-DRIVEN OVERVIEW**: Overview information now permanently visible in banner statistics rather than hidden in separate tab

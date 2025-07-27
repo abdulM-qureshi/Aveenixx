@@ -307,7 +307,7 @@ function MultivendorProductsTab() {
 }
 
 export default function ProductManagement() {
-  const [activeTab, setActiveTab] = useState('categories');
+  const [activeTab, setActiveTab] = useState('import');
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
 
@@ -775,23 +775,23 @@ export default function ProductManagement() {
       {/* Product Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-3 mb-4">
-          {/* Main Navigation Tabs - Streamlined Order */}
+          {/* Main Navigation Tabs - User Requested Order */}
           <TabsList className="grid grid-cols-4">
-            <TabsTrigger value="categories" className="flex items-center gap-2">
-              <Filter className="w-4 h-4" />
-              Categories
-            </TabsTrigger>
-            <TabsTrigger value="product-types" className="flex items-center gap-2">
-              <Package className="w-4 h-4" />
-              Product Types
+            <TabsTrigger value="import" className="flex items-center gap-2">
+              <Download className="w-4 h-4" />
+              Import
             </TabsTrigger>
             <TabsTrigger value="products" className="flex items-center gap-2">
               <Package className="w-4 h-4" />
               Products
             </TabsTrigger>
-            <TabsTrigger value="import" className="flex items-center gap-2">
-              <Download className="w-4 h-4" />
-              Import
+            <TabsTrigger value="product-types" className="flex items-center gap-2">
+              <Package className="w-4 h-4" />
+              Product Types
+            </TabsTrigger>
+            <TabsTrigger value="categories" className="flex items-center gap-2">
+              <Filter className="w-4 h-4" />
+              Categories
             </TabsTrigger>
           </TabsList>
 
