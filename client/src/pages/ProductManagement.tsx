@@ -1791,7 +1791,7 @@ export default function ProductManagement() {
 
 
         {/* Standard Product Management Tabs */}
-        <TabsContent value={activeTab} className="space-y-4" style={{display: ['intelligence', 'import'].includes(activeTab) ? 'none' : 'block'}}>
+        <TabsContent value={activeTab} className="space-y-4" style={{display: ['intelligence', 'import', 'affiliate', 'dropship', 'physical', 'consumable', 'service', 'digital', 'custom', 'multivendor'].includes(activeTab) ? 'none' : 'block'}}>
           {/* Import tab functionality is handled by dedicated Import TabsContent above */}
           {(
             <>
