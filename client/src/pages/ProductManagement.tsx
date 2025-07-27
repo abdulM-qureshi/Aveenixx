@@ -2831,7 +2831,7 @@ export default function ProductManagement() {
                     <div>
                       <CardTitle className="flex items-center gap-2">
                         <Filter className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                        Main Categories
+                        Main Categories ({Array.isArray(masterCategories) ? masterCategories.length : 0})
                       </CardTitle>
                       <CardDescription>Manage primary product categories</CardDescription>
                     </div>
