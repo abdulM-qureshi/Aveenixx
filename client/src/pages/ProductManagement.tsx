@@ -2815,11 +2815,11 @@ export default function ProductManagement() {
               </TabsTrigger>
               <TabsTrigger value="subcategories" className="flex items-center gap-2">
                 <Settings className="w-4 h-4" />
-                Subcategories
+                Subcategories ({subcategories.length})
               </TabsTrigger>
               <TabsTrigger value="attributes" className="flex items-center gap-2">
                 <Edit className="w-4 h-4" />
-                Variants / Attributes
+                Variants / Attributes (0)
               </TabsTrigger>
             </TabsList>
 
