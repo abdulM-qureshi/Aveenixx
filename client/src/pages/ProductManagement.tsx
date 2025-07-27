@@ -757,14 +757,11 @@ export default function ProductManagement() {
   };
 
   const handleSelectProduct = (productId: string) => {
-    console.log('Selecting product:', productId);
-    setSelectedProducts(prev => {
-      const newSelection = prev.includes(productId) 
+    setSelectedProducts(prev => 
+      prev.includes(productId) 
         ? prev.filter(id => id !== productId)
-        : [...prev, productId];
-      console.log('New selection:', newSelection);
-      return newSelection;
-    });
+        : [...prev, productId]
+    );
   };
 
   // WooCommerce helper functions
@@ -1271,42 +1268,50 @@ export default function ProductManagement() {
             </div>
           </div>
 
-          {/* Selection Actions */}
-          {(() => {
-            console.log('Current selectedProducts:', selectedProducts, 'Length:', selectedProducts.length);
-            return selectedProducts.length > 0;
-          })() && (
-            <Card>
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
-                    {selectedProducts.length} product(s) selected
-                  </p>
-                  <div className="flex items-center gap-2">
-                    <Button variant="outline" size="sm">
-                      <Download className="w-4 h-4 mr-2" />
-                      Export Selected
-                    </Button>
-                    <Button variant="outline" size="sm">
-                      <Edit className="w-4 h-4 mr-2" />
-                      Bulk Edit
-                    </Button>
-                    <Button variant="destructive" size="sm">
-                      <Trash2 className="w-4 h-4 mr-2" />
-                      Delete Selected
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      onClick={() => setSelectedProducts([])}
-                    >
-                      Clear Selection
-                    </Button>
-                  </div>
+          {/* Bulk Selection Actions - Always Visible */}
+          <Card>
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between">
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  {selectedProducts.length} product(s) selected
+                </p>
+                <div className="flex items-center gap-2">
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    disabled={selectedProducts.length === 0}
+                  >
+                    <Download className="w-4 h-4 mr-2" />
+                    Export Selected
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    disabled={selectedProducts.length === 0}
+                  >
+                    <Edit className="w-4 h-4 mr-2" />
+                    Bulk Edit
+                  </Button>
+                  <Button 
+                    variant="destructive" 
+                    size="sm"
+                    disabled={selectedProducts.length === 0}
+                  >
+                    <Trash2 className="w-4 h-4 mr-2" />
+                    Delete Selected
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    onClick={() => setSelectedProducts([])}
+                    disabled={selectedProducts.length === 0}
+                  >
+                    Clear Selection
+                  </Button>
                 </div>
-              </CardContent>
-            </Card>
-          )}
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Product List */}
           {isLoading ? (
