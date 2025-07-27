@@ -27,6 +27,9 @@ import {
   formatCurrency,
   validatePromoCode 
 } from "../shared/utils";
+import { db } from "./db";
+import { categories } from "../shared/schema";
+import { eq, desc, asc, like, and, or, isNull, sql } from "drizzle-orm";
 
 // Authentication middleware
 const requireAuth = (req: any, res: any, next: any) => {
@@ -432,6 +435,73 @@ export function registerEcommerceRoutes(app: Express) {
       res.json(categories);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch categories" });
+    }
+  });
+
+  // Get subcategories for a parent category
+  app.get('/api/categories/:parentId/subcategories', async (req, res) => {
+    try {
+      const parentId = parseInt(req.params.parentId);
+      const subcategories = await db
+        .select()
+        .from(categories)
+        .where(and(
+          eq(categories.parentId, parentId),
+          eq(categories.isActive, true)
+        ))
+        .orderBy(asc(categories.sortOrder));
+      
+      res.json(subcategories);
+    } catch (error) {
+      console.error('Error fetching subcategories:', error);
+      res.status(500).json({ error: 'Failed to fetch subcategories' });
+    }
+  });
+
+  // Get all subcategories with parent info
+  app.get('/api/subcategories', async (req, res) => {
+    try {
+      const subcategoriesResult = await db
+        .select({
+          id: categories.id,
+          name: categories.name,
+          slug: categories.slug,
+          icon: categories.icon,
+          parentId: categories.parentId,
+          isActive: categories.isActive,
+          productCount: categories.productCount,
+          sortOrder: categories.sortOrder,
+          createdAt: categories.createdAt,
+          updatedAt: categories.updatedAt
+        })
+        .from(categories)
+        .where(and(
+          sql`${categories.parentId} IS NOT NULL`,
+          eq(categories.isActive, true)
+        ))
+        .orderBy(asc(categories.sortOrder));
+
+      // Get parent category names
+      const subcategoriesWithParent = [];
+      for (const subcat of subcategoriesResult) {
+        const parent = await db
+          .select({ name: categories.name, slug: categories.slug })
+          .from(categories)
+          .where(eq(categories.id, subcat.parentId!))
+          .limit(1);
+        
+        subcategoriesWithParent.push({
+          ...subcat,
+          parentName: parent[0]?.name || 'Unknown',
+          parentSlug: parent[0]?.slug || 'unknown',
+          status: subcat.isActive ? 'Active' : 'Inactive'
+        });
+      }
+      
+      res.json(subcategoriesWithParent);
+    } catch (error) {
+      console.error('Error fetching subcategories with parent:', error);
+      res.status(500).json({ error: 'Failed to fetch subcategories' });
     }
   });
 

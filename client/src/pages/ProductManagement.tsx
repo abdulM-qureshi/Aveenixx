@@ -449,6 +449,12 @@ export default function ProductManagement() {
     queryFn: () => fetch('/api/categories/master').then(res => res.json())
   });
 
+  // Fetch subcategories
+  const { data: subcategories = [], isLoading: subcategoriesLoading } = useQuery({
+    queryKey: ['/api/subcategories'],
+    queryFn: () => fetch('/api/subcategories').then(res => res.json())
+  });
+
   // Filter WooCommerce products based on import status
   const filteredWooProducts = wooProducts.filter((product: WooCommerceProduct) => {
     const isImported = importedIds.includes(product.id.toString());
@@ -2508,18 +2514,26 @@ export default function ProductManagement() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    {/* Dynamic Subcategories */}
-                    {[
-                      { id: 1, name: "Smartphones", icon: "Smartphone", parent: "Electronics & Technology", products: 15, status: "Active" },
-                      { id: 2, name: "Laptops", icon: "Laptop", parent: "Electronics & Technology", products: 12, status: "Active" },
-                      { id: 3, name: "Headphones", icon: "Headphones", parent: "Electronics & Technology", products: 8, status: "Active" },
-                      { id: 4, name: "Cameras", icon: "Camera", parent: "Electronics & Technology", products: 6, status: "Active" },
-                      { id: 5, name: "Smart TVs", icon: "Tv", parent: "Electronics & Technology", products: 4, status: "Active" },
-                      { id: 6, name: "Smart Watches", icon: "Watch", parent: "Electronics & Technology", products: 7, status: "Active" },
-                      { id: 7, name: "Gaming Accessories", icon: "Gamepad2", parent: "Electronics & Technology", products: 9, status: "Active" },
-                      { id: 8, name: "Audio Equipment", icon: "Speaker", parent: "Electronics & Technology", products: 11, status: "Active" }
-                    ].map((subcategory) => {
-                      const IconComponent = getIconComponent(subcategory.icon);
+                    {/* Loading State */}
+                    {subcategoriesLoading ? (
+                      <div className="text-center py-8">
+                        <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" />
+                        <p>Loading subcategories...</p>
+                      </div>
+                    ) : subcategories.length === 0 ? (
+                      <div className="text-center py-8">
+                        <Settings className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                        <h3 className="text-lg font-medium mb-2">No subcategories found</h3>
+                        <p className="text-gray-600 dark:text-gray-400 mb-4">
+                          Create subcategories to organize your products better
+                        </p>
+                        <Button style={{ backgroundColor: 'var(--primary-color)' }}>
+                          <Plus className="w-4 h-4 mr-2" />
+                          Add First Subcategory
+                        </Button>
+                      </div>
+                    ) : subcategories.map((subcategory: any) => {
+                      const IconComponent = getIconComponent(subcategory.icon || 'HelpCircle');
                       return (
                         <div key={subcategory.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
                           <div className="flex items-center gap-4">
@@ -2529,13 +2543,13 @@ export default function ProductManagement() {
                             <div>
                               <h3 className="font-medium">{subcategory.name}</h3>
                               <p className="text-sm text-gray-500">
-                                Parent: {subcategory.parent} • {subcategory.products} products
+                                Parent: {subcategory.parentName} • {subcategory.productCount} products
                               </p>
                             </div>
                           </div>
                           <div className="flex items-center gap-3">
-                            <Badge variant={subcategory.status === 'Active' ? 'default' : 'secondary'}>
-                              {subcategory.status}
+                            <Badge variant={subcategory.isActive ? 'default' : 'secondary'}>
+                              {subcategory.isActive ? 'Active' : 'Inactive'}
                             </Badge>
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
@@ -2716,9 +2730,11 @@ export default function ProductManagement() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">All Categories</SelectItem>
-                    <SelectItem value="electronics">Electronics</SelectItem>
-                    <SelectItem value="fashion">Fashion</SelectItem>
-                    <SelectItem value="home">Home & Garden</SelectItem>
+                    {masterCategories.map((category: any) => (
+                      <SelectItem key={category.id} value={category.slug}>
+                        {category.name}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
                 <Select>
@@ -2727,9 +2743,14 @@ export default function ProductManagement() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">All Brands</SelectItem>
-                    <SelectItem value="apple">Apple</SelectItem>
-                    <SelectItem value="samsung">Samsung</SelectItem>
-                    <SelectItem value="nike">Nike</SelectItem>
+                    {/* Dynamic brands from products */}
+                    {Array.from(new Set(products.map((p: Product) => p.brand?.trim()).filter(Boolean)))
+                      .sort()
+                      .map((brand: string) => (
+                        <SelectItem key={brand} value={brand.toLowerCase()}>
+                          {brand}
+                        </SelectItem>
+                      ))}
                   </SelectContent>
                 </Select>
                 <Button variant="outline">
