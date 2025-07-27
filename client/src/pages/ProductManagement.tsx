@@ -1121,7 +1121,7 @@ export default function ProductManagement() {
                 <div>
                   <h2 className="text-2xl font-bold flex items-center gap-2">
                     <IconComponent className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
-                    {typeLabel} Products
+                    {typeLabel} Products ({typedProducts.length})
                   </h2>
                   <p className="text-gray-600 dark:text-gray-400">
                     {productTypeConfig.description}
