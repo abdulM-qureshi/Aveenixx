@@ -1,4 +1,5 @@
 import fetch from 'node-fetch';
+import { categoryService } from './categoryService';
 
 interface WooCommerceProduct {
   id: number;
@@ -85,23 +86,57 @@ export class WooCommerceService {
     }
   }
 
-  transformToAveenixProduct(wooProduct: WooCommerceProduct): any {
-    // Map WooCommerce categories to AVEENIX categories
-    const categoryMapping: { [key: string]: string } = {
-      'electronics': 'Electronics',
-      'fashion': 'Fashion & Apparel',
-      'home-garden': 'Home & Garden',
-      'health-beauty': 'Health & Beauty',
-      'sports': 'Sports & Outdoors',
-      'automotive': 'Automotive',
-      'books': 'Books & Media',
-      'toys': 'Toys & Games',
-      'jewelry': 'Jewelry & Accessories',
-      'pets': 'Pet Supplies',
-    };
-
-    const primaryCategory = wooProduct.categories?.[0]?.slug || 'general';
-    const aveenixCategory = categoryMapping[primaryCategory] || 'Electronics';
+  async transformToAveenixProduct(wooProduct: WooCommerceProduct): Promise<any> {
+    // First, try to find master category from platform category mapping
+    let aveenixCategory = 'Uncategorized';
+    
+    if (wooProduct.categories && wooProduct.categories.length > 0) {
+      const primaryWooCategory = wooProduct.categories[0];
+      
+      // Try to find existing platform mapping
+      const masterCategory = await categoryService.findMasterCategoryFromPlatform(
+        'woocommerce',
+        primaryWooCategory.id.toString(),
+        primaryWooCategory.name
+      );
+      
+      if (masterCategory) {
+        aveenixCategory = masterCategory.name;
+      } else {
+        // Use smart classification if no mapping exists
+        const classification = await categoryService.classifyProduct(
+          wooProduct.name,
+          wooProduct.description || wooProduct.short_description,
+          'AVEENIX', // Default brand
+          parseFloat(wooProduct.price) || parseFloat(wooProduct.regular_price) || 0
+        );
+        
+        aveenixCategory = classification.categoryName;
+        
+        // Create platform mapping for future use
+        if (classification.categoryId && classification.confidence > 70) {
+          await categoryService.createPlatformMapping(
+            classification.categoryId,
+            'woocommerce',
+            primaryWooCategory.id.toString(),
+            primaryWooCategory.name,
+            primaryWooCategory.slug,
+            classification.confidence,
+            true // auto-generated
+          );
+        }
+      }
+    } else {
+      // No WooCommerce categories - use smart classification only
+      const classification = await categoryService.classifyProduct(
+        wooProduct.name,
+        wooProduct.description || wooProduct.short_description,
+        'AVEENIX',
+        parseFloat(wooProduct.price) || parseFloat(wooProduct.regular_price) || 0
+      );
+      
+      aveenixCategory = classification.categoryName;
+    }
 
     // Auto-detect product type based on WooCommerce product characteristics
     const detectProductType = (product: WooCommerceProduct): string => {
@@ -168,7 +203,9 @@ export class WooCommerceService {
   async importProducts(page: number = 1, perPage: number = 20, saveToDatabase: boolean = true) {
     try {
       const wooProducts = await this.fetchProducts(page, perPage);
-      const aveenixProducts = wooProducts.map(product => this.transformToAveenixProduct(product));
+      const aveenixProducts = await Promise.all(
+        wooProducts.map(product => this.transformToAveenixProduct(product))
+      );
       
       let savedProducts = [];
       if (saveToDatabase && aveenixProducts.length > 0) {
