@@ -2811,7 +2811,7 @@ export default function ProductManagement() {
             <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="categories" className="flex items-center gap-2">
                 <Filter className="w-4 h-4" />
-                Categories ({Array.isArray(masterCategories) ? masterCategories.length : 22})
+                Categories ({Array.isArray(masterCategories) ? masterCategories.length : 0})
               </TabsTrigger>
               <TabsTrigger value="subcategories" className="flex items-center gap-2">
                 <Settings className="w-4 h-4" />
