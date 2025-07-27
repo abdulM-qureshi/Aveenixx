@@ -2238,7 +2238,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const categories = await categoryService.getAllCategories();
       
       // Get all products to calculate real counts
-      const allProducts = await storage.getAllProducts();
+      const allProducts = await storage.getAllProductsForManagement();
       
       // Map existing product categories to master categories
       const categoryMapping = {

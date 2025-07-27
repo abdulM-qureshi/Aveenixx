@@ -2368,7 +2368,7 @@ export default function ProductManagement() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-600 dark:text-gray-400">Master Categories</p>
-                  <p className="text-2xl font-bold">{masterCategories.length}</p>
+                  <p className="text-2xl font-bold">{Array.isArray(masterCategories) ? masterCategories.length : 0}</p>
                 </div>
                 <Filter className="w-8 h-8 text-gray-400" />
               </div>
@@ -2386,7 +2386,7 @@ export default function ProductManagement() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-600 dark:text-gray-400">Active Categories</p>
-                  <p className="text-2xl font-bold">{masterCategories.filter((cat: any) => cat.isActive !== false).length}</p>
+                  <p className="text-2xl font-bold">{Array.isArray(masterCategories) ? masterCategories.filter((cat: any) => cat.isActive !== false).length : 0}</p>
                 </div>
                 <CheckCircle className="w-8 h-8 text-green-500" />
               </div>
@@ -2477,7 +2477,7 @@ export default function ProductManagement() {
                           </div>
                         ))}
                       </div>
-                    ) : (
+                    ) : Array.isArray(masterCategories) && masterCategories.length > 0 ? (
                       masterCategories.map((category: any) => {
                         const IconComponent = getIconComponent(category.icon);
                         return (
@@ -2522,6 +2522,14 @@ export default function ProductManagement() {
                           </div>
                         );
                       })
+                    ) : (
+                      <div className="text-center py-8">
+                        <Filter className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                        <h3 className="text-lg font-medium mb-2">No categories found</h3>
+                        <p className="text-gray-600 dark:text-gray-400">
+                          Unable to load categories at the moment.
+                        </p>
+                      </div>
                     )}
                   </div>
                 </CardContent>
@@ -2547,11 +2555,11 @@ export default function ProductManagement() {
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="all">All Categories</SelectItem>
-                          {masterCategories.map((category: any) => (
+                          {Array.isArray(masterCategories) ? masterCategories.map((category: any) => (
                             <SelectItem key={category.id} value={category.slug}>
                               {category.name}
                             </SelectItem>
-                          ))}
+                          )) : null}
                         </SelectContent>
                       </Select>
                       <Button 
@@ -2782,11 +2790,11 @@ export default function ProductManagement() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">All Categories</SelectItem>
-                    {masterCategories.map((category: any) => (
+                    {Array.isArray(masterCategories) ? masterCategories.map((category: any) => (
                       <SelectItem key={category.id} value={category.slug}>
                         {category.name}
                       </SelectItem>
-                    ))}
+                    )) : null}
                   </SelectContent>
                 </Select>
                 <Select>
