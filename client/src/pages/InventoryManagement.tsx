@@ -106,9 +106,9 @@ export default function InventoryManagement() {
   const renderStatsIndicators = () => {
     if (statsLoading) {
       return (
-        <div className="flex flex-wrap gap-3 mb-5">
+        <div className="flex flex-wrap gap-3">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="flex items-center gap-2 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border animate-pulse">
+            <div key={i} className="flex items-center gap-2 bg-white/70 dark:bg-gray-800/70 px-3 py-2 rounded-lg animate-pulse">
               <div className="w-4 h-4 bg-gray-200 dark:bg-gray-700 rounded"></div>
               <div className="w-8 h-4 bg-gray-200 dark:bg-gray-700 rounded"></div>
               <div className="w-16 h-4 bg-gray-200 dark:bg-gray-700 rounded"></div>
@@ -124,56 +124,56 @@ export default function InventoryManagement() {
         value: stats?.totalItems || 0,
         icon: Package,
         color: 'text-emerald-600',
-        bgColor: 'bg-emerald-50 dark:bg-emerald-950',
+        bgColor: 'bg-emerald-100 dark:bg-emerald-900',
       },
       {
         title: 'Low Stock',
         value: stats?.lowStockItems || 0,
         icon: TrendingDown,
         color: 'text-orange-600',
-        bgColor: 'bg-orange-50 dark:bg-orange-950',
+        bgColor: 'bg-orange-100 dark:bg-orange-900',
       },
       {
         title: 'Out of Stock',
         value: stats?.outOfStockItems || 0,
         icon: AlertTriangle,
         color: 'text-red-600',
-        bgColor: 'bg-red-50 dark:bg-red-950',
+        bgColor: 'bg-red-100 dark:bg-red-900',
       },
       {
         title: 'In Stock',
         value: stats?.inStockItems || 0,
         icon: CheckCircle,
         color: 'text-green-600',
-        bgColor: 'bg-green-50 dark:bg-green-950',
+        bgColor: 'bg-green-100 dark:bg-green-900',
       },
       {
         title: 'Overstock',
         value: stats?.overstockItems || 0,
         icon: AlertCircle,
         color: 'text-purple-600',
-        bgColor: 'bg-purple-50 dark:bg-purple-950',
+        bgColor: 'bg-purple-100 dark:bg-purple-900',
       },
       {
         title: 'Reorder',
         value: stats?.reorderItems || 0,
         icon: ShoppingCart,
         color: 'text-amber-600',
-        bgColor: 'bg-amber-50 dark:bg-amber-950',
+        bgColor: 'bg-amber-100 dark:bg-amber-900',
       },
     ];
 
     return (
-      <div className="flex flex-wrap gap-3 mb-5">
+      <div className="flex flex-wrap gap-3">
         {statsIndicators.map((stat, index) => {
           const IconComponent = stat.icon;
           return (
-            <div key={index} className="flex items-center gap-2 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow">
+            <div key={index} className="flex items-center gap-2 bg-white/70 backdrop-blur-sm dark:bg-gray-800/70 px-3 py-2 rounded-lg hover:bg-white/90 dark:hover:bg-gray-800/90 transition-all">
               <div className={cn("p-1 rounded", stat.bgColor)}>
                 <IconComponent className={cn("w-4 h-4", stat.color)} />
               </div>
               <span className="font-semibold text-gray-900 dark:text-white">{stat.value}</span>
-              <span className="text-sm text-gray-500 dark:text-gray-400">{stat.title}</span>
+              <span className="text-sm text-gray-600 dark:text-gray-300">{stat.title}</span>
             </div>
           );
         })}
@@ -351,9 +351,9 @@ export default function InventoryManagement() {
 
   return (
     <div className="w-full max-w-[1500px] mx-auto space-y-4 overflow-x-hidden">
-      {/* Welcome Banner */}
+      {/* Welcome Banner with Stats Indicators */}
       <div className="bg-gradient-to-r from-emerald-50 to-teal-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-5 border border-emerald-200 dark:border-gray-600 mb-5">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-4">
             <div className="p-3 bg-white dark:bg-gray-800 rounded-full shadow-sm">
               <Boxes className="w-8 h-8 text-emerald-600" />
@@ -366,10 +366,10 @@ export default function InventoryManagement() {
             </div>
           </div>
         </div>
+        
+        {/* Stats Indicators inside banner */}
+        {renderStatsIndicators()}
       </div>
-
-      {/* Stats Indicators */}
-      {renderStatsIndicators()}
 
       {/* Navigation Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-5">
