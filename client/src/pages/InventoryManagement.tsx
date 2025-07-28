@@ -431,7 +431,7 @@ function InventoryManagement() {
                       }
                       className="mb-1"
                     >
-                      {item.stockStatus.replace('_', ' ')}
+                      {item.stockStatus ? item.stockStatus.replace('_', ' ') : 'Unknown'}
                     </Badge>
                     <p className="text-sm text-gray-500">${Number(item.totalValue || 0).toFixed(2)}</p>
                   </div>
