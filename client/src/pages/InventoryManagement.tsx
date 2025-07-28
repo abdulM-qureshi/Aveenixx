@@ -1320,30 +1320,78 @@ export default function InventoryManagement() {
       {/* Navigation Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-5">
         <div className="flex items-center gap-2 mb-4">
-          <div className="flex items-center gap-1 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
-            <BarChart3 className="w-4 h-4 text-emerald-600" />
-            <span className="text-sm font-medium">Overview</span>
-          </div>
-          <div className="flex items-center gap-1 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
-            <Package className="w-4 h-4 text-gray-500" />
-            <span className="text-sm font-medium">Stock</span>
-          </div>
-          <div className="flex items-center gap-1 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
-            <Warehouse className="w-4 h-4 text-gray-500" />
-            <span className="text-sm font-medium">Locations</span>
-          </div>
-          <div className="flex items-center gap-1 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
-            <Activity className="w-4 h-4 text-gray-500" />
-            <span className="text-sm font-medium">Movements</span>
-          </div>
-          <div className="flex items-center gap-1 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
-            <AlertTriangle className="w-4 h-4 text-gray-500" />
-            <span className="text-sm font-medium">Alerts</span>
-          </div>
-          <div className="flex items-center gap-1 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
-            <BarChart3 className="w-4 h-4 text-gray-500" />
-            <span className="text-sm font-medium">Analytics</span>
-          </div>
+          <button 
+            onClick={() => setActiveTab('overview')}
+            className={cn(
+              "flex items-center gap-1 px-3 py-2 rounded-lg border transition-all cursor-pointer",
+              activeTab === 'overview' 
+                ? "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800" 
+                : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
+            )}
+          >
+            <BarChart3 className={cn("w-4 h-4", activeTab === 'overview' ? "text-emerald-600" : "text-gray-500")} />
+            <span className={cn("text-sm font-medium", activeTab === 'overview' ? "text-emerald-900 dark:text-emerald-100" : "text-gray-700 dark:text-gray-300")}>Overview</span>
+          </button>
+          <button 
+            onClick={() => setActiveTab('stock')}
+            className={cn(
+              "flex items-center gap-1 px-3 py-2 rounded-lg border transition-all cursor-pointer",
+              activeTab === 'stock' 
+                ? "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800" 
+                : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
+            )}
+          >
+            <Package className={cn("w-4 h-4", activeTab === 'stock' ? "text-emerald-600" : "text-gray-500")} />
+            <span className={cn("text-sm font-medium", activeTab === 'stock' ? "text-emerald-900 dark:text-emerald-100" : "text-gray-700 dark:text-gray-300")}>Stock</span>
+          </button>
+          <button 
+            onClick={() => setActiveTab('locations')}
+            className={cn(
+              "flex items-center gap-1 px-3 py-2 rounded-lg border transition-all cursor-pointer",
+              activeTab === 'locations' 
+                ? "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800" 
+                : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
+            )}
+          >
+            <Warehouse className={cn("w-4 h-4", activeTab === 'locations' ? "text-emerald-600" : "text-gray-500")} />
+            <span className={cn("text-sm font-medium", activeTab === 'locations' ? "text-emerald-900 dark:text-emerald-100" : "text-gray-700 dark:text-gray-300")}>Locations</span>
+          </button>
+          <button 
+            onClick={() => setActiveTab('movements')}
+            className={cn(
+              "flex items-center gap-1 px-3 py-2 rounded-lg border transition-all cursor-pointer",
+              activeTab === 'movements' 
+                ? "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800" 
+                : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
+            )}
+          >
+            <Activity className={cn("w-4 h-4", activeTab === 'movements' ? "text-emerald-600" : "text-gray-500")} />
+            <span className={cn("text-sm font-medium", activeTab === 'movements' ? "text-emerald-900 dark:text-emerald-100" : "text-gray-700 dark:text-gray-300")}>Movements</span>
+          </button>
+          <button 
+            onClick={() => setActiveTab('alerts')}
+            className={cn(
+              "flex items-center gap-1 px-3 py-2 rounded-lg border transition-all cursor-pointer",
+              activeTab === 'alerts' 
+                ? "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800" 
+                : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
+            )}
+          >
+            <AlertTriangle className={cn("w-4 h-4", activeTab === 'alerts' ? "text-emerald-600" : "text-gray-500")} />
+            <span className={cn("text-sm font-medium", activeTab === 'alerts' ? "text-emerald-900 dark:text-emerald-100" : "text-gray-700 dark:text-gray-300")}>Alerts</span>
+          </button>
+          <button 
+            onClick={() => setActiveTab('analytics')}
+            className={cn(
+              "flex items-center gap-1 px-3 py-2 rounded-lg border transition-all cursor-pointer",
+              activeTab === 'analytics' 
+                ? "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800" 
+                : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
+            )}
+          >
+            <BarChart3 className={cn("w-4 h-4", activeTab === 'analytics' ? "text-emerald-600" : "text-gray-500")} />
+            <span className={cn("text-sm font-medium", activeTab === 'analytics' ? "text-emerald-900 dark:text-emerald-100" : "text-gray-700 dark:text-gray-300")}>Analytics</span>
+          </button>
         </div>
 
         <TabsList className="hidden">
