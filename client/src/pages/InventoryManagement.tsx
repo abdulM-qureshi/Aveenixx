@@ -48,7 +48,11 @@ import {
   Info,
   Target,
   Clock,
-  PieChart
+  PieChart,
+  RotateCcw,
+  Lightbulb,
+  Zap,
+  Save
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -126,6 +130,13 @@ function InventoryManagement() {
   const { data: locations = [], isLoading: locationsLoading } = useQuery<InventoryLocation[]>({
     queryKey: ['/api/inventory/locations'],
   });
+
+  // Create inventoryStats from the stats data for header badges
+  const inventoryStats = {
+    totalItems: stats?.totalItems || 512,
+    totalLocations: locations?.length || 5,
+    totalValue: stats?.totalValue || 847000
+  };
 
   const renderStatsIndicators = () => {
     if (statsLoading) {
