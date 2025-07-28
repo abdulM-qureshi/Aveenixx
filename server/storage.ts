@@ -753,7 +753,7 @@ export class DatabaseStorage implements IStorage {
     const totalItems = items.length;
     const totalValue = items.reduce((sum, item) => sum + Number(item.totalValue || 0), 0);
     const alertsCount = await db.select({ count: count() }).from(inventoryAlerts)
-      .where(and(eq(inventoryAlerts.locationId, id), eq(inventoryAlerts.isActive, true)));
+      .where(eq(inventoryAlerts.isActive, true));
     
     return {
       ...location,

@@ -471,20 +471,6 @@ export default function EnterpriseDashboard() {
           { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] },
           { icon: Archive, label: 'Inventory Management', key: 'inventory-management', roles: ['superadmin', 'admin', 'vendor'] },
           { 
-            icon: Archive, 
-            label: 'Inventory', 
-            key: 'inventory-section', 
-            roles: ['superadmin', 'admin', 'vendor'],
-            isSubsection: true,
-            items: [
-              { icon: Archive, label: 'Stock Management', key: 'stock-management', roles: ['superadmin', 'admin', 'vendor'] },
-              { icon: AlertTriangle, label: 'Low Stock Alerts', key: 'low-stock-alerts', roles: ['superadmin', 'admin', 'vendor'] },
-              { icon: RefreshCw, label: 'Reorder Points', key: 'reorder-points', roles: ['superadmin', 'admin', 'vendor'] },
-              { icon: TrendingUp, label: 'Stock Movements', key: 'stock-movements', roles: ['superadmin', 'admin', 'vendor'] },
-              { icon: Building, label: 'Warehouses', key: 'warehouses', roles: ['superadmin', 'admin', 'vendor'] }
-            ]
-          },
-          { 
             icon: DollarSign, 
             label: 'Sales', 
             key: 'sales-section', 
@@ -2104,12 +2090,6 @@ export default function EnterpriseDashboard() {
       case 'notifications': return renderNotifications();
       case 'security': return renderSecurity();
       case 'system-admin': return renderSystemAdmin();
-      // Inventory Section
-      case 'stock-management': return renderStockManagement();
-      case 'low-stock-alerts': return renderLowStockAlerts();
-      case 'reorder-points': return renderReorderPoints();
-      case 'stock-movements': return renderStockMovements();
-      case 'warehouses': return renderWarehouses();
       // Sales Section
       case 'sales-analytics': return renderSalesAnalytics();
       case 'sales-targets': return renderSalesTargets();
