@@ -403,7 +403,7 @@ export default function EnterpriseDashboard() {
         icon: ShoppingCart,
         items: [
           { icon: Heart, label: 'Favourites', key: 'favourites', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: Archive, label: 'Inventory Management', key: 'inventory-management', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Archive, label: 'Inventory', key: 'inventory-management', roles: ['superadmin', 'admin', 'vendor'] },
           { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'customer'] },
           { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'customer'] },
           { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
@@ -470,7 +470,7 @@ export default function EnterpriseDashboard() {
           { icon: Building, label: 'Module Management', key: 'module-management', roles: ['superadmin'] },
           { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] },
           { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] },
-          { icon: Archive, label: 'Inventory Management', key: 'inventory-management', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Archive, label: 'Inventory', key: 'inventory-management', roles: ['superadmin', 'admin', 'vendor'] },
           { 
             icon: DollarSign, 
             label: 'Sales', 
