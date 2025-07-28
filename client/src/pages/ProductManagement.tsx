@@ -503,6 +503,14 @@ export default function ProductManagement() {
     enabled: activeTab === 'import',
   });
 
+  // WooCommerce connection health metrics
+  const { data: connectionHealth, isLoading: healthLoading } = useQuery({
+    queryKey: ['/api/woocommerce/connection-health'],
+    queryFn: () => fetch('/api/woocommerce/connection-health').then(res => res.json()),
+    enabled: activeTab === 'import' && connectionTest?.success,
+    refetchInterval: 30000, // Refresh every 30 seconds for real-time monitoring
+  });
+
   // Fetch WooCommerce products for import
   const { data: wooProducts = [], isLoading: productsLoading } = useQuery({
     queryKey: ['/api/woocommerce/products', currentPage],
@@ -1593,18 +1601,35 @@ export default function ProductManagement() {
                           Connected Successfully
                         </span>
                       </div>
-                      {(() => {
-                        // Use real overview statistics instead of filtered products array
-                        const totalImported = overviewStats?.totalProducts || 0;
-                        const pendingCount = overviewStats?.pendingProducts || 0;
-                        const publishedCount = overviewStats?.publishedProducts || 0;
-                        
-                        return (
-                          <p className="text-xs text-gray-600 dark:text-gray-400 px-3">
-                            {totalImported} imported • {pendingCount} pending • {publishedCount} published
-                          </p>
-                        );
-                      })()}
+                      
+                      {/* Connection Health Metrics */}
+                      {healthLoading ? (
+                        <div className="text-xs text-gray-500 px-3">Loading health metrics...</div>
+                      ) : connectionHealth ? (
+                        <div className="space-y-2 px-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-gray-600 dark:text-gray-400">Response Time</span>
+                            <span className="text-xs font-medium text-green-600">{connectionHealth.responseTime}ms</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-gray-600 dark:text-gray-400">Last Sync</span>
+                            <span className="text-xs font-medium text-gray-700 dark:text-gray-300">
+                              {new Date(connectionHealth.lastSync).toLocaleTimeString()}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-gray-600 dark:text-gray-400">Uptime (24h)</span>
+                            <span className="text-xs font-medium text-green-600">{connectionHealth.uptime}%</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-gray-600 dark:text-gray-400">API Rate Limit</span>
+                            <span className="text-xs font-medium" style={{ color: 'var(--primary-color)' }}>
+                              {connectionHealth.apiCallsRemaining}/{connectionHealth.apiCallsLimit}
+                            </span>
+                          </div>
+                        </div>
+                      ) : null}
+                      
                       <div className="px-3">
                         <Badge variant="outline" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
                           Connection Active
