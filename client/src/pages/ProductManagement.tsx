@@ -1046,40 +1046,7 @@ export default function ProductManagement() {
 
       </div>
 
-      {/* Daily Activity Summary */}
-      {!isLoadingStats && overviewStats && (
-        <div className="bg-gradient-to-r from-amber-50 to-orange-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-4 border border-amber-200 dark:border-gray-600">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm">
-                <Activity className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Today's Activity</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300">Last 24 hours workflow activity</p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-4">
-              <div className="text-center">
-                <div className="text-xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats.importedToday || 0}</div>
-                <div className="text-xs text-gray-600 dark:text-gray-400">Imported</div>
-              </div>
-              <div className="text-center">
-                <div className="text-xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats.approvedToday || 0}</div>
-                <div className="text-xs text-gray-600 dark:text-gray-400">Approved</div>
-              </div>
-              <div className="text-center">
-                <div className="text-xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats.publishedToday || 0}</div>
-                <div className="text-xs text-gray-600 dark:text-gray-400">Published</div>
-              </div>
-              <div className="text-center">
-                <div className="text-xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats.processedToday || 0}</div>
-                <div className="text-xs text-gray-600 dark:text-gray-400">Processed</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+
 
       {/* Product Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
@@ -1697,59 +1664,39 @@ export default function ProductManagement() {
                   </div>
                   
                   <div className="space-y-2">
-                    {/* Imported Today - Real Data */}
-                    {(() => {
-                      const totalImported = importedIds.length || 0;
-                      
-                      return (
-                        <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
-                          <span className="text-green-800 dark:text-green-200 font-medium">✅ Imported Today</span>
-                          <span className="text-green-800 dark:text-green-200 font-bold">{totalImported}</span>
-                        </div>
-                      );
-                    })()}
+                    {/* Imported Today - Using Backend Daily Metrics */}
+                    <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
+                      <span className="text-green-800 dark:text-green-200 font-medium">✅ Imported Today</span>
+                      <span className="text-green-800 dark:text-green-200 font-bold">{overviewStats?.importedToday || 0}</span>
+                    </div>
                     
-                    {/* Current Page Status */}
-                    {(() => {
-                      const totalProducts = wooProducts?.length || 0;
-                      const importedCount = wooProducts?.filter((product: WooCommerceProduct) => importedIds.includes(product.id.toString())).length || 0;
-                      const availableCount = totalProducts - importedCount;
-                      
-                      return (
-                        <>
-                          <div className="flex items-center justify-between p-2 bg-blue-50 dark:bg-blue-900/20 rounded text-sm">
-                            <span className="text-blue-800 dark:text-blue-200 font-medium">Pending Approval</span>
-                            <span className="text-blue-800 dark:text-blue-200 font-bold">{overviewStats?.pendingProducts || 0}</span>
-                          </div>
+                    {/* Approved Today - New Daily Metric */}
+                    <div className="flex items-center justify-between p-2 bg-blue-50 dark:bg-blue-900/20 rounded text-sm">
+                      <span className="text-blue-800 dark:text-blue-200 font-medium">Approved Today</span>
+                      <span className="text-blue-800 dark:text-blue-200 font-bold">{overviewStats?.approvedToday || 0}</span>
+                    </div>
+                    
+                    {/* Published Today - New Daily Metric */}
+                    <div className="flex items-center justify-between p-2 bg-purple-50 dark:bg-purple-900/20 rounded text-sm">
+                      <span className="text-purple-800 dark:text-purple-200 font-medium">Published Today</span>
+                      <span className="text-purple-800 dark:text-purple-200 font-bold">{overviewStats?.publishedToday || 0}</span>
+                    </div>
+                    
+                    {/* Processed Today - Total Daily Activity */}
+                    <div className="flex items-center justify-between p-2 bg-orange-50 dark:bg-orange-900/20 rounded text-sm">
+                      <span className="text-orange-800 dark:text-orange-200 font-medium">Processed Today</span>
+                      <span className="text-orange-800 dark:text-orange-200 font-bold">{overviewStats?.processedToday || 0}</span>
+                    </div>
                           
-                          <div className="flex items-center justify-between p-2 bg-red-50 dark:bg-red-900/20 rounded text-sm">
-                            <span className="text-red-800 dark:text-red-200 font-medium">Rejected</span>
-                            <span className="text-red-800 dark:text-red-200 font-bold">{overviewStats?.rejectedProducts || 0}</span>
-                          </div>
-                          
-                          <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
-                            {(() => {
-                              const totalImported = wooProducts?.filter((product: WooCommerceProduct) => importedIds.includes(product.id.toString())).length || 0;
-                              const currentTime = new Date().toLocaleTimeString('en-US', { 
-                                hour: '2-digit', 
-                                minute: '2-digit',
-                                hour12: true 
-                              });
-                              
-                              return (
-                                <p className="text-xs text-gray-600 dark:text-gray-400">
-                                  <span className="font-medium" style={{ color: 'var(--primary-color)' }}>
-                                    Live Connection Active
-                                  </span>
-                                  <br />
-                                  {overviewStats?.publishedProducts || 0} products published to store
-                                </p>
-                              );
-                            })()}
-                          </div>
-                        </>
-                      );
-                    })()}
+                    <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
+                      <p className="text-xs text-gray-600 dark:text-gray-400">
+                        <span className="font-medium" style={{ color: 'var(--primary-color)' }}>
+                          Live Connection Active
+                        </span>
+                        <br />
+                        {overviewStats?.publishedProducts || 0} products published to store
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
