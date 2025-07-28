@@ -827,21 +827,6 @@ export default function ProductManagement() {
           </div>
           
           <div className="hidden md:flex items-center gap-2">
-            <Button 
-              onClick={() => {
-                apiRequest('/api/product-management/fix-product-types', 'POST').then((result: any) => {
-                  toast({ title: 'Product Types Fixed', description: result.message });
-                  queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
-                }).catch((error: any) => {
-                  toast({ title: 'Error', description: 'Failed to fix product types', variant: 'destructive' });
-                });
-              }}
-              variant="outline"
-              className="bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:border-blue-800 dark:text-blue-300"
-            >
-              <RefreshCw className="w-4 h-4 mr-2" />
-              Fix Product Types
-            </Button>
             
             {selectedProducts.length > 0 && (
               <>
