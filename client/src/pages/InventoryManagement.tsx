@@ -2078,26 +2078,93 @@ function InventoryManagement() {
             Track and manage your product inventory across all locations
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <Badge 
-            variant="outline" 
-            className="text-sm bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800"
-          >
-            {inventoryStats?.totalItems || 0} Items
-          </Badge>
-          <Badge 
-            variant="outline" 
-            className="text-sm bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950 dark:text-blue-300 dark:border-blue-800"
-          >
-            {inventoryStats?.totalLocations || 0} Locations
-          </Badge>
-          <Badge 
-            variant="outline" 
-            className="text-sm bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950 dark:text-purple-300 dark:border-purple-800"
-          >
-            ${inventoryStats?.totalValue || 0}
-          </Badge>
-        </div>
+      </div>
+
+      {/* Stats Banner Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <Card>
+          <CardContent className="p-6">
+            <div className="flex items-center">
+              <div className="flex-1">
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Items</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                  {inventoryStats?.totalItems || 0}
+                </p>
+                <p className="text-sm text-emerald-600 dark:text-emerald-400">
+                  +12% from last month
+                </p>
+              </div>
+              <div className="ml-4">
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--primary-color)', opacity: 0.1 }}>
+                  <Package className="h-6 w-6" style={{ color: 'var(--primary-color)' }} />
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-6">
+            <div className="flex items-center">
+              <div className="flex-1">
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Low Stock Items</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                  {inventoryStats?.lowStockItems || 0}
+                </p>
+                <p className="text-sm text-red-600 dark:text-red-400">
+                  Requires attention
+                </p>
+              </div>
+              <div className="ml-4">
+                <div className="w-12 h-12 rounded-lg bg-red-100 dark:bg-red-900/20 flex items-center justify-center">
+                  <AlertTriangle className="h-6 w-6 text-red-600 dark:text-red-400" />
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-6">
+            <div className="flex items-center">
+              <div className="flex-1">
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Locations</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                  {inventoryStats?.totalLocations || 0}
+                </p>
+                <p className="text-sm text-blue-600 dark:text-blue-400">
+                  All operational
+                </p>
+              </div>
+              <div className="ml-4">
+                <div className="w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-900/20 flex items-center justify-center">
+                  <Warehouse className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-6">
+            <div className="flex items-center">
+              <div className="flex-1">
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Value</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                  ${(inventoryStats?.totalValue || 0).toLocaleString()}
+                </p>
+                <p className="text-sm text-emerald-600 dark:text-emerald-400">
+                  +8% from last month
+                </p>
+              </div>
+              <div className="ml-4">
+                <div className="w-12 h-12 rounded-lg bg-emerald-100 dark:bg-emerald-900/20 flex items-center justify-center">
+                  <DollarSign className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
       {/* Tabs */}

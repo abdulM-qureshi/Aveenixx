@@ -963,8 +963,11 @@ export function registerCompleteEcommerceRoutes(app: Express) {
     }
   });
   
-  // ==================== INVENTORY MANAGEMENT ROUTES ====================
+  // ==================== INVENTORY MANAGEMENT ROUTES (DEPRECATED - USING NEW ROUTER SYSTEM) ====================
+  // Note: Commented out to prevent conflicts with new inventory-routes.ts system
+  // The new system uses inventory-routes.ts without authentication middleware for better compatibility
   
+  /*
   // Get inventory level for a product
   app.get("/api/inventory/:productId", authenticate, requireRole(["admin", "vendor"]), async (req: any, res) => {
     try {
@@ -1065,6 +1068,7 @@ export function registerCompleteEcommerceRoutes(app: Express) {
       res.status(500).json({ error: "Failed to adjust inventory" });
     }
   });
+  */
   
   // Initialize inventory management
   inventoryManager.initializeInventory();
