@@ -188,54 +188,54 @@ const SalesManagement = () => {
           </div>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mt-6">
-          <div className="bg-white/20 rounded-lg p-4 text-center">
-            <div className="flex items-center justify-center space-x-2 mb-2">
-              <DollarSign className="h-4 w-4 text-emerald-200" />
-              <span className="text-2xl font-bold">{isLoading ? '0' : stats.totalRevenue.toLocaleString()}</span>
+        {/* Stats Indicators */}
+        <div className="flex flex-wrap gap-3 mt-6">
+          <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm dark:bg-gray-800/70 px-3 py-2 rounded-lg hover:bg-white/90 dark:hover:bg-gray-800/90 transition-all">
+            <div className="p-1 rounded bg-emerald-100 dark:bg-emerald-900">
+              <DollarSign className="w-4 h-4 text-emerald-600" />
             </div>
-            <p className="text-sm text-emerald-100">Total Revenue</p>
+            <span className="font-semibold text-gray-900 dark:text-white">{isLoading ? '0' : stats.totalRevenue.toLocaleString()}</span>
+            <span className="text-sm text-gray-600 dark:text-gray-300">Total Revenue</span>
           </div>
 
-          <div className="bg-white/20 rounded-lg p-4 text-center">
-            <div className="flex items-center justify-center space-x-2 mb-2">
-              <TrendingUp className="h-4 w-4 text-emerald-200" />
-              <span className="text-2xl font-bold">{isLoading ? '0' : stats.monthlyGrowth}%</span>
+          <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm dark:bg-gray-800/70 px-3 py-2 rounded-lg hover:bg-white/90 dark:hover:bg-gray-800/90 transition-all">
+            <div className="p-1 rounded bg-blue-100 dark:bg-blue-900">
+              <TrendingUp className="w-4 h-4 text-blue-600" />
             </div>
-            <p className="text-sm text-emerald-100">Growth Rate</p>
+            <span className="font-semibold text-gray-900 dark:text-white">{isLoading ? '0' : stats.monthlyGrowth}%</span>
+            <span className="text-sm text-gray-600 dark:text-gray-300">Growth Rate</span>
           </div>
 
-          <div className="bg-white/20 rounded-lg p-4 text-center">
-            <div className="flex items-center justify-center space-x-2 mb-2">
-              <ShoppingCart className="h-4 w-4 text-emerald-200" />
-              <span className="text-2xl font-bold">{isLoading ? '0' : stats.totalOrders}</span>
+          <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm dark:bg-gray-800/70 px-3 py-2 rounded-lg hover:bg-white/90 dark:hover:bg-gray-800/90 transition-all">
+            <div className="p-1 rounded bg-green-100 dark:bg-green-900">
+              <ShoppingCart className="w-4 h-4 text-green-600" />
             </div>
-            <p className="text-sm text-emerald-100">Total Orders</p>
+            <span className="font-semibold text-gray-900 dark:text-white">{isLoading ? '0' : stats.totalOrders}</span>
+            <span className="text-sm text-gray-600 dark:text-gray-300">Total Orders</span>
           </div>
 
-          <div className="bg-white/20 rounded-lg p-4 text-center">
-            <div className="flex items-center justify-center space-x-2 mb-2">
-              <Target className="h-4 w-4 text-emerald-200" />
-              <span className="text-2xl font-bold">${isLoading ? '0' : stats.averageOrderValue}</span>
+          <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm dark:bg-gray-800/70 px-3 py-2 rounded-lg hover:bg-white/90 dark:hover:bg-gray-800/90 transition-all">
+            <div className="p-1 rounded bg-purple-100 dark:bg-purple-900">
+              <Target className="w-4 h-4 text-purple-600" />
             </div>
-            <p className="text-sm text-emerald-100">Avg Order</p>
+            <span className="font-semibold text-gray-900 dark:text-white">${isLoading ? '0' : stats.averageOrderValue}</span>
+            <span className="text-sm text-gray-600 dark:text-gray-300">Avg Order</span>
           </div>
 
-          <div className="bg-white/20 rounded-lg p-4 text-center">
-            <div className="flex items-center justify-center space-x-2 mb-2">
-              <Users className="h-4 w-4 text-emerald-200" />
-              <span className="text-2xl font-bold">{isLoading ? '0' : stats.activeCustomers}</span>
+          <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm dark:bg-gray-800/70 px-3 py-2 rounded-lg hover:bg-white/90 dark:hover:bg-gray-800/90 transition-all">
+            <div className="p-1 rounded bg-orange-100 dark:bg-orange-900">
+              <Users className="w-4 h-4 text-orange-600" />
             </div>
-            <p className="text-sm text-emerald-100">Active Customers</p>
+            <span className="font-semibold text-gray-900 dark:text-white">{isLoading ? '0' : stats.activeCustomers}</span>
+            <span className="text-sm text-gray-600 dark:text-gray-300">Active Customers</span>
           </div>
 
-          <div className="bg-white/20 rounded-lg p-4 text-center">
-            <div className="flex items-center justify-center space-x-2 mb-2">
-              <Activity className="h-4 w-4 text-emerald-200" />
-              <span className="text-2xl font-bold">{isLoading ? '0' : stats.conversionRate}%</span>
+          <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm dark:bg-gray-800/70 px-3 py-2 rounded-lg hover:bg-white/90 dark:hover:bg-gray-800/90 transition-all">
+            <div className="p-1 rounded bg-amber-100 dark:bg-amber-900">
+              <Activity className="w-4 h-4 text-amber-600" />
             </div>
-            <p className="text-sm text-emerald-100">Conversion</p>
+            <span className="font-semibold text-gray-900 dark:text-white">{isLoading ? '0' : stats.conversionRate}%</span>
+            <span className="text-sm text-gray-600 dark:text-gray-300">Conversion</span>
           </div>
         </div>
       </div>
