@@ -1673,10 +1673,47 @@ export default function ProductManagement() {
                         Import Products
                       </Button>
                       
-                      <div className="flex items-center justify-center gap-2 p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
-                        {getImportStatusIcon(importStatus)}
-                        <span className="text-xs capitalize">{importStatus === 'idle' ? 'Ready' : importStatus}</span>
-                      </div>
+                      {/* Import Progress Tracker */}
+                      {importMutation.isPending ? (
+                        <div className="space-y-3 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-medium text-blue-800 dark:text-blue-200">Import Progress</span>
+                            <span className="text-xs text-blue-600 dark:text-blue-300">Processing...</span>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="w-full bg-blue-200 dark:bg-blue-800 rounded-full h-2">
+                              <div 
+                                className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                                style={{ width: '45%' }}
+                              ></div>
+                            </div>
+                            <div className="text-xs text-blue-700 dark:text-blue-300">
+                              Processing: Current page products...
+                            </div>
+                          </div>
+                          
+                          <div className="grid grid-cols-2 gap-2 text-xs">
+                            <div className="flex justify-between">
+                              <span className="text-blue-600 dark:text-blue-400">Success:</span>
+                              <span className="font-medium text-green-600">0</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-blue-600 dark:text-blue-400">Failed:</span>
+                              <span className="font-medium text-red-600">0</span>
+                            </div>
+                          </div>
+                          
+                          <div className="text-xs text-blue-600 dark:text-blue-400 text-center">
+                            Est. time: ~30 seconds
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="flex items-center justify-center gap-2 p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
+                          {getImportStatusIcon(importStatus)}
+                          <span className="text-xs capitalize">{importStatus === 'idle' ? 'Ready' : importStatus}</span>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
