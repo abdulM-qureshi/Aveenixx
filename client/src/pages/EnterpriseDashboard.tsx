@@ -474,20 +474,6 @@ export default function EnterpriseDashboard() {
           { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] },
           { icon: Archive, label: 'Inventory', key: 'inventory-management', roles: ['superadmin', 'admin', 'vendor'] },
           { icon: DollarSign, label: 'Sales', key: 'sales-management', roles: ['superadmin', 'admin', 'vendor'] },
-          { 
-            icon: DollarSign, 
-            label: 'Sales', 
-            key: 'sales-section', 
-            roles: ['superadmin', 'admin', 'vendor'],
-            isSubsection: true,
-            items: [
-              { icon: TrendingUp, label: 'Sales Analytics', key: 'sales-analytics', roles: ['superadmin', 'admin', 'vendor'] },
-              { icon: Target, label: 'Sales Targets', key: 'sales-targets', roles: ['superadmin', 'admin', 'vendor'] },
-              { icon: Users, label: 'Customer Insights', key: 'customer-insights', roles: ['superadmin', 'admin', 'vendor'] },
-              { icon: BarChart3, label: 'Performance Reports', key: 'performance-reports', roles: ['superadmin', 'admin', 'vendor'] },
-              { icon: DollarSign, label: 'Revenue Tracking', key: 'revenue-tracking', roles: ['superadmin', 'admin', 'vendor'] }
-            ]
-          },
           { icon: Shield, label: 'System Admin', key: 'system-admin', roles: ['superadmin'] },
           { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
           { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] }
