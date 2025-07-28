@@ -103,29 +103,28 @@ export default function InventoryManagement() {
     queryKey: ['/api/inventory/locations'],
   });
 
-  const renderStatsCards = () => {
+  const renderStatsIndicators = () => {
     if (statsLoading) {
       return (
-        <div className="grid grid-cols-6 gap-4 mb-6">
+        <div className="flex flex-wrap gap-3 mb-5">
           {Array.from({ length: 6 }).map((_, i) => (
-            <Card key={i} className="animate-pulse">
-              <CardContent className="p-4">
-                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded mb-2"></div>
-                <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded"></div>
-              </CardContent>
-            </Card>
+            <div key={i} className="flex items-center gap-2 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border animate-pulse">
+              <div className="w-4 h-4 bg-gray-200 dark:bg-gray-700 rounded"></div>
+              <div className="w-8 h-4 bg-gray-200 dark:bg-gray-700 rounded"></div>
+              <div className="w-16 h-4 bg-gray-200 dark:bg-gray-700 rounded"></div>
+            </div>
           ))}
         </div>
       );
     }
 
-    const statsCards = [
+    const statsIndicators = [
       {
         title: 'Total Items',
         value: stats?.totalItems || 0,
         icon: Package,
-        color: 'text-blue-600',
-        bgColor: 'bg-blue-50 dark:bg-blue-950',
+        color: 'text-emerald-600',
+        bgColor: 'bg-emerald-50 dark:bg-emerald-950',
       },
       {
         title: 'Low Stock',
@@ -159,29 +158,23 @@ export default function InventoryManagement() {
         title: 'Reorder',
         value: stats?.reorderItems || 0,
         icon: ShoppingCart,
-        color: 'text-indigo-600',
-        bgColor: 'bg-indigo-50 dark:bg-indigo-950',
+        color: 'text-amber-600',
+        bgColor: 'bg-amber-50 dark:bg-amber-950',
       },
     ];
 
     return (
-      <div className="grid grid-cols-6 gap-4 mb-6">
-        {statsCards.map((stat, index) => {
+      <div className="flex flex-wrap gap-3 mb-5">
+        {statsIndicators.map((stat, index) => {
           const IconComponent = stat.icon;
           return (
-            <Card key={index} className="hover:shadow-md transition-shadow">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-muted-foreground">{stat.title}</p>
-                    <p className="text-2xl font-bold">{stat.value}</p>
-                  </div>
-                  <div className={cn("p-2 rounded-lg", stat.bgColor)}>
-                    <IconComponent className={cn("h-5 w-5", stat.color)} />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <div key={index} className="flex items-center gap-2 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow">
+              <div className={cn("p-1 rounded", stat.bgColor)}>
+                <IconComponent className={cn("w-4 h-4", stat.color)} />
+              </div>
+              <span className="font-semibold text-gray-900 dark:text-white">{stat.value}</span>
+              <span className="text-sm text-gray-500 dark:text-gray-400">{stat.title}</span>
+            </div>
           );
         })}
       </div>
@@ -357,48 +350,63 @@ export default function InventoryManagement() {
   );
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      {/* Header */}
-      <div className="flex items-center space-x-3 mb-6">
-        <div className="p-2 bg-blue-50 dark:bg-blue-950 rounded-lg">
-          <Boxes className="h-6 w-6 text-blue-600" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-bold">Inventory Management</h1>
-          <p className="text-muted-foreground">Monitor and manage your inventory across all locations</p>
+    <div className="w-full max-w-[1500px] mx-auto space-y-4 overflow-x-hidden">
+      {/* Welcome Banner */}
+      <div className="bg-gradient-to-r from-emerald-50 to-teal-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-5 border border-emerald-200 dark:border-gray-600 mb-5">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="p-3 bg-white dark:bg-gray-800 rounded-full shadow-sm">
+              <Boxes className="w-8 h-8 text-emerald-600" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Inventory Management</h2>
+              <p className="text-gray-600 dark:text-gray-300 mt-1">
+                Monitor and manage your inventory across all locations
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Stats Cards */}
-      {renderStatsCards()}
+      {/* Stats Indicators */}
+      {renderStatsIndicators()}
 
       {/* Navigation Tabs */}
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="grid w-full grid-cols-6">
-          <TabsTrigger value="overview" className="flex items-center space-x-2">
-            <BarChart3 className="h-4 w-4" />
-            <span>Overview</span>
-          </TabsTrigger>
-          <TabsTrigger value="stock" className="flex items-center space-x-2">
-            <Package className="h-4 w-4" />
-            <span>Stock</span>
-          </TabsTrigger>
-          <TabsTrigger value="locations" className="flex items-center space-x-2">
-            <Warehouse className="h-4 w-4" />
-            <span>Locations</span>
-          </TabsTrigger>
-          <TabsTrigger value="movements" className="flex items-center space-x-2">
-            <Activity className="h-4 w-4" />
-            <span>Movements</span>
-          </TabsTrigger>
-          <TabsTrigger value="alerts" className="flex items-center space-x-2">
-            <AlertTriangle className="h-4 w-4" />
-            <span>Alerts</span>
-          </TabsTrigger>
-          <TabsTrigger value="analytics" className="flex items-center space-x-2">
-            <BarChart3 className="h-4 w-4" />
-            <span>Analytics</span>
-          </TabsTrigger>
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-5">
+        <div className="flex items-center gap-2 mb-4">
+          <div className="flex items-center gap-1 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
+            <BarChart3 className="w-4 h-4 text-emerald-600" />
+            <span className="text-sm font-medium">Overview</span>
+          </div>
+          <div className="flex items-center gap-1 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
+            <Package className="w-4 h-4 text-gray-500" />
+            <span className="text-sm font-medium">Stock</span>
+          </div>
+          <div className="flex items-center gap-1 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
+            <Warehouse className="w-4 h-4 text-gray-500" />
+            <span className="text-sm font-medium">Locations</span>
+          </div>
+          <div className="flex items-center gap-1 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
+            <Activity className="w-4 h-4 text-gray-500" />
+            <span className="text-sm font-medium">Movements</span>
+          </div>
+          <div className="flex items-center gap-1 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
+            <AlertTriangle className="w-4 h-4 text-gray-500" />
+            <span className="text-sm font-medium">Alerts</span>
+          </div>
+          <div className="flex items-center gap-1 bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
+            <BarChart3 className="w-4 h-4 text-gray-500" />
+            <span className="text-sm font-medium">Analytics</span>
+          </div>
+        </div>
+
+        <TabsList className="hidden">
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="stock">Stock</TabsTrigger>
+          <TabsTrigger value="locations">Locations</TabsTrigger>
+          <TabsTrigger value="movements">Movements</TabsTrigger>
+          <TabsTrigger value="alerts">Alerts</TabsTrigger>
+          <TabsTrigger value="analytics">Analytics</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview">{renderOverviewTab()}</TabsContent>
