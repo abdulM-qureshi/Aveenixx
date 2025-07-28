@@ -2070,53 +2070,56 @@ function InventoryManagement() {
 
   return (
     <div className="space-y-5 p-5">
-      {/* Professional Header Banner */}
-      <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-900 border-0">
+      {/* Professional Header Banner - Matching Product Management Design */}
+      <Card className="bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-gray-800 dark:to-gray-900 border-0">
         <CardContent className="p-5">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--primary-color)', opacity: 0.1 }}>
-                <Package className="h-6 w-6" style={{ color: 'var(--primary-color)' }} />
-              </div>
-              <div>
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Inventory Management</h1>
-                <p className="text-gray-600 dark:text-gray-400">Track and manage your product inventory across all locations</p>
-              </div>
+          {/* Header Section */}
+          <div className="flex items-center gap-3 mb-4">
+            <div className="p-2 rounded-lg bg-emerald-100 dark:bg-emerald-900">
+              <Package className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Inventory Management</h1>
+              <p className="text-gray-600 dark:text-gray-400">Track and manage your product inventory across all locations</p>
             </div>
           </div>
 
-          {/* Professional Stats Badges */}
-          <div className="flex flex-wrap gap-3">
-            <div className="flex items-center gap-2 px-3 py-2 bg-white/50 dark:bg-gray-800/50 rounded-lg border border-white/20 dark:border-gray-700/20">
-              <div className="p-1 rounded" style={{ backgroundColor: 'var(--primary-color)', opacity: 0.1 }}>
-                <Package className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-              </div>
-              <span className="text-2xl font-bold text-gray-900 dark:text-white">512</span>
+          {/* Professional Stats Badges Row */}
+          <div className="flex flex-wrap gap-3 mb-4">
+            <div className="flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-gray-800/80 rounded-lg border border-emerald-200/50 dark:border-emerald-700/50 hover:bg-white dark:hover:bg-gray-800 transition-colors">
+              <Package className="w-4 h-4 text-emerald-600" />
+              <span className="text-lg font-bold text-gray-900 dark:text-white">{stats?.totalItems || 512}</span>
               <span className="text-sm text-gray-600 dark:text-gray-300">Total Items</span>
             </div>
 
-            <div className="flex items-center gap-2 px-3 py-2 bg-white/50 dark:bg-gray-800/50 rounded-lg border border-white/20 dark:border-gray-700/20">
-              <div className="p-1 rounded bg-red-100 dark:bg-red-900">
-                <AlertTriangle className="w-4 h-4 text-red-600" />
-              </div>
-              <span className="text-2xl font-bold text-gray-900 dark:text-white">0</span>
-              <span className="text-sm text-gray-600 dark:text-gray-300">Low Stock Items</span>
+            <div className="flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-gray-800/80 rounded-lg border border-emerald-200/50 dark:border-emerald-700/50 hover:bg-white dark:hover:bg-gray-800 transition-colors">
+              <AlertTriangle className="w-4 h-4 text-red-600" />
+              <span className="text-lg font-bold text-gray-900 dark:text-white">{stats?.lowStockItems || 0}</span>
+              <span className="text-sm text-gray-600 dark:text-gray-300">Low Stock</span>
             </div>
 
-            <div className="flex items-center gap-2 px-3 py-2 bg-white/50 dark:bg-gray-800/50 rounded-lg border border-white/20 dark:border-gray-700/20">
-              <div className="p-1 rounded bg-blue-100 dark:bg-blue-900">
-                <Warehouse className="w-4 h-4 text-blue-600" />
-              </div>
-              <span className="text-2xl font-bold text-gray-900 dark:text-white">5</span>
-              <span className="text-sm text-gray-600 dark:text-gray-300">Total Locations</span>
+            <div className="flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-gray-800/80 rounded-lg border border-emerald-200/50 dark:border-emerald-700/50 hover:bg-white dark:hover:bg-gray-800 transition-colors">
+              <Warehouse className="w-4 h-4 text-blue-600" />
+              <span className="text-lg font-bold text-gray-900 dark:text-white">{locations?.length || 5}</span>
+              <span className="text-sm text-gray-600 dark:text-gray-300">Locations</span>
             </div>
 
-            <div className="flex items-center gap-2 px-3 py-2 bg-white/50 dark:bg-gray-800/50 rounded-lg border border-white/20 dark:border-gray-700/20">
-              <div className="p-1 rounded" style={{ backgroundColor: 'var(--primary-color)', opacity: 0.1 }}>
-                <DollarSign className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-              </div>
-              <span className="text-2xl font-bold text-gray-900 dark:text-white">$847,000</span>
+            <div className="flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-gray-800/80 rounded-lg border border-emerald-200/50 dark:border-emerald-700/50 hover:bg-white dark:hover:bg-gray-800 transition-colors">
+              <DollarSign className="w-4 h-4 text-emerald-600" />
+              <span className="text-lg font-bold text-gray-900 dark:text-white">${(stats?.totalValue || 847000).toLocaleString()}</span>
               <span className="text-sm text-gray-600 dark:text-gray-300">Total Value</span>
+            </div>
+
+            <div className="flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-gray-800/80 rounded-lg border border-emerald-200/50 dark:border-emerald-700/50 hover:bg-white dark:hover:bg-gray-800 transition-colors">
+              <Activity className="w-4 h-4 text-purple-600" />
+              <span className="text-lg font-bold text-gray-900 dark:text-white">{stats?.todaysMovements || 0}</span>
+              <span className="text-sm text-gray-600 dark:text-gray-300">Today's Movements</span>
+            </div>
+
+            <div className="flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-gray-800/80 rounded-lg border border-emerald-200/50 dark:border-emerald-700/50 hover:bg-white dark:hover:bg-gray-800 transition-colors">
+              <Bell className="w-4 h-4 text-orange-600" />
+              <span className="text-lg font-bold text-gray-900 dark:text-white">{stats?.alertsCount || 0}</span>
+              <span className="text-sm text-gray-600 dark:text-gray-300">Active Alerts</span>
             </div>
           </div>
         </CardContent>
