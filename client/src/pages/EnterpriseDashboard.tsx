@@ -5,6 +5,7 @@ import { useLocalization } from '@/components/providers/LocalizationProvider';
 import UniversalSearch from '@/components/UniversalSearch';
 import ProductManagement from './ProductManagement';
 import InventoryManagement from './InventoryManagement';
+import SalesManagement from './SalesManagement';
 import { 
   LayoutDashboard, 
   ShoppingCart, 
@@ -407,6 +408,7 @@ export default function EnterpriseDashboard() {
           { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'customer'] },
           { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'customer'] },
           { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
+          { icon: DollarSign, label: 'Sales', key: 'sales-management', roles: ['superadmin', 'admin', 'vendor'] },
           { icon: Star, label: 'Wishlist', key: 'wishlist', roles: ['superadmin', 'admin', 'customer'] }
         ]
       },
@@ -471,6 +473,7 @@ export default function EnterpriseDashboard() {
           { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] },
           { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] },
           { icon: Archive, label: 'Inventory', key: 'inventory-management', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: DollarSign, label: 'Sales', key: 'sales-management', roles: ['superadmin', 'admin', 'vendor'] },
           { 
             icon: DollarSign, 
             label: 'Sales', 
@@ -2067,6 +2070,7 @@ export default function EnterpriseDashboard() {
       case 'payments': return renderPayments();
       case 'product-management': return renderProductManagement();
       case 'inventory-management': return renderInventoryManagement();
+      case 'sales-management': return renderSalesManagement();
       case 'ai-assistant': return renderAIAssistant();
       case 'crm': return renderCRM();
       case 'invoicing': return renderInvoicing();
@@ -2518,6 +2522,7 @@ export default function EnterpriseDashboard() {
   
   const renderProductManagement = () => <ProductManagement />;
   const renderInventoryManagement = () => <InventoryManagement />;
+  const renderSalesManagement = () => <SalesManagement />;
   
   const renderFavourites = () => (
     <div className="space-y-6">

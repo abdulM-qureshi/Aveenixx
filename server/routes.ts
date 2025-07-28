@@ -2641,6 +2641,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use('/api/notifications', notificationsRoutes);
   app.use('/api/inventory', inventoryRoutes);
 
+  // Sales Dashboard Stats API
+  app.get('/api/sales/dashboard/stats', async (req, res) => {
+    try {
+      // Return empty stats for now (following no dummy data policy)
+      const salesStats = {
+        totalRevenue: 0,
+        monthlyGrowth: 0,
+        totalOrders: 0,
+        averageOrderValue: 0,
+        activeCustomers: 0,
+        conversionRate: 0
+      };
+      
+      res.json(salesStats);
+    } catch (error) {
+      console.error('Error fetching sales dashboard stats:', error);
+      res.status(500).json({ error: 'Failed to fetch sales dashboard stats' });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;
