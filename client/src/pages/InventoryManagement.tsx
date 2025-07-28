@@ -811,7 +811,7 @@ export default function InventoryManagement() {
             Alert Settings
           </Button>
           <Button variant="outline" className="flex items-center gap-2">
-            <MarkRead className="h-4 w-4" />
+            <CheckCircle className="h-4 w-4" />
             Mark All Read
           </Button>
         </div>

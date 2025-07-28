@@ -403,6 +403,7 @@ export default function EnterpriseDashboard() {
         icon: ShoppingCart,
         items: [
           { icon: Heart, label: 'Favourites', key: 'favourites', roles: ['superadmin', 'admin', 'customer'] },
+          { icon: Archive, label: 'Inventory Management', key: 'inventory-management', roles: ['superadmin', 'admin', 'vendor'] },
           { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'customer'] },
           { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'customer'] },
           { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
