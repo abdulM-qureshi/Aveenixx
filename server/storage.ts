@@ -1,12 +1,17 @@
 import { 
   users, products, categories, orders, orderItems, reviews, wishlist, cart, 
   addresses, promoCodes, vendors, productAttributes, attributeValues,
+  inventoryLocations, inventoryItems, stockMovements, inventoryAlerts, stockTransfers,
   type User, type InsertUser, type Product, type InsertProduct, 
   type Category, type InsertCategory, type Order, type InsertOrder,
   type OrderItem, type InsertOrderItem, type Review, type InsertReview,
   type Wishlist, type InsertWishlist, type Cart, type InsertCart,
   type Address, type InsertAddress, type PromoCode, type InsertPromoCode,
-  type Vendor, type InsertVendor, type OrderWithItems, type ProductWithReviews
+  type Vendor, type InsertVendor, type OrderWithItems, type ProductWithReviews,
+  type InventoryLocation, type InsertInventoryLocation, type InventoryItem, type InsertInventoryItem,
+  type StockMovement, type InsertStockMovement, type InventoryAlert, type InsertInventoryAlert,
+  type StockTransfer, type InsertStockTransfer, type InventoryDashboardStats,
+  type InventoryItemWithProduct, type InventoryLocationWithItems, type StockMovementWithDetails
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, like, or, desc, asc, gte, lte, count, sql, inArray } from "drizzle-orm";
@@ -98,6 +103,45 @@ export interface IStorage {
   // Product category filtering
   getProductsByCategory(category: string): Promise<Product[]>;
   getProductsBySubcategory(subcategory: string): Promise<Product[]>;
+  
+  // ===== INVENTORY MANAGEMENT =====
+  
+  // Inventory Dashboard Stats
+  getInventoryDashboardStats(): Promise<InventoryDashboardStats>;
+  
+  // Inventory Locations
+  getInventoryLocations(): Promise<InventoryLocation[]>;
+  getInventoryLocation(id: number): Promise<InventoryLocationWithItems | undefined>;
+  createInventoryLocation(location: InsertInventoryLocation): Promise<InventoryLocation>;
+  updateInventoryLocation(id: number, location: Partial<InsertInventoryLocation>): Promise<InventoryLocation | undefined>;
+  deleteInventoryLocation(id: number): Promise<boolean>;
+  
+  // Inventory Items
+  getInventoryItems(locationId?: number, filters?: any): Promise<InventoryItemWithProduct[]>;
+  getInventoryItem(productId: string, locationId: number): Promise<InventoryItemWithProduct | undefined>;
+  createInventoryItem(item: InsertInventoryItem): Promise<InventoryItem>;
+  updateInventoryItem(id: number, item: Partial<InsertInventoryItem>): Promise<InventoryItem | undefined>;
+  updateStock(productId: string, locationId: number, quantity: number, movementType: string, reason?: string, performedBy?: number): Promise<boolean>;
+  
+  // Stock Movements
+  getStockMovements(productId?: string, locationId?: number, limit?: number): Promise<StockMovementWithDetails[]>;
+  createStockMovement(movement: InsertStockMovement): Promise<StockMovement>;
+  
+  // Inventory Alerts
+  getInventoryAlerts(isActive?: boolean): Promise<InventoryAlert[]>;
+  createInventoryAlert(alert: InsertInventoryAlert): Promise<InventoryAlert>;
+  resolveInventoryAlert(id: number, resolvedBy: number): Promise<boolean>;
+  
+  // Stock Transfers
+  getStockTransfers(status?: string): Promise<StockTransfer[]>;
+  createStockTransfer(transfer: InsertStockTransfer): Promise<StockTransfer>;
+  updateStockTransferStatus(id: number, status: string, updatedBy: number): Promise<StockTransfer | undefined>;
+  
+  // Inventory Analytics
+  getLowStockItems(threshold?: number): Promise<InventoryItemWithProduct[]>;
+  getOutOfStockItems(): Promise<InventoryItemWithProduct[]>;
+  getOverstockItems(): Promise<InventoryItemWithProduct[]>;
+  getReorderItems(): Promise<InventoryItemWithProduct[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -647,6 +691,437 @@ export class DatabaseStorage implements IStorage {
       .orderBy(asc(attributeValues.sortOrder));
 
     return values;
+  }
+
+  // ===== INVENTORY MANAGEMENT IMPLEMENTATION =====
+  
+  async getInventoryDashboardStats(): Promise<InventoryDashboardStats> {
+    // Get total items across all locations
+    const totalItemsResult = await db.select({ count: count() }).from(inventoryItems);
+    const totalItems = totalItemsResult[0]?.count || 0;
+    
+    // Get items by stock status
+    const lowStockResult = await db.select({ count: count() }).from(inventoryItems).where(eq(inventoryItems.stockStatus, 'low_stock'));
+    const outOfStockResult = await db.select({ count: count() }).from(inventoryItems).where(eq(inventoryItems.stockStatus, 'out_of_stock'));
+    const inStockResult = await db.select({ count: count() }).from(inventoryItems).where(eq(inventoryItems.stockStatus, 'in_stock'));
+    const overstockResult = await db.select({ count: count() }).from(inventoryItems).where(eq(inventoryItems.stockStatus, 'overstock'));
+    
+    // Get items needing reorder
+    const reorderResult = await db.select({ count: count() }).from(inventoryItems)
+      .where(sql`current_stock <= reorder_point`);
+    
+    // Get total locations
+    const locationsResult = await db.select({ count: count() }).from(inventoryLocations).where(eq(inventoryLocations.isActive, true));
+    
+    // Get active alerts
+    const alertsResult = await db.select({ count: count() }).from(inventoryAlerts).where(eq(inventoryAlerts.isActive, true));
+    
+    // Get today's movements
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todaysMovementsResult = await db.select({ count: count() }).from(stockMovements)
+      .where(gte(stockMovements.performedAt, today));
+    
+    // Calculate total value (sum of all item values)
+    const totalValueResult = await db.select({ 
+      totalValue: sql<string>`COALESCE(SUM(total_value), 0)` 
+    }).from(inventoryItems);
+    
+    return {
+      totalItems,
+      lowStockItems: lowStockResult[0]?.count || 0,
+      outOfStockItems: outOfStockResult[0]?.count || 0,
+      inStockItems: inStockResult[0]?.count || 0,
+      overstockItems: overstockResult[0]?.count || 0,
+      reorderItems: reorderResult[0]?.count || 0,
+      totalValue: Number(totalValueResult[0]?.totalValue || 0),
+      locationsCount: locationsResult[0]?.count || 0,
+      alertsCount: alertsResult[0]?.count || 0,
+      todaysMovements: todaysMovementsResult[0]?.count || 0,
+    };
+  }
+  
+  async getInventoryLocations(): Promise<InventoryLocation[]> {
+    return await db.select().from(inventoryLocations).where(eq(inventoryLocations.isActive, true)).orderBy(inventoryLocations.name);
+  }
+  
+  async getInventoryLocation(id: number): Promise<InventoryLocationWithItems | undefined> {
+    const [location] = await db.select().from(inventoryLocations).where(eq(inventoryLocations.id, id));
+    if (!location) return undefined;
+    
+    const items = await this.getInventoryItems(id);
+    const totalItems = items.length;
+    const totalValue = items.reduce((sum, item) => sum + Number(item.totalValue || 0), 0);
+    const alertsCount = await db.select({ count: count() }).from(inventoryAlerts)
+      .where(and(eq(inventoryAlerts.locationId, id), eq(inventoryAlerts.isActive, true)));
+    
+    return {
+      ...location,
+      items,
+      totalItems,
+      totalValue,
+      alertsCount: alertsCount[0]?.count || 0,
+    };
+  }
+  
+  async createInventoryLocation(location: InsertInventoryLocation): Promise<InventoryLocation> {
+    const [created] = await db.insert(inventoryLocations).values(location).returning();
+    return created;
+  }
+  
+  async updateInventoryLocation(id: number, location: Partial<InsertInventoryLocation>): Promise<InventoryLocation | undefined> {
+    const [updated] = await db.update(inventoryLocations)
+      .set({ ...location, updatedAt: new Date() })
+      .where(eq(inventoryLocations.id, id))
+      .returning();
+    return updated;
+  }
+  
+  async deleteInventoryLocation(id: number): Promise<boolean> {
+    const result = await db.update(inventoryLocations)
+      .set({ isActive: false, updatedAt: new Date() })
+      .where(eq(inventoryLocations.id, id));
+    return result.rowCount > 0;
+  }
+  
+  async getInventoryItems(locationId?: number, filters: any = {}): Promise<InventoryItemWithProduct[]> {
+    let query = db.select({
+      id: inventoryItems.id,
+      productId: inventoryItems.productId,
+      locationId: inventoryItems.locationId,
+      currentStock: inventoryItems.currentStock,
+      reservedStock: inventoryItems.reservedStock,
+      availableStock: inventoryItems.availableStock,
+      minimumStock: inventoryItems.minimumStock,
+      maximumStock: inventoryItems.maximumStock,
+      reorderPoint: inventoryItems.reorderPoint,
+      reorderQuantity: inventoryItems.reorderQuantity,
+      unitCost: inventoryItems.unitCost,
+      averageCost: inventoryItems.averageCost,
+      totalValue: inventoryItems.totalValue,
+      stockStatus: inventoryItems.stockStatus,
+      lastCountDate: inventoryItems.lastCountDate,
+      lastMovementDate: inventoryItems.lastMovementDate,
+      createdAt: inventoryItems.createdAt,
+      updatedAt: inventoryItems.updatedAt,
+      product: products,
+      location: inventoryLocations,
+    })
+    .from(inventoryItems)
+    .leftJoin(products, eq(inventoryItems.productId, products.id))
+    .leftJoin(inventoryLocations, eq(inventoryItems.locationId, inventoryLocations.id));
+    
+    const conditions = [];
+    if (locationId) conditions.push(eq(inventoryItems.locationId, locationId));
+    if (filters.stockStatus) conditions.push(eq(inventoryItems.stockStatus, filters.stockStatus));
+    if (filters.lowStock) conditions.push(sql`current_stock <= minimum_stock`);
+    
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions));
+    }
+    
+    const results = await query.orderBy(products.name);
+    
+    // Transform results to match InventoryItemWithProduct type
+    return results.map(result => ({
+      ...result,
+      alerts: [], // Will be populated separately if needed
+      recentMovements: [], // Will be populated separately if needed
+    })) as InventoryItemWithProduct[];
+  }
+  
+  async getInventoryItem(productId: string, locationId: number): Promise<InventoryItemWithProduct | undefined> {
+    const [result] = await db.select({
+      id: inventoryItems.id,
+      productId: inventoryItems.productId,
+      locationId: inventoryItems.locationId,
+      currentStock: inventoryItems.currentStock,
+      reservedStock: inventoryItems.reservedStock,
+      availableStock: inventoryItems.availableStock,
+      minimumStock: inventoryItems.minimumStock,
+      maximumStock: inventoryItems.maximumStock,
+      reorderPoint: inventoryItems.reorderPoint,
+      reorderQuantity: inventoryItems.reorderQuantity,
+      unitCost: inventoryItems.unitCost,
+      averageCost: inventoryItems.averageCost,
+      totalValue: inventoryItems.totalValue,
+      stockStatus: inventoryItems.stockStatus,
+      lastCountDate: inventoryItems.lastCountDate,
+      lastMovementDate: inventoryItems.lastMovementDate,
+      createdAt: inventoryItems.createdAt,
+      updatedAt: inventoryItems.updatedAt,
+      product: products,
+      location: inventoryLocations,
+    })
+    .from(inventoryItems)
+    .leftJoin(products, eq(inventoryItems.productId, products.id))
+    .leftJoin(inventoryLocations, eq(inventoryItems.locationId, inventoryLocations.id))
+    .where(and(eq(inventoryItems.productId, productId), eq(inventoryItems.locationId, locationId)));
+    
+    if (!result) return undefined;
+    
+    return {
+      ...result,
+      alerts: [],
+      recentMovements: [],
+    } as InventoryItemWithProduct;
+  }
+  
+  async createInventoryItem(item: InsertInventoryItem): Promise<InventoryItem> {
+    const [created] = await db.insert(inventoryItems).values({
+      ...item,
+      availableStock: item.currentStock - (item.reservedStock || 0),
+      totalValue: String(Number(item.currentStock) * Number(item.unitCost || 0)),
+    }).returning();
+    return created;
+  }
+  
+  async updateInventoryItem(id: number, item: Partial<InsertInventoryItem>): Promise<InventoryItem | undefined> {
+    const updateData: any = { ...item, updatedAt: new Date() };
+    
+    // Recalculate available stock and total value if quantities change
+    if (item.currentStock !== undefined || item.reservedStock !== undefined) {
+      const current = await db.select().from(inventoryItems).where(eq(inventoryItems.id, id));
+      if (current[0]) {
+        const currentStock = item.currentStock ?? current[0].currentStock;
+        const reservedStock = item.reservedStock ?? current[0].reservedStock;
+        updateData.availableStock = currentStock - reservedStock;
+        updateData.totalValue = String(Number(currentStock) * Number(item.unitCost || current[0].unitCost || 0));
+      }
+    }
+    
+    const [updated] = await db.update(inventoryItems)
+      .set(updateData)
+      .where(eq(inventoryItems.id, id))
+      .returning();
+    return updated;
+  }
+  
+  async updateStock(productId: string, locationId: number, quantity: number, movementType: string, reason?: string, performedBy?: number): Promise<boolean> {
+    const item = await this.getInventoryItem(productId, locationId);
+    if (!item) return false;
+    
+    const stockBefore = item.currentStock;
+    let newStock = stockBefore;
+    
+    switch (movementType) {
+      case 'in':
+        newStock = stockBefore + quantity;
+        break;
+      case 'out':
+        newStock = stockBefore - quantity;
+        break;
+      case 'adjustment':
+        newStock = quantity; // Direct set
+        break;
+      default:
+        return false;
+    }
+    
+    if (newStock < 0) newStock = 0;
+    
+    // Determine stock status
+    let stockStatus: 'in_stock' | 'low_stock' | 'out_of_stock' | 'overstock' = 'in_stock';
+    if (newStock === 0) stockStatus = 'out_of_stock';
+    else if (newStock <= item.minimumStock) stockStatus = 'low_stock';
+    else if (newStock >= item.maximumStock) stockStatus = 'overstock';
+    
+    // Update inventory item
+    await db.update(inventoryItems)
+      .set({
+        currentStock: newStock,
+        availableStock: newStock - item.reservedStock,
+        stockStatus,
+        lastMovementDate: new Date(),
+        updatedAt: new Date(),
+      })
+      .where(eq(inventoryItems.id, item.id));
+    
+    // Create stock movement record
+    await this.createStockMovement({
+      productId,
+      locationId,
+      movementType: movementType as any,
+      quantity: Math.abs(quantity),
+      stockBefore,
+      stockAfter: newStock,
+      reason,
+      performedBy,
+    });
+    
+    return true;
+  }
+  
+  async getStockMovements(productId?: string, locationId?: number, limit: number = 100): Promise<StockMovementWithDetails[]> {
+    let query = db.select({
+      id: stockMovements.id,
+      productId: stockMovements.productId,
+      locationId: stockMovements.locationId,
+      movementType: stockMovements.movementType,
+      quantity: stockMovements.quantity,
+      unitCost: stockMovements.unitCost,
+      totalCost: stockMovements.totalCost,
+      referenceType: stockMovements.referenceType,
+      referenceId: stockMovements.referenceId,
+      reason: stockMovements.reason,
+      notes: stockMovements.notes,
+      stockBefore: stockMovements.stockBefore,
+      stockAfter: stockMovements.stockAfter,
+      performedBy: stockMovements.performedBy,
+      performedAt: stockMovements.performedAt,
+      createdAt: stockMovements.createdAt,
+      product: products,
+      location: inventoryLocations,
+      performedByUser: users,
+    })
+    .from(stockMovements)
+    .leftJoin(products, eq(stockMovements.productId, products.id))
+    .leftJoin(inventoryLocations, eq(stockMovements.locationId, inventoryLocations.id))
+    .leftJoin(users, eq(stockMovements.performedBy, users.id));
+    
+    const conditions = [];
+    if (productId) conditions.push(eq(stockMovements.productId, productId));
+    if (locationId) conditions.push(eq(stockMovements.locationId, locationId));
+    
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions));
+    }
+    
+    const results = await query.orderBy(desc(stockMovements.performedAt)).limit(limit);
+    
+    return results.map(result => ({
+      ...result,
+      performedByUser: result.performedByUser ? {
+        id: result.performedByUser.id,
+        username: result.performedByUser.username,
+        firstName: result.performedByUser.firstName,
+        lastName: result.performedByUser.lastName,
+      } : undefined,
+    })) as StockMovementWithDetails[];
+  }
+  
+  async createStockMovement(movement: InsertStockMovement): Promise<StockMovement> {
+    const [created] = await db.insert(stockMovements).values(movement).returning();
+    return created;
+  }
+  
+  async getInventoryAlerts(isActive?: boolean): Promise<InventoryAlert[]> {
+    let query = db.select().from(inventoryAlerts);
+    
+    if (isActive !== undefined) {
+      query = query.where(eq(inventoryAlerts.isActive, isActive));
+    }
+    
+    return await query.orderBy(desc(inventoryAlerts.createdAt));
+  }
+  
+  async createInventoryAlert(alert: InsertInventoryAlert): Promise<InventoryAlert> {
+    const [created] = await db.insert(inventoryAlerts).values(alert).returning();
+    return created;
+  }
+  
+  async resolveInventoryAlert(id: number, resolvedBy: number): Promise<boolean> {
+    const result = await db.update(inventoryAlerts)
+      .set({
+        isActive: false,
+        isRead: true,
+        resolvedAt: new Date(),
+        resolvedBy,
+        updatedAt: new Date(),
+      })
+      .where(eq(inventoryAlerts.id, id));
+    return result.rowCount > 0;
+  }
+  
+  async getStockTransfers(status?: string): Promise<StockTransfer[]> {
+    let query = db.select().from(stockTransfers);
+    
+    if (status) {
+      query = query.where(eq(stockTransfers.status, status));
+    }
+    
+    return await query.orderBy(desc(stockTransfers.createdAt));
+  }
+  
+  async createStockTransfer(transfer: InsertStockTransfer): Promise<StockTransfer> {
+    const [created] = await db.insert(stockTransfers).values(transfer).returning();
+    return created;
+  }
+  
+  async updateStockTransferStatus(id: number, status: string, updatedBy: number): Promise<StockTransfer | undefined> {
+    const updateData: any = { status, updatedAt: new Date() };
+    
+    switch (status) {
+      case 'approved':
+        updateData.approvedBy = updatedBy;
+        updateData.approvedAt = new Date();
+        break;
+      case 'in_transit':
+        updateData.shippedAt = new Date();
+        break;
+      case 'completed':
+        updateData.completedBy = updatedBy;
+        updateData.completedAt = new Date();
+        break;
+    }
+    
+    const [updated] = await db.update(stockTransfers)
+      .set(updateData)
+      .where(eq(stockTransfers.id, id))
+      .returning();
+    return updated;
+  }
+  
+  async getLowStockItems(threshold?: number): Promise<InventoryItemWithProduct[]> {
+    return await this.getInventoryItems(undefined, { 
+      stockStatus: 'low_stock',
+      lowStock: true 
+    });
+  }
+  
+  async getOutOfStockItems(): Promise<InventoryItemWithProduct[]> {
+    return await this.getInventoryItems(undefined, { stockStatus: 'out_of_stock' });
+  }
+  
+  async getOverstockItems(): Promise<InventoryItemWithProduct[]> {
+    return await this.getInventoryItems(undefined, { stockStatus: 'overstock' });
+  }
+  
+  async getReorderItems(): Promise<InventoryItemWithProduct[]> {
+    let query = db.select({
+      id: inventoryItems.id,
+      productId: inventoryItems.productId,
+      locationId: inventoryItems.locationId,
+      currentStock: inventoryItems.currentStock,
+      reservedStock: inventoryItems.reservedStock,
+      availableStock: inventoryItems.availableStock,
+      minimumStock: inventoryItems.minimumStock,
+      maximumStock: inventoryItems.maximumStock,
+      reorderPoint: inventoryItems.reorderPoint,
+      reorderQuantity: inventoryItems.reorderQuantity,
+      unitCost: inventoryItems.unitCost,
+      averageCost: inventoryItems.averageCost,
+      totalValue: inventoryItems.totalValue,
+      stockStatus: inventoryItems.stockStatus,
+      lastCountDate: inventoryItems.lastCountDate,
+      lastMovementDate: inventoryItems.lastMovementDate,
+      createdAt: inventoryItems.createdAt,
+      updatedAt: inventoryItems.updatedAt,
+      product: products,
+      location: inventoryLocations,
+    })
+    .from(inventoryItems)
+    .leftJoin(products, eq(inventoryItems.productId, products.id))
+    .leftJoin(inventoryLocations, eq(inventoryItems.locationId, inventoryLocations.id))
+    .where(sql`current_stock <= reorder_point`);
+    
+    const results = await query.orderBy(products.name);
+    
+    return results.map(result => ({
+      ...result,
+      alerts: [],
+      recentMovements: [],
+    })) as InventoryItemWithProduct[];
   }
 }
 

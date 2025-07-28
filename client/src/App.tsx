@@ -70,6 +70,7 @@ import Community from "@/pages/Community";
 // Admin Pages
 import AdminHome from "@/pages/admin/AdminHome";
 import ProductManagement from "@/pages/ProductManagement";
+import InventoryManagement from "@/pages/InventoryManagement";
 
 // Test Pages
 // import CategoriesEnterprise from "@/pages/test/CategoriesEnterprise";
@@ -156,6 +157,7 @@ function Router() {
       {/* Admin Routes */}
       <Route path="/admin" component={AdminHome} />
       <Route path="/product-management" component={ProductManagement} />
+      <Route path="/inventory-management" component={InventoryManagement} />
       
       {/* Jarvis Business Suite Routes */}
       <Route path="/jarvis" component={JarvisDashboard} />

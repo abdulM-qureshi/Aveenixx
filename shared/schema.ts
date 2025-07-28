@@ -12,6 +12,8 @@ export const productTypeEnum = pgEnum("product_type", ["affiliate", "dropship", 
 export const approvalStatusEnum = pgEnum("approval_status", ["pending", "approved", "rejected", "published"]);
 export const notificationTypeEnum = pgEnum("notification_type", ["order", "message", "system", "promotion", "security"]);
 export const notificationPriorityEnum = pgEnum("notification_priority", ["low", "medium", "high", "urgent"]);
+export const movementTypeEnum = pgEnum("movement_type", ["in", "out", "transfer", "adjustment", "return", "loss"]);
+export const stockStatusEnum = pgEnum("stock_status", ["in_stock", "low_stock", "out_of_stock", "overstock"]);
 
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
@@ -968,3 +970,232 @@ export const notifications = pgTable("notifications", {
 export const insertNotificationSchema = createInsertSchema(notifications);
 export type Notification = typeof notifications.$inferSelect;
 export type InsertNotification = z.infer<typeof insertNotificationSchema>;
+
+// ===== INVENTORY MANAGEMENT SYSTEM =====
+
+// Inventory Locations - Track warehouse locations and storage areas
+export const inventoryLocations = pgTable("inventory_locations", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  description: text("description"),
+  address: text("address"),
+  city: text("city"),
+  state: text("state"),
+  country: text("country"),
+  zipCode: text("zip_code"),
+  contactPerson: text("contact_person"),
+  contactPhone: text("contact_phone"),
+  contactEmail: text("contact_email"),
+  isActive: boolean("is_active").default(true),
+  capacity: integer("capacity"), // Maximum items this location can hold
+  currentStock: integer("current_stock").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Inventory Items - Links products to specific locations with stock levels
+export const inventoryItems = pgTable("inventory_items", {
+  id: serial("id").primaryKey(),
+  productId: text("product_id").notNull().references(() => products.id, { onDelete: "cascade" }),
+  locationId: integer("location_id").notNull().references(() => inventoryLocations.id, { onDelete: "cascade" }),
+  
+  // Stock information
+  currentStock: integer("current_stock").notNull().default(0),
+  reservedStock: integer("reserved_stock").default(0), // Stock reserved for pending orders
+  availableStock: integer("available_stock").notNull().default(0), // Current - Reserved
+  
+  // Inventory management
+  minimumStock: integer("minimum_stock").default(10), // Reorder point
+  maximumStock: integer("maximum_stock").default(1000), // Overstock alert point
+  reorderPoint: integer("reorder_point").default(20),
+  reorderQuantity: integer("reorder_quantity").default(100),
+  
+  // Costs and valuation
+  unitCost: decimal("unit_cost", { precision: 10, scale: 2 }),
+  averageCost: decimal("average_cost", { precision: 10, scale: 2 }),
+  totalValue: decimal("total_value", { precision: 10, scale: 2 }),
+  
+  // Status tracking
+  stockStatus: stockStatusEnum("stock_status").default("in_stock"),
+  lastCountDate: timestamp("last_count_date"),
+  lastMovementDate: timestamp("last_movement_date"),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => [
+  index("idx_product_location").on(table.productId, table.locationId),
+  index("idx_stock_status").on(table.stockStatus),
+  index("idx_low_stock").on(table.currentStock, table.minimumStock),
+]);
+
+// Stock Movements - Track all inventory movements and changes
+export const stockMovements = pgTable("stock_movements", {
+  id: serial("id").primaryKey(),
+  productId: text("product_id").notNull().references(() => products.id, { onDelete: "cascade" }),
+  locationId: integer("location_id").notNull().references(() => inventoryLocations.id, { onDelete: "cascade" }),
+  
+  // Movement details
+  movementType: movementTypeEnum("movement_type").notNull(),
+  quantity: integer("quantity").notNull(),
+  unitCost: decimal("unit_cost", { precision: 10, scale: 2 }),
+  totalCost: decimal("total_cost", { precision: 10, scale: 2 }),
+  
+  // Reference information
+  referenceType: text("reference_type"), // "order", "purchase", "adjustment", "transfer"
+  referenceId: text("reference_id"), // ID of the related record
+  reason: text("reason"), // Reason for the movement
+  notes: text("notes"),
+  
+  // Stock levels after movement
+  stockBefore: integer("stock_before").notNull(),
+  stockAfter: integer("stock_after").notNull(),
+  
+  // Tracking
+  performedBy: integer("performed_by").references(() => users.id),
+  performedAt: timestamp("performed_at").defaultNow(),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => [
+  index("idx_product_movement").on(table.productId, table.performedAt),
+  index("idx_movement_type").on(table.movementType),
+  index("idx_reference").on(table.referenceType, table.referenceId),
+]);
+
+// Inventory Alerts - System alerts for low stock, overstock, etc.
+export const inventoryAlerts = pgTable("inventory_alerts", {
+  id: serial("id").primaryKey(),
+  productId: text("product_id").notNull().references(() => products.id, { onDelete: "cascade" }),
+  locationId: integer("location_id").references(() => inventoryLocations.id, { onDelete: "cascade" }),
+  
+  // Alert details
+  alertType: text("alert_type").notNull(), // "low_stock", "out_of_stock", "overstock", "reorder_point"
+  severity: text("severity").default("medium"), // "low", "medium", "high", "critical"
+  title: text("title").notNull(),
+  message: text("message").notNull(),
+  
+  // Alert conditions
+  currentStock: integer("current_stock"),
+  thresholdValue: integer("threshold_value"),
+  suggestedAction: text("suggested_action"),
+  
+  // Status tracking
+  isActive: boolean("is_active").default(true),
+  isRead: boolean("is_read").default(false),
+  resolvedAt: timestamp("resolved_at"),
+  resolvedBy: integer("resolved_by").references(() => users.id),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => [
+  index("idx_alert_active").on(table.isActive, table.severity),
+  index("idx_product_alerts").on(table.productId),
+  index("idx_alert_type").on(table.alertType),
+]);
+
+// Stock Transfers - Track transfers between locations
+export const stockTransfers = pgTable("stock_transfers", {
+  id: serial("id").primaryKey(),
+  productId: text("product_id").notNull().references(() => products.id, { onDelete: "cascade" }),
+  fromLocationId: integer("from_location_id").notNull().references(() => inventoryLocations.id),
+  toLocationId: integer("to_location_id").notNull().references(() => inventoryLocations.id),
+  
+  // Transfer details
+  quantity: integer("quantity").notNull(),
+  reason: text("reason"),
+  notes: text("notes"),
+  
+  // Status tracking
+  status: text("status").default("pending"), // "pending", "in_transit", "completed", "cancelled"
+  requestedBy: integer("requested_by").notNull().references(() => users.id),
+  approvedBy: integer("approved_by").references(() => users.id),
+  completedBy: integer("completed_by").references(() => users.id),
+  
+  // Timestamps
+  requestedAt: timestamp("requested_at").defaultNow(),
+  approvedAt: timestamp("approved_at"),
+  shippedAt: timestamp("shipped_at"),
+  completedAt: timestamp("completed_at"),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => [
+  index("idx_transfer_status").on(table.status),
+  index("idx_product_transfer").on(table.productId),
+  index("idx_locations_transfer").on(table.fromLocationId, table.toLocationId),
+]);
+
+// Inventory schemas for API
+export const insertInventoryLocationSchema = createInsertSchema(inventoryLocations).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertInventoryItemSchema = createInsertSchema(inventoryItems).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertStockMovementSchema = createInsertSchema(stockMovements).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertInventoryAlertSchema = createInsertSchema(inventoryAlerts).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertStockTransferSchema = createInsertSchema(stockTransfers).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+// Inventory type exports
+export type InventoryLocation = typeof inventoryLocations.$inferSelect;
+export type InsertInventoryLocation = z.infer<typeof insertInventoryLocationSchema>;
+export type InventoryItem = typeof inventoryItems.$inferSelect;
+export type InsertInventoryItem = z.infer<typeof insertInventoryItemSchema>;
+export type StockMovement = typeof stockMovements.$inferSelect;
+export type InsertStockMovement = z.infer<typeof insertStockMovementSchema>;
+export type InventoryAlert = typeof inventoryAlerts.$inferSelect;
+export type InsertInventoryAlert = z.infer<typeof insertInventoryAlertSchema>;
+export type StockTransfer = typeof stockTransfers.$inferSelect;
+export type InsertStockTransfer = z.infer<typeof insertStockTransferSchema>;
+
+// Extended inventory types for API responses
+export type InventoryItemWithProduct = InventoryItem & {
+  product: Product;
+  location: InventoryLocation;
+  alerts: InventoryAlert[];
+  recentMovements: StockMovement[];
+};
+
+export type InventoryLocationWithItems = InventoryLocation & {
+  items: InventoryItemWithProduct[];
+  totalItems: number;
+  totalValue: number;
+  alertsCount: number;
+};
+
+export type StockMovementWithDetails = StockMovement & {
+  product: Product;
+  location: InventoryLocation;
+  performedByUser?: Pick<User, 'id' | 'username' | 'firstName' | 'lastName'>;
+};
+
+export type InventoryDashboardStats = {
+  totalItems: number;
+  lowStockItems: number;
+  outOfStockItems: number;
+  inStockItems: number;
+  overstockItems: number;
+  reorderItems: number;
+  totalValue: number;
+  locationsCount: number;
+  alertsCount: number;
+  todaysMovements: number;
+};

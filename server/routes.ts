@@ -14,6 +14,7 @@ import rewardsRoutes from "./routes/rewardsRoutes";
 import notificationsRoutes from "./routes/notificationsRoutes";
 import { WooCommerceService } from "./services/woocommerce";
 import { categoryService } from "./services/categoryService";
+import inventoryRoutes from "./inventory-routes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize database with sample data
@@ -2638,6 +2639,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use('/api/creator-economy', creatorEconomyRoutes);
   app.use('/api/rewards', rewardsRoutes);
   app.use('/api/notifications', notificationsRoutes);
+  app.use('/api/inventory', inventoryRoutes);
 
   const httpServer = createServer(app);
 

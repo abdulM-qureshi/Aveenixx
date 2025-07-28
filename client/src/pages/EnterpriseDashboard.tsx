@@ -4,6 +4,7 @@ import { useTheme } from '@/components/providers/ThemeProvider';
 import { useLocalization } from '@/components/providers/LocalizationProvider';
 import UniversalSearch from '@/components/UniversalSearch';
 import ProductManagement from './ProductManagement';
+import InventoryManagement from './InventoryManagement';
 import { 
   LayoutDashboard, 
   ShoppingCart, 
@@ -468,6 +469,7 @@ export default function EnterpriseDashboard() {
           { icon: Building, label: 'Module Management', key: 'module-management', roles: ['superadmin'] },
           { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] },
           { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] },
+          { icon: Archive, label: 'Inventory Management', key: 'inventory-management', roles: ['superadmin', 'admin', 'vendor'] },
           { 
             icon: Archive, 
             label: 'Inventory', 
@@ -2077,6 +2079,7 @@ export default function EnterpriseDashboard() {
       case 'reviews': return renderReviews();
       case 'payments': return renderPayments();
       case 'product-management': return renderProductManagement();
+      case 'inventory-management': return renderInventoryManagement();
       case 'ai-assistant': return renderAIAssistant();
       case 'crm': return renderCRM();
       case 'invoicing': return renderInvoicing();
@@ -2533,6 +2536,7 @@ export default function EnterpriseDashboard() {
   const renderCustomers = () => <div className="p-8 text-center text-gray-500">Customer management interface</div>;
   
   const renderProductManagement = () => <ProductManagement />;
+  const renderInventoryManagement = () => <InventoryManagement />;
   
   const renderFavourites = () => (
     <div className="space-y-6">
