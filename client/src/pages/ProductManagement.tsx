@@ -981,8 +981,8 @@ export default function ProductManagement() {
               >
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <Download className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-                  <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{overviewStats?.importedProducts || 0}</span>
-                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Imported</span>
+                  <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{overviewStats?.importedToday || 0}</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Today</span>
                 </div>
               </div>
 
@@ -1046,11 +1046,40 @@ export default function ProductManagement() {
 
       </div>
 
-
-
-
-
-
+      {/* Daily Activity Summary */}
+      {!isLoadingStats && overviewStats && (
+        <div className="bg-gradient-to-r from-amber-50 to-orange-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-4 border border-amber-200 dark:border-gray-600">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm">
+                <Activity className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Today's Activity</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-300">Last 24 hours workflow activity</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-4">
+              <div className="text-center">
+                <div className="text-xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats.importedToday || 0}</div>
+                <div className="text-xs text-gray-600 dark:text-gray-400">Imported</div>
+              </div>
+              <div className="text-center">
+                <div className="text-xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats.approvedToday || 0}</div>
+                <div className="text-xs text-gray-600 dark:text-gray-400">Approved</div>
+              </div>
+              <div className="text-center">
+                <div className="text-xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats.publishedToday || 0}</div>
+                <div className="text-xs text-gray-600 dark:text-gray-400">Published</div>
+              </div>
+              <div className="text-center">
+                <div className="text-xl font-bold" style={{ color: 'var(--primary-color)' }}>{overviewStats.processedToday || 0}</div>
+                <div className="text-xs text-gray-600 dark:text-gray-400">Processed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Product Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>

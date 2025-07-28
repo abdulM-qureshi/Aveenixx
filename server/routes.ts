@@ -797,33 +797,73 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Get categories count
       const categories = await storage.getCategories();
       
-      // Mock recent activity (in a real app, this would come from an audit log)
+      // Calculate today's activity metrics (last 24 hours)
+      const today = new Date();
+      const yesterday = new Date(today.getTime() - 24 * 60 * 60 * 1000);
+      
+      // Get products created today
+      const todayImports = allProducts.filter(p => {
+        if (!p.createdAt) return false;
+        const createdDate = new Date(p.createdAt);
+        return createdDate >= yesterday;
+      });
+      
+      // Get products approved/published today
+      const todayApproved = approvedProducts.filter(p => {
+        const approvedDate = p.approvedAt ? new Date(p.approvedAt) : null;
+        return approvedDate && approvedDate >= yesterday;
+      });
+      
+      const todayPublished = publishedProducts.filter(p => {
+        const approvedDate = p.approvedAt ? new Date(p.approvedAt) : null;
+        return approvedDate && approvedDate >= yesterday;
+      });
+
+      // Calculate total products in workflow (exclude any with null status)
+      const workflowTotal = pendingWooProducts.length + approvedWooProducts.length + 
+                           publishedWooProducts.length + rejectedWooProducts.length;
+
+      // Recent activity with actual data
       const recentActivity = [
         {
-          type: 'approved',
-          message: '5 products were approved for publication',
-          timestamp: '2 hours ago'
+          type: 'imported',
+          message: `${todayImports.length} new products imported today`,
+          timestamp: 'Today'
         },
         {
-          type: 'imported',
-          message: '12 new products imported from WooCommerce',
-          timestamp: '4 hours ago'
+          type: 'approved', 
+          message: `${todayApproved.length} products approved today`,
+          timestamp: 'Today'
         },
         {
           type: 'published',
-          message: '3 products were published to the store',
-          timestamp: '6 hours ago'
+          message: `${todayPublished.length} products published today`,
+          timestamp: 'Today'
         }
       ];
 
       const overview = {
-        totalProducts: allProducts.length,
-        importedProducts: allProducts.length, // All products are imported, so this equals totalProducts
+        // Workflow Status (current state)
+        totalProducts: workflowTotal, // Only products in workflow
         pendingProducts: pendingWooProducts.length,
         approvedProducts: approvedWooProducts.length,
         publishedProducts: publishedWooProducts.length,
         rejectedProducts: rejectedWooProducts.length,
+        
+        // Daily Activity Metrics (last 24 hours)
+        importedToday: todayImports.length,
+        approvedToday: todayApproved.length, 
+        publishedToday: todayPublished.length,
+        processedToday: todayApproved.length + rejectedProducts.filter(p => {
+          const rejectedDate = p.rejectionDate ? new Date(p.rejectionDate) : null;
+          return rejectedDate && rejectedDate >= yesterday;
+        }).length,
+        
+        // System Information
         totalCategories: categories.length,
+        totalSystemProducts: allProducts.length, // All products regardless of status
+        
+        // Activity Feed
         recentActivity
       };
 
