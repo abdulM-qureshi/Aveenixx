@@ -772,40 +772,54 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Preview WooCommerce products before import
   app.get('/api/woocommerce/preview', async (req, res) => {
     try {
+      console.log('[Preview API] Starting preview request');
+      
       const page = parseInt(req.query.page as string) || 1;
-      const perPage = parseInt(req.query.per_page as string) || 100;
+      const perPage = parseInt(req.query.per_page as string) || 20;
       
-      // Fetch products from WooCommerce without saving to database
+      console.log('[Preview API] About to fetch WooCommerce products');
+      // Fetch products from WooCommerce without any database interaction
       const wooProducts = await wooCommerceService.fetchProducts(page, perPage);
+      console.log(`[Preview API] Successfully fetched ${wooProducts.length} WooCommerce products`);
       
-      // Get already imported product IDs to show status
-      const importedProductIds = await storage.getImportedProductIds('woocommerce');
+      // Simple transformation without any database calls
+      const previewProducts = [];
+      for (let i = 0; i < wooProducts.length; i++) {
+        const wooProduct = wooProducts[i];
+        try {
+          const transformed = {
+            id: `woo-${wooProduct.id}`,
+            wooId: wooProduct.id,
+            name: wooProduct.name || 'Unnamed Product',
+            price: wooProduct.price || wooProduct.regular_price || '0',
+            regularPrice: wooProduct.regular_price || '0',
+            salePrice: wooProduct.sale_price || null,
+            image: '',
+            category: 'Uncategorized',
+            stockStatus: wooProduct.stock_status || 'instock',
+            rating: wooProduct.average_rating || '0',
+            type: wooProduct.type || 'simple',
+            shortDescription: wooProduct.short_description || '',
+            status: 'new'
+          };
+          
+          // Safe image access
+          if (wooProduct.images && Array.isArray(wooProduct.images) && wooProduct.images.length > 0) {
+            transformed.image = wooProduct.images[0].src || '';
+          }
+          
+          // Safe category access
+          if (wooProduct.categories && Array.isArray(wooProduct.categories) && wooProduct.categories.length > 0) {
+            transformed.category = wooProduct.categories[0].name || 'Uncategorized';
+          }
+          
+          previewProducts.push(transformed);
+        } catch (productError) {
+          console.error('[Preview API] Error transforming individual product:', wooProduct.id, productError);
+        }
+      }
       
-      // Transform products for preview with import status
-      const previewProducts = await Promise.all(wooProducts.map(async (wooProduct) => {
-        const productId = `woo-${wooProduct.id}`;
-        const isImported = importedProductIds.includes(wooProduct.id.toString());
-        
-        // Transform to preview format
-        const transformedProduct = await wooCommerceService.transformToAveenixProduct(wooProduct);
-        
-        return {
-          id: productId,
-          wooId: wooProduct.id,
-          name: wooProduct.name,
-          price: wooProduct.price || wooProduct.regular_price,
-          regularPrice: wooProduct.regular_price,
-          salePrice: wooProduct.sale_price,
-          image: wooProduct.images?.[0]?.src || '',
-          category: wooProduct.categories?.[0]?.name || 'Uncategorized',
-          stockStatus: wooProduct.stock_status,
-          rating: wooProduct.average_rating,
-          type: wooProduct.type,
-          shortDescription: wooProduct.short_description,
-          status: isImported ? 'imported' : 'new',
-          aveenixCategory: transformedProduct.category // Transformed category
-        };
-      }));
+      console.log(`[Preview API] Successfully transformed ${previewProducts.length} products`);
       
       res.json({
         success: true,
@@ -815,7 +829,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         perPage
       });
     } catch (error) {
-      console.error('Error fetching WooCommerce preview:', error);
+      console.error('[Preview API] Detailed error:', error);
       res.status(500).json({ 
         success: false,
         error: error instanceof Error ? error.message : 'Preview failed'

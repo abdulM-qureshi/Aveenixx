@@ -194,10 +194,15 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getImportedProductIds(platform: string): Promise<string[]> {
-    const result = await db.select({ sourceProductId: products.sourceProductId })
-      .from(products)
-      .where(eq(products.sourcePlatform, platform));
-    return result.map(p => p.sourceProductId).filter(Boolean) as string[];
+    try {
+      const result = await db.select()
+        .from(products)
+        .where(eq(products.sourcePlatform, platform));
+      return result.map(p => p.externalId).filter(Boolean) as string[];
+    } catch (error) {
+      console.error('Error fetching imported product IDs:', error);
+      return [];
+    }
   }
 
   async getProducts(filters: any = {}, page: number = 1, limit: number = 20, sortBy: string = 'name', sortOrder: string = 'asc'): Promise<Product[]> {
