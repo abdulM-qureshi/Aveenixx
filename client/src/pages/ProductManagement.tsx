@@ -2243,16 +2243,6 @@ export default function ProductManagement() {
                   Approved ({overviewStats?.approvedProducts || 0})
                 </Button>
                 <Button
-                  variant={importManagerStatus === 'published' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setImportManagerStatus('published')}
-                  className={importManagerStatus === 'published' ? 'text-white' : ''}
-                  style={importManagerStatus === 'published' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
-                >
-                  <Eye className="w-4 h-4 mr-2" />
-                  Published ({overviewStats?.publishedProducts || 0})
-                </Button>
-                <Button
                   variant={importManagerStatus === 'rejected' ? 'default' : 'outline'}
                   size="sm"
                   onClick={() => setImportManagerStatus('rejected')}
@@ -2261,6 +2251,16 @@ export default function ProductManagement() {
                 >
                   <XCircle className="w-4 h-4 mr-2" />
                   Rejected ({overviewStats?.rejectedProducts || 0})
+                </Button>
+                <Button
+                  variant={importManagerStatus === 'published' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setImportManagerStatus('published')}
+                  className={importManagerStatus === 'published' ? 'text-white' : ''}
+                  style={importManagerStatus === 'published' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                >
+                  <Eye className="w-4 h-4 mr-2" />
+                  Published ({overviewStats?.publishedProducts || 0})
                 </Button>
               </div>
             </CardHeader>
