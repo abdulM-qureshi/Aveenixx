@@ -40,7 +40,7 @@ export default function SubNavbar({ showProductCategories = true, customContent,
 
   return (
     <div className="hidden md:block py-3 relative" style={{ backgroundColor: 'var(--primary-color)' }}>
-      <div className="mx-auto flex items-center justify-between text-sm font-medium overflow-visible text-black max-w-[1500px] px-4 min-h-[2rem]">
+      <div className={`mx-auto flex items-center text-sm font-medium overflow-visible text-black max-w-[1500px] px-4 min-h-[2rem] ${customContent ? 'justify-start' : 'justify-between'}`}>
         {customContent ? (
           customContent
         ) : showProductCategories && (
