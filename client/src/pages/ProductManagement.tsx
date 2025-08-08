@@ -408,6 +408,12 @@ export default function ProductManagement() {
   const [rejectionReason, setRejectionReason] = useState('');
   const [automationSettingsDialog, setAutomationSettingsDialog] = useState<{ open: boolean }>({ open: false });
   const [automationRules, setAutomationRules] = useState({
+    autoImport: {
+      enabled: false,
+      autoSelectNew: true,
+      batchSize: 50,
+      interval: 30, // minutes
+    },
     autoApprove: {
       enabled: false,
       priceThreshold: 50,
@@ -4387,12 +4393,84 @@ export default function ProductManagement() {
           </DialogHeader>
 
           <div className="space-y-6 py-4">
-            {/* Auto-Approval Rules */}
+            {/* Auto-Import Rules (Preview → Pending) */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-sm font-medium">Auto-Approve Products</h4>
-                  <p className="text-xs text-gray-500">Automatically approve products that meet your criteria</p>
+                  <h4 className="text-sm font-medium">Auto-Import from Preview</h4>
+                  <p className="text-xs text-gray-500">Automatically move preview products to pending approval</p>
+                </div>
+                <Switch
+                  checked={automationRules.autoImport.enabled}
+                  onCheckedChange={(checked) =>
+                    setAutomationRules(prev => ({
+                      ...prev,
+                      autoImport: { ...prev.autoImport, enabled: checked }
+                    }))
+                  }
+                />
+              </div>
+
+              {automationRules.autoImport.enabled && (
+                <div className="ml-4 space-y-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div className="flex items-center space-x-2 mb-3">
+                    <Checkbox
+                      id="autoSelectNew"
+                      checked={automationRules.autoImport.autoSelectNew}
+                      onCheckedChange={(checked) =>
+                        setAutomationRules(prev => ({
+                          ...prev,
+                          autoImport: { ...prev.autoImport, autoSelectNew: Boolean(checked) }
+                        }))
+                      }
+                    />
+                    <Label htmlFor="autoSelectNew" className="text-xs">Only import new products (skip already imported)</Label>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <Label htmlFor="importBatchSize" className="text-xs">Batch Size</Label>
+                      <Input
+                        id="importBatchSize"
+                        type="number"
+                        min="1"
+                        max="100"
+                        value={automationRules.autoImport.batchSize}
+                        onChange={(e) =>
+                          setAutomationRules(prev => ({
+                            ...prev,
+                            autoImport: { ...prev.autoImport, batchSize: Number(e.target.value) }
+                          }))
+                        }
+                        className="text-xs h-8"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="importInterval" className="text-xs">Interval (minutes)</Label>
+                      <Input
+                        id="importInterval"
+                        type="number"
+                        min="5"
+                        value={automationRules.autoImport.interval}
+                        onChange={(e) =>
+                          setAutomationRules(prev => ({
+                            ...prev,
+                            autoImport: { ...prev.autoImport, interval: Number(e.target.value) }
+                          }))
+                        }
+                        className="text-xs h-8"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Auto-Approval Rules (Pending → Approved) */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="text-sm font-medium">Auto-Approve Products (Pending → Approved)</h4>
+                  <p className="text-xs text-gray-500">Automatically approve pending products that meet your criteria</p>
                 </div>
                 <Switch
                   checked={automationRules.autoApprove.enabled}
@@ -4468,7 +4546,7 @@ export default function ProductManagement() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-sm font-medium">Auto-Publish Approved Products</h4>
+                  <h4 className="text-sm font-medium">Auto-Publish Products (Approved → Published)</h4>
                   <p className="text-xs text-gray-500">Automatically publish approved products to your store</p>
                 </div>
                 <Switch
@@ -4523,8 +4601,8 @@ export default function ProductManagement() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-sm font-medium">Auto-Reject Products</h4>
-                  <p className="text-xs text-gray-500">Automatically reject products that don't meet your standards</p>
+                  <h4 className="text-sm font-medium">Auto-Reject Products (Any Stage)</h4>
+                  <p className="text-xs text-gray-500">Automatically reject products that don't meet your standards at any workflow stage</p>
                 </div>
                 <Switch
                   checked={automationRules.autoReject.enabled}
