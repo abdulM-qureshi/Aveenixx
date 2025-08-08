@@ -1767,7 +1767,7 @@ export default function ProductManagement() {
                             placeholder="Custom"
                             value={customBatchSize}
                             onChange={(e) => setCustomBatchSize(e.target.value)}
-                            className="h-8 text-xs w-20"
+                            className="h-8 text-xs w-24"
                             type="number"
                             min="1"
                             max="500"
