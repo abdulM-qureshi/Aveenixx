@@ -221,8 +221,8 @@ export default function Contact() {
       const ticketData = {
         title: formData.subject,
         description: formData.message,
-        priority: formData.category === 'urgent' ? 'urgent' : 
-                 formData.category === 'technical' ? 'high' : 'medium',
+        priority: (formData.category === 'urgent' ? 'urgent' : 
+                  formData.category === 'technical' ? 'high' : 'medium') as 'urgent' | 'high' | 'medium' | 'low',
         category: formData.category,
         customer: {
           id: 'contact-form',
@@ -231,7 +231,7 @@ export default function Contact() {
           phone: formData.phone
         },
         tags: ['contact-form', formData.category],
-        status: 'open'
+        status: 'open' as 'open' | 'in_progress' | 'pending' | 'resolved' | 'closed'
       };
 
       // Create ticket via API
@@ -464,12 +464,10 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 pb-8">
         {/* Contact & Offices Tab */}
         {activeTab === 'contact' && (
-          <div className="space-y-4">
-
-
+          <div className="space-y-8">
             {/* Our Office Location & Business Hours */}
-            <div className="space-y-3">
-              <h2 className="text-xl md:text-2xl font-bold text-center text-gray-900 dark:text-white mb-4">
+            <div className="space-y-6">
+              <h2 className="text-xl md:text-2xl font-bold text-center text-gray-900 dark:text-white">
                 Our Office Location & Business Hours
               </h2>
               
@@ -642,11 +640,11 @@ export default function Contact() {
             </div>
 
             {/* Stats Section */}
-            <div className="rounded-xl p-4 border" style={{ 
+            <div className="rounded-xl p-6 border" style={{ 
               backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)',
               borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
             }}>
-              <div className="text-center mb-4">
+              <div className="text-center mb-6">
                 <h3 className="text-lg md:text-xl font-bold text-gray-900 dark:text-white mb-2">
                   Why Choose Our Support
                 </h3>
@@ -654,7 +652,7 @@ export default function Contact() {
                   We're committed to providing exceptional customer service
                 </p>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <StatCard 
                   icon={Users} 
                   value={50000} 
@@ -691,9 +689,9 @@ export default function Contact() {
             </div>
 
             {/* Contact Methods Grid */}
-            <div>
-              <div className="text-center mb-4">
-                <h2 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-2">
+            <div className="space-y-6">
+              <div className="text-center">
+                <h2 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3">
                   Choose Your Preferred Contact Method
                 </h2>
                 <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-sm md:text-base">
@@ -775,7 +773,7 @@ export default function Contact() {
                   Fill out the form below and we'll get back to you within 24 hours
                 </p>
               </CardHeader>
-              <CardContent className="p-4">
+              <CardContent className="p-6">
                 {/* Success Message */}
                 {showSuccessMessage && (
                   <div className="mb-5 p-4 rounded-lg border-2 border-green-200 bg-green-50 dark:bg-green-900/20 dark:border-green-800">
@@ -805,7 +803,7 @@ export default function Contact() {
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <Label htmlFor="name" className="text-base font-medium">Full Name</Label>
@@ -1063,14 +1061,14 @@ export default function Contact() {
 
         {/* FAQ Tab */}
         {activeTab === 'faq' && (
-          <div className="space-y-4">
-            <div className="text-center mb-4">
-              <div className="flex items-center justify-center mb-3">
+          <div className="space-y-8">
+            <div className="text-center">
+              <div className="flex items-center justify-center mb-4">
                 <div className="p-3 rounded-full" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}>
                   <HelpCircle className="w-7 h-7" style={{ color: 'var(--primary-color)' }} />
                 </div>
               </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
                 Frequently Asked Questions
               </h2>
               <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -1079,7 +1077,7 @@ export default function Contact() {
             </div>
 
             {/* FAQ Search */}
-            <div className="max-w-2xl mx-auto mb-3">
+            <div className="max-w-2xl mx-auto">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                 <Input
@@ -1087,14 +1085,15 @@ export default function Contact() {
                   placeholder="Search frequently asked questions..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 h-10 bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600"
+                  className="pl-10 h-12 bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 focus:ring-2"
+                  style={{ '--tw-ring-color': 'var(--primary-color)' } as React.CSSProperties}
                 />
               </div>
             </div>
 
             {/* FAQ Categories */}
-            <div className="max-w-5xl mx-auto mb-3">
-              <div className="flex flex-wrap gap-2 justify-center">
+            <div className="max-w-5xl mx-auto">
+              <div className="flex flex-wrap gap-3 justify-center">
                 {faqCategories.map((category) => (
                   <Button
                     key={category.id}
@@ -1114,13 +1113,13 @@ export default function Contact() {
             </div>
 
             {/* FAQ Items */}
-            <div className="max-w-4xl mx-auto space-y-2">
+            <div className="max-w-4xl mx-auto space-y-3">
               {filteredFAQs.map((faq) => (
                 <Card key={faq.id} className="transition-colors hover:border-opacity-50 bg-white dark:bg-gray-800" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }}>
                   <CardContent className="p-0">
                     <button
                       onClick={() => setExpandedFAQ(expandedFAQ === faq.id ? null : faq.id)}
-                      className="w-full p-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                      className="w-full p-5 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                     >
                       <span className="text-sm md:text-base font-medium text-gray-900 dark:text-white pr-4">
                         {faq.question}
@@ -1132,8 +1131,8 @@ export default function Contact() {
                       )}
                     </button>
                     {expandedFAQ === faq.id && (
-                      <div className="px-4 pb-4 border-t border-gray-200 dark:border-gray-700">
-                        <p className="text-gray-600 dark:text-gray-400 mt-3 text-sm md:text-base">
+                      <div className="px-5 pb-5 border-t border-gray-200 dark:border-gray-700">
+                        <p className="text-gray-600 dark:text-gray-400 mt-4 text-sm md:text-base leading-relaxed">
                           {faq.answer}
                         </p>
                         {faq.helpful && (
@@ -1157,15 +1156,15 @@ export default function Contact() {
             )}
 
             {/* Contact Support CTA */}
-            <div className="rounded-lg p-6 text-center max-w-2xl mx-auto" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
-              <MessageSquare className="w-10 h-10 mx-auto mb-3" style={{ color: 'var(--primary-color)' }} />
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+            <div className="rounded-xl p-8 text-center max-w-2xl mx-auto" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}>
+              <MessageSquare className="w-12 h-12 mx-auto mb-4" style={{ color: 'var(--primary-color)' }} />
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
                 Still have questions?
               </h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-5">
+              <p className="text-gray-600 dark:text-gray-400 mb-6">
                 Our support team is here to help. Contact us for personalized assistance with your specific needs.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button 
                   onClick={() => setActiveTab('contact')}
                   className="text-white"
