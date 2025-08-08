@@ -224,6 +224,126 @@ export const attributeValues = pgTable("attribute_values", {
   attributeIdIdx: index("attribute_values_attribute_id_idx").on(table.attributeId),
 }));
 
+// Automation Rules System
+export const automationRuleTypeEnum = pgEnum("automation_rule_type", [
+  "auto_download", 
+  "preview_to_pending", 
+  "pending_to_approved", 
+  "approved_to_published", 
+  "auto_reject"
+]);
+
+export const automationConditionTypeEnum = pgEnum("automation_condition_type", [
+  "price_range", 
+  "category", 
+  "rating", 
+  "brand", 
+  "description_length", 
+  "stock_level", 
+  "product_type", 
+  "source_platform",
+  "keyword_match",
+  "exclude_keyword"
+]);
+
+export const automationRules = pgTable("automation_rules", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  description: text("description"),
+  ruleType: automationRuleTypeEnum("rule_type").notNull(),
+  isActive: boolean("is_active").default(true),
+  priority: integer("priority").default(50), // Higher = processed first
+  
+  // Execution settings
+  batchSize: integer("batch_size").default(10), // How many products to process at once
+  executionInterval: integer("execution_interval").default(30), // Minutes between runs
+  maxDailyExecutions: integer("max_daily_executions").default(100),
+  
+  // Time-based restrictions
+  enableSchedule: boolean("enable_schedule").default(false),
+  scheduleStart: text("schedule_start"), // "09:00" format
+  scheduleEnd: text("schedule_end"), // "17:00" format
+  scheduleDays: jsonb("schedule_days").$type<string[]>(), // ["monday", "tuesday", ...]
+  
+  // Statistics
+  executionCount: integer("execution_count").default(0),
+  lastExecutedAt: timestamp("last_executed_at"),
+  successfulExecutions: integer("successful_executions").default(0),
+  failedExecutions: integer("failed_executions").default(0),
+  
+  createdBy: integer("created_by").references(() => users.id),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  ruleTypeIdx: index("automation_rules_type_idx").on(table.ruleType),
+  isActiveIdx: index("automation_rules_active_idx").on(table.isActive),
+  priorityIdx: index("automation_rules_priority_idx").on(table.priority),
+}));
+
+export const automationConditions = pgTable("automation_conditions", {
+  id: serial("id").primaryKey(),
+  ruleId: integer("rule_id").references(() => automationRules.id, { onDelete: 'cascade' }).notNull(),
+  conditionType: automationConditionTypeEnum("condition_type").notNull(),
+  operator: text("operator").notNull(), // "equals", "greater_than", "less_than", "contains", "in", "not_in"
+  value: text("value").notNull(), // Stored as string, parsed based on condition type
+  logicalOperator: text("logical_operator").default("AND"), // "AND", "OR" with next condition
+  
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => ({
+  ruleIdIdx: index("automation_conditions_rule_id_idx").on(table.ruleId),
+  conditionTypeIdx: index("automation_conditions_type_idx").on(table.conditionType),
+}));
+
+export const automationExecutionLogs = pgTable("automation_execution_logs", {
+  id: serial("id").primaryKey(),
+  ruleId: integer("rule_id").references(() => automationRules.id, { onDelete: 'cascade' }).notNull(),
+  executionStatus: text("execution_status").notNull(), // "success", "error", "partial"
+  productsProcessed: integer("products_processed").default(0),
+  productsAffected: integer("products_affected").default(0),
+  errorMessage: text("error_message"),
+  executionTimeMs: integer("execution_time_ms"),
+  
+  // Details about what was processed
+  sourceStatus: text("source_status"), // "preview", "pending", etc.
+  targetStatus: text("target_status"), // "pending", "approved", etc.
+  productIds: jsonb("product_ids").$type<string[]>(), // IDs of affected products
+  
+  executedAt: timestamp("executed_at").defaultNow(),
+}, (table) => ({
+  ruleIdIdx: index("automation_logs_rule_id_idx").on(table.ruleId),
+  executedAtIdx: index("automation_logs_executed_at_idx").on(table.executedAt),
+  executionStatusIdx: index("automation_logs_status_idx").on(table.executionStatus),
+}));
+
+// Automation System Types
+export type AutomationRule = typeof automationRules.$inferSelect;
+export type AutomationCondition = typeof automationConditions.$inferSelect;
+export type AutomationExecutionLog = typeof automationExecutionLogs.$inferSelect;
+
+export const insertAutomationRuleSchema = createInsertSchema(automationRules).omit({
+  id: true,
+  executionCount: true,
+  lastExecutedAt: true,
+  successfulExecutions: true,
+  failedExecutions: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertAutomationConditionSchema = createInsertSchema(automationConditions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertAutomationExecutionLogSchema = createInsertSchema(automationExecutionLogs).omit({
+  id: true,
+  executedAt: true,
+});
+
+export type InsertAutomationRule = z.infer<typeof insertAutomationRuleSchema>;
+export type InsertAutomationCondition = z.infer<typeof insertAutomationConditionSchema>;
+export type InsertAutomationExecutionLog = z.infer<typeof insertAutomationExecutionLogSchema>;
+
 export const productAttributeValues = pgTable("product_attribute_values", {
   id: serial("id").primaryKey(),
   productId: text("product_id").references(() => products.id, { onDelete: 'cascade' }).notNull(),
