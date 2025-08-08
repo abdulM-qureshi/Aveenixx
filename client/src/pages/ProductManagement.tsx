@@ -2179,13 +2179,30 @@ export default function ProductManagement() {
           {/* Dynamic Import Page - Shows imported products or empty state */}
           <Card className="w-full">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                Import Manager
-              </CardTitle>
-              <CardDescription>
-                Dynamic import workflow - complete product lifecycle from import to publication
-              </CardDescription>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2">
+                    <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    Import Manager
+                  </CardTitle>
+                  <CardDescription>
+                    Dynamic import workflow - complete product lifecycle from import to publication
+                  </CardDescription>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setAutomationSettingsDialog({ open: true })}
+                  className="flex items-center gap-2"
+                  style={{
+                    borderColor: 'var(--primary-color)',
+                    color: 'var(--primary-color)'
+                  }}
+                >
+                  <Settings className="w-4 h-4" />
+                  Settings
+                </Button>
+              </div>
               
               {/* Status Tabs for Import Manager */}
               <div className="flex gap-2 mt-4">
@@ -2595,19 +2612,7 @@ export default function ProductManagement() {
                                 <XCircle className="w-4 h-4 mr-1" />
                                 Reject ({selectedProducts.length})
                               </Button>
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => setAutomationSettingsDialog({ open: true })}
-                                className="text-xs px-2 whitespace-nowrap"
-                                style={{
-                                  borderColor: 'var(--primary-color)',
-                                  color: 'var(--primary-color)'
-                                }}
-                              >
-                                <Settings className="w-4 h-4 mr-1" />
-                                Settings
-                              </Button>
+
                             </>
                           )}
                           {importManagerStatus === 'approved' && (
