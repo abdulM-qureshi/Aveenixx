@@ -655,7 +655,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           
           if (wooProduct) {
             // Transform and save to database
-            const productData = wooCommerceService.transformProduct(wooProduct);
+            const productData = await wooCommerceService.transformToAveenixProduct(wooProduct);
             
             // Set approval status to pending for selective import
             productData.approvalStatus = 'pending';
@@ -874,9 +874,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
           
           const wooProduct = await response.json();
           
-          // Transform and save to database
+          // Transform and save to database with pending status
           const transformedProduct = await wooCommerceService.transformToAveenixProduct(wooProduct);
+          transformedProduct.approvalStatus = 'pending'; // Ensure it's pending for import workflow
           await storage.createProduct(transformedProduct);
+          console.log(`[Import Selected] Created product ${transformedProduct.name} with status: ${transformedProduct.approvalStatus}`);
           
           results.imported++;
           results.saved++;
