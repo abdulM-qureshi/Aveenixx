@@ -718,7 +718,7 @@ export default function Contact() {
                         window.open(`tel:${method.contact}`, '_blank');
                         break;
                       case 'Live Chat':
-                        window.open('/jarvis', '_blank');
+                        handleLiveChatClick();
                         break;
                       case 'Help Center':
                         setActiveTab('faq');
