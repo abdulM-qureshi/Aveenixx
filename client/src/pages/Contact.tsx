@@ -202,8 +202,10 @@ export default function Contact() {
 
   const handleLiveChatClick = () => {
     if (supportAvailable) {
-      // Navigate to Jarvis for live chat support
-      window.open('/jarvis', '_blank');
+      // Trigger the Jarvis chat popup instead of navigating
+      window.dispatchEvent(new CustomEvent('openJarvisChat', { 
+        detail: { question: 'I need support assistance' } 
+      }));
     } else {
       alert('Support is currently offline. Please leave a message and we\'ll get back to you.');
       setActiveTab('form');
@@ -1190,17 +1192,7 @@ export default function Contact() {
           </div>
         )}
 
-        {/* Live Chat Widget */}
-        <div className="fixed bottom-6 right-6 z-50">
-          <Button 
-            className="text-white shadow-lg px-6 py-3 rounded-full"
-            style={{ backgroundColor: 'var(--primary-color)' }}
-            onClick={() => setActiveTab('contact')}
-          >
-            <MessageSquare className="w-5 h-5 mr-2" />
-            Live Chat
-          </Button>
-        </div>
+
       </div>
     </MainEcommerceLayout>
   );
