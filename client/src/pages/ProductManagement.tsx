@@ -4542,61 +4542,6 @@ export default function ProductManagement() {
               )}
             </div>
 
-            {/* Auto-Publish Rules */}
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h4 className="text-sm font-medium">Auto-Publish Products (Approved → Published)</h4>
-                  <p className="text-xs text-gray-500">Automatically publish approved products to your store</p>
-                </div>
-                <Switch
-                  checked={automationRules.autoPublish.enabled}
-                  onCheckedChange={(checked) =>
-                    setAutomationRules(prev => ({
-                      ...prev,
-                      autoPublish: { ...prev.autoPublish, enabled: checked }
-                    }))
-                  }
-                />
-              </div>
-
-              {automationRules.autoPublish.enabled && (
-                <div className="ml-4 space-y-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                  <div className="flex items-center space-x-2">
-                    <Checkbox
-                      id="publishImmediately"
-                      checked={automationRules.autoPublish.immediately}
-                      onCheckedChange={(checked) =>
-                        setAutomationRules(prev => ({
-                          ...prev,
-                          autoPublish: { ...prev.autoPublish, immediately: Boolean(checked) }
-                        }))
-                      }
-                    />
-                    <Label htmlFor="publishImmediately" className="text-xs">Publish immediately</Label>
-                  </div>
-                  {!automationRules.autoPublish.immediately && (
-                    <div>
-                      <Label htmlFor="scheduleHours" className="text-xs">Delay (hours)</Label>
-                      <Input
-                        id="scheduleHours"
-                        type="number"
-                        min="1"
-                        value={automationRules.autoPublish.scheduleHours}
-                        onChange={(e) =>
-                          setAutomationRules(prev => ({
-                            ...prev,
-                            autoPublish: { ...prev.autoPublish, scheduleHours: Number(e.target.value) }
-                          }))
-                        }
-                        className="text-xs h-8"
-                      />
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-
             {/* Auto-Reject Rules */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -4670,6 +4615,61 @@ export default function ProductManagement() {
                       className="text-xs h-8"
                     />
                   </div>
+                </div>
+              )}
+            </div>
+
+            {/* Auto-Publish Rules */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="text-sm font-medium">Auto-Publish Products (Approved → Published)</h4>
+                  <p className="text-xs text-gray-500">Automatically publish approved products to your store</p>
+                </div>
+                <Switch
+                  checked={automationRules.autoPublish.enabled}
+                  onCheckedChange={(checked) =>
+                    setAutomationRules(prev => ({
+                      ...prev,
+                      autoPublish: { ...prev.autoPublish, enabled: checked }
+                    }))
+                  }
+                />
+              </div>
+
+              {automationRules.autoPublish.enabled && (
+                <div className="ml-4 space-y-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div className="flex items-center space-x-2">
+                    <Checkbox
+                      id="publishImmediately"
+                      checked={automationRules.autoPublish.immediately}
+                      onCheckedChange={(checked) =>
+                        setAutomationRules(prev => ({
+                          ...prev,
+                          autoPublish: { ...prev.autoPublish, immediately: Boolean(checked) }
+                        }))
+                      }
+                    />
+                    <Label htmlFor="publishImmediately" className="text-xs">Publish immediately</Label>
+                  </div>
+                  {!automationRules.autoPublish.immediately && (
+                    <div>
+                      <Label htmlFor="scheduleHours" className="text-xs">Delay (hours)</Label>
+                      <Input
+                        id="scheduleHours"
+                        type="number"
+                        min="1"
+                        value={automationRules.autoPublish.scheduleHours}
+                        onChange={(e) =>
+                          setAutomationRules(prev => ({
+                            ...prev,
+                            autoPublish: { ...prev.autoPublish, scheduleHours: Number(e.target.value) }
+                          }))
+                        }
+                        className="text-xs h-8"
+                      />
+                    </div>
+                  )}
                 </div>
               )}
             </div>
