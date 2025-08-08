@@ -40,6 +40,7 @@ export interface IStorage {
   updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product | undefined>;
   deleteProduct(id: string): Promise<boolean>;
   getProductsByType(productType: string): Promise<Product[]>;
+  getImportedProductIds(platform: string): Promise<string[]>;
   
   // Product approval management
   getProductsByApprovalStatus(status: string): Promise<Product[]>;
@@ -190,6 +191,12 @@ export class DatabaseStorage implements IStorage {
   async getProduct(id: string): Promise<Product | undefined> {
     const [product] = await db.select().from(products).where(eq(products.id, id));
     return product;
+  }
+
+  async getImportedProductIds(platform: string): Promise<string[]> {
+    const query = db.select({ sourceProductId: products.sourceProductId }).from(products).where(eq(products.sourcePlatform, platform));
+    const result = await query;
+    return result.map(p => p.sourceProductId).filter(Boolean);
   }
 
   async getProducts(filters: any = {}, page: number = 1, limit: number = 20, sortBy: string = 'name', sortOrder: string = 'asc'): Promise<Product[]> {

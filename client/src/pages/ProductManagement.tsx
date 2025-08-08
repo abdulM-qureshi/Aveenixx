@@ -440,10 +440,106 @@ export default function ProductManagement() {
   const [importProgress, setImportProgress] = useState({ current: 0, total: 0, processing: false });
   const [autoImportProgress, setAutoImportProgress] = useState({ batchesCompleted: 0, totalBatches: 0, nextBatchIn: 0 });
 
+  // Preview state
+  const [previewProducts, setPreviewProducts] = useState([]);
+  const [selectedPreviewProducts, setSelectedPreviewProducts] = useState<string[]>([]);
+  const [previewLoading, setPreviewLoading] = useState(false);
+  const [importingSelected, setImportingSelected] = useState(false);
+
   const [isProcessing, setIsProcessing] = useState(false);
   
   const { toast } = useToast();
   const queryClient = useQueryClient();
+
+  // Preview functions
+  const fetchPreviewProducts = async () => {
+    setPreviewLoading(true);
+    try {
+      const response = await fetch('/api/woocommerce/preview?per_page=100');
+      const data = await response.json();
+      if (data.success) {
+        setPreviewProducts(data.products);
+        toast({
+          title: "Products Loaded",
+          description: `Found ${data.products.length} products from WooCommerce`,
+        });
+      } else {
+        throw new Error(data.error || 'Failed to fetch preview');
+      }
+    } catch (error) {
+      console.error('Error fetching preview:', error);
+      toast({
+        title: "Preview Failed",
+        description: error instanceof Error ? error.message : 'Failed to load preview',
+        variant: "destructive",
+      });
+    } finally {
+      setPreviewLoading(false);
+    }
+  };
+
+  const handleSelectPreviewProduct = (productId: string) => {
+    setSelectedPreviewProducts(prev => {
+      if (prev.includes(productId)) {
+        return prev.filter(id => id !== productId);
+      } else {
+        return [...prev, productId];
+      }
+    });
+  };
+
+  const handleSelectAllPreview = () => {
+    const newProducts = previewProducts.filter(p => p.status === 'new');
+    if (selectedPreviewProducts.length === newProducts.length) {
+      setSelectedPreviewProducts([]);
+    } else {
+      setSelectedPreviewProducts(newProducts.map(p => p.wooId.toString()));
+    }
+  };
+
+  const importSelectedProducts = async () => {
+    if (selectedPreviewProducts.length === 0) {
+      toast({
+        title: "No Products Selected",
+        description: "Please select products to import",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setImportingSelected(true);
+    try {
+      const response = await fetch('/api/woocommerce/import-selected', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ selectedProductIds: selectedPreviewProducts })
+      });
+      
+      const result = await response.json();
+      if (result.success) {
+        toast({
+          title: "Import Successful",
+          description: `${result.imported} products imported to Pending approval`,
+        });
+        setSelectedPreviewProducts([]);
+        // Refresh preview to show updated status
+        fetchPreviewProducts();
+        // Invalidate pending products query
+        queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+      } else {
+        throw new Error(result.error || 'Import failed');
+      }
+    } catch (error) {
+      console.error('Error importing selected products:', error);
+      toast({
+        title: "Import Failed",
+        description: error instanceof Error ? error.message : 'Failed to import products',
+        variant: "destructive",
+      });
+    } finally {
+      setImportingSelected(false);
+    }
+  };
 
   // Fetch products by approval status or all products (exclude categories tab)
   const { data: rawProducts = [], isLoading } = useQuery({
@@ -1148,7 +1244,11 @@ export default function ProductManagement() {
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-3 mb-4">
           {/* Main Navigation Tabs - User Requested Order */}
-          <TabsList className="grid grid-cols-4">
+          <TabsList className="grid grid-cols-5">
+            <TabsTrigger value="preview" className="flex items-center gap-2">
+              <Eye className="w-4 h-4" />
+              Preview
+            </TabsTrigger>
             <TabsTrigger value="import" className="flex items-center gap-2">
               <Download className="w-4 h-4" />
               Import
@@ -1170,7 +1270,130 @@ export default function ProductManagement() {
 
         </div>
 
+        {/* Preview Tab */}
+        <TabsContent value="preview" className="space-y-5">
+          <div className="flex justify-between items-center">
+            <div>
+              <h2 className="text-2xl font-bold flex items-center gap-2">
+                <Eye className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                Product Preview
+              </h2>
+              <p className="text-gray-600 dark:text-gray-400">
+                Preview WooCommerce products before importing them
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button 
+                onClick={fetchPreviewProducts}
+                disabled={previewLoading}
+                style={{ backgroundColor: 'var(--primary-color)' }}
+              >
+                {previewLoading ? (
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                ) : (
+                  <RefreshCw className="w-4 h-4 mr-2" />
+                )}
+                Load Products
+              </Button>
+              {previewProducts.length > 0 && (
+                <Button 
+                  onClick={importSelectedProducts}
+                  disabled={selectedPreviewProducts.length === 0 || importingSelected}
+                  variant="outline"
+                >
+                  {importingSelected ? (
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  ) : (
+                    <Download className="w-4 h-4 mr-2" />
+                  )}
+                  Import Selected ({selectedPreviewProducts.length})
+                </Button>
+              )}
+            </div>
+          </div>
 
+          {previewProducts.length > 0 && (
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-4">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleSelectAllPreview}
+                >
+                  {selectedPreviewProducts.length === previewProducts.filter(p => p.status === 'new').length ? 'Deselect All' : 'Select All New'}
+                </Button>
+                <span className="text-sm text-gray-600 dark:text-gray-400">
+                  {previewProducts.length} products found, {previewProducts.filter(p => p.status === 'new').length} new
+                </span>
+              </div>
+            </div>
+          )}
+
+          {previewLoading ? (
+            <Card>
+              <CardContent className="p-8 text-center">
+                <Loader2 className="w-8 h-8 mx-auto mb-4 animate-spin" style={{ color: 'var(--primary-color)' }} />
+                <p className="text-gray-600 dark:text-gray-400">Loading products from WooCommerce...</p>
+              </CardContent>
+            </Card>
+          ) : previewProducts.length === 0 ? (
+            <Card>
+              <CardContent className="p-8 text-center">
+                <Eye className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                <h3 className="text-lg font-medium mb-2">No preview loaded</h3>
+                <p className="text-gray-600 dark:text-gray-400 mb-4">
+                  Click "Load Products" to preview WooCommerce products before importing.
+                </p>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {previewProducts.map((product: any) => (
+                <Card key={product.wooId} className="hover:shadow-md transition-shadow">
+                  <CardContent className="p-4">
+                    <div className="flex items-start gap-3">
+                      <div className="flex items-center">
+                        <input
+                          type="checkbox"
+                          checked={selectedPreviewProducts.includes(product.wooId.toString())}
+                          onChange={() => handleSelectPreviewProduct(product.wooId.toString())}
+                          disabled={product.status !== 'new'}
+                          className="mr-2"
+                        />
+                      </div>
+                      <img
+                        src={product.image || '/placeholder-product.jpg'}
+                        alt={product.name}
+                        className="w-16 h-16 object-cover rounded-lg"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{product.category}</p>
+                        <p className="text-sm font-semibold mb-2" style={{ color: 'var(--primary-color)' }}>
+                          ${product.price}
+                        </p>
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge 
+                            variant={product.status === 'new' ? 'default' : product.status === 'updated' ? 'secondary' : 'outline'}
+                            className="text-xs"
+                          >
+                            {product.status === 'new' ? 'New' : product.status === 'updated' ? 'Updated' : 'Already Imported'}
+                          </Badge>
+                          <Badge variant="outline" className="text-xs">
+                            {product.type}
+                          </Badge>
+                        </div>
+                        <p className="text-xs text-gray-500">
+                          Stock: {product.stockStatus}
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+        </TabsContent>
 
         {/* Product Types Tab */}
         <TabsContent value="product-types" className="space-y-5">

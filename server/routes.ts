@@ -570,6 +570,134 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // WooCommerce Preview Endpoint
+  app.get('/api/woocommerce/preview', async (req, res) => {
+    try {
+      const startTime = Date.now();
+      const perPage = parseInt(req.query.per_page as string) || 20;
+      const page = parseInt(req.query.page as string) || 1;
+      
+      console.log(`[Preview API] Starting preview request - Page: ${page}, Per Page: ${perPage}`);
+      
+      const wooProducts = await wooCommerceService.fetchProducts(page, perPage);
+      const responseTime = Date.now() - startTime;
+      
+      console.log(`[Preview API] WooCommerce returned ${wooProducts.length} products in ${responseTime}ms`);
+      
+      // Get list of already imported product IDs
+      const importedIds = await storage.getImportedProductIds('woocommerce');
+      
+      // Transform and categorize products
+      const products = wooProducts.map((wooProduct: any) => {
+        const isImported = importedIds.includes(wooProduct.id.toString());
+        const isUpdated = false; // TODO: Implement update detection logic
+        
+        return {
+          wooId: wooProduct.id,
+          name: wooProduct.name,
+          price: wooProduct.price || '0.00',
+          category: wooProduct.categories?.[0]?.name || 'Uncategorized',
+          image: wooProduct.images?.[0]?.src || '',
+          stockStatus: wooProduct.stock_status || 'instock',
+          type: wooProduct.type || 'simple',
+          status: isImported ? 'imported' : isUpdated ? 'updated' : 'new'
+        };
+      });
+      
+      console.log(`[Preview API] Processed ${products.length} products for preview`);
+      
+      res.json({
+        success: true,
+        products,
+        total: products.length,
+        responseTime,
+        meta: {
+          page,
+          perPage,
+          new: products.filter(p => p.status === 'new').length,
+          updated: products.filter(p => p.status === 'updated').length,
+          imported: products.filter(p => p.status === 'imported').length
+        }
+      });
+    } catch (error) {
+      console.error('[Preview API] Error:', error);
+      res.status(500).json({
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to fetch preview'
+      });
+    }
+  });
+
+  // WooCommerce Import Selected Endpoint
+  app.post('/api/woocommerce/import-selected', async (req, res) => {
+    try {
+      const { selectedProductIds } = req.body;
+      
+      if (!Array.isArray(selectedProductIds) || selectedProductIds.length === 0) {
+        return res.status(400).json({
+          success: false,
+          error: 'No product IDs provided'
+        });
+      }
+      
+      console.log(`[Import Selected] Importing ${selectedProductIds.length} selected products`);
+      
+      // Fetch the specific products from WooCommerce
+      const importResults = [];
+      let imported = 0;
+      let failed = 0;
+      
+      for (const productId of selectedProductIds) {
+        try {
+          // Get specific product from WooCommerce by fetching all and filtering
+          const allProducts = await wooCommerceService.fetchProducts(1, 100); // Get more products to find the one we need
+          const wooProduct = allProducts.find((p: any) => p.id.toString() === productId);
+          
+          if (wooProduct) {
+            // Transform and save to database
+            const productData = wooCommerceService.transformProduct(wooProduct);
+            
+            // Set approval status to pending for selective import
+            productData.approvalStatus = 'pending';
+            
+            const savedProduct = await storage.createProduct(productData);
+            importResults.push({ wooId: productId, success: true, productId: savedProduct.id });
+            imported++;
+            
+            console.log(`[Import Selected] Successfully imported product ${productId} as ${savedProduct.id}`);
+          } else {
+            importResults.push({ wooId: productId, success: false, error: 'Product not found' });
+            failed++;
+          }
+        } catch (error) {
+          console.error(`[Import Selected] Failed to import product ${productId}:`, error);
+          importResults.push({ 
+            wooId: productId, 
+            success: false, 
+            error: error instanceof Error ? error.message : 'Import failed' 
+          });
+          failed++;
+        }
+      }
+      
+      console.log(`[Import Selected] Completed - Imported: ${imported}, Failed: ${failed}`);
+      
+      res.json({
+        success: true,
+        imported,
+        failed,
+        results: importResults,
+        message: `Successfully imported ${imported} products${failed > 0 ? `, ${failed} failed` : ''}`
+      });
+    } catch (error) {
+      console.error('[Import Selected] Error:', error);
+      res.status(500).json({
+        success: false,
+        error: error instanceof Error ? error.message : 'Import failed'
+      });
+    }
+  });
+
   // WooCommerce Connection Health endpoint
   app.get('/api/woocommerce/connection-health', async (req, res) => {
     try {
@@ -641,7 +769,125 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Import WooCommerce products to AVEENIX
+  // Preview WooCommerce products before import
+  app.get('/api/woocommerce/preview', async (req, res) => {
+    try {
+      const page = parseInt(req.query.page as string) || 1;
+      const perPage = parseInt(req.query.per_page as string) || 100;
+      
+      // Fetch products from WooCommerce without saving to database
+      const wooProducts = await wooCommerceService.fetchProducts(page, perPage);
+      
+      // Get already imported product IDs to show status
+      const importedProductIds = await storage.getImportedProductIds('woocommerce');
+      
+      // Transform products for preview with import status
+      const previewProducts = await Promise.all(wooProducts.map(async (wooProduct) => {
+        const productId = `woo-${wooProduct.id}`;
+        const isImported = importedProductIds.includes(wooProduct.id.toString());
+        
+        // Transform to preview format
+        const transformedProduct = await wooCommerceService.transformToAveenixProduct(wooProduct);
+        
+        return {
+          id: productId,
+          wooId: wooProduct.id,
+          name: wooProduct.name,
+          price: wooProduct.price || wooProduct.regular_price,
+          regularPrice: wooProduct.regular_price,
+          salePrice: wooProduct.sale_price,
+          image: wooProduct.images?.[0]?.src || '',
+          category: wooProduct.categories?.[0]?.name || 'Uncategorized',
+          stockStatus: wooProduct.stock_status,
+          rating: wooProduct.average_rating,
+          type: wooProduct.type,
+          shortDescription: wooProduct.short_description,
+          status: isImported ? 'imported' : 'new',
+          aveenixCategory: transformedProduct.category // Transformed category
+        };
+      }));
+      
+      res.json({
+        success: true,
+        products: previewProducts,
+        total: previewProducts.length,
+        page,
+        perPage
+      });
+    } catch (error) {
+      console.error('Error fetching WooCommerce preview:', error);
+      res.status(500).json({ 
+        success: false,
+        error: error instanceof Error ? error.message : 'Preview failed'
+      });
+    }
+  });
+
+  // Import selected WooCommerce products to AVEENIX
+  app.post('/api/woocommerce/import-selected', async (req, res) => {
+    try {
+      const { selectedProductIds } = req.body;
+      
+      if (!selectedProductIds || !Array.isArray(selectedProductIds) || selectedProductIds.length === 0) {
+        return res.status(400).json({ 
+          success: false,
+          error: 'No products selected for import'
+        });
+      }
+      
+      // Fetch the selected products from WooCommerce
+      const results = {
+        imported: 0,
+        failed: 0,
+        saved: 0,
+        errors: [] as string[]
+      };
+      
+      for (const wooId of selectedProductIds) {
+        try {
+          // Fetch individual product from WooCommerce API
+          const url = `${process.env.WOO_BASE_URL || 'https://aveenixx.com'}/wp-json/wc/v3/products/${wooId}`;
+          const response = await fetch(url, {
+            headers: {
+              'Authorization': wooCommerceService['getAuthHeader'](),
+              'Content-Type': 'application/json',
+            },
+          });
+          
+          if (!response.ok) {
+            throw new Error(`Failed to fetch product ${wooId}: ${response.statusText}`);
+          }
+          
+          const wooProduct = await response.json();
+          
+          // Transform and save to database
+          const transformedProduct = await wooCommerceService.transformToAveenixProduct(wooProduct);
+          await storage.createProduct(transformedProduct);
+          
+          results.imported++;
+          results.saved++;
+        } catch (error) {
+          console.error(`Error importing product ${wooId}:`, error);
+          results.failed++;
+          results.errors.push(`Product ${wooId}: ${error instanceof Error ? error.message : 'Unknown error'}`);
+        }
+      }
+      
+      res.json({
+        success: true,
+        message: `Import completed: ${results.imported} products imported, ${results.failed} failed`,
+        ...results
+      });
+    } catch (error) {
+      console.error('Error importing selected WooCommerce products:', error);
+      res.status(500).json({ 
+        success: false,
+        error: error instanceof Error ? error.message : 'Import failed'
+      });
+    }
+  });
+
+  // Import WooCommerce products to AVEENIX (legacy endpoint)
   app.post('/api/woocommerce/import', async (req, res) => {
     try {
       const page = parseInt(req.body.page) || 1;
