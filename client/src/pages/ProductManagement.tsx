@@ -457,10 +457,12 @@ export default function ProductManagement() {
       const response = await fetch('/api/woocommerce/preview?per_page=100');
       const data = await response.json();
       if (data.success) {
-        setPreviewProducts(data.products);
+        // Filter out already imported products from preview
+        const newProducts = data.products.filter((p: any) => p.status === 'new');
+        setPreviewProducts(newProducts);
         toast({
           title: "Products Loaded",
-          description: `Found ${data.products.length} products from WooCommerce`,
+          description: `Found ${newProducts.length} new products ready for import (${data.products.length - newProducts.length} already imported)`,
         });
       } else {
         throw new Error(data.error || 'Failed to fetch preview');
@@ -908,10 +910,12 @@ export default function ProductManagement() {
             description: `${result.imported} selected products imported to Pending approval`,
           });
           setSelectedPreviewProducts([]);
+          // Refresh preview to remove imported products and update counts
+          setTimeout(() => {
+            fetchPreviewProducts();
+          }, 500);
           // Switch to Pending tab to see imported products
           setImportManagerStatus('pending');
-          // Refresh preview to show updated status
-          fetchPreviewProducts();
           // Invalidate pending products query
           queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
           queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
