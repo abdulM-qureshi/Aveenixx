@@ -430,7 +430,7 @@ export default function ProductManagement() {
   const [currentPage, setCurrentPage] = useState(1);
   const [importStatus, setImportStatus] = useState<'idle' | 'importing' | 'success' | 'error'>('idle');
   const [importFilter, setImportFilter] = useState<'all' | 'unimported' | 'imported'>('all');
-  const [importManagerStatus, setImportManagerStatus] = useState<'pending' | 'approved' | 'published' | 'rejected'>('pending');
+  const [importManagerStatus, setImportManagerStatus] = useState<'preview' | 'pending' | 'approved' | 'published' | 'rejected'>('preview');
 
   // Enhanced Import Configuration State
   const [batchSize, setBatchSize] = useState(10);
@@ -522,6 +522,8 @@ export default function ProductManagement() {
           description: `${result.imported} products imported to Pending approval`,
         });
         setSelectedPreviewProducts([]);
+        // Switch to Pending tab to see imported products
+        setImportManagerStatus('pending');
         // Refresh preview to show updated status
         fetchPreviewProducts();
         // Invalidate pending products query
@@ -1244,11 +1246,7 @@ export default function ProductManagement() {
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-3 mb-4">
           {/* Main Navigation Tabs - User Requested Order */}
-          <TabsList className="grid grid-cols-5">
-            <TabsTrigger value="preview" className="flex items-center gap-2">
-              <Eye className="w-4 h-4" />
-              Preview
-            </TabsTrigger>
+          <TabsList className="grid grid-cols-4">
             <TabsTrigger value="import" className="flex items-center gap-2">
               <Download className="w-4 h-4" />
               Import
@@ -1269,131 +1267,6 @@ export default function ProductManagement() {
 
 
         </div>
-
-        {/* Preview Tab */}
-        <TabsContent value="preview" className="space-y-5">
-          <div className="flex justify-between items-center">
-            <div>
-              <h2 className="text-2xl font-bold flex items-center gap-2">
-                <Eye className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
-                Product Preview
-              </h2>
-              <p className="text-gray-600 dark:text-gray-400">
-                Preview WooCommerce products before importing them
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <Button 
-                onClick={fetchPreviewProducts}
-                disabled={previewLoading}
-                style={{ backgroundColor: 'var(--primary-color)' }}
-              >
-                {previewLoading ? (
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                ) : (
-                  <RefreshCw className="w-4 h-4 mr-2" />
-                )}
-                Load Products
-              </Button>
-              {previewProducts.length > 0 && (
-                <Button 
-                  onClick={importSelectedProducts}
-                  disabled={selectedPreviewProducts.length === 0 || importingSelected}
-                  variant="outline"
-                >
-                  {importingSelected ? (
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  ) : (
-                    <Download className="w-4 h-4 mr-2" />
-                  )}
-                  Import Selected ({selectedPreviewProducts.length})
-                </Button>
-              )}
-            </div>
-          </div>
-
-          {previewProducts.length > 0 && (
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-4">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleSelectAllPreview}
-                >
-                  {selectedPreviewProducts.length === previewProducts.filter(p => p.status === 'new').length ? 'Deselect All' : 'Select All New'}
-                </Button>
-                <span className="text-sm text-gray-600 dark:text-gray-400">
-                  {previewProducts.length} products found, {previewProducts.filter(p => p.status === 'new').length} new
-                </span>
-              </div>
-            </div>
-          )}
-
-          {previewLoading ? (
-            <Card>
-              <CardContent className="p-8 text-center">
-                <Loader2 className="w-8 h-8 mx-auto mb-4 animate-spin" style={{ color: 'var(--primary-color)' }} />
-                <p className="text-gray-600 dark:text-gray-400">Loading products from WooCommerce...</p>
-              </CardContent>
-            </Card>
-          ) : previewProducts.length === 0 ? (
-            <Card>
-              <CardContent className="p-8 text-center">
-                <Eye className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                <h3 className="text-lg font-medium mb-2">No preview loaded</h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-4">
-                  Click "Load Products" to preview WooCommerce products before importing.
-                </p>
-              </CardContent>
-            </Card>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {previewProducts.map((product: any) => (
-                <Card key={product.wooId} className="hover:shadow-md transition-shadow">
-                  <CardContent className="p-4">
-                    <div className="flex items-start gap-3">
-                      <div className="flex items-center">
-                        <input
-                          type="checkbox"
-                          checked={selectedPreviewProducts.includes(product.wooId.toString())}
-                          onChange={() => handleSelectPreviewProduct(product.wooId.toString())}
-                          disabled={product.status !== 'new'}
-                          className="mr-2"
-                        />
-                      </div>
-                      <img
-                        src={product.image || '/placeholder-product.jpg'}
-                        alt={product.name}
-                        className="w-16 h-16 object-cover rounded-lg"
-                      />
-                      <div className="flex-1 min-w-0">
-                        <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{product.category}</p>
-                        <p className="text-sm font-semibold mb-2" style={{ color: 'var(--primary-color)' }}>
-                          ${product.price}
-                        </p>
-                        <div className="flex items-center gap-2 mb-2">
-                          <Badge 
-                            variant={product.status === 'new' ? 'default' : product.status === 'updated' ? 'secondary' : 'outline'}
-                            className="text-xs"
-                          >
-                            {product.status === 'new' ? 'New' : product.status === 'updated' ? 'Updated' : 'Already Imported'}
-                          </Badge>
-                          <Badge variant="outline" className="text-xs">
-                            {product.type}
-                          </Badge>
-                        </div>
-                        <p className="text-xs text-gray-500">
-                          Stock: {product.stockStatus}
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
-        </TabsContent>
 
         {/* Product Types Tab */}
         <TabsContent value="product-types" className="space-y-5">
@@ -2234,6 +2107,16 @@ export default function ProductManagement() {
               {/* Status Tabs for Import Manager */}
               <div className="flex gap-2 mt-4">
                 <Button
+                  variant={importManagerStatus === 'preview' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setImportManagerStatus('preview')}
+                  className={importManagerStatus === 'preview' ? 'text-white' : ''}
+                  style={importManagerStatus === 'preview' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                >
+                  <Eye className="w-4 h-4 mr-2" />
+                  Preview
+                </Button>
+                <Button
                   variant={importManagerStatus === 'pending' ? 'default' : 'outline'}
                   size="sm"
                   onClick={() => setImportManagerStatus('pending')}
@@ -2278,6 +2161,128 @@ export default function ProductManagement() {
             <CardContent className="p-6">
               <div className="w-full">
               {(() => {
+                // Handle Preview mode separately
+                if (importManagerStatus === 'preview') {
+                  return (
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-center">
+                        <div>
+                          <h3 className="text-lg font-semibold">WooCommerce Product Preview</h3>
+                          <p className="text-gray-600 dark:text-gray-400">
+                            Preview and select products from WooCommerce before importing
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Button 
+                            onClick={fetchPreviewProducts}
+                            disabled={previewLoading}
+                            style={{ backgroundColor: 'var(--primary-color)' }}
+                          >
+                            {previewLoading ? (
+                              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            ) : (
+                              <RefreshCw className="w-4 h-4 mr-2" />
+                            )}
+                            Load Products
+                          </Button>
+                          {previewProducts.length > 0 && (
+                            <Button 
+                              onClick={importSelectedProducts}
+                              disabled={selectedPreviewProducts.length === 0 || importingSelected}
+                              variant="outline"
+                            >
+                              {importingSelected ? (
+                                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                              ) : (
+                                <Download className="w-4 h-4 mr-2" />
+                              )}
+                              Import Selected ({selectedPreviewProducts.length})
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+
+                      {previewProducts.length > 0 && (
+                        <div className="flex items-center justify-between mb-4">
+                          <div className="flex items-center gap-4">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={handleSelectAllPreview}
+                            >
+                              {selectedPreviewProducts.length === previewProducts.filter(p => p.status === 'new').length ? 'Deselect All' : 'Select All New'}
+                            </Button>
+                            <span className="text-sm text-gray-600 dark:text-gray-400">
+                              {previewProducts.length} products found, {previewProducts.filter(p => p.status === 'new').length} new
+                            </span>
+                          </div>
+                        </div>
+                      )}
+
+                      {previewLoading ? (
+                        <div className="text-center py-16">
+                          <Loader2 className="w-8 h-8 mx-auto mb-4 animate-spin" style={{ color: 'var(--primary-color)' }} />
+                          <p className="text-gray-600 dark:text-gray-400">Loading products from WooCommerce...</p>
+                        </div>
+                      ) : previewProducts.length === 0 ? (
+                        <div className="text-center py-16">
+                          <Eye className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                          <h3 className="text-lg font-medium mb-2">No preview loaded</h3>
+                          <p className="text-gray-600 dark:text-gray-400 mb-4">
+                            Click "Load Products" to preview WooCommerce products before importing.
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                          {previewProducts.map((product: any) => (
+                            <Card key={product.wooId} className="hover:shadow-md transition-shadow">
+                              <CardContent className="p-4">
+                                <div className="flex items-start gap-3">
+                                  <div className="flex items-center">
+                                    <input
+                                      type="checkbox"
+                                      checked={selectedPreviewProducts.includes(product.wooId.toString())}
+                                      onChange={() => handleSelectPreviewProduct(product.wooId.toString())}
+                                      disabled={product.status !== 'new'}
+                                      className="mr-2"
+                                    />
+                                  </div>
+                                  <img
+                                    src={product.image || '/placeholder-product.jpg'}
+                                    alt={product.name}
+                                    className="w-16 h-16 object-cover rounded-lg"
+                                  />
+                                  <div className="flex-1 min-w-0">
+                                    <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
+                                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{product.category}</p>
+                                    <p className="text-sm font-semibold mb-2" style={{ color: 'var(--primary-color)' }}>
+                                      ${product.price}
+                                    </p>
+                                    <div className="flex items-center gap-2 mb-2">
+                                      <Badge 
+                                        variant={product.status === 'new' ? 'default' : product.status === 'updated' ? 'secondary' : 'outline'}
+                                        className="text-xs"
+                                      >
+                                        {product.status === 'new' ? 'New' : product.status === 'updated' ? 'Updated' : 'Already Imported'}
+                                      </Badge>
+                                      <Badge variant="outline" className="text-xs">
+                                        {product.type}
+                                      </Badge>
+                                    </div>
+                                    <p className="text-xs text-gray-500">
+                                      Stock: {product.stockStatus}
+                                    </p>
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
                 // Show products based on selected Import Manager status
                 const importStatusProducts = products.filter((product: Product) => 
                   product.approvalStatus === importManagerStatus && product.sourcePlatform === 'woocommerce'
