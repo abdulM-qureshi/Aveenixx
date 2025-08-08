@@ -1747,59 +1747,61 @@ export default function ProductManagement() {
                       <div className="space-y-2">
                         <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Import Configuration</label>
                         
-                        {/* Single Horizontal Line Layout */}
-                        <div className="flex gap-2 items-center">
-                          {/* Batch Size Dropdown */}
-                          <Select value={batchSize.toString()} onValueChange={(value) => setBatchSize(parseInt(value))}>
-                            <SelectTrigger className="h-8 text-xs w-20">
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="10">10</SelectItem>
-                              <SelectItem value="20">20</SelectItem>
-                              <SelectItem value="50">50</SelectItem>
-                              <SelectItem value="100">100</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          
-                          {/* Custom Batch Size Input */}
-                          <Input
-                            placeholder="Custom"
-                            value={customBatchSize}
-                            onChange={(e) => setCustomBatchSize(e.target.value)}
-                            className="h-8 text-xs w-20"
-                            type="number"
-                            min="1"
-                            max="500"
-                          />
-                          
-                          {/* Auto-Import Checkbox */}
-                          <div className="flex items-center gap-1">
-                            <Checkbox 
-                              checked={autoImport}
-                              onCheckedChange={(checked) => setAutoImport(!!checked)}
-                              className="h-4 w-4"
+                        {/* Optimized Horizontal Line Layout */}
+                        <div className="flex gap-3 items-center justify-between">
+                          {/* Left Section: Batch Controls */}
+                          <div className="flex gap-2 items-center">
+                            <Select value={batchSize.toString()} onValueChange={(value) => setBatchSize(parseInt(value))}>
+                              <SelectTrigger className="h-8 text-xs w-16">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="10">10</SelectItem>
+                                <SelectItem value="20">20</SelectItem>
+                                <SelectItem value="50">50</SelectItem>
+                                <SelectItem value="100">100</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            
+                            <Input
+                              placeholder="Custom"
+                              value={customBatchSize}
+                              onChange={(e) => setCustomBatchSize(e.target.value)}
+                              className="h-8 text-xs w-14"
+                              type="number"
+                              min="1"
+                              max="500"
                             />
-                            <span className="text-xs text-gray-700 dark:text-gray-300">Auto</span>
                           </div>
                           
-                          {/* Auto-Import Interval (when enabled) */}
-                          {autoImport && (
-                            <>
-                              <span className="text-xs text-gray-600 dark:text-gray-400">every</span>
-                              <Select value={importInterval.toString()} onValueChange={(value) => setImportInterval(parseInt(value))}>
-                                <SelectTrigger className="h-8 text-xs w-20">
-                                  <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  <SelectItem value="15">15m</SelectItem>
-                                  <SelectItem value="30">30m</SelectItem>
-                                  <SelectItem value="60">1h</SelectItem>
-                                  <SelectItem value="120">2h</SelectItem>
-                                </SelectContent>
-                              </Select>
-                            </>
-                          )}
+                          {/* Right Section: Auto-Import Controls */}
+                          <div className="flex gap-2 items-center">
+                            <div className="flex items-center gap-1">
+                              <Checkbox 
+                                checked={autoImport}
+                                onCheckedChange={(checked) => setAutoImport(!!checked)}
+                                className="h-4 w-4"
+                              />
+                              <span className="text-xs text-gray-700 dark:text-gray-300">Auto</span>
+                            </div>
+                            
+                            {autoImport && (
+                              <>
+                                <span className="text-xs text-gray-600 dark:text-gray-400">every</span>
+                                <Select value={importInterval.toString()} onValueChange={(value) => setImportInterval(parseInt(value))}>
+                                  <SelectTrigger className="h-8 text-xs w-16">
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="15">15m</SelectItem>
+                                    <SelectItem value="30">30m</SelectItem>
+                                    <SelectItem value="60">1h</SelectItem>
+                                    <SelectItem value="120">2h</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </>
+                            )}
+                          </div>
                         </div>
                         
                         {/* Compact Status Line */}
