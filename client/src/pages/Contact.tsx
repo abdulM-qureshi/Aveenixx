@@ -201,15 +201,10 @@ export default function Contact() {
   };
 
   const handleLiveChatClick = () => {
-    if (supportAvailable) {
-      // Trigger the Jarvis chat popup instead of navigating
-      window.dispatchEvent(new CustomEvent('openJarvisChat', { 
-        detail: { question: 'I need support assistance' } 
-      }));
-    } else {
-      alert('Support is currently offline. Please leave a message and we\'ll get back to you.');
-      setActiveTab('form');
-    }
+    // Always trigger the Jarvis chat popup - AI is always available
+    window.dispatchEvent(new CustomEvent('openJarvisChat', { 
+      detail: { question: 'I need support assistance' } 
+    }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
