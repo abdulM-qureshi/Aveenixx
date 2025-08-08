@@ -1998,10 +1998,7 @@ export default function ProductManagement() {
                           ) : (
                             <Download className="w-3 h-3 mr-2" />
                           )}
-                          {selectedPreviewProducts.length > 0 
-                            ? `Download Selected Products (${selectedPreviewProducts.length})`
-                            : 'Download Products'
-                          }
+                          Download Products
                         </Button>
                         {autoImport && (
                           <Button 
