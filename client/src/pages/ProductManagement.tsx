@@ -2167,7 +2167,7 @@ export default function ProductManagement() {
                   style={importManagerStatus === 'preview' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                 >
                   <Eye className="w-4 h-4 mr-2" />
-                  Preview
+                  Preview ({previewProducts.length})
                 </Button>
                 <Button
                   variant={importManagerStatus === 'pending' ? 'default' : 'outline'}
