@@ -477,6 +477,13 @@ export default function ProductManagement() {
     }
   };
 
+  // Auto-load preview products when import manager status changes to preview
+  React.useEffect(() => {
+    if (importManagerStatus === 'preview' && previewProducts.length === 0 && !previewLoading) {
+      fetchPreviewProducts();
+    }
+  }, [importManagerStatus]);
+
   const handleSelectPreviewProduct = (productId: string) => {
     setSelectedPreviewProducts(prev => {
       if (prev.includes(productId)) {
@@ -2227,20 +2234,31 @@ export default function ProductManagement() {
                         </div>
                         <div className="flex items-center gap-2">
                           <Button 
-                            onClick={fetchPreviewProducts}
+                            onClick={() => {
+                              if (selectedPreviewProducts.length > 0) {
+                                handleImport();
+                              } else {
+                                fetchPreviewProducts();
+                              }
+                            }}
                             disabled={previewLoading}
                             style={{ backgroundColor: 'var(--primary-color)' }}
                           >
                             {previewLoading ? (
                               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            ) : selectedPreviewProducts.length > 0 ? (
+                              <Download className="w-4 h-4 mr-2" />
                             ) : (
                               <RefreshCw className="w-4 h-4 mr-2" />
                             )}
-                            Load Products
+                            {selectedPreviewProducts.length > 0 
+                              ? `Import Selected (${selectedPreviewProducts.length})`
+                              : 'Import Products'
+                            }
                           </Button>
                           {selectedPreviewProducts.length > 0 && (
                             <div className="text-sm text-gray-600 dark:text-gray-400">
-                              {selectedPreviewProducts.length} products selected. Use the "Import Products" button above to import them.
+                              {selectedPreviewProducts.length} products selected for import.
                             </div>
                           )}
                         </div>
@@ -2271,9 +2289,9 @@ export default function ProductManagement() {
                       ) : previewProducts.length === 0 ? (
                         <div className="text-center py-16">
                           <Eye className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                          <h3 className="text-lg font-medium mb-2">No preview loaded</h3>
+                          <h3 className="text-lg font-medium mb-2">Loading preview...</h3>
                           <p className="text-gray-600 dark:text-gray-400 mb-4">
-                            Click "Load Products" to preview WooCommerce products before importing.
+                            Fetching WooCommerce products for preview and selection.
                           </p>
                         </div>
                       ) : (
