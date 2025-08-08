@@ -432,6 +432,14 @@ export default function ProductManagement() {
   const [importFilter, setImportFilter] = useState<'all' | 'unimported' | 'imported'>('all');
   const [importManagerStatus, setImportManagerStatus] = useState<'pending' | 'approved' | 'published' | 'rejected'>('pending');
 
+  // Enhanced Import Configuration State
+  const [batchSize, setBatchSize] = useState(10);
+  const [customBatchSize, setCustomBatchSize] = useState('');
+  const [autoImport, setAutoImport] = useState(false);
+  const [importInterval, setImportInterval] = useState(30); // minutes
+  const [importProgress, setImportProgress] = useState({ current: 0, total: 0, processing: false });
+  const [autoImportProgress, setAutoImportProgress] = useState({ batchesCompleted: 0, totalBatches: 0, nextBatchIn: 0 });
+
   const [isProcessing, setIsProcessing] = useState(false);
   
   const { toast } = useToast();
@@ -772,11 +780,54 @@ export default function ProductManagement() {
     );
   };
 
-  // WooCommerce helper functions
+  // Enhanced WooCommerce helper functions
   const handleImport = async () => {
     setImportStatus('importing');
-    importMutation.mutate({ page: currentPage, perPage: 10 });
+    const effectiveBatchSize = customBatchSize ? parseInt(customBatchSize) : batchSize;
+    
+    // Set progress tracking
+    setImportProgress({ current: 0, total: effectiveBatchSize, processing: true });
+    
+    importMutation.mutate({ page: currentPage, perPage: effectiveBatchSize });
   };
+
+  // Auto-import functionality
+  React.useEffect(() => {
+    let intervalId: NodeJS.Timeout;
+    
+    if (autoImport && connectionTest?.success && importStatus !== 'importing') {
+      intervalId = setInterval(() => {
+        handleImport();
+      }, importInterval * 60 * 1000); // Convert minutes to milliseconds
+      
+      // Update countdown
+      const countdownInterval = setInterval(() => {
+        setAutoImportProgress(prev => ({
+          ...prev,
+          nextBatchIn: prev.nextBatchIn > 0 ? prev.nextBatchIn - 1 : importInterval * 60
+        }));
+      }, 1000);
+      
+      return () => {
+        clearInterval(intervalId);
+        clearInterval(countdownInterval);
+      };
+    }
+    
+    return () => {
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [autoImport, importInterval, connectionTest?.success, importStatus]);
+
+  // Initialize auto-import countdown
+  React.useEffect(() => {
+    if (autoImport) {
+      setAutoImportProgress(prev => ({
+        ...prev,
+        nextBatchIn: importInterval * 60
+      }));
+    }
+  }, [autoImport, importInterval]);
 
   const getImportStatusIcon = (status: string) => {
     switch (status) {
@@ -1646,7 +1697,7 @@ export default function ProductManagement() {
                   )}
                 </div>
 
-                {/* Import Controls Section */}
+                {/* Enhanced Import Controls Section */}
                 <div className="space-y-3">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
@@ -1655,30 +1706,114 @@ export default function ProductManagement() {
                   
                   {connectionTest?.success && (
                     <div className="space-y-3">
-                      <Button 
-                        onClick={handleImport} 
-                        disabled={!connectionTest?.success || importMutation.isPending}
-                        size="sm"
-                        className="w-full"
-                        style={{ 
-                          backgroundColor: 'var(--primary-color)', 
-                          borderColor: 'var(--primary-color)' 
-                        }}
-                      >
-                        {importMutation.isPending ? (
-                          <Loader2 className="w-3 h-3 mr-2 animate-spin" />
-                        ) : (
-                          <Download className="w-3 h-3 mr-2" />
+                      {/* Batch Size Configuration */}
+                      <div className="space-y-2">
+                        <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Batch Size</label>
+                        <div className="flex gap-2">
+                          <Select value={batchSize.toString()} onValueChange={(value) => setBatchSize(parseInt(value))}>
+                            <SelectTrigger className="h-8 text-xs">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="10">10 products</SelectItem>
+                              <SelectItem value="20">20 products</SelectItem>
+                              <SelectItem value="50">50 products</SelectItem>
+                              <SelectItem value="100">100 products</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <Input
+                            placeholder="Custom"
+                            value={customBatchSize}
+                            onChange={(e) => setCustomBatchSize(e.target.value)}
+                            className="h-8 text-xs w-16"
+                            type="number"
+                            min="1"
+                            max="500"
+                          />
+                        </div>
+                        {(customBatchSize && parseInt(customBatchSize) > 100) && (
+                          <p className="text-xs text-orange-600 dark:text-orange-400">
+                            ⚠️ Large batches may take longer
+                          </p>
                         )}
-                        Import Products
-                      </Button>
+                      </div>
+
+                      {/* Auto-Import Configuration */}
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <Checkbox 
+                            checked={autoImport}
+                            onCheckedChange={(checked) => setAutoImport(!!checked)}
+                            className="h-4 w-4"
+                          />
+                          <label className="text-xs font-medium text-gray-700 dark:text-gray-300">
+                            Auto-Import
+                          </label>
+                        </div>
+                        {autoImport && (
+                          <div className="flex gap-2 items-center pl-6">
+                            <span className="text-xs text-gray-600 dark:text-gray-400">every</span>
+                            <Select value={importInterval.toString()} onValueChange={(value) => setImportInterval(parseInt(value))}>
+                              <SelectTrigger className="h-7 text-xs w-20">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="15">15 min</SelectItem>
+                                <SelectItem value="30">30 min</SelectItem>
+                                <SelectItem value="60">1 hour</SelectItem>
+                                <SelectItem value="120">2 hours</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Import Action Buttons */}
+                      <div className="flex gap-2">
+                        <Button 
+                          onClick={handleImport} 
+                          disabled={!connectionTest?.success || importMutation.isPending}
+                          size="sm"
+                          className="flex-1"
+                          style={{ 
+                            backgroundColor: 'var(--primary-color)', 
+                            borderColor: 'var(--primary-color)' 
+                          }}
+                        >
+                          {importMutation.isPending ? (
+                            <Loader2 className="w-3 h-3 mr-2 animate-spin" />
+                          ) : (
+                            <Download className="w-3 h-3 mr-2" />
+                          )}
+                          Import Products
+                        </Button>
+                        {autoImport && (
+                          <Button 
+                            onClick={() => setAutoImport(false)}
+                            size="sm"
+                            variant="outline"
+                            className="px-2"
+                            style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                          >
+                            <Zap className="w-3 h-3" />
+                          </Button>
+                        )}
+                      </div>
                       
-                      {/* Import Progress Tracker */}
+                      {/* Enhanced Import Progress Tracker */}
                       {importMutation.isPending ? (
                         <div className="space-y-3 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-medium text-blue-800 dark:text-blue-200">Import Progress</span>
                             <span className="text-xs text-blue-600 dark:text-blue-300">Processing...</span>
+                          </div>
+                          
+                          {/* Batch Size Indicator */}
+                          <div className="text-xs text-blue-700 dark:text-blue-300">
+                            Batch: {customBatchSize || batchSize} products
+                            {(customBatchSize && parseInt(customBatchSize) > 50) || batchSize > 50 ? (
+                              <span className="ml-1 text-orange-600">(Large batch)</span>
+                            ) : null}
                           </div>
                           
                           <div className="space-y-2">
@@ -1705,7 +1840,23 @@ export default function ProductManagement() {
                           </div>
                           
                           <div className="text-xs text-blue-600 dark:text-blue-400 text-center">
-                            Est. time: ~30 seconds
+                            Est. time: ~{Math.round((customBatchSize ? parseInt(customBatchSize) : batchSize) * 3)} seconds
+                          </div>
+                        </div>
+                      ) : autoImport ? (
+                        <div className="space-y-2 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-medium text-green-800 dark:text-green-200">Auto-Import Active</span>
+                            <div className="flex items-center gap-1">
+                              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                              <span className="text-xs text-green-600 dark:text-green-300">Live</span>
+                            </div>
+                          </div>
+                          <div className="text-xs text-green-700 dark:text-green-300">
+                            Next batch in: {Math.floor(autoImportProgress.nextBatchIn / 60)}:{(autoImportProgress.nextBatchIn % 60).toString().padStart(2, '0')}
+                          </div>
+                          <div className="text-xs text-green-600 dark:text-green-400">
+                            Interval: Every {importInterval} minutes • Batch: {customBatchSize || batchSize} products
                           </div>
                         </div>
                       ) : (
@@ -1718,7 +1869,7 @@ export default function ProductManagement() {
                   )}
                 </div>
 
-                {/* Today's Import Activity */}
+                {/* Enhanced Today's Import Activity */}
                 <div className="space-y-3">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
@@ -1726,25 +1877,42 @@ export default function ProductManagement() {
                   </div>
                   
                   <div className="space-y-2">
-                    {/* Imported Today - Using Backend Daily Metrics */}
+                    {/* Imported Today - Enhanced with batch info */}
                     <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
                       <span className="text-green-800 dark:text-green-200 font-medium">✅ Imported Today</span>
                       <span className="text-green-800 dark:text-green-200 font-bold">{overviewStats?.importedToday || 0}</span>
                     </div>
                     
-                    {/* Approved Today - New Daily Metric */}
+                    {/* Current Batch Size Display */}
+                    <div className="flex items-center justify-between p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded text-sm">
+                      <span className="text-yellow-800 dark:text-yellow-200 font-medium">Current Batch Size</span>
+                      <span className="text-yellow-800 dark:text-yellow-200 font-bold">{customBatchSize || batchSize}</span>
+                    </div>
+                    
+                    {/* Auto-Import Status */}
+                    {autoImport && (
+                      <div className="flex items-center justify-between p-2 bg-emerald-50 dark:bg-emerald-900/20 rounded text-sm">
+                        <span className="text-emerald-800 dark:text-emerald-200 font-medium">Auto-Import</span>
+                        <div className="flex items-center gap-1">
+                          <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                          <span className="text-emerald-800 dark:text-emerald-200 font-bold text-xs">Active</span>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {/* Approved Today */}
                     <div className="flex items-center justify-between p-2 bg-blue-50 dark:bg-blue-900/20 rounded text-sm">
                       <span className="text-blue-800 dark:text-blue-200 font-medium">Approved Today</span>
                       <span className="text-blue-800 dark:text-blue-200 font-bold">{overviewStats?.approvedToday || 0}</span>
                     </div>
                     
-                    {/* Published Today - New Daily Metric */}
+                    {/* Published Today */}
                     <div className="flex items-center justify-between p-2 bg-purple-50 dark:bg-purple-900/20 rounded text-sm">
                       <span className="text-purple-800 dark:text-purple-200 font-medium">Published Today</span>
                       <span className="text-purple-800 dark:text-purple-200 font-bold">{overviewStats?.publishedToday || 0}</span>
                     </div>
                     
-                    {/* Processed Today - Total Daily Activity */}
+                    {/* Processed Today */}
                     <div className="flex items-center justify-between p-2 bg-orange-50 dark:bg-orange-900/20 rounded text-sm">
                       <span className="text-orange-800 dark:text-orange-200 font-medium">Processed Today</span>
                       <span className="text-orange-800 dark:text-orange-200 font-bold">{overviewStats?.processedToday || 0}</span>
@@ -1757,6 +1925,14 @@ export default function ProductManagement() {
                         </span>
                         <br />
                         {overviewStats?.publishedProducts || 0} products published to store
+                        {autoImport && (
+                          <>
+                            <br />
+                            <span className="text-emerald-600 dark:text-emerald-400">
+                              Auto-import: Every {importInterval} minutes
+                            </span>
+                          </>
+                        )}
                       </p>
                     </div>
                   </div>
