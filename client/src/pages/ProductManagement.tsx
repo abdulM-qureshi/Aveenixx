@@ -1751,7 +1751,7 @@ export default function ProductManagement() {
                         <div className="flex gap-4 items-center">
                           {/* Batch Size Dropdown */}
                           <Select value={batchSize.toString()} onValueChange={(value) => setBatchSize(parseInt(value))}>
-                            <SelectTrigger className="h-8 text-xs w-16">
+                            <SelectTrigger className="h-8 text-xs w-24">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -1767,7 +1767,7 @@ export default function ProductManagement() {
                             placeholder="Custom"
                             value={customBatchSize}
                             onChange={(e) => setCustomBatchSize(e.target.value)}
-                            className="h-8 text-xs w-14"
+                            className="h-8 text-xs w-20"
                             type="number"
                             min="1"
                             max="500"
