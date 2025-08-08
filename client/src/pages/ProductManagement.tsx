@@ -783,51 +783,88 @@ export default function ProductManagement() {
   // Enhanced WooCommerce helper functions
   const handleImport = async () => {
     setImportStatus('importing');
-    const effectiveBatchSize = customBatchSize ? parseInt(customBatchSize) : batchSize;
+    
+    // Determine effective batch size with validation
+    let effectiveBatchSize = batchSize;
+    if (customBatchSize) {
+      const customSize = parseInt(customBatchSize);
+      if (isNaN(customSize) || customSize < 1 || customSize > 500) {
+        toast({
+          title: "Invalid Batch Size",
+          description: "Custom batch size must be between 1 and 500.",
+          variant: "destructive",
+        });
+        setImportStatus('idle');
+        return;
+      }
+      effectiveBatchSize = customSize;
+    }
     
     // Set progress tracking
     setImportProgress({ current: 0, total: effectiveBatchSize, processing: true });
     
+    console.log(`[Import] Starting import with batch size: ${effectiveBatchSize}, Auto-import: ${autoImport ? 'enabled' : 'disabled'}`);
+    
     importMutation.mutate({ page: currentPage, perPage: effectiveBatchSize });
   };
 
-  // Auto-import functionality
+  // Auto-import functionality with conflict resolution
   React.useEffect(() => {
     let intervalId: NodeJS.Timeout;
+    let countdownInterval: NodeJS.Timeout;
     
     if (autoImport && connectionTest?.success && importStatus !== 'importing') {
+      console.log(`[Auto-Import] Starting auto-import with ${importInterval} minute interval`);
+      
       intervalId = setInterval(() => {
+        console.log(`[Auto-Import] Triggering automatic import`);
         handleImport();
       }, importInterval * 60 * 1000); // Convert minutes to milliseconds
       
-      // Update countdown
-      const countdownInterval = setInterval(() => {
+      // Update countdown every second
+      countdownInterval = setInterval(() => {
         setAutoImportProgress(prev => ({
           ...prev,
           nextBatchIn: prev.nextBatchIn > 0 ? prev.nextBatchIn - 1 : importInterval * 60
         }));
       }, 1000);
-      
-      return () => {
-        clearInterval(intervalId);
-        clearInterval(countdownInterval);
-      };
     }
     
     return () => {
-      if (intervalId) clearInterval(intervalId);
+      if (intervalId) {
+        console.log(`[Auto-Import] Cleaning up auto-import interval`);
+        clearInterval(intervalId);
+      }
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+      }
     };
-  }, [autoImport, importInterval, connectionTest?.success, importStatus]);
+  }, [autoImport, importInterval, connectionTest?.success, importStatus, customBatchSize, batchSize]);
 
-  // Initialize auto-import countdown
+  // Initialize auto-import countdown and reset on configuration changes
   React.useEffect(() => {
     if (autoImport) {
       setAutoImportProgress(prev => ({
         ...prev,
         nextBatchIn: importInterval * 60
       }));
+      console.log(`[Auto-Import] Configuration updated - Interval: ${importInterval} minutes, Batch size: ${customBatchSize || batchSize}`);
+    } else {
+      setAutoImportProgress({ batchesCompleted: 0, totalBatches: 0, nextBatchIn: 0 });
     }
-  }, [autoImport, importInterval]);
+  }, [autoImport, importInterval, customBatchSize, batchSize]);
+
+  // Handle import completion for auto-import tracking
+  React.useEffect(() => {
+    if (importStatus === 'success' && autoImport) {
+      setAutoImportProgress(prev => ({
+        ...prev,
+        batchesCompleted: prev.batchesCompleted + 1,
+        nextBatchIn: importInterval * 60
+      }));
+      console.log(`[Auto-Import] Batch completed. Total batches: ${autoImportProgress.batchesCompleted + 1}`);
+    }
+  }, [importStatus, autoImport, importInterval]);
 
   const getImportStatusIcon = (status: string) => {
     switch (status) {
@@ -1731,9 +1768,31 @@ export default function ProductManagement() {
                             max="500"
                           />
                         </div>
-                        {(customBatchSize && parseInt(customBatchSize) > 100) && (
-                          <p className="text-xs text-orange-600 dark:text-orange-400">
-                            ⚠️ Large batches may take longer
+                        {/* Batch Size Validation & Feedback */}
+                        {customBatchSize && (
+                          <div className="text-xs">
+                            {parseInt(customBatchSize) > 500 ? (
+                              <p className="text-red-600 dark:text-red-400">
+                                ❌ Maximum batch size is 500
+                              </p>
+                            ) : parseInt(customBatchSize) < 1 ? (
+                              <p className="text-red-600 dark:text-red-400">
+                                ❌ Minimum batch size is 1
+                              </p>
+                            ) : parseInt(customBatchSize) > 100 ? (
+                              <p className="text-orange-600 dark:text-orange-400">
+                                ⚠️ Large batch ({customBatchSize}) may take longer
+                              </p>
+                            ) : (
+                              <p className="text-green-600 dark:text-green-400">
+                                ✓ Using custom batch size: {customBatchSize}
+                              </p>
+                            )}
+                          </div>
+                        )}
+                        {!customBatchSize && (
+                          <p className="text-xs text-gray-600 dark:text-gray-400">
+                            Using preset: {batchSize} products
                           </p>
                         )}
                       </div>
