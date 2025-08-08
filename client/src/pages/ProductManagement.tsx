@@ -1711,21 +1711,21 @@ export default function ProductManagement() {
                         <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Batch Size</label>
                         <div className="flex gap-2">
                           <Select value={batchSize.toString()} onValueChange={(value) => setBatchSize(parseInt(value))}>
-                            <SelectTrigger className="h-8 text-xs">
+                            <SelectTrigger className="h-8 text-xs flex-1">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="10">10 products</SelectItem>
-                              <SelectItem value="20">20 products</SelectItem>
-                              <SelectItem value="50">50 products</SelectItem>
-                              <SelectItem value="100">100 products</SelectItem>
+                              <SelectItem value="10">10</SelectItem>
+                              <SelectItem value="20">20</SelectItem>
+                              <SelectItem value="50">50</SelectItem>
+                              <SelectItem value="100">100</SelectItem>
                             </SelectContent>
                           </Select>
                           <Input
                             placeholder="Custom"
                             value={customBatchSize}
                             onChange={(e) => setCustomBatchSize(e.target.value)}
-                            className="h-8 text-xs w-16"
+                            className="h-8 text-xs flex-1"
                             type="number"
                             min="1"
                             max="500"
