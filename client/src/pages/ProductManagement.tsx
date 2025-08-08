@@ -75,8 +75,9 @@ import {
   Keyboard,
   Speaker
 } from 'lucide-react';
-
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import {
   Dialog,
   DialogContent,
@@ -405,6 +406,27 @@ export default function ProductManagement() {
 
   const [rejectionDialog, setRejectionDialog] = useState<{ open: boolean; productId?: string }>({ open: false });
   const [rejectionReason, setRejectionReason] = useState('');
+  const [automationSettingsDialog, setAutomationSettingsDialog] = useState<{ open: boolean }>({ open: false });
+  const [automationRules, setAutomationRules] = useState({
+    autoApprove: {
+      enabled: false,
+      priceThreshold: 50,
+      ratingThreshold: 4,
+      categories: [] as string[],
+      excludeKeywords: [] as string[],
+    },
+    autoPublish: {
+      enabled: false,
+      immediately: true,
+      scheduleHours: 24,
+    },
+    autoReject: {
+      enabled: false,
+      maxPrice: 1000,
+      minRating: 2,
+      bannedKeywords: [] as string[],
+    }
+  });
   const [contextualFilter, setContextualFilter] = useState(false);
   
   // State for product detail modal
@@ -2573,6 +2595,19 @@ export default function ProductManagement() {
                                 <XCircle className="w-4 h-4 mr-1" />
                                 Reject ({selectedProducts.length})
                               </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => setAutomationSettingsDialog({ open: true })}
+                                className="text-xs px-2 whitespace-nowrap"
+                                style={{
+                                  borderColor: 'var(--primary-color)',
+                                  color: 'var(--primary-color)'
+                                }}
+                              >
+                                <Settings className="w-4 h-4 mr-1" />
+                                Settings
+                              </Button>
                             </>
                           )}
                           {importManagerStatus === 'approved' && (
@@ -4330,6 +4365,251 @@ export default function ProductManagement() {
               </DialogFooter>
             </>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Automation Settings Modal */}
+      <Dialog open={automationSettingsDialog.open} onOpenChange={(open) => setAutomationSettingsDialog({ open })}>
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Settings className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+              Automation Settings
+            </DialogTitle>
+            <DialogDescription>
+              Configure automated rules for product workflow transitions to streamline your approval process.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-6 py-4">
+            {/* Auto-Approval Rules */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="text-sm font-medium">Auto-Approve Products</h4>
+                  <p className="text-xs text-gray-500">Automatically approve products that meet your criteria</p>
+                </div>
+                <Switch
+                  checked={automationRules.autoApprove.enabled}
+                  onCheckedChange={(checked) =>
+                    setAutomationRules(prev => ({
+                      ...prev,
+                      autoApprove: { ...prev.autoApprove, enabled: checked }
+                    }))
+                  }
+                />
+              </div>
+
+              {automationRules.autoApprove.enabled && (
+                <div className="ml-4 space-y-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <Label htmlFor="priceThreshold" className="text-xs">Max Price ($)</Label>
+                      <Input
+                        id="priceThreshold"
+                        type="number"
+                        value={automationRules.autoApprove.priceThreshold}
+                        onChange={(e) =>
+                          setAutomationRules(prev => ({
+                            ...prev,
+                            autoApprove: { ...prev.autoApprove, priceThreshold: Number(e.target.value) }
+                          }))
+                        }
+                        className="text-xs h-8"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="ratingThreshold" className="text-xs">Min Rating</Label>
+                      <Input
+                        id="ratingThreshold"
+                        type="number"
+                        min="1"
+                        max="5"
+                        step="0.1"
+                        value={automationRules.autoApprove.ratingThreshold}
+                        onChange={(e) =>
+                          setAutomationRules(prev => ({
+                            ...prev,
+                            autoApprove: { ...prev.autoApprove, ratingThreshold: Number(e.target.value) }
+                          }))
+                        }
+                        className="text-xs h-8"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <Label htmlFor="excludeKeywords" className="text-xs">Exclude Keywords (comma-separated)</Label>
+                    <Input
+                      id="excludeKeywords"
+                      placeholder="adult, restricted, banned"
+                      value={automationRules.autoApprove.excludeKeywords.join(', ')}
+                      onChange={(e) =>
+                        setAutomationRules(prev => ({
+                          ...prev,
+                          autoApprove: {
+                            ...prev.autoApprove,
+                            excludeKeywords: e.target.value.split(',').map(k => k.trim()).filter(Boolean)
+                          }
+                        }))
+                      }
+                      className="text-xs h-8"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Auto-Publish Rules */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="text-sm font-medium">Auto-Publish Approved Products</h4>
+                  <p className="text-xs text-gray-500">Automatically publish approved products to your store</p>
+                </div>
+                <Switch
+                  checked={automationRules.autoPublish.enabled}
+                  onCheckedChange={(checked) =>
+                    setAutomationRules(prev => ({
+                      ...prev,
+                      autoPublish: { ...prev.autoPublish, enabled: checked }
+                    }))
+                  }
+                />
+              </div>
+
+              {automationRules.autoPublish.enabled && (
+                <div className="ml-4 space-y-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div className="flex items-center space-x-2">
+                    <Checkbox
+                      id="publishImmediately"
+                      checked={automationRules.autoPublish.immediately}
+                      onCheckedChange={(checked) =>
+                        setAutomationRules(prev => ({
+                          ...prev,
+                          autoPublish: { ...prev.autoPublish, immediately: Boolean(checked) }
+                        }))
+                      }
+                    />
+                    <Label htmlFor="publishImmediately" className="text-xs">Publish immediately</Label>
+                  </div>
+                  {!automationRules.autoPublish.immediately && (
+                    <div>
+                      <Label htmlFor="scheduleHours" className="text-xs">Delay (hours)</Label>
+                      <Input
+                        id="scheduleHours"
+                        type="number"
+                        min="1"
+                        value={automationRules.autoPublish.scheduleHours}
+                        onChange={(e) =>
+                          setAutomationRules(prev => ({
+                            ...prev,
+                            autoPublish: { ...prev.autoPublish, scheduleHours: Number(e.target.value) }
+                          }))
+                        }
+                        className="text-xs h-8"
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Auto-Reject Rules */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="text-sm font-medium">Auto-Reject Products</h4>
+                  <p className="text-xs text-gray-500">Automatically reject products that don't meet your standards</p>
+                </div>
+                <Switch
+                  checked={automationRules.autoReject.enabled}
+                  onCheckedChange={(checked) =>
+                    setAutomationRules(prev => ({
+                      ...prev,
+                      autoReject: { ...prev.autoReject, enabled: checked }
+                    }))
+                  }
+                />
+              </div>
+
+              {automationRules.autoReject.enabled && (
+                <div className="ml-4 space-y-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <Label htmlFor="maxPrice" className="text-xs">Max Price ($)</Label>
+                      <Input
+                        id="maxPrice"
+                        type="number"
+                        value={automationRules.autoReject.maxPrice}
+                        onChange={(e) =>
+                          setAutomationRules(prev => ({
+                            ...prev,
+                            autoReject: { ...prev.autoReject, maxPrice: Number(e.target.value) }
+                          }))
+                        }
+                        className="text-xs h-8"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="minRating" className="text-xs">Min Rating</Label>
+                      <Input
+                        id="minRating"
+                        type="number"
+                        min="1"
+                        max="5"
+                        step="0.1"
+                        value={automationRules.autoReject.minRating}
+                        onChange={(e) =>
+                          setAutomationRules(prev => ({
+                            ...prev,
+                            autoReject: { ...prev.autoReject, minRating: Number(e.target.value) }
+                          }))
+                        }
+                        className="text-xs h-8"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <Label htmlFor="bannedKeywords" className="text-xs">Banned Keywords (comma-separated)</Label>
+                    <Input
+                      id="bannedKeywords"
+                      placeholder="adult, offensive, restricted"
+                      value={automationRules.autoReject.bannedKeywords.join(', ')}
+                      onChange={(e) =>
+                        setAutomationRules(prev => ({
+                          ...prev,
+                          autoReject: {
+                            ...prev.autoReject,
+                            bannedKeywords: e.target.value.split(',').map(k => k.trim()).filter(Boolean)
+                          }
+                        }))
+                      }
+                      className="text-xs h-8"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setAutomationSettingsDialog({ open: false })}>
+              Cancel
+            </Button>
+            <Button
+              onClick={() => {
+                // Save automation rules (implement API call here)
+                toast({
+                  title: "Settings Saved",
+                  description: "Automation rules have been updated successfully.",
+                });
+                setAutomationSettingsDialog({ open: false });
+              }}
+              style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+            >
+              Save Settings
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </div>
