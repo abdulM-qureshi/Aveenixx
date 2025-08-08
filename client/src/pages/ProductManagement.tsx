@@ -444,7 +444,6 @@ export default function ProductManagement() {
   const [previewProducts, setPreviewProducts] = useState([]);
   const [selectedPreviewProducts, setSelectedPreviewProducts] = useState<string[]>([]);
   const [previewLoading, setPreviewLoading] = useState(false);
-  const [importingSelected, setImportingSelected] = useState(false);
 
   const [isProcessing, setIsProcessing] = useState(false);
   
@@ -880,6 +879,57 @@ export default function ProductManagement() {
 
   // Enhanced WooCommerce helper functions
   const handleImport = async () => {
+    // Check if we have selected preview products
+    if (selectedPreviewProducts.length > 0) {
+      // Import selected preview products
+      setImportStatus('importing');
+      setImportProgress({ current: 0, total: selectedPreviewProducts.length, processing: true });
+      
+      try {
+        const response = await fetch('/api/woocommerce/import-selected', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ selectedProductIds: selectedPreviewProducts }),
+        });
+
+        const result = await response.json();
+        
+        if (result.success) {
+          setImportStatus('success');
+          toast({
+            title: "Import Successful",
+            description: `${result.imported} selected products imported to Pending approval`,
+          });
+          setSelectedPreviewProducts([]);
+          // Switch to Pending tab to see imported products
+          setImportManagerStatus('pending');
+          // Refresh preview to show updated status
+          fetchPreviewProducts();
+          // Invalidate pending products query
+          queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+          queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
+          queryClient.invalidateQueries({ queryKey: ['/api/woocommerce/imported-ids'] });
+        } else {
+          setImportStatus('error');
+          toast({
+            title: "Import Failed",
+            description: result.error || "Failed to import selected products",
+            variant: "destructive",
+          });
+        }
+      } catch (error) {
+        console.error('Import error:', error);
+        setImportStatus('error');
+        toast({
+          title: "Import Error",
+          description: "An error occurred during import",
+          variant: "destructive",
+        });
+      }
+      return;
+    }
+
+    // Use regular batch import if no preview products selected
     setImportStatus('importing');
     
     // Determine effective batch size with validation
@@ -1937,7 +1987,10 @@ export default function ProductManagement() {
                           ) : (
                             <Download className="w-3 h-3 mr-2" />
                           )}
-                          Import Products
+                          {selectedPreviewProducts.length > 0 
+                            ? `Import Selected Products (${selectedPreviewProducts.length})`
+                            : 'Import Products'
+                          }
                         </Button>
                         {autoImport && (
                           <Button 
@@ -2185,19 +2238,10 @@ export default function ProductManagement() {
                             )}
                             Load Products
                           </Button>
-                          {previewProducts.length > 0 && (
-                            <Button 
-                              onClick={importSelectedProducts}
-                              disabled={selectedPreviewProducts.length === 0 || importingSelected}
-                              variant="outline"
-                            >
-                              {importingSelected ? (
-                                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                              ) : (
-                                <Download className="w-4 h-4 mr-2" />
-                              )}
-                              Import Selected ({selectedPreviewProducts.length})
-                            </Button>
+                          {selectedPreviewProducts.length > 0 && (
+                            <div className="text-sm text-gray-600 dark:text-gray-400">
+                              {selectedPreviewProducts.length} products selected. Use the "Import Products" button above to import them.
+                            </div>
                           )}
                         </div>
                       </div>
