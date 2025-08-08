@@ -1,5 +1,6 @@
 import fetch from 'node-fetch';
 import { categoryService } from './categoryService';
+import { hybridCategoryMappingService } from './hybridCategoryMappingService';
 
 interface WooCommerceProduct {
   id: number;
@@ -113,55 +114,63 @@ export class WooCommerceService {
   }
 
   async transformToAveenixProduct(wooProduct: WooCommerceProduct): Promise<any> {
-    // First, try to find master category from platform category mapping
+    // Enhanced category allocation using hybrid mapping service
     let aveenixCategory = 'Uncategorized';
+    let categoryConfidenceScore = 0;
+    let aiSuggestedCategories = [];
     
     if (wooProduct.categories && wooProduct.categories.length > 0) {
-      const primaryWooCategory = wooProduct.categories[0];
+      // Extract WooCommerce category names for classification
+      const wooCommerceCategoryNames = wooProduct.categories.map(cat => cat.name);
       
-      // Try to find existing platform mapping
-      const masterCategory = await categoryService.findMasterCategoryFromPlatform(
-        'woocommerce',
-        primaryWooCategory.id.toString(),
-        primaryWooCategory.name
-      );
-      
-      if (masterCategory) {
-        aveenixCategory = masterCategory.name;
-      } else {
-        // Use smart classification if no mapping exists
-        const classification = await categoryService.classifyProduct(
-          wooProduct.name,
-          wooProduct.description || wooProduct.short_description,
-          'AVEENIX', // Default brand
-          parseFloat(wooProduct.price) || parseFloat(wooProduct.regular_price) || 0
-        );
-        
-        aveenixCategory = classification.categoryName;
-        
-        // Create platform mapping for future use
-        if (classification.categoryId && classification.confidence > 70) {
-          await categoryService.createPlatformMapping(
-            classification.categoryId,
-            'woocommerce',
-            primaryWooCategory.id.toString(),
-            primaryWooCategory.name,
-            primaryWooCategory.slug,
-            classification.confidence,
-            true // auto-generated
-          );
-        }
-      }
-    } else {
-      // No WooCommerce categories - use smart classification only
-      const classification = await categoryService.classifyProduct(
+      // Get enhanced classification with multiple suggestions
+      const classification = await hybridCategoryMappingService.classifyProductAdvanced(
         wooProduct.name,
         wooProduct.description || wooProduct.short_description,
-        'AVEENIX',
-        parseFloat(wooProduct.price) || parseFloat(wooProduct.regular_price) || 0
+        wooCommerceCategoryNames,
+        'AVEENIX', // Default brand
+        parseFloat(wooProduct.price) || parseFloat(wooProduct.regular_price),
+        wooProduct.tags?.map(tag => tag.name)
       );
+
+      if (classification.primaryCategory) {
+        aveenixCategory = classification.primaryCategory.name;
+        categoryConfidenceScore = classification.primaryCategory.confidence;
+        
+        // Store AI suggestions for review
+        aiSuggestedCategories = [
+          {
+            category: classification.primaryCategory.name,
+            confidence: classification.primaryCategory.confidence,
+            reason: classification.matchingRules.slice(0, 2).join('; ')
+          },
+          ...classification.alternativeCategories.map(alt => ({
+            category: alt.name,
+            confidence: alt.confidence,
+            reason: 'Alternative suggestion'
+          }))
+        ];
+
+        console.log(`[Hybrid Classification] ${wooProduct.name}:`);
+        console.log(`  ✓ Primary: ${aveenixCategory} (${categoryConfidenceScore.toFixed(0)}% confidence)`);
+        console.log(`  ✓ Processing time: ${classification.processingTime}ms`);
+        console.log(`  ${classification.requiresReview ? '⚠️' : '✅'} ${classification.requiresReview ? 'Requires manual review' : 'Auto-approved'}`);
+      }
       
-      aveenixCategory = classification.categoryName;
+      // Fallback: try existing platform mapping
+      if (aveenixCategory === 'Uncategorized') {
+        const primaryWooCategory = wooProduct.categories[0];
+        const masterCategory = await categoryService.findMasterCategoryFromPlatform(
+          'woocommerce',
+          primaryWooCategory.id.toString(),
+          primaryWooCategory.name
+        );
+        
+        if (masterCategory) {
+          aveenixCategory = masterCategory.name;
+          categoryConfidenceScore = 50; // Moderate confidence for direct mapping
+        }
+      }
     }
 
     // Auto-detect product type based on WooCommerce product characteristics
@@ -305,7 +314,11 @@ export class WooCommerceService {
       reference: `WOO-REF-${wooProduct.id}`, // Generate reference
       manufacturer: 'AVEENIX', // Set manufacturer
       seoField: wooProduct.name.toLowerCase().replace(/\s+/g, '-'), // Generate SEO field
-      notes: `Imported from WooCommerce on ${new Date().toISOString()}`
+      notes: `Imported from WooCommerce on ${new Date().toISOString()}`,
+
+      // AI Category Classification Results
+      aiSuggestedCategories: aiSuggestedCategories,
+      categoryConfidenceScore: categoryConfidenceScore
     };
 
     // Debug logging to track what's being transformed

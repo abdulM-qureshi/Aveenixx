@@ -14,6 +14,7 @@ import rewardsRoutes from "./routes/rewardsRoutes";
 import notificationsRoutes from "./routes/notificationsRoutes";
 import { WooCommerceService } from "./services/woocommerce";
 import { categoryService } from "./services/categoryService";
+import { hybridCategoryMappingService } from "./services/hybridCategoryMappingService";
 import inventoryRoutes from "./inventory-routes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -2920,6 +2921,67 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error fetching sales dashboard stats:', error);
       res.status(500).json({ error: 'Failed to fetch sales dashboard stats' });
+    }
+  });
+
+  // Hybrid Category Mapping Routes
+  
+  // Initialize hybrid category mappings
+  app.post('/api/categories/hybrid/initialize', async (req, res) => {
+    try {
+      await hybridCategoryMappingService.initializeHybridMappings();
+      res.json({ 
+        success: true, 
+        message: 'Hybrid category mappings initialized successfully' 
+      });
+    } catch (error) {
+      console.error('Error initializing hybrid mappings:', error);
+      res.status(500).json({ 
+        error: 'Failed to initialize hybrid category mappings' 
+      });
+    }
+  });
+
+  // Get enhanced category classification for a product
+  app.post('/api/categories/hybrid/classify', async (req, res) => {
+    try {
+      const { 
+        productName, 
+        description, 
+        wooCommerceCategories, 
+        brand, 
+        price, 
+        tags 
+      } = req.body;
+
+      if (!productName) {
+        return res.status(400).json({ error: 'Product name is required' });
+      }
+
+      const classification = await hybridCategoryMappingService.classifyProductAdvanced(
+        productName,
+        description,
+        wooCommerceCategories,
+        brand,
+        price,
+        tags
+      );
+
+      res.json(classification);
+    } catch (error) {
+      console.error('Error classifying product:', error);
+      res.status(500).json({ error: 'Failed to classify product' });
+    }
+  });
+
+  // Get hybrid category classification statistics
+  app.get('/api/categories/hybrid/stats', async (req, res) => {
+    try {
+      const stats = await hybridCategoryMappingService.getClassificationStats();
+      res.json(stats);
+    } catch (error) {
+      console.error('Error getting hybrid classification stats:', error);
+      res.status(500).json({ error: 'Failed to get classification statistics' });
     }
   });
 
