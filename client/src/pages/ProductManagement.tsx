@@ -1743,12 +1743,15 @@ export default function ProductManagement() {
                   
                   {connectionTest?.success && (
                     <div className="space-y-3">
-                      {/* Batch Size Configuration */}
+                      {/* Compact Horizontal Configuration */}
                       <div className="space-y-2">
-                        <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Batch Size</label>
-                        <div className="flex gap-2">
+                        <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Import Configuration</label>
+                        
+                        {/* Single Horizontal Line Layout */}
+                        <div className="flex gap-2 items-center">
+                          {/* Batch Size Dropdown */}
                           <Select value={batchSize.toString()} onValueChange={(value) => setBatchSize(parseInt(value))}>
-                            <SelectTrigger className="h-8 text-xs flex-1">
+                            <SelectTrigger className="h-8 text-xs w-20">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -1758,73 +1761,66 @@ export default function ProductManagement() {
                               <SelectItem value="100">100</SelectItem>
                             </SelectContent>
                           </Select>
+                          
+                          {/* Custom Batch Size Input */}
                           <Input
                             placeholder="Custom"
                             value={customBatchSize}
                             onChange={(e) => setCustomBatchSize(e.target.value)}
-                            className="h-8 text-xs flex-1"
+                            className="h-8 text-xs w-20"
                             type="number"
                             min="1"
                             max="500"
                           />
+                          
+                          {/* Auto-Import Checkbox */}
+                          <div className="flex items-center gap-1">
+                            <Checkbox 
+                              checked={autoImport}
+                              onCheckedChange={(checked) => setAutoImport(!!checked)}
+                              className="h-4 w-4"
+                            />
+                            <span className="text-xs text-gray-700 dark:text-gray-300">Auto</span>
+                          </div>
+                          
+                          {/* Auto-Import Interval (when enabled) */}
+                          {autoImport && (
+                            <>
+                              <span className="text-xs text-gray-600 dark:text-gray-400">every</span>
+                              <Select value={importInterval.toString()} onValueChange={(value) => setImportInterval(parseInt(value))}>
+                                <SelectTrigger className="h-8 text-xs w-20">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="15">15m</SelectItem>
+                                  <SelectItem value="30">30m</SelectItem>
+                                  <SelectItem value="60">1h</SelectItem>
+                                  <SelectItem value="120">2h</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </>
+                          )}
                         </div>
-                        {/* Batch Size Validation & Feedback */}
-                        {customBatchSize && (
-                          <div className="text-xs">
-                            {parseInt(customBatchSize) > 500 ? (
-                              <p className="text-red-600 dark:text-red-400">
-                                ❌ Maximum batch size is 500
-                              </p>
+                        
+                        {/* Compact Status Line */}
+                        <div className="text-xs">
+                          {customBatchSize ? (
+                            parseInt(customBatchSize) > 500 ? (
+                              <span className="text-red-600">❌ Max 500</span>
                             ) : parseInt(customBatchSize) < 1 ? (
-                              <p className="text-red-600 dark:text-red-400">
-                                ❌ Minimum batch size is 1
-                              </p>
+                              <span className="text-red-600">❌ Min 1</span>
                             ) : parseInt(customBatchSize) > 100 ? (
-                              <p className="text-orange-600 dark:text-orange-400">
-                                ⚠️ Large batch ({customBatchSize}) may take longer
-                              </p>
+                              <span className="text-orange-600">⚠️ Large batch ({customBatchSize})</span>
                             ) : (
-                              <p className="text-green-600 dark:text-green-400">
-                                ✓ Using custom batch size: {customBatchSize}
-                              </p>
-                            )}
-                          </div>
-                        )}
-                        {!customBatchSize && (
-                          <p className="text-xs text-gray-600 dark:text-gray-400">
-                            Using preset: {batchSize} products
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Auto-Import Configuration */}
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2">
-                          <Checkbox 
-                            checked={autoImport}
-                            onCheckedChange={(checked) => setAutoImport(!!checked)}
-                            className="h-4 w-4"
-                          />
-                          <label className="text-xs font-medium text-gray-700 dark:text-gray-300">
-                            Auto-Import
-                          </label>
+                              <span className="text-green-600">✓ Custom: {customBatchSize}</span>
+                            )
+                          ) : (
+                            <span className="text-gray-600 dark:text-gray-400">Preset: {batchSize} products</span>
+                          )}
+                          {autoImport && (
+                            <span className="ml-2 text-emerald-600">• Auto-import active</span>
+                          )}
                         </div>
-                        {autoImport && (
-                          <div className="flex gap-2 items-center pl-6">
-                            <span className="text-xs text-gray-600 dark:text-gray-400">every</span>
-                            <Select value={importInterval.toString()} onValueChange={(value) => setImportInterval(parseInt(value))}>
-                              <SelectTrigger className="h-7 text-xs w-20">
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                <SelectItem value="15">15 min</SelectItem>
-                                <SelectItem value="30">30 min</SelectItem>
-                                <SelectItem value="60">1 hour</SelectItem>
-                                <SelectItem value="120">2 hours</SelectItem>
-                              </SelectContent>
-                            </Select>
-                          </div>
-                        )}
                       </div>
 
                       {/* Import Action Buttons */}
