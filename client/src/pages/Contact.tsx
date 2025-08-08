@@ -468,73 +468,7 @@ export default function Contact() {
         {/* Contact & Offices Tab */}
         {activeTab === 'contact' && (
           <div className="space-y-4">
-            {/* Contact Methods Grid */}
-            <div>
-              <div className="text-center mb-4">
-                <h2 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                  Choose Your Preferred Contact Method
-                </h2>
-                <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-sm md:text-base">
-                  We offer multiple ways to connect with our support team. Select the method that works best for you.
-                </p>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                {contactMethods.map((method, index) => {
-                  const IconComponent = method.icon;
-                  
-                  const handleMethodClick = () => {
-                    switch(method.title) {
-                      case 'Email Support':
-                        setActiveTab('form');
-                        break;
-                      case 'Phone Support':
-                        window.open(`tel:${method.contact}`, '_blank');
-                        break;
-                      case 'Live Chat':
-                        window.open('/jarvis', '_blank');
-                        break;
-                      case 'Help Center':
-                        setActiveTab('faq');
-                        break;
-                      default:
-                        console.log('Contact method clicked:', method.title);
-                    }
-                  };
-                  
-                  return (
-                    <Card key={index} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer border-2 bg-white dark:bg-gray-800" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }} onClick={handleMethodClick}>
-                      <CardContent className="p-4 text-center">
-                        <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform shadow-lg" style={{ backgroundColor: 'var(--primary-color)' }}>
-                          <IconComponent className="w-6 h-6 text-white" />
-                        </div>
-                        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">
-                          {method.title}
-                        </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                          {method.description}
-                        </p>
-                        <Button 
-                          className="w-full mb-3 text-white hover:opacity-90 transition-opacity text-sm py-2" 
-                          style={{ backgroundColor: 'var(--primary-color)' }}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleMethodClick();
-                          }}
-                        >
-                          {method.contact}
-                        </Button>
-                        <div className="flex items-center justify-center bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
-                          <Clock className="w-4 h-4 text-gray-400 mr-2" />
-                          <span className="text-xs text-gray-500 dark:text-gray-400">
-                            {method.response}
-                          </span>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  );
-                })}
-              </div>
-            </div>
+
 
             {/* Our Office Location & Business Hours */}
             <div className="space-y-3">
@@ -756,6 +690,74 @@ export default function Contact() {
                   color="orange"
                   counter={supportCounter}
                 />
+              </div>
+            </div>
+
+            {/* Contact Methods Grid */}
+            <div>
+              <div className="text-center mb-4">
+                <h2 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                  Choose Your Preferred Contact Method
+                </h2>
+                <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-sm md:text-base">
+                  We offer multiple ways to connect with our support team. Select the method that works best for you.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {contactMethods.map((method, index) => {
+                  const IconComponent = method.icon;
+                  
+                  const handleMethodClick = () => {
+                    switch(method.title) {
+                      case 'Email Support':
+                        setActiveTab('form');
+                        break;
+                      case 'Phone Support':
+                        window.open(`tel:${method.contact}`, '_blank');
+                        break;
+                      case 'Live Chat':
+                        window.open('/jarvis', '_blank');
+                        break;
+                      case 'Help Center':
+                        setActiveTab('faq');
+                        break;
+                      default:
+                        console.log('Contact method clicked:', method.title);
+                    }
+                  };
+                  
+                  return (
+                    <Card key={index} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer border-2 bg-white dark:bg-gray-800" style={{ borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)' }} onClick={handleMethodClick}>
+                      <CardContent className="p-4 text-center">
+                        <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform shadow-lg" style={{ backgroundColor: 'var(--primary-color)' }}>
+                          <IconComponent className="w-6 h-6 text-white" />
+                        </div>
+                        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">
+                          {method.title}
+                        </h3>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                          {method.description}
+                        </p>
+                        <Button 
+                          className="w-full mb-3 text-white hover:opacity-90 transition-opacity text-sm py-2" 
+                          style={{ backgroundColor: 'var(--primary-color)' }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleMethodClick();
+                          }}
+                        >
+                          {method.contact}
+                        </Button>
+                        <div className="flex items-center justify-center bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
+                          <Clock className="w-4 h-4 text-gray-400 mr-2" />
+                          <span className="text-xs text-gray-500 dark:text-gray-400">
+                            {method.response}
+                          </span>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
               </div>
             </div>
           </div>
