@@ -18,7 +18,7 @@ import { hybridCategoryMappingService } from "./services/hybridCategoryMappingSe
 import inventoryRoutes from "./inventory-routes";
 import { db } from "./db";
 import { categories } from "../shared/schema";
-import { sql, asc } from "drizzle-orm";
+import { sql, asc, eq } from "drizzle-orm";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize database with sample data
@@ -2841,8 +2841,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         'Crafts': 'Arts & Crafts'
       };
       
-      // Calculate product counts for each master category
-      const categoriesWithCounts = mainCategories.map(category => {
+      // Calculate product counts for each master category and get subcategories
+      const categoriesWithCounts = await Promise.all(mainCategories.map(async (category) => {
         const productCount = allProducts.filter(product => {
           if (!product.category) return false;
           
@@ -2877,12 +2877,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
           return false;
         }).length;
         
+        // Get subcategories for this main category
+        const subcategories = await db.select().from(categories).where(eq(categories.parentId, category.id)).orderBy(asc(categories.sortOrder));
+        
         return {
           ...category,
           productCount,
+          subcategories,
           description: category.description || `Manage ${category.name.toLowerCase()} products`
         };
-      });
+      }));
       
       res.json(categoriesWithCounts);
     } catch (error) {
