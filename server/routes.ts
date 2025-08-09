@@ -259,6 +259,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // CSV Template Download endpoint
+  app.get('/api/csv-template', async (req, res) => {
+    try {
+      // Create CSV template with headers and sample data
+      const csvTemplate = [
+        // Headers
+        'name,price,description,category,sku,stock_quantity,weight,dimensions,images',
+        // Sample row 1
+        'Premium Wireless Headphones,199.99,"High-quality wireless headphones with noise cancellation and premium sound quality",Electronics & Technology,WH-001,50,0.8,"25x20x8 cm","https://example.com/headphones1.jpg,https://example.com/headphones2.jpg"',
+        // Sample row 2  
+        'Organic Cotton T-Shirt,29.99,"Comfortable organic cotton t-shirt available in multiple sizes and colors",Fashion & Apparel,TS-002,100,0.2,"Standard sizes","https://example.com/tshirt1.jpg"',
+        // Sample row 3
+        'Smart Home Security Camera,149.99,"WiFi enabled security camera with night vision and mobile app control",Home & Garden,SC-003,25,0.5,"12x8x8 cm","https://example.com/camera1.jpg,https://example.com/camera2.jpg,https://example.com/camera3.jpg"'
+      ].join('\n');
+
+      // Set headers for file download
+      res.setHeader('Content-Type', 'text/csv');
+      res.setHeader('Content-Disposition', 'attachment; filename="aveenix-product-template.csv"');
+      res.send(csvTemplate);
+    } catch (error) {
+      console.error('Error generating CSV template:', error);
+      res.status(500).json({ error: 'Failed to generate CSV template' });
+    }
+  });
+
   // API endpoint to seed comprehensive subcategories
   app.post('/api/seed-comprehensive-subcategories', async (req, res) => {
     try {

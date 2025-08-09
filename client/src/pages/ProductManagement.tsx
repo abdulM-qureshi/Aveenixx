@@ -2864,7 +2864,13 @@ export default function ProductManagement() {
                               <FileText className="w-4 h-4 mr-2" />
                               Choose File
                             </Button>
-                            <Button variant="outline">
+                            <Button 
+                              variant="outline"
+                              onClick={() => {
+                                // Download CSV template
+                                window.open('/api/csv-template', '_blank');
+                              }}
+                            >
                               <Download className="w-4 h-4 mr-2" />
                               Download Template
                             </Button>
