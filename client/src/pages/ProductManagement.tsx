@@ -478,7 +478,7 @@ export default function ProductManagement() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Preview functions
+  // Preview functions with AI categorization
   const fetchPreviewProducts = async () => {
     setPreviewLoading(true);
     try {
@@ -487,10 +487,52 @@ export default function ProductManagement() {
       if (data.success) {
         // Filter out already imported products from preview
         const newProducts = data.products.filter((p: any) => p.status === 'new');
-        setPreviewProducts(newProducts);
+        
+        // Enhance products with AI categorization data
+        const enhancedProducts = await Promise.all(
+          newProducts.map(async (product: any) => {
+            try {
+              // Get AI category classification for each product
+              const classificationResponse = await fetch('/api/categories/hybrid/classify', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                  productName: product.name,
+                  description: product.shortDescription || '',
+                  wooCommerceCategories: [product.category],
+                  brand: 'AVEENIX',
+                  price: parseFloat(product.price) || 0,
+                  tags: []
+                }),
+              });
+
+              if (classificationResponse.ok) {
+                const classification = await classificationResponse.json();
+                return {
+                  ...product,
+                  aiSuggestedCategory: classification.primaryCategory?.name,
+                  confidenceScore: Math.round(classification.primaryCategory?.confidence || 0),
+                  requiresReview: classification.requiresReview || classification.primaryCategory?.confidence < 70,
+                  aiMatchingRules: classification.matchingRules || [],
+                  alternativeCategories: classification.alternativeCategories || []
+                };
+              } else {
+                // If AI classification fails, return product without AI data
+                return product;
+              }
+            } catch (error) {
+              console.warn(`AI classification failed for product ${product.name}:`, error);
+              return product;
+            }
+          })
+        );
+
+        setPreviewProducts(enhancedProducts);
         toast({
-          title: "Products Loaded",
-          description: `Found ${newProducts.length} new products ready for import (${data.products.length - newProducts.length} already imported)`,
+          title: "Products Loaded with AI Analysis",
+          description: `Found ${enhancedProducts.length} new products with smart categorization (${data.products.length - newProducts.length} already imported)`,
         });
       } else {
         throw new Error(data.error || 'Failed to fetch preview');
@@ -2362,7 +2404,47 @@ export default function ProductManagement() {
                                   />
                                   <div className="flex-1 min-w-0">
                                     <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
+                                    
+                                    {/* Original WooCommerce Category */}
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{product.category}</p>
+                                    
+                                    {/* AI Category Suggestion Section */}
+                                    {product.aiSuggestedCategory && (
+                                      <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-2 mb-2">
+                                        <div className="flex items-center gap-2 mb-1">
+                                          <Brain className="w-3 h-3 text-blue-600" />
+                                          <span className="text-xs font-medium text-blue-800 dark:text-blue-200">AI Suggestion</span>
+                                          <Badge 
+                                            variant="outline" 
+                                            className={`text-xs ${
+                                              product.confidenceScore >= 80 ? 'bg-green-100 text-green-800 border-green-300' :
+                                              product.confidenceScore >= 60 ? 'bg-yellow-100 text-yellow-800 border-yellow-300' :
+                                              'bg-red-100 text-red-800 border-red-300'
+                                            }`}
+                                          >
+                                            {product.confidenceScore >= 80 ? 'High' : 
+                                             product.confidenceScore >= 60 ? 'Medium' : 'Low'} Confidence
+                                          </Badge>
+                                        </div>
+                                        <p className="text-xs text-blue-700 dark:text-blue-300 font-medium">
+                                          → {product.aiSuggestedCategory}
+                                        </p>
+                                        {product.confidenceScore && (
+                                          <p className="text-xs text-blue-600 dark:text-blue-400">
+                                            {product.confidenceScore}% confidence
+                                          </p>
+                                        )}
+                                        {product.requiresReview && (
+                                          <div className="flex items-center gap-1 mt-1">
+                                            <AlertTriangle className="w-3 h-3 text-orange-500" />
+                                            <span className="text-xs text-orange-600 dark:text-orange-400">
+                                              Requires manual review
+                                            </span>
+                                          </div>
+                                        )}
+                                      </div>
+                                    )}
+                                    
                                     <p className="text-sm font-semibold mb-2" style={{ color: 'var(--primary-color)' }}>
                                       ${product.price}
                                     </p>
@@ -2376,6 +2458,14 @@ export default function ProductManagement() {
                                       <Badge variant="outline" className="text-xs">
                                         {product.type}
                                       </Badge>
+                                      
+                                      {/* Smart Categorization Badge */}
+                                      {product.aiSuggestedCategory && (
+                                        <Badge className="text-xs bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
+                                          <Zap className="w-3 h-3 mr-1" />
+                                          Smart
+                                        </Badge>
+                                      )}
                                     </div>
                                     <p className="text-xs text-gray-500">
                                       Stock: {product.stockStatus}
