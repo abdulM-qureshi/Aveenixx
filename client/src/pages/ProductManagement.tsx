@@ -2541,42 +2541,23 @@ export default function ProductManagement() {
                   </CardDescription>
                 </div>
                 <div className="flex items-center justify-between w-full">
-                  {/* Left side: Source Selector and Import Controls */}
-                  <div className="flex items-center gap-4">
-                    {/* Source Selector Dropdown */}
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm text-gray-600 dark:text-gray-400">Source:</span>
-                      <Select value={selectedSource} onValueChange={setSelectedSource}>
-                        <SelectTrigger className="w-40">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="woocommerce">WooCommerce</SelectItem>
-                          <SelectItem value="shopify">Shopify</SelectItem>
-                          <SelectItem value="amazon">Amazon</SelectItem>
-                          <SelectItem value="aliexpress">AliExpress</SelectItem>
-                          <SelectItem value="csv_upload">CSV Upload</SelectItem>
-                          <SelectItem value="custom_api">Custom API</SelectItem>
-                          <SelectItem value="all">All Sources</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-
-                    {/* Import Dropdown */}
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm text-gray-600 dark:text-gray-400">Import:</span>
-                      <Select value="10" onValueChange={() => {}}>
-                        <SelectTrigger className="w-32">
-                          <SelectValue placeholder="10 Products" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="10">10 Products</SelectItem>
-                          <SelectItem value="25">25 Products</SelectItem>
-                          <SelectItem value="50">50 Products</SelectItem>
-                          <SelectItem value="100">100 Products</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
+                  {/* Left side: Source Selector */}
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-gray-600 dark:text-gray-400">Source:</span>
+                    <Select value={selectedSource} onValueChange={setSelectedSource}>
+                      <SelectTrigger className="w-40">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="woocommerce">WooCommerce</SelectItem>
+                        <SelectItem value="shopify">Shopify</SelectItem>
+                        <SelectItem value="amazon">Amazon</SelectItem>
+                        <SelectItem value="aliexpress">AliExpress</SelectItem>
+                        <SelectItem value="csv_upload">CSV Upload</SelectItem>
+                        <SelectItem value="custom_api">Custom API</SelectItem>
+                        <SelectItem value="all">All Sources</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                   
                   {/* Right side: Connection Toggle */}
