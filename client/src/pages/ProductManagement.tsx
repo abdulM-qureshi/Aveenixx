@@ -2111,111 +2111,17 @@ export default function ProductManagement() {
         {/* Import Tab */}
         <TabsContent value="import" className="space-y-5">
 
-          {/* Dynamic Import Page - Shows imported products or empty state */}
-          <Card className="w-full">
+
+          {/* Unified WooCommerce Import Dashboard */}
+          <Card>
             <CardHeader>
-              <div className="flex items-center justify-between">
-                <div>
-                  <CardTitle className="flex items-center gap-2">
-                    <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                    Import Manager
-                  </CardTitle>
-                  <CardDescription>
-                    Manage product lifecycle from import to publication
-                  </CardDescription>
-                </div>
-
-              </div>
-              
-              {/* Two Line Status: Connection + Detailed Metrics */}
-              <div className="mt-4">
-                {/* First Line: Connection Status */}
-                <div className="flex items-center gap-2 text-sm mb-2">
-                  {connectionHealth ? (
-                    <>
-                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                      <span className="font-medium text-gray-700 dark:text-gray-300">WooCommerce Connected</span>
-                    </>
-                  ) : (
-                    <>
-                      <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                      <span className="font-medium text-red-600">WooCommerce Disconnected</span>
-                    </>
-                  )}
-                </div>
-
-                {/* Second Line: Detailed Metrics + Import Controls */}
-                <div className="flex items-center justify-between gap-4 text-sm whitespace-nowrap overflow-x-auto">
-                  {/* Detailed Status Metrics */}
-                  <div className="flex items-center gap-1 text-gray-600 dark:text-gray-400 flex-shrink-0">
-                    {connectionHealth && (
-                      <>
-                        <span className="text-gray-500">Response Time: {connectionHealth.responseTime}ms</span>
-                        <span className="text-gray-400 mx-1">|</span>
-                        <span>Last Sync: {new Date(connectionHealth.lastSync).toLocaleTimeString([], { 
-                          hour: '2-digit', 
-                          minute: '2-digit',
-                          hour12: true 
-                        })}</span>
-                        <span className="text-gray-400 mx-1">|</span>
-                        <span>Uptime (24h): <span className="text-green-600 font-medium">{connectionHealth.uptime}%</span></span>
-                        <span className="text-gray-400 mx-1">|</span>
-                        <span>API Rate Limit: <span className="text-blue-600 font-medium">847/1000</span></span>
-                        <span className="text-gray-400 mx-1">|</span>
-                        <span className="text-green-600 font-medium">Ready to Import</span>
-                      </>
-                    )}
-                  </div>
-
-                  {/* Import Controls */}
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 flex-shrink-0">
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">Import:</span>
-                    <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
-                      <select 
-                        className="px-3 py-2 text-sm border rounded bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 min-w-[140px] h-9 focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
-                        value={selectedImportOption}
-                        onChange={(e) => setSelectedImportOption(e.target.value)}
-                      >
-                        <option value="10">10 Products</option>
-                        <option value="20">20 Products</option>
-                        <option value="50">50 Products</option>
-                        <option value="100">100 Products</option>
-                        <option value="custom">Custom...</option>
-                      </select>
-                      
-                      {selectedImportOption === 'custom' && (
-                        <input
-                          type="number"
-                          placeholder="Enter amount"
-                          className="px-3 py-2 text-sm border rounded bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 min-w-[120px] h-9 focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
-                          value={customAmount}
-                          onChange={(e) => setCustomAmount(e.target.value)}
-                          min="1"
-                          max="500"
-                        />
-                      )}
-                      
-                      <Button 
-                        onClick={handleImportProducts}
-                        disabled={importLoading || (!customAmount && selectedImportOption === 'custom')}
-                        className="h-9 px-4 bg-yellow-400 hover:bg-yellow-500 text-black font-medium whitespace-nowrap focus:ring-2 focus:ring-yellow-500"
-                      >
-                        {importLoading ? (
-                          <>
-                            <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                            Importing...
-                          </>
-                        ) : (
-                          <>
-                            <Download className="w-4 h-4 mr-2" />
-                            Import Now
-                          </>
-                        )}
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <CardTitle className="flex items-center gap-2">
+                <ExternalLink className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                WooCommerce Import Dashboard
+              </CardTitle>
+              <CardDescription>
+                Complete WooCommerce integration with connection status, import controls, and activity tracking
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
