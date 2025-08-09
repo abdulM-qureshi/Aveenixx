@@ -2392,24 +2392,42 @@ export default function ProductManagement() {
                 <div className="mt-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg border">
                   {/* Connection Status Row */}
                   <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      {connectionHealth ? (
-                        <>
-                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                            WooCommerce Connected
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-2">
+                        {connectionHealth ? (
+                          <>
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                              WooCommerce Connected
+                            </span>
+                            <span className="text-xs text-gray-500">
+                              ({connectionHealth.responseTime}ms)
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                            <span className="text-sm font-medium text-red-600 dark:text-red-400">
+                              WooCommerce Disconnected
+                            </span>
+                          </>
+                        )}
+                      </div>
+                      
+                      {/* Additional Connection Info */}
+                      {connectionHealth && (
+                        <div className="flex items-center gap-3 text-xs text-gray-600 dark:text-gray-400">
+                          <span>
+                            Last Sync: {new Date(connectionHealth.lastSync).toLocaleTimeString([], { 
+                              hour: '2-digit', 
+                              minute: '2-digit',
+                              hour12: true 
+                            })}
                           </span>
-                          <span className="text-xs text-gray-500">
-                            ({connectionHealth.responseTime}ms)
+                          <span>
+                            Uptime (24h): <span className="text-green-600 font-medium">{connectionHealth.uptime}%</span>
                           </span>
-                        </>
-                      ) : (
-                        <>
-                          <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                          <span className="text-sm font-medium text-red-600 dark:text-red-400">
-                            WooCommerce Disconnected
-                          </span>
-                        </>
+                        </div>
                       )}
                     </div>
                     
