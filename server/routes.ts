@@ -16,6 +16,9 @@ import { WooCommerceService } from "./services/woocommerce";
 import { categoryService } from "./services/categoryService";
 import { hybridCategoryMappingService } from "./services/hybridCategoryMappingService";
 import inventoryRoutes from "./inventory-routes";
+import { db } from "./db";
+import { categories } from "../shared/schema";
+import { sql, asc } from "drizzle-orm";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize database with sample data
@@ -2755,10 +2758,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Hybrid Category Management API Routes
   
-  // Get all master categories with real product counts
+  // Get all master categories with real product counts (only main categories, not subcategories)
   app.get('/api/categories/master', async (req, res) => {
     try {
-      const categories = await categoryService.getAllCategories();
+      // Get only main categories (parent_id IS NULL) - same logic as ecommerce-routes.ts but with product counts
+      const mainCategories = await db.select().from(categories).where(sql`parent_id IS NULL`).orderBy(asc(categories.sortOrder));
       
       // Get all products to calculate real counts
       const allProducts = await storage.getAllProductsForManagement();
@@ -2813,7 +2817,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       };
       
       // Calculate product counts for each master category
-      const categoriesWithCounts = categories.map(category => {
+      const categoriesWithCounts = mainCategories.map(category => {
         const productCount = allProducts.filter(product => {
           if (!product.category) return false;
           

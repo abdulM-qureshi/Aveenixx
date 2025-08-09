@@ -149,11 +149,11 @@ export default function CategoriesPage() {
     }
   ];
 
-  // Fetch categories from API - this is the master source of truth
+  // Fetch master categories from API - this is the master source of truth (22 main categories only)
   const { data: apiCategories = [], isLoading: categoriesLoading } = useQuery({
-    queryKey: ['/api/categories'],
+    queryKey: ['/api/categories/master'],
     queryFn: async () => {
-      const response = await fetch('/api/categories');
+      const response = await fetch('/api/categories/master');
       if (!response.ok) throw new Error('Failed to fetch categories');
       return response.json();
     },
