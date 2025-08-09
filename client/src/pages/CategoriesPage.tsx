@@ -201,7 +201,7 @@ export default function CategoriesPage() {
     </div>
   );
 
-  // Fetch master categories from API - this is the master source of truth (22 main categories only)
+  // Fetch master categories from API - this includes subcategories now
   const { data: apiCategories = [], isLoading: categoriesLoading } = useQuery({
     queryKey: ['/api/categories/master'],
     queryFn: async () => {
@@ -211,28 +211,12 @@ export default function CategoriesPage() {
     },
   });
 
-  // Fetch subcategories from API
-  const { data: apiSubcategories = [], isLoading: subcategoriesLoading } = useQuery({
-    queryKey: ['/api/subcategories'],
-    queryFn: async () => {
-      const response = await fetch('/api/subcategories');
-      if (!response.ok) throw new Error('Failed to fetch subcategories');
-      return response.json();
-    },
-  });
-
-  // Helper function to get subcategories for a category from API data
-  const getSubcategoriesForCategory = (categoryName: string, categoryId?: number) => {
-    if (!apiSubcategories.length) return [];
+  // Helper function to get subcategories for a category from API data (now included in master categories)
+  const getSubcategoriesForCategory = (category: any) => {
+    if (!category.subcategories || !Array.isArray(category.subcategories)) return [];
     
-    // Filter subcategories by proper parent-child relationship using parent_id
-    const subcategories = apiSubcategories.filter((sub: any) => {
-      // Only use the correct parent_id relationship - no fallback matching  
-      return categoryId && sub.parent_id === categoryId;
-    });
-
-    // Transform to UI format
-    return subcategories.map((sub: any) => ({
+    // Transform subcategories to UI format
+    return category.subcategories.map((sub: any) => ({
       id: sub.slug || sub.name.toLowerCase().replace(/\s+/g, '-'),
       name: sub.name,
       icon: getSubcategoryIcon(sub.icon), // Use backend icon data for subcategories
@@ -243,7 +227,7 @@ export default function CategoriesPage() {
 
   // Transform API categories to include UI data (icons, subcategories, etc.)
   const categories = useMemo(() => {
-    if (categoriesLoading || subcategoriesLoading) return [];
+    if (categoriesLoading) return [];
     
     // Filter out uncategorized and deduplicate categories by name using Set
     const filteredCategories = apiCategories.filter((cat: any) => 
@@ -259,9 +243,9 @@ export default function CategoriesPage() {
       name: cat.name,
       icon: getCategoryIcon(cat.icon),
       productCount: cat.productCount || 0,
-      subcategories: getSubcategoriesForCategory(cat.name, cat.id)
+      subcategories: getSubcategoriesForCategory(cat)
     }));
-  }, [apiCategories, apiSubcategories, categoriesLoading, subcategoriesLoading]);
+  }, [apiCategories, categoriesLoading]);
 
   // Using only real approved products from API - no mock data
 
