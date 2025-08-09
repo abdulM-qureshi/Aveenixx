@@ -2036,41 +2036,47 @@ export default function ProductManagement() {
         {/* Import Tab */}
         <TabsContent value="import" className="space-y-5">
 
+          {/* WooCommerce Import Dashboard completely removed - replaced by Universal Import Manager */}
 
-          {/* Unified WooCommerce Import Dashboard */}
-          <Card>
+          {/* Universal Import Manager is the single import interface */}
+          <Card className="w-full">
             <CardHeader>
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex items-start justify-between">
+                <div className="flex-1">
                   <CardTitle className="flex items-center gap-2">
-                    <ExternalLink className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                    WooCommerce Import Dashboard
+                    <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    Import Manager
                   </CardTitle>
                   <CardDescription>
-                    Complete WooCommerce integration with connection status, import controls, and activity tracking
+                    Manage product lifecycle from import to publication
                   </CardDescription>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm text-gray-600 dark:text-gray-400">
-                    {woocommerceDashboardConnected ? 'Connected' : 'Disconnected'}
-                  </span>
-                  <Switch
-                    checked={woocommerceDashboardConnected || false}
-                    onCheckedChange={toggleWoocommerceDashboard}
-                  />
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
-                {/* Connection Status Section */}
-                <div className="space-y-3">
+                <div className="flex items-center gap-4 ml-4">
+                  {/* Source Selector */}
                   <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-                    <h3 className="font-medium">Connection Status</h3>
+                    <span className="text-sm text-gray-600 dark:text-gray-400">Source:</span>
+                    <Select value={selectedSource} onValueChange={setSelectedSource}>
+                      <SelectTrigger className="w-40">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="woocommerce">WooCommerce</SelectItem>
+                        <SelectItem value="shopify">Shopify</SelectItem>
+                        <SelectItem value="amazon">Amazon</SelectItem>
+                        <SelectItem value="aliexpress">AliExpress</SelectItem>
+                        <SelectItem value="csv_upload">CSV Upload</SelectItem>
+                        <SelectItem value="custom_api">Custom API</SelectItem>
+                        <SelectItem value="all">All Sources</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                   
-                  {!woocommerceDashboardConnected ? (
+                  {/* Connection Toggle */}
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-gray-600 dark:text-gray-400">
+                      {getCurrentSourceConnection() ? 'Connected' : 'Disconnected'}
+                    </span>
+                    <Switch
                     <div className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900/20 border border-gray-200 dark:border-gray-800 rounded">
                       <XCircle className="w-4 h-4 text-gray-600" />
                       <span className="text-sm text-gray-600 dark:text-gray-400">Dashboard Disconnected</span>
