@@ -641,15 +641,20 @@ export class DatabaseStorage implements IStorage {
   async getProductsByCategory(category: string): Promise<Product[]> {
     // Map display category names to actual database values
     const categoryMapping: { [key: string]: string[] } = {
-      'Electronics & Technology': ['Electronics', 'Computers', 'Smartphones'],
-      'Fashion & Apparel': ['Clothing', 'Footwear'],
+      'Electronics & Technology': ['Electronics', 'Computers', 'Smartphones', 'Electronics & Technology'],
+      'Fashion & Apparel': ['Clothing', 'Footwear', 'Fashion & Apparel'],
       'Home & Garden': ['Home & Garden', 'Home Appliances'],
       'Automotive': ['Automotive'],
       'Arts & Crafts': ['Arts & Crafts'],
       'Health & Beauty': ['Health & Beauty'],
       'Books & Media': ['Books & Media'],
       'Baby & Kids': ['Baby & Kids'],
-      'Food & Beverages': ['Food & Beverages']
+      'Food & Beverages': ['Food & Beverages'],
+      'Sports & Outdoors': ['Sports & Outdoors'],
+      'Office & Business': ['Office & Business'],
+      'Pet Supplies': ['Pet Supplies'],
+      'Jewelry & Accessories': ['Jewelry & Accessories'],
+      'Tools & Hardware': ['Tools & Hardware']
     };
 
     const mappedCategories = categoryMapping[category] || [category];

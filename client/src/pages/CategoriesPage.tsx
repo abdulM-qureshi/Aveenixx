@@ -478,7 +478,27 @@ export default function CategoriesPage() {
 
   // Removed getAllBrands function - now using availableBrands useMemo instead
 
+  // Category mapping logic (must match backend storage.ts exactly)
+  const getCategoryMappedNames = (categoryName: string): string[] => {
+    const categoryMapping: { [key: string]: string[] } = {
+      'Electronics & Technology': ['Electronics', 'Computers', 'Smartphones', 'Electronics & Technology'],
+      'Fashion & Apparel': ['Clothing', 'Footwear', 'Fashion & Apparel'],
+      'Home & Garden': ['Home & Garden', 'Home Appliances'],
+      'Automotive': ['Automotive'],
+      'Arts & Crafts': ['Arts & Crafts'],
+      'Health & Beauty': ['Health & Beauty'],
+      'Books & Media': ['Books & Media'],
+      'Baby & Kids': ['Baby & Kids'],
+      'Food & Beverages': ['Food & Beverages'],
+      'Sports & Outdoors': ['Sports & Outdoors'],
+      'Office & Business': ['Office & Business'],
+      'Pet Supplies': ['Pet Supplies'],
+      'Jewelry & Accessories': ['Jewelry & Accessories'],
+      'Tools & Hardware': ['Tools & Hardware']
+    };
 
+    return categoryMapping[categoryName] || [categoryName];
+  };
 
   // Filter and sort products
   const filteredProducts = useMemo(() => {
@@ -488,19 +508,19 @@ export default function CategoriesPage() {
         if (selectedSubcategory) {
           if (product.categoryId !== selectedSubcategory) return false;
         } else {
-          // For API products, match by main category name
+          // For API products, match by main category name using exact mapping logic from backend
           const category = categories.find(cat => cat.id === selectedCategory);
           if (category) {
-            // Check if product category matches the main category name (case insensitive)
+            // Get the mapped category names that should be included
+            const mappedCategoryNames = getCategoryMappedNames(category.name);
+            
+            // Check if product category matches any of the mapped categories (case insensitive)
             const productCategoryNormalized = product.category.toLowerCase().trim();
-            const mainCategoryNormalized = category.name.toLowerCase().trim();
+            const matchesAnyMappedCategory = mappedCategoryNames.some(mappedName => 
+              productCategoryNormalized === mappedName.toLowerCase().trim()
+            );
             
-            // Direct category match or partial matches
-            const directMatch = productCategoryNormalized === mainCategoryNormalized;
-            const partialMatch = productCategoryNormalized.includes(mainCategoryNormalized) || 
-                               mainCategoryNormalized.includes(productCategoryNormalized);
-            
-            if (!directMatch && !partialMatch) return false;
+            if (!matchesAnyMappedCategory) return false;
           }
         }
       }
