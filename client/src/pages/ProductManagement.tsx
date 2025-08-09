@@ -2672,6 +2672,8 @@ export default function ProductManagement() {
             <CardContent className="p-6">
               <div className="w-full">
               {(() => {
+                console.log('Import Manager Status:', importManagerStatus);
+                
                 // Handle Preview mode separately
                 if (importManagerStatus === 'preview') {
                   return (
@@ -3460,7 +3462,7 @@ export default function ProductManagement() {
                 
                 // Handle Quality Control mode
                 if (importManagerStatus === 'quality-control') {
-                  console.log('Quality Control mode activated!');
+                  console.log('✅ Quality Control mode activated!');
                   return (
                     <div className="space-y-4">
                       <div className="mb-4 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
