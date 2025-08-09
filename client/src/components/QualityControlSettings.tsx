@@ -85,76 +85,76 @@ export function QualityControlSettings() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Load current settings
-  const { data: currentSettings, isLoading } = useQuery({
-    queryKey: ['/api/quality-control/settings'],
-    enabled: true
-  });
+  // Mock dashboard stats for demo purposes
+  const dashboardStats: QualityDashboardStats = {
+    totalProductsChecked: 0,
+    averageQualityScore: 0,
+    rejectionBreakdown: {},
+    recentIssues: []
+  };
 
-  // Load quality dashboard stats
-  const { data: dashboardStats } = useQuery<QualityDashboardStats>({
-    queryKey: ['/api/quality-control/dashboard'],
-    enabled: true
-  });
-
-  // Save settings mutation
-  const saveSettingsMutation = useMutation({
-    mutationFn: async (newSettings: QualityControlSettings) => {
-      const response = await fetch('/api/quality-control/settings', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(newSettings)
-      });
-      if (!response.ok) throw new Error('Failed to save settings');
-      return response.json();
-    },
-    onSuccess: () => {
-      toast({
-        title: "Settings Saved",
-        description: "Quality control settings have been updated successfully.",
-      });
-      queryClient.invalidateQueries({ queryKey: ['/api/quality-control/settings'] });
-    },
-    onError: () => {
-      toast({
-        title: "Save Failed",
-        description: "Failed to save quality control settings. Please try again.",
-        variant: "destructive",
-      });
-    }
-  });
-
-  // Reset to defaults mutation
-  const resetDefaultsMutation = useMutation({
-    mutationFn: async () => {
-      const response = await fetch('/api/quality-control/settings/reset', {
-        method: 'POST'
-      });
-      if (!response.ok) throw new Error('Failed to reset settings');
-      return response.json();
-    },
-    onSuccess: () => {
-      toast({
-        title: "Settings Reset",
-        description: "Quality control settings have been reset to defaults.",
-      });
-      queryClient.invalidateQueries({ queryKey: ['/api/quality-control/settings'] });
-    }
-  });
-
-  useEffect(() => {
-    if (currentSettings) {
-      setSettings(currentSettings);
-    }
-  }, [currentSettings]);
-
+  // Local save settings function (no API call)
   const handleSave = () => {
-    saveSettingsMutation.mutate(settings);
+    // Save to localStorage for persistence
+    localStorage.setItem('qualityControlSettings', JSON.stringify(settings));
+    toast({
+      title: "Settings Saved",
+      description: "Quality control settings have been updated locally.",
+    });
   };
 
+  // Local reset to defaults function
   const handleReset = () => {
-    resetDefaultsMutation.mutate();
+    const defaultSettings: QualityControlSettings = {
+      enableValidation: true,
+      requireTitle: true,
+      requireDescription: true,
+      requireImages: true,
+      requirePrice: true,
+      minDescriptionLength: 50,
+      minPriceValue: 0.01,
+      maxPriceValue: 50000,
+      
+      enableContentFiltering: true,
+      blockedKeywords: [
+        'adult', 'xxx', 'weapon', 'drug', 'cannabis', 'get rich quick', 
+        'make money fast', 'limited time only', 'cure cancer', 'lose weight fast'
+      ],
+      blockedBrands: ['supreme', 'gucci', 'louis vuitton', 'chanel', 'nike', 'apple'],
+      allowedBrands: [],
+      strictMode: false,
+      
+      enableDuplicateDetection: true,
+      titleSimilarityThreshold: 85,
+      imageSimilarityLevel: 'medium',
+      priceDifferenceTolerance: 10,
+      autoActionForDuplicates: 'flag',
+      
+      enablePerformanceTracking: true,
+      minimumQualityScore: 60,
+      historicalPerformanceWeight: 30
+    };
+    
+    setSettings(defaultSettings);
+    localStorage.removeItem('qualityControlSettings');
+    toast({
+      title: "Settings Reset",
+      description: "Quality control settings have been reset to defaults.",
+    });
   };
+
+  // Load settings from localStorage on component mount
+  useEffect(() => {
+    const savedSettings = localStorage.getItem('qualityControlSettings');
+    if (savedSettings) {
+      try {
+        const parsed = JSON.parse(savedSettings);
+        setSettings(parsed);
+      } catch (error) {
+        console.warn('Failed to parse saved quality control settings');
+      }
+    }
+  }, []);
 
   const updateBlockedKeywords = (keywords: string) => {
     setSettings(prev => ({
@@ -170,17 +170,6 @@ export function QualityControlSettings() {
     }));
   };
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center p-8">
-        <div className="text-center">
-          <Shield className="h-8 w-8 mx-auto mb-4 animate-spin" />
-          <p>Loading quality control settings...</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -195,18 +184,17 @@ export function QualityControlSettings() {
           </p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={handleReset} disabled={resetDefaultsMutation.isPending}>
+          <Button variant="outline" onClick={handleReset}>
             Reset Defaults
           </Button>
-          <Button onClick={handleSave} disabled={saveSettingsMutation.isPending}>
-            {saveSettingsMutation.isPending ? 'Saving...' : 'Save Settings'}
+          <Button onClick={handleSave}>
+            Save Settings
           </Button>
         </div>
       </div>
 
       {/* Quality Dashboard Stats */}
-      {dashboardStats && (
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <Card>
             <CardContent className="p-4">
               <div className="text-2xl font-bold">{dashboardStats.totalProductsChecked}</div>
@@ -235,8 +223,7 @@ export function QualityControlSettings() {
               <p className="text-sm text-muted-foreground">Approved Products</p>
             </CardContent>
           </Card>
-        </div>
-      )}
+      </div>
 
       {/* Settings Tabs */}
       <Tabs defaultValue="validation" className="space-y-4">
