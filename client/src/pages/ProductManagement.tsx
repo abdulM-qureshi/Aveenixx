@@ -27,6 +27,7 @@ import {
   Target,
   FileText,
   Shield,
+  ShieldCheck,
   Monitor,
   ChevronDown,
   ExternalLink,
@@ -92,7 +93,8 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuTrigger
+  DropdownMenuTrigger,
+  DropdownMenuSeparator
 } from '@/components/ui/dropdown-menu';
 import {
   Select,
@@ -2563,20 +2565,63 @@ export default function ProductManagement() {
                   </Button>
                 </div>
                 
-                {/* Settings Button - moved from header to status filter line */}
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setAutomationSettingsDialog({ open: true })}
-                  className="flex items-center gap-2"
-                  style={{
-                    borderColor: 'var(--primary-color)',
-                    color: 'var(--primary-color)'
-                  }}
-                >
-                  <Settings className="w-4 h-4" />
-                  Settings
-                </Button>
+                {/* Settings Dropdown - moved from header to status filter line */}
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="flex items-center gap-2"
+                      style={{
+                        borderColor: 'var(--primary-color)',
+                        color: 'var(--primary-color)'
+                      }}
+                    >
+                      <Settings className="w-4 h-4" />
+                      Settings
+                      <ChevronDown className="w-3 h-3" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuItem 
+                      onClick={() => setAutomationSettingsDialog({ open: true })}
+                      className="flex items-center gap-2"
+                    >
+                      <Brain className="w-4 h-4" />
+                      Product Automation
+                      <span className="text-xs text-gray-500 ml-auto">Ctrl+A</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem 
+                      onClick={() => {
+                        // Navigate to Quality Control tab
+                        setActiveTab('quality-control');
+                      }}
+                      className="flex items-center gap-2"
+                    >
+                      <ShieldCheck className="w-4 h-4" />
+                      Quality Control
+                      <span className="text-xs text-gray-500 ml-auto">Ctrl+Q</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem 
+                      disabled
+                      className="flex items-center gap-2 opacity-50"
+                    >
+                      <Download className="w-4 h-4" />
+                      Import Configuration
+                      <span className="text-xs text-gray-400 ml-auto">Soon</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem 
+                      disabled
+                      className="flex items-center gap-2 opacity-50"
+                    >
+                      <FileText className="w-4 h-4" />
+                      Export Reports
+                      <span className="text-xs text-gray-400 ml-auto">Soon</span>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </CardHeader>
             <CardContent className="p-6">
