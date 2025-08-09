@@ -14,7 +14,7 @@ import {
   type InventoryItemWithProduct, type InventoryLocationWithItems, type StockMovementWithDetails
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, like, or, desc, asc, gte, lte, count, sql, inArray } from "drizzle-orm";
+import { eq, and, like, or, desc, asc, gte, lte, count, sql, inArray, ilike } from "drizzle-orm";
 
 export interface IStorage {
   // User management
@@ -671,10 +671,35 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getProductsBySubcategory(subcategory: string): Promise<Product[]> {
-    return await db.select().from(products)
-      .where(sql`LOWER(${products.subcategory}) = LOWER(${subcategory}) OR 
-                 ${products.platformSpecificData}::jsonb @> ${'{"woocommerce": {"categories": [{"name": "' + subcategory + '"}]}}'}::jsonb`)
-      .limit(50);
+    try {
+      // Simple query - try to find products matching subcategory name in platformSpecificData
+      const allProducts = await this.getAllProductsForManagement();
+      
+      // Filter products that might have this subcategory
+      return allProducts.filter(product => {
+        if (!product.platformSpecificData) return false;
+        
+        try {
+          const data = typeof product.platformSpecificData === 'string' 
+            ? JSON.parse(product.platformSpecificData) 
+            : product.platformSpecificData;
+            
+          // Check WooCommerce categories
+          if (data.woocommerce?.categories) {
+            return data.woocommerce.categories.some((cat: any) => 
+              cat.name === subcategory || cat.name?.includes(subcategory)
+            );
+          }
+          
+          return false;
+        } catch (e) {
+          return false;
+        }
+      }).slice(0, 50);
+    } catch (error) {
+      console.error('Error in getProductsBySubcategory:', error);
+      return [];
+    }
   }
 
   async createProductAttribute(attributeData: any): Promise<any> {

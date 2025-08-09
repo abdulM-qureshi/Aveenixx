@@ -4074,6 +4074,7 @@ export default function ProductManagement() {
 
             {/* Subcategories Tab */}
             <TabsContent value="subcategories" className="space-y-4">
+              {!selectedSubcategory ? (
               <Card>
                 <CardHeader>
                   <div className="flex justify-between items-center">
@@ -4131,7 +4132,11 @@ export default function ProductManagement() {
                     ) : subcategories.map((subcategory: any) => {
                       const IconComponent = getIconComponent(subcategory.icon || 'HelpCircle');
                       return (
-                        <div key={subcategory.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800">
+                        <div 
+                          key={subcategory.id} 
+                          className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer transition-colors"
+                          onClick={() => setSelectedSubcategory(subcategory.name)}
+                        >
                           <div className="flex items-center gap-4">
                             <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
                               <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-400" />
@@ -4175,6 +4180,72 @@ export default function ProductManagement() {
                   </div>
                 </CardContent>
               </Card>
+              ) : (
+                // Subcategory Products View
+                <Card>
+                  <CardHeader>
+                    <div className="flex justify-between items-center">
+                      <div>
+                        <CardTitle className="flex items-center gap-2">
+                          <ArrowLeft className="w-5 h-5 cursor-pointer" style={{ color: 'var(--primary-color)' }} 
+                                     onClick={() => setSelectedSubcategory(null)} />
+                          <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          Products in "{selectedSubcategory}" ({subcategoryProductsLoading ? '...' : subcategoryProducts.length})
+                        </CardTitle>
+                        <CardDescription>Browse and manage products in this subcategory</CardDescription>
+                      </div>
+                      <Button 
+                        variant="outline"
+                        onClick={() => setSelectedSubcategory(null)}
+                        className="flex items-center gap-2"
+                      >
+                        <ArrowLeft className="w-4 h-4" />
+                        Back to Subcategories
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    {subcategoryProductsLoading ? (
+                      <div className="text-center py-8">
+                        <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" style={{ color: 'var(--primary-color)' }} />
+                        <p>Loading products...</p>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {subcategoryProducts.map((product: any) => (
+                          <Card key={product.id} className="hover:shadow-md transition-shadow">
+                            <CardContent className="p-4">
+                              <div className="flex items-start gap-3">
+                                <div className="w-16 h-16 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center flex-shrink-0">
+                                  {product.imageUrl ? (
+                                    <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover rounded-lg" />
+                                  ) : (
+                                    <Package className="w-8 h-8 text-gray-400" />
+                                  )}
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <h4 className="font-medium truncate">{product.name}</h4>
+                                  <p className="text-sm text-gray-600 dark:text-gray-400 truncate">
+                                    {product.description || 'No description'}
+                                  </p>
+                                  <div className="flex items-center justify-between mt-2">
+                                    <span className="font-semibold text-lg" style={{ color: 'var(--primary-color)' }}>
+                                      ${product.price}
+                                    </span>
+                                    <Badge variant={product.approvalStatus === 'published' ? 'default' : 'secondary'}>
+                                      {product.approvalStatus || 'pending'}
+                                    </Badge>
+                                  </div>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              )}
             </TabsContent>
 
             {/* Variants/Attributes Tab */}
