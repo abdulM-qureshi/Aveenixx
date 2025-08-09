@@ -2436,18 +2436,57 @@ export default function ProductManagement() {
                     <select 
                       className="px-3 py-1 text-xs border rounded bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 min-w-[160px]"
                       defaultValue="download-10"
-                      onChange={(e) => {
+                      onChange={async (e) => {
                         const value = e.target.value;
-                        console.log('Download option selected:', value);
                         
                         if (value.startsWith('download-')) {
-                          const quantity = value.split('-')[1];
-                          console.log(`Download ${quantity} products`);
+                          const quantity = parseInt(value.split('-')[1]);
+                          try {
+                            console.log(`Starting download of ${quantity} products...`);
+                            const response = await fetch('/api/woocommerce/preview', {
+                              method: 'GET',
+                              headers: { 'Content-Type': 'application/json' }
+                            });
+                            
+                            if (response.ok) {
+                              const data = await response.json();
+                              if (data.success && data.products) {
+                                const productsToImport = data.products.slice(0, quantity);
+                                console.log(`Downloaded ${productsToImport.length} products for import`);
+                                // Trigger actual import
+                                setPreviewProducts(productsToImport);
+                                setImportManagerStatus('preview');
+                              }
+                            }
+                          } catch (error) {
+                            console.error('Download failed:', error);
+                          }
                         } else if (value === 'custom') {
-                          console.log('Custom download dialog');
+                          const customQuantity = prompt('Enter number of products to download:', '25');
+                          if (customQuantity && !isNaN(parseInt(customQuantity))) {
+                            const quantity = parseInt(customQuantity);
+                            try {
+                              console.log(`Starting custom download of ${quantity} products...`);
+                              const response = await fetch('/api/woocommerce/preview');
+                              if (response.ok) {
+                                const data = await response.json();
+                                if (data.success && data.products) {
+                                  const productsToImport = data.products.slice(0, quantity);
+                                  setPreviewProducts(productsToImport);
+                                  setImportManagerStatus('preview');
+                                }
+                              }
+                            } catch (error) {
+                              console.error('Custom download failed:', error);
+                            }
+                          }
                         } else if (value === 'auto') {
-                          console.log('Auto import enabled');
+                          console.log('Auto import background process would start here');
+                          // Could implement background auto-import
                         }
+                        
+                        // Reset dropdown to default after action
+                        e.target.value = 'download-10';
                       }}
                     >
                       <option value="download-10">Download 10 Products</option>
