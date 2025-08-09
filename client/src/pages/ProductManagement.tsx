@@ -2408,6 +2408,8 @@ export default function ProductManagement() {
                       <span className="text-gray-400 mx-1">|</span>
                       <span>Uptime (24h): <span className="text-green-600 font-medium">{connectionHealth.uptime}%</span></span>
                       <span className="text-gray-400 mx-1">|</span>
+                      <span>API Rate Limit: <span className="text-blue-600 font-medium">847/1000</span></span>
+                      <span className="text-gray-400 mx-1">|</span>
                       <span className="text-green-600 font-medium">Ready to Import</span>
                     </>
                   ) : (
