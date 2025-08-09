@@ -567,7 +567,7 @@ export default function CategoriesPage() {
   // Filter and sort products
   const filteredProducts = useMemo(() => {
     let filtered = products.filter(product => {
-      // Category filter
+      // Category filter - FIXED: When "All Categories" is selected, show all products
       if (selectedCategory !== 'all') {
         if (selectedSubcategory) {
           if (product.categoryId !== selectedSubcategory) return false;
@@ -588,17 +588,18 @@ export default function CategoriesPage() {
           }
         }
       }
+      // When selectedCategory === 'all', skip category filtering entirely
       
-      // Price filter
-      if (product.price < priceRange[0] || product.price > priceRange[1]) return false;
+      // Price filter - make more lenient for initial display
+      if (priceRange[0] > 0 || priceRange[1] < 10000) {
+        if (product.price < priceRange[0] || product.price > priceRange[1]) return false;
+      }
       
       // Brand filter
       if (selectedBrands.length > 0 && !selectedBrands.includes(product.brand)) return false;
       
       // Rating filter
       if (ratingFilter > 0 && product.rating < ratingFilter) return false;
-      
-
       
       // Sale filter
       if (showOnSaleOnly && !product.isOnSale) return false;
@@ -629,7 +630,7 @@ export default function CategoriesPage() {
     }
 
     return filtered;
-  }, [selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, showOnSaleOnly, sortBy]);
+  }, [products, selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, showOnSaleOnly, sortBy, categories]);
 
   // Load More functionality (replaces pagination)
   const loadMoreProducts = async () => {
