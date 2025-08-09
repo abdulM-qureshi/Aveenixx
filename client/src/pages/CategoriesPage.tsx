@@ -201,7 +201,9 @@ export default function CategoriesPage() {
     queryFn: async () => {
       const response = await fetch('/api/categories/master');
       if (!response.ok) throw new Error('Failed to fetch categories');
-      return response.json();
+      const data = await response.json();
+      console.log('Categories API response:', data.slice(0, 2)); // Debug: log first 2 categories
+      return data;
     },
   });
 
@@ -256,13 +258,17 @@ export default function CategoriesPage() {
       new Map(filteredCategories.map((cat: any) => [cat.name, cat])).values()
     );
     
-    return uniqueCategories.map((cat: any) => ({
-      id: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
-      name: cat.name,
-      icon: getCategoryIcon(cat.icon), // Use backend icon data
-      productCount: cat.productCount || 0,
-      subcategories: getSubcategoriesForCategory(cat.name, cat.id)
-    }));
+    return uniqueCategories.map((cat: any) => {
+      const iconComponent = getCategoryIcon(cat.icon);
+      console.log(`Category "${cat.name}" has icon "${cat.icon}" -> component:`, iconComponent.name || 'Component'); // Debug
+      return {
+        id: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
+        name: cat.name,
+        icon: iconComponent,
+        productCount: cat.productCount || 0,
+        subcategories: getSubcategoriesForCategory(cat.name, cat.id)
+      };
+    });
   }, [apiCategories, apiSubcategories, categoriesLoading, subcategoriesLoading]);
 
   // Using only real approved products from API - no mock data
