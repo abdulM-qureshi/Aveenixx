@@ -2491,7 +2491,7 @@ export default function ProductManagement() {
                           <span className="text-xs text-blue-600 dark:text-blue-400 font-medium">TODAY</span>
                         </div>
                         <div className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-1">
-                          {overviewData?.importedToday || 0}
+                          {overviewStats?.importedToday || 0}
                         </div>
                         <div className="text-xs text-gray-600 dark:text-gray-400">Products Imported</div>
                       </div>
@@ -2505,7 +2505,7 @@ export default function ProductManagement() {
                           <span className="text-xs text-orange-600 dark:text-orange-400 font-medium">PENDING</span>
                         </div>
                         <div className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-1">
-                          {overviewData?.pendingProducts || 0}
+                          {overviewStats?.pendingProducts || 0}
                         </div>
                         <div className="text-xs text-gray-600 dark:text-gray-400">Awaiting Review</div>
                       </div>
@@ -2519,7 +2519,7 @@ export default function ProductManagement() {
                           <span className="text-xs text-green-600 dark:text-green-400 font-medium">APPROVED</span>
                         </div>
                         <div className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-1">
-                          {overviewData?.approvedToday || 0}
+                          {overviewStats?.approvedToday || 0}
                         </div>
                         <div className="text-xs text-gray-600 dark:text-gray-400">Products Approved</div>
                       </div>
@@ -2533,7 +2533,7 @@ export default function ProductManagement() {
                           <span className="text-xs text-red-600 dark:text-red-400 font-medium">REJECTED</span>
                         </div>
                         <div className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-1">
-                          {overviewData?.rejectedToday || 0}
+                          {overviewStats?.rejectedToday || 0}
                         </div>
                         <div className="text-xs text-gray-600 dark:text-gray-400">Products Rejected</div>
                       </div>
@@ -2547,7 +2547,7 @@ export default function ProductManagement() {
                           <span className="text-xs text-purple-600 dark:text-purple-400 font-medium">LIVE</span>
                         </div>
                         <div className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-1">
-                          {overviewData?.publishedProducts || 0}
+                          {overviewStats?.publishedProducts || 0}
                         </div>
                         <div className="text-xs text-gray-600 dark:text-gray-400">Products Published</div>
                       </div>
@@ -2561,8 +2561,8 @@ export default function ProductManagement() {
                           <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">SUCCESS</span>
                         </div>
                         <div className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-1">
-                          {overviewData?.totalProducts > 0 
-                            ? Math.round((overviewData.publishedProducts / overviewData.totalProducts) * 100)
+                          {overviewStats?.totalProducts > 0 
+                            ? Math.round((overviewStats.publishedProducts / overviewStats.totalProducts) * 100)
                             : 0}%
                         </div>
                         <div className="text-xs text-gray-600 dark:text-gray-400">Automation Rate</div>
