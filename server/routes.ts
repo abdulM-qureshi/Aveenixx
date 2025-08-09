@@ -2763,29 +2763,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Get all products to calculate real counts
       const allProducts = await storage.getAllProductsForManagement();
       
-      // Map existing product categories to master categories
+      // Enhanced mapping from product categories to master categories
       const categoryMapping = {
         'Electronics': 'Electronics & Technology',
         'Computers': 'Electronics & Technology', 
         'Smartphones': 'Electronics & Technology',
         'Photography': 'Electronics & Technology',
         'Wearables': 'Electronics & Technology',
+        'Technology': 'Electronics & Technology',
+        'Tech': 'Electronics & Technology',
         'Clothing': 'Fashion & Apparel',
         'Footwear': 'Fashion & Apparel',
+        'Fashion': 'Fashion & Apparel',
+        'Apparel': 'Fashion & Apparel',
         'Home Appliances': 'Home & Garden',
+        'Home': 'Home & Garden',
+        'Garden': 'Home & Garden',
+        'Furniture': 'Home & Garden',
         'Sports': 'Sports & Outdoors',
+        'Fitness': 'Sports & Outdoors',
+        'Outdoors': 'Sports & Outdoors',
         'Health': 'Health & Beauty',
         'Beauty': 'Health & Beauty',
+        'Wellness': 'Health & Beauty',
         'Books': 'Books & Media',
+        'Media': 'Books & Media',
         'Toys': 'Toys & Games',
+        'Games': 'Toys & Games',
+        'Gaming': 'Toys & Games',
         'Automotive': 'Automotive',
+        'Cars': 'Automotive',
+        'Vehicle': 'Automotive',
         'Office': 'Office & Business',
+        'Business': 'Office & Business',
         'Pet': 'Pet Supplies',
+        'Pets': 'Pet Supplies',
         'Baby': 'Baby & Kids',
+        'Kids': 'Baby & Kids',
+        'Children': 'Baby & Kids',
         'Food': 'Food & Beverages',
+        'Beverages': 'Food & Beverages',
+        'Drinks': 'Food & Beverages',
         'Jewelry': 'Jewelry & Accessories',
+        'Accessories': 'Jewelry & Accessories',
         'Tools': 'Tools & Hardware',
-        'Arts': 'Arts & Crafts'
+        'Hardware': 'Tools & Hardware',
+        'Arts': 'Arts & Crafts',
+        'Crafts': 'Arts & Crafts'
       };
       
       // Calculate product counts for each master category
@@ -2798,7 +2822,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
           
           // Mapped match
           const mappedCategory = categoryMapping[product.category];
-          return mappedCategory === category.name;
+          if (mappedCategory === category.name) return true;
+          
+          // Partial match (for cases like "Electronics" matching "Electronics & Technology")
+          const categoryNameLower = category.name.toLowerCase();
+          const productCategoryLower = product.category.toLowerCase();
+          
+          // Check if category name contains product category or vice versa
+          if (categoryNameLower.includes(productCategoryLower) || productCategoryLower.includes(categoryNameLower)) {
+            return true;
+          }
+          
+          // Check for word-level matches (e.g., "Electronics" in "Electronics & Technology")
+          const categoryWords = categoryNameLower.split(/[\s&]+/);
+          const productWords = productCategoryLower.split(/[\s&]+/);
+          
+          for (const categoryWord of categoryWords) {
+            for (const productWord of productWords) {
+              if (categoryWord === productWord && categoryWord.length > 2) { // Avoid matching short words
+                return true;
+              }
+            }
+          }
+          
+          return false;
         }).length;
         
         return {

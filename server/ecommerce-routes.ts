@@ -440,16 +440,7 @@ export function registerEcommerceRoutes(app: Express) {
     }
   });
 
-  // Get master categories
-  app.get("/api/categories/master", async (req, res) => {
-    try {
-      // Get only main categories (parent_id IS NULL)  
-      const mainCategories = await db.select().from(categories).where(sql`parent_id IS NULL`).orderBy(asc(categories.sortOrder));
-      res.json(mainCategories);
-    } catch (error) {
-      res.status(500).json({ error: "Failed to fetch master categories" });
-    }
-  });
+  // Route removed - master categories with counts is handled in routes.ts
 
   // Get master categories with product counts
   app.get("/api/categories/master-with-counts", async (req, res) => {
@@ -482,13 +473,82 @@ export function registerEcommerceRoutes(app: Express) {
     }
   });
 
-  // Get all subcategories
+  // Get all subcategories with dynamic product counts
   app.get("/api/subcategories", async (req, res) => {
     try {
       // Get only subcategories (parent_id IS NOT NULL)
       const subcategories = await db.select().from(categories).where(sql`parent_id IS NOT NULL`).orderBy(asc(categories.sortOrder));
-      res.json(subcategories);
+      
+      // Get all products to calculate real counts
+      const allProducts = await storage.getAllProductsForManagement();
+      
+      // Enhanced mapping for subcategories (product categories -> actual subcategory names that exist)
+      const subcategoryMapping = {
+        'Electronics': 'Smartphones',            // Many electronics are phones/tech devices
+        'Smartphones': 'Smartphones',            // Direct match with existing subcategory  
+        'Computers': 'Laptops & Computers',      // Direct match with existing subcategory
+        'Gaming': 'Gaming Consoles',             // Maps to existing subcategory
+        'Photography': 'Technology',             // Camera gear goes under Technology
+        'Audio': 'Headphones & Audio',           // Direct match with existing subcategory
+        'Wearables': 'Technology',               // Wearables under Technology
+        'Skincare': 'Skincare',                  // Direct match
+        'Fitness': 'Exercise & Fitness',         // Direct match
+        'Exercise': 'Exercise & Fitness',
+        'Sports': 'Sports & Recreation',
+        'Car': 'Car Accessories',                // Direct match
+        'Auto': 'Car Accessories',
+        'Automotive': 'Car Electronics',         // Some auto products are electronics
+        'Home': 'Home Improvement',
+        'Garden': 'Garden & Outdoor',
+        'Beauty': 'Beauty & Personal Care',
+        'Health': 'Health & Wellness'
+      };
+
+      // Calculate product counts for each subcategory using same logic as master categories
+      const subcategoriesWithCounts = subcategories.map(subcategory => {
+        const productCount = allProducts.filter(product => {
+          if (!product.category) return false;
+          
+          // Direct match - subcategory name matches product category
+          if (product.category === subcategory.name) return true;
+          
+          // Mapped match - check if product category maps to this subcategory
+          const mappedSubcategory = subcategoryMapping[product.category];
+          if (mappedSubcategory === subcategory.name) return true;
+          
+          // Partial match for subcategories
+          const subcategoryNameLower = subcategory.name.toLowerCase();
+          const productCategoryLower = product.category.toLowerCase();
+          
+          // Check if subcategory name contains product category or vice versa
+          if (subcategoryNameLower.includes(productCategoryLower) || productCategoryLower.includes(subcategoryNameLower)) {
+            return true;
+          }
+          
+          // Check for word-level matches
+          const subcategoryWords = subcategoryNameLower.split(/[\s&]+/);
+          const productWords = productCategoryLower.split(/[\s&]+/);
+          
+          for (const subcategoryWord of subcategoryWords) {
+            for (const productWord of productWords) {
+              if (subcategoryWord === productWord && subcategoryWord.length > 2) {
+                return true;
+              }
+            }
+          }
+          
+          return false;
+        }).length;
+        
+        return {
+          ...subcategory,
+          productCount
+        };
+      });
+      
+      res.json(subcategoriesWithCounts);
     } catch (error) {
+      console.error('Error fetching subcategories with counts:', error);
       res.status(500).json({ error: "Failed to fetch subcategories" });
     }
   });
