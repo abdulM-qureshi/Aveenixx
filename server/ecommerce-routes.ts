@@ -431,8 +431,9 @@ export function registerEcommerceRoutes(app: Express) {
   // Get all categories
   app.get("/api/categories", async (req, res) => {
     try {
-      const categories = await storage.getCategories();
-      res.json(categories);
+      // Get only main categories (parent_id IS NULL)
+      const mainCategories = await db.select().from(categories).where(sql`parent_id IS NULL`).orderBy(asc(categories.sortOrder));
+      res.json(mainCategories);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch categories" });
     }
@@ -441,8 +442,9 @@ export function registerEcommerceRoutes(app: Express) {
   // Get master categories
   app.get("/api/categories/master", async (req, res) => {
     try {
-      const categories = await storage.getCategories();
-      res.json(categories);
+      // Get only main categories (parent_id IS NULL)  
+      const mainCategories = await db.select().from(categories).where(sql`parent_id IS NULL`).orderBy(asc(categories.sortOrder));
+      res.json(mainCategories);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch master categories" });
     }
@@ -476,6 +478,17 @@ export function registerEcommerceRoutes(app: Express) {
     } catch (error) {
       console.error('Error fetching categories with counts:', error);
       res.status(500).json({ error: "Failed to fetch categories with counts" });
+    }
+  });
+
+  // Get all subcategories
+  app.get("/api/subcategories", async (req, res) => {
+    try {
+      // Get only subcategories (parent_id IS NOT NULL)
+      const subcategories = await db.select().from(categories).where(sql`parent_id IS NOT NULL`).orderBy(asc(categories.sortOrder));
+      res.json(subcategories);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch subcategories" });
     }
   });
 
