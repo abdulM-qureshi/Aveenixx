@@ -79,6 +79,7 @@ import {
   Keyboard,
   Speaker
 } from 'lucide-react';
+import { getIconByName } from '@/utils/iconMapping';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -4252,7 +4253,7 @@ export default function ProductManagement() {
                       </div>
                     ) : Array.isArray(masterCategories) && masterCategories.length > 0 ? (
                       masterCategories.map((category: any) => {
-                        const IconComponent = getIconComponent(category.icon);
+                        const IconComponent = getIconByName(category.icon) || HelpCircle;
                         return (
                           <div key={category.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer"
                                onClick={() => setSelectedCategory(category.name)}>
@@ -4431,7 +4432,7 @@ export default function ProductManagement() {
                         </Button>
                       </div>
                     ) : subcategories.map((subcategory: any) => {
-                      const IconComponent = getIconComponent(subcategory.icon || 'HelpCircle');
+                      const IconComponent = getIconByName(subcategory.icon) || HelpCircle;
                       return (
                         <div 
                           key={subcategory.id} 
