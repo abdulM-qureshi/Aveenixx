@@ -1,8 +1,13 @@
-import { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'wouter';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
-import ProductCard from '@/components/ProductCard';
+import LazyProductCard from '@/components/LazyProductCard';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { OfflineIndicator } from '@/components/OfflineIndicator';
+import { MobileFilterDrawer } from '@/components/MobileFilterDrawer';
+import { ProductGridSkeleton } from '@/components/ProductCardSkeleton';
+import { SEO } from '@/components/SEO';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -49,6 +54,7 @@ export default function CategoriesPage() {
   const [showSaveFilterModal, setShowSaveFilterModal] = useState(false);
   const [filterName, setFilterName] = useState('');
   const [showFilterHistory, setShowFilterHistory] = useState(false);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   // Helper function to get category icon from backend data
   const getCategoryIcon = (iconName: string | undefined) => {
@@ -631,7 +637,10 @@ export default function CategoriesPage() {
             ) : (
               <ChevronRight className="h-4 w-4 mr-2" />
             )}
-            <category.icon className="h-4 w-4 mr-2" style={{ color: 'var(--primary-color)' }} />
+            {React.createElement(getCategoryIcon(category.iconName), { 
+              className: "h-4 w-4 mr-2", 
+              style: { color: 'var(--primary-color)' } 
+            })}
             <span className="flex-1 text-sm font-medium">{category.name}</span>
             <Badge 
               variant="secondary" 
@@ -887,8 +896,30 @@ export default function CategoriesPage() {
     );
   };
 
+  // SEO metadata
+  const selectedCategoryName = selectedCategory === 'all' 
+    ? 'All Products' 
+    : categories.find(c => c.id === selectedCategory)?.name || 'Categories';
+  
+  const seoTitle = `${selectedCategoryName} - Browse Products | Aveenix`;
+  const seoDescription = selectedCategory === 'all' 
+    ? `Shop from our extensive collection of ${filteredProducts.length}+ products across all categories. Find electronics, clothing, home goods, and more at competitive prices.`
+    : `Discover ${filteredProducts.length}+ products in ${selectedCategoryName}. Quality items with fast shipping and excellent customer service.`;
+  
+  const seoKeywords = selectedCategory === 'all'
+    ? 'online shopping, products, electronics, clothing, home goods, competitive prices'
+    : `${selectedCategoryName.toLowerCase()}, online shopping, ${selectedCategoryName.toLowerCase()} products, buy ${selectedCategoryName.toLowerCase()}`;
+
   return (
     <MainEcommerceLayout>
+      <SEO 
+        title={seoTitle}
+        description={seoDescription}
+        keywords={seoKeywords}
+        canonicalUrl={`https://aveenix.com/categories${selectedCategory !== 'all' ? `?category=${selectedCategory}` : ''}`}
+      />
+      <OfflineIndicator />
+      <ErrorBoundary>
       <div className="bg-gray-50 dark:bg-gray-900 min-h-screen">
         <div className="max-w-[1500px] mx-auto px-2 pt-0 pb-2">
         {/* Simple Breadcrumb Navigation - Above Everything */}
@@ -1171,7 +1202,7 @@ export default function CategoriesPage() {
                     className="animate-in fade-in-50 slide-in-from-bottom-4"
                     style={{ animationDelay: `${index * 50}ms`, animationDuration: '400ms' }}
                   >
-                    <ProductCard product={product} />
+                    <LazyProductCard product={product} />
                   </div>
                 ))}
               </div>
@@ -1239,7 +1270,7 @@ export default function CategoriesPage() {
                         className="animate-in fade-in-50 slide-in-from-bottom-4"
                         style={{ animationDelay: `${index * 100}ms`, animationDuration: '500ms' }}
                       >
-                        <ProductCard product={product} />
+                        <LazyProductCard product={product} />
                       </div>
                     ))}
                 </div>
@@ -1282,7 +1313,7 @@ export default function CategoriesPage() {
                       className="animate-in fade-in-50 slide-in-from-bottom-4"
                       style={{ animationDelay: `${index * 100}ms`, animationDuration: '500ms' }}
                     >
-                      <ProductCard product={product} />
+                      <LazyProductCard product={product} />
                     </div>
                   ))}
                 </div>
@@ -1328,7 +1359,7 @@ export default function CategoriesPage() {
                         className="animate-in fade-in-50 slide-in-from-bottom-4"
                         style={{ animationDelay: `${index * 100}ms`, animationDuration: '500ms' }}
                       >
-                        <ProductCard product={product} />
+                        <LazyProductCard product={product} />
                       </div>
                     ))}
                 </div>
@@ -1375,7 +1406,7 @@ export default function CategoriesPage() {
                         className="animate-in fade-in-50 slide-in-from-bottom-4"
                         style={{ animationDelay: `${index * 100}ms`, animationDuration: '500ms' }}
                       >
-                        <ProductCard product={product} />
+                        <LazyProductCard product={product} />
                       </div>
                     ))}
                 </div>
@@ -1501,6 +1532,7 @@ export default function CategoriesPage() {
         )}
         </div>
       </div>
+      </ErrorBoundary>
     </MainEcommerceLayout>
   );
 }
