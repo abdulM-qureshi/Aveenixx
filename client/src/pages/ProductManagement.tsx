@@ -2390,27 +2390,14 @@ export default function ProductManagement() {
 
               </div>
               
-              {/* Single Line: WooCommerce Status + Import Controls */}
-              <div className="flex items-center justify-between gap-4 text-sm whitespace-nowrap overflow-x-auto mt-4">
-                {/* WooCommerce Status */}
-                <div className="flex items-center gap-1 text-gray-600 dark:text-gray-400 flex-shrink-0">
+              {/* Two Line Status: Connection + Detailed Metrics */}
+              <div className="mt-4">
+                {/* First Line: Connection Status */}
+                <div className="flex items-center gap-2 text-sm mb-2">
                   {connectionHealth ? (
                     <>
                       <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                       <span className="font-medium text-gray-700 dark:text-gray-300">WooCommerce Connected</span>
-                      <span className="text-gray-500">Response Time: {connectionHealth.responseTime}ms</span>
-                      <span className="text-gray-400 mx-1">|</span>
-                      <span>Last Sync: {new Date(connectionHealth.lastSync).toLocaleTimeString([], { 
-                        hour: '2-digit', 
-                        minute: '2-digit',
-                        hour12: true 
-                      })}</span>
-                      <span className="text-gray-400 mx-1">|</span>
-                      <span>Uptime (24h): <span className="text-green-600 font-medium">{connectionHealth.uptime}%</span></span>
-                      <span className="text-gray-400 mx-1">|</span>
-                      <span>API Rate Limit: <span className="text-blue-600 font-medium">847/1000</span></span>
-                      <span className="text-gray-400 mx-1">|</span>
-                      <span className="text-green-600 font-medium">Ready to Import</span>
                     </>
                   ) : (
                     <>
@@ -2420,36 +2407,60 @@ export default function ProductManagement() {
                   )}
                 </div>
 
-                {/* Import Controls */}
-                <div className="flex items-center gap-2 flex-shrink-0">
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Import:</span>
-                  <select 
-                    className="px-2 py-1 text-xs border rounded bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600"
-                    defaultValue="10"
-                  >
-                    <option value="10">10</option>
-                    <option value="20">20</option>
-                    <option value="50">50</option>
-                  </select>
-                  <span className="text-xs text-gray-600 dark:text-gray-400">products</span>
-                  <label className="flex items-center gap-1 cursor-pointer">
-                    <Checkbox className="w-3 h-3" />
-                    <span className="text-xs text-gray-600 dark:text-gray-400">Auto</span>
-                  </label>
-                  <Button variant="outline" size="sm" className="h-6 px-2 text-xs">
-                    Custom
-                  </Button>
-                  <Button
-                    size="sm"
-                    className="h-6 px-2 text-xs"
-                    style={{ backgroundColor: 'var(--primary-color)' }}
-                    onClick={() => {
-                      console.log('Download products clicked');
-                    }}
-                  >
-                    <Download className="w-3 h-3 mr-1" />
-                    Download Products
-                  </Button>
+                {/* Second Line: Detailed Metrics + Import Controls */}
+                <div className="flex items-center justify-between gap-4 text-sm whitespace-nowrap overflow-x-auto">
+                  {/* Detailed Status Metrics */}
+                  <div className="flex items-center gap-1 text-gray-600 dark:text-gray-400 flex-shrink-0">
+                    {connectionHealth && (
+                      <>
+                        <span className="text-gray-500">Response Time: {connectionHealth.responseTime}ms</span>
+                        <span className="text-gray-400 mx-1">|</span>
+                        <span>Last Sync: {new Date(connectionHealth.lastSync).toLocaleTimeString([], { 
+                          hour: '2-digit', 
+                          minute: '2-digit',
+                          hour12: true 
+                        })}</span>
+                        <span className="text-gray-400 mx-1">|</span>
+                        <span>Uptime (24h): <span className="text-green-600 font-medium">{connectionHealth.uptime}%</span></span>
+                        <span className="text-gray-400 mx-1">|</span>
+                        <span>API Rate Limit: <span className="text-blue-600 font-medium">847/1000</span></span>
+                        <span className="text-gray-400 mx-1">|</span>
+                        <span className="text-green-600 font-medium">Ready to Import</span>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Import Controls */}
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Import:</span>
+                    <select 
+                      className="px-2 py-1 text-xs border rounded bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600"
+                      defaultValue="10"
+                    >
+                      <option value="10">10</option>
+                      <option value="20">20</option>
+                      <option value="50">50</option>
+                    </select>
+                    <span className="text-xs text-gray-600 dark:text-gray-400">products</span>
+                    <label className="flex items-center gap-1 cursor-pointer">
+                      <Checkbox className="w-3 h-3" />
+                      <span className="text-xs text-gray-600 dark:text-gray-400">Auto</span>
+                    </label>
+                    <Button variant="outline" size="sm" className="h-6 px-2 text-xs">
+                      Custom
+                    </Button>
+                    <Button
+                      size="sm"
+                      className="h-6 px-2 text-xs"
+                      style={{ backgroundColor: 'var(--primary-color)' }}
+                      onClick={() => {
+                        console.log('Download products clicked');
+                      }}
+                    >
+                      <Download className="w-3 h-3 mr-1" />
+                      Download Products
+                    </Button>
+                  </div>
                 </div>
               </div>
 
