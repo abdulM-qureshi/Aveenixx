@@ -2137,6 +2137,7 @@ export default function ProductManagement() {
 
 
           {/* Unified WooCommerce Import Dashboard */}
+          {woocommerceDashboardConnected && (
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between">
@@ -2506,6 +2507,7 @@ export default function ProductManagement() {
               </div>
             </CardContent>
           </Card>
+          )}
 
           {/* Dynamic Import Page - Shows imported products or empty state */}
           <Card className="w-full">
