@@ -31,8 +31,8 @@ export default function CategoriesPage() {
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [isSwitchingCategory, setIsSwitchingCategory] = useState(false);
   
-  // Filter states
-  const [priceRange, setPriceRange] = useState<[number, number]>([0, 5000]);
+  // Filter states - initialized with dynamic values
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, 0]); // Will be set dynamically
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [ratingFilter, setRatingFilter] = useState(0);
 
@@ -360,7 +360,7 @@ export default function CategoriesPage() {
         originalPrice: product.originalPrice ? parseFloat(product.originalPrice) : parseFloat(product.price),
         rating: parseFloat(product.rating) || 0,
         reviewCount: product.reviewCount || 0,
-        brand: product.brand || 'Unknown',
+        brand: product.brand || '', // Don't create fake "Unknown" brands
         categoryId: categoryId,
         inStock: product.isInStock !== false,
         isNew: product.isNew || (new Date(product.createdAt) > new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)), // New if created within last 30 days
@@ -376,10 +376,39 @@ export default function CategoriesPage() {
     });
   }, [apiProducts]);
 
-  // Use only real approved products from API
+  // Use only real approved products from API and calculate dynamic ranges
   const products = useMemo(() => {
-    return apiProductsTransformed;
+    return apiProductsTransformed.filter(product => product.brand); // Only include products with real brand data
   }, [apiProductsTransformed]);
+
+  // Calculate dynamic price range from real product data
+  const realPriceRange = useMemo(() => {
+    if (products.length === 0) return [0, 100];
+    const prices = products.map(p => p.price).filter(p => p > 0);
+    if (prices.length === 0) return [0, 100];
+    const minPrice = Math.floor(Math.min(...prices));
+    const maxPrice = Math.ceil(Math.max(...prices));
+    return [minPrice, maxPrice];
+  }, [products]);
+
+  // Update price range when real data loads
+  useEffect(() => {
+    if (priceRange[0] === 0 && priceRange[1] === 0 && realPriceRange[1] > 0) {
+      setPriceRange([realPriceRange[0], realPriceRange[1]]);
+    }
+  }, [realPriceRange, priceRange]);
+
+  // Get available brands from real data (no empty brands)
+  const availableBrands = useMemo(() => {
+    const brands = [...new Set(products.map(p => p.brand).filter(Boolean))];
+    return brands.sort();
+  }, [products]);
+
+  // Get available rating levels from real data
+  const availableRatings = useMemo(() => {
+    const ratings = [...new Set(products.map(p => Math.floor(p.rating)).filter(r => r > 0))];
+    return ratings.sort((a, b) => b - a); // Highest first
+  }, [products]);
 
   // Load recently viewed from localStorage only (no auto-population)
   useEffect(() => {
@@ -423,7 +452,7 @@ export default function CategoriesPage() {
 
   // Clear all filters function
   const clearAllFilters = () => {
-    setPriceRange([0, 5000]);
+    setPriceRange([realPriceRange[0], realPriceRange[1]]);
     setSelectedBrands([]);
     setRatingFilter(0);
     setShowOnSaleOnly(false);
@@ -498,24 +527,14 @@ export default function CategoriesPage() {
     console.log('Added to recently viewed:', productId, 'Total recent:', updated.length);
   };
 
-  // Add some sample products for testing (temporary)
-  const populateRecentlyViewed = () => {
-    if (products.length > 0 && recentlyViewed.length === 0) {
-      const sampleIds = products.slice(0, 3).map(p => p.id);
-      setRecentlyViewed(sampleIds);
-      localStorage.setItem('aveenix-recently-viewed', JSON.stringify(sampleIds));
-      console.log('Populated recently viewed with sample products:', sampleIds);
-    }
-  };
+  // Removed populateRecentlyViewed function - no longer auto-populating with fake data
 
   // Get recently viewed products
   const getRecentlyViewedProducts = () => {
     return recentlyViewed.map(id => products.find(p => p.id === id)).filter(Boolean);
   };
 
-  const getAllBrands = () => {
-    return Array.from(new Set(products.map(p => p.brand)));
-  };
+  // Removed getAllBrands function - now using availableBrands useMemo instead
 
 
 
@@ -761,12 +780,12 @@ export default function CategoriesPage() {
       });
     }
     
-    // Price range filter (only if not default)
-    if (priceRange[0] !== 0 || priceRange[1] !== 5000) {
+    // Price range filter (only if not at full range)
+    if (priceRange[0] !== realPriceRange[0] || priceRange[1] !== realPriceRange[1]) {
       labels.push({
         type: 'price',
         label: `$${priceRange[0]} - $${priceRange[1]}`,
-        clear: () => setPriceRange([0, 5000])
+        clear: () => setPriceRange([realPriceRange[0], realPriceRange[1]])
       });
     }
     
@@ -868,54 +887,18 @@ export default function CategoriesPage() {
                     <span>Any Rating</span>
                   </div>
                 </SelectItem>
-                <SelectItem value="1">
-                  <div className="flex items-center gap-2">
-                    <Star className="h-4 w-4 fill-current" style={{ color: 'var(--primary-color)' }} />
-                    <span>1+ Stars</span>
-                  </div>
-                </SelectItem>
-                <SelectItem value="2">
-                  <div className="flex items-center gap-2">
-                    <div className="flex">
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                {availableRatings.map(rating => (
+                  <SelectItem key={rating} value={rating.toString()}>
+                    <div className="flex items-center gap-2">
+                      <div className="flex">
+                        {[...Array(rating)].map((_, i) => (
+                          <Star key={i} className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                        ))}
+                      </div>
+                      <span>{rating}+ Stars</span>
                     </div>
-                    <span>2+ Stars</span>
-                  </div>
-                </SelectItem>
-                <SelectItem value="3">
-                  <div className="flex items-center gap-2">
-                    <div className="flex">
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                    </div>
-                    <span>3+ Stars</span>
-                  </div>
-                </SelectItem>
-                <SelectItem value="4">
-                  <div className="flex items-center gap-2">
-                    <div className="flex">
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                    </div>
-                    <span>4+ Stars</span>
-                  </div>
-                </SelectItem>
-                <SelectItem value="5">
-                  <div className="flex items-center gap-2">
-                    <div className="flex">
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                      <Star className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                    </div>
-                    <span>5 Stars</span>
-                  </div>
-                </SelectItem>
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
             </div>
@@ -931,9 +914,9 @@ export default function CategoriesPage() {
                 <Slider
                   value={priceRange}
                   onValueChange={(value) => setPriceRange(value as [number, number])}
-                  max={5000}
-                  min={0}
-                  step={50}
+                  min={realPriceRange[0]}
+                  max={realPriceRange[1]}
+                  step={Math.max(1, Math.floor((realPriceRange[1] - realPriceRange[0]) / 100))}
                   className="mb-2"
                 />
               </div>
@@ -942,7 +925,7 @@ export default function CategoriesPage() {
               <div>
                 <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Brands</label>
                 <div className="grid grid-cols-1 gap-2">
-                  {getAllBrands().map(brand => (
+                  {availableBrands.map(brand => (
                     <div key={brand} className="flex items-center space-x-2">
                       <Checkbox
                         id={brand}
@@ -1347,6 +1330,48 @@ export default function CategoriesPage() {
                     }}
                   >
                     View All New Arrivals
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Recently Viewed Section - only show when products exist */}
+            {!isLoading && !isSwitchingCategory && !isProductsLoading && getRecentlyViewedProducts().length > 0 && (
+              <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
+                <div className="mb-6">
+                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                    Recently Viewed
+                  </h3>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                    Products you've recently browsed
+                  </p>
+                </div>
+                
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
+                  {getRecentlyViewedProducts().slice(0, 5).map((product, index) => (
+                    <div 
+                      key={product.id}
+                      className="animate-in fade-in-50 slide-in-from-bottom-4"
+                      style={{ animationDelay: `${index * 100}ms`, animationDuration: '500ms' }}
+                    >
+                      <ProductCard product={product} />
+                    </div>
+                  ))}
+                </div>
+
+                <div className="text-center mt-6">
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      alert(`View all recently viewed products`);
+                    }}
+                    className="px-6 py-2 border-2"
+                    style={{ 
+                      borderColor: 'var(--primary-color)', 
+                      color: 'var(--primary-color)' 
+                    }}
+                  >
+                    View All Recently Viewed
                   </Button>
                 </div>
               </div>
