@@ -67,7 +67,6 @@ import {
   Gem,
   Wrench,
   HelpCircle,
-  Globe,
   // Subcategory Icons
   Smartphone,
   Headphones,
@@ -2377,135 +2376,116 @@ export default function ProductManagement() {
 
           {/* Dynamic Import Page - Shows imported products or empty state */}
           <Card className="w-full">
-            {/* Import Manager Banner Container - Matches Inventory Management Style */}
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/50 dark:to-indigo-950/50 rounded-lg border border-blue-200 dark:border-blue-800 p-6 mb-6">
-              {/* Header Section */}
-              <div className="flex items-center justify-between mb-6">
-                <div>
-                  <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-3">
-                    <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center">
-                      <Package className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                    </div>
-                    Import Manager
-                  </h2>
-                  <p className="text-gray-600 dark:text-gray-400 mt-1">
-                    Track and manage your product lifecycle from import to publication
-                  </p>
-                </div>
-                
-                {/* Connection Status & Actions */}
-                <div className="flex items-center gap-3">
-                  {connectionHealth ? (
-                    <div className="flex items-center gap-2 px-3 py-1 bg-green-50 dark:bg-green-900/20 rounded-full border border-green-200 dark:border-green-800">
-                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                      <span className="text-sm text-green-700 dark:text-green-300">WooCommerce Connected</span>
-                      <span className="text-xs text-green-600 dark:text-green-400">({connectionHealth.responseTime}ms)</span>
-                    </div>
-                  ) : (
-                    <div className="flex items-center gap-2 px-3 py-1 bg-red-50 dark:bg-red-900/20 rounded-full border border-red-200 dark:border-red-800">
-                      <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                      <span className="text-sm text-red-700 dark:text-red-300">WooCommerce Disconnected</span>
-                    </div>
-                  )}
-                  
-                  <Button
-                    size="sm"
-                    style={{ backgroundColor: 'var(--primary-color)' }}
-                    onClick={() => {
-                      console.log('Download products clicked');
-                    }}
-                  >
-                    <Download className="w-4 h-4 mr-2" />
-                    Download Products
-                  </Button>
-                </div>
-              </div>
-
-              {/* Activity Metrics - Horizontal Stats Row */}
-              <div className="grid grid-cols-6 gap-6">
-                {/* Imported Today */}
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center">
-                    <Download className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                      {overviewStats?.importedToday || 0}
-                    </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">Imported Today</div>
-                  </div>
-                </div>
-
-                {/* Pending Review */}
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-orange-100 dark:bg-orange-900/50 rounded-lg flex items-center justify-center">
-                    <Clock className="w-5 h-5 text-orange-600 dark:text-orange-400" />
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                      {overviewStats?.pendingProducts || 0}
-                    </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">Pending Review</div>
-                  </div>
-                </div>
-
-                {/* Approved Today */}
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-green-100 dark:bg-green-900/50 rounded-lg flex items-center justify-center">
-                    <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                      {overviewStats?.approvedToday || 0}
-                    </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">Approved Today</div>
-                  </div>
-                </div>
-
-                {/* Rejected Today */}
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-red-100 dark:bg-red-900/50 rounded-lg flex items-center justify-center">
-                    <XCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                      {overviewStats?.rejectedToday || 0}
-                    </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">Rejected Today</div>
-                  </div>
-                </div>
-
-                {/* Published Today */}
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-purple-100 dark:bg-purple-900/50 rounded-lg flex items-center justify-center">
-                    <Globe className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                      {overviewStats?.publishedProducts || 0}
-                    </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">Published Today</div>
-                  </div>
-                </div>
-
-                {/* Success Rate */}
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/50 rounded-lg flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                      {overviewStats?.totalProducts > 0 
-                        ? Math.round((overviewStats.publishedProducts / overviewStats.totalProducts) * 100)
-                        : 0}%
-                    </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">Success Rate</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
             <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2">
+                    <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    Import Manager
+                  </CardTitle>
+                  <CardDescription>
+                    Manage product lifecycle from import to publication
+                  </CardDescription>
+                </div>
+
+                {/* Compact WooCommerce Status Bar */}
+                <div className="mt-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg border">
+                  {/* Connection Status Row */}
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-2">
+                        {connectionHealth ? (
+                          <>
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                              WooCommerce Connected
+                            </span>
+                            <span className="text-xs text-gray-500">
+                              ({connectionHealth.responseTime}ms)
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                            <span className="text-sm font-medium text-red-600 dark:text-red-400">
+                              WooCommerce Disconnected
+                            </span>
+                          </>
+                        )}
+                      </div>
+                      
+                      {/* Additional Connection Info */}
+                      {connectionHealth && (
+                        <div className="flex items-center gap-3 text-xs text-gray-600 dark:text-gray-400">
+                          <span>
+                            Last Sync: {new Date(connectionHealth.lastSync).toLocaleTimeString([], { 
+                              hour: '2-digit', 
+                              minute: '2-digit',
+                              hour12: true 
+                            })}
+                          </span>
+                          <span>
+                            Uptime (24h): <span className="text-green-600 font-medium">{connectionHealth.uptime}%</span>
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                    
+                    <div className="flex items-center gap-1">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span className="text-xs text-green-600 dark:text-green-400">Ready to Import</span>
+                    </div>
+                  </div>
+
+                  {/* Import Configuration Row */}
+                  <div className="flex items-center justify-between flex-wrap gap-3">
+                    <div className="flex items-center gap-3">
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Import:</span>
+                      
+                      {/* Product Quantity Dropdown */}
+                      <select 
+                        className="px-2 py-1 text-sm border rounded bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600"
+                        defaultValue="10"
+                      >
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                      </select>
+                      
+                      <span className="text-sm text-gray-600 dark:text-gray-400">products</span>
+                      
+                      {/* Auto/Custom Toggle */}
+                      <div className="flex items-center gap-2">
+                        <label className="flex items-center gap-1 cursor-pointer">
+                          <Checkbox className="w-4 h-4" />
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Auto</span>
+                        </label>
+                        <span className="text-xs text-gray-400">|</span>
+                        <Button variant="outline" size="sm" className="h-7 px-2 text-xs">
+                          Custom
+                        </Button>
+                      </div>
+                    </div>
+
+                    {/* Download Button */}
+                    <Button
+                      size="sm"
+                      className="h-8"
+                      style={{ backgroundColor: 'var(--primary-color)' }}
+                      onClick={() => {
+                        // Handle download products
+                        console.log('Download products clicked');
+                      }}
+                    >
+                      <Download className="w-4 h-4 mr-1" />
+                      Download Products
+                    </Button>
+                  </div>
+                </div>
+
+              </div>
               
 
               

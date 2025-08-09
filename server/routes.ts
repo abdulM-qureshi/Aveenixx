@@ -1144,12 +1144,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const approvedDate = p.approvedAt ? new Date(p.approvedAt) : null;
         return approvedDate && approvedDate >= yesterday;
       });
-      
-      // Get products rejected today
-      const todayRejected = rejectedProducts.filter(p => {
-        const rejectedDate = p.rejectionDate ? new Date(p.rejectionDate) : null;
-        return rejectedDate && rejectedDate >= yesterday;
-      });
 
       // Calculate total products in workflow (exclude any with null status)
       const workflowTotal = pendingWooProducts.length + approvedWooProducts.length + 
@@ -1186,8 +1180,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         importedToday: todayImports.length,
         approvedToday: todayApproved.length, 
         publishedToday: todayPublished.length,
-        rejectedToday: todayRejected.length,
-        processedToday: todayApproved.length + todayRejected.length,
+        processedToday: todayApproved.length + rejectedProducts.filter(p => {
+          const rejectedDate = p.rejectionDate ? new Date(p.rejectionDate) : null;
+          return rejectedDate && rejectedDate >= yesterday;
+        }).length,
         
         // System Information
         totalCategories: categories.length,
