@@ -2389,15 +2389,15 @@ export default function ProductManagement() {
                 </div>
 
                 {/* Compact WooCommerce Status Bar */}
-                <div className="mt-4 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg border">
-                  <div className="flex items-center justify-between flex-wrap gap-4">
-                    {/* Connection Status */}
+                <div className="mt-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg border">
+                  {/* Connection Status Row */}
+                  <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
                       {connectionHealth ? (
                         <>
                           <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                           <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Connected
+                            WooCommerce Connected
                           </span>
                           <span className="text-xs text-gray-500">
                             ({connectionHealth.responseTime}ms)
@@ -2407,39 +2407,63 @@ export default function ProductManagement() {
                         <>
                           <div className="w-2 h-2 bg-red-500 rounded-full"></div>
                           <span className="text-sm font-medium text-red-600 dark:text-red-400">
-                            Disconnected
+                            WooCommerce Disconnected
                           </span>
                         </>
                       )}
                     </div>
+                    
+                    <div className="flex items-center gap-1">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span className="text-xs text-green-600 dark:text-green-400">Ready to Import</span>
+                    </div>
+                  </div>
 
-                    {/* Import Configuration */}
+                  {/* Import Configuration Row */}
+                  <div className="flex items-center justify-between flex-wrap gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-2">
-                        <Package className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-                        <span className="text-sm text-gray-600 dark:text-gray-400">
-                          Import: 10 products
-                        </span>
-                      </div>
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Import:</span>
                       
-                      <Button
-                        size="sm"
-                        className="h-8"
-                        style={{ backgroundColor: 'var(--primary-color)' }}
-                        onClick={() => {
-                          // Handle download products
-                          console.log('Download products clicked');
-                        }}
+                      {/* Product Quantity Dropdown */}
+                      <select 
+                        className="px-2 py-1 text-sm border rounded bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600"
+                        defaultValue="10"
                       >
-                        <Download className="w-4 h-4 mr-1" />
-                        Download Products
-                      </Button>
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                      </select>
                       
-                      <div className="flex items-center gap-1">
-                        <CheckCircle className="w-4 h-4 text-green-500" />
-                        <span className="text-xs text-green-600 dark:text-green-400">Ready</span>
+                      <span className="text-sm text-gray-600 dark:text-gray-400">products</span>
+                      
+                      {/* Auto/Custom Toggle */}
+                      <div className="flex items-center gap-2">
+                        <label className="flex items-center gap-1 cursor-pointer">
+                          <Checkbox className="w-4 h-4" />
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Auto</span>
+                        </label>
+                        <span className="text-xs text-gray-400">|</span>
+                        <Button variant="outline" size="sm" className="h-7 px-2 text-xs">
+                          Custom
+                        </Button>
                       </div>
                     </div>
+
+                    {/* Download Button */}
+                    <Button
+                      size="sm"
+                      className="h-8"
+                      style={{ backgroundColor: 'var(--primary-color)' }}
+                      onClick={() => {
+                        // Handle download products
+                        console.log('Download products clicked');
+                      }}
+                    >
+                      <Download className="w-4 h-4 mr-1" />
+                      Download Products
+                    </Button>
                   </div>
                 </div>
 
