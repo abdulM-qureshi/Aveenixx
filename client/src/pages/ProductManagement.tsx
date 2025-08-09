@@ -520,13 +520,118 @@ export default function ProductManagement() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Preview functions with AI categorization - DISABLED FOR WOOCOMMERCE
+  // Preview functions with AI categorization
   const fetchPreviewProducts = async () => {
-    // DISABLED: WooCommerce API calls disconnected
-    console.log('fetchPreviewProducts disabled - WooCommerce API disconnected');
-    setPreviewLoading(false);
-    setPreviewProducts([]);
-    return;
+    setPreviewLoading(true);
+    try {
+      const response = await fetch('/api/woocommerce/preview?per_page=100');
+      const data = await response.json();
+      if (data.success) {
+        // Filter out already imported products from preview
+        const newProducts = data.products.filter((p: any) => p.status === 'new');
+        
+        // Enhance products with AI categorization data and apply automation rules
+        const enhancedProducts = await Promise.all(
+          newProducts.map(async (product: any) => {
+            try {
+              // Get AI category classification for each product
+              const classificationResponse = await fetch('/api/categories/hybrid/classify', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                  productName: product.name,
+                  description: product.shortDescription || '',
+                  wooCommerceCategories: [product.category],
+                  brand: 'AVEENIX',
+                  price: parseFloat(product.price) || 0,
+                  tags: []
+                }),
+              });
+
+              if (classificationResponse.ok) {
+                const classification = await classificationResponse.json();
+                const confidenceScore = Math.round(classification.primaryCategory?.confidence || 0);
+                
+                // Determine automation action based on confidence and settings
+                let automationAction = 'manual';
+                let suggestedStatus = 'preview';
+                
+                if (aiAutomationEnabled) {
+                  if (confidenceScore >= highConfidenceThreshold && autoApproveHigh) {
+                    automationAction = 'auto-approve';
+                    suggestedStatus = 'approved';
+                  } else if (confidenceScore >= mediumConfidenceThreshold && autoPendingMedium) {
+                    automationAction = 'auto-pending';
+                    suggestedStatus = 'pending';
+                  } else if (manualReviewLow) {
+                    automationAction = 'manual-review';
+                    suggestedStatus = 'preview';
+                  }
+                }
+                
+                return {
+                  ...product,
+                  aiSuggestedCategory: classification.primaryCategory?.name,
+                  confidenceScore,
+                  requiresReview: classification.requiresReview || confidenceScore < mediumConfidenceThreshold,
+                  aiMatchingRules: classification.matchingRules || [],
+                  alternativeCategories: classification.alternativeCategories || [],
+                  automationAction,
+                  suggestedStatus,
+                  canAutoImport: automationAction !== 'manual-review'
+                };
+              } else {
+                // If AI classification fails, return product without AI data
+                return {
+                  ...product,
+                  automationAction: 'manual-review',
+                  suggestedStatus: 'preview',
+                  canAutoImport: false
+                };
+              }
+            } catch (error) {
+              console.warn(`AI classification failed for product ${product.name}:`, error);
+              return {
+                ...product,
+                automationAction: 'manual-review', 
+                suggestedStatus: 'preview',
+                canAutoImport: false
+              };
+            }
+          })
+        );
+
+        setPreviewProducts(enhancedProducts);
+        
+        // Execute automated import for eligible products
+        if (aiAutomationEnabled) {
+          const autoApproveProducts = enhancedProducts.filter(p => p.automationAction === 'auto-approve');
+          const autoPendingProducts = enhancedProducts.filter(p => p.automationAction === 'auto-pending');
+          
+          if (autoApproveProducts.length > 0 || autoPendingProducts.length > 0) {
+            executeAutomatedImport(autoApproveProducts, autoPendingProducts);
+          }
+        }
+        
+        toast({
+          title: "Products Loaded with AI Analysis",
+          description: `Found ${enhancedProducts.length} new products with smart categorization (${data.products.length - newProducts.length} already imported)`,
+        });
+      } else {
+        throw new Error(data.error || 'Failed to fetch preview');
+      }
+    } catch (error) {
+      console.error('Error fetching preview:', error);
+      toast({
+        title: "Preview Failed",
+        description: error instanceof Error ? error.message : 'Failed to load preview',
+        variant: "destructive",
+      });
+    } finally {
+      setPreviewLoading(false);
+    }
   };
 
   // Auto-load preview products when import manager status changes to preview
@@ -722,14 +827,49 @@ export default function ProductManagement() {
   };
 
   const importSelectedProducts = async () => {
-    // DISABLED: WooCommerce API calls disconnected
-    console.log('importSelectedProducts disabled - WooCommerce API disconnected');
-    toast({
-      title: "Function Disabled",
-      description: "WooCommerce import functions are disabled. Use Universal Import Manager instead.",
-      variant: "destructive",
-    });
-    return;
+    if (selectedPreviewProducts.length === 0) {
+      toast({
+        title: "No Products Selected",
+        description: "Please select products to import",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setImportingSelected(true);
+    try {
+      const response = await fetch('/api/woocommerce/import-selected', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ selectedProductIds: selectedPreviewProducts })
+      });
+      
+      const result = await response.json();
+      if (result.success) {
+        toast({
+          title: "Import Successful",
+          description: `${result.imported} products imported to Pending approval`,
+        });
+        setSelectedPreviewProducts([]);
+        // Switch to Pending tab to see imported products
+        setImportManagerStatus('pending');
+        // Refresh preview to show updated status
+        fetchPreviewProducts();
+        // Invalidate pending products query
+        queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+      } else {
+        throw new Error(result.error || 'Import failed');
+      }
+    } catch (error) {
+      console.error('Error importing selected products:', error);
+      toast({
+        title: "Import Failed",
+        description: error instanceof Error ? error.message : 'Failed to import products',
+        variant: "destructive",
+      });
+    } finally {
+      setImportingSelected(false);
+    }
   };
 
   // Fetch products by approval status or all products (exclude categories tab)
@@ -816,28 +956,28 @@ export default function ProductManagement() {
     return sourceConnections[selectedSource] || false;
   };
 
-  // Source-specific connection test - DISABLED FOR WOOCOMMERCE
+  // Source-specific connection test
   const { data: connectionTest, isLoading: testLoading } = useQuery({
     queryKey: [`/api/${selectedSource}/test`],
     queryFn: () => {
       if (selectedSource === 'all') return Promise.resolve({ success: true });
       return fetch(`/api/${selectedSource}/test`).then(res => res.json());
     },
-    enabled: false, // DISABLED: WooCommerce API calls disconnected
+    enabled: activeTab === 'import' && getCurrentSourceConnection() && selectedSource !== 'all',
   });
 
-  // Source-specific connection health metrics - DISABLED FOR WOOCOMMERCE
+  // Source-specific connection health metrics
   const { data: connectionHealth, isLoading: healthLoading } = useQuery({
     queryKey: [`/api/${selectedSource}/connection-health`],
     queryFn: () => {
       if (selectedSource === 'all') return Promise.resolve(null);
       return fetch(`/api/${selectedSource}/connection-health`).then(res => res.json());
     },
-    enabled: false, // DISABLED: WooCommerce API calls disconnected
+    enabled: activeTab === 'import' && connectionTest?.success && getCurrentSourceConnection() && selectedSource !== 'all',
     refetchInterval: 30000, // Refresh every 30 seconds for real-time monitoring
   });
 
-  // Fetch products for selected source - DISABLED FOR WOOCOMMERCE
+  // Fetch products for selected source
   const { data: sourceProducts = [], isLoading: productsLoading } = useQuery({
     queryKey: [`/api/${selectedSource}/products`, currentPage],
     queryFn: () => {
@@ -847,17 +987,17 @@ export default function ProductManagement() {
       }
       return fetch(`/api/${selectedSource}/products?page=${currentPage}&per_page=10`).then(res => res.json());
     },
-    enabled: false, // DISABLED: WooCommerce API calls disconnected
+    enabled: activeTab === 'import' && (selectedSource === 'all' || (connectionTest?.success && getCurrentSourceConnection())),
   });
 
-  // Fetch imported product IDs for selected source - DISABLED FOR WOOCOMMERCE
+  // Fetch imported product IDs for selected source
   const { data: importedData } = useQuery({
     queryKey: [`/api/${selectedSource}/imported-ids`],
     queryFn: () => {
       if (selectedSource === 'all') return Promise.resolve({ importedIds: [] });
       return fetch(`/api/${selectedSource}/imported-ids`).then(res => res.json());
     },
-    enabled: false, // DISABLED: WooCommerce API calls disconnected
+    enabled: activeTab === 'import' && (selectedSource === 'all' || (connectionTest?.success && getCurrentSourceConnection())),
   });
 
   const importedIds = importedData?.importedIds || [];
@@ -2036,47 +2176,41 @@ export default function ProductManagement() {
         {/* Import Tab */}
         <TabsContent value="import" className="space-y-5">
 
-          {/* WooCommerce Import Dashboard completely removed - replaced by Universal Import Manager */}
 
-          {/* Universal Import Manager is the single import interface */}
-          <Card className="w-full">
+          {/* Unified WooCommerce Import Dashboard */}
+          <Card>
             <CardHeader>
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
+              <div className="flex items-center justify-between">
+                <div>
                   <CardTitle className="flex items-center gap-2">
-                    <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                    Import Manager
+                    <ExternalLink className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    WooCommerce Import Dashboard
                   </CardTitle>
                   <CardDescription>
-                    Manage product lifecycle from import to publication
+                    Complete WooCommerce integration with connection status, import controls, and activity tracking
                   </CardDescription>
                 </div>
-                <div className="flex items-center gap-4 ml-4">
-                  {/* Source Selector */}
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                    {woocommerceDashboardConnected ? 'Connected' : 'Disconnected'}
+                  </span>
+                  <Switch
+                    checked={woocommerceDashboardConnected || false}
+                    onCheckedChange={toggleWoocommerceDashboard}
+                  />
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+                {/* Connection Status Section */}
+                <div className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm text-gray-600 dark:text-gray-400">Source:</span>
-                    <Select value={selectedSource} onValueChange={setSelectedSource}>
-                      <SelectTrigger className="w-40">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="woocommerce">WooCommerce</SelectItem>
-                        <SelectItem value="shopify">Shopify</SelectItem>
-                        <SelectItem value="amazon">Amazon</SelectItem>
-                        <SelectItem value="aliexpress">AliExpress</SelectItem>
-                        <SelectItem value="csv_upload">CSV Upload</SelectItem>
-                        <SelectItem value="custom_api">Custom API</SelectItem>
-                        <SelectItem value="all">All Sources</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+                    <h3 className="font-medium">Connection Status</h3>
                   </div>
                   
-                  {/* Connection Toggle */}
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm text-gray-600 dark:text-gray-400">
-                      {getCurrentSourceConnection() ? 'Connected' : 'Disconnected'}
-                    </span>
-                    <Switch
+                  {!woocommerceDashboardConnected ? (
                     <div className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900/20 border border-gray-200 dark:border-gray-800 rounded">
                       <XCircle className="w-4 h-4 text-gray-600" />
                       <span className="text-sm text-gray-600 dark:text-gray-400">Dashboard Disconnected</span>
@@ -2146,7 +2280,7 @@ export default function ProductManagement() {
                     <h3 className="font-medium">Import Products</h3>
                   </div>
                   
-                  {connectionTest?.success && woocommerceDashboardConnected && (
+                  {connectionTest?.success && (
                     <div className="space-y-3">
                       {/* Compact Horizontal Configuration */}
                       <div className="space-y-2">
@@ -2328,19 +2462,6 @@ export default function ProductManagement() {
                       )}
                     </div>
                   )}
-                  
-                  {/* Disconnected State */}
-                  {!woocommerceDashboardConnected && (
-                    <div className="p-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded">
-                      <div className="text-center">
-                        <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-                          <Package className="w-4 h-4 text-gray-400" />
-                        </div>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">Import Products Disconnected</p>
-                        <p className="text-xs text-gray-500">Enable connection to access import controls</p>
-                      </div>
-                    </div>
-                  )}
                 </div>
 
                 {/* Enhanced Today's Import Activity */}
@@ -2350,8 +2471,7 @@ export default function ProductManagement() {
                     <h3 className="font-medium">Today's Import Activity</h3>
                   </div>
                   
-                  {woocommerceDashboardConnected && (
-                    <div className="space-y-2">
+                  <div className="space-y-2">
                     {/* Imported Today - Enhanced with batch info */}
                     <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
                       <span className="text-green-800 dark:text-green-200 font-medium">✅ Imported Today</span>
@@ -2410,21 +2530,7 @@ export default function ProductManagement() {
                         )}
                       </p>
                     </div>
-                    </div>
-                  )}
-                  
-                  {/* Disconnected State */}
-                  {!woocommerceDashboardConnected && (
-                    <div className="p-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded">
-                      <div className="text-center">
-                        <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-                          <BarChart3 className="w-4 h-4 text-gray-400" />
-                        </div>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">Import Activity Disconnected</p>
-                        <p className="text-xs text-gray-500">Enable connection to view activity metrics</p>
-                      </div>
-                    </div>
-                  )}
+                  </div>
                 </div>
               </div>
             </CardContent>
