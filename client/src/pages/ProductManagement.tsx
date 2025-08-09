@@ -520,118 +520,13 @@ export default function ProductManagement() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Preview functions with AI categorization
+  // Preview functions with AI categorization - DISABLED FOR WOOCOMMERCE
   const fetchPreviewProducts = async () => {
-    setPreviewLoading(true);
-    try {
-      const response = await fetch('/api/woocommerce/preview?per_page=100');
-      const data = await response.json();
-      if (data.success) {
-        // Filter out already imported products from preview
-        const newProducts = data.products.filter((p: any) => p.status === 'new');
-        
-        // Enhance products with AI categorization data and apply automation rules
-        const enhancedProducts = await Promise.all(
-          newProducts.map(async (product: any) => {
-            try {
-              // Get AI category classification for each product
-              const classificationResponse = await fetch('/api/categories/hybrid/classify', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                  productName: product.name,
-                  description: product.shortDescription || '',
-                  wooCommerceCategories: [product.category],
-                  brand: 'AVEENIX',
-                  price: parseFloat(product.price) || 0,
-                  tags: []
-                }),
-              });
-
-              if (classificationResponse.ok) {
-                const classification = await classificationResponse.json();
-                const confidenceScore = Math.round(classification.primaryCategory?.confidence || 0);
-                
-                // Determine automation action based on confidence and settings
-                let automationAction = 'manual';
-                let suggestedStatus = 'preview';
-                
-                if (aiAutomationEnabled) {
-                  if (confidenceScore >= highConfidenceThreshold && autoApproveHigh) {
-                    automationAction = 'auto-approve';
-                    suggestedStatus = 'approved';
-                  } else if (confidenceScore >= mediumConfidenceThreshold && autoPendingMedium) {
-                    automationAction = 'auto-pending';
-                    suggestedStatus = 'pending';
-                  } else if (manualReviewLow) {
-                    automationAction = 'manual-review';
-                    suggestedStatus = 'preview';
-                  }
-                }
-                
-                return {
-                  ...product,
-                  aiSuggestedCategory: classification.primaryCategory?.name,
-                  confidenceScore,
-                  requiresReview: classification.requiresReview || confidenceScore < mediumConfidenceThreshold,
-                  aiMatchingRules: classification.matchingRules || [],
-                  alternativeCategories: classification.alternativeCategories || [],
-                  automationAction,
-                  suggestedStatus,
-                  canAutoImport: automationAction !== 'manual-review'
-                };
-              } else {
-                // If AI classification fails, return product without AI data
-                return {
-                  ...product,
-                  automationAction: 'manual-review',
-                  suggestedStatus: 'preview',
-                  canAutoImport: false
-                };
-              }
-            } catch (error) {
-              console.warn(`AI classification failed for product ${product.name}:`, error);
-              return {
-                ...product,
-                automationAction: 'manual-review', 
-                suggestedStatus: 'preview',
-                canAutoImport: false
-              };
-            }
-          })
-        );
-
-        setPreviewProducts(enhancedProducts);
-        
-        // Execute automated import for eligible products
-        if (aiAutomationEnabled) {
-          const autoApproveProducts = enhancedProducts.filter(p => p.automationAction === 'auto-approve');
-          const autoPendingProducts = enhancedProducts.filter(p => p.automationAction === 'auto-pending');
-          
-          if (autoApproveProducts.length > 0 || autoPendingProducts.length > 0) {
-            executeAutomatedImport(autoApproveProducts, autoPendingProducts);
-          }
-        }
-        
-        toast({
-          title: "Products Loaded with AI Analysis",
-          description: `Found ${enhancedProducts.length} new products with smart categorization (${data.products.length - newProducts.length} already imported)`,
-        });
-      } else {
-        throw new Error(data.error || 'Failed to fetch preview');
-      }
-    } catch (error) {
-      console.error('Error fetching preview:', error);
-      toast({
-        title: "Preview Failed",
-        description: error instanceof Error ? error.message : 'Failed to load preview',
-        variant: "destructive",
-      });
-    } finally {
-      setPreviewLoading(false);
-    }
+    // DISABLED: WooCommerce API calls disconnected
+    console.log('fetchPreviewProducts disabled - WooCommerce API disconnected');
+    setPreviewLoading(false);
+    setPreviewProducts([]);
+    return;
   };
 
   // Auto-load preview products when import manager status changes to preview
@@ -827,49 +722,14 @@ export default function ProductManagement() {
   };
 
   const importSelectedProducts = async () => {
-    if (selectedPreviewProducts.length === 0) {
-      toast({
-        title: "No Products Selected",
-        description: "Please select products to import",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setImportingSelected(true);
-    try {
-      const response = await fetch('/api/woocommerce/import-selected', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ selectedProductIds: selectedPreviewProducts })
-      });
-      
-      const result = await response.json();
-      if (result.success) {
-        toast({
-          title: "Import Successful",
-          description: `${result.imported} products imported to Pending approval`,
-        });
-        setSelectedPreviewProducts([]);
-        // Switch to Pending tab to see imported products
-        setImportManagerStatus('pending');
-        // Refresh preview to show updated status
-        fetchPreviewProducts();
-        // Invalidate pending products query
-        queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
-      } else {
-        throw new Error(result.error || 'Import failed');
-      }
-    } catch (error) {
-      console.error('Error importing selected products:', error);
-      toast({
-        title: "Import Failed",
-        description: error instanceof Error ? error.message : 'Failed to import products',
-        variant: "destructive",
-      });
-    } finally {
-      setImportingSelected(false);
-    }
+    // DISABLED: WooCommerce API calls disconnected
+    console.log('importSelectedProducts disabled - WooCommerce API disconnected');
+    toast({
+      title: "Function Disabled",
+      description: "WooCommerce import functions are disabled. Use Universal Import Manager instead.",
+      variant: "destructive",
+    });
+    return;
   };
 
   // Fetch products by approval status or all products (exclude categories tab)
@@ -956,28 +816,28 @@ export default function ProductManagement() {
     return sourceConnections[selectedSource] || false;
   };
 
-  // Source-specific connection test
+  // Source-specific connection test - DISABLED FOR WOOCOMMERCE
   const { data: connectionTest, isLoading: testLoading } = useQuery({
     queryKey: [`/api/${selectedSource}/test`],
     queryFn: () => {
       if (selectedSource === 'all') return Promise.resolve({ success: true });
       return fetch(`/api/${selectedSource}/test`).then(res => res.json());
     },
-    enabled: activeTab === 'import' && getCurrentSourceConnection() && selectedSource !== 'all',
+    enabled: false, // DISABLED: WooCommerce API calls disconnected
   });
 
-  // Source-specific connection health metrics
+  // Source-specific connection health metrics - DISABLED FOR WOOCOMMERCE
   const { data: connectionHealth, isLoading: healthLoading } = useQuery({
     queryKey: [`/api/${selectedSource}/connection-health`],
     queryFn: () => {
       if (selectedSource === 'all') return Promise.resolve(null);
       return fetch(`/api/${selectedSource}/connection-health`).then(res => res.json());
     },
-    enabled: activeTab === 'import' && connectionTest?.success && getCurrentSourceConnection() && selectedSource !== 'all',
+    enabled: false, // DISABLED: WooCommerce API calls disconnected
     refetchInterval: 30000, // Refresh every 30 seconds for real-time monitoring
   });
 
-  // Fetch products for selected source
+  // Fetch products for selected source - DISABLED FOR WOOCOMMERCE
   const { data: sourceProducts = [], isLoading: productsLoading } = useQuery({
     queryKey: [`/api/${selectedSource}/products`, currentPage],
     queryFn: () => {
@@ -987,17 +847,17 @@ export default function ProductManagement() {
       }
       return fetch(`/api/${selectedSource}/products?page=${currentPage}&per_page=10`).then(res => res.json());
     },
-    enabled: activeTab === 'import' && (selectedSource === 'all' || (connectionTest?.success && getCurrentSourceConnection())),
+    enabled: false, // DISABLED: WooCommerce API calls disconnected
   });
 
-  // Fetch imported product IDs for selected source
+  // Fetch imported product IDs for selected source - DISABLED FOR WOOCOMMERCE
   const { data: importedData } = useQuery({
     queryKey: [`/api/${selectedSource}/imported-ids`],
     queryFn: () => {
       if (selectedSource === 'all') return Promise.resolve({ importedIds: [] });
       return fetch(`/api/${selectedSource}/imported-ids`).then(res => res.json());
     },
-    enabled: activeTab === 'import' && (selectedSource === 'all' || (connectionTest?.success && getCurrentSourceConnection())),
+    enabled: false, // DISABLED: WooCommerce API calls disconnected
   });
 
   const importedIds = importedData?.importedIds || [];
