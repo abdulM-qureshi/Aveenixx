@@ -10,6 +10,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
+import { CSVUploader } from '../components/CSVUploader';
 import { 
   Package, 
   CheckCircle, 
@@ -411,22 +412,20 @@ export default function ProductManagement() {
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
   
-  // Connection toggle states for multiple sources
-  const [woocommerceDashboardConnected, setWoocommerceDashboardConnected] = useState(() => {
-    const saved = localStorage.getItem('woocommerceDashboardConnected');
-    return saved ? JSON.parse(saved) : true;
-  });
-  const [shopifyConnected, setShopifyConnected] = useState(() => {
-    const saved = localStorage.getItem('shopifyConnected');
-    return saved ? JSON.parse(saved) : false;
-  });
-  const [amazonConnected, setAmazonConnected] = useState(() => {
-    const saved = localStorage.getItem('amazonConnected');
-    return saved ? JSON.parse(saved) : false;
-  });
-  const [aliexpressConnected, setAliexpressConnected] = useState(() => {
-    const saved = localStorage.getItem('aliexpressConnected');
-    return saved ? JSON.parse(saved) : false;
+  // Universal connection states for all sources  
+  const [sourceConnections, setSourceConnections] = useState<Record<string, boolean>>(() => {
+    const defaultConnections = {
+      woocommerce: true,
+      shopify: false,
+      amazon: false,
+      aliexpress: false,
+      csv_upload: true,
+      custom_api: false
+    };
+    
+    // Load from localStorage
+    const saved = localStorage.getItem('sourceConnections');
+    return saved ? { ...defaultConnections, ...JSON.parse(saved) } : defaultConnections;
   });
 
   const [rejectionDialog, setRejectionDialog] = useState<{ open: boolean; productId?: string }>({ open: false });
@@ -485,7 +484,7 @@ export default function ProductManagement() {
   const [importStatus, setImportStatus] = useState<'idle' | 'importing' | 'success' | 'error'>('idle');
   const [importFilter, setImportFilter] = useState<'all' | 'unimported' | 'imported'>('all');
   const [importManagerStatus, setImportManagerStatus] = useState<'preview' | 'pending' | 'approved' | 'published' | 'rejected' | 'quality-control'>('preview');
-  const [selectedSource, setSelectedSource] = useState<'woocommerce' | 'shopify' | 'amazon' | 'aliexpress' | 'all'>('woocommerce');
+  const [selectedSource, setSelectedSource] = useState<string>('woocommerce');
 
   // Enhanced Import Configuration State
   const [batchSize, setBatchSize] = useState(10);
@@ -926,41 +925,22 @@ export default function ProductManagement() {
     gcTime: 0, // Don't cache data
   });
 
-  // Toggle functions for connection state
-  const toggleWoocommerceDashboard = () => {
-    const newState = !woocommerceDashboardConnected;
-    setWoocommerceDashboardConnected(newState);
-    localStorage.setItem('woocommerceDashboardConnected', JSON.stringify(newState));
-  };
-
-  const toggleShopify = () => {
-    const newState = !shopifyConnected;
-    setShopifyConnected(newState);
-    localStorage.setItem('shopifyConnected', JSON.stringify(newState));
-  };
-
-  const toggleAmazon = () => {
-    const newState = !amazonConnected;
-    setAmazonConnected(newState);
-    localStorage.setItem('amazonConnected', JSON.stringify(newState));
-  };
-
-  const toggleAliexpress = () => {
-    const newState = !aliexpressConnected;
-    setAliexpressConnected(newState);
-    localStorage.setItem('aliexpressConnected', JSON.stringify(newState));
+  // Universal toggle function for any source
+  const toggleSourceConnection = (sourceId: string) => {
+    const newConnections = {
+      ...sourceConnections,
+      [sourceId]: !sourceConnections[sourceId]
+    };
+    setSourceConnections(newConnections);
+    localStorage.setItem('sourceConnections', JSON.stringify(newConnections));
   };
 
   // Get current source connection status
   const getCurrentSourceConnection = () => {
-    switch (selectedSource) {
-      case 'woocommerce': return woocommerceDashboardConnected;
-      case 'shopify': return shopifyConnected;
-      case 'amazon': return amazonConnected;
-      case 'aliexpress': return aliexpressConnected;
-      case 'all': return woocommerceDashboardConnected || shopifyConnected || amazonConnected || aliexpressConnected;
-      default: return false;
+    if (selectedSource === 'all') {
+      return Object.values(sourceConnections).some(connected => connected);
     }
+    return sourceConnections[selectedSource] || false;
   };
 
   // Source-specific connection test
@@ -1678,10 +1658,14 @@ export default function ProductManagement() {
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-3 mb-4">
           {/* Main Navigation Tabs - User Requested Order */}
-          <TabsList className="grid grid-cols-4">
+          <TabsList className="grid grid-cols-5">
             <TabsTrigger value="import" className="flex items-center gap-2">
               <Download className="w-4 h-4" />
               Import
+            </TabsTrigger>
+            <TabsTrigger value="csv-upload" className="flex items-center gap-2">
+              <Upload className="w-4 h-4" />
+              CSV Upload
             </TabsTrigger>
             <TabsTrigger value="products" className="flex items-center gap-2">
               <Package className="w-4 h-4" />
@@ -2561,7 +2545,7 @@ export default function ProductManagement() {
                   <div className="flex items-center gap-2">
                     <span className="text-sm text-gray-600 dark:text-gray-400">Source:</span>
                     <Select value={selectedSource} onValueChange={setSelectedSource}>
-                      <SelectTrigger className="w-32">
+                      <SelectTrigger className="w-40">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -2569,6 +2553,8 @@ export default function ProductManagement() {
                         <SelectItem value="shopify">Shopify</SelectItem>
                         <SelectItem value="amazon">Amazon</SelectItem>
                         <SelectItem value="aliexpress">AliExpress</SelectItem>
+                        <SelectItem value="csv_upload">CSV Upload</SelectItem>
+                        <SelectItem value="custom_api">Custom API</SelectItem>
                         <SelectItem value="all">All Sources</SelectItem>
                       </SelectContent>
                     </Select>
