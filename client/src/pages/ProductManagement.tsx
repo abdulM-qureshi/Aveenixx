@@ -968,6 +968,9 @@ export default function ProductManagement() {
   // State for category drill-down
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null);
+  
+  // State for inner category management tabs
+  const [categoryManagementTab, setCategoryManagementTab] = useState("categories");
 
   // Fetch products by category
   const { data: categoryProducts = [], isLoading: categoryProductsLoading } = useQuery({
@@ -3883,10 +3886,11 @@ export default function ProductManagement() {
 
           {/* Category Management Tabs */}
           <Tabs 
-            defaultValue="categories" 
+            value={categoryManagementTab}
             className="w-full"
             onValueChange={(value) => {
-              console.log('Tab changed to:', value);
+              console.log('Inner tab changed to:', value);
+              setCategoryManagementTab(value);
               // When clicking Categories tab, reset to categories list view
               if (value === 'categories') {
                 console.log('Resetting selectedCategory to null');
