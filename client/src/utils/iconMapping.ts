@@ -86,7 +86,7 @@ export const iconMapping: { [key: string]: any } = {
 
 // Function to get icon component by name with fallback
 export function getIconByName(iconName: string | null | undefined) {
-  if (!iconName) {
+  if (!iconName || typeof iconName !== 'string') {
     return Layers; // Default fallback icon
   }
   
