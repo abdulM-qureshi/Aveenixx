@@ -3901,11 +3901,25 @@ export default function ProductManagement() {
             }}
           >
             <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="categories" className="flex items-center gap-2">
+              <TabsTrigger 
+                value="categories" 
+                className="flex items-center gap-2"
+                onClick={() => {
+                  // Always reset when clicking Categories tab, even if already active
+                  setSelectedCategory(null);
+                }}
+              >
                 <Filter className="w-4 h-4" />
                 Categories ({Array.isArray(masterCategories) ? masterCategories.length : 0})
               </TabsTrigger>
-              <TabsTrigger value="subcategories" className="flex items-center gap-2">
+              <TabsTrigger 
+                value="subcategories" 
+                className="flex items-center gap-2"
+                onClick={() => {
+                  // Always reset when clicking Subcategories tab, even if already active
+                  setSelectedSubcategory(null);
+                }}
+              >
                 <Settings className="w-4 h-4" />
                 Subcategories ({subcategories.length})
               </TabsTrigger>
