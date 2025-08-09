@@ -1,0 +1,138 @@
+// Icon mapping utility for converting backend icon names to Lucide React components
+import {
+  Zap, Shirt, Home, Dumbbell, Car, Book, Heart, Baby,
+  Trophy, Briefcase, Flame, Utensils, Layers, Backpack,
+  Camera, Headphones, Laptop, Smartphone, Scale,
+  ShoppingCart, Gift, Sparkles, User, Settings,
+  Star, Clock, MapPin, Phone, Mail, Shield
+} from 'lucide-react';
+
+// Map of icon names to Lucide React components
+export const iconMapping: { [key: string]: any } = {
+  // Technology & Electronics
+  'zap': Zap,
+  'laptop': Laptop,
+  'smartphone': Smartphone,
+  'camera': Camera,
+  'headphones': Headphones,
+  
+  // Fashion & Apparel
+  'shirt': Shirt,
+  
+  // Home & Garden
+  'home': Home,
+  
+  // Sports & Fitness
+  'dumbbell': Dumbbell,
+  
+  // Automotive
+  'car': Car,
+  
+  // Books & Media
+  'book': Book,
+  
+  // Health & Beauty
+  'heart': Heart,
+  
+  // Baby & Kids
+  'baby': Baby,
+  
+  // Jewelry & Accessories
+  'trophy': Trophy,
+  
+  // Office & Business
+  'briefcase': Briefcase,
+  
+  // Arts & Crafts
+  'flame': Flame,
+  
+  // Food & Beverages
+  'utensils': Utensils,
+  
+  // Tools & Hardware
+  'layers': Layers,
+  
+  // Travel & Luggage
+  'backpack': Backpack,
+  
+  // General purpose icons
+  'scale': Scale,
+  'shopping-cart': ShoppingCart,
+  'gift': Gift,
+  'sparkles': Sparkles,
+  'user': User,
+  'settings': Settings,
+  'star': Star,
+  'clock': Clock,
+  'map-pin': MapPin,
+  'phone': Phone,
+  'mail': Mail,
+  'shield': Shield,
+};
+
+// Function to get icon component by name with fallback
+export function getIconByName(iconName: string | null | undefined) {
+  if (!iconName) {
+    return Layers; // Default fallback icon
+  }
+  
+  // Normalize icon name (lowercase, handle variations)
+  const normalizedName = iconName.toLowerCase().trim();
+  
+  // Direct lookup
+  if (iconMapping[normalizedName]) {
+    return iconMapping[normalizedName];
+  }
+  
+  // Handle common variations and aliases
+  const aliases: { [key: string]: string } = {
+    'electronics': 'zap',
+    'technology': 'zap',
+    'tech': 'zap',
+    'fashion': 'shirt',
+    'apparel': 'shirt',
+    'clothing': 'shirt',
+    'garden': 'home',
+    'house': 'home',
+    'sports': 'dumbbell',
+    'fitness': 'dumbbell',
+    'exercise': 'dumbbell',
+    'automotive': 'car',
+    'auto': 'car',
+    'vehicle': 'car',
+    'books': 'book',
+    'media': 'book',
+    'reading': 'book',
+    'health': 'heart',
+    'beauty': 'heart',
+    'wellness': 'heart',
+    'kids': 'baby',
+    'children': 'baby',
+    'toys': 'baby',
+    'jewelry': 'trophy',
+    'accessories': 'trophy',
+    'office': 'briefcase',
+    'business': 'briefcase',
+    'work': 'briefcase',
+    'arts': 'flame',
+    'crafts': 'flame',
+    'creative': 'flame',
+    'food': 'utensils',
+    'beverages': 'utensils',
+    'drinks': 'utensils',
+    'tools': 'layers',
+    'hardware': 'layers',
+    'equipment': 'layers',
+    'travel': 'backpack',
+    'luggage': 'backpack',
+    'bags': 'backpack',
+  };
+  
+  // Check aliases
+  if (aliases[normalizedName]) {
+    return iconMapping[aliases[normalizedName]] || Layers;
+  }
+  
+  // Fallback to default icon
+  return Layers;
+}

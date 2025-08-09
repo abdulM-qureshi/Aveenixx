@@ -17,6 +17,7 @@ import {
   Car, Book, Baby, Zap, Flame, Expand, Minimize,
   BarChart3, Trophy, Briefcase, Backpack
 } from 'lucide-react';
+import { getIconByName } from '@/utils/iconMapping';
 
 export default function CategoriesPage() {
   // State management
@@ -49,80 +50,18 @@ export default function CategoriesPage() {
   const [filterName, setFilterName] = useState('');
   const [showFilterHistory, setShowFilterHistory] = useState(false);
 
-  // Helper function to get category icon based on name
-  const getCategoryIcon = (categoryName: string) => {
-    const iconMap: { [key: string]: any } = {
-      'Electronics & Technology': Zap,
-      'Electronics': Zap,
-      'Fashion & Apparel': Shirt,
-      'Fashion': Shirt,
-      'Home & Garden': Home,
-      'Home': Home,
-      'Sports & Outdoors': Dumbbell,
-      'Sports & Fitness': Dumbbell,
-      'Sports': Dumbbell,
-      'Automotive': Car,
-      'Books & Media': Book,
-      'Books': Book,
-      'Health & Beauty': Heart,
-      'Health': Heart,
-      'Beauty': Heart,
-      'Toys & Games': Baby,
-      'Toys': Baby,
-      'Games': Baby,
-      'Jewelry & Accessories': Trophy,
-      'Jewelry': Trophy,
-      'Accessories': Trophy,
-      'Pet Supplies': Heart,
-      'Pet': Heart,
-      'Office & Business': Briefcase,
-      'Office': Briefcase,
-      'Business': Briefcase,
-      'Arts & Crafts': Flame,
-      'Arts': Flame,
-      'Crafts': Flame,
-      'Food & Beverages': Utensils,
-      'Food': Utensils,
-      'Beverages': Utensils,
-      'Tools & Hardware': Layers,
-      'Tools': Layers,
-      'Hardware': Layers,
-      'Industrial & Scientific': Zap,
-      'Industrial': Zap,
-      'Scientific': Zap,
-      'Musical Instruments': Heart,
-      'Musical': Heart,
-      'Instruments': Heart,
-      'Baby & Kids': Baby,
-      'Baby': Baby,
-      'Kids': Baby,
-      'Travel & Luggage': Backpack,
-      'Travel': Backpack,
-      'Luggage': Backpack,
-      'Collectibles & Antiques': Trophy,
-      'Collectibles': Trophy,
-      'Antiques': Trophy,
-      'Party & Events': Flame,
-      'Party': Flame,
-      'Events': Flame,
-      // Additional common variations
-      'Technology': Zap,
-      'Apparel': Shirt,
-      'Garden': Home,
-      'Outdoor': Dumbbell,
-      'Outdoors': Dumbbell,
-      'Media': Book,
-      'Gaming': Baby,
-      'Fitness': Dumbbell,
-      'Religious & Spiritual': Heart,
-      'Religious': Heart,
-      'Spiritual': Heart
-    };
-    return iconMap[categoryName] || Layers;
+  // Helper function to get category icon from backend data
+  const getCategoryIcon = (iconName: string | undefined) => {
+    return getIconByName(iconName);
   };
 
-  // Helper function to get icon for subcategory
-  const getSubcategoryIcon = (subcategoryName: string) => {
+  // Helper function to get icon for subcategory from backend data
+  const getSubcategoryIcon = (iconName: string | undefined) => {
+    return getIconByName(iconName);
+  };
+
+  // Legacy subcategory icon function (will be removed after backend sync is complete)
+  const getSubcategoryIconLegacy = (subcategoryName: string) => {
     const iconMap: { [key: string]: any } = {
       // Electronics subcategories
       'Laptops': Laptop,
@@ -298,7 +237,7 @@ export default function CategoriesPage() {
     return subcategories.map((sub: any) => ({
       id: sub.slug || sub.name.toLowerCase().replace(/\s+/g, '-'),
       name: sub.name,
-      icon: getSubcategoryIcon(sub.name),
+      icon: getSubcategoryIcon(sub.icon), // Use backend icon data for subcategories
       productCount: sub.productCount || 0,
       trending: sub.isTrending || false // Use real trending data from API
     }));
@@ -320,7 +259,7 @@ export default function CategoriesPage() {
     return uniqueCategories.map((cat: any) => ({
       id: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
       name: cat.name,
-      icon: getCategoryIcon(cat.name),
+      icon: getCategoryIcon(cat.icon), // Use backend icon data
       productCount: cat.productCount || 0,
       subcategories: getSubcategoriesForCategory(cat.name, cat.id)
     }));
