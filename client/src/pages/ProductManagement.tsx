@@ -2183,11 +2183,11 @@ export default function ProductManagement() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm text-gray-600 dark:text-gray-400">
-                    {woocommerceDashboardConnected ? 'Connected' : 'Disconnected'}
+                    {sourceConnections.woocommerce ? 'Connected' : 'Disconnected'}
                   </span>
                   <Switch
-                    checked={woocommerceDashboardConnected}
-                    onCheckedChange={toggleWoocommerceDashboard}
+                    checked={sourceConnections.woocommerce || false}
+                    onCheckedChange={() => toggleSourceConnection('woocommerce')}
                   />
                 </div>
               </div>
@@ -2201,7 +2201,7 @@ export default function ProductManagement() {
                     <h3 className="font-medium">Connection Status</h3>
                   </div>
                   
-                  {!woocommerceDashboardConnected ? (
+                  {!sourceConnections.woocommerce ? (
                     <div className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900/20 border border-gray-200 dark:border-gray-800 rounded">
                       <XCircle className="w-4 h-4 text-gray-600" />
                       <span className="text-sm text-gray-600 dark:text-gray-400">Dashboard Disconnected</span>
