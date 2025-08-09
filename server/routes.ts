@@ -256,6 +256,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // API endpoint to seed comprehensive subcategories
+  app.post('/api/seed-comprehensive-subcategories', async (req, res) => {
+    try {
+      const { seedComprehensiveSubcategories } = await import('./seed-comprehensive-subcategories');
+      const result = await seedComprehensiveSubcategories();
+      res.json({ 
+        success: true, 
+        message: `Successfully seeded ${result.totalSeeded} subcategories`,
+        totalSeeded: result.totalSeeded 
+      });
+    } catch (error) {
+      console.error('Error seeding comprehensive subcategories:', error);
+      res.status(500).json({ 
+        success: false, 
+        error: 'Failed to seed comprehensive subcategories',
+        details: error.message 
+      });
+    }
+  });
+
   // Register checkout routes first (includes public order endpoint)
   registerCheckoutRoutes(app);
   
