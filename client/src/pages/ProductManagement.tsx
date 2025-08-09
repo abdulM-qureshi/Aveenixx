@@ -2853,14 +2853,70 @@ export default function ProductManagement() {
                         </div>
                         
                         {/* CSV Upload Area */}
-                        <div className="border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg p-8 text-center">
+                        <div 
+                          className="border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg p-8 text-center hover:border-gray-400 dark:hover:border-gray-600 transition-colors cursor-pointer"
+                          onDragOver={(e) => {
+                            e.preventDefault();
+                            e.currentTarget.classList.add('border-blue-400', 'bg-blue-50', 'dark:bg-blue-900/20');
+                          }}
+                          onDragLeave={(e) => {
+                            e.preventDefault();
+                            e.currentTarget.classList.remove('border-blue-400', 'bg-blue-50', 'dark:bg-blue-900/20');
+                          }}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            e.currentTarget.classList.remove('border-blue-400', 'bg-blue-50', 'dark:bg-blue-900/20');
+                            const files = e.dataTransfer.files;
+                            if (files.length > 0) {
+                              const file = files[0];
+                              if (file.type === 'text/csv' || file.name.endsWith('.csv') || file.name.endsWith('.xlsx') || file.name.endsWith('.xls')) {
+                                console.log('Dropped file:', file.name);
+                                toast({
+                                  title: "File Dropped",
+                                  description: `Selected file: ${file.name}. Upload functionality coming soon.`,
+                                });
+                              } else {
+                                toast({
+                                  title: "Invalid File Type",
+                                  description: "Please upload a CSV or Excel file.",
+                                  variant: "destructive",
+                                });
+                              }
+                            }
+                          }}
+                          onClick={() => {
+                            document.getElementById('csv-file-input')?.click();
+                          }}
+                        >
                           <Upload className="w-12 h-12 mx-auto mb-4 text-gray-400" />
                           <h3 className="text-lg font-medium mb-2">Upload CSV Product File</h3>
                           <p className="text-gray-600 dark:text-gray-400 mb-4">
                             Drag and drop your CSV file here, or click to browse
                           </p>
                           <div className="flex justify-center gap-2">
-                            <Button variant="outline">
+                            <input
+                              type="file"
+                              accept=".csv,.xlsx,.xls"
+                              style={{ display: 'none' }}
+                              id="csv-file-input"
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                  console.log('Selected file:', file.name);
+                                  // TODO: Implement file upload logic
+                                  toast({
+                                    title: "File Selected",
+                                    description: `Selected file: ${file.name}. Upload functionality coming soon.`,
+                                  });
+                                }
+                              }}
+                            />
+                            <Button 
+                              variant="outline"
+                              onClick={() => {
+                                document.getElementById('csv-file-input')?.click();
+                              }}
+                            >
                               <FileText className="w-4 h-4 mr-2" />
                               Choose File
                             </Button>
