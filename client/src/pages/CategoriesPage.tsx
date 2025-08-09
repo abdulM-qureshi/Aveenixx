@@ -15,7 +15,7 @@ import {
   ShoppingCart, ChevronUp, Bell, Smartphone, Laptop,
   Headphones, Camera, Shirt, Home, Utensils, Dumbbell,
   Car, Book, Baby, Zap, Flame, Expand, Minimize,
-  BarChart3, Trophy
+  BarChart3, Trophy, Briefcase, Backpack
 } from 'lucide-react';
 
 export default function CategoriesPage() {
@@ -52,16 +52,68 @@ export default function CategoriesPage() {
   // Helper function to get category icon based on name
   const getCategoryIcon = (categoryName: string) => {
     const iconMap: { [key: string]: any } = {
+      'Electronics & Technology': Zap,
       'Electronics': Zap,
+      'Fashion & Apparel': Shirt,
       'Fashion': Shirt,
       'Home & Garden': Home,
+      'Home': Home,
+      'Sports & Outdoors': Dumbbell,
       'Sports & Fitness': Dumbbell,
+      'Sports': Dumbbell,
       'Automotive': Car,
+      'Books & Media': Book,
       'Books': Book,
       'Health & Beauty': Heart,
+      'Health': Heart,
+      'Beauty': Heart,
+      'Toys & Games': Baby,
       'Toys': Baby,
+      'Games': Baby,
+      'Jewelry & Accessories': Trophy,
       'Jewelry': Trophy,
-      'Pet Supplies': Heart
+      'Accessories': Trophy,
+      'Pet Supplies': Heart,
+      'Pet': Heart,
+      'Office & Business': Briefcase,
+      'Office': Briefcase,
+      'Business': Briefcase,
+      'Arts & Crafts': Flame,
+      'Arts': Flame,
+      'Crafts': Flame,
+      'Food & Beverages': Utensils,
+      'Food': Utensils,
+      'Beverages': Utensils,
+      'Tools & Hardware': Layers,
+      'Tools': Layers,
+      'Hardware': Layers,
+      'Industrial & Scientific': Zap,
+      'Industrial': Zap,
+      'Scientific': Zap,
+      'Musical Instruments': Heart,
+      'Musical': Heart,
+      'Instruments': Heart,
+      'Baby & Kids': Baby,
+      'Baby': Baby,
+      'Kids': Baby,
+      'Travel & Luggage': Backpack,
+      'Travel': Backpack,
+      'Luggage': Backpack,
+      'Collectibles & Antiques': Trophy,
+      'Collectibles': Trophy,
+      'Antiques': Trophy,
+      'Party & Events': Flame,
+      'Party': Flame,
+      'Events': Flame,
+      // Additional common variations
+      'Technology': Zap,
+      'Apparel': Shirt,
+      'Garden': Home,
+      'Outdoor': Dumbbell,
+      'Outdoors': Dumbbell,
+      'Media': Book,
+      'Gaming': Baby,
+      'Fitness': Dumbbell
     };
     return iconMap[categoryName] || Layers;
   };
