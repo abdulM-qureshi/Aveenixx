@@ -2384,7 +2384,7 @@ export default function ProductManagement() {
                     Import Manager
                   </CardTitle>
                   <CardDescription>
-                    Dynamic import workflow - complete product lifecycle from import to publication
+                    Manage product lifecycle from import to publication
                   </CardDescription>
                 </div>
 
