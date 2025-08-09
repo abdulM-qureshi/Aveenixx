@@ -2511,41 +2511,41 @@ export default function ProductManagement() {
                   </div>
 
                   {/* Import Controls */}
-                  <div className="flex items-center gap-2 flex-shrink-0">
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Import:</span>
-                    <select 
-                      className="px-3 py-1 text-xs border rounded bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 min-w-[120px]"
-                      value={selectedImportOption}
-                      onChange={(e) => setSelectedImportOption(e.target.value)}
-                    >
-                      <option value="10">10 Products</option>
-                      <option value="20">20 Products</option>
-                      <option value="50">50 Products</option>
-                      <option value="100">100 Products</option>
-                      <option value="custom">Custom...</option>
-                      <option value="auto">Auto (Every 5 Min)</option>
-                    </select>
-                    <Button
-                      size="sm"
-                      className="h-6 px-3 text-xs"
-                      style={{ backgroundColor: 'var(--primary-color)' }}
-                      onClick={handleDownloadProducts}
-                    >
-                      <Download className="w-3 h-3 mr-1" />
-                      {selectedImportOption === 'auto' ? 'Start Auto Import' : 'Download Products'}
-                    </Button>
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 flex-shrink-0">
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">Import:</span>
+                    <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                      <select 
+                        className="px-3 py-2 text-sm border rounded bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 min-w-[140px] h-9 focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
+                        value={selectedImportOption}
+                        onChange={(e) => setSelectedImportOption(e.target.value)}
+                      >
+                        <option value="10">10 Products</option>
+                        <option value="20">20 Products</option>
+                        <option value="50">50 Products</option>
+                        <option value="100">100 Products</option>
+                        <option value="custom">Custom...</option>
+                        <option value="auto">Auto (Every 5 Min)</option>
+                      </select>
+                      <Button
+                        className="h-9 px-4 text-sm font-medium whitespace-nowrap hover:opacity-90 transition-opacity"
+                        style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
+                        onClick={handleDownloadProducts}
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        {selectedImportOption === 'auto' ? 'Start Auto Import' : 'Download Products'}
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Status Tabs for Import Manager */}
-              <div className="flex items-center justify-between gap-2 mt-4">
-                <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-6">
+                <div className="flex flex-wrap gap-2 w-full sm:w-auto">
                   <Button
                     variant={importManagerStatus === 'preview' ? 'default' : 'outline'}
-                    size="sm"
+                    className={`h-9 px-4 text-sm font-medium ${importManagerStatus === 'preview' ? 'text-white' : 'hover:bg-yellow-50 dark:hover:bg-yellow-900/20'}`}
                     onClick={() => setImportManagerStatus('preview')}
-                    className={importManagerStatus === 'preview' ? 'text-white' : ''}
                     style={importManagerStatus === 'preview' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Eye className="w-4 h-4 mr-2" />
@@ -2553,9 +2553,8 @@ export default function ProductManagement() {
                   </Button>
                   <Button
                     variant={importManagerStatus === 'pending' ? 'default' : 'outline'}
-                    size="sm"
+                    className={`h-9 px-4 text-sm font-medium ${importManagerStatus === 'pending' ? 'text-white' : 'hover:bg-yellow-50 dark:hover:bg-yellow-900/20'}`}
                     onClick={() => setImportManagerStatus('pending')}
-                    className={importManagerStatus === 'pending' ? 'text-white' : ''}
                     style={importManagerStatus === 'pending' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Clock className="w-4 h-4 mr-2" />
@@ -2563,9 +2562,8 @@ export default function ProductManagement() {
                   </Button>
                   <Button
                     variant={importManagerStatus === 'approved' ? 'default' : 'outline'}
-                    size="sm"
+                    className={`h-9 px-4 text-sm font-medium ${importManagerStatus === 'approved' ? 'text-white' : 'hover:bg-yellow-50 dark:hover:bg-yellow-900/20'}`}
                     onClick={() => setImportManagerStatus('approved')}
-                    className={importManagerStatus === 'approved' ? 'text-white' : ''}
                     style={importManagerStatus === 'approved' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <CheckCircle className="w-4 h-4 mr-2" />
@@ -2573,9 +2571,8 @@ export default function ProductManagement() {
                   </Button>
                   <Button
                     variant={importManagerStatus === 'rejected' ? 'default' : 'outline'}
-                    size="sm"
+                    className={`h-9 px-4 text-sm font-medium ${importManagerStatus === 'rejected' ? 'text-white' : 'hover:bg-yellow-50 dark:hover:bg-yellow-900/20'}`}
                     onClick={() => setImportManagerStatus('rejected')}
-                    className={importManagerStatus === 'rejected' ? 'text-white' : ''}
                     style={importManagerStatus === 'rejected' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <XCircle className="w-4 h-4 mr-2" />
@@ -2583,9 +2580,8 @@ export default function ProductManagement() {
                   </Button>
                   <Button
                     variant={importManagerStatus === 'published' ? 'default' : 'outline'}
-                    size="sm"
+                    className={`h-9 px-4 text-sm font-medium ${importManagerStatus === 'published' ? 'text-white' : 'hover:bg-yellow-50 dark:hover:bg-yellow-900/20'}`}
                     onClick={() => setImportManagerStatus('published')}
-                    className={importManagerStatus === 'published' ? 'text-white' : ''}
                     style={importManagerStatus === 'published' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Eye className="w-4 h-4 mr-2" />
@@ -2598,8 +2594,7 @@ export default function ProductManagement() {
                   <DropdownMenuTrigger asChild>
                     <Button
                       variant="outline"
-                      size="sm"
-                      className="flex items-center gap-2"
+                      className="h-9 px-4 text-sm font-medium flex items-center gap-2 hover:bg-yellow-50 dark:hover:bg-yellow-900/20"
                       style={{
                         borderColor: 'var(--primary-color)',
                         color: 'var(--primary-color)'

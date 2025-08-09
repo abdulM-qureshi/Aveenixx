@@ -157,6 +157,7 @@ body {
   --aveenix-yellow: hsl(45, 93%, 47%);
   --aveenix-orange: hsl(21, 90%, 48%);
   --aveenix-dark: hsl(220, 13%, 18%);
+  --primary-color: #FACC15;
 }
 
 /* Theme color utility classes */
@@ -357,6 +358,7 @@ body {
   --destructive-foreground: hsl(0, 0%, 98%);
   --ring: hsl(240, 4.9%, 83.9%);
   --radius: 0.5rem;
+  --primary-color: #FACC15;
 }
 
 @layer base {
