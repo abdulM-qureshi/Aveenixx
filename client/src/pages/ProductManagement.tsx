@@ -2541,6 +2541,17 @@ export default function ProductManagement() {
                   </CardDescription>
                 </div>
                 <div className="flex items-center gap-4">
+                  {/* Connection Toggle for Selected Source */}
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-gray-600 dark:text-gray-400">
+                      {getCurrentSourceConnection() ? 'Connected' : 'Disconnected'}
+                    </span>
+                    <Switch
+                      checked={getCurrentSourceConnection()}
+                      onCheckedChange={() => toggleSourceConnection(selectedSource)}
+                    />
+                  </div>
+                  
                   {/* Source Selector Dropdown */}
                   <div className="flex items-center gap-2">
                     <span className="text-sm text-gray-600 dark:text-gray-400">Source:</span>
