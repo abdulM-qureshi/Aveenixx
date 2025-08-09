@@ -2429,13 +2429,14 @@ export default function ProductManagement() {
                           <span className="text-xs text-green-700 dark:text-green-300">Threshold:</span>
                           <span className="text-xs font-mono bg-green-100 dark:bg-green-800 px-1 rounded">{highConfidenceThreshold}%+</span>
                         </div>
-                        <Slider
-                          value={[highConfidenceThreshold]}
-                          onValueChange={(value) => setHighConfidenceThreshold(value[0])}
+                        <input
+                          type="range"
                           min={70}
                           max={95}
                           step={5}
-                          className="w-full"
+                          value={highConfidenceThreshold}
+                          onChange={(e) => setHighConfidenceThreshold(Number(e.target.value))}
+                          className="w-full h-2 bg-green-200 rounded-lg appearance-none cursor-pointer"
                         />
                         <p className="text-xs text-green-600 dark:text-green-400">
                           → Auto-approve to "Approved" status
@@ -2462,13 +2463,14 @@ export default function ProductManagement() {
                           <span className="text-xs text-yellow-700 dark:text-yellow-300">Threshold:</span>
                           <span className="text-xs font-mono bg-yellow-100 dark:bg-yellow-800 px-1 rounded">{mediumConfidenceThreshold}%+</span>
                         </div>
-                        <Slider
-                          value={[mediumConfidenceThreshold]}
-                          onValueChange={(value) => setMediumConfidenceThreshold(value[0])}
+                        <input
+                          type="range"
                           min={50}
                           max={80}
                           step={5}
-                          className="w-full"
+                          value={mediumConfidenceThreshold}
+                          onChange={(e) => setMediumConfidenceThreshold(Number(e.target.value))}
+                          className="w-full h-2 bg-yellow-200 rounded-lg appearance-none cursor-pointer"
                         />
                         <p className="text-xs text-yellow-600 dark:text-yellow-400">
                           → Auto-import to "Pending" status
