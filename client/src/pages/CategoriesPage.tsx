@@ -113,7 +113,10 @@ export default function CategoriesPage() {
       'Outdoors': Dumbbell,
       'Media': Book,
       'Gaming': Baby,
-      'Fitness': Dumbbell
+      'Fitness': Dumbbell,
+      'Religious & Spiritual': Heart,
+      'Religious': Heart,
+      'Spiritual': Heart
     };
     return iconMap[categoryName] || Layers;
   };
@@ -215,9 +218,13 @@ export default function CategoriesPage() {
   const categories = useMemo(() => {
     if (categoriesLoading) return fallbackCategories;
     
-    // Deduplicate categories by name using Set
+    // Filter out uncategorized and deduplicate categories by name using Set
+    const filteredCategories = apiCategories.filter((cat: any) => 
+      cat.name && cat.name.toLowerCase() !== 'uncategorized'
+    );
+    
     const uniqueCategories = Array.from(
-      new Map(apiCategories.map((cat: any) => [cat.name, cat])).values()
+      new Map(filteredCategories.map((cat: any) => [cat.name, cat])).values()
     );
     
     return uniqueCategories.map((cat: any) => ({
