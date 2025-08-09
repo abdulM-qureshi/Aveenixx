@@ -343,11 +343,8 @@ export default function CategoriesPage() {
     return brands.sort();
   }, [products]);
 
-  // Get available rating levels from real data
-  const availableRatings = useMemo(() => {
-    const ratings = [...new Set(products.map(p => Math.floor(p.rating)).filter(r => r > 0))];
-    return ratings.sort((a, b) => b - a); // Highest first
-  }, [products]);
+  // Show all rating levels (1-5 stars) regardless of current product data
+  const availableRatings = [5, 4, 3, 2, 1]; // Always show all rating options
 
   // Load recently viewed from localStorage only (no auto-population)
   useEffect(() => {
