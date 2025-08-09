@@ -6,7 +6,9 @@ import {
   ShoppingCart, Gift, Sparkles, User, Settings,
   Star, Clock, MapPin, Phone, Mail, Shield, 
   Factory, Gem, Music, PartyPopper, Church, Gamepad2, Layers, Trophy,
-  Coffee, PawPrint, Tent
+  Coffee, PawPrint, Tent, SprayCan, Bike, Flower, Flag, Crosshair, 
+  Scissors, Wifi, Droplet, Presentation, Puzzle, Radio, Package, 
+  Hammer, PenTool, Activity
 } from 'lucide-react';
 
 // Map of icon names to Lucide React components
@@ -87,6 +89,23 @@ export const iconMapping: { [key: string]: any } = {
   'phone': Phone,
   'mail': Mail,
   'shield': Shield,
+  
+  // Additional subcategory icons
+  'spray-can': SprayCan,
+  'bike': Bike,
+  'flower': Flower,
+  'flag': Flag,
+  'crosshair': Crosshair,
+  'scissors': Scissors,
+  'wifi': Wifi,
+  'droplet': Droplet,
+  'presentation': Presentation,
+  'puzzle': Puzzle,
+  'radio': Radio,
+  'package': Package,
+  'hammer': Hammer,
+  'pen-tool': PenTool,
+  'activity': Activity,
 };
 
 // Function to get icon component by name with fallback
