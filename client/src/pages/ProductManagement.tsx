@@ -2539,8 +2539,8 @@ export default function ProductManagement() {
           {/* Dynamic Import Page - Shows imported products or empty state */}
           <Card className="w-full">
             <CardHeader>
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex items-start justify-between">
+                <div className="flex-1">
                   <CardTitle className="flex items-center gap-2">
                     <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
                     Import Manager
@@ -2549,8 +2549,8 @@ export default function ProductManagement() {
                     Manage product lifecycle from import to publication
                   </CardDescription>
                 </div>
-                <div className="flex items-center justify-between w-full">
-                  {/* Left side: Source Selector */}
+                <div className="flex items-center gap-4 ml-4">
+                  {/* Source Selector */}
                   <div className="flex items-center gap-2">
                     <span className="text-sm text-gray-600 dark:text-gray-400">Source:</span>
                     <Select value={selectedSource} onValueChange={setSelectedSource}>
@@ -2569,7 +2569,7 @@ export default function ProductManagement() {
                     </Select>
                   </div>
                   
-                  {/* Right side: Connection Toggle */}
+                  {/* Connection Toggle */}
                   <div className="flex items-center gap-2">
                     <span className="text-sm text-gray-600 dark:text-gray-400">
                       {getCurrentSourceConnection() ? 'Connected' : 'Disconnected'}
