@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Slider } from '@/components/ui/slider';
+import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import { 
   Package, 
@@ -79,7 +80,6 @@ import {
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
 import {
   Dialog,
   DialogContent,
@@ -410,6 +410,16 @@ export default function ProductManagement() {
   const [activeTab, setActiveTab] = useState('import');
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
+  
+  // Connection toggle states
+  const [woocommerceDashboardConnected, setWoocommerceDashboardConnected] = useState(() => {
+    const saved = localStorage.getItem('woocommerceDashboardConnected');
+    return saved ? JSON.parse(saved) : true;
+  });
+  const [importManagerConnected, setImportManagerConnected] = useState(() => {
+    const saved = localStorage.getItem('importManagerConnected');
+    return saved ? JSON.parse(saved) : true;
+  });
 
   const [rejectionDialog, setRejectionDialog] = useState<{ open: boolean; productId?: string }>({ open: false });
   const [categoryAutomationDialog, setCategoryAutomationDialog] = useState<{ open: boolean }>({ open: false });
@@ -485,10 +495,11 @@ export default function ProductManagement() {
   const [manualReviewLow, setManualReviewLow] = useState(true);
 
   // Preview state
-  const [previewProducts, setPreviewProducts] = useState([]);
+  const [previewProducts, setPreviewProducts] = useState<any[]>([]);
   const [selectedPreviewProducts, setSelectedPreviewProducts] = useState<string[]>([]);
   const [previewLoading, setPreviewLoading] = useState(false);
   const [selectedImportOption, setSelectedImportOption] = useState('10');
+  const [importingSelected, setImportingSelected] = useState(false);
 
   const [isProcessing, setIsProcessing] = useState(false);
   
@@ -906,18 +917,31 @@ export default function ProductManagement() {
     gcTime: 0, // Don't cache data
   });
 
+  // Toggle functions for connection state
+  const toggleWoocommerceDashboard = () => {
+    const newState = !woocommerceDashboardConnected;
+    setWoocommerceDashboardConnected(newState);
+    localStorage.setItem('woocommerceDashboardConnected', JSON.stringify(newState));
+  };
+
+  const toggleImportManager = () => {
+    const newState = !importManagerConnected;
+    setImportManagerConnected(newState);
+    localStorage.setItem('importManagerConnected', JSON.stringify(newState));
+  };
+
   // WooCommerce connection test
   const { data: connectionTest, isLoading: testLoading } = useQuery({
     queryKey: ['/api/woocommerce/test'],
     queryFn: () => fetch('/api/woocommerce/test').then(res => res.json()),
-    enabled: activeTab === 'import',
+    enabled: activeTab === 'import' && woocommerceDashboardConnected,
   });
 
   // WooCommerce connection health metrics
   const { data: connectionHealth, isLoading: healthLoading } = useQuery({
     queryKey: ['/api/woocommerce/connection-health'],
     queryFn: () => fetch('/api/woocommerce/connection-health').then(res => res.json()),
-    enabled: activeTab === 'import' && connectionTest?.success,
+    enabled: activeTab === 'import' && connectionTest?.success && woocommerceDashboardConnected,
     refetchInterval: 30000, // Refresh every 30 seconds for real-time monitoring
   });
 
@@ -925,14 +949,14 @@ export default function ProductManagement() {
   const { data: wooProducts = [], isLoading: productsLoading } = useQuery({
     queryKey: ['/api/woocommerce/products', currentPage],
     queryFn: () => fetch(`/api/woocommerce/products?page=${currentPage}&per_page=10`).then(res => res.json()),
-    enabled: activeTab === 'import' && connectionTest?.success,
+    enabled: activeTab === 'import' && connectionTest?.success && importManagerConnected,
   });
 
   // Fetch imported WooCommerce product IDs
   const { data: importedData } = useQuery({
     queryKey: ['/api/woocommerce/imported-ids'],
     queryFn: () => fetch('/api/woocommerce/imported-ids').then(res => res.json()),
-    enabled: activeTab === 'import' && connectionTest?.success,
+    enabled: activeTab === 'import' && connectionTest?.success && importManagerConnected,
   });
 
   const importedIds = importedData?.importedIds || [];
@@ -2115,13 +2139,26 @@ export default function ProductManagement() {
           {/* Unified WooCommerce Import Dashboard */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <ExternalLink className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                WooCommerce Import Dashboard
-              </CardTitle>
-              <CardDescription>
-                Complete WooCommerce integration with connection status, import controls, and activity tracking
-              </CardDescription>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2">
+                    <ExternalLink className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    WooCommerce Import Dashboard
+                  </CardTitle>
+                  <CardDescription>
+                    Complete WooCommerce integration with connection status, import controls, and activity tracking
+                  </CardDescription>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                    {woocommerceDashboardConnected ? 'Connected' : 'Disconnected'}
+                  </span>
+                  <Switch
+                    checked={woocommerceDashboardConnected}
+                    onCheckedChange={toggleWoocommerceDashboard}
+                  />
+                </div>
+              </div>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -2132,7 +2169,12 @@ export default function ProductManagement() {
                     <h3 className="font-medium">Connection Status</h3>
                   </div>
                   
-                  {testLoading ? (
+                  {!woocommerceDashboardConnected ? (
+                    <div className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900/20 border border-gray-200 dark:border-gray-800 rounded">
+                      <XCircle className="w-4 h-4 text-gray-600" />
+                      <span className="text-sm text-gray-600 dark:text-gray-400">Dashboard Disconnected</span>
+                    </div>
+                  ) : testLoading ? (
                     <div className="flex items-center gap-2 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded">
                       <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
                       <span className="text-sm">Testing connection...</span>
@@ -2466,14 +2508,27 @@ export default function ProductManagement() {
                     Manage product lifecycle from import to publication
                   </CardDescription>
                 </div>
-
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                    {importManagerConnected ? 'Connected' : 'Disconnected'}
+                  </span>
+                  <Switch
+                    checked={importManagerConnected}
+                    onCheckedChange={toggleImportManager}
+                  />
+                </div>
               </div>
               
               {/* Two Line Status: Connection + Detailed Metrics */}
               <div className="mt-4">
                 {/* First Line: Connection Status */}
                 <div className="flex items-center gap-2 text-sm mb-2">
-                  {connectionHealth ? (
+                  {!importManagerConnected ? (
+                    <>
+                      <div className="w-2 h-2 bg-gray-500 rounded-full"></div>
+                      <span className="font-medium text-gray-600 dark:text-gray-400">Import Manager Disconnected</span>
+                    </>
+                  ) : connectionHealth ? (
                     <>
                       <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                       <span className="font-medium text-gray-700 dark:text-gray-300">WooCommerce Connected</span>
@@ -2490,7 +2545,9 @@ export default function ProductManagement() {
                 <div className="flex items-center justify-between gap-4 text-sm whitespace-nowrap overflow-x-auto">
                   {/* Detailed Status Metrics */}
                   <div className="flex items-center gap-1 text-gray-600 dark:text-gray-400 flex-shrink-0">
-                    {connectionHealth && (
+                    {!importManagerConnected ? (
+                      <span className="text-gray-500">Import Manager is disconnected. Enable connection to see metrics.</span>
+                    ) : connectionHealth && (
                       <>
                         <span className="text-gray-500">Response Time: {connectionHealth.responseTime}ms</span>
                         <span className="text-gray-400 mx-1">|</span>
