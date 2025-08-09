@@ -4049,14 +4049,7 @@ export default function ProductManagement() {
                         </CardTitle>
                         <CardDescription>Browse and manage products in this category</CardDescription>
                       </div>
-                      <Button 
-                        variant="outline"
-                        onClick={() => setSelectedCategory(null)}
-                        className="flex items-center gap-2"
-                      >
-                        <ArrowLeft className="w-4 h-4" />
-                        Back to Categories
-                      </Button>
+
                     </div>
                   </CardHeader>
                   <CardContent>
@@ -4225,14 +4218,7 @@ export default function ProductManagement() {
                         </CardTitle>
                         <CardDescription>Browse and manage products in this subcategory</CardDescription>
                       </div>
-                      <Button 
-                        variant="outline"
-                        onClick={() => setSelectedSubcategory(null)}
-                        className="flex items-center gap-2"
-                      >
-                        <ArrowLeft className="w-4 h-4" />
-                        Back to Subcategories
-                      </Button>
+
                     </div>
                   </CardHeader>
                   <CardContent>
