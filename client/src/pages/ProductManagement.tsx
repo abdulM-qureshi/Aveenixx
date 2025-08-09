@@ -2481,8 +2481,30 @@ export default function ProductManagement() {
                             }
                           }
                         } else if (value === 'auto') {
-                          console.log('Auto import background process would start here');
-                          // Could implement background auto-import
+                          try {
+                            console.log('Starting Auto Import (Background)...');
+                            const response = await fetch('/api/woocommerce/auto-import', {
+                              method: 'POST',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({ 
+                                enabled: true,
+                                interval: 300000, // 5 minutes
+                                batchSize: 10
+                              })
+                            });
+                            
+                            if (response.ok) {
+                              const data = await response.json();
+                              console.log('Auto Import enabled:', data);
+                              alert('Auto Import (Background) is now running!\n\nIt will check for new products every 5 minutes and automatically import them.');
+                            } else {
+                              console.error('Failed to enable auto import');
+                              alert('Failed to enable Auto Import. Please try again.');
+                            }
+                          } catch (error) {
+                            console.error('Auto import error:', error);
+                            alert('Error starting Auto Import. Please check your connection.');
+                          }
                         }
                         
                         // Reset dropdown to default after action
@@ -2494,7 +2516,7 @@ export default function ProductManagement() {
                       <option value="download-50">Download 50 Products</option>
                       <option value="download-100">Download 100 Products</option>
                       <option value="custom">Custom Download...</option>
-                      <option value="auto">Auto Import (Background)</option>
+                      <option value="auto">Auto Import (Every 5 Min)</option>
                     </select>
                   </div>
                 </div>

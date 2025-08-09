@@ -924,6 +924,72 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Auto Import API endpoint
+  app.post('/api/woocommerce/auto-import', async (req, res) => {
+    try {
+      const { enabled, interval, batchSize } = req.body;
+      
+      if (enabled) {
+        console.log(`[Auto Import] Starting background import - Interval: ${interval}ms, Batch: ${batchSize}`);
+        
+        // Store auto-import configuration
+        const config = {
+          enabled: true,
+          interval: interval || 300000, // 5 minutes default
+          batchSize: batchSize || 10,
+          startedAt: new Date().toISOString(),
+          status: 'active'
+        };
+        
+        // Start the background process
+        setInterval(async () => {
+          try {
+            console.log('[Auto Import] Running background import cycle...');
+            
+            // Fetch new products from WooCommerce
+            const wooProducts = await wooCommerceService.fetchProducts(1, config.batchSize);
+            
+            if (wooProducts.length > 0) {
+              console.log(`[Auto Import] Found ${wooProducts.length} products to process`);
+              
+              // Import new products automatically
+              for (const wooProduct of wooProducts) {
+                try {
+                  const transformedProduct = await wooCommerceService.transformToAveenixProduct(wooProduct);
+                  transformedProduct.approvalStatus = 'pending'; // Auto-imported products go to pending
+                  await storage.createProduct(transformedProduct);
+                  console.log(`[Auto Import] Created product: ${transformedProduct.name}`);
+                } catch (productError) {
+                  console.error('[Auto Import] Error importing product:', productError);
+                }
+              }
+            }
+          } catch (cycleError) {
+            console.error('[Auto Import] Background cycle error:', cycleError);
+          }
+        }, config.interval);
+        
+        res.json({
+          success: true,
+          message: 'Auto Import (Background) started successfully',
+          config
+        });
+      } else {
+        res.json({
+          success: true,
+          message: 'Auto Import disabled',
+          config: { enabled: false }
+        });
+      }
+    } catch (error) {
+      console.error('Auto Import API error:', error);
+      res.status(500).json({
+        success: false,
+        error: error instanceof Error ? error.message : 'Auto Import setup failed'
+      });
+    }
+  });
+
   // Import WooCommerce products to AVEENIX (legacy endpoint)
   app.post('/api/woocommerce/import', async (req, res) => {
     try {
