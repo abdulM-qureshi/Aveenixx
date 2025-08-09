@@ -411,14 +411,22 @@ export default function ProductManagement() {
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
   
-  // Connection toggle states
+  // Connection toggle states for multiple sources
   const [woocommerceDashboardConnected, setWoocommerceDashboardConnected] = useState(() => {
     const saved = localStorage.getItem('woocommerceDashboardConnected');
     return saved ? JSON.parse(saved) : true;
   });
-  const [importManagerConnected, setImportManagerConnected] = useState(() => {
-    const saved = localStorage.getItem('importManagerConnected');
-    return saved ? JSON.parse(saved) : true;
+  const [shopifyConnected, setShopifyConnected] = useState(() => {
+    const saved = localStorage.getItem('shopifyConnected');
+    return saved ? JSON.parse(saved) : false;
+  });
+  const [amazonConnected, setAmazonConnected] = useState(() => {
+    const saved = localStorage.getItem('amazonConnected');
+    return saved ? JSON.parse(saved) : false;
+  });
+  const [aliexpressConnected, setAliexpressConnected] = useState(() => {
+    const saved = localStorage.getItem('aliexpressConnected');
+    return saved ? JSON.parse(saved) : false;
   });
 
   const [rejectionDialog, setRejectionDialog] = useState<{ open: boolean; productId?: string }>({ open: false });
@@ -472,11 +480,12 @@ export default function ProductManagement() {
   });
 
   
-  // WooCommerce Import State
+  // Multi-Source Import State
   const [currentPage, setCurrentPage] = useState(1);
   const [importStatus, setImportStatus] = useState<'idle' | 'importing' | 'success' | 'error'>('idle');
   const [importFilter, setImportFilter] = useState<'all' | 'unimported' | 'imported'>('all');
   const [importManagerStatus, setImportManagerStatus] = useState<'preview' | 'pending' | 'approved' | 'published' | 'rejected' | 'quality-control'>('preview');
+  const [selectedSource, setSelectedSource] = useState<'woocommerce' | 'shopify' | 'amazon' | 'aliexpress' | 'all'>('woocommerce');
 
   // Enhanced Import Configuration State
   const [batchSize, setBatchSize] = useState(10);
@@ -924,39 +933,78 @@ export default function ProductManagement() {
     localStorage.setItem('woocommerceDashboardConnected', JSON.stringify(newState));
   };
 
-  const toggleImportManager = () => {
-    const newState = !importManagerConnected;
-    setImportManagerConnected(newState);
-    localStorage.setItem('importManagerConnected', JSON.stringify(newState));
+  const toggleShopify = () => {
+    const newState = !shopifyConnected;
+    setShopifyConnected(newState);
+    localStorage.setItem('shopifyConnected', JSON.stringify(newState));
   };
 
-  // WooCommerce connection test
+  const toggleAmazon = () => {
+    const newState = !amazonConnected;
+    setAmazonConnected(newState);
+    localStorage.setItem('amazonConnected', JSON.stringify(newState));
+  };
+
+  const toggleAliexpress = () => {
+    const newState = !aliexpressConnected;
+    setAliexpressConnected(newState);
+    localStorage.setItem('aliexpressConnected', JSON.stringify(newState));
+  };
+
+  // Get current source connection status
+  const getCurrentSourceConnection = () => {
+    switch (selectedSource) {
+      case 'woocommerce': return woocommerceDashboardConnected;
+      case 'shopify': return shopifyConnected;
+      case 'amazon': return amazonConnected;
+      case 'aliexpress': return aliexpressConnected;
+      case 'all': return woocommerceDashboardConnected || shopifyConnected || amazonConnected || aliexpressConnected;
+      default: return false;
+    }
+  };
+
+  // Source-specific connection test
   const { data: connectionTest, isLoading: testLoading } = useQuery({
-    queryKey: ['/api/woocommerce/test'],
-    queryFn: () => fetch('/api/woocommerce/test').then(res => res.json()),
-    enabled: activeTab === 'import' && woocommerceDashboardConnected,
+    queryKey: [`/api/${selectedSource}/test`],
+    queryFn: () => {
+      if (selectedSource === 'all') return Promise.resolve({ success: true });
+      return fetch(`/api/${selectedSource}/test`).then(res => res.json());
+    },
+    enabled: activeTab === 'import' && getCurrentSourceConnection() && selectedSource !== 'all',
   });
 
-  // WooCommerce connection health metrics
+  // Source-specific connection health metrics
   const { data: connectionHealth, isLoading: healthLoading } = useQuery({
-    queryKey: ['/api/woocommerce/connection-health'],
-    queryFn: () => fetch('/api/woocommerce/connection-health').then(res => res.json()),
-    enabled: activeTab === 'import' && connectionTest?.success && woocommerceDashboardConnected,
+    queryKey: [`/api/${selectedSource}/connection-health`],
+    queryFn: () => {
+      if (selectedSource === 'all') return Promise.resolve(null);
+      return fetch(`/api/${selectedSource}/connection-health`).then(res => res.json());
+    },
+    enabled: activeTab === 'import' && connectionTest?.success && getCurrentSourceConnection() && selectedSource !== 'all',
     refetchInterval: 30000, // Refresh every 30 seconds for real-time monitoring
   });
 
-  // Fetch WooCommerce products for import
-  const { data: wooProducts = [], isLoading: productsLoading } = useQuery({
-    queryKey: ['/api/woocommerce/products', currentPage],
-    queryFn: () => fetch(`/api/woocommerce/products?page=${currentPage}&per_page=10`).then(res => res.json()),
-    enabled: activeTab === 'import' && connectionTest?.success && importManagerConnected,
+  // Fetch products for selected source
+  const { data: sourceProducts = [], isLoading: productsLoading } = useQuery({
+    queryKey: [`/api/${selectedSource}/products`, currentPage],
+    queryFn: () => {
+      if (selectedSource === 'all') {
+        // For 'all' sources, we'll fetch from product management API with mixed sources
+        return fetch(`/api/product-management/products?status=${importManagerStatus}&_t=${Date.now()}`).then(res => res.json());
+      }
+      return fetch(`/api/${selectedSource}/products?page=${currentPage}&per_page=10`).then(res => res.json());
+    },
+    enabled: activeTab === 'import' && (selectedSource === 'all' || (connectionTest?.success && getCurrentSourceConnection())),
   });
 
-  // Fetch imported WooCommerce product IDs
+  // Fetch imported product IDs for selected source
   const { data: importedData } = useQuery({
-    queryKey: ['/api/woocommerce/imported-ids'],
-    queryFn: () => fetch('/api/woocommerce/imported-ids').then(res => res.json()),
-    enabled: activeTab === 'import' && connectionTest?.success && importManagerConnected,
+    queryKey: [`/api/${selectedSource}/imported-ids`],
+    queryFn: () => {
+      if (selectedSource === 'all') return Promise.resolve({ importedIds: [] });
+      return fetch(`/api/${selectedSource}/imported-ids`).then(res => res.json());
+    },
+    enabled: activeTab === 'import' && (selectedSource === 'all' || (connectionTest?.success && getCurrentSourceConnection())),
   });
 
   const importedIds = importedData?.importedIds || [];
@@ -2508,14 +2556,31 @@ export default function ProductManagement() {
                     Manage product lifecycle from import to publication
                   </CardDescription>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm text-gray-600 dark:text-gray-400">
-                    {importManagerConnected ? 'Connected' : 'Disconnected'}
-                  </span>
-                  <Switch
-                    checked={importManagerConnected}
-                    onCheckedChange={toggleImportManager}
-                  />
+                <div className="flex items-center gap-4">
+                  {/* Source Selector Dropdown */}
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-gray-600 dark:text-gray-400">Source:</span>
+                    <Select value={selectedSource} onValueChange={setSelectedSource}>
+                      <SelectTrigger className="w-32">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="woocommerce">WooCommerce</SelectItem>
+                        <SelectItem value="shopify">Shopify</SelectItem>
+                        <SelectItem value="amazon">Amazon</SelectItem>
+                        <SelectItem value="aliexpress">AliExpress</SelectItem>
+                        <SelectItem value="all">All Sources</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  
+                  {/* Connection Status */}
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-gray-600 dark:text-gray-400">
+                      {getCurrentSourceConnection() ? 'Connected' : 'Disconnected'}
+                    </span>
+                    <div className={`w-2 h-2 rounded-full ${getCurrentSourceConnection() ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                  </div>
                 </div>
               </div>
               
@@ -2523,20 +2588,31 @@ export default function ProductManagement() {
               <div className="mt-4">
                 {/* First Line: Connection Status */}
                 <div className="flex items-center gap-2 text-sm mb-2">
-                  {!importManagerConnected ? (
+                  {!getCurrentSourceConnection() ? (
                     <>
                       <div className="w-2 h-2 bg-gray-500 rounded-full"></div>
-                      <span className="font-medium text-gray-600 dark:text-gray-400">Import Manager Disconnected</span>
+                      <span className="font-medium text-gray-600 dark:text-gray-400">
+                        {selectedSource === 'all' ? 'No Sources Connected' : `${selectedSource.charAt(0).toUpperCase() + selectedSource.slice(1)} Disconnected`}
+                      </span>
+                    </>
+                  ) : selectedSource === 'all' ? (
+                    <>
+                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                      <span className="font-medium text-gray-700 dark:text-gray-300">Multiple Sources Active</span>
                     </>
                   ) : connectionHealth ? (
                     <>
                       <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                      <span className="font-medium text-gray-700 dark:text-gray-300">WooCommerce Connected</span>
+                      <span className="font-medium text-gray-700 dark:text-gray-300">
+                        {selectedSource.charAt(0).toUpperCase() + selectedSource.slice(1)} Connected
+                      </span>
                     </>
                   ) : (
                     <>
                       <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                      <span className="font-medium text-red-600">WooCommerce Disconnected</span>
+                      <span className="font-medium text-red-600">
+                        {selectedSource.charAt(0).toUpperCase() + selectedSource.slice(1)} Disconnected
+                      </span>
                     </>
                   )}
                 </div>
@@ -2545,8 +2621,12 @@ export default function ProductManagement() {
                 <div className="flex items-center justify-between gap-4 text-sm whitespace-nowrap overflow-x-auto">
                   {/* Detailed Status Metrics */}
                   <div className="flex items-center gap-1 text-gray-600 dark:text-gray-400 flex-shrink-0">
-                    {!importManagerConnected ? (
-                      <span className="text-gray-500">Import Manager is disconnected. Enable connection to see metrics.</span>
+                    {!getCurrentSourceConnection() ? (
+                      <span className="text-gray-500">
+                        {selectedSource === 'all' ? 'Connect sources to see metrics.' : `${selectedSource.charAt(0).toUpperCase() + selectedSource.slice(1)} is disconnected. Enable connection to see metrics.`}
+                      </span>
+                    ) : selectedSource === 'all' ? (
+                      <span className="text-gray-500">Showing data from all connected sources.</span>
                     ) : connectionHealth && (
                       <>
                         <span className="text-gray-500">Response Time: {connectionHealth.responseTime}ms</span>
