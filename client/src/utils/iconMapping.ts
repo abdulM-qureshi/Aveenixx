@@ -8,7 +8,7 @@ import {
   Factory, Gem, Music, PartyPopper, Church, Gamepad2, Layers, Trophy,
   Coffee, PawPrint, Tent, SprayCan, Bike, Flower, Flag, Crosshair, 
   Scissors, Wifi, Droplet, Presentation, Puzzle, Radio, Package, 
-  Hammer, PenTool, Activity
+  Hammer, PenTool, Activity, Tv, Film, Tablet
 } from 'lucide-react';
 
 // Map of icon names to Lucide React components
@@ -106,6 +106,9 @@ export const iconMapping: { [key: string]: any } = {
   'hammer': Hammer,
   'pen-tool': PenTool,
   'activity': Activity,
+  'tv': Tv,
+  'film': Film,
+  'tablet': Tablet,
 };
 
 // Function to get icon component by name with fallback
