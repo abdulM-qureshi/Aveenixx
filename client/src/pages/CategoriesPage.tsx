@@ -201,9 +201,7 @@ export default function CategoriesPage() {
     queryFn: async () => {
       const response = await fetch('/api/categories/master');
       if (!response.ok) throw new Error('Failed to fetch categories');
-      const data = await response.json();
-      console.log('Categories API response:', data.slice(0, 2)); // Debug: log first 2 categories
-      return data;
+      return await response.json();
     },
   });
 
@@ -258,17 +256,13 @@ export default function CategoriesPage() {
       new Map(filteredCategories.map((cat: any) => [cat.name, cat])).values()
     );
     
-    return uniqueCategories.map((cat: any) => {
-      const iconComponent = getCategoryIcon(cat.icon);
-      console.log(`Category "${cat.name}" has icon "${cat.icon}" -> component:`, iconComponent.name || 'Component'); // Debug
-      return {
-        id: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
-        name: cat.name,
-        icon: iconComponent,
-        productCount: cat.productCount || 0,
-        subcategories: getSubcategoriesForCategory(cat.name, cat.id)
-      };
-    });
+    return uniqueCategories.map((cat: any) => ({
+      id: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
+      name: cat.name,
+      icon: getCategoryIcon(cat.icon),
+      productCount: cat.productCount || 0,
+      subcategories: getSubcategoriesForCategory(cat.name, cat.id)
+    }));
   }, [apiCategories, apiSubcategories, categoriesLoading, subcategoriesLoading]);
 
   // Using only real approved products from API - no mock data
@@ -570,12 +564,15 @@ export default function CategoriesPage() {
   // Calculate active filters count
   const activeFiltersCount = useMemo(() => {
     let count = 0;
-    if (priceRange[0] > 0 || priceRange[1] < 5000) count++;
+    // Include category and subcategory filters in the count
+    if (selectedCategory && selectedCategory !== 'all') count++;
+    if (selectedSubcategory && selectedSubcategory !== '') count++;
+    if (priceRange[0] > realPriceRange[0] || priceRange[1] < realPriceRange[1]) count++;
     if (selectedBrands.length > 0) count++;
     if (ratingFilter > 0) count++;
     if (showOnSaleOnly) count++;
     return count;
-  }, [priceRange, selectedBrands, ratingFilter, showOnSaleOnly]);
+  }, [selectedCategory, selectedSubcategory, priceRange, realPriceRange, selectedBrands, ratingFilter, showOnSaleOnly]);
 
   // Category Tree Component
   const CategoryTree = () => (
@@ -769,10 +766,8 @@ export default function CategoriesPage() {
                   variant="ghost"
                   size="sm"
                   onClick={() => {
-                    setPriceRange([0, 5000]);
-                    setSelectedBrands([]);
-                    setRatingFilter(0);
-                    setShowOnSaleOnly(false);
+                    clearAllFilters();
+                    setDisplayedProducts(12);
                   }}
                   className="text-xs"
                 >
@@ -1095,7 +1090,11 @@ export default function CategoriesPage() {
                         <Button
                           variant="outline"
                           size="sm"
-                          onClick={clearAllFilters}
+                          onClick={() => {
+                            clearAllFilters();
+                            // Reset displayed products count when clearing filters
+                            setDisplayedProducts(12);
+                          }}
                           className="text-xs h-8 px-3 border-red-300 text-red-600 hover:bg-red-50 hover:border-red-400 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-950"
                         >
                           Clear All
