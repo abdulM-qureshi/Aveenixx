@@ -2384,19 +2384,7 @@ export default function ProductManagement() {
                     Dynamic import workflow - complete product lifecycle from import to publication
                   </CardDescription>
                 </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setAutomationSettingsDialog({ open: true })}
-                  className="flex items-center gap-2"
-                  style={{
-                    borderColor: 'var(--primary-color)',
-                    color: 'var(--primary-color)'
-                  }}
-                >
-                  <Settings className="w-4 h-4" />
-                  Settings
-                </Button>
+
               </div>
               
               {/* AI Automation Controls */}
@@ -2521,56 +2509,73 @@ export default function ProductManagement() {
               </div>
               
               {/* Status Tabs for Import Manager */}
-              <div className="flex gap-2 mt-4">
+              <div className="flex items-center justify-between gap-2 mt-4">
+                <div className="flex gap-2">
+                  <Button
+                    variant={importManagerStatus === 'preview' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setImportManagerStatus('preview')}
+                    className={importManagerStatus === 'preview' ? 'text-white' : ''}
+                    style={importManagerStatus === 'preview' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                  >
+                    <Eye className="w-4 h-4 mr-2" />
+                    Preview ({previewProducts.length})
+                  </Button>
+                  <Button
+                    variant={importManagerStatus === 'pending' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setImportManagerStatus('pending')}
+                    className={importManagerStatus === 'pending' ? 'text-white' : ''}
+                    style={importManagerStatus === 'pending' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                  >
+                    <Clock className="w-4 h-4 mr-2" />
+                    Pending ({overviewStats?.pendingProducts || 0})
+                  </Button>
+                  <Button
+                    variant={importManagerStatus === 'approved' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setImportManagerStatus('approved')}
+                    className={importManagerStatus === 'approved' ? 'text-white' : ''}
+                    style={importManagerStatus === 'approved' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                  >
+                    <CheckCircle className="w-4 h-4 mr-2" />
+                    Approved ({overviewStats?.approvedProducts || 0})
+                  </Button>
+                  <Button
+                    variant={importManagerStatus === 'rejected' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setImportManagerStatus('rejected')}
+                    className={importManagerStatus === 'rejected' ? 'text-white' : ''}
+                    style={importManagerStatus === 'rejected' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                  >
+                    <XCircle className="w-4 h-4 mr-2" />
+                    Rejected ({overviewStats?.rejectedProducts || 0})
+                  </Button>
+                  <Button
+                    variant={importManagerStatus === 'published' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setImportManagerStatus('published')}
+                    className={importManagerStatus === 'published' ? 'text-white' : ''}
+                    style={importManagerStatus === 'published' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                  >
+                    <Eye className="w-4 h-4 mr-2" />
+                    Published ({overviewStats?.publishedProducts || 0})
+                  </Button>
+                </div>
+                
+                {/* Settings Button - moved from header to status filter line */}
                 <Button
-                  variant={importManagerStatus === 'preview' ? 'default' : 'outline'}
+                  variant="outline"
                   size="sm"
-                  onClick={() => setImportManagerStatus('preview')}
-                  className={importManagerStatus === 'preview' ? 'text-white' : ''}
-                  style={importManagerStatus === 'preview' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                  onClick={() => setAutomationSettingsDialog({ open: true })}
+                  className="flex items-center gap-2"
+                  style={{
+                    borderColor: 'var(--primary-color)',
+                    color: 'var(--primary-color)'
+                  }}
                 >
-                  <Eye className="w-4 h-4 mr-2" />
-                  Preview ({previewProducts.length})
-                </Button>
-                <Button
-                  variant={importManagerStatus === 'pending' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setImportManagerStatus('pending')}
-                  className={importManagerStatus === 'pending' ? 'text-white' : ''}
-                  style={importManagerStatus === 'pending' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
-                >
-                  <Clock className="w-4 h-4 mr-2" />
-                  Pending ({overviewStats?.pendingProducts || 0})
-                </Button>
-                <Button
-                  variant={importManagerStatus === 'approved' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setImportManagerStatus('approved')}
-                  className={importManagerStatus === 'approved' ? 'text-white' : ''}
-                  style={importManagerStatus === 'approved' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
-                >
-                  <CheckCircle className="w-4 h-4 mr-2" />
-                  Approved ({overviewStats?.approvedProducts || 0})
-                </Button>
-                <Button
-                  variant={importManagerStatus === 'rejected' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setImportManagerStatus('rejected')}
-                  className={importManagerStatus === 'rejected' ? 'text-white' : ''}
-                  style={importManagerStatus === 'rejected' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
-                >
-                  <XCircle className="w-4 h-4 mr-2" />
-                  Rejected ({overviewStats?.rejectedProducts || 0})
-                </Button>
-                <Button
-                  variant={importManagerStatus === 'published' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setImportManagerStatus('published')}
-                  className={importManagerStatus === 'published' ? 'text-white' : ''}
-                  style={importManagerStatus === 'published' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
-                >
-                  <Eye className="w-4 h-4 mr-2" />
-                  Published ({overviewStats?.publishedProducts || 0})
+                  <Settings className="w-4 h-4" />
+                  Settings
                 </Button>
               </div>
             </CardHeader>
