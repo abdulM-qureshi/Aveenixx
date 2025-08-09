@@ -1606,7 +1606,7 @@ export default function ProductManagement() {
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-3 mb-4">
           {/* Main Navigation Tabs - User Requested Order */}
-          <TabsList className="grid grid-cols-5">
+          <TabsList className="grid grid-cols-4">
             <TabsTrigger value="import" className="flex items-center gap-2">
               <Download className="w-4 h-4" />
               Import
@@ -1622,10 +1622,6 @@ export default function ProductManagement() {
             <TabsTrigger value="categories" className="flex items-center gap-2">
               <Filter className="w-4 h-4" />
               Categories ({Array.isArray(masterCategories) ? masterCategories.length : 0})
-            </TabsTrigger>
-            <TabsTrigger value="quality-control" className="flex items-center gap-2">
-              <Shield className="w-4 h-4" />
-              Quality Control
             </TabsTrigger>
           </TabsList>
 
@@ -4383,10 +4379,7 @@ export default function ProductManagement() {
           </Tabs>
         </TabsContent>
 
-        {/* Quality Control Tab */}
-        <TabsContent value="quality-control" className="space-y-5">
-          <QualityControlSettings />
-        </TabsContent>
+
 
       </Tabs>
 
