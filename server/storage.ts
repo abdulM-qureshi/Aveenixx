@@ -672,30 +672,51 @@ export class DatabaseStorage implements IStorage {
 
   async getProductsBySubcategory(subcategory: string): Promise<Product[]> {
     try {
-      // Simple query - try to find products matching subcategory name in platformSpecificData
+      console.log(`[DEBUG] Searching for subcategory: "${subcategory}"`);
+      
+      // Simple approach: get all products and filter by multiple criteria
       const allProducts = await this.getAllProductsForManagement();
       
-      // Filter products that might have this subcategory
-      return allProducts.filter(product => {
-        if (!product.platformSpecificData) return false;
-        
-        try {
-          const data = typeof product.platformSpecificData === 'string' 
-            ? JSON.parse(product.platformSpecificData) 
-            : product.platformSpecificData;
-            
-          // Check WooCommerce categories
-          if (data.woocommerce?.categories) {
-            return data.woocommerce.categories.some((cat: any) => 
-              cat.name === subcategory || cat.name?.includes(subcategory)
-            );
-          }
-          
-          return false;
-        } catch (e) {
-          return false;
+      const filtered = allProducts.filter(product => {
+        // 1. Direct subcategory match
+        if (product.subcategory === subcategory) {
+          return true;
         }
+        
+        // 2. Check WooCommerce categories in platformSpecificData
+        if (product.platformSpecificData) {
+          try {
+            const data = typeof product.platformSpecificData === 'string' 
+              ? JSON.parse(product.platformSpecificData) 
+              : product.platformSpecificData;
+              
+            if (data.woocommerce?.categories?.length) {
+              const found = data.woocommerce.categories.some((cat: any) => {
+                if (!cat.name) return false;
+                return cat.name.toLowerCase().includes(subcategory.toLowerCase()) ||
+                       subcategory.toLowerCase().includes(cat.name.toLowerCase());
+              });
+              if (found) return true;
+            }
+          } catch (e) {
+            // Ignore JSON parse errors
+          }
+        }
+        
+        // 3. For Car Accessories, check product names containing car-related keywords
+        if (subcategory.toLowerCase() === 'car accessories') {
+          const name = product.name?.toLowerCase() || '';
+          if (name.includes('car') || name.includes('auto') || name.includes('vehicle') || 
+              name.includes('automotive') || name.includes('motor')) {
+            return true;
+          }
+        }
+        
+        return false;
       }).slice(0, 50);
+      
+      console.log(`[DEBUG] Found ${filtered.length} products for subcategory "${subcategory}"`);
+      return filtered;
     } catch (error) {
       console.error('Error in getProductsBySubcategory:', error);
       return [];
