@@ -386,25 +386,36 @@ export default function CategoriesPage() {
   const apiProductsTransformed = useMemo(() => {
     if (!apiProducts) return [];
     
-    return apiProducts.map((product: any) => ({
-      id: product.id,
-      name: product.name,
-      image: product.imageUrl,
-      images: [product.imageUrl],
-      price: parseFloat(product.price),
-      originalPrice: product.originalPrice ? parseFloat(product.originalPrice) : parseFloat(product.price),
-      rating: parseFloat(product.rating),
-      reviewCount: product.reviewCount,
-      brand: product.brand,
-      categoryId: product.category ? product.category.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'uncategorized',
-      inStock: product.isInStock,
-      isNew: product.isNew,
-      isHot: false, // Can be derived from other data
-      lowStock: product.stockQuantity < 10,
-      isBestseller: product.isBestseller,
-      description: product.description,
-      category: product.category
-    }));
+    return apiProducts.filter((product: any) => 
+      // Only show published products
+      product.approvalStatus === 'published'
+    ).map((product: any) => {
+      // Get the category name from the product
+      const categoryName = product.category || 'Uncategorized';
+      const categoryId = categoryName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      
+      return {
+        id: product.id,
+        name: product.name,
+        image: product.imageUrl || '/placeholder-product.jpg',
+        images: [product.imageUrl || '/placeholder-product.jpg'],
+        price: parseFloat(product.price) || 0,
+        originalPrice: product.originalPrice ? parseFloat(product.originalPrice) : parseFloat(product.price),
+        rating: parseFloat(product.rating) || 0,
+        reviewCount: product.reviewCount || 0,
+        brand: product.brand || 'Unknown',
+        categoryId: categoryId,
+        inStock: product.isInStock !== false,
+        isNew: product.isNew || (new Date(product.createdAt) > new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)), // New if created within last 30 days
+        isHot: product.isBestseller || false,
+        lowStock: (product.stockQuantity || 0) < 10,
+        isBestseller: product.isBestseller || false,
+        description: product.description || '',
+        category: categoryName,
+        isOnSale: product.isOnSale || (product.originalPrice && parseFloat(product.originalPrice) > parseFloat(product.price)),
+        createdAt: product.createdAt
+      };
+    });
   }, [apiProducts]);
 
   // Use only real approved products from API
@@ -562,12 +573,16 @@ export default function CategoriesPage() {
           // For API products, match by main category name
           const category = categories.find(cat => cat.id === selectedCategory);
           if (category) {
-            // Check if product category matches the main category or any subcategory
-            const mainCategoryMatch = product.category && product.category.toLowerCase() === category.name.toLowerCase();
-            const validSubcategories = category.subcategories.map(sub => sub.id) || [];
-            const subcategoryMatch = validSubcategories.includes(product.categoryId);
+            // Check if product category matches the main category name (case insensitive)
+            const productCategoryNormalized = product.category.toLowerCase().trim();
+            const mainCategoryNormalized = category.name.toLowerCase().trim();
             
-            if (!mainCategoryMatch && !subcategoryMatch) return false;
+            // Direct category match or partial matches
+            const directMatch = productCategoryNormalized === mainCategoryNormalized;
+            const partialMatch = productCategoryNormalized.includes(mainCategoryNormalized) || 
+                               mainCategoryNormalized.includes(productCategoryNormalized);
+            
+            if (!directMatch && !partialMatch) return false;
           }
         }
       }
@@ -584,7 +599,7 @@ export default function CategoriesPage() {
 
       
       // Sale filter
-      if (showOnSaleOnly && product.originalPrice <= product.price) return false;
+      if (showOnSaleOnly && !product.isOnSale) return false;
       
       return true;
     });
@@ -1324,7 +1339,21 @@ export default function CategoriesPage() {
                 
                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
                   {products
-                    .filter(product => product.isNew && (selectedCategory === 'all' || product.categoryId === selectedCategory || (product.category && product.category.toLowerCase() === categories.find(cat => cat.id === selectedCategory)?.name.toLowerCase())))
+                    .filter(product => {
+                      if (!product.isNew) return false;
+                      if (selectedCategory === 'all') return true;
+                      
+                      // Match by category
+                      const category = categories.find(cat => cat.id === selectedCategory);
+                      if (category) {
+                        const productCategoryNormalized = product.category.toLowerCase().trim();
+                        const mainCategoryNormalized = category.name.toLowerCase().trim();
+                        return productCategoryNormalized === mainCategoryNormalized || 
+                               productCategoryNormalized.includes(mainCategoryNormalized) || 
+                               mainCategoryNormalized.includes(productCategoryNormalized);
+                      }
+                      return false;
+                    })
                     .slice(0, 5)
                     .map((product, index) => (
                       <div 
