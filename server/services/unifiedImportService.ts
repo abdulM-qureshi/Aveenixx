@@ -12,6 +12,7 @@ import {
   type CategoryWithSubcategories
 } from "@shared/schema";
 import { eq, and, inArray } from "drizzle-orm";
+import { QualityControlOrchestrator } from "./qualityControl/qualityControlOrchestrator";
 
 export interface WooCommerceProduct {
   id: string;
@@ -43,6 +44,11 @@ export interface ImportConfig {
 }
 
 export class UnifiedImportService {
+  private qualityControl: QualityControlOrchestrator;
+  
+  constructor() {
+    this.qualityControl = new QualityControlOrchestrator();
+  }
   
   /**
    * Start a new import session from WooCommerce or other platforms
@@ -110,16 +116,16 @@ export class UnifiedImportService {
         
         // Unified import fields
         sourcePlatform: config.sourcePlatform,
-        productType: productType,
+        productType: productType === 'native' ? 'physical' : productType, // Fix productType enum
         externalId: wooProduct.id,
         affiliateUrl: productType === 'affiliate' ? wooProduct.external_url : null,
-        categoryMapping: [mappedCategory.name],
-        platformSpecificData: {
+        categoryMapping: mappedCategory.name,
+        platformSpecificData: JSON.stringify({
           sku: wooProduct.sku,
           tags: wooProduct.tags,
           meta_data: wooProduct.meta_data,
           original_categories: wooProduct.categories
-        },
+        }),
         
         // Inventory
         stockQuantity: wooProduct.stock_quantity || 0,
@@ -134,6 +140,20 @@ export class UnifiedImportService {
         // Commission for affiliate products
         commissionRate: productType === 'affiliate' ? "5.0" : "0.0",
       };
+
+      // === QUALITY CONTROL PHASE ===
+      console.log(`🔍 Running quality control for: ${wooProduct.name}`);
+      const qualityResult = await this.qualityControl.processProduct(productData);
+      
+      // If quality control rejects the product, set status and reasoning
+      if (qualityResult.shouldReject) {
+        productData.workflowStatus = 'rejected';
+        console.log(`❌ Product rejected: ${qualityResult.rejectionReason} (Score: ${qualityResult.qualityScore})`);
+      } else {
+        // Product passes quality control, set to preview for AI categorization
+        productData.workflowStatus = 'preview';
+        console.log(`✅ Product approved: ${qualityResult.overallAssessment} (Score: ${qualityResult.qualityScore})`);
+      }
 
       // Insert or update product
       const [product] = await db
@@ -154,17 +174,22 @@ export class UnifiedImportService {
         })
         .returning();
 
-      // Log successful sync
+      // Log successful sync with quality data
       await this.logSync(
         product.id,
         config.sourcePlatform,
         'full',
-        { imported: true, session_id: sessionId },
+        { 
+          imported: true, 
+          session_id: sessionId,
+          quality_score: qualityResult.qualityScore,
+          quality_status: qualityResult.shouldReject ? 'rejected' : 'approved'
+        },
         { product_data: productData },
         'success'
       );
 
-      console.log(`✓ Processed product: ${product.name}`);
+      console.log(`✓ Processed product: ${product.name} (Quality: ${qualityResult.qualityScore})`);
       
       return {
         ...product,
@@ -172,7 +197,7 @@ export class UnifiedImportService {
         isAffiliate: productType === 'affiliate',
         isDropship: productType === 'dropship',
         isMultivendor: productType === 'multivendor',
-        isNative: productType === 'native'
+        isNative: productType === 'physical'
       } as UnifiedProduct;
 
     } catch (error) {
@@ -180,7 +205,7 @@ export class UnifiedImportService {
         wooProduct.id,
         config.sourcePlatform,
         'full',
-        `Product processing failed: ${error.message}`
+        `Product processing failed: ${error instanceof Error ? error.message : 'Unknown error'}`
       );
       console.error(`❌ Failed to process product ${wooProduct.id}:`, error);
       return null;

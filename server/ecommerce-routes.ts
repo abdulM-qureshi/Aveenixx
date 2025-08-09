@@ -30,6 +30,7 @@ import {
 import { db } from "./db";
 import { categories } from "../shared/schema";
 import { eq, desc, asc, like, and, or, isNull, sql } from "drizzle-orm";
+import qualityControlRoutes from "./routes/qualityControlRoutes";
 
 // Authentication middleware
 const requireAuth = (req: any, res: any, next: any) => {
@@ -668,4 +669,7 @@ export function registerEcommerceRoutes(app: Express) {
       res.status(500).json({ success: false, message: 'Failed to fix product types' });
     }
   });
+
+  // Quality Control Routes
+  app.use("/api/quality-control", qualityControlRoutes);
 }

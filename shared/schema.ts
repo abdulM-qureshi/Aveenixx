@@ -520,6 +520,41 @@ export const categoryMappings = pgTable("category_mappings", {
   aveenixCategoryIdx: index("category_mappings_aveenix_category_idx").on(table.aveenixCategoryId),
 }));
 
+// Quality Control System Tables
+export const productQualityMetrics = pgTable("product_quality_metrics", {
+  id: serial("id").primaryKey(),
+  productId: varchar("product_id", { length: 255 }).notNull(),
+  validationScore: integer("validation_score").default(0), // 0-100
+  duplicateRisk: integer("duplicate_risk").default(0), // 0-100  
+  contentQualityScore: integer("content_quality_score").default(0), // 0-100
+  filteringFlags: text("filtering_flags").array().default([]), // ['inappropriate', 'trademark']
+  performanceScore: integer("performance_score").default(0), // 0-100
+  rejectionReason: varchar("rejection_reason", { length: 255 }), // 'missing_data', 'content_filtered', 'duplicate_detected', 'performance_risk'
+  qualityCheckedAt: timestamp("quality_checked_at").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const qualityControlSettings = pgTable("quality_control_settings", {
+  id: serial("id").primaryKey(),
+  settingKey: varchar("setting_key", { length: 100 }).notNull().unique(),
+  settingValue: text("setting_value").notNull(),
+  categoryId: integer("category_id"), // NULL for global settings, category ID for category-specific
+  isActive: boolean("is_active").default(true),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const importQualityLogs = pgTable("import_quality_logs", {
+  id: serial("id").primaryKey(),
+  importBatch: varchar("import_batch", { length: 255 }),
+  source: varchar("source", { length: 100 }).notNull(),
+  totalProducts: integer("total_products").default(0),
+  validationFailures: integer("validation_failures").default(0),
+  duplicatesDetected: integer("duplicates_detected").default(0),
+  filteredProducts: integer("filtered_products").default(0),
+  averageQualityScore: integer("average_quality_score").default(0),
+  importDate: timestamp("import_date").defaultNow(),
+});
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
@@ -573,6 +608,22 @@ export const insertPromoCodeSchema = createInsertSchema(promoCodes).omit({
   createdAt: true,
 });
 
+export const insertProductQualityMetricsSchema = createInsertSchema(productQualityMetrics).omit({
+  id: true,
+  createdAt: true,
+  qualityCheckedAt: true,
+});
+
+export const insertQualityControlSettingsSchema = createInsertSchema(qualityControlSettings).omit({
+  id: true,
+  updatedAt: true,
+});
+
+export const insertImportQualityLogsSchema = createInsertSchema(importQualityLogs).omit({
+  id: true,
+  importDate: true,
+});
+
 export const insertVendorSchema = createInsertSchema(vendors).omit({
   id: true,
   createdAt: true,
@@ -624,6 +675,14 @@ export type PlatformSyncLog = typeof platformSyncLogs.$inferSelect;
 export type InsertPlatformSyncLog = z.infer<typeof insertPlatformSyncLogSchema>;
 export type CategoryMapping = typeof categoryMappings.$inferSelect;
 export type InsertCategoryMapping = z.infer<typeof insertCategoryMappingSchema>;
+
+// Quality Control Types
+export type ProductQualityMetrics = typeof productQualityMetrics.$inferSelect;
+export type InsertProductQualityMetrics = z.infer<typeof insertProductQualityMetricsSchema>;
+export type QualityControlSettings = typeof qualityControlSettings.$inferSelect;
+export type InsertQualityControlSettings = z.infer<typeof insertQualityControlSettingsSchema>;
+export type ImportQualityLogs = typeof importQualityLogs.$inferSelect;
+export type InsertImportQualityLogs = z.infer<typeof insertImportQualityLogsSchema>;
 
 // Product Attribute schemas
 export const insertProductAttributeSchema = createInsertSchema(productAttributes).omit({
