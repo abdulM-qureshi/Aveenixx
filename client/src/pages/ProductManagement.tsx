@@ -2388,34 +2388,30 @@ export default function ProductManagement() {
                   </CardDescription>
                 </div>
 
-                {/* Single Line WooCommerce Status */}
-                <div className="mt-3 px-3 py-2 bg-gray-50 dark:bg-gray-900 rounded border text-sm">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1 text-gray-700 dark:text-gray-300">
-                      {connectionHealth ? (
-                        <>
-                          <div className="w-2 h-2 bg-green-500 rounded-full mr-1"></div>
-                          <span className="font-medium">WooCommerce Connected</span>
-                          <span className="text-gray-500">({connectionHealth.responseTime}ms)</span>
-                          <span className="text-gray-400 mx-1">|</span>
-                          <span>Last Sync: {new Date(connectionHealth.lastSync).toLocaleTimeString([], { 
-                            hour: '2-digit', 
-                            minute: '2-digit',
-                            hour12: true 
-                          })}</span>
-                          <span className="text-gray-400 mx-1">|</span>
-                          <span>Uptime (24h): <span className="text-green-600 font-medium">{connectionHealth.uptime}%</span></span>
-                          <span className="text-gray-400 mx-1">|</span>
-                          <span className="text-green-600 font-medium">Ready to Import</span>
-                        </>
-                      ) : (
-                        <>
-                          <div className="w-2 h-2 bg-red-500 rounded-full mr-1"></div>
-                          <span className="font-medium text-red-600">WooCommerce Disconnected</span>
-                        </>
-                      )}
+                {/* Clean Single Line WooCommerce Status */}
+                <div className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                  {connectionHealth ? (
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                      <span className="font-medium text-gray-700 dark:text-gray-300">WooCommerce Connected</span>
+                      <span className="text-gray-500">({connectionHealth.responseTime}ms)</span>
+                      <span className="text-gray-400">|</span>
+                      <span>Last Sync: {new Date(connectionHealth.lastSync).toLocaleTimeString([], { 
+                        hour: '2-digit', 
+                        minute: '2-digit',
+                        hour12: true 
+                      })}</span>
+                      <span className="text-gray-400">|</span>
+                      <span>Uptime (24h): <span className="text-green-600 font-medium">{connectionHealth.uptime}%</span></span>
+                      <span className="text-gray-400">|</span>
+                      <span className="text-green-600 font-medium">Ready to Import</span>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                      <span className="font-medium text-red-600">WooCommerce Disconnected</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Import Configuration Section */}
