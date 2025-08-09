@@ -3882,7 +3882,20 @@ export default function ProductManagement() {
           </div>
 
           {/* Category Management Tabs */}
-          <Tabs defaultValue="categories" className="w-full">
+          <Tabs 
+            defaultValue="categories" 
+            className="w-full"
+            onValueChange={(value) => {
+              // When clicking Categories tab, reset to categories list view
+              if (value === 'categories') {
+                setSelectedCategory(null);
+              }
+              // When clicking Subcategories tab, reset to subcategories list view  
+              if (value === 'subcategories') {
+                setSelectedSubcategory(null);
+              }
+            }}
+          >
             <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="categories" className="flex items-center gap-2">
                 <Filter className="w-4 h-4" />
