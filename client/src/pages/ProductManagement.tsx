@@ -2388,6 +2388,61 @@ export default function ProductManagement() {
                   </CardDescription>
                 </div>
 
+                {/* Compact WooCommerce Status Bar */}
+                <div className="mt-4 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg border">
+                  <div className="flex items-center justify-between flex-wrap gap-4">
+                    {/* Connection Status */}
+                    <div className="flex items-center gap-2">
+                      {connectionHealth ? (
+                        <>
+                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                            Connected
+                          </span>
+                          <span className="text-xs text-gray-500">
+                            ({connectionHealth.responseTime}ms)
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                          <span className="text-sm font-medium text-red-600 dark:text-red-400">
+                            Disconnected
+                          </span>
+                        </>
+                      )}
+                    </div>
+
+                    {/* Import Configuration */}
+                    <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-2">
+                        <Package className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+                        <span className="text-sm text-gray-600 dark:text-gray-400">
+                          Import: 10 products
+                        </span>
+                      </div>
+                      
+                      <Button
+                        size="sm"
+                        className="h-8"
+                        style={{ backgroundColor: 'var(--primary-color)' }}
+                        onClick={() => {
+                          // Handle download products
+                          console.log('Download products clicked');
+                        }}
+                      >
+                        <Download className="w-4 h-4 mr-1" />
+                        Download Products
+                      </Button>
+                      
+                      <div className="flex items-center gap-1">
+                        <CheckCircle className="w-4 h-4 text-green-500" />
+                        <span className="text-xs text-green-600 dark:text-green-400">Ready</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
               </div>
               
 
