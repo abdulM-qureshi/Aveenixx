@@ -225,18 +225,10 @@ export default function CategoriesPage() {
   const getSubcategoriesForCategory = (categoryName: string, categoryId?: number) => {
     if (!apiSubcategories.length) return [];
     
-    // Filter subcategories by parent category
+    // Filter subcategories by proper parent-child relationship using parentId
     const subcategories = apiSubcategories.filter((sub: any) => {
-      // Try multiple matching strategies
-      if (categoryId && sub.categoryId === categoryId) return true;
-      if (sub.category?.name === categoryName) return true;
-      if (sub.parentCategory === categoryName) return true;
-      
-      // Fallback: match by category name patterns
-      const subCategoryName = sub.category?.name || '';
-      if (subCategoryName.includes(categoryName) || categoryName.includes(subCategoryName)) return true;
-      
-      return false;
+      // Only use the correct parentId relationship - no fallback matching
+      return categoryId && sub.parentId === categoryId;
     });
 
     // Transform to UI format
