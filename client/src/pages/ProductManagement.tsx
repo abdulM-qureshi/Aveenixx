@@ -412,7 +412,10 @@ export default function ProductManagement() {
   const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
   
   // Connection toggle states
-
+  const [woocommerceDashboardConnected, setWoocommerceDashboardConnected] = useState(() => {
+    const saved = localStorage.getItem('woocommerceDashboardConnected');
+    return saved ? JSON.parse(saved) : true;
+  });
   const [importManagerConnected, setImportManagerConnected] = useState(() => {
     const saved = localStorage.getItem('importManagerConnected');
     return saved ? JSON.parse(saved) : true;
@@ -915,7 +918,11 @@ export default function ProductManagement() {
   });
 
   // Toggle functions for connection state
-
+  const toggleWoocommerceDashboard = () => {
+    const newState = !woocommerceDashboardConnected;
+    setWoocommerceDashboardConnected(newState);
+    localStorage.setItem('woocommerceDashboardConnected', JSON.stringify(newState));
+  };
 
   const toggleImportManager = () => {
     const newState = !importManagerConnected;
@@ -2127,6 +2134,53 @@ export default function ProductManagement() {
 
         {/* Import Tab */}
         <TabsContent value="import" className="space-y-5">
+
+
+          {/* Unified WooCommerce Import Dashboard */}
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2">
+                    <ExternalLink className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    WooCommerce Import Dashboard
+                  </CardTitle>
+                  <CardDescription>
+                    Complete WooCommerce integration with connection status, import controls, and activity tracking
+                  </CardDescription>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                    {woocommerceDashboardConnected ? 'Connected' : 'Disconnected'}
+                  </span>
+                  <Switch
+                    checked={woocommerceDashboardConnected}
+                    onCheckedChange={toggleWoocommerceDashboard}
+                  />
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+                {/* Connection Status Section */}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+                    <h3 className="font-medium">Connection Status</h3>
+                  </div>
+                  
+                  {!woocommerceDashboardConnected ? (
+                    <div className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900/20 border border-gray-200 dark:border-gray-800 rounded">
+                      <XCircle className="w-4 h-4 text-gray-600" />
+                      <span className="text-sm text-gray-600 dark:text-gray-400">Dashboard Disconnected</span>
+                    </div>
+                  ) : testLoading ? (
+                    <div className="flex items-center gap-2 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded">
+                      <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
+                      <span className="text-sm">Testing connection...</span>
+                    </div>
+                  ) : connectionTest?.success ? (
+                    <div className="space-y-2">
                       <div className="flex items-center gap-2 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded">
                         <CheckCircle className="w-4 h-4 text-green-600" />
                         <span className="font-medium text-green-800 dark:text-green-200 text-sm">
@@ -2185,12 +2239,7 @@ export default function ProductManagement() {
                     <h3 className="font-medium">Import Products</h3>
                   </div>
                   
-                  {!woocommerceDashboardConnected ? (
-                    <div className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900/20 border border-gray-200 dark:border-gray-800 rounded">
-                      <XCircle className="w-4 h-4 text-gray-600" />
-                      <span className="text-sm text-gray-600 dark:text-gray-400">Import controls disabled - Dashboard disconnected</span>
-                    </div>
-                  ) : connectionTest?.success && (
+                  {connectionTest?.success && (
                     <div className="space-y-3">
                       {/* Compact Horizontal Configuration */}
                       <div className="space-y-2">
@@ -2381,12 +2430,6 @@ export default function ProductManagement() {
                     <h3 className="font-medium">Today's Import Activity</h3>
                   </div>
                   
-                  {!woocommerceDashboardConnected ? (
-                    <div className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900/20 border border-gray-200 dark:border-gray-800 rounded">
-                      <XCircle className="w-4 h-4 text-gray-600" />
-                      <span className="text-sm text-gray-600 dark:text-gray-400">Activity tracking disabled - Dashboard disconnected</span>
-                    </div>
-                  ) : (
                   <div className="space-y-2">
                     {/* Imported Today - Enhanced with batch info */}
                     <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
@@ -2447,12 +2490,10 @@ export default function ProductManagement() {
                       </p>
                     </div>
                   </div>
-                  )}
                 </div>
               </div>
             </CardContent>
           </Card>
-          )}
 
           {/* Dynamic Import Page - Shows imported products or empty state */}
           <Card className="w-full">
