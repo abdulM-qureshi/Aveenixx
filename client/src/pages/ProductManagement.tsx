@@ -467,6 +467,14 @@ export default function ProductManagement() {
   const [importInterval, setImportInterval] = useState(30); // minutes
   const [importProgress, setImportProgress] = useState({ current: 0, total: 0, processing: false });
   const [autoImportProgress, setAutoImportProgress] = useState({ batchesCompleted: 0, totalBatches: 0, nextBatchIn: 0 });
+  
+  // AI Automation Configuration State
+  const [aiAutomationEnabled, setAiAutomationEnabled] = useState(true);
+  const [highConfidenceThreshold, setHighConfidenceThreshold] = useState(80);
+  const [mediumConfidenceThreshold, setMediumConfidenceThreshold] = useState(60);
+  const [autoApproveHigh, setAutoApproveHigh] = useState(true);
+  const [autoPendingMedium, setAutoPendingMedium] = useState(true);
+  const [manualReviewLow, setManualReviewLow] = useState(true);
 
   // Preview state
   const [previewProducts, setPreviewProducts] = useState([]);
@@ -488,7 +496,7 @@ export default function ProductManagement() {
         // Filter out already imported products from preview
         const newProducts = data.products.filter((p: any) => p.status === 'new');
         
-        // Enhance products with AI categorization data
+        // Enhance products with AI categorization data and apply automation rules
         const enhancedProducts = await Promise.all(
           newProducts.map(async (product: any) => {
             try {
@@ -510,26 +518,69 @@ export default function ProductManagement() {
 
               if (classificationResponse.ok) {
                 const classification = await classificationResponse.json();
+                const confidenceScore = Math.round(classification.primaryCategory?.confidence || 0);
+                
+                // Determine automation action based on confidence and settings
+                let automationAction = 'manual';
+                let suggestedStatus = 'preview';
+                
+                if (aiAutomationEnabled) {
+                  if (confidenceScore >= highConfidenceThreshold && autoApproveHigh) {
+                    automationAction = 'auto-approve';
+                    suggestedStatus = 'approved';
+                  } else if (confidenceScore >= mediumConfidenceThreshold && autoPendingMedium) {
+                    automationAction = 'auto-pending';
+                    suggestedStatus = 'pending';
+                  } else if (manualReviewLow) {
+                    automationAction = 'manual-review';
+                    suggestedStatus = 'preview';
+                  }
+                }
+                
                 return {
                   ...product,
                   aiSuggestedCategory: classification.primaryCategory?.name,
-                  confidenceScore: Math.round(classification.primaryCategory?.confidence || 0),
-                  requiresReview: classification.requiresReview || classification.primaryCategory?.confidence < 70,
+                  confidenceScore,
+                  requiresReview: classification.requiresReview || confidenceScore < mediumConfidenceThreshold,
                   aiMatchingRules: classification.matchingRules || [],
-                  alternativeCategories: classification.alternativeCategories || []
+                  alternativeCategories: classification.alternativeCategories || [],
+                  automationAction,
+                  suggestedStatus,
+                  canAutoImport: automationAction !== 'manual-review'
                 };
               } else {
                 // If AI classification fails, return product without AI data
-                return product;
+                return {
+                  ...product,
+                  automationAction: 'manual-review',
+                  suggestedStatus: 'preview',
+                  canAutoImport: false
+                };
               }
             } catch (error) {
               console.warn(`AI classification failed for product ${product.name}:`, error);
-              return product;
+              return {
+                ...product,
+                automationAction: 'manual-review', 
+                suggestedStatus: 'preview',
+                canAutoImport: false
+              };
             }
           })
         );
 
         setPreviewProducts(enhancedProducts);
+        
+        // Execute automated import for eligible products
+        if (aiAutomationEnabled) {
+          const autoApproveProducts = enhancedProducts.filter(p => p.automationAction === 'auto-approve');
+          const autoPendingProducts = enhancedProducts.filter(p => p.automationAction === 'auto-pending');
+          
+          if (autoApproveProducts.length > 0 || autoPendingProducts.length > 0) {
+            executeAutomatedImport(autoApproveProducts, autoPendingProducts);
+          }
+        }
+        
         toast({
           title: "Products Loaded with AI Analysis",
           description: `Found ${enhancedProducts.length} new products with smart categorization (${data.products.length - newProducts.length} already imported)`,
@@ -572,6 +623,93 @@ export default function ProductManagement() {
       setSelectedPreviewProducts([]);
     } else {
       setSelectedPreviewProducts(newProducts.map(p => p.wooId.toString()));
+    }
+  };
+
+  // Automated import execution
+  const executeAutomatedImport = async (autoApproveProducts: any[], autoPendingProducts: any[]) => {
+    try {
+      const automationResults = [];
+
+      // Process auto-approve products
+      for (const product of autoApproveProducts) {
+        try {
+          const response = await fetch('/api/woocommerce/import', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              products: [{
+                ...product,
+                targetCategoryId: product.aiSuggestedCategory || product.category,
+                status: 'approved',
+                automationAction: 'auto-approve'
+              }],
+            }),
+          });
+
+          if (response.ok) {
+            automationResults.push({ product: product.name, action: 'auto-approved', success: true });
+          } else {
+            automationResults.push({ product: product.name, action: 'auto-approve-failed', success: false });
+          }
+        } catch (error) {
+          console.error(`Auto-approve failed for ${product.name}:`, error);
+          automationResults.push({ product: product.name, action: 'auto-approve-error', success: false });
+        }
+      }
+
+      // Process auto-pending products
+      for (const product of autoPendingProducts) {
+        try {
+          const response = await fetch('/api/woocommerce/import', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              products: [{
+                ...product,
+                targetCategoryId: product.aiSuggestedCategory || product.category,
+                status: 'pending',
+                automationAction: 'auto-pending'
+              }],
+            }),
+          });
+
+          if (response.ok) {
+            automationResults.push({ product: product.name, action: 'auto-pending', success: true });
+          } else {
+            automationResults.push({ product: product.name, action: 'auto-pending-failed', success: false });
+          }
+        } catch (error) {
+          console.error(`Auto-pending failed for ${product.name}:`, error);
+          automationResults.push({ product: product.name, action: 'auto-pending-error', success: false });
+        }
+      }
+
+      // Show automation results
+      const successCount = automationResults.filter(r => r.success).length;
+      const failCount = automationResults.filter(r => !r.success).length;
+
+      if (successCount > 0) {
+        toast({
+          title: "Smart Automation Executed",
+          description: `${successCount} products automatically processed (${autoApproveProducts.length} approved, ${autoPendingProducts.length} pending)${failCount > 0 ? `, ${failCount} failed` : ''}`,
+        });
+
+        // Refresh the data
+        queryClient.invalidateQueries({ queryKey: ['/api/product-management'] });
+      }
+
+    } catch (error) {
+      console.error('Automation execution failed:', error);
+      toast({
+        title: "Automation Failed",
+        description: "Smart automation encountered an error. Please check the logs.",
+        variant: "destructive",
+      });
     }
   };
 
@@ -2252,6 +2390,125 @@ export default function ProductManagement() {
                 </Button>
               </div>
               
+              {/* AI Automation Controls */}
+              <div className="mt-4 p-4 bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 border border-purple-200 dark:border-purple-800 rounded-lg">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <Brain className="w-5 h-5 text-purple-600" />
+                    <h3 className="font-semibold text-purple-800 dark:text-purple-200">Smart Automation Framework</h3>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-purple-700 dark:text-purple-300">Automation</span>
+                    <Switch
+                      checked={aiAutomationEnabled}
+                      onCheckedChange={setAiAutomationEnabled}
+                      className="data-[state=checked]:bg-purple-600"
+                    />
+                  </div>
+                </div>
+                
+                {aiAutomationEnabled && (
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {/* High Confidence Auto-Approve */}
+                    <div className="p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="w-4 h-4 text-green-600" />
+                          <span className="text-sm font-medium text-green-800 dark:text-green-200">High Confidence</span>
+                        </div>
+                        <Switch
+                          checked={autoApproveHigh}
+                          onCheckedChange={setAutoApproveHigh}
+                          size="sm"
+                          className="data-[state=checked]:bg-green-600"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-green-700 dark:text-green-300">Threshold:</span>
+                          <span className="text-xs font-mono bg-green-100 dark:bg-green-800 px-1 rounded">{highConfidenceThreshold}%+</span>
+                        </div>
+                        <Slider
+                          value={[highConfidenceThreshold]}
+                          onValueChange={(value) => setHighConfidenceThreshold(value[0])}
+                          min={70}
+                          max={95}
+                          step={5}
+                          className="w-full"
+                        />
+                        <p className="text-xs text-green-600 dark:text-green-400">
+                          → Auto-approve to "Approved" status
+                        </p>
+                      </div>
+                    </div>
+                    
+                    {/* Medium Confidence Auto-Pending */}
+                    <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center gap-2">
+                          <Clock className="w-4 h-4 text-yellow-600" />
+                          <span className="text-sm font-medium text-yellow-800 dark:text-yellow-200">Medium Confidence</span>
+                        </div>
+                        <Switch
+                          checked={autoPendingMedium}
+                          onCheckedChange={setAutoPendingMedium}
+                          size="sm"
+                          className="data-[state=checked]:bg-yellow-600"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-yellow-700 dark:text-yellow-300">Threshold:</span>
+                          <span className="text-xs font-mono bg-yellow-100 dark:bg-yellow-800 px-1 rounded">{mediumConfidenceThreshold}%+</span>
+                        </div>
+                        <Slider
+                          value={[mediumConfidenceThreshold]}
+                          onValueChange={(value) => setMediumConfidenceThreshold(value[0])}
+                          min={50}
+                          max={80}
+                          step={5}
+                          className="w-full"
+                        />
+                        <p className="text-xs text-yellow-600 dark:text-yellow-400">
+                          → Auto-import to "Pending" status
+                        </p>
+                      </div>
+                    </div>
+                    
+                    {/* Low Confidence Manual Review */}
+                    <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center gap-2">
+                          <AlertTriangle className="w-4 h-4 text-red-600" />
+                          <span className="text-sm font-medium text-red-800 dark:text-red-200">Low Confidence</span>
+                        </div>
+                        <Switch
+                          checked={manualReviewLow}
+                          onCheckedChange={setManualReviewLow}
+                          size="sm"
+                          className="data-[state=checked]:bg-red-600"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-red-700 dark:text-red-300">Below:</span>
+                          <span className="text-xs font-mono bg-red-100 dark:bg-red-800 px-1 rounded">{mediumConfidenceThreshold}%</span>
+                        </div>
+                        <p className="text-xs text-red-600 dark:text-red-400">
+                          → Hold in "Preview" for manual review
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                
+                {!aiAutomationEnabled && (
+                  <p className="text-sm text-gray-600 dark:text-gray-400 text-center py-2">
+                    AI automation is disabled. All products will require manual review.
+                  </p>
+                )}
+              </div>
+              
               {/* Status Tabs for Import Manager */}
               <div className="flex gap-2 mt-4">
                 <Button
@@ -2321,29 +2578,57 @@ export default function ProductManagement() {
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Button 
-                            onClick={() => {
-                              if (selectedPreviewProducts.length > 0) {
-                                handleImport();
-                              } else {
-                                fetchPreviewProducts();
+                          <div className="flex gap-2">
+                            <Button 
+                              onClick={() => {
+                                if (selectedPreviewProducts.length > 0) {
+                                  handleImport();
+                                } else {
+                                  fetchPreviewProducts();
+                                }
+                              }}
+                              disabled={previewLoading}
+                              style={{ backgroundColor: 'var(--primary-color)' }}
+                            >
+                              {previewLoading ? (
+                                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                              ) : selectedPreviewProducts.length > 0 ? (
+                                <Download className="w-4 h-4 mr-2" />
+                              ) : (
+                                <RefreshCw className="w-4 h-4 mr-2" />
+                              )}
+                              {selectedPreviewProducts.length > 0 
+                                ? `Import Selected (${selectedPreviewProducts.length})`
+                                : 'Import Products'
                               }
-                            }}
-                            disabled={previewLoading}
-                            style={{ backgroundColor: 'var(--primary-color)' }}
-                          >
-                            {previewLoading ? (
-                              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                            ) : selectedPreviewProducts.length > 0 ? (
-                              <Download className="w-4 h-4 mr-2" />
-                            ) : (
-                              <RefreshCw className="w-4 h-4 mr-2" />
+                            </Button>
+                            
+                            {/* Smart Import Button - Executes automation rules */}
+                            {aiAutomationEnabled && previewProducts.length > 0 && (
+                              <Button 
+                                onClick={async () => {
+                                  const autoApproveProducts = previewProducts.filter(p => p.automationAction === 'auto-approve');
+                                  const autoPendingProducts = previewProducts.filter(p => p.automationAction === 'auto-pending');
+                                  
+                                  if (autoApproveProducts.length > 0 || autoPendingProducts.length > 0) {
+                                    await executeAutomatedImport(autoApproveProducts, autoPendingProducts);
+                                  } else {
+                                    toast({
+                                      title: "No Auto-Import Products",
+                                      description: "No products meet the automation criteria. Adjust confidence thresholds or review manually.",
+                                      variant: "destructive",
+                                    });
+                                  }
+                                }}
+                                disabled={previewLoading || isProcessing}
+                                variant="outline"
+                                className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 border-purple-300 dark:border-purple-700 text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-800/30"
+                              >
+                                <Brain className="w-4 h-4 mr-2" />
+                                Smart Import ({previewProducts.filter(p => p.automationAction && p.automationAction !== 'manual-review').length})
+                              </Button>
                             )}
-                            {selectedPreviewProducts.length > 0 
-                              ? `Import Selected (${selectedPreviewProducts.length})`
-                              : 'Import Products'
-                            }
-                          </Button>
+                          </div>
                           {selectedPreviewProducts.length > 0 && (
                             <div className="text-sm text-gray-600 dark:text-gray-400">
                               {selectedPreviewProducts.length} products selected for import.
@@ -2464,6 +2749,20 @@ export default function ProductManagement() {
                                         <Badge className="text-xs bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
                                           <Zap className="w-3 h-3 mr-1" />
                                           Smart
+                                        </Badge>
+                                      )}
+                                      
+                                      {/* Automation Action Badge */}
+                                      {product.automationAction && product.automationAction !== 'manual-review' && (
+                                        <Badge 
+                                          className={`text-xs ${
+                                            product.automationAction === 'auto-approve' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
+                                            product.automationAction === 'auto-pending' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200' :
+                                            'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200'
+                                          }`}
+                                        >
+                                          {product.automationAction === 'auto-approve' ? '🚀 Auto-Approve' :
+                                           product.automationAction === 'auto-pending' ? '⏳ Auto-Pending' : 'Manual'}
                                         </Badge>
                                       )}
                                     </div>
