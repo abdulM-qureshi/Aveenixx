@@ -225,10 +225,10 @@ export default function CategoriesPage() {
   const getSubcategoriesForCategory = (categoryName: string, categoryId?: number) => {
     if (!apiSubcategories.length) return [];
     
-    // Filter subcategories by proper parent-child relationship using parentId
+    // Filter subcategories by proper parent-child relationship using parent_id
     const subcategories = apiSubcategories.filter((sub: any) => {
-      // Only use the correct parentId relationship - no fallback matching
-      return categoryId && sub.parentId === categoryId;
+      // Only use the correct parent_id relationship - no fallback matching  
+      return categoryId && sub.parent_id === categoryId;
     });
 
     // Transform to UI format
@@ -649,7 +649,7 @@ export default function CategoriesPage() {
             ) : (
               <ChevronRight className="h-4 w-4 mr-2" />
             )}
-            {React.createElement(getCategoryIcon(category.iconName), { 
+            {React.createElement(getCategoryIcon(category.icon), { 
               className: "h-4 w-4 mr-2", 
               style: { color: 'var(--primary-color)' } 
             })}
@@ -883,7 +883,7 @@ export default function CategoriesPage() {
               <div>
                 <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Brands</label>
                 <div className="grid grid-cols-1 gap-2">
-                  {availableBrands.map(brand => (
+                  {availableBrands.map((brand: string) => (
                     <div key={brand} className="flex items-center space-x-2">
                       <Checkbox
                         id={brand}
