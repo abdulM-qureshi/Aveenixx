@@ -5335,7 +5335,6 @@ export default function ProductManagement() {
                       <Switch
                         checked={autoApproveHigh}
                         onCheckedChange={setAutoApproveHigh}
-                        size="sm"
                         className="data-[state=checked]:bg-green-600"
                       />
                     </div>
@@ -5369,7 +5368,6 @@ export default function ProductManagement() {
                       <Switch
                         checked={autoPendingMedium}
                         onCheckedChange={setAutoPendingMedium}
-                        size="sm"
                         className="data-[state=checked]:bg-yellow-600"
                       />
                     </div>
@@ -5403,7 +5401,6 @@ export default function ProductManagement() {
                       <Switch
                         checked={manualReviewLow}
                         onCheckedChange={setManualReviewLow}
-                        size="sm"
                         className="data-[state=checked]:bg-red-600"
                       />
                     </div>
