@@ -466,7 +466,7 @@ export default function ProductManagement() {
   const [currentPage, setCurrentPage] = useState(1);
   const [importStatus, setImportStatus] = useState<'idle' | 'importing' | 'success' | 'error'>('idle');
   const [importFilter, setImportFilter] = useState<'all' | 'unimported' | 'imported'>('all');
-  const [importManagerStatus, setImportManagerStatus] = useState<'preview' | 'pending' | 'approved' | 'published' | 'rejected'>('preview');
+  const [importManagerStatus, setImportManagerStatus] = useState<'preview' | 'pending' | 'approved' | 'published' | 'rejected' | 'quality-control'>('preview');
 
   // Enhanced Import Configuration State
   const [batchSize, setBatchSize] = useState(10);
@@ -2484,8 +2484,11 @@ export default function ProductManagement() {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem 
                       onClick={() => {
+                        console.log('Quality Control clicked! Setting status to quality-control');
+                        console.log('Current importManagerStatus:', importManagerStatus);
                         // Show Quality Control in Import Manager content area
                         setImportManagerStatus('quality-control');
+                        console.log('Status set to quality-control');
                       }}
                       className="flex items-center gap-2"
                     >
@@ -3305,8 +3308,15 @@ export default function ProductManagement() {
                 
                 // Handle Quality Control mode
                 if (importManagerStatus === 'quality-control') {
+                  console.log('Quality Control mode activated!');
                   return (
                     <div className="space-y-4">
+                      <div className="mb-4 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+                        <h3 className="text-lg font-semibold mb-2 text-blue-900 dark:text-blue-100">🛡️ Quality Control Dashboard</h3>
+                        <p className="text-blue-700 dark:text-blue-300 text-sm">
+                          Comprehensive quality control system for product validation and filtering
+                        </p>
+                      </div>
                       <QualityControlSettings />
                     </div>
                   );
