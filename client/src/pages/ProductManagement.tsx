@@ -2111,6 +2111,27 @@ export default function ProductManagement() {
 
         {/* Import Tab */}
         <TabsContent value="import" className="space-y-5">
+
+
+          {/* Unified WooCommerce Import Dashboard */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <ExternalLink className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                WooCommerce Import Dashboard
+              </CardTitle>
+              <CardDescription>
+                Complete WooCommerce integration with connection status, import controls, and activity tracking
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+                {/* Connection Status Section */}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+                    <h3 className="font-medium">Connection Status</h3>
+                  </div>
                   
                   {testLoading ? (
                     <div className="flex items-center gap-2 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded">
