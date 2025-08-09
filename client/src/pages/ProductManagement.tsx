@@ -2239,7 +2239,12 @@ export default function ProductManagement() {
                     <h3 className="font-medium">Import Products</h3>
                   </div>
                   
-                  {connectionTest?.success && (
+                  {!woocommerceDashboardConnected ? (
+                    <div className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900/20 border border-gray-200 dark:border-gray-800 rounded">
+                      <XCircle className="w-4 h-4 text-gray-600" />
+                      <span className="text-sm text-gray-600 dark:text-gray-400">Import controls disabled - Dashboard disconnected</span>
+                    </div>
+                  ) : connectionTest?.success && (
                     <div className="space-y-3">
                       {/* Compact Horizontal Configuration */}
                       <div className="space-y-2">
@@ -2430,6 +2435,12 @@ export default function ProductManagement() {
                     <h3 className="font-medium">Today's Import Activity</h3>
                   </div>
                   
+                  {!woocommerceDashboardConnected ? (
+                    <div className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900/20 border border-gray-200 dark:border-gray-800 rounded">
+                      <XCircle className="w-4 h-4 text-gray-600" />
+                      <span className="text-sm text-gray-600 dark:text-gray-400">Activity tracking disabled - Dashboard disconnected</span>
+                    </div>
+                  ) : (
                   <div className="space-y-2">
                     {/* Imported Today - Enhanced with batch info */}
                     <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
@@ -2490,6 +2501,7 @@ export default function ProductManagement() {
                       </p>
                     </div>
                   </div>
+                  )}
                 </div>
               </div>
             </CardContent>
