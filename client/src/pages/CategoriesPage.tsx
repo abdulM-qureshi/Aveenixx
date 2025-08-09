@@ -398,6 +398,7 @@ export default function CategoriesPage() {
         id: product.id,
         name: product.name,
         image: product.imageUrl || '/placeholder-product.jpg',
+        imageUrl: product.imageUrl || '/placeholder-product.jpg', // Add this for ProductCard compatibility
         images: [product.imageUrl || '/placeholder-product.jpg'],
         price: parseFloat(product.price) || 0,
         originalPrice: product.originalPrice ? parseFloat(product.originalPrice) : parseFloat(product.price),
@@ -413,7 +414,8 @@ export default function CategoriesPage() {
         description: product.description || '',
         category: categoryName,
         isOnSale: product.isOnSale || (product.originalPrice && parseFloat(product.originalPrice) > parseFloat(product.price)),
-        createdAt: product.createdAt
+        createdAt: product.createdAt,
+        discountPercentage: product.discountPercentage || 0
       };
     });
   }, [apiProducts]);
