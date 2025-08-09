@@ -66,7 +66,6 @@ export function UniversalSourceManager({
               <Switch
                 checked={isConnected}
                 onCheckedChange={() => onToggleConnection(source.id)}
-                size="sm"
               />
               <Button
                 variant="ghost"
