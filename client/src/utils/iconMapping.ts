@@ -1,10 +1,11 @@
 // Icon mapping utility for converting backend icon names to Lucide React components
 import {
-  Zap, Shirt, Home, Dumbbell, Car, Book, Heart, Baby,
-  Trophy, Briefcase, Flame, Utensils, Layers, Backpack,
+  Zap, Shirt, Home, Dumbbell, Car, BookOpen, Heart, Baby,
+  Crown, Briefcase, Palette, Utensils, Wrench, Luggage,
   Camera, Headphones, Laptop, Smartphone, Scale,
   ShoppingCart, Gift, Sparkles, User, Settings,
-  Star, Clock, MapPin, Phone, Mail, Shield
+  Star, Clock, MapPin, Phone, Mail, Shield, 
+  Factory, Gem, Music, PartyPopper, Church, Gamepad2, Layers, Trophy
 } from 'lucide-react';
 
 // Map of icon names to Lucide React components
@@ -29,9 +30,10 @@ export const iconMapping: { [key: string]: any } = {
   'car': Car,
   
   // Books & Media
-  'book': Book,
+  'book': BookOpen,
+  'book-open': BookOpen,
   
-  // Health & Beauty
+  // Health & Beauty & Pet Supplies
   'heart': Heart,
   
   // Baby & Kids
@@ -39,21 +41,33 @@ export const iconMapping: { [key: string]: any } = {
   
   // Jewelry & Accessories
   'trophy': Trophy,
+  'gem': Gem,
   
   // Office & Business
   'briefcase': Briefcase,
   
   // Arts & Crafts
-  'flame': Flame,
+  'flame': Palette, // Changed from Flame to more appropriate Palette
+  'palette': Palette,
   
   // Food & Beverages
   'utensils': Utensils,
   
   // Tools & Hardware
   'layers': Layers,
+  'wrench': Wrench,
   
   // Travel & Luggage
-  'backpack': Backpack,
+  'backpack': Luggage, // Changed from Backpack to more appropriate Luggage
+  'luggage': Luggage,
+  
+  // Additional category icons
+  'crown': Crown,
+  'factory': Factory,
+  'music': Music,
+  'party-popper': PartyPopper,
+  'church': Church,
+  'gamepad-2': Gamepad2,
   
   // General purpose icons
   'scale': Scale,
