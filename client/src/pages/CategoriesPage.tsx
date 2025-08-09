@@ -121,27 +121,123 @@ export default function CategoriesPage() {
     return iconMap[categoryName] || Layers;
   };
 
-  // Helper function to get subcategories based on category name
-  const getSubcategoriesForCategory = (categoryName: string) => {
-    const subcategoryMap: { [key: string]: any[] } = {
-      'Electronics': [
-        { id: 'laptops', name: 'Laptops', icon: Laptop, productCount: 89, trending: false },
-        { id: 'smartphones', name: 'Smartphones', icon: Smartphone, productCount: 156, trending: true },
-        { id: 'headphones', name: 'Headphones', icon: Headphones, productCount: 203, trending: false },
-        { id: 'cameras', name: 'Cameras', icon: Camera, productCount: 74, trending: false }
-      ],
-      'Fashion': [
-        { id: 'mens', name: "Men's Clothing", icon: Shirt, productCount: 234, trending: false },
-        { id: 'womens', name: "Women's Clothing", icon: Shirt, productCount: 445, trending: true },
-        { id: 'shoes', name: 'Shoes', icon: Layers, productCount: 213, trending: false }
-      ],
-      'Home & Garden': [
-        { id: 'furniture', name: 'Furniture', icon: Home, productCount: 123, trending: false },
-        { id: 'decor', name: 'Home Decor', icon: Home, productCount: 234, trending: false },
-        { id: 'kitchen', name: 'Kitchen', icon: Utensils, productCount: 210, trending: true }
-      ]
+  // Helper function to get icon for subcategory
+  const getSubcategoryIcon = (subcategoryName: string) => {
+    const iconMap: { [key: string]: any } = {
+      // Electronics subcategories
+      'Laptops': Laptop,
+      'Computers': Laptop,
+      'Smartphones': Smartphone,
+      'Mobile Phones': Smartphone,
+      'Headphones': Headphones,
+      'Audio': Headphones,
+      'Cameras': Camera,
+      'Photography': Camera,
+      'Gaming': Baby,
+      'Video Games': Baby,
+      'Wearable Tech': Smartphone,
+      'Smart Home': Home,
+      'Tablets': Laptop,
+      'TV & Video': Camera,
+      'Networking': Zap,
+      
+      // Fashion subcategories
+      "Men's Clothing": Shirt,
+      "Women's Clothing": Shirt,
+      'Shoes': Layers,
+      'Footwear': Layers,
+      'Accessories': Trophy,
+      'Bags': Backpack,
+      'Jewelry': Trophy,
+      'Watches': Trophy,
+      'Sunglasses': Eye,
+      'Activewear': Dumbbell,
+      
+      // Home & Garden
+      'Furniture': Home,
+      'Home Decor': Home,
+      'Kitchen': Utensils,
+      'Appliances': Home,
+      'Bedding': Home,
+      'Bath': Home,
+      'Garden': Layers,
+      'Tools': Layers,
+      'Storage': Home,
+      'Lighting': Zap,
+      
+      // Health & Beauty
+      'Skincare': Heart,
+      'Makeup': Heart,
+      'Hair Care': Heart,
+      'Personal Care': Heart,
+      'Vitamins': Heart,
+      'Medical': Heart,
+      
+      // Sports & Outdoors
+      'Exercise & Fitness': Dumbbell,
+      'Outdoor Recreation': Dumbbell,
+      'Team Sports': Dumbbell,
+      'Water Sports': Dumbbell,
+      'Winter Sports': Dumbbell,
+      'Hunting': Dumbbell,
+      'Fishing': Dumbbell,
+      
+      // Automotive
+      'Car Accessories': Car,
+      'Car Electronics': Car,
+      'Car Care': Car,
+      'Motorcycle': Car,
+      'Auto Parts': Car,
+      'Tires': Car,
+      
+      // Books & Media
+      'Books': Book,
+      'E-books': Book,
+      'Audiobooks': Book,
+      'Movies': Camera,
+      'Music': Heart,
+      'Magazines': Book,
+      
+      // Toys & Games
+      'Action Figures': Baby,
+      'Board Games': Baby,
+      'Educational': Baby,
+      'Dolls': Baby,
+      'Building Sets': Baby,
+      'Outdoor Play': Baby,
+      
+      // Office & Business
+      'Office Supplies': Briefcase,
+      'Office Furniture': Briefcase,
+      'Office Electronics': Briefcase,
+      'Software': Briefcase,
+      
+      // Other categories
+      'Pet Food': Heart,
+      'Pet Toys': Heart,
+      'Pet Care': Heart,
+      'Baby Gear': Baby,
+      'Baby Clothing': Baby,
+      'Baby Feeding': Baby,
+      'Fine Jewelry': Trophy,
+      'Fashion Jewelry': Trophy,
+      'Power Tools': Layers,
+      'Hand Tools': Layers,
+      'Hardware': Layers,
+      'Industrial Equipment': Zap,
+      'Scientific Instruments': Zap,
+      'Musical Instruments': Heart,
+      'Audio Equipment': Headphones,
+      'Collectibles': Trophy,
+      'Antiques': Trophy,
+      'Party Supplies': Flame,
+      'Event Planning': Flame,
+      'Travel Accessories': Backpack,
+      'Luggage': Backpack,
+      'Religious Items': Heart,
+      'Spiritual': Heart
     };
-    return subcategoryMap[categoryName] || [];
+    return iconMap[subcategoryName] || Layers;
   };
 
   // Fallback categories for loading state - moved before API fetch to avoid hoisting issues
@@ -214,9 +310,47 @@ export default function CategoriesPage() {
     },
   });
 
+  // Fetch subcategories from API
+  const { data: apiSubcategories = [], isLoading: subcategoriesLoading } = useQuery({
+    queryKey: ['/api/subcategories'],
+    queryFn: async () => {
+      const response = await fetch('/api/subcategories');
+      if (!response.ok) throw new Error('Failed to fetch subcategories');
+      return response.json();
+    },
+  });
+
+  // Helper function to get subcategories for a category from API data
+  const getSubcategoriesForCategory = (categoryName: string, categoryId?: number) => {
+    if (!apiSubcategories.length) return [];
+    
+    // Filter subcategories by parent category
+    const subcategories = apiSubcategories.filter((sub: any) => {
+      // Try multiple matching strategies
+      if (categoryId && sub.categoryId === categoryId) return true;
+      if (sub.category?.name === categoryName) return true;
+      if (sub.parentCategory === categoryName) return true;
+      
+      // Fallback: match by category name patterns
+      const subCategoryName = sub.category?.name || '';
+      if (subCategoryName.includes(categoryName) || categoryName.includes(subCategoryName)) return true;
+      
+      return false;
+    });
+
+    // Transform to UI format
+    return subcategories.map((sub: any) => ({
+      id: sub.slug || sub.name.toLowerCase().replace(/\s+/g, '-'),
+      name: sub.name,
+      icon: getSubcategoryIcon(sub.name),
+      productCount: sub.productCount || 0,
+      trending: sub.productCount > 50 // Mark as trending if high product count
+    }));
+  };
+
   // Transform API categories to include UI data (icons, subcategories, etc.)
   const categories = useMemo(() => {
-    if (categoriesLoading) return fallbackCategories;
+    if (categoriesLoading || subcategoriesLoading) return fallbackCategories;
     
     // Filter out uncategorized and deduplicate categories by name using Set
     const filteredCategories = apiCategories.filter((cat: any) => 
@@ -232,9 +366,9 @@ export default function CategoriesPage() {
       name: cat.name,
       icon: getCategoryIcon(cat.name),
       productCount: cat.productCount || 0,
-      subcategories: getSubcategoriesForCategory(cat.name)
+      subcategories: getSubcategoriesForCategory(cat.name, cat.id)
     }));
-  }, [apiCategories, categoriesLoading]);
+  }, [apiCategories, apiSubcategories, categoriesLoading, subcategoriesLoading]);
 
   // Using only real approved products from API - no mock data
 
