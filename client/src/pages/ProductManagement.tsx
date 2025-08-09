@@ -2434,32 +2434,29 @@ export default function ProductManagement() {
                   <div className="flex items-center gap-2 flex-shrink-0">
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Import:</span>
                     <select 
-                      className="px-2 py-1 text-xs border rounded bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600"
-                      defaultValue="10"
-                    >
-                      <option value="10">10</option>
-                      <option value="20">20</option>
-                      <option value="50">50</option>
-                    </select>
-                    <span className="text-xs text-gray-600 dark:text-gray-400">products</span>
-                    <label className="flex items-center gap-1 cursor-pointer">
-                      <Checkbox className="w-3 h-3" />
-                      <span className="text-xs text-gray-600 dark:text-gray-400">Auto</span>
-                    </label>
-                    <Button variant="outline" size="sm" className="h-6 px-2 text-xs">
-                      Custom
-                    </Button>
-                    <Button
-                      size="sm"
-                      className="h-6 px-2 text-xs"
-                      style={{ backgroundColor: 'var(--primary-color)' }}
-                      onClick={() => {
-                        console.log('Download products clicked');
+                      className="px-3 py-1 text-xs border rounded bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 min-w-[160px]"
+                      defaultValue="download-10"
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        console.log('Download option selected:', value);
+                        
+                        if (value.startsWith('download-')) {
+                          const quantity = value.split('-')[1];
+                          console.log(`Download ${quantity} products`);
+                        } else if (value === 'custom') {
+                          console.log('Custom download dialog');
+                        } else if (value === 'auto') {
+                          console.log('Auto import enabled');
+                        }
                       }}
                     >
-                      <Download className="w-3 h-3 mr-1" />
-                      Download Products
-                    </Button>
+                      <option value="download-10">Download 10 Products</option>
+                      <option value="download-20">Download 20 Products</option>
+                      <option value="download-50">Download 50 Products</option>
+                      <option value="download-100">Download 100 Products</option>
+                      <option value="custom">Custom Download...</option>
+                      <option value="auto">Auto Import (Background)</option>
+                    </select>
                   </div>
                 </div>
               </div>
