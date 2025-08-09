@@ -1039,8 +1039,8 @@ export default function ProductManagement() {
   });
 
   // Filter WooCommerce products based on import status
-  const filteredWooProducts = wooProducts.filter((product: WooCommerceProduct) => {
-    const isImported = importedIds.includes(product.id.toString());
+  const filteredWooProducts = previewProducts.filter((product: any) => {
+    const isImported = importedIds.includes(product.id?.toString() || product.wooId?.toString());
     
     if (importFilter === 'imported') return isImported;
     if (importFilter === 'unimported') return !isImported;
@@ -3609,14 +3609,14 @@ export default function ProductManagement() {
 
 
         {/* Standard Product Management Tabs */}
-        <TabsContent value={activeTab} className="space-y-4" style={{display: ['intelligence', 'import', 'affiliate', 'dropship', 'physical', 'consumable', 'service', 'digital', 'custom', 'multivendor'].includes(activeTab) ? 'none' : 'block'}}>
+        <TabsContent value={activeTab} className="space-y-4" style={{display: ['intelligence', 'import', 'csv-upload', 'affiliate', 'dropship', 'physical', 'consumable', 'service', 'digital', 'custom', 'multivendor'].includes(activeTab) ? 'none' : 'block'}}>
           {/* Import tab functionality is handled by dedicated Import TabsContent above */}
           {(
             <>
 
 
               {/* Products List for Import Manager status tabs only (exclude main tabs and management interface tabs) */}
-              {activeTab !== 'categories' && activeTab !== 'product-types' && activeTab !== 'products' && activeTab !== 'import' && (
+              {activeTab !== 'categories' && activeTab !== 'product-types' && activeTab !== 'products' && activeTab !== 'import' && activeTab !== 'csv-upload' && (
                 isLoading ? (
                   <Card>
                     <CardContent className="p-8 text-center">
