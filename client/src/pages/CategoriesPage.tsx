@@ -633,7 +633,7 @@ export default function CategoriesPage() {
             ) : (
               <ChevronRight className="h-4 w-4 mr-2" />
             )}
-            {React.createElement(getCategoryIcon(category.icon), { 
+            {React.createElement(category.icon, { 
               className: "h-4 w-4 mr-2", 
               style: { color: 'var(--primary-color)' } 
             })}
