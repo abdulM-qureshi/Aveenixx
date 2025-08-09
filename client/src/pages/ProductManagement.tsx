@@ -1671,14 +1671,10 @@ export default function ProductManagement() {
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center gap-3 mb-4">
           {/* Main Navigation Tabs - User Requested Order */}
-          <TabsList className="grid grid-cols-5">
+          <TabsList className="grid grid-cols-4">
             <TabsTrigger value="import" className="flex items-center gap-2">
               <Download className="w-4 h-4" />
               Import
-            </TabsTrigger>
-            <TabsTrigger value="csv-upload" className="flex items-center gap-2">
-              <Upload className="w-4 h-4" />
-              CSV Upload
             </TabsTrigger>
             <TabsTrigger value="products" className="flex items-center gap-2">
               <Package className="w-4 h-4" />
