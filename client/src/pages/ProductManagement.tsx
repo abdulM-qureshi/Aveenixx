@@ -2825,15 +2825,89 @@ export default function ProductManagement() {
                   );
                 }
                 
-                // Handle Preview mode separately
+                // Handle Preview mode separately - content changes based on selected source
                 if (importManagerStatus === 'preview') {
+                  // CSV Upload Interface
+                  if (selectedSource === 'csv_upload') {
+                    return (
+                      <div className="space-y-4">
+                        <div className="flex justify-between items-center">
+                          <div>
+                            <h3 className="text-lg font-semibold">CSV Product Upload</h3>
+                            <p className="text-gray-600 dark:text-gray-400">
+                              Upload and preview products from CSV files before importing
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Button 
+                              onClick={() => {
+                                // Handle CSV upload
+                                console.log('CSV Upload clicked');
+                              }}
+                              style={{ backgroundColor: 'var(--primary-color)' }}
+                            >
+                              <Upload className="w-4 h-4 mr-2" />
+                              Upload CSV File
+                            </Button>
+                          </div>
+                        </div>
+                        
+                        {/* CSV Upload Area */}
+                        <div className="border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg p-8 text-center">
+                          <Upload className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                          <h3 className="text-lg font-medium mb-2">Upload CSV Product File</h3>
+                          <p className="text-gray-600 dark:text-gray-400 mb-4">
+                            Drag and drop your CSV file here, or click to browse
+                          </p>
+                          <div className="flex justify-center gap-2">
+                            <Button variant="outline">
+                              <FileText className="w-4 h-4 mr-2" />
+                              Choose File
+                            </Button>
+                            <Button variant="outline">
+                              <Download className="w-4 h-4 mr-2" />
+                              Download Template
+                            </Button>
+                          </div>
+                          <p className="text-sm text-gray-500 mt-4">
+                            Supported formats: CSV, Excel (.xlsx). Maximum file size: 10MB
+                          </p>
+                        </div>
+                        
+                        {/* CSV Format Guide */}
+                        <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+                          <h4 className="font-medium mb-2 text-blue-900 dark:text-blue-100">CSV Format Requirements</h4>
+                          <div className="text-sm text-blue-700 dark:text-blue-300 space-y-1">
+                            <p>• Required columns: name, price, description, category</p>
+                            <p>• Optional columns: sku, stock_quantity, weight, dimensions, images</p>
+                            <p>• Image URLs should be comma-separated if multiple</p>
+                            <p>• Categories should match existing categories or will be auto-created</p>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  }
+                  
+                  // WooCommerce Preview (default)
                   return (
                     <div className="space-y-4">
                       <div className="flex justify-between items-center">
                         <div>
-                          <h3 className="text-lg font-semibold">WooCommerce Product Preview</h3>
+                          <h3 className="text-lg font-semibold">
+                            {selectedSource === 'woocommerce' ? 'WooCommerce Product Preview' :
+                             selectedSource === 'shopify' ? 'Shopify Product Preview' :
+                             selectedSource === 'amazon' ? 'Amazon Product Preview' :
+                             selectedSource === 'aliexpress' ? 'AliExpress Product Preview' :
+                             selectedSource === 'custom_api' ? 'Custom API Product Preview' :
+                             'Product Preview'}
+                          </h3>
                           <p className="text-gray-600 dark:text-gray-400">
-                            Preview and select products from WooCommerce before importing
+                            Preview and select products from {selectedSource === 'woocommerce' ? 'WooCommerce' :
+                                                            selectedSource === 'shopify' ? 'Shopify' :
+                                                            selectedSource === 'amazon' ? 'Amazon' :
+                                                            selectedSource === 'aliexpress' ? 'AliExpress' :
+                                                            selectedSource === 'custom_api' ? 'your custom API' :
+                                                            'your selected source'} before importing
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
