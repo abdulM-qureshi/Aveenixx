@@ -488,6 +488,7 @@ export default function ProductManagement() {
   const [previewProducts, setPreviewProducts] = useState([]);
   const [selectedPreviewProducts, setSelectedPreviewProducts] = useState<string[]>([]);
   const [previewLoading, setPreviewLoading] = useState(false);
+  const [selectedImportOption, setSelectedImportOption] = useState('10');
 
   const [isProcessing, setIsProcessing] = useState(false);
   
@@ -631,6 +632,85 @@ export default function ProductManagement() {
       setSelectedPreviewProducts([]);
     } else {
       setSelectedPreviewProducts(newProducts.map(p => p.wooId.toString()));
+    }
+  };
+
+  const handleDownloadProducts = async () => {
+    try {
+      if (selectedImportOption === 'auto') {
+        // Handle Auto Import
+        console.log('Starting Auto Import (Every 5 Min)...');
+        const response = await fetch('/api/woocommerce/auto-import', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            enabled: true,
+            interval: 300000, // 5 minutes
+            batchSize: 10
+          })
+        });
+        
+        if (response.ok) {
+          const data = await response.json();
+          console.log('Auto Import enabled:', data);
+          toast({
+            title: "Auto Import Started",
+            description: "Background import will check for new products every 5 minutes.",
+          });
+        } else {
+          throw new Error('Failed to enable auto import');
+        }
+      } else if (selectedImportOption === 'custom') {
+        // Handle Custom Download
+        const customQuantity = prompt('Enter number of products to download:', '25');
+        if (customQuantity && !isNaN(parseInt(customQuantity))) {
+          const quantity = parseInt(customQuantity);
+          await downloadProducts(quantity);
+        }
+      } else {
+        // Handle standard quantity downloads
+        const quantity = parseInt(selectedImportOption);
+        await downloadProducts(quantity);
+      }
+    } catch (error) {
+      console.error('Download error:', error);
+      toast({
+        title: "Download Failed",
+        description: error instanceof Error ? error.message : 'Failed to download products',
+        variant: "destructive",
+      });
+    }
+  };
+
+  const downloadProducts = async (quantity: number) => {
+    console.log(`Starting download of ${quantity} products...`);
+    setPreviewLoading(true);
+    
+    try {
+      const response = await fetch('/api/woocommerce/preview', {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      
+      if (response.ok) {
+        const data = await response.json();
+        if (data.success && data.products) {
+          const productsToImport = data.products.slice(0, quantity);
+          setPreviewProducts(productsToImport);
+          setImportManagerStatus('preview');
+          
+          toast({
+            title: "Products Downloaded",
+            description: `Successfully loaded ${productsToImport.length} products for preview.`,
+          });
+        } else {
+          throw new Error(data.error || 'Failed to fetch products');
+        }
+      } else {
+        throw new Error('Network error');
+      }
+    } finally {
+      setPreviewLoading(false);
     }
   };
 
@@ -2434,90 +2514,26 @@ export default function ProductManagement() {
                   <div className="flex items-center gap-2 flex-shrink-0">
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Import:</span>
                     <select 
-                      className="px-3 py-1 text-xs border rounded bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 min-w-[160px]"
-                      defaultValue="download-10"
-                      onChange={async (e) => {
-                        const value = e.target.value;
-                        
-                        if (value.startsWith('download-')) {
-                          const quantity = parseInt(value.split('-')[1]);
-                          try {
-                            console.log(`Starting download of ${quantity} products...`);
-                            const response = await fetch('/api/woocommerce/preview', {
-                              method: 'GET',
-                              headers: { 'Content-Type': 'application/json' }
-                            });
-                            
-                            if (response.ok) {
-                              const data = await response.json();
-                              if (data.success && data.products) {
-                                const productsToImport = data.products.slice(0, quantity);
-                                console.log(`Downloaded ${productsToImport.length} products for import`);
-                                // Trigger actual import
-                                setPreviewProducts(productsToImport);
-                                setImportManagerStatus('preview');
-                              }
-                            }
-                          } catch (error) {
-                            console.error('Download failed:', error);
-                          }
-                        } else if (value === 'custom') {
-                          const customQuantity = prompt('Enter number of products to download:', '25');
-                          if (customQuantity && !isNaN(parseInt(customQuantity))) {
-                            const quantity = parseInt(customQuantity);
-                            try {
-                              console.log(`Starting custom download of ${quantity} products...`);
-                              const response = await fetch('/api/woocommerce/preview');
-                              if (response.ok) {
-                                const data = await response.json();
-                                if (data.success && data.products) {
-                                  const productsToImport = data.products.slice(0, quantity);
-                                  setPreviewProducts(productsToImport);
-                                  setImportManagerStatus('preview');
-                                }
-                              }
-                            } catch (error) {
-                              console.error('Custom download failed:', error);
-                            }
-                          }
-                        } else if (value === 'auto') {
-                          try {
-                            console.log('Starting Auto Import (Background)...');
-                            const response = await fetch('/api/woocommerce/auto-import', {
-                              method: 'POST',
-                              headers: { 'Content-Type': 'application/json' },
-                              body: JSON.stringify({ 
-                                enabled: true,
-                                interval: 300000, // 5 minutes
-                                batchSize: 10
-                              })
-                            });
-                            
-                            if (response.ok) {
-                              const data = await response.json();
-                              console.log('Auto Import enabled:', data);
-                              alert('Auto Import (Background) is now running!\n\nIt will check for new products every 5 minutes and automatically import them.');
-                            } else {
-                              console.error('Failed to enable auto import');
-                              alert('Failed to enable Auto Import. Please try again.');
-                            }
-                          } catch (error) {
-                            console.error('Auto import error:', error);
-                            alert('Error starting Auto Import. Please check your connection.');
-                          }
-                        }
-                        
-                        // Reset dropdown to default after action
-                        e.target.value = 'download-10';
-                      }}
+                      className="px-3 py-1 text-xs border rounded bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 min-w-[120px]"
+                      value={selectedImportOption}
+                      onChange={(e) => setSelectedImportOption(e.target.value)}
                     >
-                      <option value="download-10">Download 10 Products</option>
-                      <option value="download-20">Download 20 Products</option>
-                      <option value="download-50">Download 50 Products</option>
-                      <option value="download-100">Download 100 Products</option>
-                      <option value="custom">Custom Download...</option>
-                      <option value="auto">Auto Import (Every 5 Min)</option>
+                      <option value="10">10 Products</option>
+                      <option value="20">20 Products</option>
+                      <option value="50">50 Products</option>
+                      <option value="100">100 Products</option>
+                      <option value="custom">Custom...</option>
+                      <option value="auto">Auto (Every 5 Min)</option>
                     </select>
+                    <Button
+                      size="sm"
+                      className="h-6 px-3 text-xs"
+                      style={{ backgroundColor: 'var(--primary-color)' }}
+                      onClick={handleDownloadProducts}
+                    >
+                      <Download className="w-3 h-3 mr-1" />
+                      {selectedImportOption === 'auto' ? 'Start Auto Import' : 'Download Products'}
+                    </Button>
                   </div>
                 </div>
               </div>
