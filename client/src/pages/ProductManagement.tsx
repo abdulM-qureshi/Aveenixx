@@ -3889,16 +3889,13 @@ export default function ProductManagement() {
             value={categoryManagementTab}
             className="w-full"
             onValueChange={(value) => {
-              console.log('Inner tab changed to:', value);
               setCategoryManagementTab(value);
               // When clicking Categories tab, reset to categories list view
               if (value === 'categories') {
-                console.log('Resetting selectedCategory to null');
                 setSelectedCategory(null);
               }
               // When clicking Subcategories tab, reset to subcategories list view  
               if (value === 'subcategories') {
-                console.log('Resetting selectedSubcategory to null');
                 setSelectedSubcategory(null);
               }
             }}
