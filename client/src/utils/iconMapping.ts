@@ -5,7 +5,8 @@ import {
   Camera, Headphones, Laptop, Smartphone, Scale,
   ShoppingCart, Gift, Sparkles, User, Settings,
   Star, Clock, MapPin, Phone, Mail, Shield, 
-  Factory, Gem, Music, PartyPopper, Church, Gamepad2, Layers, Trophy
+  Factory, Gem, Music, PartyPopper, Church, Gamepad2, Layers, Trophy,
+  Coffee, PawPrint, Tent
 } from 'lucide-react';
 
 // Map of icon names to Lucide React components
@@ -35,6 +36,7 @@ export const iconMapping: { [key: string]: any } = {
   
   // Health & Beauty & Pet Supplies
   'heart': Heart,
+  'paw-print': PawPrint,
   
   // Baby & Kids
   'baby': Baby,
@@ -52,6 +54,7 @@ export const iconMapping: { [key: string]: any } = {
   
   // Food & Beverages
   'utensils': Utensils,
+  'coffee': Coffee,
   
   // Tools & Hardware
   'layers': Layers,
@@ -60,6 +63,7 @@ export const iconMapping: { [key: string]: any } = {
   // Travel & Luggage
   'backpack': Luggage, // Changed from Backpack to more appropriate Luggage
   'luggage': Luggage,
+  'tent': Tent,
   
   // Additional category icons
   'crown': Crown,
@@ -68,6 +72,7 @@ export const iconMapping: { [key: string]: any } = {
   'party-popper': PartyPopper,
   'church': Church,
   'gamepad-2': Gamepad2,
+  'gamepad2': Gamepad2, // Handle both naming conventions
   
   // General purpose icons
   'scale': Scale,
