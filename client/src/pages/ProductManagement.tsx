@@ -412,6 +412,7 @@ export default function ProductManagement() {
   const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
 
   const [rejectionDialog, setRejectionDialog] = useState<{ open: boolean; productId?: string }>({ open: false });
+  const [categoryAutomationDialog, setCategoryAutomationDialog] = useState<{ open: boolean }>({ open: false });
   const [rejectionReason, setRejectionReason] = useState('');
   const [automationSettingsDialog, setAutomationSettingsDialog] = useState<{ open: boolean }>({ open: false });
   const [automationRules, setAutomationRules] = useState({
@@ -2389,126 +2390,7 @@ export default function ProductManagement() {
 
               </div>
               
-              {/* AI Automation Controls */}
-              <div className="mt-4 p-4 bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 border border-purple-200 dark:border-purple-800 rounded-lg">
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-2">
-                    <Brain className="w-5 h-5 text-purple-600" />
-                    <h3 className="font-semibold text-purple-800 dark:text-purple-200">Smart Automation Framework</h3>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm text-purple-700 dark:text-purple-300">Automation</span>
-                    <Switch
-                      checked={aiAutomationEnabled}
-                      onCheckedChange={setAiAutomationEnabled}
-                      className="data-[state=checked]:bg-purple-600"
-                    />
-                  </div>
-                </div>
-                
-                {aiAutomationEnabled && (
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {/* High Confidence Auto-Approve */}
-                    <div className="p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2">
-                          <CheckCircle className="w-4 h-4 text-green-600" />
-                          <span className="text-sm font-medium text-green-800 dark:text-green-200">High Confidence</span>
-                        </div>
-                        <Switch
-                          checked={autoApproveHigh}
-                          onCheckedChange={setAutoApproveHigh}
-                          size="sm"
-                          className="data-[state=checked]:bg-green-600"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs text-green-700 dark:text-green-300">Threshold:</span>
-                          <span className="text-xs font-mono bg-green-100 dark:bg-green-800 px-1 rounded">{highConfidenceThreshold}%+</span>
-                        </div>
-                        <input
-                          type="range"
-                          min={70}
-                          max={95}
-                          step={5}
-                          value={highConfidenceThreshold}
-                          onChange={(e) => setHighConfidenceThreshold(Number(e.target.value))}
-                          className="w-full h-2 bg-green-200 rounded-lg appearance-none cursor-pointer"
-                        />
-                        <p className="text-xs text-green-600 dark:text-green-400">
-                          → Auto-approve to "Approved" status
-                        </p>
-                      </div>
-                    </div>
-                    
-                    {/* Medium Confidence Auto-Pending */}
-                    <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2">
-                          <Clock className="w-4 h-4 text-yellow-600" />
-                          <span className="text-sm font-medium text-yellow-800 dark:text-yellow-200">Medium Confidence</span>
-                        </div>
-                        <Switch
-                          checked={autoPendingMedium}
-                          onCheckedChange={setAutoPendingMedium}
-                          size="sm"
-                          className="data-[state=checked]:bg-yellow-600"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs text-yellow-700 dark:text-yellow-300">Threshold:</span>
-                          <span className="text-xs font-mono bg-yellow-100 dark:bg-yellow-800 px-1 rounded">{mediumConfidenceThreshold}%+</span>
-                        </div>
-                        <input
-                          type="range"
-                          min={50}
-                          max={80}
-                          step={5}
-                          value={mediumConfidenceThreshold}
-                          onChange={(e) => setMediumConfidenceThreshold(Number(e.target.value))}
-                          className="w-full h-2 bg-yellow-200 rounded-lg appearance-none cursor-pointer"
-                        />
-                        <p className="text-xs text-yellow-600 dark:text-yellow-400">
-                          → Auto-import to "Pending" status
-                        </p>
-                      </div>
-                    </div>
-                    
-                    {/* Low Confidence Manual Review */}
-                    <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2">
-                          <AlertTriangle className="w-4 h-4 text-red-600" />
-                          <span className="text-sm font-medium text-red-800 dark:text-red-200">Low Confidence</span>
-                        </div>
-                        <Switch
-                          checked={manualReviewLow}
-                          onCheckedChange={setManualReviewLow}
-                          size="sm"
-                          className="data-[state=checked]:bg-red-600"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs text-red-700 dark:text-red-300">Below:</span>
-                          <span className="text-xs font-mono bg-red-100 dark:bg-red-800 px-1 rounded">{mediumConfidenceThreshold}%</span>
-                        </div>
-                        <p className="text-xs text-red-600 dark:text-red-400">
-                          → Hold in "Preview" for manual review
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                )}
-                
-                {!aiAutomationEnabled && (
-                  <p className="text-sm text-gray-600 dark:text-gray-400 text-center py-2">
-                    AI automation is disabled. All products will require manual review.
-                  </p>
-                )}
-              </div>
+
               
               {/* Status Tabs for Import Manager */}
               <div className="flex items-center justify-between gap-2 mt-4">
@@ -2590,6 +2472,14 @@ export default function ProductManagement() {
                       <Brain className="w-4 h-4" />
                       Product Automation
                       <span className="text-xs text-gray-500 ml-auto">Ctrl+A</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem 
+                      onClick={() => setCategoryAutomationDialog({ open: true })}
+                      className="flex items-center gap-2"
+                    >
+                      <Target className="w-4 h-4" />
+                      Category Automation
+                      <span className="text-xs text-gray-500 ml-auto">Ctrl+C</span>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem 
@@ -5142,6 +5032,162 @@ export default function ProductManagement() {
                   description: "Automation rules have been updated successfully.",
                 });
                 setAutomationSettingsDialog({ open: false });
+              }}
+              style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+            >
+              Save Settings
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Category Automation Dialog */}
+      <Dialog open={categoryAutomationDialog.open} onOpenChange={(open) => setCategoryAutomationDialog({ open })}>
+        <DialogContent className="max-w-4xl">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Target className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+              Category Automation Settings
+            </DialogTitle>
+            <DialogDescription>
+              Configure smart automation framework for product categorization and approval workflows
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Smart Automation Framework */}
+            <div className="p-4 bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 border border-purple-200 dark:border-purple-800 rounded-lg">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <Brain className="w-5 h-5 text-purple-600" />
+                  <h3 className="font-semibold text-purple-800 dark:text-purple-200">Smart Automation Framework</h3>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-purple-700 dark:text-purple-300">Automation</span>
+                  <Switch
+                    checked={aiAutomationEnabled}
+                    onCheckedChange={setAiAutomationEnabled}
+                    className="data-[state=checked]:bg-purple-600"
+                  />
+                </div>
+              </div>
+              
+              {aiAutomationEnabled && (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {/* High Confidence Auto-Approve */}
+                  <div className="p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="w-4 h-4 text-green-600" />
+                        <span className="text-sm font-medium text-green-800 dark:text-green-200">High Confidence</span>
+                      </div>
+                      <Switch
+                        checked={autoApproveHigh}
+                        onCheckedChange={setAutoApproveHigh}
+                        size="sm"
+                        className="data-[state=checked]:bg-green-600"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs text-green-700 dark:text-green-300">Threshold:</span>
+                        <span className="text-xs font-mono bg-green-100 dark:bg-green-800 px-1 rounded">{highConfidenceThreshold}%+</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={70}
+                        max={95}
+                        step={5}
+                        value={highConfidenceThreshold}
+                        onChange={(e) => setHighConfidenceThreshold(Number(e.target.value))}
+                        className="w-full h-2 bg-green-200 rounded-lg appearance-none cursor-pointer"
+                      />
+                      <p className="text-xs text-green-600 dark:text-green-400">
+                        → Auto-approve to "Approved" status
+                      </p>
+                    </div>
+                  </div>
+                  
+                  {/* Medium Confidence Auto-Pending */}
+                  <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <Clock className="w-4 h-4 text-yellow-600" />
+                        <span className="text-sm font-medium text-yellow-800 dark:text-yellow-200">Medium Confidence</span>
+                      </div>
+                      <Switch
+                        checked={autoPendingMedium}
+                        onCheckedChange={setAutoPendingMedium}
+                        size="sm"
+                        className="data-[state=checked]:bg-yellow-600"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs text-yellow-700 dark:text-yellow-300">Threshold:</span>
+                        <span className="text-xs font-mono bg-yellow-100 dark:bg-yellow-800 px-1 rounded">{mediumConfidenceThreshold}%+</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={50}
+                        max={80}
+                        step={5}
+                        value={mediumConfidenceThreshold}
+                        onChange={(e) => setMediumConfidenceThreshold(Number(e.target.value))}
+                        className="w-full h-2 bg-yellow-200 rounded-lg appearance-none cursor-pointer"
+                      />
+                      <p className="text-xs text-yellow-600 dark:text-yellow-400">
+                        → Auto-import to "Pending" status
+                      </p>
+                    </div>
+                  </div>
+                  
+                  {/* Low Confidence Manual Review */}
+                  <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <AlertTriangle className="w-4 h-4 text-red-600" />
+                        <span className="text-sm font-medium text-red-800 dark:text-red-200">Low Confidence</span>
+                      </div>
+                      <Switch
+                        checked={manualReviewLow}
+                        onCheckedChange={setManualReviewLow}
+                        size="sm"
+                        className="data-[state=checked]:bg-red-600"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs text-red-700 dark:text-red-300">Below:</span>
+                        <span className="text-xs font-mono bg-red-100 dark:bg-red-800 px-1 rounded">{mediumConfidenceThreshold}%</span>
+                      </div>
+                      <p className="text-xs text-red-600 dark:text-red-400">
+                        → Hold in "Preview" for manual review
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+              
+              {!aiAutomationEnabled && (
+                <p className="text-sm text-gray-600 dark:text-gray-400 text-center py-2">
+                  AI automation is disabled. All products will require manual review.
+                </p>
+              )}
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setCategoryAutomationDialog({ open: false })}>
+              Cancel
+            </Button>
+            <Button
+              onClick={() => {
+                toast({
+                  title: "Category Automation Saved",
+                  description: "Smart automation framework settings have been updated successfully.",
+                });
+                setCategoryAutomationDialog({ open: false });
               }}
               style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
             >
