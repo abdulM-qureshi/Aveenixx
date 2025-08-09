@@ -2674,6 +2674,22 @@ export default function ProductManagement() {
               {(() => {
                 console.log('Import Manager Status:', importManagerStatus);
                 
+                // Handle Quality Control mode FIRST
+                if (importManagerStatus === 'quality-control') {
+                  console.log('✅ Quality Control mode activated!');
+                  return (
+                    <div className="space-y-4">
+                      <div className="mb-4 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+                        <h3 className="text-lg font-semibold mb-2 text-blue-900 dark:text-blue-100">🛡️ Quality Control Dashboard</h3>
+                        <p className="text-blue-700 dark:text-blue-300 text-sm">
+                          Comprehensive quality control system for product validation and filtering
+                        </p>
+                      </div>
+                      <QualityControlSettings />
+                    </div>
+                  );
+                }
+                
                 // Handle Preview mode separately
                 if (importManagerStatus === 'preview') {
                   return (
@@ -3459,22 +3475,6 @@ export default function ProductManagement() {
                     </div>
                   </div>
                 );
-                
-                // Handle Quality Control mode
-                if (importManagerStatus === 'quality-control') {
-                  console.log('✅ Quality Control mode activated!');
-                  return (
-                    <div className="space-y-4">
-                      <div className="mb-4 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
-                        <h3 className="text-lg font-semibold mb-2 text-blue-900 dark:text-blue-100">🛡️ Quality Control Dashboard</h3>
-                        <p className="text-blue-700 dark:text-blue-300 text-sm">
-                          Comprehensive quality control system for product validation and filtering
-                        </p>
-                      </div>
-                      <QualityControlSettings />
-                    </div>
-                  );
-                }
                 
                 // Default return for normal status display
                 return null;
