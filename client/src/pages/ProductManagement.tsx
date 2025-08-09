@@ -2280,7 +2280,7 @@ export default function ProductManagement() {
                     <h3 className="font-medium">Import Products</h3>
                   </div>
                   
-                  {connectionTest?.success && (
+                  {connectionTest?.success && woocommerceConnected && (
                     <div className="space-y-3">
                       {/* Compact Horizontal Configuration */}
                       <div className="space-y-2">
@@ -2462,6 +2462,19 @@ export default function ProductManagement() {
                       )}
                     </div>
                   )}
+                  
+                  {/* Disconnected State */}
+                  {!woocommerceConnected && (
+                    <div className="p-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded">
+                      <div className="text-center">
+                        <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                          <Package className="w-4 h-4 text-gray-400" />
+                        </div>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">Import Products Disconnected</p>
+                        <p className="text-xs text-gray-500">Enable connection to access import controls</p>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Enhanced Today's Import Activity */}
@@ -2471,7 +2484,8 @@ export default function ProductManagement() {
                     <h3 className="font-medium">Today's Import Activity</h3>
                   </div>
                   
-                  <div className="space-y-2">
+                  {woocommerceConnected && (
+                    <div className="space-y-2">
                     {/* Imported Today - Enhanced with batch info */}
                     <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
                       <span className="text-green-800 dark:text-green-200 font-medium">✅ Imported Today</span>
@@ -2530,7 +2544,21 @@ export default function ProductManagement() {
                         )}
                       </p>
                     </div>
-                  </div>
+                    </div>
+                  )}
+                  
+                  {/* Disconnected State */}
+                  {!woocommerceConnected && (
+                    <div className="p-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded">
+                      <div className="text-center">
+                        <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                          <BarChart3 className="w-4 h-4 text-gray-400" />
+                        </div>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">Import Activity Disconnected</p>
+                        <p className="text-xs text-gray-500">Enable connection to view activity metrics</p>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </CardContent>
