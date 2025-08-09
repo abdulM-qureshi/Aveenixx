@@ -2484,8 +2484,8 @@ export default function ProductManagement() {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem 
                       onClick={() => {
-                        // Navigate to Quality Control tab
-                        setActiveTab('quality-control');
+                        // Show Quality Control in Import Manager content area
+                        setImportManagerStatus('quality-control');
                       }}
                       className="flex items-center gap-2"
                     >
@@ -3302,6 +3302,18 @@ export default function ProductManagement() {
                     </div>
                   </div>
                 );
+                
+                // Handle Quality Control mode
+                if (importManagerStatus === 'quality-control') {
+                  return (
+                    <div className="space-y-4">
+                      <QualityControlSettings />
+                    </div>
+                  );
+                }
+                
+                // Default return for normal status display
+                return null;
               })()}
               </div>
             </CardContent>
