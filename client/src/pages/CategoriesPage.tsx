@@ -317,13 +317,13 @@ export default function CategoriesPage() {
 
   // Use only real approved products from API and calculate dynamic ranges
   const products = useMemo(() => {
-    return apiProductsTransformed.filter(product => product.brand); // Only include products with real brand data
+    return apiProductsTransformed.filter((product: any) => product.brand); // Only include products with real brand data
   }, [apiProductsTransformed]);
 
   // Calculate dynamic price range from real product data
   const realPriceRange = useMemo(() => {
     if (products.length === 0) return [0, 100];
-    const prices = products.map(p => p.price).filter(p => p > 0);
+    const prices = products.map((p: any) => p.price).filter((p: any) => p > 0);
     if (prices.length === 0) return [0, 100];
     const minPrice = Math.floor(Math.min(...prices));
     const maxPrice = Math.ceil(Math.max(...prices));
@@ -339,7 +339,7 @@ export default function CategoriesPage() {
 
   // Get available brands from real data (no empty brands)
   const availableBrands = useMemo(() => {
-    const brands = [...new Set(products.map(p => p.brand).filter(Boolean))];
+    const brands = Array.from(new Set(products.map((p: any) => p.brand).filter(Boolean)));
     return brands.sort();
   }, [products]);
 
@@ -467,7 +467,7 @@ export default function CategoriesPage() {
 
   // Get recently viewed products
   const getRecentlyViewedProducts = () => {
-    return recentlyViewed.map(id => products.find(p => p.id === id)).filter(Boolean);
+    return recentlyViewed.map(id => products.find((p: any) => p.id === id)).filter(Boolean);
   };
 
   // Removed getAllBrands function - now using availableBrands useMemo instead
@@ -476,7 +476,7 @@ export default function CategoriesPage() {
 
   // Filter and sort products
   const filteredProducts = useMemo(() => {
-    let filtered = products.filter(product => {
+    let filtered = products.filter((product: any) => {
       // Category filter - FIXED: When "All Categories" is selected, show all products
       if (selectedCategory !== 'all') {
         if (selectedSubcategory) {
@@ -520,19 +520,19 @@ export default function CategoriesPage() {
     // Sort products
     switch (sortBy) {
       case 'price-low':
-        filtered.sort((a, b) => a.price - b.price);
+        filtered.sort((a: any, b: any) => a.price - b.price);
         break;
       case 'price-high':
-        filtered.sort((a, b) => b.price - a.price);
+        filtered.sort((a: any, b: any) => b.price - a.price);
         break;
       case 'rating':
-        filtered.sort((a, b) => b.rating - a.rating);
+        filtered.sort((a: any, b: any) => b.rating - a.rating);
         break;
       case 'newest':
         // Would sort by date if available
         break;
       case 'bestselling':
-        filtered.sort((a, b) => b.reviewCount - a.reviewCount);
+        filtered.sort((a: any, b: any) => b.reviewCount - a.reviewCount);
         break;
       default:
         // relevance - keep original order
@@ -644,7 +644,7 @@ export default function CategoriesPage() {
           
           {expandedCategories.includes(category.id) && (
             <div className="ml-8 space-y-1">
-              {category.subcategories.map(subcategory => (
+              {category.subcategories.map((subcategory: any) => (
                 <div
                   key={subcategory.id}
                   className={`flex items-center p-1.5 rounded cursor-pointer transition-colors hover:bg-muted ${
@@ -692,7 +692,7 @@ export default function CategoriesPage() {
       labels.push({
         type: 'category',
         label: selectedSubcategory ? 
-          `${categoryName} > ${categories.find(cat => cat.id === selectedCategory)?.subcategories.find(sub => sub.id === selectedSubcategory)?.name}` :
+          `${categoryName} > ${categories.find(cat => cat.id === selectedCategory)?.subcategories.find((sub: any) => sub.id === selectedSubcategory)?.name}` :
           categoryName,
         clear: () => {
           setSelectedCategory('all');
@@ -939,7 +939,7 @@ export default function CategoriesPage() {
               <span className="text-gray-900 dark:text-white font-medium">
                 {categories
                   .find(cat => cat.id === selectedCategory)
-                  ?.subcategories.find(sub => sub.id === selectedSubcategory)?.name
+                  ?.subcategories.find((sub: any) => sub.id === selectedSubcategory)?.name
                 }
               </span>
             </>
@@ -1165,7 +1165,7 @@ export default function CategoriesPage() {
                 "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5" :
                 "space-y-3"
               } animate-in fade-in-50 duration-500`}>
-                {(isSwitchingCategory ? [] : getDisplayedProducts()).map((product, index) => (
+                {(isSwitchingCategory ? [] : getDisplayedProducts()).map((product: any, index: number) => (
                   <div 
                     key={product.id}
                     className="animate-in fade-in-50 slide-in-from-bottom-4"
@@ -1190,20 +1190,7 @@ export default function CategoriesPage() {
                   {isLoadingMore ? 'Loading more products...' : `Load More Products (${filteredProducts.length - displayedProducts} remaining)`}
                 </Button>
                 
-                {/* Test Button for Recently Viewed */}
-                {recentlyViewed.length === 0 && (
-                  <Button
-                    onClick={populateRecentlyViewed}
-                    variant="outline"
-                    className="px-6 py-3 border-2 text-sm font-medium rounded-lg"
-                    style={{ 
-                      borderColor: 'var(--primary-color)', 
-                      color: 'var(--primary-color)' 
-                    }}
-                  >
-                    Test Recently Viewed
-                  </Button>
-                )}
+                {/* Test Button for Recently Viewed - Removed as function doesn't exist */}
               </div>
             )}
             
@@ -1230,7 +1217,7 @@ export default function CategoriesPage() {
                 
                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
                   {products
-                    .filter(product => {
+                    .filter((product: any) => {
                       if (!product.isNew) return false;
                       if (selectedCategory === 'all') return true;
                       
@@ -1246,7 +1233,7 @@ export default function CategoriesPage() {
                       return false;
                     })
                     .slice(0, 5)
-                    .map((product, index) => (
+                    .map((product: any, index: number) => (
                       <div 
                         key={product.id}
                         className="animate-in fade-in-50 slide-in-from-bottom-4"
@@ -1289,7 +1276,7 @@ export default function CategoriesPage() {
                 </div>
                 
                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
-                  {getRecentlyViewedProducts().slice(0, 5).map((product, index) => (
+                  {getRecentlyViewedProducts().slice(0, 5).map((product: any, index: number) => (
                     <div 
                       key={product.id}
                       className="animate-in fade-in-50 slide-in-from-bottom-4"
@@ -1332,10 +1319,10 @@ export default function CategoriesPage() {
                 
                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
                   {products
-                    .filter(product => selectedCategory === 'all' || product.categoryId === selectedCategory || (product.category && product.category.toLowerCase() === categories.find(cat => cat.id === selectedCategory)?.name.toLowerCase()))
+                    .filter((product: any) => selectedCategory === 'all' || product.categoryId === selectedCategory || (product.category && product.category.toLowerCase() === categories.find(cat => cat.id === selectedCategory)?.name.toLowerCase()))
                     .sort(() => Math.random() - 0.5) // Random selection for "also viewed"
                     .slice(0, 5)
-                    .map((product, index) => (
+                    .map((product: any, index: number) => (
                       <div 
                         key={product.id}
                         className="animate-in fade-in-50 slide-in-from-bottom-4"
@@ -1379,10 +1366,10 @@ export default function CategoriesPage() {
                 
                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
                   {products
-                    .filter(product => selectedCategory === 'all' || product.categoryId === selectedCategory || (product.category && product.category.toLowerCase() === categories.find(cat => cat.id === selectedCategory)?.name.toLowerCase()))
-                    .sort((a, b) => b.reviewCount - a.reviewCount) // Sort by popularity
+                    .filter((product: any) => selectedCategory === 'all' || product.categoryId === selectedCategory || (product.category && product.category.toLowerCase() === categories.find(cat => cat.id === selectedCategory)?.name.toLowerCase()))
+                    .sort((a: any, b: any) => b.reviewCount - a.reviewCount) // Sort by popularity
                     .slice(0, 5)
-                    .map((product, index) => (
+                    .map((product: any, index: number) => (
                       <div 
                         key={product.id}
                         className="animate-in fade-in-50 slide-in-from-bottom-4"
