@@ -277,7 +277,7 @@ export default function CategoriesPage() {
   const { data: apiProducts, isLoading: isProductsLoading } = useQuery({
     queryKey: ['/api/products'],
     queryFn: async () => {
-      const response = await fetch('/api/products');
+      const response = await fetch('/api/products?limit=200'); // Fetch more products to ensure we get all categories
       if (!response.ok) throw new Error('Failed to fetch products');
       return response.json();
     }
@@ -288,8 +288,8 @@ export default function CategoriesPage() {
     if (!apiProducts) return [];
     
     return apiProducts.filter((product: any) => 
-      // Only show published products
-      product.approvalStatus === 'published'
+      // Show published and approved products (exclude only rejected/pending)
+      ['published', 'approved'].includes(product.approvalStatus)
     ).map((product: any) => {
       // Get the category name from the product
       const categoryName = product.category || 'Uncategorized';
@@ -323,7 +323,7 @@ export default function CategoriesPage() {
 
   // Use only real approved products from API and calculate dynamic ranges
   const products = useMemo(() => {
-    return apiProductsTransformed.filter((product: any) => product.brand); // Only include products with real brand data
+    return apiProductsTransformed; // Include all transformed products
   }, [apiProductsTransformed]);
 
   // Calculate dynamic price range from real product data
