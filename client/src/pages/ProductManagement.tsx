@@ -413,6 +413,12 @@ export default function ProductManagement() {
   const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
   
   // Universal connection states for all sources  
+  // Separate connection state for old WooCommerce dashboard (being phased out)
+  const [woocommerceDashboardConnected, setWoocommerceDashboardConnected] = useState(() => {
+    const saved = localStorage.getItem('woocommerceDashboardConnected');
+    return saved ? JSON.parse(saved) : true;
+  });
+
   const [sourceConnections, setSourceConnections] = useState<Record<string, boolean>>(() => {
     const defaultConnections = {
       woocommerce: true,
@@ -926,6 +932,13 @@ export default function ProductManagement() {
   });
 
   // Universal toggle function for any source
+  // Toggle function for old WooCommerce dashboard (separate from universal system)
+  const toggleWoocommerceDashboard = () => {
+    const newState = !woocommerceDashboardConnected;
+    setWoocommerceDashboardConnected(newState);
+    localStorage.setItem('woocommerceDashboardConnected', JSON.stringify(newState));
+  };
+
   const toggleSourceConnection = (sourceId: string) => {
     const newConnections = {
       ...sourceConnections,
@@ -2183,11 +2196,11 @@ export default function ProductManagement() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm text-gray-600 dark:text-gray-400">
-                    {sourceConnections.woocommerce ? 'Connected' : 'Disconnected'}
+                    {woocommerceDashboardConnected ? 'Connected' : 'Disconnected'}
                   </span>
                   <Switch
-                    checked={sourceConnections.woocommerce || false}
-                    onCheckedChange={() => toggleSourceConnection('woocommerce')}
+                    checked={woocommerceDashboardConnected || false}
+                    onCheckedChange={toggleWoocommerceDashboard}
                   />
                 </div>
               </div>
@@ -2201,7 +2214,7 @@ export default function ProductManagement() {
                     <h3 className="font-medium">Connection Status</h3>
                   </div>
                   
-                  {!sourceConnections.woocommerce ? (
+                  {!woocommerceDashboardConnected ? (
                     <div className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900/20 border border-gray-200 dark:border-gray-800 rounded">
                       <XCircle className="w-4 h-4 text-gray-600" />
                       <span className="text-sm text-gray-600 dark:text-gray-400">Dashboard Disconnected</span>
