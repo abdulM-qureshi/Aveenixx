@@ -240,65 +240,21 @@ export default function CategoriesPage() {
     return iconMap[subcategoryName] || Layers;
   };
 
-  // Fallback categories for loading state - moved before API fetch to avoid hoisting issues
-  const fallbackCategories = [
-    {
-      id: 'electronics',
-      name: 'Electronics',
-      icon: Zap,
-      productCount: 1245,
-      subcategories: [
-        { id: 'laptops', name: 'Laptops', icon: Laptop, productCount: 89, trending: false },
-        { id: 'smartphones', name: 'Smartphones', icon: Smartphone, productCount: 156, trending: true },
-        { id: 'headphones', name: 'Headphones', icon: Headphones, productCount: 203, trending: false },
-        { id: 'cameras', name: 'Cameras', icon: Camera, productCount: 74, trending: false },
-      ]
-    },
-    {
-      id: 'fashion',
-      name: 'Fashion',
-      icon: Shirt,
-      productCount: 892,
-      subcategories: [
-        { id: 'mens', name: 'Men\'s Clothing', icon: Shirt, productCount: 234, trending: false },
-        { id: 'womens', name: 'Women\'s Clothing', icon: Shirt, productCount: 445, trending: true },
-        { id: 'shoes', name: 'Shoes', icon: Layers, productCount: 213, trending: false },
-      ]
-    },
-    {
-      id: 'home',
-      name: 'Home & Garden',
-      icon: Home,
-      productCount: 567,
-      subcategories: [
-        { id: 'furniture', name: 'Furniture', icon: Home, productCount: 123, trending: false },
-        { id: 'decor', name: 'Home Decor', icon: Home, productCount: 234, trending: false },
-        { id: 'kitchen', name: 'Kitchen', icon: Utensils, productCount: 210, trending: true },
-      ]
-    },
-    {
-      id: 'sports',
-      name: 'Sports & Fitness',
-      icon: Dumbbell,
-      productCount: 389,
-      subcategories: [
-        { id: 'gym', name: 'Gym Equipment', icon: Dumbbell, productCount: 67, trending: false },
-        { id: 'outdoor', name: 'Outdoor Sports', icon: Layers, productCount: 145, trending: true },
-        { id: 'activewear', name: 'Activewear', icon: Shirt, productCount: 177, trending: false },
-      ]
-    },
-    {
-      id: 'automotive',
-      name: 'Automotive',
-      icon: Car,
-      productCount: 234,
-      subcategories: [
-        { id: 'parts', name: 'Auto Parts', icon: Car, productCount: 123, trending: false },
-        { id: 'accessories', name: 'Accessories', icon: Layers, productCount: 89, trending: false },
-        { id: 'tools', name: 'Tools', icon: Layers, productCount: 22, trending: false },
-      ]
-    }
-  ];
+  // Loading skeleton component for categories
+  const CategoryLoadingSkeleton = () => (
+    <div className="space-y-4">
+      {[1, 2, 3, 4, 5].map(i => (
+        <div key={i} className="space-y-2">
+          <div className="flex items-center p-3 mx-2 rounded-lg">
+            <div className="w-4 h-4 bg-gray-300 dark:bg-gray-600 rounded animate-pulse mr-2"></div>
+            <div className="w-4 h-4 bg-gray-300 dark:bg-gray-600 rounded animate-pulse mr-2"></div>
+            <div className="flex-1 h-4 bg-gray-300 dark:bg-gray-600 rounded animate-pulse mr-2"></div>
+            <div className="w-12 h-5 bg-gray-300 dark:bg-gray-600 rounded animate-pulse"></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
 
   // Fetch master categories from API - this is the master source of truth (22 main categories only)
   const { data: apiCategories = [], isLoading: categoriesLoading } = useQuery({
@@ -344,13 +300,13 @@ export default function CategoriesPage() {
       name: sub.name,
       icon: getSubcategoryIcon(sub.name),
       productCount: sub.productCount || 0,
-      trending: sub.productCount > 50 // Mark as trending if high product count
+      trending: sub.isTrending || false // Use real trending data from API
     }));
   };
 
   // Transform API categories to include UI data (icons, subcategories, etc.)
   const categories = useMemo(() => {
-    if (categoriesLoading || subcategoriesLoading) return fallbackCategories;
+    if (categoriesLoading || subcategoriesLoading) return [];
     
     // Filter out uncategorized and deduplicate categories by name using Set
     const filteredCategories = apiCategories.filter((cat: any) => 
@@ -397,9 +353,9 @@ export default function CategoriesPage() {
       return {
         id: product.id,
         name: product.name,
-        image: product.imageUrl || '/placeholder-product.jpg',
-        imageUrl: product.imageUrl || '/placeholder-product.jpg', // Add this for ProductCard compatibility
-        images: [product.imageUrl || '/placeholder-product.jpg'],
+        image: product.imageUrl || `/api/placeholder/300/200?text=${encodeURIComponent(product.name)}`,
+        imageUrl: product.imageUrl || `/api/placeholder/300/200?text=${encodeURIComponent(product.name)}`, // Add this for ProductCard compatibility
+        images: [product.imageUrl || `/api/placeholder/300/200?text=${encodeURIComponent(product.name)}`],
         price: parseFloat(product.price) || 0,
         originalPrice: product.originalPrice ? parseFloat(product.originalPrice) : parseFloat(product.price),
         rating: parseFloat(product.rating) || 0,
@@ -425,14 +381,13 @@ export default function CategoriesPage() {
     return apiProductsTransformed;
   }, [apiProductsTransformed]);
 
-  // Auto-populate recently viewed for demonstration
+  // Load recently viewed from localStorage only (no auto-population)
   useEffect(() => {
-    if (products.length > 0 && recentlyViewed.length === 0) {
-      const sampleIds = products.slice(0, 3).map(p => p.id);
-      setRecentlyViewed(sampleIds);
-      localStorage.setItem('aveenix-recently-viewed', JSON.stringify(sampleIds));
+    const saved = localStorage.getItem('aveenix-recently-viewed');
+    if (saved) {
+      setRecentlyViewed(JSON.parse(saved));
     }
-  }, [products.length, recentlyViewed.length]);
+  }, []);
 
   // Helper functions
   const toggleCategory = (categoryId: string) => {
@@ -694,7 +649,15 @@ export default function CategoriesPage() {
         </div>
       </div>
       
-      {categories.map(category => (
+      {categoriesLoading || subcategoriesLoading ? (
+        <CategoryLoadingSkeleton />
+      ) : categories.length === 0 ? (
+        <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+          <Layers className="w-12 h-12 mx-auto mb-4 opacity-50" />
+          <p>No categories available</p>
+        </div>
+      ) : (
+        categories.map(category => (
         <div key={category.id} className="space-y-1">
           <div 
             className={`flex items-center p-1.5 mx-2 rounded-lg cursor-pointer transition-colors hover:bg-muted ${
@@ -754,7 +717,8 @@ export default function CategoriesPage() {
             </div>
           )}
         </div>
-      ))}
+        ))
+      )}
     </div>
   );
 

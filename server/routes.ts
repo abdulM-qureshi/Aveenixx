@@ -3147,6 +3147,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Placeholder image generator endpoint (replaces hardcoded placeholder paths)
+  app.get('/api/placeholder/:width/:height', (req, res) => {
+    const { width, height } = req.params;
+    const text = req.query.text || 'Product Image';
+    
+    // Generate a simple SVG placeholder with proper styling
+    const svg = `
+      <svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="diagonalHatch" patternUnits="userSpaceOnUse" width="4" height="4">
+            <path d="m0,4 l4,-4 M-1,1 l2,-2 M3,5 l2,-2" style="stroke:#e5e7eb;stroke-width:1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="#f9fafb"/>
+        <rect x="2" y="2" width="${parseInt(width) - 4}" height="${parseInt(height) - 4}" 
+              fill="url(#diagonalHatch)" stroke="#e5e7eb" stroke-width="1" rx="4"/>
+        <text x="50%" y="50%" font-family="system-ui,sans-serif" font-size="12" 
+              text-anchor="middle" dy=".3em" fill="#9ca3af">
+          ${String(text).substring(0, 25)}${String(text).length > 25 ? '...' : ''}
+        </text>
+      </svg>
+    `;
+    
+    res.setHeader('Content-Type', 'image/svg+xml');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(svg);
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;
