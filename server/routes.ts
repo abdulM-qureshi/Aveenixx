@@ -173,7 +173,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/products/:id', async (req, res) => {
     try {
       const { id } = req.params;
-      const product = await storage.getProduct(id); // Fixed: removed parseInt() since product IDs are strings
+      let product;
+      
+      // First try to get product by exact ID
+      product = await storage.getProduct(id);
+      
+      // If not found and ID looks like a slug, try to find by name match
+      if (!product && !id.startsWith('woo-')) {
+        const allProducts = await storage.getProducts();
+        const slug = id.toLowerCase().replace(/-/g, ' ');
+        product = allProducts.find(p => 
+          p.name.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').includes(slug) ||
+          p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') === id
+        );
+      }
       
       if (!product) {
         return res.status(404).json({ error: 'Product not found' });

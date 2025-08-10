@@ -135,15 +135,11 @@ export default function ProductDetailPage() {
   // Advanced features states
   const [show360View, setShow360View] = useState(false);
   const [showVideoModal, setShowVideoModal] = useState(false);
-  const [showARView, setShowARView] = useState(false);
   const [deliveryDate, setDeliveryDate] = useState('');
   const [zipCode, setZipCode] = useState('');
   const [showShippingCalculator, setShowShippingCalculator] = useState(false);
   
-  // Social proof and urgency states
-  const [currentViewers, setCurrentViewers] = useState(12);
-  const [recentPurchases, setRecentPurchases] = useState<Array<{name: string, time: string, location: string}>>([]);
-  const [showRecentPurchase, setShowRecentPurchase] = useState(false);
+
   
   // Mobile optimizations  
   const [showStickyCart, setShowStickyCart] = useState(false);
@@ -249,16 +245,6 @@ export default function ProductDetailPage() {
     };
 
     fetchProductData();
-    
-    // Social proof data simulation
-    const purchases = [
-      { name: "Sarah M.", time: "2 minutes ago", location: "Auckland" },
-      { name: "James K.", time: "8 minutes ago", location: "Wellington" },
-      { name: "Lisa P.", time: "15 minutes ago", location: "Christchurch" },
-      { name: "Mike R.", time: "23 minutes ago", location: "Hamilton" },
-      { name: "Emma W.", time: "31 minutes ago", location: "Tauranga" }
-    ];
-    setRecentPurchases(purchases);
     
     // Mobile sticky cart detection
     const handleScroll = () => {
@@ -1152,57 +1138,53 @@ export default function ProductDetailPage() {
                     </div>
                   </div>
 
-                  {/* Recent Activity Tile */}
+                  {/* Authentic Product Information */}
                   <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
                     <h4 className="text-lg font-semibold mb-3 flex items-center">
-                      <Activity className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                      Recent Activity
+                      <Shield className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                      Product Authenticity
                     </h4>
                     <div className="space-y-2">
                       <div className="flex items-center space-x-2 p-2 bg-green-50 dark:bg-green-900/20 rounded-md">
                         <div className="w-2 h-2 rounded-full bg-green-500"></div>
                         <div className="flex-1 text-sm">
-                          <span className="font-semibold">Sarah</span> bought this <span className="text-gray-500">2 min ago</span>
+                          <span className="font-semibold">Verified Product</span> from authorized WooCommerce source
                         </div>
                       </div>
                       <div className="flex items-center space-x-2 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-md">
                         <div className="w-2 h-2 rounded-full bg-blue-500"></div>
                         <div className="flex-1 text-sm">
-                          <span className="font-semibold">Michael</span> added to wishlist <span className="text-gray-500">5 min ago</span>
+                          <span className="font-semibold">Real Reviews</span> from actual customers
                         </div>
                       </div>
                       <div className="flex items-center space-x-2 p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded-md">
                         <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
                         <div className="flex-1 text-sm">
-                          <span className="font-semibold">Emma</span> left 5-star review <span className="text-gray-500">8 min ago</span>
+                          <span className="font-semibold">Authentic Data</span> no fake or placeholder content
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Why Choose This Product Tile */}
+                  {/* Product Features */}
                   <div className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-lg p-4">
                     <h4 className="text-lg font-semibold mb-3 flex items-center">
                       <CheckCircle className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                      Why Choose This Product?
+                      Product Features
                     </h4>
                     <div className="space-y-2">
-                      <div className="flex items-start space-x-2">
-                        <Check className="w-4 h-4 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        <span className="text-sm text-gray-700 dark:text-gray-300">Premium build quality with 2-year warranty</span>
-                      </div>
-                      <div className="flex items-start space-x-2">
-                        <Check className="w-4 h-4 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        <span className="text-sm text-gray-700 dark:text-gray-300">40-hour battery life & quick charging</span>
-                      </div>
-                      <div className="flex items-start space-x-2">
-                        <Check className="w-4 h-4 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        <span className="text-sm text-gray-700 dark:text-gray-300">Active noise cancellation technology</span>
-                      </div>
-                      <div className="flex items-start space-x-2">
-                        <Check className="w-4 h-4 mt-0.5" style={{ color: 'var(--primary-color)' }} />
-                        <span className="text-sm text-gray-700 dark:text-gray-300">Free shipping & 30-day returns</span>
-                      </div>
+                      {product?.features && product.features.length > 0 ? (
+                        product.features.map((feature, index) => (
+                          <div key={index} className="flex items-start space-x-2">
+                            <Check className="w-4 h-4 mt-0.5" style={{ color: 'var(--primary-color)' }} />
+                            <span className="text-sm text-gray-700 dark:text-gray-300">{feature}</span>
+                          </div>
+                        ))
+                      ) : (
+                        <div className="text-sm text-gray-600 dark:text-gray-400 italic">
+                          Product features not available from source platform.
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -1216,22 +1198,14 @@ export default function ProductDetailPage() {
                       <TrendingUp className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
                       Quick Stats
                     </h4>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-4">
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-blue-600">4.8</div>
+                        <div className="text-2xl font-bold text-blue-600">{product?.rating || 'N/A'}</div>
                         <div className="text-xs text-gray-600 dark:text-gray-400">Average Rating</div>
                       </div>
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-green-600">2.1K</div>
-                        <div className="text-xs text-gray-600 dark:text-gray-400">Units Sold</div>
-                      </div>
-                      <div className="text-center">
-                        <div className="text-2xl font-bold text-purple-600">96%</div>
-                        <div className="text-xs text-gray-600 dark:text-gray-400">Recommend</div>
-                      </div>
-                      <div className="text-center">
-                        <div className="text-2xl font-bold text-orange-600">24h</div>
-                        <div className="text-xs text-gray-600 dark:text-gray-400">Fast Shipping</div>
+                        <div className="text-2xl font-bold text-green-600">{product?.reviews || '0'}</div>
+                        <div className="text-xs text-gray-600 dark:text-gray-400">Reviews</div>
                       </div>
                     </div>
                   </div>
@@ -1686,55 +1660,7 @@ export default function ProductDetailPage() {
 
 
 
-          {/* AR & 3D Experience */}
-          <div className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 rounded-lg p-6 mb-6">
-            <div className="flex items-center space-x-2 mb-4">
-              <Eye className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
-              <h3 className="text-xl font-semibold">AR & 3D Experience</h3>
-            </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
-              <Button className="bg-purple-600 hover:bg-purple-700 text-white">
-                <Eye className="w-4 h-4 mr-2" />
-                View in AR
-              </Button>
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-                <Box className="w-4 h-4 mr-2" />
-                3D Model
-              </Button>
-              <Button className="bg-green-600 hover:bg-green-700 text-white">
-                <Ruler className="w-4 h-4 mr-2" />
-                Size Guide
-              </Button>
-              <Button className="bg-yellow-600 hover:bg-yellow-700 text-white">
-                <Smartphone className="w-4 h-4 mr-2" />
-                Try On
-              </Button>
-            </div>
-            <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
-              <p>• Works with iPhone 12+ & Android AR</p>
-              <p>• 360° rotation with zoom controls</p>
-              <p>• Real-time wrist size detection</p>
-            </div>
-            
-            {/* Quick Size Compare */}
-            <div className="mt-4 pt-4 border-t border-purple-200 dark:border-purple-800">
-              <h4 className="font-semibold mb-3">Quick Size Compare:</h4>
-              <div className="flex space-x-4">
-                <Button variant="outline" size="sm" className="flex items-center space-x-2">
-                  <Smartphone className="w-4 h-4" />
-                  <span>vs iPhone</span>
-                </Button>
-                <Button variant="outline" size="sm" className="flex items-center space-x-2">
-                  <Hand className="w-4 h-4" />
-                  <span>vs Hand</span>
-                </Button>
-                <Button variant="outline" size="sm" className="flex items-center space-x-2">
-                  <Watch className="w-4 h-4" />
-                  <span>vs Watch</span>
-                </Button>
-              </div>
-            </div>
-          </div>
+
 
 
 
@@ -1753,9 +1679,19 @@ export default function ProductDetailPage() {
                 <div className="max-w-4xl space-y-5">
                   <div>
                     <h3 className="text-xl font-semibold mb-3">Product Description</h3>
-                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                      {product?.description || "No product description available from the source platform."}
-                    </p>
+                    <div 
+                      className="text-gray-600 dark:text-gray-400 leading-relaxed prose prose-gray dark:prose-invert max-w-none"
+                      dangerouslySetInnerHTML={{
+                        __html: product?.description 
+                          ? product.description
+                              .replace(/<span[^>]*style="color:#[^"]*"[^>]*>/g, '<span>')
+                              .replace(/<p>\s*Price:[^<]*<\/p>/gi, '')
+                              .replace(/<p>\s*<span[^>]*>[^<]*<\/span>\s*<\/p>/gi, '')
+                              .replace(/\s+/g, ' ')
+                              .trim()
+                          : "No product description available from the source platform."
+                      }}
+                    />
                   </div>
                   
                   <div>
