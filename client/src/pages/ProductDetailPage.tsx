@@ -1597,14 +1597,14 @@ export default function ProductDetailPage() {
                       </div>
                       <div className="flex items-center space-x-4 text-sm">
                         <span className="text-emerald-700 dark:text-emerald-300">
-                          Current: ${priceHistory.current.toFixed(2)}
+                          Current: ${parseFloat(priceHistory.current).toFixed(2)}
                         </span>
                         <span className="text-gray-600 dark:text-gray-400">
-                          Previous: ${priceHistory.previous?.toFixed(2) || 'N/A'}
+                          Previous: ${priceHistory.previous ? parseFloat(priceHistory.previous).toFixed(2) : 'N/A'}
                         </span>
                         {priceHistory.trend === 'down' && priceHistory.previous && (
                           <span className="text-green-600 dark:text-green-400 font-medium">
-                            Save ${(priceHistory.previous - priceHistory.current).toFixed(2)}
+                            Save ${(parseFloat(priceHistory.previous) - parseFloat(priceHistory.current)).toFixed(2)}
                           </span>
                         )}
                       </div>
