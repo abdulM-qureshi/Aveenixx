@@ -452,6 +452,24 @@ export default function ProductDetailPage() {
   // Source platform detection and verification
   const sourcePlatform = product?.sourcePlatform ? detectSourcePlatform(product.sourcePlatform) : null;
 
+  // Image modal keyboard controls
+  useEffect(() => {
+    const handleKeyPress = (e: KeyboardEvent) => {
+      if (showImageModal) {
+        if (e.key === 'Escape') {
+          setShowImageModal(false);
+        } else if (e.key === 'ArrowLeft' && product?.images && currentImageIndex > 0) {
+          setCurrentImageIndex(currentImageIndex - 1);
+        } else if (e.key === 'ArrowRight' && product?.images && currentImageIndex < product.images.length - 1) {
+          setCurrentImageIndex(currentImageIndex + 1);
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyPress);
+    return () => document.removeEventListener('keydown', handleKeyPress);
+  }, [showImageModal, currentImageIndex, product?.images]);
+
   // Action icons state management (for ProductCard)
   const [compareProducts, setCompareProducts] = useState<string[]>([]);
   const [wishlistProducts, setWishlistProducts] = useState<string[]>([]);
@@ -2416,36 +2434,125 @@ export default function ProductDetailPage() {
 
         </div>
 
-        {/* Image Modal */}
+        {/* Enhanced Image Modal with Multiple Close Options */}
         {showImageModal && (
-          <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
+          <div 
+            className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4"
+            onClick={(e) => {
+              // Close modal when clicking on backdrop
+              if (e.target === e.currentTarget) {
+                setShowImageModal(false);
+              }
+            }}
+          >
             <div className="relative max-w-4xl max-h-[90vh] w-full">
+              {/* Close Button */}
               <Button
                 variant="ghost"
                 size="sm"
-                className="absolute top-4 right-4 text-white hover:bg-white/20 z-10"
+                className="absolute top-4 right-4 text-white hover:bg-white/20 z-10 bg-black/30 rounded-full p-2"
                 onClick={() => setShowImageModal(false)}
+                title="Close (ESC)"
               >
                 <X className="w-6 h-6" />
               </Button>
               
+              {/* Navigation Arrows */}
+              {product?.images && product.images.length > 1 && (
+                <>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:bg-white/20 z-10 bg-black/30 rounded-full p-2"
+                    onClick={() => setCurrentImageIndex(Math.max(0, currentImageIndex - 1))}
+                    disabled={currentImageIndex === 0}
+                    title="Previous Image (←)"
+                  >
+                    <ChevronLeft className="w-6 h-6" />
+                  </Button>
+                  
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:bg-white/20 z-10 bg-black/30 rounded-full p-2"
+                    onClick={() => setCurrentImageIndex(Math.min(product.images.length - 1, currentImageIndex + 1))}
+                    disabled={currentImageIndex === product.images.length - 1}
+                    title="Next Image (→)"
+                  >
+                    <ChevronRightIcon className="w-6 h-6" />
+                  </Button>
+                </>
+              )}
+              
+              {/* Main Image */}
               <img
                 src={product?.images?.[currentImageIndex] || ''}
-                alt={product?.name || 'Product Image'}
-                className="w-full h-auto max-h-full object-contain"
+                alt={`${product?.name || 'Product Image'} - Image ${currentImageIndex + 1}`}
+                className="w-full h-auto max-h-full object-contain cursor-zoom-in"
                 style={{ transform: `scale(${zoomLevel})` }}
+                onClick={(e) => e.stopPropagation()} // Prevent closing when clicking on image
               />
               
-              <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
-                {product?.images?.map((_, index) => (
-                  <button
-                    key={index}
-                    className={`w-3 h-3 rounded-full ${
-                      index === currentImageIndex ? 'bg-white' : 'bg-white/50'
-                    }`}
-                    onClick={() => setCurrentImageIndex(index)}
-                  />
-                ))}
+              {/* Image Counter */}
+              {product?.images && product.images.length > 1 && (
+                <div className="absolute top-4 left-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm">
+                  {currentImageIndex + 1} / {product.images.length}
+                </div>
+              )}
+              
+              {/* Zoom Controls */}
+              <div className="absolute bottom-16 right-4 flex flex-col space-y-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-white hover:bg-white/20 bg-black/30 rounded-full p-2"
+                  onClick={() => setZoomLevel(Math.min(3, zoomLevel + 0.5))}
+                  disabled={zoomLevel >= 3}
+                  title="Zoom In"
+                >
+                  <ZoomIn className="w-4 h-4" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-white hover:bg-white/20 bg-black/30 rounded-full p-2"
+                  onClick={() => setZoomLevel(Math.max(1, zoomLevel - 0.5))}
+                  disabled={zoomLevel <= 1}
+                  title="Zoom Out"
+                >
+                  <ZoomIn className="w-4 h-4 rotate-180" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-white hover:bg-white/20 bg-black/30 rounded-full p-2"
+                  onClick={() => setZoomLevel(1)}
+                  disabled={zoomLevel === 1}
+                  title="Reset Zoom"
+                >
+                  <RotateCw className="w-4 h-4" />
+                </Button>
+              </div>
+              
+              {/* Image Indicators */}
+              {product?.images && product.images.length > 1 && (
+                <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                  {product.images.map((_, index) => (
+                    <button
+                      key={index}
+                      className={`w-3 h-3 rounded-full transition-all ${
+                        index === currentImageIndex ? 'bg-white' : 'bg-white/50 hover:bg-white/75'
+                      }`}
+                      onClick={() => setCurrentImageIndex(index)}
+                      title={`View Image ${index + 1}`}
+                    />
+                  ))}
+                </div>
+              )}
+              
+              {/* Instructions */}
+              <div className="absolute bottom-4 left-4 text-white/75 text-sm">
+                Press ESC to close • Click outside to close • Use arrow keys to navigate
               </div>
             </div>
           </div>
