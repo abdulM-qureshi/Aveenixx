@@ -2,6 +2,7 @@ import fetch from 'node-fetch';
 import { categoryService } from './categoryService';
 import { hybridCategoryMappingService } from './hybridCategoryMappingService';
 import { detectSourcePlatform } from '../utils/sourcePlatformDetector';
+import { apiRateTracker } from './apiRateTracker';
 
 interface WooCommerceProduct {
   id: number;
@@ -113,6 +114,9 @@ export class WooCommerceService {
     try {
       const url = `${this.baseUrl}/wp-json/wc/v3/products/reviews?product=${productId}&per_page=100&status=approved`;
       
+      // Track API request
+      apiRateTracker.trackRequest('woocommerce', 1000, 1);
+      
       const response = await fetch(url, {
         headers: {
           'Authorization': this.getAuthHeader(),
@@ -137,6 +141,9 @@ export class WooCommerceService {
     try {
       const url = `${this.baseUrl}/wp-json/wc/v3/products?page=${page}&per_page=${perPage}&status=publish`;
       
+      // Track API request
+      apiRateTracker.trackRequest('woocommerce', 1000, 1);
+      
       const response = await fetch(url, {
         headers: {
           'Authorization': this.getAuthHeader(),
@@ -159,6 +166,9 @@ export class WooCommerceService {
   async fetchCategories(): Promise<{ id: number; name: string; slug: string; count: number }[]> {
     try {
       const url = `${this.baseUrl}/wp-json/wc/v3/products/categories?per_page=100`;
+      
+      // Track API request
+      apiRateTracker.trackRequest('woocommerce', 1000, 1);
       
       const response = await fetch(url, {
         headers: {

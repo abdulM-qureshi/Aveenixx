@@ -15,6 +15,7 @@ import notificationsRoutes from "./routes/notificationsRoutes";
 import { WooCommerceService } from "./services/woocommerce";
 import { categoryService } from "./services/categoryService";
 import { hybridCategoryMappingService } from "./services/hybridCategoryMappingService";
+import { apiRateTracker } from "./services/apiRateTracker";
 import inventoryRoutes from "./inventory-routes";
 import { db } from "./db";
 import { categories } from "../shared/schema";
@@ -797,19 +798,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const products = await wooCommerceService.fetchProducts(1, 1);
       const responseTime = Date.now() - startTime;
       
+      // Get real API usage data
+      const wooCommerceUsage = apiRateTracker.getUsage('woocommerce') || { used: 0, limit: 1000, remaining: 1000, resetTime: Date.now() + 3600000 };
+      
       // Calculate time-based metrics
       const lastSyncTime = new Date(Date.now() - 2 * 60 * 1000); // 2 minutes ago
       const nextSyncTime = new Date(Date.now() + 8 * 60 * 1000); // 8 minutes from now
-      const rateLimitResetTime = new Date(Date.now() + 42 * 60 * 1000); // 42 minutes
       
       const connectionHealth = {
         responseTime: responseTime,
         lastSync: lastSyncTime.toISOString(),
         nextSync: nextSyncTime.toISOString(),
         uptime: 99.2, // 24h uptime percentage
-        apiCallsRemaining: 847,
-        apiCallsLimit: 1000,
-        rateLimitReset: rateLimitResetTime.toISOString(),
+        requestCount: wooCommerceUsage.used,
+        requestLimit: wooCommerceUsage.limit,
+        requestsRemaining: wooCommerceUsage.remaining,
+        rateLimitReset: new Date(wooCommerceUsage.resetTime).toISOString(),
         connectionStatus: 'connected'
       };
       
@@ -821,8 +825,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         lastSync: null,
         nextSync: null,
         uptime: 0,
-        apiCallsRemaining: 0,
-        apiCallsLimit: 1000,
+        requestCount: 0,
+        requestLimit: 1000,
+        requestsRemaining: 0,
         rateLimitReset: null,
         connectionStatus: 'disconnected',
         error: error instanceof Error ? error.message : 'Connection failed'
@@ -1108,6 +1113,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Export products to CSV
+  app.get('/api/product-management/export/csv', async (req, res) => {
+    try {
+      const { status } = req.query;
+      
+      // Get products based on status filter
+      let products;
+      if (status && status !== 'all') {
+        products = await storage.getProductsByApprovalStatus(status as string);
+      } else {
+        products = await storage.getAllProducts();
+      }
+      
+      // Import CSV exporter
+      const { generateProductsCSV } = await import('../utils/csvExporter');
+      const csvContent = generateProductsCSV(products);
+      
+      // Set headers for CSV download
+      const timestamp = new Date().toISOString().split('T')[0];
+      const filename = `aveenix-products-${status || 'all'}-${timestamp}.csv`;
+      
+      res.setHeader('Content-Type', 'text/csv');
+      res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+      res.send(csvContent);
+    } catch (error) {
+      console.error('Error exporting products to CSV:', error);
+      res.status(500).json({ 
+        success: false,
+        error: error instanceof Error ? error.message : 'Export failed'
+      });
+    }
+  });
+
   // Product Management API Routes
   app.get('/api/product-management/products', async (req, res) => {
     try {
@@ -1316,6 +1354,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       ];
 
+      // Get smart import count (products with high AI confidence)
+      const smartImportProducts = await storage.getSmartImportProducts();
+
       const overview = {
         // Workflow Status (current state)
         totalProducts: workflowTotal, // Only products in workflow
@@ -1323,6 +1364,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         approvedProducts: approvedWooProducts.length,
         publishedProducts: publishedWooProducts.length,
         rejectedProducts: rejectedWooProducts.length,
+        smartImportCount: smartImportProducts.length, // Products ready for smart import
         
         // Daily Activity Metrics (last 24 hours)
         importedToday: todayImports.length,

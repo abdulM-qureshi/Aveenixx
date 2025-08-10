@@ -2690,7 +2690,7 @@ export default function ProductManagement() {
                         <span className="text-gray-400 mx-1">|</span>
                         <span>Uptime (24h): <span className="text-green-600 font-medium">{connectionHealth.uptime}%</span></span>
                         <span className="text-gray-400 mx-1">|</span>
-                        <span>API Rate Limit: <span className="text-blue-600 font-medium">{connectionHealth.requestCount || 847}/1000</span></span>
+                        <span>API Rate Limit: <span className="text-blue-600 font-medium">{connectionHealth.requestCount || 0}/{connectionHealth.requestLimit || 1000}</span></span>
                         <span className="text-gray-400 mx-1">|</span>
                         <span className="text-green-600 font-medium">Ready to Import</span>
                       </>
@@ -2842,12 +2842,40 @@ export default function ProductManagement() {
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem 
-                      disabled
-                      className="flex items-center gap-2 opacity-50"
+                      onClick={async () => {
+                        try {
+                          const currentStatus = importManagerStatus === 'all' ? 'all' : importManagerStatus;
+                          const response = await fetch(`/api/product-management/export/csv?status=${currentStatus}`);
+                          if (response.ok) {
+                            const blob = await response.blob();
+                            const url = window.URL.createObjectURL(blob);
+                            const a = document.createElement('a');
+                            a.style.display = 'none';
+                            a.href = url;
+                            a.download = `aveenix-products-${currentStatus}-${new Date().toISOString().split('T')[0]}.csv`;
+                            document.body.appendChild(a);
+                            a.click();
+                            window.URL.revokeObjectURL(url);
+                            toast({
+                              title: "Export Successful",
+                              description: `Products exported to CSV file`,
+                            });
+                          } else {
+                            throw new Error('Export failed');
+                          }
+                        } catch (error) {
+                          toast({
+                            title: "Export Failed",
+                            description: error instanceof Error ? error.message : 'Failed to export products',
+                            variant: "destructive",
+                          });
+                        }
+                      }}
+                      className="flex items-center gap-2"
                     >
                       <FileText className="w-4 h-4" />
-                      Export Reports
-                      <span className="text-xs text-gray-400 ml-auto">Soon</span>
+                      Export to CSV
+                      <span className="text-xs text-gray-500 ml-auto">Ctrl+E</span>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -3069,7 +3097,7 @@ export default function ProductManagement() {
                                 className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 border-purple-300 dark:border-purple-700 text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-800/30"
                               >
                                 <Brain className="w-4 h-4 mr-2" />
-                                Smart Import ({previewProducts.filter(p => p.automationAction && p.automationAction !== 'manual-review').length})
+                                Smart Import ({overviewStats?.smartImportCount || previewProducts.filter(p => p.automationAction && p.automationAction !== 'manual-review').length})
                               </Button>
                             )}
                           </div>

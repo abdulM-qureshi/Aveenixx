@@ -47,6 +47,7 @@ export interface IStorage {
   approveProducts(productIds: string[], approvedBy: number): Promise<number>;
   rejectProducts(productIds: string[], rejectionReason: string, rejectedBy: number): Promise<number>;
   publishProducts(productIds: string[]): Promise<number>;
+  getSmartImportProducts(): Promise<Product[]>;
   
   // Category management
   getCategories(): Promise<Category[]>;
@@ -607,6 +608,21 @@ export class DatabaseStorage implements IStorage {
   async getProductById(id: string): Promise<Product | undefined> {
     const [product] = await db.select().from(products).where(eq(products.id, id));
     return product;
+  }
+
+  async getSmartImportProducts(): Promise<Product[]> {
+    // Get products with high AI categorization confidence scores (80%+)
+    // and overall intelligence scores for smart import recommendations
+    return await db.select().from(products)
+      .where(
+        and(
+          sql`CAST(${products.categoryConfidenceScore} AS DECIMAL) >= 0.8`, // High confidence in AI categorization
+          sql`CAST(${products.overallIntelligenceScore} AS DECIMAL) >= 75`, // Good overall intelligence score
+          eq(products.approvalStatus, 'pending') // Only pending products need smart import
+        )
+      )
+      .orderBy(desc(products.categoryConfidenceScore), desc(products.overallIntelligenceScore))
+      .limit(100); // Limit to top 100 candidates
   }
 
   // Product Attributes management
