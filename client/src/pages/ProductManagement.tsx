@@ -524,6 +524,15 @@ export default function ProductManagement() {
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [showAutoImportDialog, setShowAutoImportDialog] = useState(false);
 
+  // Debug the dialog states
+  React.useEffect(() => {
+    console.log('Custom input dialog state:', showCustomInput);
+  }, [showCustomInput]);
+
+  React.useEffect(() => {
+    console.log('Auto import dialog state:', showAutoImportDialog);
+  }, [showAutoImportDialog]);
+
   const [isProcessing, setIsProcessing] = useState(false);
   
   const { toast } = useToast();
@@ -671,15 +680,18 @@ export default function ProductManagement() {
 
   const handleDownloadProducts = async () => {
     try {
+      console.log('Selected import option:', selectedImportOption);
+      
       if (selectedImportOption === 'auto') {
-        // Show auto-import configuration dialog
+        console.log('Opening auto import dialog');
         setShowAutoImportDialog(true);
       } else if (selectedImportOption === 'custom') {
-        // Show custom input field
+        console.log('Opening custom input dialog');
         setShowCustomInput(true);
       } else {
         // Handle standard quantity downloads
         const quantity = parseInt(selectedImportOption);
+        console.log('Importing quantity:', quantity);
         await downloadProducts(quantity);
       }
     } catch (error) {
@@ -2728,7 +2740,10 @@ export default function ProductManagement() {
                       <select 
                         className="px-3 py-2 text-sm border rounded bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 min-w-[140px] h-9 focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
                         value={selectedImportOption}
-                        onChange={(e) => setSelectedImportOption(e.target.value)}
+                        onChange={(e) => {
+                          console.log('Import option changed to:', e.target.value);
+                          setSelectedImportOption(e.target.value);
+                        }}
                       >
                         <option value="10">10 Products</option>
                         <option value="20">20 Products</option>
