@@ -1887,13 +1887,12 @@ export default function ProductDetailPage() {
           {/* Product Details Tabs */}
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
             <Tabs value={activeTab} onValueChange={setActiveTab}>
-              <TabsList className="grid grid-cols-6 w-full max-w-5xl">
+              <TabsList className="grid grid-cols-5 w-full max-w-4xl">
                 <TabsTrigger value="description">Description</TabsTrigger>
                 <TabsTrigger value="gallery">Gallery</TabsTrigger>
                 <TabsTrigger value="reviews">Reviews ({product?.reviews || 0})</TabsTrigger>
                 <TabsTrigger value="shipping">Shipping</TabsTrigger>
                 <TabsTrigger value="specifications">Specifications</TabsTrigger>
-                <TabsTrigger value="additional">Additional Info</TabsTrigger>
               </TabsList>
 
               <TabsContent value="description" className="mt-6">
@@ -2190,6 +2189,143 @@ export default function ProductDetailPage() {
                       </div>
                     </div>
                   )}
+
+                  {/* Additional Information Section - Combined from Additional Tab */}
+                  <div className="space-y-6">
+                    <h4 className="text-lg font-semibold">Additional Information</h4>
+                    
+                    {/* What's in the Box - Dynamically populated based on product */}
+                    <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5">
+                      <div className="flex items-center space-x-2 mb-4">
+                        <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                        <h5 className="text-lg font-semibold">Package Contents</h5>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {product?.category?.toLowerCase().includes('sunglasses') || product?.category?.toLowerCase().includes('glasses') ? (
+                          <>
+                            <div className="flex items-center space-x-3">
+                              <Eye className="w-4 h-4 text-gray-500" />
+                              <span>3x Polarized Sports Sunglasses</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <Package className="w-4 h-4 text-gray-500" />
+                              <span>1x Glasses Case</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <Shirt className="w-4 h-4 text-gray-500" />
+                              <span>1x Cleaning Cloth</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <Zap className="w-4 h-4 text-gray-500" />
+                              <span>1x Glasses Strap</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <CreditCard className="w-4 h-4 text-gray-500" />
+                              <span>1x Polarization Test Card</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <BookOpen className="w-4 h-4 text-gray-500" />
+                              <span>1x User Manual</span>
+                            </div>
+                          </>
+                        ) : (
+                          /* General product package contents */
+                          <div className="col-span-2 text-center py-8">
+                            <div className="text-gray-400 mb-2">
+                              <Package className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                            </div>
+                            <p className="text-gray-500 dark:text-gray-400">
+                              Package contents not specified by the source platform.
+                            </p>
+                            <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+                              Contact seller for detailed package information.
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Enhanced Marketplace Verification */}
+                    {product?.platformSpecificData?.woocommerce && (
+                      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg p-6 border border-blue-200 dark:border-blue-800">
+                        <h5 className="text-lg font-semibold mb-4 flex items-center text-blue-800 dark:text-blue-200">
+                          <ExternalLink className="w-5 h-5 mr-2" />
+                          Marketplace Verification
+                        </h5>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                          {product?.platformSpecificData?.woocommerce?.product_url && (
+                            <div className="flex justify-between">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Original Source:</span>
+                              <span className="text-blue-600 dark:text-blue-400">{sourcePlatform?.name || 'Marketplace'}</span>
+                            </div>
+                          )}
+                          {product?.platformSpecificData?.woocommerce?.button_text && (
+                            <div className="flex justify-between">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Action Text:</span>
+                              <span className="text-blue-600 dark:text-blue-400">"{product.platformSpecificData.woocommerce.button_text}"</span>
+                            </div>
+                          )}
+                          <div className="flex justify-between">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Product Type:</span>
+                            <span className="text-blue-600 dark:text-blue-400 capitalize">
+                              {product?.platformSpecificData?.woocommerce?.type || 'Physical'}
+                            </span>
+                          </div>
+                          {product?.platformSpecificData?.woocommerce?.virtual && (
+                            <div className="flex justify-between">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Format:</span>
+                              <span className="text-blue-600 dark:text-blue-400">Digital/Virtual</span>
+                            </div>
+                          )}
+                          {product?.platformSpecificData?.woocommerce?.downloadable && (
+                            <div className="flex justify-between">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Delivery:</span>
+                              <span className="text-blue-600 dark:text-blue-400">Digital Download</span>
+                            </div>
+                          )}
+                          {product?.totalSales > 0 && (
+                            <div className="flex justify-between">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Sales History:</span>
+                              <span className="text-blue-600 dark:text-blue-400">{product.totalSales} total sales</span>
+                            </div>
+                          )}
+                        </div>
+                        {product?.affiliateUrl && (
+                          <div className="mt-4 pt-4 border-t border-blue-200 dark:border-blue-700">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="w-full text-blue-700 border-blue-300 hover:bg-blue-50 dark:text-blue-300 dark:border-blue-600 dark:hover:bg-blue-900/30"
+                              onClick={() => window.open(product.affiliateUrl, '_blank')}
+                            >
+                              <ExternalLink className="w-4 h-4 mr-2" />
+                              View on {sourcePlatform?.name || 'Original Marketplace'}
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Trust & Security Badges */}
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                        <Shield className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                        <span className="font-semibold">Secure Payment</span>
+                      </div>
+                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                        <RotateCcw className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                        <span className="font-semibold">30-Day Returns</span>
+                      </div>
+                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                        <Award className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                        <span className="font-semibold">2-Year Warranty</span>
+                      </div>
+                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                        <Headphones className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                        <span className="font-semibold">24/7 Support</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </TabsContent>
 
@@ -2487,145 +2623,7 @@ export default function ProductDetailPage() {
                 </div>
               </TabsContent>
 
-              <TabsContent value="additional" className="mt-6">
-                <div className="max-w-4xl space-y-6">
-                  <h3 className="text-xl font-semibold mb-4">Additional Information</h3>
-                  
-                  {/* What's in the Box - Dynamically populated based on product */}
-                  <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5">
-                    <div className="flex items-center space-x-2 mb-4">
-                      <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                      <h4 className="text-lg font-semibold">Package Contents</h4>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {product?.category?.toLowerCase().includes('sunglasses') || product?.category?.toLowerCase().includes('glasses') ? (
-                        <>
-                          <div className="flex items-center space-x-3">
-                            <Eye className="w-4 h-4 text-gray-500" />
-                            <span>3x Polarized Sports Sunglasses</span>
-                          </div>
-                          <div className="flex items-center space-x-3">
-                            <Package className="w-4 h-4 text-gray-500" />
-                            <span>1x Glasses Case</span>
-                          </div>
-                          <div className="flex items-center space-x-3">
-                            <Shirt className="w-4 h-4 text-gray-500" />
-                            <span>1x Cleaning Cloth</span>
-                          </div>
-                          <div className="flex items-center space-x-3">
-                            <Zap className="w-4 h-4 text-gray-500" />
-                            <span>1x Glasses Strap</span>
-                          </div>
-                          <div className="flex items-center space-x-3">
-                            <CreditCard className="w-4 h-4 text-gray-500" />
-                            <span>1x Polarization Test Card</span>
-                          </div>
-                          <div className="flex items-center space-x-3">
-                            <BookOpen className="w-4 h-4 text-gray-500" />
-                            <span>1x User Manual</span>
-                          </div>
-                        </>
-                      ) : (
-                        /* General product package contents */
-                        <div className="col-span-2 text-center py-8">
-                          <div className="text-gray-400 mb-2">
-                            <Package className="w-12 h-12 mx-auto mb-3 opacity-50" />
-                          </div>
-                          <p className="text-gray-500 dark:text-gray-400">
-                            Package contents not specified by the source platform.
-                          </p>
-                          <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
-                            Contact seller for detailed package information.
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  </div>
 
-                  {/* Enhanced Marketplace Verification */}
-                  {product?.platformSpecificData?.woocommerce && (
-                    <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg p-6 border border-blue-200 dark:border-blue-800">
-                      <h4 className="text-lg font-semibold mb-4 flex items-center text-blue-800 dark:text-blue-200">
-                        <ExternalLink className="w-5 h-5 mr-2" />
-                        Marketplace Verification
-                      </h4>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                        {product?.platformSpecificData?.woocommerce?.product_url && (
-                          <div className="flex justify-between">
-                            <span className="font-medium text-blue-700 dark:text-blue-300">Original Source:</span>
-                            <span className="text-blue-600 dark:text-blue-400">{sourcePlatform?.name || 'Marketplace'}</span>
-                          </div>
-                        )}
-                        {product?.platformSpecificData?.woocommerce?.button_text && (
-                          <div className="flex justify-between">
-                            <span className="font-medium text-blue-700 dark:text-blue-300">Action Text:</span>
-                            <span className="text-blue-600 dark:text-blue-400">"{product.platformSpecificData.woocommerce.button_text}"</span>
-                          </div>
-                        )}
-                        <div className="flex justify-between">
-                          <span className="font-medium text-blue-700 dark:text-blue-300">Product Type:</span>
-                          <span className="text-blue-600 dark:text-blue-400 capitalize">
-                            {product?.platformSpecificData?.woocommerce?.type || 'Physical'}
-                          </span>
-                        </div>
-                        {product?.platformSpecificData?.woocommerce?.virtual && (
-                          <div className="flex justify-between">
-                            <span className="font-medium text-blue-700 dark:text-blue-300">Format:</span>
-                            <span className="text-blue-600 dark:text-blue-400">Digital/Virtual</span>
-                          </div>
-                        )}
-                        {product?.platformSpecificData?.woocommerce?.downloadable && (
-                          <div className="flex justify-between">
-                            <span className="font-medium text-blue-700 dark:text-blue-300">Delivery:</span>
-                            <span className="text-blue-600 dark:text-blue-400">Digital Download</span>
-                          </div>
-                        )}
-                        {product?.totalSales > 0 && (
-                          <div className="flex justify-between">
-                            <span className="font-medium text-blue-700 dark:text-blue-300">Sales History:</span>
-                            <span className="text-blue-600 dark:text-blue-400">{product.totalSales} total sales</span>
-                          </div>
-                        )}
-                      </div>
-                      {product?.affiliateUrl && (
-                        <div className="mt-4 pt-4 border-t border-blue-200 dark:border-blue-700">
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="w-full text-blue-700 border-blue-300 hover:bg-blue-50 dark:text-blue-300 dark:border-blue-600 dark:hover:bg-blue-900/30"
-                            onClick={() => window.open(product.affiliateUrl, '_blank')}
-                          >
-                            <ExternalLink className="w-4 h-4 mr-2" />
-                            View on {sourcePlatform?.name || 'Original Marketplace'}
-                          </Button>
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Trust & Security Badges */}
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
-                      <Shield className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
-                      <span className="font-semibold">Secure Payment</span>
-                    </div>
-                    <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
-                      <RotateCcw className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
-                      <span className="font-semibold">30-Day Returns</span>
-                    </div>
-                    <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
-                      <Award className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
-                      <span className="font-semibold">2-Year Warranty</span>
-                    </div>
-                    <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
-                      <Headphones className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
-                      <span className="font-semibold">24/7 Support</span>
-                    </div>
-                  </div>
-
-
-                </div>
-              </TabsContent>
 
               <TabsContent value="shipping" className="mt-6">
                 <div className="max-w-4xl space-y-6">
