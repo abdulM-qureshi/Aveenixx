@@ -1,6 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useLocation } from 'wouter';
-import { useSearchContext } from '@/contexts/SearchContext';
 
 export interface SearchResult {
   id: string;
@@ -12,38 +11,32 @@ export interface SearchResult {
   icon?: string;
   category?: string;
   relevance?: number;
-  price?: number;
-  rating?: number;
-  imageUrl?: string;
 }
 
 export const useUniversalSearch = () => {
   const [query, setQuery] = useState('');
   const [location] = useLocation();
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
-  
-  // Get real data from SearchContext
-  const { 
-    products, 
-    categories, 
-    performSearch, 
-    filters, 
-    selectedCategory, 
-    selectedSubcategory,
-    navigateToCategory 
-  } = useSearchContext();
 
-  // Static data for other search types
+  // Mock data for demonstration - in real app, this would come from API
+  const mockProducts = [
+    { id: 'prod_1', name: 'iPhone 15 Pro', description: 'Latest iPhone with A17 Pro chip', category: 'Electronics', icon: '📱' },
+    { id: 'prod_2', name: 'MacBook Air M3', description: 'Powerful laptop with M3 processor', category: 'Computers', icon: '💻' },
+    { id: 'prod_3', name: 'AirPods Pro 2', description: 'Wireless earbuds with active noise cancellation', category: 'Audio', icon: '🎧' },
+    { id: 'prod_4', name: 'Samsung Galaxy S24', description: 'Latest Samsung flagship smartphone', category: 'Electronics', icon: '📱' },
+    { id: 'prod_5', name: 'iPad Pro', description: 'Professional tablet with M2 chip', category: 'Tablets', icon: '📱' },
+  ];
+
   const mockNotifications = [
     { id: 'notif_1', title: 'Order Shipped', description: 'Your order #12345 has been shipped', icon: '📦' },
     { id: 'notif_2', title: 'Payment Received', description: 'Payment for order #12346 received', icon: '💳' },
-    { id: 'notif_3', title: 'New Review', description: 'New review received for product', icon: '⭐' },
-    { id: 'notif_4', title: 'Price Drop Alert', description: 'Price dropped for item in your wishlist', icon: '💰' },
+    { id: 'notif_3', title: 'New Review', description: 'New review received for iPhone 15 Pro', icon: '⭐' },
+    { id: 'notif_4', title: 'Price Drop Alert', description: 'Price dropped for MacBook Air M3', icon: '💰' },
   ];
 
   const mockPages = [
     { id: 'page_1', title: 'Home', description: 'Main homepage', url: '/', icon: '🏠' },
-    { id: 'page_2', title: 'Categories', description: 'Browse product categories', url: '/categories', icon: '🛍️' },
+    { id: 'page_2', title: 'Products', description: 'Browse all products', url: '/products', icon: '🛍️' },
     { id: 'page_3', title: 'Account Dashboard', description: 'Manage your account', url: '/account', icon: '👤' },
     { id: 'page_4', title: 'Cart', description: 'Shopping cart', url: '/cart', icon: '🛒' },
     { id: 'page_5', title: 'Wishlist', description: 'Saved items', url: '/wishlist', icon: '❤️' },
@@ -58,49 +51,29 @@ export const useUniversalSearch = () => {
     { id: 'help_4', title: 'Payment methods', description: 'Accepted payment options', icon: '💳' },
   ];
 
-  // Filter and search logic using real data
+  // Filter and search logic
   const filteredResults = useMemo(() => {
     if (!query.trim()) return [];
 
     const results: SearchResult[] = [];
     const lowerQuery = query.toLowerCase();
 
-    // Search products using real data from SearchContext
-    const contextAwareProducts = performSearch(query, {
-      // If we're on categories page, respect current category selection
-      ...(location.includes('/categories') && selectedCategory !== 'all' ? {
-        category: selectedCategory,
-        subcategory: selectedSubcategory
-      } : {}),
-      ...filters
-    });
-
-    contextAwareProducts.slice(0, 8).forEach(product => {
-      results.push({
-        id: product.id,
-        title: product.name,
-        description: product.description,
-        type: 'product',
-        url: `/categories?product=${product.id}`,
-        icon: '📦',
-        category: product.category,
-        price: product.price,
-        rating: product.rating,
-        imageUrl: product.imageUrl,
-        relevance: product.name.toLowerCase().includes(lowerQuery) ? 10 : 5,
-        action: () => {
-          // Navigate to categories page with this product's category selected
-          const productCategory = categories.find(cat => {
-            const mappedCategories = getCategoryMappings()[cat.name] || [cat.name];
-            return mappedCategories.some((mapped: string) => 
-              mapped.toLowerCase() === product.category.toLowerCase()
-            );
-          });
-          if (productCategory) {
-            navigateToCategory(productCategory.id, product.categoryId);
-          }
-        }
-      });
+    // Search products
+    mockProducts.forEach(product => {
+      if (product.name.toLowerCase().includes(lowerQuery) || 
+          product.description.toLowerCase().includes(lowerQuery) ||
+          product.category.toLowerCase().includes(lowerQuery)) {
+        results.push({
+          id: product.id,
+          title: product.name,
+          description: product.description,
+          type: 'product',
+          url: `/products/${product.id}`,
+          icon: product.icon,
+          category: product.category,
+          relevance: product.name.toLowerCase().includes(lowerQuery) ? 10 : 5
+        });
+      }
     });
 
     // Search notifications (context-aware - show more on notifications page)
@@ -156,25 +129,7 @@ export const useUniversalSearch = () => {
 
     // Sort by relevance and return top 20 results
     return results.sort((a, b) => (b.relevance || 0) - (a.relevance || 0)).slice(0, 20);
-  }, [query, location, products, performSearch, selectedCategory, selectedSubcategory, filters, categories, navigateToCategory]);
-
-  // Helper function for category mappings
-  const getCategoryMappings = (): Record<string, string[]> => ({
-    'Electronics & Technology': ['Electronics', 'Computers', 'Smartphones', 'Electronics & Technology'],
-    'Fashion & Apparel': ['Clothing', 'Footwear', 'Fashion & Apparel'],
-    'Home & Garden': ['Home & Garden', 'Home Appliances'],
-    'Automotive': ['Automotive'],
-    'Arts & Crafts': ['Arts & Crafts'],
-    'Health & Beauty': ['Health & Beauty'],
-    'Books & Media': ['Books & Media'],
-    'Baby & Kids': ['Baby & Kids'],
-    'Food & Beverages': ['Food & Beverages'],
-    'Sports & Outdoors': ['Sports & Outdoors'],
-    'Office & Business': ['Office & Business'],
-    'Pet Supplies': ['Pet Supplies'],
-    'Jewelry & Accessories': ['Jewelry & Accessories'],
-    'Tools & Hardware': ['Tools & Hardware']
-  });
+  }, [query, location]);
 
   // Update results when query changes
   useEffect(() => {

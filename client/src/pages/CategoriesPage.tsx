@@ -8,7 +8,6 @@ import { OfflineIndicator } from '@/components/OfflineIndicator';
 import { MobileFilterDrawer } from '@/components/MobileFilterDrawer';
 import { ProductGridSkeleton } from '@/components/ProductCardSkeleton';
 import { SEO } from '@/components/SEO';
-import { useSearchContext } from '@/contexts/SearchContext';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -26,21 +25,9 @@ import {
 import { getIconByName } from '@/utils/iconMapping';
 
 export default function CategoriesPage() {
-  // Use SearchContext for unified state management
-  const { 
-    products: contextProducts, 
-    categories, 
-    searchQuery,
-    searchResults,
-    filters,
-    updateFilter,
-    selectedCategory,
-    selectedSubcategory,
-    setSelectedCategory,
-    isLoading: contextLoading
-  } = useSearchContext();
-
-  // Local state management
+  // State management
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>('');
   const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [sortBy, setSortBy] = useState('relevance');
@@ -77,20 +64,6 @@ export default function CategoriesPage() {
   // Helper function to get icon for subcategory from backend data
   const getSubcategoryIcon = (iconName: string | undefined) => {
     return getIconByName(iconName);
-  };
-
-  // Get representative product image for subcategory
-  const getSubcategoryPreviewImage = (subcategoryName: string) => {
-    const subcategoryProducts = products.filter((product: any) => 
-      product.category && product.category.toLowerCase().includes(subcategoryName.toLowerCase())
-    );
-    
-    if (subcategoryProducts.length > 0) {
-      // Return the first product's image that has one
-      const productWithImage = subcategoryProducts.find((p: any) => p.imageUrl && !p.imageUrl.includes('placeholder'));
-      return productWithImage?.imageUrl || null;
-    }
-    return null;
   };
 
   // Legacy subcategory icon function (will be removed after backend sync is complete)
@@ -228,8 +201,15 @@ export default function CategoriesPage() {
     </div>
   );
 
-  // Categories are now provided by SearchContext
-  const categoriesLoading = contextLoading;
+  // Fetch master categories from API - this includes subcategories now
+  const { data: apiCategories = [], isLoading: categoriesLoading } = useQuery({
+    queryKey: ['/api/categories/master'],
+    queryFn: async () => {
+      const response = await fetch('/api/categories/master');
+      if (!response.ok) throw new Error('Failed to fetch categories');
+      return await response.json();
+    },
+  });
 
   // Helper function to get subcategories for a category from API data (now included in master categories)
   const getSubcategoriesForCategory = (category: any) => {
@@ -245,13 +225,82 @@ export default function CategoriesPage() {
     }));
   };
 
-  // Get categories from SearchContext (avoid duplicate declaration)
-  // const categories from SearchContext is already available above
+  // Transform API categories to include UI data (icons, subcategories, etc.)
+  const categories = useMemo(() => {
+    if (categoriesLoading) return [];
+    
+    // Filter out uncategorized and deduplicate categories by name using Set
+    const filteredCategories = apiCategories.filter((cat: any) => 
+      cat.name && cat.name.toLowerCase() !== 'uncategorized'
+    );
+    
+    const uniqueCategories = Array.from(
+      new Map(filteredCategories.map((cat: any) => [cat.name, cat])).values()
+    );
+    
+    return uniqueCategories.map((cat: any) => ({
+      id: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
+      name: cat.name,
+      icon: getCategoryIcon(cat.icon),
+      productCount: cat.productCount || 0,
+      subcategories: getSubcategoriesForCategory(cat)
+    }));
+  }, [apiCategories, categoriesLoading]);
 
-  // Products are now provided by SearchContext
+  // Using only real approved products from API - no mock data
 
-  // Use products from SearchContext (unified data source)
-  const products = searchQuery ? searchResults : contextProducts;
+  // Fetch products from API - this is the master source of truth
+  const { data: apiProducts, isLoading: isProductsLoading } = useQuery({
+    queryKey: ['/api/products'],
+    queryFn: async () => {
+      const response = await fetch('/api/products?limit=200'); // Fetch more products to ensure we get all categories
+      if (!response.ok) throw new Error('Failed to fetch products');
+      return response.json();
+    }
+  });
+
+  // Transform API products to match the component's expected format
+  const apiProductsTransformed = useMemo(() => {
+    if (!apiProducts) return [];
+    
+    return apiProducts.filter((product: any) => 
+      // Show published and approved products (exclude only rejected/pending)
+      ['published', 'approved'].includes(product.approvalStatus)
+    ).map((product: any) => {
+      // Get the category name from the product
+      const categoryName = product.category || 'Uncategorized';
+      const categoryId = categoryName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      
+      return {
+        id: product.id,
+        name: product.name,
+        image: product.imageUrl || `/api/placeholder/300/200?text=${encodeURIComponent(product.name)}`,
+        imageUrl: product.imageUrl || `/api/placeholder/300/200?text=${encodeURIComponent(product.name)}`, // Add this for ProductCard compatibility
+        images: [product.imageUrl || `/api/placeholder/300/200?text=${encodeURIComponent(product.name)}`],
+        price: parseFloat(product.price) || 0,
+        originalPrice: product.originalPrice ? parseFloat(product.originalPrice) : parseFloat(product.price),
+        rating: parseFloat(product.rating) || 0,
+        reviewCount: product.reviewCount || 0,
+        brand: product.brand || '', // Don't create fake "Unknown" brands
+        categoryId: categoryId,
+        inStock: product.isInStock !== false,
+        isNew: product.isNew || (new Date(product.createdAt) > new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)), // New if created within last 30 days
+        isHot: product.isBestseller || false,
+        lowStock: (product.stockQuantity || 0) < 10,
+        isBestseller: product.isBestseller || false,
+        description: product.description || '',
+        category: categoryName,
+        isOnSale: product.isOnSale || (product.originalPrice && parseFloat(product.originalPrice) > parseFloat(product.price)),
+        createdAt: product.createdAt,
+        discountPercentage: product.discountPercentage || 0
+      };
+    });
+  }, [apiProducts]);
+
+  // Use only real approved products from API and calculate dynamic ranges
+  const products = useMemo(() => {
+    return apiProductsTransformed; // Include all transformed products
+  }, [apiProductsTransformed]);
 
   // Calculate dynamic price range from real product data
   const realPriceRange = useMemo(() => {
@@ -311,7 +360,8 @@ export default function CategoriesPage() {
     setIsSwitchingCategory(true);
     setIsLoading(true);
     setTimeout(() => {
-      setSelectedCategory(categoryId, subcategoryId); // Use SearchContext method
+      setSelectedCategory(categoryId);
+      setSelectedSubcategory(subcategoryId || '');
       setDisplayedProducts(12); // Reset to initial amount
       setIsLoading(false);
       setIsSwitchingCategory(false);
@@ -324,7 +374,8 @@ export default function CategoriesPage() {
     setSelectedBrands([]);
     setRatingFilter(0);
     setShowOnSaleOnly(false);
-    setSelectedCategory('all'); // This will update SearchContext
+    setSelectedCategory('all');
+    setSelectedSubcategory('');
   };
 
   // Load saved filters and recently viewed from localStorage
@@ -425,16 +476,73 @@ export default function CategoriesPage() {
     return categoryMapping[categoryName] || [categoryName];
   };
 
-  // Use SearchContext for unified filtering
+  // Filter and sort products
   const filteredProducts = useMemo(() => {
-    // If there's a search query, use search results; otherwise use filtered products from context
-    if (searchQuery) {
-      return searchResults.slice(0, displayedProducts);
+    let filtered = products.filter((product: any) => {
+      // Category filter - FIXED: When "All Categories" is selected, show all products
+      if (selectedCategory !== 'all') {
+        if (selectedSubcategory) {
+          if (product.categoryId !== selectedSubcategory) return false;
+        } else {
+          // For API products, match by main category name using exact mapping logic from backend
+          const category = categories.find(cat => cat.id === selectedCategory);
+          if (category) {
+            // Get the mapped category names that should be included
+            const mappedCategoryNames = getCategoryMappedNames(category.name);
+            
+            // Check if product category matches any of the mapped categories (case insensitive)
+            const productCategoryNormalized = product.category.toLowerCase().trim();
+            const matchesAnyMappedCategory = mappedCategoryNames.some(mappedName => 
+              productCategoryNormalized === mappedName.toLowerCase().trim()
+            );
+            
+            if (!matchesAnyMappedCategory) return false;
+          }
+        }
+      }
+      // When selectedCategory === 'all', skip category filtering entirely
+      
+      // Price filter - make more lenient for initial display
+      if (priceRange[0] > 0 || priceRange[1] < 10000) {
+        if (product.price < priceRange[0] || product.price > priceRange[1]) return false;
+      }
+      
+      // Brand filter
+      if (selectedBrands.length > 0 && !selectedBrands.includes(product.brand)) return false;
+      
+      // Rating filter
+      if (ratingFilter > 0 && product.rating < ratingFilter) return false;
+      
+      // Sale filter
+      if (showOnSaleOnly && !product.isOnSale) return false;
+      
+      return true;
+    });
+
+    // Sort products
+    switch (sortBy) {
+      case 'price-low':
+        filtered.sort((a: any, b: any) => a.price - b.price);
+        break;
+      case 'price-high':
+        filtered.sort((a: any, b: any) => b.price - a.price);
+        break;
+      case 'rating':
+        filtered.sort((a: any, b: any) => b.rating - a.rating);
+        break;
+      case 'newest':
+        // Would sort by date if available
+        break;
+      case 'bestselling':
+        filtered.sort((a: any, b: any) => b.reviewCount - a.reviewCount);
+        break;
+      default:
+        // relevance - keep original order
+        break;
     }
-    
-    // Otherwise, filter products using local state that syncs with SearchContext
-    return products.slice(0, displayedProducts);
-  }, [searchQuery, searchResults, products, displayedProducts]);
+
+    return filtered;
+  }, [products, selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, showOnSaleOnly, sortBy, categories]);
 
   // Load More functionality (replaces pagination)
   const loadMoreProducts = async () => {
@@ -540,76 +648,35 @@ export default function CategoriesPage() {
           </div>
           
           {expandedCategories.includes(category.id) && (
-            <div className="ml-4 mt-3">
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                {category.subcategories.map((subcategory: any) => (
-                  <Card
-                    key={subcategory.id}
-                    className={`cursor-pointer transition-all duration-200 hover:shadow-md hover:scale-105 ${
-                      selectedSubcategory === subcategory.id 
-                        ? 'ring-2 ring-primary bg-primary/5' 
-                        : 'hover:bg-muted/50'
-                    }`}
-                    onClick={() => selectCategory(category.id, subcategory.id)}
-                  >
-                    <CardContent className="p-3">
-                      <div className="flex flex-col items-center text-center space-y-2">
-                        {/* Subcategory icon */}
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/10 to-primary/20 flex items-center justify-center">
-                          <subcategory.icon className="h-5 w-5 text-primary" />
-                        </div>
-                        
-                        {/* Subcategory name */}
-                        <div className="space-y-1">
-                          <h4 className="text-sm font-medium leading-tight">{subcategory.name}</h4>
-                          
-                          {/* Product count */}
-                          <Badge 
-                            variant="secondary" 
-                            className="text-xs"
-                          >
-                            {subcategory.productCount.toLocaleString()} items
-                          </Badge>
-                        </div>
-                        
-                        {/* Trending indicator */}
-                        {subcategory.trending && (
-                          <div className="flex items-center gap-1">
-                            <Flame className="h-3 w-3 text-orange-500" />
-                            <Badge variant="destructive" className="text-xs bg-orange-500 hover:bg-orange-600">
-                              Trending
-                            </Badge>
-                          </div>
-                        )}
-                        
-                        {/* Preview image */}
-                        <div className="w-full h-16 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 rounded-md overflow-hidden">
-                          {(() => {
-                            const previewImage = getSubcategoryPreviewImage(subcategory.name);
-                            return previewImage ? (
-                              <img 
-                                src={previewImage} 
-                                alt={`${subcategory.name} preview`}
-                                className="w-full h-full object-cover"
-                                onError={(e) => {
-                                  const target = e.target as HTMLImageElement;
-                                  target.style.display = 'none';
-                                  target.nextElementSibling!.classList.remove('hidden');
-                                }}
-                              />
-                            ) : null;
-                          })()}
-                          <div className="w-full h-full flex items-center justify-center">
-                            <span className="text-xs text-gray-500 dark:text-gray-400">
-                              {subcategory.name}
-                            </span>
-                          </div>
-                        </div>
+            <div className="ml-8 space-y-1">
+              {category.subcategories.map((subcategory: any) => (
+                <div
+                  key={subcategory.id}
+                  className={`flex items-center p-1.5 rounded cursor-pointer transition-colors hover:bg-muted ${
+                    selectedSubcategory === subcategory.id ? 'bg-primary/10 text-primary' : ''
+                  }`}
+                  onClick={() => selectCategory(category.id, subcategory.id)}
+                >
+                  <subcategory.icon className="h-3 w-3 mr-2 text-gray-400" />
+                  <span className="flex-1 text-sm">{subcategory.name}</span>
+                  <div className="flex items-center gap-2">
+                    {subcategory.trending && (
+                      <div className="flex items-center gap-1">
+                        <Flame className="h-3 w-3 text-orange-500" />
+                        <Badge variant="destructive" className="text-xs bg-orange-500 hover:bg-orange-600">
+                          Hot
+                        </Badge>
                       </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+                    )}
+                    <Badge 
+                      variant="outline" 
+                      className="text-xs border-primary/20 text-primary"
+                    >
+                      {subcategory.productCount.toLocaleString()}
+                    </Badge>
+                  </div>
+                </div>
+              ))}
             </div>
           )}
         </div>
@@ -800,7 +867,7 @@ export default function CategoriesPage() {
               <div>
                 <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Brands</label>
                 <div className="grid grid-cols-1 gap-2">
-                  {(availableBrands as string[]).map((brand: string, index: number) => (
+                  {availableBrands.map((brand: string) => (
                     <div key={brand} className="flex items-center space-x-2">
                       <Checkbox
                         id={brand}
@@ -1064,7 +1131,7 @@ export default function CategoriesPage() {
             </div>
             
             {/* Products Display with Smooth Transitions */}
-            {(isLoading || isSwitchingCategory || contextLoading) ? (
+            {(isLoading || isSwitchingCategory || isProductsLoading) ? (
               /* Enhanced Loading State */
               <div className="flex items-center justify-center py-20">
                 <div className="text-center space-y-6">
