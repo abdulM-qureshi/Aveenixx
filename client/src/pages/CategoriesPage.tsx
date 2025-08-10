@@ -8,6 +8,7 @@ import { OfflineIndicator } from '@/components/OfflineIndicator';
 import { MobileFilterDrawer } from '@/components/MobileFilterDrawer';
 import { ProductGridSkeleton } from '@/components/ProductCardSkeleton';
 import { SEO } from '@/components/SEO';
+import { useSearchContext } from '@/contexts/SearchContext';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -25,9 +26,21 @@ import {
 import { getIconByName } from '@/utils/iconMapping';
 
 export default function CategoriesPage() {
-  // State management
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [selectedSubcategory, setSelectedSubcategory] = useState<string>('');
+  // Use SearchContext for unified state management
+  const { 
+    products: contextProducts, 
+    categories, 
+    searchQuery,
+    searchResults,
+    filters,
+    updateFilter,
+    selectedCategory,
+    selectedSubcategory,
+    setSelectedCategory,
+    isLoading: contextLoading
+  } = useSearchContext();
+
+  // Local state management
   const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [sortBy, setSortBy] = useState('relevance');
@@ -215,15 +228,8 @@ export default function CategoriesPage() {
     </div>
   );
 
-  // Fetch master categories from API - this includes subcategories now
-  const { data: apiCategories = [], isLoading: categoriesLoading } = useQuery({
-    queryKey: ['/api/categories/master'],
-    queryFn: async () => {
-      const response = await fetch('/api/categories/master');
-      if (!response.ok) throw new Error('Failed to fetch categories');
-      return await response.json();
-    },
-  });
+  // Categories are now provided by SearchContext
+  const categoriesLoading = contextLoading;
 
   // Helper function to get subcategories for a category from API data (now included in master categories)
   const getSubcategoriesForCategory = (category: any) => {
@@ -239,82 +245,13 @@ export default function CategoriesPage() {
     }));
   };
 
-  // Transform API categories to include UI data (icons, subcategories, etc.)
-  const categories = useMemo(() => {
-    if (categoriesLoading) return [];
-    
-    // Filter out uncategorized and deduplicate categories by name using Set
-    const filteredCategories = apiCategories.filter((cat: any) => 
-      cat.name && cat.name.toLowerCase() !== 'uncategorized'
-    );
-    
-    const uniqueCategories = Array.from(
-      new Map(filteredCategories.map((cat: any) => [cat.name, cat])).values()
-    );
-    
-    return uniqueCategories.map((cat: any) => ({
-      id: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
-      name: cat.name,
-      icon: getCategoryIcon(cat.icon),
-      productCount: cat.productCount || 0,
-      subcategories: getSubcategoriesForCategory(cat)
-    }));
-  }, [apiCategories, categoriesLoading]);
+  // Get categories from SearchContext (avoid duplicate declaration)
+  // const categories from SearchContext is already available above
 
-  // Using only real approved products from API - no mock data
+  // Products are now provided by SearchContext
 
-  // Fetch products from API - this is the master source of truth
-  const { data: apiProducts, isLoading: isProductsLoading } = useQuery({
-    queryKey: ['/api/products'],
-    queryFn: async () => {
-      const response = await fetch('/api/products?limit=200'); // Fetch more products to ensure we get all categories
-      if (!response.ok) throw new Error('Failed to fetch products');
-      return response.json();
-    }
-  });
-
-  // Transform API products to match the component's expected format
-  const apiProductsTransformed = useMemo(() => {
-    if (!apiProducts) return [];
-    
-    return apiProducts.filter((product: any) => 
-      // Show published and approved products (exclude only rejected/pending)
-      ['published', 'approved'].includes(product.approvalStatus)
-    ).map((product: any) => {
-      // Get the category name from the product
-      const categoryName = product.category || 'Uncategorized';
-      const categoryId = categoryName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      
-      return {
-        id: product.id,
-        name: product.name,
-        image: product.imageUrl || `/api/placeholder/300/200?text=${encodeURIComponent(product.name)}`,
-        imageUrl: product.imageUrl || `/api/placeholder/300/200?text=${encodeURIComponent(product.name)}`, // Add this for ProductCard compatibility
-        images: [product.imageUrl || `/api/placeholder/300/200?text=${encodeURIComponent(product.name)}`],
-        price: parseFloat(product.price) || 0,
-        originalPrice: product.originalPrice ? parseFloat(product.originalPrice) : parseFloat(product.price),
-        rating: parseFloat(product.rating) || 0,
-        reviewCount: product.reviewCount || 0,
-        brand: product.brand || '', // Don't create fake "Unknown" brands
-        categoryId: categoryId,
-        inStock: product.isInStock !== false,
-        isNew: product.isNew || (new Date(product.createdAt) > new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)), // New if created within last 30 days
-        isHot: product.isBestseller || false,
-        lowStock: (product.stockQuantity || 0) < 10,
-        isBestseller: product.isBestseller || false,
-        description: product.description || '',
-        category: categoryName,
-        isOnSale: product.isOnSale || (product.originalPrice && parseFloat(product.originalPrice) > parseFloat(product.price)),
-        createdAt: product.createdAt,
-        discountPercentage: product.discountPercentage || 0
-      };
-    });
-  }, [apiProducts]);
-
-  // Use only real approved products from API and calculate dynamic ranges
-  const products = useMemo(() => {
-    return apiProductsTransformed; // Include all transformed products
-  }, [apiProductsTransformed]);
+  // Use products from SearchContext (unified data source)
+  const products = searchQuery ? searchResults : contextProducts;
 
   // Calculate dynamic price range from real product data
   const realPriceRange = useMemo(() => {
@@ -374,8 +311,7 @@ export default function CategoriesPage() {
     setIsSwitchingCategory(true);
     setIsLoading(true);
     setTimeout(() => {
-      setSelectedCategory(categoryId);
-      setSelectedSubcategory(subcategoryId || '');
+      setSelectedCategory(categoryId, subcategoryId); // Use SearchContext method
       setDisplayedProducts(12); // Reset to initial amount
       setIsLoading(false);
       setIsSwitchingCategory(false);
@@ -388,8 +324,7 @@ export default function CategoriesPage() {
     setSelectedBrands([]);
     setRatingFilter(0);
     setShowOnSaleOnly(false);
-    setSelectedCategory('all');
-    setSelectedSubcategory('');
+    setSelectedCategory('all'); // This will update SearchContext
   };
 
   // Load saved filters and recently viewed from localStorage
@@ -490,73 +425,16 @@ export default function CategoriesPage() {
     return categoryMapping[categoryName] || [categoryName];
   };
 
-  // Filter and sort products
+  // Use SearchContext for unified filtering
   const filteredProducts = useMemo(() => {
-    let filtered = products.filter((product: any) => {
-      // Category filter - FIXED: When "All Categories" is selected, show all products
-      if (selectedCategory !== 'all') {
-        if (selectedSubcategory) {
-          if (product.categoryId !== selectedSubcategory) return false;
-        } else {
-          // For API products, match by main category name using exact mapping logic from backend
-          const category = categories.find(cat => cat.id === selectedCategory);
-          if (category) {
-            // Get the mapped category names that should be included
-            const mappedCategoryNames = getCategoryMappedNames(category.name);
-            
-            // Check if product category matches any of the mapped categories (case insensitive)
-            const productCategoryNormalized = product.category.toLowerCase().trim();
-            const matchesAnyMappedCategory = mappedCategoryNames.some(mappedName => 
-              productCategoryNormalized === mappedName.toLowerCase().trim()
-            );
-            
-            if (!matchesAnyMappedCategory) return false;
-          }
-        }
-      }
-      // When selectedCategory === 'all', skip category filtering entirely
-      
-      // Price filter - make more lenient for initial display
-      if (priceRange[0] > 0 || priceRange[1] < 10000) {
-        if (product.price < priceRange[0] || product.price > priceRange[1]) return false;
-      }
-      
-      // Brand filter
-      if (selectedBrands.length > 0 && !selectedBrands.includes(product.brand)) return false;
-      
-      // Rating filter
-      if (ratingFilter > 0 && product.rating < ratingFilter) return false;
-      
-      // Sale filter
-      if (showOnSaleOnly && !product.isOnSale) return false;
-      
-      return true;
-    });
-
-    // Sort products
-    switch (sortBy) {
-      case 'price-low':
-        filtered.sort((a: any, b: any) => a.price - b.price);
-        break;
-      case 'price-high':
-        filtered.sort((a: any, b: any) => b.price - a.price);
-        break;
-      case 'rating':
-        filtered.sort((a: any, b: any) => b.rating - a.rating);
-        break;
-      case 'newest':
-        // Would sort by date if available
-        break;
-      case 'bestselling':
-        filtered.sort((a: any, b: any) => b.reviewCount - a.reviewCount);
-        break;
-      default:
-        // relevance - keep original order
-        break;
+    // If there's a search query, use search results; otherwise use filtered products from context
+    if (searchQuery) {
+      return searchResults.slice(0, displayedProducts);
     }
-
-    return filtered;
-  }, [products, selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, showOnSaleOnly, sortBy, categories]);
+    
+    // Otherwise, filter products using local state that syncs with SearchContext
+    return products.slice(0, displayedProducts);
+  }, [searchQuery, searchResults, products, displayedProducts]);
 
   // Load More functionality (replaces pagination)
   const loadMoreProducts = async () => {

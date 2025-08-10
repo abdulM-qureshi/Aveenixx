@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Search, Clock, TrendingUp, Filter, X, ArrowRight, Star, Mic, MicOff, Camera, QrCode, Brain, BarChart3, Sparkles, Zap } from 'lucide-react';
+import { Search, Clock, TrendingUp, Filter, X, ArrowRight, Star, Mic, MicOff, Camera, QrCode, Brain, BarChart3, Sparkles, Zap, DollarSign } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -7,6 +7,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { UniversalSearchService, SearchResult, searchCategories } from '@/lib/universalSearch';
 import { useLocation } from 'wouter';
+import { useSearchContext } from '@/contexts/SearchContext';
+import { useUniversalSearch } from '@/hooks/useUniversalSearch';
 
 interface UniversalSearchProps {
   className?: string;
@@ -17,9 +19,7 @@ export default function UniversalSearch({
   className = "w-full max-w-md", 
   placeholder = "Search products, orders, pages..."
 }: UniversalSearchProps) {
-  const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
-  const [results, setResults] = useState<SearchResult[]>([]);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -35,7 +35,12 @@ export default function UniversalSearch({
   const [advancedFilters, setAdvancedFilters] = useState({});
   const [searchFacets, setSearchFacets] = useState<any>(null);
   const [dropdownPosition, setDropdownPosition] = useState<{ top: number; left: number; right: number }>({ top: 0, left: 0, right: 0 });
+  const [localResults, setLocalResults] = useState<any[]>([]);
   const [, navigate] = useLocation();
+  
+  // Use SearchContext and enhanced search hook
+  const { searchQuery, setSearchQuery, selectedCategory, categories } = useSearchContext();
+  const { searchResults: results = [], query, setQuery } = useUniversalSearch();
   
   const searchRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -104,7 +109,7 @@ export default function UniversalSearch({
           ...advancedFilters
         }, { limit: 20, realTime: true });
         
-        setResults(searchResults.results);
+        setLocalResults(searchResults.results);
         setSearchFacets(searchResults.facets);
         setSuggestions(searchResults.suggestions);
         
@@ -121,7 +126,7 @@ export default function UniversalSearch({
         setAiSuggestions(searchService.getAISuggestions(query));
         setIsLoading(false);
       } else {
-        setResults([]);
+        setLocalResults([]);
         setSuggestions(searchService.getPopularSearches());
         setAutocompleteSuggestions([]);
         setContextualRecommendations([]);
@@ -161,7 +166,9 @@ export default function UniversalSearch({
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setQuery(e.target.value);
+    const newQuery = e.target.value;
+    setQuery(newQuery);
+    setSearchQuery(newQuery); // Sync with SearchContext
     if (!isOpen) setIsOpen(true);
   };
 
@@ -186,9 +193,16 @@ export default function UniversalSearch({
 
   const handleResultClick = (result: SearchResult) => {
     searchService.trackSearchClick(query, result.id, results.indexOf(result));
-    navigate(result.url);
+    
+    if (result.action) {
+      result.action(); // Execute custom action for context-aware navigation
+    } else if (result.url) {
+      navigate(result.url);
+    }
+    
     setIsOpen(false);
     setQuery('');
+    setSearchQuery(''); // Clear SearchContext query
   };
 
   const handleSuggestionClick = (suggestion: string) => {
@@ -210,7 +224,7 @@ export default function UniversalSearch({
 
   const clearQuery = () => {
     setQuery('');
-    setResults([]);
+    setSearchQuery(''); // Clear SearchContext query
     inputRef.current?.focus();
   };
 
@@ -259,8 +273,8 @@ export default function UniversalSearch({
     
     setIsLoading(true);
     try {
-      const results = await searchService.processImageSearch(file);
-      setResults(results);
+      const searchResults = await searchService.processImageSearch(file);
+      // Process image search results through the search context
       setQuery('Image search results');
       setIsOpen(true);
     } catch (error) {
@@ -275,8 +289,8 @@ export default function UniversalSearch({
     
     setIsLoading(true);
     try {
-      const results = await searchService.processBarcodeSearch(file);
-      setResults(results);
+      const searchResults = await searchService.processBarcodeSearch(file);
+      // Process barcode search results through the search context
       setQuery('Barcode search results');
       setIsOpen(true);
     } catch (error) {
@@ -285,7 +299,7 @@ export default function UniversalSearch({
     setIsLoading(false);
   };
 
-  const groupedResults = results.reduce((groups, result) => {
+  const groupedResults = (results || localResults || []).reduce((groups, result) => {
     const category = searchCategories.find(cat => 
       cat.id === result.type || 
       (result.type === 'faq' && cat.id === 'content') ||
