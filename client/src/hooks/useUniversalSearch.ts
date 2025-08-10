@@ -35,27 +35,27 @@ export const useUniversalSearch = () => {
 
   // Static data for other search types
   const mockNotifications = [
-    { id: 'notif_1', title: 'Order Shipped', description: 'Your order #12345 has been shipped', icon: 'package' },
-    { id: 'notif_2', title: 'Payment Received', description: 'Payment for order #12346 received', icon: 'credit-card' },
-    { id: 'notif_3', title: 'New Review', description: 'New review received for product', icon: 'star' },
-    { id: 'notif_4', title: 'Price Drop Alert', description: 'Price dropped for item in your wishlist', icon: 'dollar-sign' },
+    { id: 'notif_1', title: 'Order Shipped', description: 'Your order #12345 has been shipped', icon: '📦' },
+    { id: 'notif_2', title: 'Payment Received', description: 'Payment for order #12346 received', icon: '💳' },
+    { id: 'notif_3', title: 'New Review', description: 'New review received for product', icon: '⭐' },
+    { id: 'notif_4', title: 'Price Drop Alert', description: 'Price dropped for item in your wishlist', icon: '💰' },
   ];
 
   const mockPages = [
-    { id: 'page_1', title: 'Home', description: 'Main homepage', url: '/', icon: 'home' },
-    { id: 'page_2', title: 'Categories', description: 'Browse product categories', url: '/categories', icon: 'shopping-bag' },
-    { id: 'page_3', title: 'Account Dashboard', description: 'Manage your account', url: '/account', icon: 'user' },
-    { id: 'page_4', title: 'Cart', description: 'Shopping cart', url: '/cart', icon: 'shopping-cart' },
-    { id: 'page_5', title: 'Wishlist', description: 'Saved items', url: '/wishlist', icon: 'heart' },
-    { id: 'page_6', title: 'Orders', description: 'Order history', url: '/orders', icon: 'clipboard' },
-    { id: 'page_7', title: 'Settings', description: 'Account settings', url: '/settings', icon: 'settings' },
+    { id: 'page_1', title: 'Home', description: 'Main homepage', url: '/', icon: '🏠' },
+    { id: 'page_2', title: 'Categories', description: 'Browse product categories', url: '/categories', icon: '🛍️' },
+    { id: 'page_3', title: 'Account Dashboard', description: 'Manage your account', url: '/account', icon: '👤' },
+    { id: 'page_4', title: 'Cart', description: 'Shopping cart', url: '/cart', icon: '🛒' },
+    { id: 'page_5', title: 'Wishlist', description: 'Saved items', url: '/wishlist', icon: '❤️' },
+    { id: 'page_6', title: 'Orders', description: 'Order history', url: '/orders', icon: '📋' },
+    { id: 'page_7', title: 'Settings', description: 'Account settings', url: '/settings', icon: '⚙️' },
   ];
 
   const mockHelp = [
-    { id: 'help_1', title: 'How to place an order', description: 'Step-by-step guide to ordering', icon: 'help-circle' },
-    { id: 'help_2', title: 'Return policy', description: 'Information about returns', icon: 'undo' },
-    { id: 'help_3', title: 'Shipping information', description: 'Delivery times and costs', icon: 'truck' },
-    { id: 'help_4', title: 'Payment methods', description: 'Accepted payment options', icon: 'credit-card' },
+    { id: 'help_1', title: 'How to place an order', description: 'Step-by-step guide to ordering', icon: '❓' },
+    { id: 'help_2', title: 'Return policy', description: 'Information about returns', icon: '↩️' },
+    { id: 'help_3', title: 'Shipping information', description: 'Delivery times and costs', icon: '🚚' },
+    { id: 'help_4', title: 'Payment methods', description: 'Accepted payment options', icon: '💳' },
   ];
 
   // Filter and search logic using real data
@@ -82,7 +82,7 @@ export const useUniversalSearch = () => {
         description: product.description,
         type: 'product',
         url: `/categories?product=${product.id}`,
-        icon: 'package',
+        icon: '📦',
         category: product.category,
         price: product.price,
         rating: product.rating,

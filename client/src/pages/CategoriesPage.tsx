@@ -228,9 +228,8 @@ export default function CategoriesPage() {
     </div>
   );
 
-  // Categories and products are now provided by SearchContext
+  // Categories are now provided by SearchContext
   const categoriesLoading = contextLoading;
-  const isProductsLoading = contextLoading;
 
   // Helper function to get subcategories for a category from API data (now included in master categories)
   const getSubcategoriesForCategory = (category: any) => {

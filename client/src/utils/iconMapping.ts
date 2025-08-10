@@ -8,8 +8,7 @@ import {
   Factory, Gem, Music, PartyPopper, Church, Gamepad2, Layers, Trophy,
   Coffee, PawPrint, Tent, SprayCan, Bike, Flower, Flag, Crosshair, 
   Scissors, Wifi, Droplet, Presentation, Puzzle, Radio, Package, 
-  Hammer, PenTool, Activity, Tv, Film, Tablet, DollarSign,
-  CreditCard, HelpCircle, Undo, Truck, Clipboard, ShoppingBag
+  Hammer, PenTool, Activity, Tv, Film, Tablet
 } from 'lucide-react';
 
 // Map of icon names to Lucide React components
@@ -74,15 +73,6 @@ export const iconMapping: { [key: string]: any } = {
   'music': Music,
   'party-popper': PartyPopper,
   'church': Church,
-  
-  // Universal Search icons (non-duplicate)
-  'credit-card': CreditCard,
-  'dollar-sign': DollarSign,
-  'help-circle': HelpCircle,
-  'undo': Undo,
-  'truck': Truck,
-  'clipboard': Clipboard,
-  'shopping-bag': ShoppingBag,
   'gamepad-2': Gamepad2,
   'gamepad2': Gamepad2, // Handle both naming conventions
   

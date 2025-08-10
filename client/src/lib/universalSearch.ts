@@ -800,6 +800,3 @@ export class UniversalSearchService {
     return 'night';
   }
 }
-
-// Export the singleton instance for easy use
-export const searchService = UniversalSearchService.getInstance();
