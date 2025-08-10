@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 import ProductCard from "@/components/ProductCard";
+import type { Product } from "@shared/schema";
 
 interface ProductVariant {
   id: string;
@@ -24,30 +25,21 @@ interface ProductVariant {
   attributes: { [key: string]: string };
 }
 
-interface Product {
-  id: string;
-  name: string;
-  price: number;
-  originalPrice?: number;
+// Extended product interface for UI-specific fields not in schema
+interface ExtendedProduct extends Product {
   images: string[];
   rating: number;
   reviews: number;
   badge?: string;
-  category: string;
-  brand: string;
   inStock: boolean;
   stockCount: number;
-  discount?: number;
   isPopular?: boolean;
   isNew?: boolean;
-  description: string;
-  shortDescription: string;
   specifications: { [key: string]: string };
   features: string[];
   dimensions?: string;
   weight?: string;
   warranty?: string;
-  sku: string;
   variants?: ProductVariant[];
   colors?: Array<{name: string, value: string, images: string[]}>;
   sizes?: Array<{name: string, available: boolean, price?: number}>;
@@ -113,7 +105,7 @@ export default function ProductDetailPage() {
   const { toast } = useToast();
   
   // Product data state
-  const [product, setProduct] = useState<Product | null>(null);
+  const [product, setProduct] = useState<ExtendedProduct | null>(null);
   const [products, setProducts] = useState<any[]>([]);
   const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
   const [productReviews, setProductReviews] = useState<Review[]>([]);
@@ -456,6 +448,9 @@ export default function ProductDetailPage() {
       });
     }
   }, [product]);
+
+  // Source platform detection and verification
+  const sourcePlatform = product?.sourcePlatform ? detectSourcePlatform(product.sourcePlatform) : null;
 
   // Action icons state management (for ProductCard)
   const [compareProducts, setCompareProducts] = useState<string[]>([]);
@@ -1364,64 +1359,31 @@ export default function ProductDetailPage() {
                   </div>
                 )}
 
-                {/* Authentic Trust Badges */}
-                <div className="mt-6 space-y-4">
-                  {/* Marketplace Trust Badge */}
-                  <div className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-lg p-4 border border-green-200 dark:border-green-800">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-green-100 dark:bg-green-800 rounded-full flex items-center justify-center">
-                        <Shield className="w-5 h-5 text-green-600 dark:text-green-400" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-green-900 dark:text-green-100 text-sm">
-                          Authentic Product
-                        </h4>
-                        <p className="text-xs text-green-700 dark:text-green-300">
-                          Verified from trusted marketplace
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Stock & Availability */}
-                  {stockLevel && (
-                    <div className={`rounded-lg p-4 border ${
-                      stockLevel === 'high' ? 'bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 border-blue-200 dark:border-blue-800' :
-                      stockLevel === 'medium' ? 'bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 border-yellow-200 dark:border-yellow-800' :
-                      'bg-gradient-to-r from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 border-red-200 dark:border-red-800'
-                    }`}>
+                {/* Authentic Shipping Information from WooCommerce API */}
+                {product?.platformSpecificData?.woocommerce && (
+                  <div className="mt-6">
+                    <div className="bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-800">
                       <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                          stockLevel === 'high' ? 'bg-blue-100 dark:bg-blue-800' :
-                          stockLevel === 'medium' ? 'bg-yellow-100 dark:bg-yellow-800' :
-                          'bg-red-100 dark:bg-red-800'
-                        }`}>
-                          <Package className={`w-5 h-5 ${
-                            stockLevel === 'high' ? 'text-blue-600 dark:text-blue-400' :
-                            stockLevel === 'medium' ? 'text-yellow-600 dark:text-yellow-400' :
-                            'text-red-600 dark:text-red-400'
-                          }`} />
+                        <div className="w-10 h-10 bg-blue-100 dark:bg-blue-800 rounded-full flex items-center justify-center">
+                          <Truck className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                         </div>
                         <div>
-                          <h4 className={`font-semibold text-sm ${
-                            stockLevel === 'high' ? 'text-blue-900 dark:text-blue-100' :
-                            stockLevel === 'medium' ? 'text-yellow-900 dark:text-yellow-100' :
-                            'text-red-900 dark:text-red-100'
-                          }`}>
-                            {stockLevel === 'high' ? 'In Stock' : stockLevel === 'medium' ? 'Limited Stock' : 'Low Stock'}
+                          <h4 className="font-semibold text-blue-900 dark:text-blue-100 text-sm">
+                            {!product.platformSpecificData.woocommerce.shipping_required ? 'Free Shipping' : 
+                             product.platformSpecificData.woocommerce.shipping_class ? 
+                             `Shipping: ${product.platformSpecificData.woocommerce.shipping_class}` : 
+                             'Shipping calculated at checkout'}
                           </h4>
-                          <p className={`text-xs ${
-                            stockLevel === 'high' ? 'text-blue-700 dark:text-blue-300' :
-                            stockLevel === 'medium' ? 'text-yellow-700 dark:text-yellow-300' :
-                            'text-red-700 dark:text-red-300'
-                          }`}>
-                            {stockLevel === 'high' ? 'Ready to ship' : stockLevel === 'medium' ? 'Order soon' : 'Limited availability'}
+                          <p className="text-xs text-blue-700 dark:text-blue-300">
+                            {product.platformSpecificData.woocommerce.shipping_class ? 
+                             `Class: ${product.platformSpecificData.woocommerce.shipping_class}` : 
+                             'Authentic shipping data from marketplace'}
                           </p>
                         </div>
                       </div>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
 
               {/* Product Info */}
@@ -1725,53 +1687,7 @@ export default function ProductDetailPage() {
 
 
 
-                {/* Consolidated Shipping Information */}
-                <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-                  <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-3">Shipping & Delivery</h4>
-                  
 
-
-                  {/* Fast Shipping Banner */}
-                  {product?.shippingInfo && (
-                    <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-3 border border-green-200 dark:border-green-800 mb-4">
-                      <div className="flex items-center space-x-2 mb-1">
-                        <Truck className="w-5 h-5 text-green-600" />
-                        <span className="font-semibold text-green-800 dark:text-green-200">
-                          {product?.shippingInfo?.freeShipping ? 'Fast Shipping' : `Shipping $${product?.shippingInfo?.cost || 0}`}
-                        </span>
-                      </div>
-                      <div className="text-sm text-green-700 dark:text-green-300">
-                        <p>Estimated delivery: <span className="font-semibold">{deliveryDate}</span></p>
-                        <p className="text-xs mt-1">Order within the next 4 hours for guaranteed delivery</p>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Shipping Calculator */}
-                  <div className="space-y-2 mb-3">
-                    <div className="flex items-center space-x-2">
-                      <MapPin className="w-4 h-4 text-gray-500" />
-                      <span className="text-sm font-medium">Check delivery to your area:</span>
-                    </div>
-                    <div className="flex space-x-2">
-                      <Input
-                        placeholder="Enter ZIP code"
-                        value={zipCode}
-                        onChange={(e) => setZipCode(e.target.value)}
-                        className="flex-1"
-                      />
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={calculateShipping}
-                      >
-                        Check
-                      </Button>
-                    </div>
-                  </div>
-
-
-                </div>
 
                 {/* Trust Badges */}
                 {product?.trustBadges && product.trustBadges.length > 0 && (
