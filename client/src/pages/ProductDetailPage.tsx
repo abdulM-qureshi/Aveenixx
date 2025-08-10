@@ -255,24 +255,7 @@ export default function ProductDetailPage() {
     
     window.addEventListener('scroll', handleScroll);
     
-    // Simulate live viewer count changes
-    const viewerInterval = setInterval(() => {
-      setCurrentViewers(prev => {
-        const change = Math.floor(Math.random() * 5) - 2; // -2 to +2 change
-        const newCount = Math.max(8, Math.min(25, prev + change));
-        return newCount;
-      });
-    }, 8000); // Update every 8 seconds
-    
-    // Show recent purchase notifications periodically
-    const purchaseInterval = setInterval(() => {
-      setShowRecentPurchase(true);
-      setTimeout(() => setShowRecentPurchase(false), 4000);
-    }, 12000); // Show every 12 seconds, hide after 4 seconds
-    
     return () => {
-      clearInterval(viewerInterval);
-      clearInterval(purchaseInterval);
       window.removeEventListener('scroll', handleScroll);
     };
   }, [id]);
