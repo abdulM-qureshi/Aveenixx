@@ -1887,12 +1887,11 @@ export default function ProductDetailPage() {
           {/* Product Details Tabs */}
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
             <Tabs value={activeTab} onValueChange={setActiveTab}>
-              <TabsList className="grid grid-cols-6 w-full max-w-5xl">
+              <TabsList className="grid grid-cols-5 w-full max-w-4xl">
                 <TabsTrigger value="description">Description</TabsTrigger>
                 <TabsTrigger value="gallery">Gallery</TabsTrigger>
                 <TabsTrigger value="specifications">Specifications</TabsTrigger>
                 <TabsTrigger value="reviews">Reviews ({product?.reviews || 0})</TabsTrigger>
-                <TabsTrigger value="additional">Additional Info</TabsTrigger>
                 <TabsTrigger value="shipping">Shipping</TabsTrigger>
               </TabsList>
 
@@ -2251,6 +2250,97 @@ export default function ProductDetailPage() {
                       )}
                     </div>
                   )}
+
+                  {/* Additional Product Information */}
+                  <div className="space-y-6 mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                    <h4 className="text-lg font-semibold mb-4">Additional Information</h4>
+                    
+                    {/* Package Contents */}
+                    <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5">
+                      <div className="flex items-center space-x-2 mb-4">
+                        <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                        <h5 className="font-semibold">Package Contents</h5>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {product?.category?.toLowerCase().includes('sunglasses') || product?.category?.toLowerCase().includes('glasses') ? (
+                          <>
+                            <div className="flex items-center space-x-3">
+                              <Eye className="w-4 h-4 text-gray-500" />
+                              <span>3x Polarized Sports Sunglasses</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <Package className="w-4 h-4 text-gray-500" />
+                              <span>1x Glasses Case</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <Shirt className="w-4 h-4 text-gray-500" />
+                              <span>1x Cleaning Cloth</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <Zap className="w-4 h-4 text-gray-500" />
+                              <span>1x Glasses Strap</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <CreditCard className="w-4 h-4 text-gray-500" />
+                              <span>1x Polarization Test Card</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <BookOpen className="w-4 h-4 text-gray-500" />
+                              <span>1x User Manual</span>
+                            </div>
+                          </>
+                        ) : (
+                          <div className="col-span-2 text-center py-8">
+                            <div className="text-gray-400 mb-2">
+                              <Package className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                            </div>
+                            <p className="text-gray-500 dark:text-gray-400">
+                              Package contents not specified by the source platform.
+                            </p>
+                            <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+                              Contact seller for detailed package information.
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Marketplace Verification */}
+                    {product?.platformSpecificData?.woocommerce && (
+                      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg p-6 border border-blue-200 dark:border-blue-800">
+                        <h5 className="font-semibold mb-4 flex items-center text-blue-800 dark:text-blue-200">
+                          <ExternalLink className="w-5 h-5 mr-2" />
+                          Marketplace Verification
+                        </h5>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                          {product?.platformSpecificData?.woocommerce?.product_url && (
+                            <div className="flex justify-between">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Original Source:</span>
+                              <span className="text-blue-600 dark:text-blue-400">{sourceInfo?.store || 'Marketplace'}</span>
+                            </div>
+                          )}
+                          {product?.platformSpecificData?.woocommerce?.button_text && (
+                            <div className="flex justify-between">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Action Text:</span>
+                              <span className="text-blue-600 dark:text-blue-400">"{product.platformSpecificData.woocommerce.button_text}"</span>
+                            </div>
+                          )}
+                          <div className="flex justify-between">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Product Type:</span>
+                            <span className="text-blue-600 dark:text-blue-400 capitalize">
+                              {product?.platformSpecificData?.woocommerce?.type || 'Physical'}
+                            </span>
+                          </div>
+                          {product?.platformSpecificData?.woocommerce?.virtual && (
+                            <div className="flex justify-between">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Format:</span>
+                              <span className="text-blue-600 dark:text-blue-400">Digital/Virtual</span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </TabsContent>
 
@@ -2487,16 +2577,11 @@ export default function ProductDetailPage() {
                 </div>
               </TabsContent>
 
-              <TabsContent value="additional" className="mt-6">
+              <TabsContent value="shipping" className="mt-6">
                 <div className="max-w-4xl space-y-6">
-                  <h3 className="text-xl font-semibold mb-4">Additional Information</h3>
+                  <h3 className="text-xl font-semibold mb-4">Shipping & Returns</h3>
                   
-                  {/* What's in the Box - Dynamically populated based on product */}
-                  <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5">
-                    <div className="flex items-center space-x-2 mb-4">
-                      <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                      <h4 className="text-lg font-semibold">Package Contents</h4>
-                    </div>
+                  {/* Shipping Options */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {product?.category?.toLowerCase().includes('sunglasses') || product?.category?.toLowerCase().includes('glasses') ? (
                         <>
