@@ -34,18 +34,18 @@ function startSmartImportAutomation(config: any) {
   
   smartImportInterval = setInterval(async () => {
     try {
-      console.log(`[Smart Import] Auto-processing ${config.batchSize} products...`);
+      console.log(`[Smart Import] Processing workflow stages for ${config.batchSize} products...`);
       
       const { storage } = await import('./storage');
       
-      // Step 1: Get preview products ready for automation
+      // Get preview products ready for automation (with automation actions set)
       const previewProducts = await storage.getProductsByApprovalStatus('preview');
       const automationReadyProducts = previewProducts.filter(p => 
         p.automationAction && p.automationAction !== 'manual-review'
       ).slice(0, config.batchSize);
       
       if (automationReadyProducts.length > 0) {
-        console.log(`[Smart Import] Processing ${automationReadyProducts.length} preview products...`);
+        console.log(`[Smart Import] Processing ${automationReadyProducts.length} preview products through workflow...`);
         
         for (const product of automationReadyProducts) {
           try {
@@ -64,13 +64,9 @@ function startSmartImportAutomation(config: any) {
           }
         }
         
-        console.log(`[Smart Import] Processed ${automationReadyProducts.length} products from preview`);
+        console.log(`[Smart Import] Completed workflow processing for ${automationReadyProducts.length} products`);
       } else {
-        // Step 2: If no preview products, import new ones
-        console.log(`[Smart Import] No preview products ready, importing new products...`);
-        const wooCommerceService = new WooCommerceService();
-        const result = await wooCommerceService.importProductsToStaging(1, config.batchSize);
-        console.log(`[Smart Import] Imported ${result.saved} new products to pending stage`);
+        console.log(`[Smart Import] No preview products with automation actions found - workflow idle`);
       }
     } catch (error) {
       console.error('[Smart Import] Automation error:', error);
