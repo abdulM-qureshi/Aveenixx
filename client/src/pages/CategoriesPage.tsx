@@ -867,7 +867,7 @@ export default function CategoriesPage() {
               <div>
                 <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Brands</label>
                 <div className="grid grid-cols-1 gap-2">
-                  {availableBrands.map((brand: string) => (
+                  {availableBrands.map((brand: string, index: number) => (
                     <div key={brand} className="flex items-center space-x-2">
                       <Checkbox
                         id={brand}
