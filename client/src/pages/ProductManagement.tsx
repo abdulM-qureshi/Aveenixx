@@ -2230,7 +2230,8 @@ export default function ProductManagement() {
         <TabsContent value="import" className="space-y-5">
 
 
-          {/* WooCommerce Dashboard removed - using unified Import Manager below */}
+          {/* Unified WooCommerce Import Dashboard */}
+          <Card>
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div>
