@@ -2763,8 +2763,8 @@ export default function ProductManagement() {
                     )}
                   </div>
 
-                  {/* Auto-Download Status Indicator */}
-                  {autoDownloadEnabled && (
+                  {/* Auto-Download Status Indicator - Only show when dropdown is set to "Auto" */}
+                  {autoDownloadEnabled && selectedImportOption === 'auto' && (
                     <div className="flex items-center gap-2 px-3 py-1.5 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 rounded-full text-xs font-medium border border-green-200 dark:border-green-700">
                       <div className="w-2 h-2 bg-green-600 rounded-full animate-pulse"></div>
                       <span>Auto-Download Active: {autoDownloadBatchSize} products every {getIntervalLabel(autoDownloadInterval)}</span>
