@@ -2437,7 +2437,7 @@ export default function ProductDetailPage() {
         {/* Enhanced Image Modal with Multiple Close Options */}
         {showImageModal && (
           <div 
-            className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-6"
+            className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-8"
             onClick={(e) => {
               // Close modal when clicking on backdrop
               if (e.target === e.currentTarget) {
@@ -2445,7 +2445,7 @@ export default function ProductDetailPage() {
               }
             }}
           >
-            <div className="relative max-w-3xl max-h-[80vh] w-full flex items-center justify-center">
+            <div className="relative max-w-2xl max-h-[75vh] w-full flex items-center justify-center">
               {/* Close Button */}
               <Button
                 variant="ghost"
@@ -2488,7 +2488,7 @@ export default function ProductDetailPage() {
               <img
                 src={product?.images?.[currentImageIndex] || ''}
                 alt={`${product?.name || 'Product Image'} - Image ${currentImageIndex + 1}`}
-                className="max-w-full max-h-[70vh] object-contain cursor-zoom-in"
+                className="max-w-full max-h-[60vh] object-contain cursor-zoom-in"
                 style={{ transform: `scale(${zoomLevel})` }}
                 onClick={(e) => e.stopPropagation()} // Prevent closing when clicking on image
               />
@@ -2501,11 +2501,11 @@ export default function ProductDetailPage() {
               )}
               
               {/* Zoom Controls */}
-              <div className="absolute bottom-20 right-2 flex flex-col space-y-1">
+              <div className="absolute bottom-16 right-4 flex flex-col space-y-1">
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-white hover:bg-white/20 bg-black/50 rounded-full p-2 shadow-lg"
+                  className="text-white hover:bg-white/20 bg-black/70 rounded-full p-2 shadow-lg border border-white/20"
                   onClick={() => setZoomLevel(Math.min(2.5, zoomLevel + 0.5))}
                   disabled={zoomLevel >= 2.5}
                   title="Zoom In"
@@ -2515,7 +2515,7 @@ export default function ProductDetailPage() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-white hover:bg-white/20 bg-black/50 rounded-full p-2 shadow-lg"
+                  className="text-white hover:bg-white/20 bg-black/70 rounded-full p-2 shadow-lg border border-white/20"
                   onClick={() => setZoomLevel(Math.max(1, zoomLevel - 0.5))}
                   disabled={zoomLevel <= 1}
                   title="Zoom Out"
@@ -2525,7 +2525,7 @@ export default function ProductDetailPage() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-white hover:bg-white/20 bg-black/50 rounded-full p-2 shadow-lg"
+                  className="text-white hover:bg-white/20 bg-black/70 rounded-full p-2 shadow-lg border border-white/20"
                   onClick={() => setZoomLevel(1)}
                   disabled={zoomLevel === 1}
                   title="Reset Zoom"
@@ -2536,11 +2536,11 @@ export default function ProductDetailPage() {
               
               {/* Image Indicators */}
               {product?.images && product.images.length > 1 && (
-                <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2">
                   {product.images.map((_, index) => (
                     <button
                       key={index}
-                      className={`w-3 h-3 rounded-full transition-all ${
+                      className={`w-3 h-3 rounded-full transition-all shadow-sm ${
                         index === currentImageIndex ? 'bg-white' : 'bg-white/50 hover:bg-white/75'
                       }`}
                       onClick={() => setCurrentImageIndex(index)}
@@ -2551,8 +2551,8 @@ export default function ProductDetailPage() {
               )}
               
               {/* Instructions */}
-              <div className="absolute bottom-2 left-2 text-white/75 text-xs bg-black/30 px-2 py-1 rounded">
-                ESC to close • Click outside • Arrow keys
+              <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-white text-sm bg-black/70 px-4 py-2 rounded-full border border-white/20">
+                ESC to close • Click outside • Arrow keys to navigate
               </div>
             </div>
           </div>
