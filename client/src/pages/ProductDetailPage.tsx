@@ -97,202 +97,13 @@ interface QAItem {
   category: 'product' | 'shipping' | 'technical' | 'compatibility';
 }
 
-const mockProduct: Product = {
-  id: "1",
-  name: "Premium Wireless Headphones",
-  price: 299.99,
-  originalPrice: 399.99,
-  images: [
-    "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=800&h=800&fit=crop",
-    "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&h=800&fit=crop",
-    "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&h=800&fit=crop",
-    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&h=800&fit=crop"
-  ],
-  rating: 4.5,
-  reviews: 324,
-  badge: "Best Seller",
-  category: "Electronics",
-  brand: "AudioTech",
-  inStock: true,
-  stockCount: 15,
-  discount: 25,
-  isPopular: true,
-  isNew: false,
-  description: "Experience premium sound quality with our latest wireless headphones. Featuring advanced noise cancellation, 30-hour battery life, and superior comfort for all-day wear.",
-  shortDescription: "Premium wireless headphones with noise cancellation and 30-hour battery life.",
-  specifications: {
-    "Driver Size": "40mm",
-    "Frequency Response": "20Hz - 20kHz",
-    "Battery Life": "30 hours",
-    "Bluetooth Version": "5.0",
-    "Weight": "250g",
-    "Charging Time": "2 hours"
-  },
-  features: [
-    "Active Noise Cancellation",
-    "30-hour battery life",
-    "Quick charge - 5 min for 3 hours",
-    "Premium leather ear cups",
-    "Foldable design",
-    "Built-in microphone"
-  ],
-  dimensions: "7.5 x 8.5 x 3.5 inches",
-  weight: "250g",
-  warranty: "2 years",
-  sku: "ATH-WH-001",
-  colors: [
-    { name: "Midnight Black", value: "#000000", images: ["https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=800&h=800&fit=crop"] },
-    { name: "Silver", value: "#C0C0C0", images: ["https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&h=800&fit=crop"] },
-    { name: "Rose Gold", value: "#E6B8A2", images: ["https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&h=800&fit=crop"] }
-  ],
-  sizes: [
-    { name: "Standard", available: true },
-    { name: "Compact", available: true, price: 279.99 }
-  ],
-  bulkPricing: [
-    { minQty: 1, price: 299.99, savings: "0%" },
-    { minQty: 2, price: 284.99, savings: "5%" },
-    { minQty: 5, price: 269.99, savings: "10%" },
-    { minQty: 10, price: 254.99, savings: "15%" }
-  ],
-  shippingInfo: {
-    freeShipping: true,
-    estimatedDays: 2,
-    cost: 0
-  },
-  trustBadges: [
-    { name: "2-Year Warranty", icon: "shield" },
-    { name: "30-Day Returns", icon: "rotate-ccw" },
-    { name: "Fast Shipping", icon: "truck" },
-    { name: "Secure Payment", icon: "credit-card" }
-  ],
-  videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-  ar360Images: [
-    "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=800&h=800&fit=crop",
-    "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&h=800&fit=crop"
-  ],
-  frequentlyBought: [
-    { id: "acc-1", name: "Carrying Case", price: 29.99, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop" },
-    { id: "acc-2", name: "Audio Cable", price: 19.99, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" }
-  ],
-  customerReviews: [
-    { name: "Sarah M.", rating: 5, comment: "Outstanding quality and comfort. These headphones exceeded my expectations!", date: "Jan 15, 2024", verified: true, helpful: 23 },
-    { name: "Mike R.", rating: 4, comment: "Great for work calls. Clear audio quality and comfortable for long meetings.", date: "Jan 12, 2024", verified: true, helpful: 18 },
-    { name: "Lisa P.", rating: 5, comment: "Perfect sound quality and the battery lasts all day. Highly recommended!", date: "Jan 10, 2024", verified: true, helpful: 15 }
-  ],
-  qa: [
-    { question: "Are these compatible with iPhone 15?", answer: "Yes, these headphones are fully compatible with iPhone 15 and all Bluetooth-enabled devices.", askedBy: "Alex K.", answeredBy: "AudioTech Expert", questionDate: "Jan 10, 2024", answerDate: "Jan 10, 2024" },
-    { question: "How long does shipping take to New Zealand?", answer: "Standard shipping to New Zealand takes 2-3 business days, with free shipping on orders over $50.", askedBy: "Emma W.", answeredBy: "Customer Service", questionDate: "Jan 8, 2024", answerDate: "Jan 9, 2024" }
-  ],
-  recentlyViewed: [
-    { id: "2", name: "Wireless Earbuds Pro", price: 199.99, image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400&h=400&fit=crop", rating: 4.3 },
-    { id: "3", name: "Gaming Headset", price: 149.99, image: "https://images.unsplash.com/photo-1599669454699-248893623440?w=400&h=400&fit=crop", rating: 4.7 },
-    { id: "4", name: "Bluetooth Speaker", price: 79.99, image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=400&fit=crop", rating: 4.2 }
-  ],
-  bundleProducts: [
-    { name: "Carrying Case", price: 29.99, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop" },
-    { name: "Audio Cable", price: 19.99, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" }
-  ]
-};
+// Removed mock product - using only real WooCommerce data from database
 
-// Enhanced mock data with new features
-const mockReviews: Review[] = [
-  {
-    id: "1",
-    userId: "user1",
-    userName: "Sarah M.",
-    rating: 5,
-    title: "Outstanding quality and comfort",
-    comment: "These headphones exceeded my expectations. The noise cancellation is incredible and the battery life is as advertised.",
-    date: "2024-01-15",
-    verified: true,
-    helpful: 23,
-    images: ["https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=400&h=300&fit=crop"],
-    purchaseType: "verified",
-    response: {
-      author: "AudioTech Support",
-      date: "2024-01-16",
-      message: "Thank you Sarah! We're thrilled you're enjoying your new headphones."
-    }
-  },
-  {
-    id: "2",
-    userId: "user2",
-    userName: "Mike R.",
-    rating: 4,
-    title: "Great for work calls",
-    comment: "Perfect for my home office setup. Clear audio quality and comfortable for long meetings.",
-    date: "2024-01-12",
-    verified: true,
-    helpful: 18,
-    purchaseType: "verified"
-  }
-];
+// Reviews now loaded from real database data via productReviews state
 
-const mockQA: QAItem[] = [
-  {
-    id: "1",
-    question: "Are these compatible with iPhone 15?",
-    answer: "Yes, these headphones are fully compatible with iPhone 15 and all Bluetooth-enabled devices.",
-    askDate: "2024-01-10",
-    answerDate: "2024-01-10",
-    helpful: 15,
-    userName: "Alex K.",
-    answeredBy: "AudioTech Expert",
-    category: "compatibility"
-  },
-  {
-    id: "2",
-    question: "How long does shipping take to New Zealand?",
-    answer: "Standard shipping to New Zealand takes 2-3 business days, with free shipping on orders over $50.",
-    askDate: "2024-01-08",
-    answerDate: "2024-01-09",
-    helpful: 12,
-    userName: "Emma W.",
-    answeredBy: "Customer Service",
-    category: "shipping"
-  }
-];
+// Q&A section will show product-specific questions when implemented
 
-const relatedProducts = [
-  {
-    id: "2",
-    name: "Wireless Earbuds Pro",
-    price: 199.99,
-    originalPrice: 249.99,
-    image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400&h=400&fit=crop",
-    rating: 4.3,
-    reviews: 156,
-    badge: "New"
-  },
-  {
-    id: "3",
-    name: "Gaming Headset",
-    price: 149.99,
-    image: "https://images.unsplash.com/photo-1599669454699-248893623440?w=400&h=400&fit=crop",
-    rating: 4.7,
-    reviews: 89,
-    badge: "Sale"
-  },
-  {
-    id: "4",
-    name: "Bluetooth Speaker",
-    price: 79.99,
-    originalPrice: 99.99,
-    image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=400&fit=crop",
-    rating: 4.2,
-    reviews: 234
-  },
-  {
-    id: "5",
-    name: "Wireless Charging Pad",
-    price: 39.99,
-    image: "https://images.unsplash.com/photo-1609592173031-0a5b8e6d6f2e?w=400&h=400&fit=crop",
-    rating: 4.0,
-    reviews: 78,
-    badge: "Best Seller"
-  }
-];
+// Removed mock related products - using real data from same category
 
 export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -302,6 +113,8 @@ export default function ProductDetailPage() {
   // Product data state
   const [product, setProduct] = useState<Product | null>(null);
   const [products, setProducts] = useState<any[]>([]);
+  const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
+  const [productReviews, setProductReviews] = useState<Review[]>([]);
   
   // Enhanced state management
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -493,224 +306,47 @@ export default function ProductDetailPage() {
     }
   }, [product]);
 
-  // Related Products, Recently Viewed, and Frequently Bought Together Data
-  const relatedProducts = [
-    {
-      id: 'related-1',
-      name: 'Wireless Earbuds Pro',
-      image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300&h=300&fit=crop&crop=center',
-      images: ['https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300&h=300&fit=crop&crop=center'],
-      price: 129.99,
-      originalPrice: 179.99,
-      rating: 4.7,
-      reviewCount: 189,
-      brand: 'AudioMax',
-      categoryId: 'headphones',
-      inStock: true,
-      isNew: false,
-      isHot: false,
-      lowStock: true,
-      isBestseller: false,
-      description: 'Premium wireless earbuds with noise cancellation',
-      category: 'Electronics'
-    },
-    {
-      id: 'related-2',
-      name: 'Gaming Headset Pro RGB',
-      image: 'https://images.unsplash.com/photo-1599669454699-248893623440?w=300&h=300&fit=crop&crop=center',
-      images: ['https://images.unsplash.com/photo-1599669454699-248893623440?w=300&h=300&fit=crop&crop=center'],
-      price: 79.99,
-      originalPrice: 99.99,
-      rating: 4.5,
-      reviewCount: 342,
-      brand: 'TechGear',
-      categoryId: 'headphones',
-      inStock: true,
-      isNew: true,
-      isHot: false,
-      lowStock: false,
-      isBestseller: false,
-      description: 'RGB gaming headset with surround sound',
-      category: 'Electronics'
-    },
-    {
-      id: 'related-3',
-      name: 'Wireless Bluetooth Speaker',
-      image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300&h=300&fit=crop&crop=center',
-      images: ['https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300&h=300&fit=crop&crop=center'],
-      price: 49.99,
-      originalPrice: 69.99,
-      rating: 4.3,
-      reviewCount: 189,
-      brand: 'SoundWave',
-      categoryId: 'electronics',
-      inStock: true,
-      isNew: false,
-      isHot: true,
-      lowStock: false,
-      isBestseller: false,
-      description: 'Portable Bluetooth speaker with rich bass',
-      category: 'Electronics'
-    },
-    {
-      id: 'related-4',
-      name: 'Ultra HD 4K Monitor',
-      image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=300&h=300&fit=crop&crop=center',
-      images: ['https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=300&h=300&fit=crop&crop=center'],
-      price: 349.99,
-      originalPrice: 449.99,
-      rating: 4.8,
-      reviewCount: 156,
-      brand: 'DisplayTech',
-      categoryId: 'electronics',
-      inStock: true,
-      isNew: false,
-      isHot: false,
-      lowStock: false,
-      isBestseller: true,
-      description: 'Professional 4K monitor for gaming and design',
-      category: 'Electronics'
-    },
-    {
-      id: 'related-5',
-      name: 'Premium Coffee Maker',
-      image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300&h=300&fit=crop&crop=center',
-      images: ['https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300&h=300&fit=crop&crop=center'],
-      price: 89.99,
-      originalPrice: 119.99,
-      rating: 4.4,
-      reviewCount: 278,
-      brand: 'BrewMaster',
-      categoryId: 'kitchen',
-      inStock: true,
-      isNew: true,
-      isHot: true,
-      lowStock: false,
-      isBestseller: false,
-      description: 'Automatic coffee maker with programmable settings',
-      category: 'Kitchen'
-    }
-  ];
+  // Load related products from same category when product loads
+  useEffect(() => {
+    const fetchRelatedProducts = async () => {
+      if (!product) return;
+      
+      try {
+        const response = await fetch(`/api/products?category=${encodeURIComponent(product.category)}&limit=8`);
+        if (response.ok) {
+          const data = await response.json();
+          // Filter out current product and take first 4 for related
+          const filtered = data.products.filter((p: any) => p.id !== product.id).slice(0, 4);
+          setRelatedProducts(filtered);
+        }
+      } catch (error) {
+        console.error('Error fetching related products:', error);
+        setRelatedProducts([]);
+      }
+    };
 
-  const recentlyViewed = [
-    {
-      id: 'recent-1',
-      name: 'Ergonomic Office Chair',
-      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=300&fit=crop&crop=center',
-      images: ['https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=300&fit=crop&crop=center'],
-      price: 249.99,
-      originalPrice: 349.99,
-      rating: 4.5,
-      reviewCount: 143,
-      brand: 'ComfortSeat',
-      categoryId: 'furniture',
-      inStock: true,
-      isNew: false,
-      isHot: false,
-      lowStock: false,
-      isBestseller: false,
-      description: 'Ergonomic office chair with lumbar support',
-      category: 'Furniture'
-    },
-    {
-      id: 'recent-2',
-      name: 'Wireless Mouse Pro',
-      image: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=300&h=300&fit=crop&crop=center',
-      images: ['https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=300&h=300&fit=crop&crop=center'],
-      price: 39.99,
-      originalPrice: 59.99,
-      rating: 4.2,
-      reviewCount: 98,
-      brand: 'TechMouse',
-      categoryId: 'accessories',
-      inStock: true,
-      isNew: false,
-      isHot: false,
-      lowStock: true,
-      isBestseller: false,
-      description: 'Precision wireless mouse for gaming and work',
-      category: 'Accessories'
-    },
-    {
-      id: 'recent-3',
-      name: 'LED Desk Lamp',
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=center',
-      images: ['https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=center'],
-      price: 29.99,
-      originalPrice: 39.99,
-      rating: 4.1,
-      reviewCount: 67,
-      brand: 'BrightLight',
-      categoryId: 'lighting',
-      inStock: true,
-      isNew: true,
-      isHot: false,
-      lowStock: false,
-      isBestseller: false,
-      description: 'Adjustable LED desk lamp with USB charging',
-      category: 'Lighting'
-    }
-  ];
+    fetchRelatedProducts();
+  }, [product]);
 
-  const frequentlyBoughtTogether = [
-    {
-      id: 'bundle-1',
-      name: 'Fitness Tracker Band',
-      image: 'https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=300&h=300&fit=crop&crop=center',
-      images: ['https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=300&h=300&fit=crop&crop=center'],
-      price: 19.99,
-      originalPrice: 29.99,
-      rating: 4.3,
-      reviewCount: 89,
-      brand: 'FitBand',
-      categoryId: 'accessories',
-      inStock: true,
-      isNew: false,
-      isHot: false,
-      lowStock: false,
-      isBestseller: true,
-      description: 'Comfortable silicone band for fitness trackers',
-      category: 'Accessories'
-    },
-    {
-      id: 'bundle-2',
-      name: 'Screen Protector',
-      image: 'https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=300&fit=crop&crop=center',
-      images: ['https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=300&fit=crop&crop=center'],
-      price: 12.99,
-      originalPrice: 19.99,
-      rating: 4.6,
-      reviewCount: 156,
-      brand: 'ClearShield',
-      categoryId: 'accessories',
-      inStock: true,
-      isNew: false,
-      isHot: true,
-      lowStock: false,
-      isBestseller: false,
-      description: 'Tempered glass screen protector',
-      category: 'Accessories'
-    },
-    {
-      id: 'bundle-3',
-      name: 'Charging Cable',
-      image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=300&h=300&fit=crop&crop=center',
-      images: ['https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=300&h=300&fit=crop&crop=center'],
-      price: 15.99,
-      originalPrice: 24.99,
-      rating: 4.4,
-      reviewCount: 234,
-      brand: 'PowerLink',
-      categoryId: 'accessories',
-      inStock: true,
-      isNew: true,
-      isHot: false,
-      lowStock: false,
-      isBestseller: false,
-      description: 'Fast charging cable with durable braided design',
-      category: 'Accessories'
-    }
-  ];
+  // Load product reviews when product loads
+  useEffect(() => {
+    const fetchProductReviews = async () => {
+      if (!product) return;
+      
+      try {
+        const response = await fetch(`/api/products/${product.id}/reviews`);
+        if (response.ok) {
+          const reviews = await response.json();
+          setProductReviews(reviews);
+        }
+      } catch (error) {
+        console.error('Error fetching product reviews:', error);
+        setProductReviews([]);
+      }
+    };
+
+    fetchProductReviews();
+  }, [product]);
 
   // Action icons state management (for ProductCard)
   const [compareProducts, setCompareProducts] = useState<string[]>([]);
@@ -2534,9 +2170,10 @@ export default function ProductDetailPage() {
               </Button>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-              {recentlyViewed.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+              {/* Recently viewed products would be loaded from localStorage/session */}
+              <div className="col-span-full text-center py-8 text-gray-500 dark:text-gray-400">
+                No recently viewed products yet
+              </div>
             </div>
           </div>
 
@@ -2564,9 +2201,10 @@ export default function ProductDetailPage() {
               </Button>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-              {frequentlyBoughtTogether.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+              {/* Frequently bought together would be calculated from order data */}
+              <div className="col-span-full text-center py-8 text-gray-500 dark:text-gray-400">
+                No bundle data available yet
+              </div>
             </div>
           </div>
         </div>
