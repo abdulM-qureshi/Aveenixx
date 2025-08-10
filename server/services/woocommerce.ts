@@ -80,14 +80,18 @@ export class WooCommerceService {
     if (!htmlContent) return '';
     
     return htmlContent
-      // Remove price-related content completely - handle all patterns
+      // Remove price-related content completely - handle all patterns including the specific one from image
       .replace(/<p[^>]*>.*?Price.*?<\/p>/gi, '')
-      .replace(/<span[^>]*class="wp_automatic_ama.*?<\/span>/gi, '')
+      .replace(/<span[^>]*style="color:#[^"]*"[^>]*>.*?<\/span>/gi, '')
+      .replace(/<span[^>]*class="wp_automatic_ama[^"]*"[^>]*>.*?<\/span>/gi, '')
       .replace(/<i><small>.*?<\/small><\/i>/gi, '')
+      .replace(/Price:\s*<span[^>]*>.*?<\/span>/gi, '')
       .replace(/Price:\s*[^<\n]*/gi, '')
       .replace(/\(as of[^)]*\)/gi, '')
       .replace(/– Details/gi, '')
       .replace(/\$[\d,]+\.?\d*/g, '') // Remove any standalone prices
+      // Handle the specific pattern from the image: <p>Price: <span style="color:#b12704"></span><br /><i><small>(as of - <span class="wp_automatic_ama...
+      .replace(/<p>\s*Price:\s*<span[^>]*><\/span>\s*<br[^>]*>\s*<i>\s*<small>\s*\([^)]*<span[^>]*>[^<]*<\/span>[^)]*\)[^<]*<\/small>\s*<\/i>\s*<\/p>/gi, '')
       // Strip all HTML tags completely for clean text
       .replace(/<[^>]*>/g, '')
       // Clean up whitespace

@@ -206,7 +206,19 @@ export default function ProductDetailPage() {
           isPopular: foundProduct.isBestseller,
           isNew: foundProduct.isNew,
           description: foundProduct.description || "",
-          shortDescription: foundProduct.shortDescription || (foundProduct.description ? foundProduct.description.substring(0, 100) + "..." : ""),
+          shortDescription: foundProduct.shortDescription || (foundProduct.description ? 
+            foundProduct.description
+              // Clean HTML and price content before creating short description
+              .replace(/<p[^>]*>.*?Price.*?<\/p>/gi, '')
+              .replace(/<span[^>]*class="wp_automatic_ama.*?<\/span>/gi, '')
+              .replace(/<i><small>.*?<\/small><\/i>/gi, '')
+              .replace(/Price:\s*[^<\n]*/gi, '')
+              .replace(/\(as of[^)]*\)/gi, '')
+              .replace(/– Details/gi, '')
+              .replace(/<[^>]*>/g, '') // Strip ALL HTML tags
+              .replace(/\s+/g, ' ')
+              .trim()
+              .substring(0, 100) + "..." : ""),
           specifications: foundProduct.specifications || {
             "Brand": foundProduct.brand || "Not specified",
             "Category": foundProduct.category || "Not specified",
@@ -1292,7 +1304,20 @@ export default function ProductDetailPage() {
 
                 {/* Short Description */}
                 <p className="text-gray-600 dark:text-gray-400">
-                  {product?.shortDescription || "No product description available from source platform."}
+                  {product?.shortDescription 
+                    ? product.shortDescription
+                        // Clean HTML and price-related content from short description
+                        .replace(/<p[^>]*>.*?Price.*?<\/p>/gi, '')
+                        .replace(/<span[^>]*class="wp_automatic_ama.*?<\/span>/gi, '')
+                        .replace(/<i><small>.*?<\/small><\/i>/gi, '')
+                        .replace(/Price:\s*[^<\n]*/gi, '')
+                        .replace(/\(as of[^)]*\)/gi, '')
+                        .replace(/– Details/gi, '')
+                        .replace(/<[^>]*>/g, '') // Strip ALL HTML tags
+                        .replace(/\s+/g, ' ')
+                        .trim()
+                    : "No product description available from source platform."
+                  }
                 </p>
 
                 {/* Stock Status */}
