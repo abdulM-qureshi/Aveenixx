@@ -2528,9 +2528,9 @@ export default function ProductDetailPage() {
                   className="text-white hover:bg-white/20 bg-black/70 rounded-full p-2 shadow-lg border border-white/20"
                   onClick={() => setZoomLevel(1)}
                   disabled={zoomLevel === 1}
-                  title="Reset Zoom"
+                  title="Reset Zoom to 100%"
                 >
-                  <RotateCw className="w-4 h-4" />
+                  <span className="text-xs font-bold">1:1</span>
                 </Button>
               </div>
               
