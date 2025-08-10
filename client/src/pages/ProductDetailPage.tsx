@@ -1887,7 +1887,7 @@ export default function ProductDetailPage() {
           {/* Product Details Tabs */}
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
             <Tabs value={activeTab} onValueChange={setActiveTab}>
-              <TabsList className="grid grid-cols-5 w-full max-w-4xl">
+              <TabsList className="grid grid-cols-5 w-full max-w-[1500px]">
                 <TabsTrigger value="description">Description</TabsTrigger>
                 <TabsTrigger value="gallery">Gallery</TabsTrigger>
                 <TabsTrigger value="reviews">Reviews ({product?.reviews || 0})</TabsTrigger>
@@ -1896,7 +1896,7 @@ export default function ProductDetailPage() {
               </TabsList>
 
               <TabsContent value="description" className="mt-6">
-                <div className="max-w-4xl space-y-6">
+                <div className="max-w-[1500px] space-y-6">
                   <div>
                     <h3 className="text-xl font-semibold mb-4">Product Description</h3>
                     <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
@@ -2064,7 +2064,7 @@ export default function ProductDetailPage() {
               </TabsContent>
 
               <TabsContent value="specifications" className="mt-6">
-                <div className="max-w-4xl space-y-6">
+                <div className="max-w-[1500px] space-y-6">
                   <h3 className="text-xl font-semibold mb-4">Technical Specifications</h3>
                   
                   {/* Enhanced Specs for Eyewear Products */}
@@ -2330,7 +2330,7 @@ export default function ProductDetailPage() {
               </TabsContent>
 
               <TabsContent value="gallery" className="mt-6">
-                <div className="max-w-5xl space-y-6">
+                <div className="max-w-[1500px] space-y-6">
                   <div>
                     <h3 className="text-xl font-semibold mb-4">Product Gallery</h3>
                     {product?.images && product.images.length > 0 ? (
@@ -2391,7 +2391,7 @@ export default function ProductDetailPage() {
               </TabsContent>
 
               <TabsContent value="reviews" className="mt-6">
-                <div className="max-w-4xl">
+                <div className="max-w-[1500px]">
                   <div className="flex justify-between items-center mb-4">
                     <h3 className="text-xl font-semibold">Customer Reviews</h3>
                     <Button
@@ -2626,7 +2626,7 @@ export default function ProductDetailPage() {
 
 
               <TabsContent value="shipping" className="mt-6">
-                <div className="max-w-4xl space-y-6">
+                <div className="max-w-[1500px] space-y-6">
                   <h3 className="text-xl font-semibold mb-4">Shipping & Returns</h3>
                   
                   {/* Shipping Options */}
