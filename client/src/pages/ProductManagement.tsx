@@ -497,7 +497,7 @@ export default function ProductManagement() {
   // Enhanced Import Configuration State
   const [batchSize, setBatchSize] = useState(10);
   const [customBatchSize, setCustomBatchSize] = useState('');
-  const [autoImport, setAutoImport] = useState(false);
+  const [autoImport, setAutoImport] = useState(false); // DISABLED BY DEFAULT to prevent API quota consumption
   const [importInterval, setImportInterval] = useState(30); // minutes
   const [importProgress, setImportProgress] = useState({ current: 0, total: 0, processing: false });
   const [autoImportProgress, setAutoImportProgress] = useState({ batchesCompleted: 0, totalBatches: 0, nextBatchIn: 0 });
