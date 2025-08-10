@@ -514,14 +514,14 @@ export default function ProductManagement() {
   const [previewProducts, setPreviewProducts] = useState<any[]>([]);
   const [selectedPreviewProducts, setSelectedPreviewProducts] = useState<string[]>([]);
   const [previewLoading, setPreviewLoading] = useState(false);
-  const [selectedImportOption, setSelectedImportOption] = useState('auto'); // Set to auto by default since it's currently active
+  const [selectedImportOption, setSelectedImportOption] = useState('20'); // Set to manual selection since user wants manual control
   const [importingSelected, setImportingSelected] = useState(false);
   
   // Enhanced auto-download controls
   const [customQuantity, setCustomQuantity] = useState('');
   const [autoDownloadInterval, setAutoDownloadInterval] = useState('30'); // minutes (user selected 30 minutes)
   const [autoDownloadBatchSize, setAutoDownloadBatchSize] = useState('20'); // products per batch (default to 20 as user mentioned)
-  const [autoDownloadEnabled, setAutoDownloadEnabled] = useState(true); // Set to true since auto-download is currently running based on logs
+  const [autoDownloadEnabled, setAutoDownloadEnabled] = useState(false); // Set to false - auto-download should only run when explicitly enabled
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [showAutoDownloadDialog, setShowAutoDownloadDialog] = useState(false);
 
