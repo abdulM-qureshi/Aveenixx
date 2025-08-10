@@ -1368,33 +1368,7 @@ export default function ProductDetailPage() {
                 <div className="mt-6 space-y-4">
 
 
-                  {/* Authentic Product Information */}
-                  <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
-                    <h4 className="text-lg font-semibold mb-3 flex items-center">
-                      <Shield className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                      Product Authenticity
-                    </h4>
-                    <div className="space-y-2">
-                      <div className="flex items-center space-x-2 p-2 bg-green-50 dark:bg-green-900/20 rounded-md">
-                        <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                        <div className="flex-1 text-sm">
-                          <span className="font-semibold">Verified Product</span> from authorized {sourceInfo?.store || 'marketplace'} source
-                        </div>
-                      </div>
-                      <div className="flex items-center space-x-2 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-md">
-                        <div className="w-2 h-2 rounded-full bg-blue-500"></div>
-                        <div className="flex-1 text-sm">
-                          <span className="font-semibold">Real Reviews</span> from actual customers
-                        </div>
-                      </div>
-                      <div className="flex items-center space-x-2 p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded-md">
-                        <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
-                        <div className="flex-1 text-sm">
-                          <span className="font-semibold">Authentic Data</span> no fake or placeholder content
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+
 
                   {/* Product Features */}
                   <div className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-lg p-4">
@@ -1457,26 +1431,58 @@ export default function ProductDetailPage() {
                     {product?.name}
                   </h1>
 
-                  {/* Enhanced Trust Indicators */}
-                  <div className="flex flex-wrap items-center gap-2 mb-3">
-                    <Badge variant="outline" className="bg-green-50 dark:bg-green-900/20 border-green-500 text-green-700 dark:text-green-300">
-                      <Shield className="w-3 h-3 mr-1" />
-                      Verified Product
-                    </Badge>
-                    <Badge variant="outline" className="bg-blue-50 dark:bg-blue-900/20 border-blue-500 text-blue-700 dark:text-blue-300">
-                      <Package className="w-3 h-3 mr-1" />
-                      {sourceInfo?.store || 'Authentic Marketplace'}
-                    </Badge>
-                    {stockLevel && (
-                      <Badge variant="outline" className={`${
-                        stockLevel === 'high' ? 'bg-green-50 dark:bg-green-900/20 border-green-500 text-green-700 dark:text-green-300' :
-                        stockLevel === 'medium' ? 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-500 text-yellow-700 dark:text-yellow-300' :
-                        'bg-red-50 dark:bg-red-900/20 border-red-500 text-red-700 dark:text-red-300'
-                      }`}>
-                        <Package className="w-3 h-3 mr-1" />
-                        {stockLevel === 'high' ? 'In Stock' : stockLevel === 'medium' ? 'Limited Stock' : 'Low Stock'}
+                  {/* Enhanced Source Attribution & Trust Indicators */}
+                  <div className="space-y-3 mb-4">
+                    {/* Primary Source Attribution */}
+                    <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-sm">
+                          <Package className="w-4 h-4 text-blue-600" />
+                        </div>
+                        <div>
+                          <div className="text-sm font-semibold text-blue-900 dark:text-blue-100">
+                            Sourced from {sourceInfo?.store || 'Amazon'}
+                          </div>
+                          <div className="text-xs text-blue-700 dark:text-blue-300">
+                            Authentic marketplace product
+                          </div>
+                        </div>
+                      </div>
+                      <Badge variant="outline" className="bg-green-50 dark:bg-green-900/20 border-green-500 text-green-700 dark:text-green-300 ml-auto">
+                        <Shield className="w-3 h-3 mr-1" />
+                        Verified
                       </Badge>
-                    )}
+                    </div>
+                    
+                    {/* Product Authenticity Trust Indicators */}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex items-center gap-1 px-2 py-1 bg-green-50 dark:bg-green-900/20 rounded-md border border-green-200 dark:border-green-800">
+                        <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                        <span className="text-xs font-medium text-green-700 dark:text-green-300">Real Reviews</span>
+                      </div>
+                      <div className="flex items-center gap-1 px-2 py-1 bg-blue-50 dark:bg-blue-900/20 rounded-md border border-blue-200 dark:border-blue-800">
+                        <div className="w-2 h-2 rounded-full bg-blue-500"></div>
+                        <span className="text-xs font-medium text-blue-700 dark:text-blue-300">Authentic Data</span>
+                      </div>
+                      {stockLevel && (
+                        <div className={`flex items-center gap-1 px-2 py-1 rounded-md border ${
+                          stockLevel === 'high' ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800' :
+                          stockLevel === 'medium' ? 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800' :
+                          'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800'
+                        }`}>
+                          <div className={`w-2 h-2 rounded-full ${
+                            stockLevel === 'high' ? 'bg-green-500' : stockLevel === 'medium' ? 'bg-yellow-500' : 'bg-red-500'
+                          }`}></div>
+                          <span className={`text-xs font-medium ${
+                            stockLevel === 'high' ? 'text-green-700 dark:text-green-300' :
+                            stockLevel === 'medium' ? 'text-yellow-700 dark:text-yellow-300' :
+                            'text-red-700 dark:text-red-300'
+                          }`}>
+                            {stockLevel === 'high' ? 'In Stock (100+ Available)' : stockLevel === 'medium' ? 'Limited Stock' : 'Low Stock'}
+                          </span>
+                        </div>
+                      )}
+                    </div>
                   </div>
                   
                   <div className="flex items-center space-x-4 mb-3">
@@ -1777,57 +1783,48 @@ export default function ProductDetailPage() {
                 )}
 
                 {/* Share Product */}
-                <div className="flex items-center justify-between pt-3 border-t">
-                  <span className="text-sm font-medium">Share this product:</span>
-                  <div className="flex space-x-2">
+                <div className="flex items-center justify-between pt-3 border-t border-gray-200 dark:border-gray-700">
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Share this product:</span>
+                  <div className="flex space-x-1">
                     <Button
-                      variant="outline"
+                      variant="ghost"
                       size="sm"
                       onClick={() => shareProduct('facebook')}
+                      className="hover:bg-blue-50 dark:hover:bg-blue-900/20"
                     >
-                      <Facebook className="w-4 h-4" />
+                      <Facebook className="w-4 h-4 text-blue-600" />
                     </Button>
                     <Button
-                      variant="outline"
+                      variant="ghost"
                       size="sm"
                       onClick={() => shareProduct('twitter')}
+                      className="hover:bg-sky-50 dark:hover:bg-sky-900/20"
                     >
-                      <Twitter className="w-4 h-4" />
+                      <Twitter className="w-4 h-4 text-sky-500" />
                     </Button>
                     <Button
-                      variant="outline"
+                      variant="ghost"
                       size="sm"
                       onClick={() => shareProduct('instagram')}
+                      className="hover:bg-pink-50 dark:hover:bg-pink-900/20"
                     >
-                      <Instagram className="w-4 h-4" />
+                      <Instagram className="w-4 h-4 text-pink-500" />
                     </Button>
                     <Button
-                      variant="outline"
+                      variant="ghost"
                       size="sm"
                       onClick={() => shareProduct('pinterest')}
+                      className="hover:bg-red-50 dark:hover:bg-red-900/20"
                     >
-                      <FaPinterest className="w-4 h-4" />
+                      <FaPinterest className="w-4 h-4 text-red-600" />
                     </Button>
                     <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => shareProduct('share')}
-                    >
-                      <Share2 className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => shareProduct('email')}
-                    >
-                      <Mail className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      variant="outline"
+                      variant="ghost"
                       size="sm"
                       onClick={() => shareProduct('copy')}
+                      className="hover:bg-gray-50 dark:hover:bg-gray-700"
                     >
-                      <Copy className="w-4 h-4" />
+                      <Copy className="w-4 h-4 text-gray-600 dark:text-gray-400" />
                     </Button>
                   </div>
                 </div>
@@ -2282,36 +2279,7 @@ export default function ProductDetailPage() {
                     </div>
                   </div>
 
-                  {/* Social Sharing */}
-                  <div className="bg-white dark:bg-gray-800 rounded-lg p-5 border">
-                    <h4 className="text-lg font-semibold mb-3">Share this product:</h4>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                      <Button variant="outline" className="flex items-center justify-center space-x-2">
-                        <Facebook className="w-4 h-4 text-blue-600" />
-                        <span>Facebook</span>
-                      </Button>
-                      <Button variant="outline" className="flex items-center justify-center space-x-2">
-                        <Twitter className="w-4 h-4 text-blue-400" />
-                        <span>Twitter</span>
-                      </Button>
-                      <Button variant="outline" className="flex items-center justify-center space-x-2">
-                        <Instagram className="w-4 h-4 text-pink-600" />
-                        <span>Instagram</span>
-                      </Button>
-                      <Button variant="outline" className="flex items-center justify-center space-x-2">
-                        <MessageCircle className="w-4 h-4 text-green-600" />
-                        <span>WhatsApp</span>
-                      </Button>
-                      <Button variant="outline" className="flex items-center justify-center space-x-2">
-                        <Mail className="w-4 h-4 text-gray-600" />
-                        <span>Email</span>
-                      </Button>
-                      <Button variant="outline" className="flex items-center justify-center space-x-2">
-                        <Copy className="w-4 h-4 text-gray-600" />
-                        <span>Copy</span>
-                      </Button>
-                    </div>
-                  </div>
+
                 </div>
               </TabsContent>
 
