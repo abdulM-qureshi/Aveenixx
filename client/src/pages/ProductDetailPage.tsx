@@ -1088,38 +1088,7 @@ export default function ProductDetailPage() {
 
                 {/* Content Tiles - Fill Empty Space */}
                 <div className="mt-6 space-y-4">
-                  {/* Customer Confidence Tile */}
-                  <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-4">
-                    <h4 className="text-lg font-semibold mb-3 flex items-center">
-                      <Shield className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
-                      Customer Confidence
-                    </h4>
-                    <div className="grid grid-cols-2 gap-3 text-sm">
-                      <div className="flex items-center justify-between">
-                        <span className="text-gray-600 dark:text-gray-400">Rating</span>
-                        <div className="flex items-center space-x-1">
-                          <div className="flex">
-                            {[...Array(5)].map((_, i) => (
-                              <Star key={i} className={`w-3 h-3 ${i < 4 ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`} />
-                            ))}
-                          </div>
-                          <span className="font-semibold">4.8</span>
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-gray-600 dark:text-gray-400">Reviews</span>
-                        <span className="font-semibold">{product?.reviews}</span>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-gray-600 dark:text-gray-400">Would Buy Again</span>
-                        <span className="font-semibold text-green-600">94%</span>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-gray-600 dark:text-gray-400">Recommend</span>
-                        <span className="font-semibold text-green-600">96%</span>
-                      </div>
-                    </div>
-                  </div>
+
 
                   {/* Authentic Product Information */}
                   <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
@@ -1381,43 +1350,7 @@ export default function ProductDetailPage() {
                   </div>
                 </div>
 
-                {/* Price History Chart */}
-                <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
-                  <div className="flex items-center justify-between mb-3">
-                    <h4 className="text-sm font-medium text-gray-900 dark:text-white">
-                      Price History (Last 6 Months)
-                    </h4>
-                    <div className="flex items-center text-xs text-blue-600 dark:text-blue-400">
-                      <TrendingDown className="w-3 h-3 mr-1" />
-                      Lowest price in 60 days
-                    </div>
-                  </div>
-                  <div className="h-20 bg-white dark:bg-gray-700 rounded p-2 relative">
-                    {/* Simple price trend visualization */}
-                    <svg width="100%" height="100%" viewBox="0 0 300 60" className="text-red-500">
-                      <polyline
-                        points="0,45 50,35 100,40 150,30 200,25 250,20 300,15"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      />
-                      <circle cx="300" cy="15" r="3" fill="currentColor" />
-                    </svg>
-                    <div className="absolute bottom-1 left-2 text-xs text-gray-500">6 months ago</div>
-                    <div className="absolute bottom-1 right-2 text-xs text-green-600 font-semibold">Today</div>
-                  </div>
-                  <div className="flex justify-between mt-2 text-xs text-gray-600 dark:text-gray-400">
-                    <span>Highest: $1,899.00</span>
-                    <span>Average: $1,549.00</span>
-                    <button 
-                      className="hover:underline"
-                      style={{ color: 'var(--primary-color)' }}
-                      onClick={() => console.log('Set Price Alert')}
-                    >
-                      Set Price Alert
-                    </button>
-                  </div>
-                </div>
+
 
                 {/* Consolidated Shipping Information */}
                 <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4">
