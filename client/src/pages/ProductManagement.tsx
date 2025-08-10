@@ -3250,7 +3250,17 @@ export default function ProductManagement() {
                             {aiAutomationEnabled && previewProducts.length > 0 && (
                               <Button 
                                 onClick={() => {
-                                  // Open Automation Settings dialog first
+                                  // Auto-enable Auto-Import when accessed through Smart Import
+                                  setAutomationRules(prev => ({
+                                    ...prev,
+                                    autoImport: {
+                                      ...prev.autoImport,
+                                      enabled: true,
+                                      batchSize: 1, // Set default to 1 product
+                                      interval: 1   // Set default to 1 minute
+                                    }
+                                  }));
+                                  // Open Automation Settings dialog
                                   setAutomationSettingsDialog({ open: true });
                                 }}
                                 disabled={previewLoading || isProcessing}
@@ -5497,10 +5507,10 @@ export default function ProductManagement() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Settings className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-              Automation Settings
+              Smart Import Automation Settings
             </DialogTitle>
             <DialogDescription>
-              Configure automated rules for product workflow transitions to streamline your approval process.
+              Configure Smart Import automation to automatically import {automationRules.autoImport.batchSize} product every {automationRules.autoImport.interval} minute(s). Auto-Import will be enabled when you save these settings.
             </DialogDescription>
           </DialogHeader>
 
