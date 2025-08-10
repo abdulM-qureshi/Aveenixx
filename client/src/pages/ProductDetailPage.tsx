@@ -1890,10 +1890,10 @@ export default function ProductDetailPage() {
               <TabsList className="grid grid-cols-6 w-full max-w-5xl">
                 <TabsTrigger value="description">Description</TabsTrigger>
                 <TabsTrigger value="gallery">Gallery</TabsTrigger>
-                <TabsTrigger value="specifications">Specifications</TabsTrigger>
                 <TabsTrigger value="reviews">Reviews ({product?.reviews || 0})</TabsTrigger>
-                <TabsTrigger value="additional">Additional Info</TabsTrigger>
                 <TabsTrigger value="shipping">Shipping</TabsTrigger>
+                <TabsTrigger value="specifications">Specifications</TabsTrigger>
+                <TabsTrigger value="additional">Additional Info</TabsTrigger>
               </TabsList>
 
               <TabsContent value="description" className="mt-6">
