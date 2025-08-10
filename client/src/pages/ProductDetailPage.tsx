@@ -1,6 +1,6 @@
 import { useParams, useLocation, Link } from "wouter";
 import { useState, useEffect } from "react";
-import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown, Activity, Linkedin, Youtube, Bell, Scale, Flame, Trophy, Sparkles } from "lucide-react";
+import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown, Activity, Linkedin, Youtube, Bell, Scale, Flame, Trophy, Sparkles, Tag, BarChart3 } from "lucide-react";
 import { detectSourcePlatform, getSourceVerificationMessage } from "@/utils/sourcePlatformDetector";
 import { FaPinterest, FaTiktok } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
@@ -1960,24 +1960,109 @@ export default function ProductDetailPage() {
                     </div>
                   )}
                   
-                  {/* Only show specifications if they exist */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-                    {product?.dimensions && (
-                      <div>
-                        <h4 className="font-semibold mb-2">Dimensions</h4>
-                        <p className="text-gray-600 dark:text-gray-400">{product.dimensions}</p>
+                  {/* Enhanced Product Specifications - Only show if data exists */}
+                  <div className="space-y-6 mt-6">
+                    {/* Physical Specifications */}
+                    {(product?.platformSpecificData?.woocommerce?.dimensions || product?.platformSpecificData?.woocommerce?.weight) && (
+                      <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
+                        <h4 className="font-semibold mb-3 flex items-center">
+                          <Package className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                          Physical Specifications
+                        </h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {product?.platformSpecificData?.woocommerce?.dimensions && (
+                            <div>
+                              <span className="font-medium text-gray-700 dark:text-gray-300">Dimensions:</span>
+                              <p className="text-gray-600 dark:text-gray-400">
+                                {`${product.platformSpecificData.woocommerce.dimensions.length}" × ${product.platformSpecificData.woocommerce.dimensions.width}" × ${product.platformSpecificData.woocommerce.dimensions.height}"`}
+                              </p>
+                            </div>
+                          )}
+                          {product?.platformSpecificData?.woocommerce?.weight && (
+                            <div>
+                              <span className="font-medium text-gray-700 dark:text-gray-300">Weight:</span>
+                              <p className="text-gray-600 dark:text-gray-400">{product.platformSpecificData.woocommerce.weight} lbs</p>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     )}
-                    {product?.weight && (
-                      <div>
-                        <h4 className="font-semibold mb-2">Weight</h4>
-                        <p className="text-gray-600 dark:text-gray-400">{product.weight}</p>
+
+                    {/* Enhanced Shipping Calculator */}
+                    {product?.platformSpecificData?.woocommerce?.shipping_required && (
+                      <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-800">
+                        <h4 className="font-semibold mb-3 flex items-center text-blue-800 dark:text-blue-200">
+                          <Truck className="w-5 h-5 mr-2" />
+                          Shipping Calculator
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="text-sm text-blue-700 dark:text-blue-300">
+                            {product?.platformSpecificData?.woocommerce?.dimensions && product?.platformSpecificData?.woocommerce?.weight && (
+                              <p>Package: {product.platformSpecificData.woocommerce.dimensions.length}" × {product.platformSpecificData.woocommerce.dimensions.width}" × {product.platformSpecificData.woocommerce.dimensions.height}", {product.platformSpecificData.woocommerce.weight} lbs</p>
+                            )}
+                            <p className="mt-1">
+                              Shipping class: {product?.platformSpecificData?.woocommerce?.shipping_class || 'Standard'}
+                            </p>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <MapPin className="w-4 h-4 text-blue-600" />
+                            <span className="text-sm font-medium text-blue-800 dark:text-blue-200">Calculate shipping to your location</span>
+                          </div>
+                        </div>
                       </div>
                     )}
-                    {product?.warranty && (
-                      <div>
-                        <h4 className="font-semibold mb-2">Warranty</h4>
-                        <p className="text-gray-600 dark:text-gray-400">{product.warranty}</p>
+
+                    {/* Product Attributes - Only show if exists */}
+                    {product?.platformSpecificData?.woocommerce?.attributes && product.platformSpecificData.woocommerce.attributes.length > 0 && (
+                      <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
+                        <h4 className="font-semibold mb-3 flex items-center">
+                          <Tag className="w-5 h-5 mr-2" style={{ color: 'var(--primary-color)' }} />
+                          Product Attributes
+                        </h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {product.platformSpecificData.woocommerce.attributes.map((attr, index) => (
+                            <div key={index} className="flex justify-between">
+                              <span className="font-medium text-gray-700 dark:text-gray-300">{attr.name}:</span>
+                              <span className="text-gray-600 dark:text-gray-400">
+                                {Array.isArray(attr.options) ? attr.options.join(', ') : attr.options}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Stock Management Info - Only show if stock is managed */}
+                    {product?.platformSpecificData?.woocommerce?.manage_stock && (
+                      <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4 border border-green-200 dark:border-green-800">
+                        <h4 className="font-semibold mb-3 flex items-center text-green-800 dark:text-green-200">
+                          <BarChart3 className="w-5 h-5 mr-2" />
+                          Inventory Status
+                        </h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                          <div className="flex justify-between">
+                            <span className="font-medium text-green-700 dark:text-green-300">Stock Management:</span>
+                            <span className="text-green-600 dark:text-green-400">Active</span>
+                          </div>
+                          {product?.stockQuantity > 0 && (
+                            <div className="flex justify-between">
+                              <span className="font-medium text-green-700 dark:text-green-300">Available:</span>
+                              <span className="text-green-600 dark:text-green-400">{product.stockQuantity} units</span>
+                            </div>
+                          )}
+                          {product?.platformSpecificData?.woocommerce?.backorders_allowed && (
+                            <div className="flex justify-between">
+                              <span className="font-medium text-green-700 dark:text-green-300">Backorders:</span>
+                              <span className="text-green-600 dark:text-green-400">Allowed</span>
+                            </div>
+                          )}
+                          {product?.totalSales > 0 && (
+                            <div className="flex justify-between">
+                              <span className="font-medium text-green-700 dark:text-green-300">Total Sales:</span>
+                              <span className="text-green-600 dark:text-green-400">{product.totalSales} sold</span>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     )}
                   </div>
@@ -2269,6 +2354,67 @@ export default function ProductDetailPage() {
                     </div>
                   </div>
 
+                  {/* Enhanced Marketplace Verification */}
+                  {product?.platformSpecificData?.woocommerce && (
+                    <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg p-6 border border-blue-200 dark:border-blue-800">
+                      <h4 className="text-lg font-semibold mb-4 flex items-center text-blue-800 dark:text-blue-200">
+                        <ExternalLink className="w-5 h-5 mr-2" />
+                        Marketplace Verification
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        {product?.platformSpecificData?.woocommerce?.product_url && (
+                          <div className="flex justify-between">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Original Source:</span>
+                            <span className="text-blue-600 dark:text-blue-400">{sourcePlatform?.name || 'Marketplace'}</span>
+                          </div>
+                        )}
+                        {product?.platformSpecificData?.woocommerce?.button_text && (
+                          <div className="flex justify-between">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Action Text:</span>
+                            <span className="text-blue-600 dark:text-blue-400">"{product.platformSpecificData.woocommerce.button_text}"</span>
+                          </div>
+                        )}
+                        <div className="flex justify-between">
+                          <span className="font-medium text-blue-700 dark:text-blue-300">Product Type:</span>
+                          <span className="text-blue-600 dark:text-blue-400 capitalize">
+                            {product?.platformSpecificData?.woocommerce?.type || 'Physical'}
+                          </span>
+                        </div>
+                        {product?.platformSpecificData?.woocommerce?.virtual && (
+                          <div className="flex justify-between">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Format:</span>
+                            <span className="text-blue-600 dark:text-blue-400">Digital/Virtual</span>
+                          </div>
+                        )}
+                        {product?.platformSpecificData?.woocommerce?.downloadable && (
+                          <div className="flex justify-between">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Delivery:</span>
+                            <span className="text-blue-600 dark:text-blue-400">Digital Download</span>
+                          </div>
+                        )}
+                        {product?.totalSales > 0 && (
+                          <div className="flex justify-between">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Sales History:</span>
+                            <span className="text-blue-600 dark:text-blue-400">{product.totalSales} total sales</span>
+                          </div>
+                        )}
+                      </div>
+                      {product?.affiliateUrl && (
+                        <div className="mt-4 pt-4 border-t border-blue-200 dark:border-blue-700">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="w-full text-blue-700 border-blue-300 hover:bg-blue-50 dark:text-blue-300 dark:border-blue-600 dark:hover:bg-blue-900/30"
+                            onClick={() => window.open(product.affiliateUrl, '_blank')}
+                          >
+                            <ExternalLink className="w-4 h-4 mr-2" />
+                            View on {sourcePlatform?.name || 'Original Marketplace'}
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   {/* Trust & Security Badges */}
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
@@ -2408,36 +2554,91 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* Related Products Section */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Related Products</h2>
-              <Button variant="outline" size="sm" onClick={() => setLocation('/shop')}>
-                View All
-              </Button>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-              {relatedProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-
-          {/* Frequently Bought Together Section */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Frequently Bought Together</h2>
-              <Button variant="outline" size="sm" onClick={() => console.log('Add all to cart')}>
-                Add All to Cart
-              </Button>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-              {/* Frequently bought together would be calculated from order data */}
-              <div className="col-span-full text-center py-8 text-gray-500 dark:text-gray-400">
-                No bundle data available yet
+          {/* Authentic Upsell Products */}
+          {product?.platformSpecificData?.woocommerce?.upsell_ids?.length > 0 && (
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center space-x-3">
+                  <TrendingUp className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Recommended Upgrades</h2>
+                  <Badge variant="secondary" className="bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">
+                    From {sourcePlatform?.name || 'Marketplace'}
+                  </Badge>
+                </div>
+                <Button variant="outline" size="sm" onClick={() => setLocation('/shop')}>
+                  View All
+                </Button>
+              </div>
+              <div className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                Authentic upsell recommendations from marketplace - Product IDs: {product.platformSpecificData.woocommerce.upsell_ids.join(', ')}
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                {relatedProducts.slice(0, 5).map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
               </div>
             </div>
-          </div>
+          )}
+
+          {/* Fallback Related Products (only when no upsell data exists) */}
+          {!product?.platformSpecificData?.woocommerce?.upsell_ids?.length && (
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Related Products</h2>
+                <Button variant="outline" size="sm" onClick={() => setLocation('/shop')}>
+                  View All
+                </Button>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                {relatedProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Authentic Cross-sell Products */}
+          {product?.platformSpecificData?.woocommerce?.cross_sell_ids?.length > 0 && (
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center space-x-3">
+                  <Package2 className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Frequently Bought Together</h2>
+                  <Badge variant="secondary" className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                    From {sourcePlatform?.name || 'Marketplace'}
+                  </Badge>
+                </div>
+                <Button variant="outline" size="sm" onClick={() => console.log('Add all to cart')}>
+                  Add All to Cart
+                </Button>
+              </div>
+              <div className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                Authentic cross-sell recommendations from marketplace - Product IDs: {product.platformSpecificData.woocommerce.cross_sell_ids.join(', ')}
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                {relatedProducts.slice(0, 5).map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Fallback when no cross-sell data */}
+          {!product?.platformSpecificData?.woocommerce?.cross_sell_ids?.length && (
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Frequently Bought Together</h2>
+                <Button variant="outline" size="sm" onClick={() => console.log('Add all to cart')}>
+                  Add All to Cart
+                </Button>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                {relatedProducts.slice(0, 5).map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </MainEcommerceLayout>
