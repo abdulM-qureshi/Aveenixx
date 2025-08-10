@@ -34,13 +34,44 @@ function startSmartImportAutomation(config: any) {
   
   smartImportInterval = setInterval(async () => {
     try {
-      console.log(`[Smart Import] Auto-importing ${config.batchSize} products...`);
+      console.log(`[Smart Import] Auto-processing ${config.batchSize} products...`);
       
-      // Import products from WooCommerce to preview stage
-      const wooCommerceService = new WooCommerceService();
-      const result = await wooCommerceService.importProductsToStaging(1, config.batchSize);
+      const { storage } = await import('./storage');
       
-      console.log(`[Smart Import] Auto-imported ${result.imported} products to preview stage`);
+      // Step 1: Get preview products ready for automation
+      const previewProducts = await storage.getProductsByApprovalStatus('preview');
+      const automationReadyProducts = previewProducts.filter(p => 
+        p.automationAction && p.automationAction !== 'manual-review'
+      ).slice(0, config.batchSize);
+      
+      if (automationReadyProducts.length > 0) {
+        console.log(`[Smart Import] Processing ${automationReadyProducts.length} preview products...`);
+        
+        for (const product of automationReadyProducts) {
+          try {
+            if (product.automationAction === 'auto-approve') {
+              await storage.updateProductApprovalStatus(product.id, 'approved');
+              console.log(`[Smart Import] ✅ Auto-approved: ${product.name}`);
+            } else if (product.automationAction === 'auto-pending') {
+              await storage.updateProductApprovalStatus(product.id, 'pending');
+              console.log(`[Smart Import] ⏳ Moved to pending: ${product.name}`);
+            } else if (product.automationAction === 'auto-reject') {
+              await storage.updateProductApprovalStatus(product.id, 'rejected');
+              console.log(`[Smart Import] ❌ Auto-rejected: ${product.name}`);
+            }
+          } catch (error) {
+            console.error(`[Smart Import] Error processing ${product.name}:`, error);
+          }
+        }
+        
+        console.log(`[Smart Import] Processed ${automationReadyProducts.length} products from preview`);
+      } else {
+        // Step 2: If no preview products, import new ones
+        console.log(`[Smart Import] No preview products ready, importing new products...`);
+        const wooCommerceService = new WooCommerceService();
+        const result = await wooCommerceService.importProductsToStaging(1, config.batchSize);
+        console.log(`[Smart Import] Imported ${result.saved} new products to pending stage`);
+      }
     } catch (error) {
       console.error('[Smart Import] Automation error:', error);
     }

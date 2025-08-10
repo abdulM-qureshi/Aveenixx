@@ -44,6 +44,7 @@ export interface IStorage {
   
   // Product approval management
   getProductsByApprovalStatus(status: string): Promise<Product[]>;
+  updateProductApprovalStatus(productId: string, status: string): Promise<Product | undefined>;
   approveProducts(productIds: string[], approvedBy: number): Promise<number>;
   rejectProducts(productIds: string[], rejectionReason: string, rejectedBy: number): Promise<number>;
   publishProducts(productIds: string[]): Promise<number>;
@@ -462,6 +463,30 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(products)
       .where(eq(products.approvalStatus, status as any))
       .orderBy(desc(products.createdAt));
+  }
+
+  async updateProductApprovalStatus(productId: string, status: string): Promise<Product | undefined> {
+    const updateData: any = { 
+      approvalStatus: status as any,
+      updatedAt: new Date()
+    };
+    
+    // Add timestamp fields based on status
+    if (status === 'approved') {
+      updateData.approvedAt = new Date();
+    } else if (status === 'rejected') {
+      updateData.rejectedAt = new Date();
+      updateData.rejectionDate = new Date();
+    } else if (status === 'published') {
+      updateData.publishedAt = new Date();
+    }
+    
+    const result = await db.update(products)
+      .set(updateData)
+      .where(eq(products.id, productId))
+      .returning();
+    
+    return result[0] || undefined;
   }
 
   async approveProducts(productIds: string[], approvedBy: number): Promise<number> {
