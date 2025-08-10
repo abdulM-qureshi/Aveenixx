@@ -1541,8 +1541,8 @@ export default function ProductDetailPage() {
                           disabled={!size.available}
                         >
                           {size.name}
-                          {size.price && size.price !== product.price && (
-                            <span className="ml-1 text-xs">+${(size.price - product.price).toFixed(2)}</span>
+                          {size.price && parseFloat(size.price) !== parseFloat(product.price) && (
+                            <span className="ml-1 text-xs">+${(parseFloat(size.price) - parseFloat(product.price)).toFixed(2)}</span>
                           )}
                         </button>
                       ))}
@@ -1554,16 +1554,16 @@ export default function ProductDetailPage() {
                 <div className="space-y-2">
                   <div className="flex items-center space-x-3">
                     <span className="text-3xl font-bold text-gray-900 dark:text-white">
-                      ${currentPrice.toFixed(2)}
+                      ${parseFloat(currentPrice).toFixed(2)}
                     </span>
                     {product?.originalPrice && (
                       <span className="text-xl text-gray-500 line-through">
-                        ${product.originalPrice.toFixed(2)}
+                        ${parseFloat(product.originalPrice).toFixed(2)}
                       </span>
                     )}
                     {product?.discount && (
                       <Badge className="bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200">
-                        Save ${((product.originalPrice || 0) - currentPrice).toFixed(2)}
+                        Save ${(parseFloat(product.originalPrice || "0") - parseFloat(currentPrice)).toFixed(2)}
                       </Badge>
                     )}
                   </div>
