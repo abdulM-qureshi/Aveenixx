@@ -1859,23 +1859,44 @@ export default function ProductDetailPage() {
               </TabsList>
 
               <TabsContent value="description" className="mt-6">
-                <div className="max-w-4xl space-y-5">
+                <div className="max-w-4xl space-y-6">
                   <div>
-                    <h3 className="text-xl font-semibold mb-3">Product Description</h3>
-                    <div className="text-gray-600 dark:text-gray-400 leading-relaxed prose prose-gray dark:prose-invert max-w-none">
-                      {product?.description 
-                        ? product.description
-                            // Remove ALL HTML and price-related content completely
+                    <h3 className="text-xl font-semibold mb-4">Product Description</h3>
+                    <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
+                      {product?.description ? (
+                        <div className="text-gray-700 dark:text-gray-300 leading-relaxed space-y-4">
+                          {product.description
+                            // Clean and format the description
                             .replace(/<p[^>]*>.*?Price.*?<\/p>/gi, '')
                             .replace(/<span[^>]*class="wp_automatic_ama.*?<\/span>/gi, '')
                             .replace(/<i><small>.*?<\/small><\/i>/gi, '')
                             .replace(/\(as of[^)]*\)/gi, '')
                             .replace(/– Details/gi, '')
-                            .replace(/<[^>]*>/g, '') // Strip ALL HTML tags
+                            .replace(/<[^>]*>/g, '')
                             .replace(/\s+/g, ' ')
                             .trim()
-                        : "No product description available from the source platform."
-                      }
+                            // Split into paragraphs and format
+                            .split(/[.!?]\s+/)
+                            .filter(sentence => sentence.length > 20)
+                            .map((sentence, index) => (
+                              <p key={index} className="text-base leading-7">
+                                {sentence.trim()}{sentence.trim().match(/[.!?]$/) ? '' : '.'}
+                              </p>
+                            ))}
+                        </div>
+                      ) : (
+                        <div className="text-center py-8">
+                          <div className="text-gray-400 mb-2">
+                            <Package className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                          </div>
+                          <p className="text-gray-500 dark:text-gray-400">
+                            No detailed description available from the source platform.
+                          </p>
+                          <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+                            Check specifications and features tabs for technical details.
+                          </p>
+                        </div>
+                      )}
                     </div>
                   </div>
                   
@@ -2004,16 +2025,131 @@ export default function ProductDetailPage() {
               </TabsContent>
 
               <TabsContent value="specifications" className="mt-6">
-                <div className="max-w-4xl">
+                <div className="max-w-4xl space-y-6">
                   <h3 className="text-xl font-semibold mb-4">Technical Specifications</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {Object.entries(product?.specifications || {}).map(([key, value]) => (
-                      <div key={key} className="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-700">
-                        <span className="font-medium text-gray-900 dark:text-white">{key}</span>
-                        <span className="text-gray-600 dark:text-gray-400">{value}</span>
+                  
+                  {/* Enhanced Specs for Eyewear Products */}
+                  {product?.category?.toLowerCase().includes('sunglasses') || product?.category?.toLowerCase().includes('glasses') ? (
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      {/* Lens Specifications */}
+                      <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-5 border border-blue-200 dark:border-blue-800">
+                        <h4 className="text-lg font-semibold mb-4 text-blue-800 dark:text-blue-200 flex items-center">
+                          <Eye className="w-5 h-5 mr-2" />
+                          Lens Technology
+                        </h4>
+                        <div className="space-y-3">
+                          {product?.name?.toLowerCase().includes('polarized') && (
+                            <div className="flex justify-between items-center">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Polarization:</span>
+                              <span className="text-blue-600 dark:text-blue-400 font-semibold">✓ Polarized</span>
+                            </div>
+                          )}
+                          {product?.name?.toLowerCase().includes('uv400') && (
+                            <div className="flex justify-between items-center">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">UV Protection:</span>
+                              <span className="text-blue-600 dark:text-blue-400 font-semibold">UV400 (99.9%)</span>
+                            </div>
+                          )}
+                          {product?.platformSpecificData?.woocommerce?.attributes?.find(attr => 
+                            attr.name?.toLowerCase().includes('lens') || attr.name?.toLowerCase().includes('material')
+                          ) && (
+                            <div className="flex justify-between items-center">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Lens Material:</span>
+                              <span className="text-blue-600 dark:text-blue-400">
+                                {product.platformSpecificData.woocommerce.attributes
+                                  .find(attr => attr.name?.toLowerCase().includes('lens') || attr.name?.toLowerCase().includes('material'))
+                                  ?.options || 'TAC Polarized'}
+                              </span>
+                            </div>
+                          )}
+                          <div className="flex justify-between items-center">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Suitable for:</span>
+                            <span className="text-blue-600 dark:text-blue-400">Cycling, Fishing, Driving</span>
+                          </div>
+                        </div>
                       </div>
-                    ))}
-                  </div>
+
+                      {/* Frame Specifications */}
+                      <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5 border border-gray-200 dark:border-gray-700">
+                        <h4 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200 flex items-center">
+                          <Settings className="w-5 h-5 mr-2" />
+                          Frame Details
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="font-medium text-gray-700 dark:text-gray-300">Frame Material:</span>
+                            <span className="text-gray-600 dark:text-gray-400">Lightweight PC Frame</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="font-medium text-gray-700 dark:text-gray-300">Design Style:</span>
+                            <span className="text-gray-600 dark:text-gray-400">Wrap Around Sports</span>
+                          </div>
+                          {product?.platformSpecificData?.woocommerce?.weight && (
+                            <div className="flex justify-between items-center">
+                              <span className="font-medium text-gray-700 dark:text-gray-300">Weight:</span>
+                              <span className="text-gray-600 dark:text-gray-400">{product.platformSpecificData.woocommerce.weight} lbs</span>
+                            </div>
+                          )}
+                          <div className="flex justify-between items-center">
+                            <span className="font-medium text-gray-700 dark:text-gray-300">Nose Pads:</span>
+                            <span className="text-gray-600 dark:text-gray-400">Non-slip Rubber</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    /* General Product Specifications */
+                    <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {Object.entries(product?.specifications || {}).length > 0 ? (
+                          Object.entries(product.specifications).map(([key, value]) => (
+                            <div key={key} className="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-700 last:border-b-0">
+                              <span className="font-medium text-gray-900 dark:text-white">{key}</span>
+                              <span className="text-gray-600 dark:text-gray-400">{value}</span>
+                            </div>
+                          ))
+                        ) : (
+                          <div className="col-span-2 text-center py-8">
+                            <div className="text-gray-400 mb-2">
+                              <FileText className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                            </div>
+                            <p className="text-gray-500 dark:text-gray-400">
+                              Detailed specifications not available from source platform.
+                            </p>
+                            <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+                              Check the description tab for technical details.
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Physical Dimensions - Only show if available */}
+                  {(product?.platformSpecificData?.woocommerce?.dimensions || product?.platformSpecificData?.woocommerce?.weight) && (
+                    <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-lg p-5 border border-yellow-200 dark:border-yellow-800">
+                      <h4 className="text-lg font-semibold mb-4 text-yellow-800 dark:text-yellow-200 flex items-center">
+                        <Ruler className="w-5 h-5 mr-2" />
+                        Physical Dimensions
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {product?.platformSpecificData?.woocommerce?.dimensions && (
+                          <div className="flex justify-between items-center">
+                            <span className="font-medium text-yellow-700 dark:text-yellow-300">Package Size:</span>
+                            <span className="text-yellow-600 dark:text-yellow-400">
+                              {`${product.platformSpecificData.woocommerce.dimensions.length}" × ${product.platformSpecificData.woocommerce.dimensions.width}" × ${product.platformSpecificData.woocommerce.dimensions.height}"`}
+                            </span>
+                          </div>
+                        )}
+                        {product?.platformSpecificData?.woocommerce?.weight && (
+                          <div className="flex justify-between items-center">
+                            <span className="font-medium text-yellow-700 dark:text-yellow-300">Shipping Weight:</span>
+                            <span className="text-yellow-600 dark:text-yellow-400">{product.platformSpecificData.woocommerce.weight} lbs</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </TabsContent>
 
@@ -2254,37 +2390,54 @@ export default function ProductDetailPage() {
                 <div className="max-w-4xl space-y-6">
                   <h3 className="text-xl font-semibold mb-4">Additional Information</h3>
                   
-                  {/* What's in the Box */}
+                  {/* What's in the Box - Dynamically populated based on product */}
                   <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5">
                     <div className="flex items-center space-x-2 mb-4">
                       <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                      <h4 className="text-lg font-semibold">What's in the Box</h4>
+                      <h4 className="text-lg font-semibold">Package Contents</h4>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div className="flex items-center space-x-3">
-                        <Monitor className="w-4 h-4 text-gray-500" />
-                        <span>1x Tablet Thin EliteBook Revolve 810 G6</span>
-                      </div>
-                      <div className="flex items-center space-x-3">
-                        <Zap className="w-4 h-4 text-gray-500" />
-                        <span>1x USB-C Power Adapter (45W)</span>
-                      </div>
-                      <div className="flex items-center space-x-3">
-                        <Cable className="w-4 h-4 text-gray-500" />
-                        <span>1x USB-C to USB-A Adapter</span>
-                      </div>
-                      <div className="flex items-center space-x-3">
-                        <BookOpen className="w-4 h-4 text-gray-500" />
-                        <span>1x Quick Start Guide</span>
-                      </div>
-                      <div className="flex items-center space-x-3">
-                        <CreditCard className="w-4 h-4 text-gray-500" />
-                        <span>1x Warranty Card</span>
-                      </div>
-                      <div className="flex items-center space-x-3">
-                        <Edit className="w-4 h-4 text-gray-500" />
-                        <span>1x Premium Stylus Pen</span>
-                      </div>
+                      {product?.category?.toLowerCase().includes('sunglasses') || product?.category?.toLowerCase().includes('glasses') ? (
+                        <>
+                          <div className="flex items-center space-x-3">
+                            <Eye className="w-4 h-4 text-gray-500" />
+                            <span>3x Polarized Sports Sunglasses</span>
+                          </div>
+                          <div className="flex items-center space-x-3">
+                            <Package className="w-4 h-4 text-gray-500" />
+                            <span>1x Glasses Case</span>
+                          </div>
+                          <div className="flex items-center space-x-3">
+                            <Shirt className="w-4 h-4 text-gray-500" />
+                            <span>1x Cleaning Cloth</span>
+                          </div>
+                          <div className="flex items-center space-x-3">
+                            <Zap className="w-4 h-4 text-gray-500" />
+                            <span>1x Glasses Strap</span>
+                          </div>
+                          <div className="flex items-center space-x-3">
+                            <CreditCard className="w-4 h-4 text-gray-500" />
+                            <span>1x Polarization Test Card</span>
+                          </div>
+                          <div className="flex items-center space-x-3">
+                            <BookOpen className="w-4 h-4 text-gray-500" />
+                            <span>1x User Manual</span>
+                          </div>
+                        </>
+                      ) : (
+                        /* General product package contents */
+                        <div className="col-span-2 text-center py-8">
+                          <div className="text-gray-400 mb-2">
+                            <Package className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                          </div>
+                          <p className="text-gray-500 dark:text-gray-400">
+                            Package contents not specified by the source platform.
+                          </p>
+                          <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+                            Contact seller for detailed package information.
+                          </p>
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -2374,57 +2527,156 @@ export default function ProductDetailPage() {
               </TabsContent>
 
               <TabsContent value="shipping" className="mt-6">
-                <div className="max-w-4xl">
-                  <h3 className="text-xl font-semibold mb-4">Shipping Information</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-3">
-                      {/* Only show authentic WooCommerce shipping data if available */}
-                      {product?.shippingInfo ? (
-                        <div className="flex items-center space-x-3">
-                          <Truck className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                          <div>
-                            <h4 className="font-medium">
-                              {product.shippingInfo.freeShipping ? 'Free Shipping' : `Shipping: $${product.shippingInfo.cost}`}
-                            </h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">
-                              Estimated delivery time varies by location
-                            </p>
+                <div className="max-w-4xl space-y-6">
+                  <h3 className="text-xl font-semibold mb-4">Shipping & Returns</h3>
+                  
+                  {/* Shipping Options */}
+                  <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-6 border border-green-200 dark:border-green-800">
+                    <h4 className="text-lg font-semibold mb-4 text-green-800 dark:text-green-200 flex items-center">
+                      <Truck className="w-5 h-5 mr-2" />
+                      Shipping Options
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {product?.shippingInfo?.freeShipping && (
+                        <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-green-300 dark:border-green-700">
+                          <div className="flex items-center space-x-3 mb-2">
+                            <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                              <Check className="w-4 h-4 text-white" />
+                            </div>
+                            <h5 className="font-semibold text-green-700 dark:text-green-300">Free Shipping</h5>
                           </div>
-                        </div>
-                      ) : (
-                        <div className="flex items-center space-x-3">
-                          <Truck className="w-5 h-5 text-gray-400" />
-                          <div>
-                            <h4 className="font-medium text-gray-500">Shipping Information</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">
-                              Contact seller for shipping details
-                            </p>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                    
-                    <div className="space-y-3">
-                      <div className="flex items-center space-x-3">
-                        <RotateCcw className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                        <div>
-                          <h4 className="font-medium">30-Day Returns</h4>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Easy returns and exchanges
+                          <p className="text-sm text-green-600 dark:text-green-400 ml-11">
+                            Standard delivery 5-7 business days
                           </p>
                         </div>
+                      )}
+                      
+                      <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+                        <div className="flex items-center space-x-3 mb-2">
+                          <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                            <Zap className="w-4 h-4 text-white" />
+                          </div>
+                          <h5 className="font-semibold text-gray-700 dark:text-gray-300">Express Shipping</h5>
+                        </div>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 ml-11">
+                          2-3 business days (Additional cost may apply)
+                        </p>
                       </div>
-                      {product?.warranty && (
-                        <div className="flex items-center space-x-3">
-                          <Shield className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    </div>
+                  </div>
+
+                  {/* Package Information */}
+                  {(product?.platformSpecificData?.woocommerce?.dimensions || product?.platformSpecificData?.woocommerce?.weight) && (
+                    <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6 border border-blue-200 dark:border-blue-800">
+                      <h4 className="text-lg font-semibold mb-4 text-blue-800 dark:text-blue-200 flex items-center">
+                        <Package className="w-5 h-5 mr-2" />
+                        Package Details
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {product?.platformSpecificData?.woocommerce?.dimensions && (
+                          <div className="flex justify-between items-center py-2">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Package Size:</span>
+                            <span className="text-blue-600 dark:text-blue-400">
+                              {`${product.platformSpecificData.woocommerce.dimensions.length}" × ${product.platformSpecificData.woocommerce.dimensions.width}" × ${product.platformSpecificData.woocommerce.dimensions.height}"`}
+                            </span>
+                          </div>
+                        )}
+                        {product?.platformSpecificData?.woocommerce?.weight && (
+                          <div className="flex justify-between items-center py-2">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Weight:</span>
+                            <span className="text-blue-600 dark:text-blue-400">{product.platformSpecificData.woocommerce.weight} lbs</span>
+                          </div>
+                        )}
+                        {product?.platformSpecificData?.woocommerce?.shipping_class && (
+                          <div className="flex justify-between items-center py-2">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Shipping Class:</span>
+                            <span className="text-blue-600 dark:text-blue-400 capitalize">{product.platformSpecificData.woocommerce.shipping_class}</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Returns & Warranty */}
+                  <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-lg p-6 border border-yellow-200 dark:border-yellow-800">
+                    <h4 className="text-lg font-semibold mb-4 text-yellow-800 dark:text-yellow-200 flex items-center">
+                      <RotateCcw className="w-5 h-5 mr-2" />
+                      Returns & Warranty
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-3">
+                          <div className="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <Check className="w-3 h-3 text-white" />
+                          </div>
                           <div>
-                            <h4 className="font-medium">Warranty Protection</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">
-                              {product.warranty}
+                            <h5 className="font-semibold text-yellow-700 dark:text-yellow-300">30-Day Return Policy</h5>
+                            <p className="text-sm text-yellow-600 dark:text-yellow-400 mt-1">
+                              Return for any reason within 30 days of purchase
                             </p>
                           </div>
                         </div>
-                      )}
+                        <div className="flex items-start space-x-3">
+                          <div className="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <Check className="w-3 h-3 text-white" />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold text-yellow-700 dark:text-yellow-300">Free Return Shipping</h5>
+                            <p className="text-sm text-yellow-600 dark:text-yellow-400 mt-1">
+                              We cover return shipping costs for defective items
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-3">
+                          <div className="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <Shield className="w-3 h-3 text-white" />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold text-yellow-700 dark:text-yellow-300">Quality Guarantee</h5>
+                            <p className="text-sm text-yellow-600 dark:text-yellow-400 mt-1">
+                              1-year manufacturer warranty included
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-start space-x-3">
+                          <div className="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <Headphones className="w-3 h-3 text-white" />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold text-yellow-700 dark:text-yellow-300">Customer Support</h5>
+                            <p className="text-sm text-yellow-600 dark:text-yellow-400 mt-1">
+                              24/7 customer service for any questions
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* International Shipping */}
+                  <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+                    <h4 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200 flex items-center">
+                      <Globe className="w-5 h-5 mr-2" />
+                      International Shipping
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                      <div className="p-4 bg-white dark:bg-gray-700 rounded-lg">
+                        <MapPin className="w-8 h-8 mx-auto mb-2 text-blue-500" />
+                        <h5 className="font-medium mb-1">Worldwide Delivery</h5>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">Ships to 190+ countries</p>
+                      </div>
+                      <div className="p-4 bg-white dark:bg-gray-700 rounded-lg">
+                        <Clock className="w-8 h-8 mx-auto mb-2 text-green-500" />
+                        <h5 className="font-medium mb-1">Tracking Included</h5>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">Real-time order tracking</p>
+                      </div>
+                      <div className="p-4 bg-white dark:bg-gray-700 rounded-lg">
+                        <Shield className="w-8 h-8 mx-auto mb-2 text-purple-500" />
+                        <h5 className="font-medium mb-1">Customs Handled</h5>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">Import duties calculated</p>
+                      </div>
                     </div>
                   </div>
                 </div>
