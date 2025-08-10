@@ -519,7 +519,7 @@ export default function ProductManagement() {
   
   // Enhanced auto-download controls
   const [customQuantity, setCustomQuantity] = useState('');
-  const [autoDownloadInterval, setAutoDownloadInterval] = useState('3'); // minutes (default to 3 as user mentioned)
+  const [autoDownloadInterval, setAutoDownloadInterval] = useState('30'); // minutes (user selected 30 minutes)
   const [autoDownloadBatchSize, setAutoDownloadBatchSize] = useState('20'); // products per batch (default to 20 as user mentioned)
   const [autoDownloadEnabled, setAutoDownloadEnabled] = useState(true); // Set to true since auto-download is currently running based on logs
   const [showCustomInput, setShowCustomInput] = useState(false);
