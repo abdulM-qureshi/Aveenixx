@@ -1064,7 +1064,7 @@ export default function CategoriesPage() {
             </div>
             
             {/* Products Display with Smooth Transitions */}
-            {(isLoading || isSwitchingCategory || isProductsLoading) ? (
+            {(isLoading || isSwitchingCategory || contextLoading) ? (
               /* Enhanced Loading State */
               <div className="flex items-center justify-center py-20">
                 <div className="text-center space-y-6">
