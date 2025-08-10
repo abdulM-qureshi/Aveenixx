@@ -71,9 +71,15 @@ export class WooCommerceService {
   private consumerSecret: string;
 
   constructor() {
-    this.baseUrl = process.env.WOO_BASE_URL || 'https://aveenixx.com';
-    this.consumerKey = process.env.WOO_CONSUMER_KEY || 'ck_909bf587a6681c7b1f96bb10901ff823ccb0be17';
-    this.consumerSecret = process.env.WOO_CONSUMER_SECRET || 'cs_f1ec6456ac6ffb6872ad8888e9e4440b27eaf6ec';
+    // TEMPORARILY DISCONNECTED - Option A: Force connection failure
+    this.baseUrl = 'DISCONNECTED';
+    this.consumerKey = 'DISCONNECTED';
+    this.consumerSecret = 'DISCONNECTED';
+    
+    // Original values (uncomment to reconnect):
+    // this.baseUrl = process.env.WOO_BASE_URL || 'https://aveenixx.com';
+    // this.consumerKey = process.env.WOO_CONSUMER_KEY || 'ck_909bf587a6681c7b1f96bb10901ff823ccb0be17';
+    // this.consumerSecret = process.env.WOO_CONSUMER_SECRET || 'cs_f1ec6456ac6ffb6872ad8888e9e4440b27eaf6ec';
   }
 
   // Enhanced HTML cleaning for product descriptions
