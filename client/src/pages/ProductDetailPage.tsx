@@ -1899,6 +1899,31 @@ export default function ProductDetailPage() {
                       )}
                     </div>
                   </div>
+
+                  {/* Product Image Gallery - Only show if additional images exist */}
+                  {product?.images && product.images.length > 1 && (
+                    <div>
+                      <h4 className="text-lg font-semibold mb-4">Product Images</h4>
+                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        {product.images.slice(1).map((image, index) => (
+                          <div 
+                            key={index}
+                            className="aspect-square bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden cursor-pointer hover:shadow-lg transition-shadow"
+                            onClick={() => {
+                              setCurrentImageIndex(index + 1);
+                              setShowImageModal(true);
+                            }}
+                          >
+                            <img
+                              src={image}
+                              alt={`${product.name} - Image ${index + 2}`}
+                              className="w-full h-full object-cover hover:scale-105 transition-transform duration-200"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   
                   {/* Only show features if they exist - no "not available" messages */}
                   {product?.features && product.features.length > 0 && (
