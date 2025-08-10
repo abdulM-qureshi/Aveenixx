@@ -409,6 +409,20 @@ export class WooCommerceService {
     console.log(`  - SKU: "${wooProduct.sku || '(empty)'}"`);
     console.log(`  - Tags: ${wooProduct.tags?.length || 0} tags`);
     console.log(`  - Images: ${wooProduct.images?.length || 0} images`);
+    if (wooProduct.images && wooProduct.images.length > 0) {
+      wooProduct.images.forEach((img, index) => {
+        console.log(`    Image ${index + 1}: ${img.src}`);
+      });
+    }
+    console.log(`  - Stock Status: "${wooProduct.stock_status}"`);
+    console.log(`  - Stock Quantity: ${wooProduct.stock_quantity}`);
+    console.log(`  - Manage Stock: ${wooProduct.manage_stock}`);
+    console.log(`  - Final imageUrl: "${transformedProduct.imageUrl}"`);
+    console.log(`  - Final imageUrl2: "${transformedProduct.imageUrl2}"`);
+    console.log(`  - Final imageUrl3: "${transformedProduct.imageUrl3}"`);
+    console.log(`  - Final imageUrl4: "${transformedProduct.imageUrl4}"`);
+    console.log(`  - Final stockStatus: "${transformedProduct.stockStatus}"`);
+    console.log(`  - Final isInStock: ${transformedProduct.isInStock}`);
     console.log(`  - Attributes: ${wooProduct.attributes?.length || 0} attributes`);
     console.log(`  - Weight: "${wooProduct.weight || '(empty)'}"`);
     console.log(`  - Platform Data Keys: ${Object.keys(platformSpecificData.woocommerce).length} keys`);
