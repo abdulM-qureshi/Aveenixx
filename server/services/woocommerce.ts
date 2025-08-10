@@ -324,6 +324,22 @@ export class WooCommerceService {
       category: aveenixCategory,
       brand: 'AVEENIX',
       imageUrl: wooProduct.images?.[0]?.src || '/placeholder-image.jpg',
+      
+      // Tier 1 Enhancement: Product Gallery (3-4 images max)
+      imageUrl2: wooProduct.images?.[1]?.src || null,
+      imageUrl3: wooProduct.images?.[2]?.src || null,
+      imageUrl4: wooProduct.images?.[3]?.src || null,
+      
+      // Tier 1 Enhancement: Enhanced Product Structure
+      shortDescription: wooProduct.short_description || null,
+      isFeatured: wooProduct.featured || false,
+      
+      // Tier 1 Enhancement: Sale & Pricing Intelligence
+      salePrice: wooProduct.sale_price ? parseFloat(wooProduct.sale_price) : null,
+      saleStartDate: wooProduct.date_on_sale_from ? new Date(wooProduct.date_on_sale_from) : null,
+      saleEndDate: wooProduct.date_on_sale_to ? new Date(wooProduct.date_on_sale_to) : null,
+      totalSales: wooProduct.total_sales || 0,
+      
       rating: parseFloat(wooProduct.average_rating) || 0,
       reviewCount: wooProduct.rating_count || 0,
       isNew: false,

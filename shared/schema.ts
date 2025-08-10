@@ -46,6 +46,22 @@ export const products = pgTable("products", {
   category: text("category").notNull(),
   brand: text("brand"),
   imageUrl: text("image_url").notNull(),
+  
+  // Tier 1 Enhancement: Product Gallery (3-4 images max)
+  imageUrl2: text("image_url_2"),
+  imageUrl3: text("image_url_3"),
+  imageUrl4: text("image_url_4"),
+  
+  // Tier 1 Enhancement: Enhanced Product Structure
+  shortDescription: text("short_description"), // Brief product summary for listings
+  isFeatured: boolean("is_featured").default(false), // Highlight best/promoted products
+  
+  // Tier 1 Enhancement: Sale & Pricing Intelligence
+  salePrice: decimal("sale_price", { precision: 10, scale: 2 }), // Actual discounted price
+  saleStartDate: timestamp("sale_start_date"), // Sale period start
+  saleEndDate: timestamp("sale_end_date"), // Sale period end
+  totalSales: integer("total_sales").default(0), // Social proof through sales volume
+  
   rating: decimal("rating", { precision: 2, scale: 1 }).default("0"),
   reviewCount: integer("review_count").default(0),
   isNew: boolean("is_new").default(false),
@@ -681,6 +697,7 @@ export type InsertOrder = z.infer<typeof insertOrderSchema>;
 export type OrderItem = typeof orderItems.$inferSelect;
 export type InsertOrderItem = z.infer<typeof insertOrderItemSchema>;
 export type Review = typeof reviews.$inferSelect;
+export type InsertReview = z.infer<typeof insertReviewSchema>;
 
 export type Wishlist = typeof wishlist.$inferSelect;
 export type InsertWishlist = z.infer<typeof insertWishlistSchema>;

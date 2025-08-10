@@ -221,7 +221,7 @@ export default function ProductCard({
         onMouseLeave={() => setIsHovered(false)}
       >
       <div className="relative overflow-hidden rounded-md">
-        {/* Image container with consistent aspect ratio */}
+        {/* Enhanced Image Gallery with Tier 1 Enhancement */}
         <div className="aspect-[4/4] max-h-[220px] relative overflow-hidden bg-gray-100 dark:bg-gray-800">
           {/* Loading placeholder */}
           {!imageLoaded && !imageError && (
@@ -240,7 +240,7 @@ export default function ProductCard({
             </div>
           )}
           
-          {/* Actual image - only load when in viewport */}
+          {/* Main Product Image - only load when in viewport */}
           {hasIntersected && (
             <img 
               src={product.imageUrl} 
@@ -255,22 +255,48 @@ export default function ProductCard({
               }`}
             />
           )}
+
+          {/* Tier 1 Enhancement: Additional Images Gallery (3-4 max) */}
+          {hasIntersected && isHovered && (product.imageUrl2 || product.imageUrl3 || product.imageUrl4) && (
+            <div className="absolute bottom-2 left-2 flex gap-1 z-10">
+              {product.imageUrl2 && (
+                <div className="w-8 h-8 rounded border-2 border-white shadow-lg overflow-hidden">
+                  <img src={product.imageUrl2} alt={`${product.name} - view 2`} 
+                       className="w-full h-full object-cover" />
+                </div>
+              )}
+              {product.imageUrl3 && (
+                <div className="w-8 h-8 rounded border-2 border-white shadow-lg overflow-hidden">
+                  <img src={product.imageUrl3} alt={`${product.name} - view 3`} 
+                       className="w-full h-full object-cover" />
+                </div>
+              )}
+              {product.imageUrl4 && (
+                <div className="w-8 h-8 rounded border-2 border-white shadow-lg overflow-hidden">
+                  <img src={product.imageUrl4} alt={`${product.name} - view 4`} 
+                       className="w-full h-full object-cover" />
+                </div>
+              )}
+            </div>
+          )}
         </div>
-        {product.isOnSale && (
-          <div className="absolute top-2 left-2 z-20">
-            <span className="bg-red-500 text-white text-xs px-2 py-1 rounded">-{product.discountPercentage}%</span>
-          </div>
-        )}
-        {product.isNew && (
-          <div className="absolute top-2 left-2 z-20">
-            <span className="bg-green-500 text-white text-xs px-2 py-1 rounded">New</span>
-          </div>
-        )}
-        {product.isBestseller && (
-          <div className="absolute top-2 left-2 z-20">
-            <span className="bg-blue-500 text-white text-xs px-2 py-1 rounded">Bestseller</span>
-          </div>
-        )}
+        {/* Tier 1 Enhancement: Enhanced Product Labels Stack */}
+        <div className="absolute top-2 left-2 z-20 flex flex-col gap-1">
+          {product.isOnSale && (
+            <span className="bg-red-500 text-white text-xs px-2 py-1 rounded shadow-md">
+              -{product.discountPercentage}%
+            </span>
+          )}
+          {product.isNew && (
+            <span className="bg-green-500 text-white text-xs px-2 py-1 rounded shadow-md">New</span>
+          )}
+          {product.isBestseller && (
+            <span className="bg-blue-500 text-white text-xs px-2 py-1 rounded shadow-md">Bestseller</span>
+          )}
+          {product.isFeatured && (
+            <span className="bg-purple-500 text-white text-xs px-2 py-1 rounded shadow-md">Featured</span>
+          )}
+        </div>
         {/* All Icons in Vertical Stack */}
         <div className={`absolute top-2 right-2 transition-all duration-300 z-10 ${
           isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2'
@@ -356,15 +382,40 @@ export default function ProductCard({
         <h3 className="font-semibold text-sm mb-1.5 text-gray-900 dark:text-white line-clamp-2 leading-tight">
           {product.name}
         </h3>
+        
+        {/* Tier 1 Enhancement: Short Description */}
+        {product.shortDescription && (
+          <p className="text-xs text-gray-600 dark:text-gray-400 mb-2 line-clamp-2 leading-relaxed">
+            {product.shortDescription}
+          </p>
+        )}
+        
         <div className="flex items-center mb-2">
           {renderStars(product.rating || "0")}
           <span className="text-xs text-gray-500 ml-1 font-medium">({product.reviewCount})</span>
         </div>
+        
+        {/* Tier 1 Enhancement: Enhanced Sale Intelligence Pricing */}
         <div className="flex items-center justify-between mb-2">
-          <div>
-            <span className="text-base font-bold" style={{ color: 'var(--primary-color)' }}>${product.price}</span>
-            {product.originalPrice && (
-              <span className="text-xs text-gray-500 line-through ml-1.5">${product.originalPrice}</span>
+          <div className="flex flex-col">
+            <div className="flex items-center gap-2">
+              <span className="text-base font-bold" style={{ color: 'var(--primary-color)' }}>
+                ${product.price}
+              </span>
+              {product.originalPrice && (
+                <span className="text-xs text-gray-500 line-through">${product.originalPrice}</span>
+              )}
+              {product.isOnSale && product.discountPercentage && (
+                <span className="text-xs text-red-600 font-medium">
+                  Save {product.discountPercentage}%
+                </span>
+              )}
+            </div>
+            {/* Sale Period Intelligence */}
+            {product.saleStartDate && product.saleEndDate && (
+              <div className="text-xs text-gray-500 mt-0.5">
+                Sale ends: {new Date(product.saleEndDate).toLocaleDateString()}
+              </div>
             )}
           </div>
         </div>
