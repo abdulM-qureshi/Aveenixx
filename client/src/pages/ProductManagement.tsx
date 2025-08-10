@@ -710,6 +710,8 @@ export default function ProductManagement() {
       await downloadProducts(quantity);
       setShowCustomInput(false);
       setCustomQuantity('');
+      // Reset dropdown to default option after custom import
+      setSelectedImportOption('20');
     }
   };
 
@@ -730,6 +732,8 @@ export default function ProductManagement() {
       if (response.ok) {
         setAutoImportEnabled(true);
         setShowAutoImportDialog(false);
+        // Reset dropdown to default option after auto import setup
+        setSelectedImportOption('20');
         toast({
           title: "Auto Import Started",
           description: `Background import will check for new products every ${autoImportInterval} minutes.`,
@@ -2743,6 +2747,15 @@ export default function ProductManagement() {
                         onChange={(e) => {
                           console.log('Import option changed to:', e.target.value);
                           setSelectedImportOption(e.target.value);
+                          
+                          // Immediately open dialog for custom and auto options
+                          if (e.target.value === 'custom') {
+                            console.log('Opening custom dialog immediately');
+                            setShowCustomInput(true);
+                          } else if (e.target.value === 'auto') {
+                            console.log('Opening auto dialog immediately');
+                            setShowAutoImportDialog(true);
+                          }
                         }}
                       >
                         <option value="10">10 Products</option>
@@ -2760,16 +2773,7 @@ export default function ProductManagement() {
                         <Download className="w-4 h-4 mr-2" />
                         {selectedImportOption === 'auto' ? 'Start Auto Import' : 'Download Products'}
                       </Button>
-                      <Button
-                        className="h-9 px-2 text-xs font-medium"
-                        variant="outline"
-                        onClick={() => {
-                          console.log('Force opening custom dialog');
-                          setShowCustomInput(true);
-                        }}
-                      >
-                        Test Custom
-                      </Button>
+
                     </div>
                   </div>
                 </div>
