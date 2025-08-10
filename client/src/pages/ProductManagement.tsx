@@ -2735,39 +2735,39 @@ export default function ProductManagement() {
                 </div>
 
                 {/* Second Line: Detailed Metrics + Import Controls */}
-                <div className="flex items-center justify-between gap-4 text-sm flex-wrap lg:flex-nowrap">
-                  {/* Detailed Status Metrics - Card Layout */}
-                  <div className="flex items-center gap-2 flex-wrap">
+                <div className="flex items-center justify-between gap-4 text-sm">
+                  {/* Detailed Status Metrics - Compact Card Layout */}
+                  <div className="flex items-center gap-1.5 flex-wrap xl:flex-nowrap">
                     {!getCurrentSourceConnection() ? (
-                      <div className="px-3 py-1.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-lg border border-gray-200 dark:border-gray-700">
+                      <div className="px-2.5 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-md border border-gray-200 dark:border-gray-700">
                         <span className="text-xs font-medium">
-                          {selectedSource === 'all' ? 'Connect sources to see metrics.' : `${selectedSource.charAt(0).toUpperCase() + selectedSource.slice(1)} is disconnected. Enable connection to see metrics.`}
+                          {selectedSource === 'all' ? 'Connect sources to see metrics.' : `${selectedSource.charAt(0).toUpperCase() + selectedSource.slice(1)} disconnected`}
                         </span>
                       </div>
                     ) : selectedSource === 'all' ? (
-                      <div className="px-3 py-1.5 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 rounded-lg border border-blue-200 dark:border-blue-700">
-                        <span className="text-xs font-medium">Showing data from all connected sources.</span>
+                      <div className="px-2.5 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 rounded-md border border-blue-200 dark:border-blue-700">
+                        <span className="text-xs font-medium">All sources active</span>
                       </div>
                     ) : connectionHealth && (
                       <>
                         {/* Response Time Card */}
-                        <div className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
-                          <span className="text-xs font-medium text-gray-600 dark:text-gray-400">Response Time:</span>
-                          <span className={`px-2 py-0.5 rounded text-xs font-medium ${
+                        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md">
+                          <span className="text-xs text-gray-500 dark:text-gray-400">Response Time:</span>
+                          <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${
                             connectionHealth.responseTime < 1000 
-                              ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200' 
+                              ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300' 
                               : connectionHealth.responseTime < 2000
-                              ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200'
-                              : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200'
+                              ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300'
+                              : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300'
                           }`}>
                             {connectionHealth.responseTime}ms
                           </span>
                         </div>
 
                         {/* Last Sync Card */}
-                        <div className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
-                          <span className="text-xs font-medium text-gray-600 dark:text-gray-400">Last Sync:</span>
-                          <span className="text-xs font-medium text-gray-800 dark:text-gray-200">
+                        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md">
+                          <span className="text-xs text-gray-500 dark:text-gray-400">Last Sync:</span>
+                          <span className="text-xs font-medium text-gray-700 dark:text-gray-300">
                             {new Date(connectionHealth.lastSync).toLocaleTimeString([], { 
                               hour: '2-digit', 
                               minute: '2-digit',
@@ -2777,42 +2777,42 @@ export default function ProductManagement() {
                         </div>
 
                         {/* Uptime Card */}
-                        <div className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
-                          <span className="text-xs font-medium text-gray-600 dark:text-gray-400">Uptime (24h):</span>
-                          <span className={`px-2 py-0.5 rounded text-xs font-medium ${
+                        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md">
+                          <span className="text-xs text-gray-500 dark:text-gray-400">Uptime (24h):</span>
+                          <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${
                             parseFloat(connectionHealth.uptime) > 95 
-                              ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200' 
+                              ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300' 
                               : parseFloat(connectionHealth.uptime) > 80
-                              ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200'
-                              : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200'
+                              ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300'
+                              : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300'
                           }`}>
                             {connectionHealth.uptime}%
                           </span>
                         </div>
 
                         {/* API Rate Limit Card */}
-                        <div className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
-                          <span className="text-xs font-medium text-gray-600 dark:text-gray-400">API Rate Limit:</span>
+                        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md">
+                          <span className="text-xs text-gray-500 dark:text-gray-400">API Rate Limit:</span>
                           <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
                             {connectionHealth.requestCount || 0}/{connectionHealth.requestLimit || 1000}
                           </span>
                         </div>
 
                         {/* Ready Status Card */}
-                        <div className="px-3 py-1.5 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 rounded-lg border border-green-200 dark:border-green-700">
+                        <div className="px-2.5 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-md border border-green-200 dark:border-green-700">
                           <span className="text-xs font-medium">Ready to Import</span>
                         </div>
                       </>
                     )}
-                  </div>
 
-                  {/* Auto-Download Status Indicator - Only show when dropdown is set to "Auto" */}
-                  {autoDownloadEnabled && selectedImportOption === 'auto' && (
-                    <div className="flex items-center gap-2 px-3 py-1.5 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 rounded-full text-xs font-medium border border-green-200 dark:border-green-700">
-                      <div className="w-2 h-2 bg-green-600 rounded-full animate-pulse"></div>
-                      <span>Auto-Download Active: {autoDownloadBatchSize} products every {getIntervalLabel(autoDownloadInterval)}</span>
-                    </div>
-                  )}
+                    {/* Auto-Download Status - Integrated with other cards */}
+                    {autoDownloadEnabled && selectedImportOption === 'auto' && (
+                      <div className="flex items-center gap-1.5 px-2.5 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-md border border-green-200 dark:border-green-700">
+                        <div className="w-1.5 h-1.5 bg-green-600 rounded-full animate-pulse"></div>
+                        <span className="text-xs font-medium">Auto-Download Active: {autoDownloadBatchSize} products every {getIntervalLabel(autoDownloadInterval)}</span>
+                      </div>
+                    )}
+                  </div>
 
                   {/* Import Controls */}
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 flex-shrink-0">
