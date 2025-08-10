@@ -2735,30 +2735,73 @@ export default function ProductManagement() {
                 </div>
 
                 {/* Second Line: Detailed Metrics + Import Controls */}
-                <div className="flex items-center justify-between gap-4 text-sm whitespace-nowrap overflow-x-auto">
-                  {/* Detailed Status Metrics */}
-                  <div className="flex items-center gap-1 text-gray-600 dark:text-gray-400 flex-shrink-0">
+                <div className="flex items-center justify-between gap-4 text-sm flex-wrap lg:flex-nowrap">
+                  {/* Detailed Status Metrics - Card Layout */}
+                  <div className="flex items-center gap-2 flex-wrap">
                     {!getCurrentSourceConnection() ? (
-                      <span className="text-gray-500">
-                        {selectedSource === 'all' ? 'Connect sources to see metrics.' : `${selectedSource.charAt(0).toUpperCase() + selectedSource.slice(1)} is disconnected. Enable connection to see metrics.`}
-                      </span>
+                      <div className="px-3 py-1.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-lg border border-gray-200 dark:border-gray-700">
+                        <span className="text-xs font-medium">
+                          {selectedSource === 'all' ? 'Connect sources to see metrics.' : `${selectedSource.charAt(0).toUpperCase() + selectedSource.slice(1)} is disconnected. Enable connection to see metrics.`}
+                        </span>
+                      </div>
                     ) : selectedSource === 'all' ? (
-                      <span className="text-gray-500">Showing data from all connected sources.</span>
+                      <div className="px-3 py-1.5 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 rounded-lg border border-blue-200 dark:border-blue-700">
+                        <span className="text-xs font-medium">Showing data from all connected sources.</span>
+                      </div>
                     ) : connectionHealth && (
                       <>
-                        <span className="text-gray-500">Response Time: {connectionHealth.responseTime}ms</span>
-                        <span className="text-gray-400 mx-1">|</span>
-                        <span>Last Sync: {new Date(connectionHealth.lastSync).toLocaleTimeString([], { 
-                          hour: '2-digit', 
-                          minute: '2-digit',
-                          hour12: true 
-                        })}</span>
-                        <span className="text-gray-400 mx-1">|</span>
-                        <span>Uptime (24h): <span className="text-green-600 font-medium">{connectionHealth.uptime}%</span></span>
-                        <span className="text-gray-400 mx-1">|</span>
-                        <span>API Rate Limit: <span className="text-blue-600 font-medium">{connectionHealth.requestCount || 0}/{connectionHealth.requestLimit || 1000}</span></span>
-                        <span className="text-gray-400 mx-1">|</span>
-                        <span className="text-green-600 font-medium">Ready to Import</span>
+                        {/* Response Time Card */}
+                        <div className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+                          <span className="text-xs font-medium text-gray-600 dark:text-gray-400">Response Time:</span>
+                          <span className={`px-2 py-0.5 rounded text-xs font-medium ${
+                            connectionHealth.responseTime < 1000 
+                              ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200' 
+                              : connectionHealth.responseTime < 2000
+                              ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200'
+                              : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200'
+                          }`}>
+                            {connectionHealth.responseTime}ms
+                          </span>
+                        </div>
+
+                        {/* Last Sync Card */}
+                        <div className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+                          <span className="text-xs font-medium text-gray-600 dark:text-gray-400">Last Sync:</span>
+                          <span className="text-xs font-medium text-gray-800 dark:text-gray-200">
+                            {new Date(connectionHealth.lastSync).toLocaleTimeString([], { 
+                              hour: '2-digit', 
+                              minute: '2-digit',
+                              hour12: true 
+                            })}
+                          </span>
+                        </div>
+
+                        {/* Uptime Card */}
+                        <div className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+                          <span className="text-xs font-medium text-gray-600 dark:text-gray-400">Uptime (24h):</span>
+                          <span className={`px-2 py-0.5 rounded text-xs font-medium ${
+                            parseFloat(connectionHealth.uptime) > 95 
+                              ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200' 
+                              : parseFloat(connectionHealth.uptime) > 80
+                              ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200'
+                              : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200'
+                          }`}>
+                            {connectionHealth.uptime}%
+                          </span>
+                        </div>
+
+                        {/* API Rate Limit Card */}
+                        <div className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+                          <span className="text-xs font-medium text-gray-600 dark:text-gray-400">API Rate Limit:</span>
+                          <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
+                            {connectionHealth.requestCount || 0}/{connectionHealth.requestLimit || 1000}
+                          </span>
+                        </div>
+
+                        {/* Ready Status Card */}
+                        <div className="px-3 py-1.5 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 rounded-lg border border-green-200 dark:border-green-700">
+                          <span className="text-xs font-medium">Ready to Import</span>
+                        </div>
                       </>
                     )}
                   </div>
