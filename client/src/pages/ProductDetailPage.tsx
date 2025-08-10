@@ -215,19 +215,19 @@ export default function ProductDetailPage() {
         
         const foundProduct = await response.json();
         
-        // Convert API product to our Product interface format
-        const convertedProduct: Product = {
+        // Convert API product to our ExtendedProduct interface format
+        const convertedProduct: ExtendedProduct = {
           id: foundProduct.id,
           name: foundProduct.name,
-          price: parseFloat(foundProduct.price),
-          originalPrice: foundProduct.originalPrice ? parseFloat(foundProduct.originalPrice) : parseFloat(foundProduct.price),
+          price: foundProduct.price,
+          originalPrice: foundProduct.originalPrice || foundProduct.price,
           images: [
             foundProduct.imageUrl,
             foundProduct.imageUrl2,
             foundProduct.imageUrl3,
             foundProduct.imageUrl4
           ].filter(Boolean),
-          rating: parseFloat(foundProduct.rating),
+          rating: foundProduct.rating || "4.5",
           reviews: foundProduct.reviewCount || foundProduct.reviews || 0,
           badge: foundProduct.isNew ? 'New' : foundProduct.isBestseller ? 'Bestseller' : foundProduct.isOnSale ? 'Sale' : undefined,
           category: foundProduct.category,
@@ -1900,23 +1900,23 @@ export default function ProductDetailPage() {
                     </div>
                   </div>
 
-                  {/* Product Image Gallery - Only show if additional images exist */}
-                  {product?.images && product.images.length > 1 && (
+                  {/* Product Image Gallery - Show if any images exist */}
+                  {product?.images && product.images.length > 0 && (
                     <div>
                       <h4 className="text-lg font-semibold mb-4">Product Images</h4>
                       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                        {product.images.slice(1).map((image, index) => (
+                        {product.images.map((image, index) => (
                           <div 
                             key={index}
                             className="aspect-square bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden cursor-pointer hover:shadow-lg transition-shadow"
                             onClick={() => {
-                              setCurrentImageIndex(index + 1);
+                              setCurrentImageIndex(index);
                               setShowImageModal(true);
                             }}
                           >
                             <img
                               src={image}
-                              alt={`${product.name} - Image ${index + 2}`}
+                              alt={`${product.name} - Image ${index + 1}`}
                               className="w-full h-full object-cover hover:scale-105 transition-transform duration-200"
                             />
                           </div>
