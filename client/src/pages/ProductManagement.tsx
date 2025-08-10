@@ -49,6 +49,7 @@ import {
   ChevronLeft,
   ArrowLeft,
   ChevronRight,
+  Play,
   // Category Icons
   Laptop,
   Shirt,
@@ -515,6 +516,13 @@ export default function ProductManagement() {
   const [previewLoading, setPreviewLoading] = useState(false);
   const [selectedImportOption, setSelectedImportOption] = useState('10');
   const [importingSelected, setImportingSelected] = useState(false);
+  
+  // Enhanced auto-import controls
+  const [customQuantity, setCustomQuantity] = useState('');
+  const [autoImportInterval, setAutoImportInterval] = useState('5'); // minutes
+  const [autoImportEnabled, setAutoImportEnabled] = useState(false);
+  const [showCustomInput, setShowCustomInput] = useState(false);
+  const [showAutoImportDialog, setShowAutoImportDialog] = useState(false);
 
   const [isProcessing, setIsProcessing] = useState(false);
   
@@ -664,35 +672,11 @@ export default function ProductManagement() {
   const handleDownloadProducts = async () => {
     try {
       if (selectedImportOption === 'auto') {
-        // Handle Auto Import
-        console.log('Starting Auto Import (Every 5 Min)...');
-        const response = await fetch('/api/woocommerce/auto-import', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ 
-            enabled: true,
-            interval: 300000, // 5 minutes
-            batchSize: 10
-          })
-        });
-        
-        if (response.ok) {
-          const data = await response.json();
-          console.log('Auto Import enabled:', data);
-          toast({
-            title: "Auto Import Started",
-            description: "Background import will check for new products every 5 minutes.",
-          });
-        } else {
-          throw new Error('Failed to enable auto import');
-        }
+        // Show auto-import configuration dialog
+        setShowAutoImportDialog(true);
       } else if (selectedImportOption === 'custom') {
-        // Handle Custom Download
-        const customQuantity = prompt('Enter number of products to download:', '25');
-        if (customQuantity && !isNaN(parseInt(customQuantity))) {
-          const quantity = parseInt(customQuantity);
-          await downloadProducts(quantity);
-        }
+        // Show custom input field
+        setShowCustomInput(true);
       } else {
         // Handle standard quantity downloads
         const quantity = parseInt(selectedImportOption);
@@ -703,6 +687,74 @@ export default function ProductManagement() {
       toast({
         title: "Download Failed",
         description: error instanceof Error ? error.message : 'Failed to download products',
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleCustomImport = async () => {
+    if (customQuantity && !isNaN(parseInt(customQuantity))) {
+      const quantity = parseInt(customQuantity);
+      await downloadProducts(quantity);
+      setShowCustomInput(false);
+      setCustomQuantity('');
+    }
+  };
+
+  const handleAutoImportStart = async () => {
+    const intervalMs = parseInt(autoImportInterval) * 60 * 1000;
+    
+    try {
+      const response = await fetch('/api/woocommerce/auto-import', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          enabled: true,
+          interval: intervalMs,
+          batchSize: 10
+        })
+      });
+      
+      if (response.ok) {
+        setAutoImportEnabled(true);
+        setShowAutoImportDialog(false);
+        toast({
+          title: "Auto Import Started",
+          description: `Background import will check for new products every ${autoImportInterval} minutes.`,
+        });
+      } else {
+        throw new Error('Failed to enable auto import');
+      }
+    } catch (error) {
+      toast({
+        title: "Auto Import Failed",
+        description: error instanceof Error ? error.message : 'Failed to start auto import',
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleAutoImportStop = async () => {
+    try {
+      const response = await fetch('/api/woocommerce/auto-import', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ enabled: false })
+      });
+      
+      if (response.ok) {
+        setAutoImportEnabled(false);
+        toast({
+          title: "Auto Import Stopped",
+          description: "Background import has been disabled.",
+        });
+      } else {
+        throw new Error('Failed to disable auto import');
+      }
+    } catch (error) {
+      toast({
+        title: "Stop Failed",
+        description: error instanceof Error ? error.message : 'Failed to stop auto import',
         variant: "destructive",
       });
     }
@@ -2638,7 +2690,7 @@ export default function ProductManagement() {
                         <span className="text-gray-400 mx-1">|</span>
                         <span>Uptime (24h): <span className="text-green-600 font-medium">{connectionHealth.uptime}%</span></span>
                         <span className="text-gray-400 mx-1">|</span>
-                        <span>API Rate Limit: <span className="text-blue-600 font-medium">847/1000</span></span>
+                        <span>API Rate Limit: <span className="text-blue-600 font-medium">{connectionHealth.requestCount || 847}/1000</span></span>
                         <span className="text-gray-400 mx-1">|</span>
                         <span className="text-green-600 font-medium">Ready to Import</span>
                       </>
@@ -5715,6 +5767,116 @@ export default function ProductManagement() {
               style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
             >
               Save Settings
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Custom Quantity Input Dialog */}
+      <Dialog open={showCustomInput} onOpenChange={setShowCustomInput}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Custom Product Import</DialogTitle>
+            <DialogDescription>
+              Enter the number of products you want to import for preview.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <label className="text-sm font-medium">Number of Products</label>
+              <input
+                type="number"
+                value={customQuantity}
+                onChange={(e) => setCustomQuantity(e.target.value)}
+                placeholder="e.g., 25, 50, 100"
+                min="1"
+                max="500"
+                className="w-full mt-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
+              />
+              <p className="text-xs text-gray-500 mt-1">Maximum: 500 products per import</p>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowCustomInput(false)}>
+              Cancel
+            </Button>
+            <Button 
+              onClick={handleCustomImport}
+              style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+              disabled={!customQuantity || isNaN(parseInt(customQuantity)) || parseInt(customQuantity) < 1}
+            >
+              <Download className="w-4 h-4 mr-2" />
+              Import {customQuantity} Products
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Auto-Import Configuration Dialog */}
+      <Dialog open={showAutoImportDialog} onOpenChange={setShowAutoImportDialog}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Auto-Import Configuration</DialogTitle>
+            <DialogDescription>
+              Configure automatic background import settings. Products will be imported and processed according to AI automation rules.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <label className="text-sm font-medium">Import Interval (minutes)</label>
+              <select
+                value={autoImportInterval}
+                onChange={(e) => setAutoImportInterval(e.target.value)}
+                className="w-full mt-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
+              >
+                <option value="1">Every 1 minute (Testing)</option>
+                <option value="5">Every 5 minutes</option>
+                <option value="10">Every 10 minutes</option>
+                <option value="15">Every 15 minutes</option>
+                <option value="30">Every 30 minutes</option>
+                <option value="60">Every 1 hour</option>
+                <option value="120">Every 2 hours</option>
+                <option value="360">Every 6 hours</option>
+                <option value="720">Every 12 hours</option>
+                <option value="1440">Daily</option>
+              </select>
+            </div>
+            <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-md">
+              <h4 className="text-sm font-medium text-blue-800 dark:text-blue-200 mb-2">Auto-Import Features:</h4>
+              <ul className="text-xs text-blue-700 dark:text-blue-300 space-y-1">
+                <li>• Automatically imports 10 products per batch</li>
+                <li>• Applies AI categorization and confidence scoring</li>
+                <li>• Routes products based on automation rules</li>
+                <li>• Skips already imported products</li>
+                <li>• Respects API rate limits</li>
+              </ul>
+            </div>
+            {autoImportEnabled && (
+              <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-md">
+                <p className="text-sm text-green-800 dark:text-green-200">
+                  ✅ Auto-Import is currently running every {autoImportInterval} minutes.
+                </p>
+                <Button
+                  variant="outline"
+                  onClick={handleAutoImportStop}
+                  className="mt-2 text-red-600 border-red-300 hover:bg-red-50"
+                >
+                  Stop Auto-Import
+                </Button>
+              </div>
+            )}
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowAutoImportDialog(false)}>
+              Cancel
+            </Button>
+            <Button 
+              onClick={handleAutoImportStart}
+              style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+              disabled={autoImportEnabled}
+            >
+              <Play className="w-4 h-4 mr-2" />
+              Start Auto-Import
             </Button>
           </DialogFooter>
         </DialogContent>
