@@ -1397,10 +1397,7 @@ export default function ProductDetailPage() {
                     </div>
                   </div>
 
-                  {/* Shipping Notes */}
-                  <p className="text-xs text-gray-500 border-t pt-2">
-                    Order by 2 PM for same-day delivery • Ships within 2-3 business days
-                  </p>
+
                 </div>
 
                 {/* Trust Badges */}
@@ -1520,30 +1517,21 @@ export default function ProductDetailPage() {
                     )}
                   </Button>
 
-                  <div className="grid grid-cols-2 gap-3">
-                    <Button
-                      className="h-11 bg-black text-white hover:bg-gray-800"
-                      onClick={() => console.log('Buy with GPay')}
-                      disabled={!product?.inStock}
-                    >
-                      Buy with GPay
-                    </Button>
-                    <Button
-                      variant="outline"
-                      className="h-11 border-blue-200 text-blue-600 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-400 dark:hover:bg-blue-900/20"
-                      onClick={handleBuyNow}
-                      disabled={!product?.inStock || isBuyingNow}
-                    >
-                      {isBuyingNow ? (
-                        <>
-                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                          Processing...
-                        </>
-                      ) : (
-                        'Buy Now'
-                      )}
-                    </Button>
-                  </div>
+                  <Button
+                    variant="outline"
+                    className="w-full h-11 border-blue-200 text-blue-600 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-400 dark:hover:bg-blue-900/20"
+                    onClick={handleBuyNow}
+                    disabled={!product?.inStock || isBuyingNow}
+                  >
+                    {isBuyingNow ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        Processing...
+                      </>
+                    ) : (
+                      'Buy Now'
+                    )}
+                  </Button>
                 </div>
               </div>
             </div>
