@@ -228,14 +228,14 @@ export default function ProductDetailPage() {
           name: foundProduct.name,
           price: parseFloat(foundProduct.price),
           originalPrice: foundProduct.originalPrice ? parseFloat(foundProduct.originalPrice) : parseFloat(foundProduct.price),
-          images: foundProduct.images || [foundProduct.imageUrl],
+          images: foundProduct.images && foundProduct.images.length > 0 ? foundProduct.images : [],
           rating: parseFloat(foundProduct.rating),
           reviews: foundProduct.reviewCount || foundProduct.reviews || 0,
           badge: foundProduct.isNew ? 'New' : foundProduct.isBestseller ? 'Bestseller' : foundProduct.isOnSale ? 'Sale' : undefined,
           category: foundProduct.category,
           brand: foundProduct.brand,
           inStock: foundProduct.isInStock !== false,
-          stockCount: foundProduct.stockQuantity || 10,
+          stockCount: foundProduct.stockQuantity || 0,
           discount: foundProduct.discountPercentage,
           isPopular: foundProduct.isBestseller,
           isNew: foundProduct.isNew,
@@ -1135,12 +1135,21 @@ export default function ProductDetailPage() {
                 {/* Main Image */}
                 <div className="relative group">
                   <div className="aspect-square bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden border border-gray-100 dark:border-gray-600">
-                    <img
-                      src={product?.images?.[currentImageIndex] || product?.images?.[0]}
-                      alt={product?.name}
-                      className="w-full h-full object-cover cursor-zoom-in"
-                      onClick={() => setShowImageModal(true)}
-                    />
+                    {product?.images && product.images.length > 0 ? (
+                      <img
+                        src={product.images[currentImageIndex] || product.images[0]}
+                        alt={product?.name}
+                        className="w-full h-full object-cover cursor-zoom-in"
+                        onClick={() => setShowImageModal(true)}
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center text-gray-400 dark:text-gray-500">
+                        <Camera className="w-16 h-16 mb-2" />
+                        <span className="text-sm text-center px-4">
+                          No product images available from source platform
+                        </span>
+                      </div>
+                    )}
                     
                     {/* Image Navigation */}
                     <Button
@@ -1320,25 +1329,31 @@ export default function ProductDetailPage() {
 
 
                 {/* Image Thumbnails */}
-                <div className="flex space-x-2 overflow-x-auto">
-                  {product?.images?.map((image, index) => (
-                    <button
-                      key={index}
-                      className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
-                        index === currentImageIndex 
-                          ? 'border-yellow-500 shadow-md' 
-                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
-                      }`}
-                      onClick={() => setCurrentImageIndex(index)}
-                    >
-                      <img
-                        src={image}
-                        alt={`${product?.name} ${index + 1}`}
-                        className="w-full h-full object-cover"
-                      />
-                    </button>
-                  ))}
-                </div>
+                {product?.images && product.images.length > 0 ? (
+                  <div className="flex space-x-2 overflow-x-auto">
+                    {product.images.map((image, index) => (
+                      <button
+                        key={index}
+                        className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
+                          index === currentImageIndex 
+                            ? 'border-yellow-500 shadow-md' 
+                            : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                        }`}
+                        onClick={() => setCurrentImageIndex(index)}
+                      >
+                        <img
+                          src={image}
+                          alt={`${product?.name} ${index + 1}`}
+                          className="w-full h-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-center p-4 text-gray-400 dark:text-gray-500">
+                    <span className="text-sm">No additional images available from source</span>
+                  </div>
+                )}
 
                 {/* Content Tiles - Fill Empty Space */}
                 <div className="mt-6 space-y-4">
@@ -1632,11 +1647,18 @@ export default function ProductDetailPage() {
 
                 {/* Stock Status */}
                 <div className="flex items-center space-x-2">
-                  {product?.inStock ? (
+                  {product?.inStock && product?.stockCount > 0 ? (
                     <>
                       <Check className="w-5 h-5 text-green-500" />
                       <span className="text-green-600 dark:text-green-400 font-medium">
-                        In Stock ({product?.stockCount || 0} available)
+                        In Stock ({product.stockCount} available)
+                      </span>
+                    </>
+                  ) : product?.inStock && product?.stockCount === 0 ? (
+                    <>
+                      <AlertTriangle className="w-5 h-5 text-yellow-500" />
+                      <span className="text-yellow-600 dark:text-yellow-400 font-medium">
+                        Stock data not available from source
                       </span>
                     </>
                   ) : (
