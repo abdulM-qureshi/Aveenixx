@@ -538,6 +538,30 @@ export default function ProductManagement() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
+  // Helper function to format interval labels for display
+  const getIntervalLabel = (minutes: string): string => {
+    const min = parseInt(minutes);
+    if (min === 1) return '1 Min';
+    if (min === 2) return '2 Min';
+    if (min === 3) return '3 Min';
+    if (min < 60) return `${min} Min`;
+    if (min === 60) return '1 Hr';
+    if (min === 120) return '2 Hr';
+    if (min === 180) return '3 Hr';
+    if (min === 240) return '4 Hr';
+    if (min === 360) return '6 Hr';
+    if (min === 480) return '8 Hr';
+    if (min === 720) return '12 Hr';
+    if (min === 1440) return 'Daily';
+    if (min === 2880) return '2 Days';
+    if (min === 4320) return '3 Days';
+    if (min === 10080) return 'Weekly';
+    // For any other values, show in appropriate units
+    if (min >= 1440) return `${Math.round(min / 1440)} Days`;
+    if (min >= 60) return `${Math.round(min / 60)} Hr`;
+    return `${min} Min`;
+  };
+
   // Preview functions with AI categorization
   const fetchPreviewProducts = async () => {
     setPreviewLoading(true);
@@ -2763,7 +2787,7 @@ export default function ProductManagement() {
                         <option value="50">50 Products</option>
                         <option value="100">100 Products</option>
                         <option value="custom">Custom...</option>
-                        <option value="auto">Auto (Every 5 Min)</option>
+                        <option value="auto">Auto (Every {getIntervalLabel(autoImportInterval)})</option>
                       </select>
                       <Button
                         className="h-9 px-4 text-sm font-medium whitespace-nowrap hover:opacity-90 transition-opacity"
@@ -5908,18 +5932,34 @@ export default function ProductManagement() {
               <select
                 value={autoImportInterval}
                 onChange={(e) => setAutoImportInterval(e.target.value)}
-                className="w-full mt-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                className="w-full mt-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-500"
               >
-                <option value="1">Every 1 minute (Testing)</option>
-                <option value="5">Every 5 minutes</option>
-                <option value="10">Every 10 minutes</option>
-                <option value="15">Every 15 minutes</option>
-                <option value="30">Every 30 minutes</option>
-                <option value="60">Every 1 hour</option>
-                <option value="120">Every 2 hours</option>
-                <option value="360">Every 6 hours</option>
-                <option value="720">Every 12 hours</option>
-                <option value="1440">Daily</option>
+                <optgroup label="Testing & Development">
+                  <option value="1">Every 1 minute</option>
+                  <option value="2">Every 2 minutes</option>
+                  <option value="3">Every 3 minutes</option>
+                </optgroup>
+                <optgroup label="Frequent Imports">
+                  <option value="5">Every 5 minutes</option>
+                  <option value="10">Every 10 minutes</option>
+                  <option value="15">Every 15 minutes</option>
+                  <option value="30">Every 30 minutes</option>
+                </optgroup>
+                <optgroup label="Hourly Intervals">
+                  <option value="60">Every 1 hour</option>
+                  <option value="120">Every 2 hours</option>
+                  <option value="180">Every 3 hours</option>
+                  <option value="240">Every 4 hours</option>
+                  <option value="360">Every 6 hours</option>
+                  <option value="480">Every 8 hours</option>
+                  <option value="720">Every 12 hours</option>
+                </optgroup>
+                <optgroup label="Daily Schedules">
+                  <option value="1440">Daily (Every 24 hours)</option>
+                  <option value="2880">Every 2 days</option>
+                  <option value="4320">Every 3 days</option>
+                  <option value="10080">Weekly</option>
+                </optgroup>
               </select>
             </div>
             <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-md">
