@@ -51,6 +51,19 @@ interface WooCommerceProduct {
   grouped_products: number[];
 }
 
+interface WooCommerceReview {
+  id: number;
+  date_created: string;
+  product_id: number;
+  status: string;
+  reviewer: string;
+  reviewer_email: string;
+  review: string;
+  rating: number;
+  verified: boolean;
+  reviewer_avatar_urls: Record<string, string>;
+}
+
 export class WooCommerceService {
   private baseUrl: string;
   private consumerKey: string;
@@ -65,6 +78,30 @@ export class WooCommerceService {
   private getAuthHeader(): string {
     const credentials = Buffer.from(`${this.consumerKey}:${this.consumerSecret}`).toString('base64');
     return `Basic ${credentials}`;
+  }
+
+  async fetchProductReviews(productId: number): Promise<WooCommerceReview[]> {
+    try {
+      const url = `${this.baseUrl}/wp-json/wc/v3/products/reviews?product=${productId}&per_page=100&status=approved`;
+      
+      const response = await fetch(url, {
+        headers: {
+          'Authorization': this.getAuthHeader(),
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (!response.ok) {
+        console.warn(`WooCommerce Reviews API error for product ${productId}: ${response.status} ${response.statusText}`);
+        return [];
+      }
+
+      const reviews = await response.json() as WooCommerceReview[];
+      return reviews;
+    } catch (error) {
+      console.error(`Error fetching reviews for product ${productId}:`, error);
+      return [];
+    }
   }
 
   async fetchProducts(page: number = 1, perPage: number = 20): Promise<WooCommerceProduct[]> {
@@ -117,7 +154,7 @@ export class WooCommerceService {
     // Enhanced category allocation using hybrid mapping service
     let aveenixCategory = 'Uncategorized';
     let categoryConfidenceScore = 0;
-    let aiSuggestedCategories = [];
+    let aiSuggestedCategories: { category: string; confidence: number; reason: string }[] = [];
     
     if (wooProduct.categories && wooProduct.categories.length > 0) {
       // Extract WooCommerce category names for classification
@@ -287,7 +324,7 @@ export class WooCommerceService {
       category: aveenixCategory,
       brand: 'AVEENIX',
       imageUrl: wooProduct.images?.[0]?.src || '/placeholder-image.jpg',
-      rating: parseFloat(wooProduct.average_rating) || 4.5,
+      rating: parseFloat(wooProduct.average_rating) || 0,
       reviewCount: wooProduct.rating_count || 0,
       isNew: false,
       isBestseller: wooProduct.rating_count > 50,
@@ -337,99 +374,140 @@ export class WooCommerceService {
     return transformedProduct;
   }
 
-  async importProducts(page: number = 1, perPage: number = 20, saveToDatabase: boolean = true) {
+  transformToAveenixReview(wooReview: WooCommerceReview, productId: string) {
+    return {
+      productId,
+      externalId: wooReview.id.toString(),
+      sourcePlatform: 'woocommerce' as const,
+      reviewerName: wooReview.reviewer || 'Anonymous',
+      reviewerEmail: wooReview.reviewer_email || null,
+      rating: wooReview.rating || 5,
+      title: null, // WooCommerce reviews don't have titles
+      content: wooReview.review || '',
+      isVerifiedPurchase: wooReview.verified || false,
+      helpfulCount: 0,
+      reviewDate: new Date(wooReview.date_created),
+      platformSpecificData: {
+        woocommerce: {
+          id: wooReview.id,
+          status: wooReview.status,
+          product_id: wooReview.product_id,
+          reviewer_avatar_urls: wooReview.reviewer_avatar_urls
+        }
+      },
+      lastSyncedAt: new Date(),
+    };
+  }
+
+  async fetchAndTransformProductWithReviews(wooProduct: WooCommerceProduct) {
+    // Transform the product first
+    const transformedProduct = await this.transformToAveenixProduct(wooProduct);
+    
+    // Fetch real reviews from WooCommerce
+    const wooReviews = await this.fetchProductReviews(wooProduct.id);
+    
+    // Update product with real rating data
+    if (wooReviews.length > 0) {
+      const totalRating = wooReviews.reduce((sum, review) => sum + review.rating, 0);
+      const averageRating = totalRating / wooReviews.length;
+      
+      transformedProduct.rating = Math.round(averageRating * 10) / 10; // Round to 1 decimal
+      transformedProduct.reviewCount = wooReviews.length;
+    }
+    
+    // Transform reviews
+    const transformedReviews = wooReviews.map(review => 
+      this.transformToAveenixReview(review, transformedProduct.id)
+    );
+    
+    return {
+      product: transformedProduct,
+      reviews: transformedReviews
+    };
+  }
+
+  async importProductsWithReviews(page: number = 1, perPage: number = 20, saveToDatabase: boolean = true) {
     try {
       const wooProducts = await this.fetchProducts(page, perPage);
-      const aveenixProducts = await Promise.all(
-        wooProducts.map(product => this.transformToAveenixProduct(product))
-      );
-      
       let savedProducts = [];
-      if (saveToDatabase && aveenixProducts.length > 0) {
-        // Import the db connection
-        const { db } = await import('../db');
-        const { products } = await import('@shared/schema');
-        const { eq } = await import('drizzle-orm');
+      let totalReviewsImported = 0;
+      
+      if (saveToDatabase && wooProducts.length > 0) {
+        // Import the db connection and storage
+        const { storage } = await import('../storage');
         
-        // Save products to database
-        for (const product of aveenixProducts) {
+        // Process each product with reviews
+        for (const wooProduct of wooProducts) {
           try {
-            // Check if product already exists by externalId
-            const existingProduct = await db.select()
-              .from(products)
-              .where(eq(products.externalId, product.externalId))
-              .limit(1);
+            // Transform product first
+            const aveenixProduct = await this.transformToAveenixProduct(wooProduct);
             
-            if (existingProduct.length > 0) {
-              // Update existing product but preserve approval status
-              const updatedProduct = await db.update(products)
-                .set({
-                  name: product.name,
-                  description: product.description,
-                  price: product.price,
-                  originalPrice: product.originalPrice,
-                  category: product.category,
-                  brand: product.brand,
-                  imageUrl: product.imageUrl,
-                  rating: product.rating,
-                  reviewCount: product.reviewCount,
-                  isNew: product.isNew,
-                  isBestseller: product.isBestseller,
-                  isOnSale: product.isOnSale,
-                  discountPercentage: product.discountPercentage,
-                  stockQuantity: product.stockQuantity,
-                  isInStock: product.isInStock,
-                  affiliateUrl: product.affiliateUrl,
-                  // Enhanced WooCommerce fields
-                  sku: product.sku,
-                  productTags: product.productTags,
-                  platformSpecificData: product.platformSpecificData,
-                  productCode: product.productCode,
-                  barcode: product.barcode,
-                  reference: product.reference,
-                  manufacturer: product.manufacturer,
-                  seoField: product.seoField,
-                  notes: product.notes,
-                  lastSyncedAt: new Date(),
-                  updatedAt: new Date(),
-                  // Don't update approval status for existing products
-                })
-                .where(eq(products.externalId, product.externalId))
-                .returning();
+            // Fetch authentic reviews from WooCommerce
+            const wooReviews = await this.fetchProductReviews(wooProduct.id);
+            
+            // Update product with real rating data from authentic reviews
+            if (wooReviews.length > 0) {
+              const totalRating = wooReviews.reduce((sum, review) => sum + review.rating, 0);
+              const averageRating = totalRating / wooReviews.length;
               
-              savedProducts.push(updatedProduct[0]);
+              aveenixProduct.rating = Math.round(averageRating * 10) / 10;
+              aveenixProduct.reviewCount = wooReviews.length;
             } else {
-              // Create new product
-              const newProduct = await db.insert(products)
-                .values(product)
-                .returning();
-              
-              savedProducts.push(newProduct[0]);
+              // No reviews available - set authentic null values
+              aveenixProduct.rating = null;
+              aveenixProduct.reviewCount = 0;
             }
+            
+            // Save product to database
+            const savedProduct = await storage.createProduct(aveenixProduct);
+            savedProducts.push(savedProduct);
+            
+            // Transform and save authentic reviews
+            if (wooReviews.length > 0) {
+              const transformedReviews = wooReviews.map(review => 
+                this.transformToAveenixReview(review, savedProduct.id)
+              );
+              
+              if (transformedReviews.length > 0) {
+                await storage.createReviews(transformedReviews);
+                totalReviewsImported += transformedReviews.length;
+                console.log(`[Import] ✅ Imported ${transformedReviews.length} authentic reviews for ${savedProduct.name}`);
+              }
+            }
+            
+            console.log(`[Import] ✅ Imported product: ${savedProduct.name} with ${wooReviews.length} reviews`);
+            
           } catch (dbError) {
-            console.error(`Error saving product ${product.name}:`, dbError);
+            console.error(`Error saving product ${wooProduct.name}:`, dbError);
           }
         }
       }
       
       return {
         success: true,
-        imported: aveenixProducts.length,
+        imported: wooProducts.length,
         saved: savedProducts.length,
-        products: saveToDatabase ? savedProducts : aveenixProducts,
+        reviewsImported: totalReviewsImported,
+        products: savedProducts,
         page,
         perPage,
         hasMore: wooProducts.length === perPage,
       };
     } catch (error) {
-      console.error('Error importing WooCommerce products:', error);
+      console.error('Error importing WooCommerce products with reviews:', error);
       return {
         success: false,
         error: error instanceof Error ? error.message : 'Unknown error',
         imported: 0,
         saved: 0,
+        reviewsImported: 0,
         products: [],
       };
     }
+  }
+
+  async importProducts(page: number = 1, perPage: number = 20, saveToDatabase: boolean = true) {
+    // Delegate to the enhanced import method with reviews
+    return this.importProductsWithReviews(page, perPage, saveToDatabase);
   }
 }

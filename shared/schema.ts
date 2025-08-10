@@ -133,6 +133,39 @@ export const products = pgTable("products", {
   approvedByIdx: index("products_approved_by_idx").on(table.approvedBy),
 }));
 
+// Reviews table for authentic product reviews from external platforms
+export const reviews = pgTable("reviews", {
+  id: serial("id").primaryKey(),
+  productId: text("product_id").references(() => products.id, { onDelete: 'cascade' }).notNull(),
+  externalId: text("external_id"), // Original review ID from source platform
+  sourcePlatform: sourcePlatformEnum("source_platform").default("aveenix"),
+  
+  // Review content
+  reviewerName: text("reviewer_name").notNull(),
+  reviewerEmail: text("reviewer_email"), // Optional, may not be available from all platforms
+  rating: integer("rating").notNull(), // 1-5 stars
+  title: text("title"), // Review title/subject
+  content: text("content").notNull(), // Review text
+  
+  // Review metadata
+  isVerifiedPurchase: boolean("is_verified_purchase").default(false),
+  helpfulCount: integer("helpful_count").default(0), // How many found this helpful
+  reviewDate: timestamp("review_date").notNull(), // When review was originally posted
+  
+  // Platform-specific data
+  platformSpecificData: jsonb("platform_specific_data").$type<Record<string, any>>(),
+  
+  // Import tracking
+  lastSyncedAt: timestamp("last_synced_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  productIdIdx: index("reviews_product_id_idx").on(table.productId),
+  sourcePlatformIdx: index("reviews_source_platform_idx").on(table.sourcePlatform),
+  externalIdIdx: index("reviews_external_id_idx").on(table.externalId),
+  ratingIdx: index("reviews_rating_idx").on(table.rating),
+}));
+
 export const categories = pgTable("categories", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
@@ -406,19 +439,7 @@ export const orderItems = pgTable("order_items", {
   productImage: text("product_image"), // Store product image at time of order
 });
 
-export const reviews = pgTable("reviews", {
-  id: serial("id").primaryKey(),
-  productId: text("product_id").notNull(),
-  userId: integer("user_id").notNull(),
-  rating: integer("rating").notNull(), // 1-5 stars
-  title: text("title"),
-  content: text("content").notNull(),
-  isVerifiedPurchase: boolean("is_verified_purchase").default(false),
-  isApproved: boolean("is_approved").default(false),
-  helpfulCount: integer("helpful_count").default(0),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
-});
+
 
 export const wishlist = pgTable("wishlist", {
   id: serial("id").primaryKey(),
@@ -660,7 +681,7 @@ export type InsertOrder = z.infer<typeof insertOrderSchema>;
 export type OrderItem = typeof orderItems.$inferSelect;
 export type InsertOrderItem = z.infer<typeof insertOrderItemSchema>;
 export type Review = typeof reviews.$inferSelect;
-export type InsertReview = z.infer<typeof insertReviewSchema>;
+
 export type Wishlist = typeof wishlist.$inferSelect;
 export type InsertWishlist = z.infer<typeof insertWishlistSchema>;
 export type Cart = typeof cart.$inferSelect;

@@ -85,6 +85,7 @@ export interface IStorage {
   // Review management
   getReviews(productId: string): Promise<Review[]>;
   createReview(review: InsertReview): Promise<Review>;
+  createReviews(reviews: InsertReview[]): Promise<Review[]>;
   
   // Promo codes
   getPromoCode(code: string): Promise<PromoCode | undefined>;
@@ -1186,6 +1187,25 @@ export class DatabaseStorage implements IStorage {
       alerts: [],
       recentMovements: [],
     })) as InventoryItemWithProduct[];
+  }
+
+  // Review management implementation
+  async getReviews(productId: string): Promise<Review[]> {
+    return await db.select().from(reviews)
+      .where(eq(reviews.productId, productId))
+      .orderBy(desc(reviews.reviewDate));
+  }
+
+  async createReview(review: InsertReview): Promise<Review> {
+    const [created] = await db.insert(reviews).values(review).returning();
+    return created;
+  }
+
+  async createReviews(reviewsList: InsertReview[]): Promise<Review[]> {
+    if (reviewsList.length === 0) return [];
+    
+    const created = await db.insert(reviews).values(reviewsList).returning();
+    return created;
   }
 }
 

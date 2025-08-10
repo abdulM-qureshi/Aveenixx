@@ -703,17 +703,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const wooProduct = allProducts.find((p: any) => p.id.toString() === productId);
           
           if (wooProduct) {
-            // Transform and save to database
+            // Transform product and fetch authentic reviews
             const productData = await wooCommerceService.transformToAveenixProduct(wooProduct);
+            
+            // Fetch authentic reviews from WooCommerce
+            const wooReviews = await wooCommerceService.fetchProductReviews(wooProduct.id);
+            
+            // Update product with real rating data from authentic reviews
+            if (wooReviews.length > 0) {
+              const totalRating = wooReviews.reduce((sum: number, review: any) => sum + review.rating, 0);
+              const averageRating = totalRating / wooReviews.length;
+              
+              productData.rating = (Math.round(averageRating * 10) / 10).toString();
+              productData.reviewCount = wooReviews.length;
+            } else {
+              productData.rating = null;
+              productData.reviewCount = 0;
+            }
             
             // Set approval status to pending for selective import
             productData.approvalStatus = 'pending';
             
             const savedProduct = await storage.createProduct(productData);
-            importResults.push({ wooId: productId, success: true, productId: savedProduct.id });
+            
+            // Transform and save authentic reviews
+            if (wooReviews.length > 0) {
+              const transformedReviews = wooReviews.map((review: any) => 
+                wooCommerceService.transformToAveenixReview(review, savedProduct.id)
+              );
+              
+              if (transformedReviews.length > 0) {
+                await storage.createReviews(transformedReviews);
+                console.log(`[Import Selected] Imported ${transformedReviews.length} authentic reviews for product ${productId}`);
+              }
+            }
+            
+            importResults.push({ wooId: productId, success: true, productId: savedProduct.id, reviewsCount: wooReviews.length });
             imported++;
             
-            console.log(`[Import Selected] Successfully imported product ${productId} as ${savedProduct.id}`);
+            console.log(`[Import Selected] Successfully imported product ${productId} as ${savedProduct.id} with ${wooReviews.length} reviews`);
           } else {
             importResults.push({ wooId: productId, success: false, error: 'Product not found' });
             failed++;
@@ -3180,6 +3208,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   const httpServer = createServer(app);
+
+  // ===== Reviews API Routes =====
+  
+  // Get authentic product reviews endpoint - ensures 100% real data
+  app.get('/api/products/:id/reviews', async (req, res) => {
+    try {
+      const productId = req.params.id;
+      const reviews = await storage.getReviews(productId);
+      
+      // Return only authentic review data - no fake/mock data
+      const authenticReviews = reviews.map(review => ({
+        id: review.id,
+        productId: review.productId,
+        reviewerName: review.reviewerName,
+        rating: review.rating,
+        title: review.title,
+        content: review.content,
+        reviewDate: review.reviewDate,
+        isVerifiedPurchase: review.isVerifiedPurchase,
+        helpfulCount: review.helpfulCount,
+        sourcePlatform: review.sourcePlatform
+      }));
+      
+      res.json(authenticReviews);
+    } catch (error) {
+      console.error('Error fetching reviews:', error);
+      res.status(500).json({ error: 'Failed to fetch reviews' });
+    }
+  });
 
   return httpServer;
 }
