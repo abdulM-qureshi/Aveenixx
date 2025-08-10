@@ -497,7 +497,7 @@ export default function ProductManagement() {
   // Enhanced Import Configuration State
   const [batchSize, setBatchSize] = useState(10);
   const [customBatchSize, setCustomBatchSize] = useState('');
-  const [autoImport, setAutoImport] = useState(false); // DISABLED BY DEFAULT to prevent API quota consumption
+  const [autoImport, setAutoImport] = useState(false);
   const [importInterval, setImportInterval] = useState(30); // minutes
   const [importProgress, setImportProgress] = useState({ current: 0, total: 0, processing: false });
   const [autoImportProgress, setAutoImportProgress] = useState({ batchesCompleted: 0, totalBatches: 0, nextBatchIn: 0 });
@@ -2228,6 +2228,367 @@ export default function ProductManagement() {
 
         {/* Import Tab */}
         <TabsContent value="import" className="space-y-5">
+
+
+          {/* Unified WooCommerce Import Dashboard */}
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2">
+                    <ExternalLink className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                    WooCommerce Import Dashboard
+                  </CardTitle>
+                  <CardDescription>
+                    Complete WooCommerce integration with connection status, import controls, and activity tracking
+                  </CardDescription>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                    {woocommerceDashboardConnected ? 'Connected' : 'Disconnected'}
+                  </span>
+                  <Switch
+                    checked={woocommerceDashboardConnected || false}
+                    onCheckedChange={toggleWoocommerceDashboard}
+                  />
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+                {/* Connection Status Section */}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+                    <h3 className="font-medium">Connection Status</h3>
+                  </div>
+                  
+                  {!woocommerceDashboardConnected ? (
+                    <div className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900/20 border border-gray-200 dark:border-gray-800 rounded">
+                      <XCircle className="w-4 h-4 text-gray-600" />
+                      <span className="text-sm text-gray-600 dark:text-gray-400">Dashboard Disconnected</span>
+                    </div>
+                  ) : testLoading ? (
+                    <div className="flex items-center gap-2 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded">
+                      <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
+                      <span className="text-sm">Testing connection...</span>
+                    </div>
+                  ) : connectionTest?.success ? (
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded">
+                        <CheckCircle className="w-4 h-4 text-green-600" />
+                        <span className="font-medium text-green-800 dark:text-green-200 text-sm">
+                          Connected Successfully
+                        </span>
+                      </div>
+                      
+                      {/* Connection Health Metrics */}
+                      {healthLoading ? (
+                        <div className="text-xs text-gray-500 px-3">Loading health metrics...</div>
+                      ) : connectionHealth ? (
+                        <div className="space-y-2 px-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-gray-600 dark:text-gray-400">Response Time</span>
+                            <span className="text-xs font-medium text-green-600">{connectionHealth.responseTime}ms</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-gray-600 dark:text-gray-400">Last Sync</span>
+                            <span className="text-xs font-medium text-gray-700 dark:text-gray-300">
+                              {new Date(connectionHealth.lastSync).toLocaleTimeString()}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-gray-600 dark:text-gray-400">Uptime (24h)</span>
+                            <span className="text-xs font-medium text-green-600">{connectionHealth.uptime}%</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-gray-600 dark:text-gray-400">API Rate Limit</span>
+                            <span className="text-xs font-medium" style={{ color: 'var(--primary-color)' }}>
+                              {connectionHealth.apiCallsRemaining}/{connectionHealth.apiCallsLimit}
+                            </span>
+                          </div>
+                        </div>
+                      ) : null}
+                      
+                      <div className="px-3">
+                        <Badge variant="outline" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)', color: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
+                          Connection Active
+                        </Badge>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-2 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded">
+                      <AlertCircle className="w-4 h-4 text-red-500" />
+                      <span className="text-red-600 dark:text-red-400 font-medium text-sm">
+                        Connection Failed
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Enhanced Import Controls Section */}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+                    <h3 className="font-medium">Import Products</h3>
+                  </div>
+                  
+                  {connectionTest?.success && (
+                    <div className="space-y-3">
+                      {/* Compact Horizontal Configuration */}
+                      <div className="space-y-2">
+                        <label className="text-xs font-medium text-gray-700 dark:text-gray-300">Import Configuration</label>
+                        
+                        {/* Balanced Horizontal Layout */}
+                        <div className="flex gap-4 items-center">
+                          {/* Batch Size Dropdown */}
+                          <Select value={batchSize.toString()} onValueChange={(value) => setBatchSize(parseInt(value))}>
+                            <SelectTrigger className="h-8 text-xs w-24">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="10">10</SelectItem>
+                              <SelectItem value="20">20</SelectItem>
+                              <SelectItem value="50">50</SelectItem>
+                              <SelectItem value="100">100</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          
+                          {/* Custom Batch Size Input */}
+                          <Input
+                            placeholder="Custom"
+                            value={customBatchSize}
+                            onChange={(e) => setCustomBatchSize(e.target.value)}
+                            className="h-8 text-xs w-24"
+                            type="number"
+                            min="1"
+                            max="500"
+                          />
+                          
+                          {/* Auto-Import Controls */}
+                          <div className="flex gap-2 items-center">
+                            <div className="flex items-center gap-1">
+                              <Checkbox 
+                                checked={autoImport}
+                                onCheckedChange={(checked) => setAutoImport(!!checked)}
+                                className="h-4 w-4"
+                              />
+                              <span className="text-xs text-gray-700 dark:text-gray-300">Auto</span>
+                            </div>
+                            
+                            {autoImport && (
+                              <>
+                                <span className="text-xs text-gray-600 dark:text-gray-400">every</span>
+                                <Select value={importInterval.toString()} onValueChange={(value) => setImportInterval(parseInt(value))}>
+                                  <SelectTrigger className="h-8 text-xs w-16">
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="15">15m</SelectItem>
+                                    <SelectItem value="30">30m</SelectItem>
+                                    <SelectItem value="60">1h</SelectItem>
+                                    <SelectItem value="120">2h</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                        
+                        {/* Compact Status Line */}
+                        <div className="text-xs">
+                          {customBatchSize ? (
+                            parseInt(customBatchSize) > 500 ? (
+                              <span className="text-red-600">❌ Max 500</span>
+                            ) : parseInt(customBatchSize) < 1 ? (
+                              <span className="text-red-600">❌ Min 1</span>
+                            ) : parseInt(customBatchSize) > 100 ? (
+                              <span className="text-orange-600">⚠️ Large batch ({customBatchSize})</span>
+                            ) : (
+                              <span className="text-green-600">✓ Custom: {customBatchSize}</span>
+                            )
+                          ) : (
+                            <span className="text-gray-600 dark:text-gray-400">Preset: {batchSize} products</span>
+                          )}
+                          {autoImport && (
+                            <span className="ml-2 text-emerald-600">• Auto-import active</span>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Import Action Buttons */}
+                      <div className="flex gap-2">
+                        <Button 
+                          onClick={handleImport} 
+                          disabled={!connectionTest?.success || importMutation.isPending}
+                          size="sm"
+                          className="flex-1"
+                          style={{ 
+                            backgroundColor: 'var(--primary-color)', 
+                            borderColor: 'var(--primary-color)' 
+                          }}
+                        >
+                          {importMutation.isPending ? (
+                            <Loader2 className="w-3 h-3 mr-2 animate-spin" />
+                          ) : (
+                            <Download className="w-3 h-3 mr-2" />
+                          )}
+                          Download Products
+                        </Button>
+                        {autoImport && (
+                          <Button 
+                            onClick={() => setAutoImport(false)}
+                            size="sm"
+                            variant="outline"
+                            className="px-2"
+                            style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                          >
+                            <Zap className="w-3 h-3" />
+                          </Button>
+                        )}
+                      </div>
+                      
+                      {/* Enhanced Import Progress Tracker */}
+                      {importMutation.isPending ? (
+                        <div className="space-y-3 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-medium text-blue-800 dark:text-blue-200">Import Progress</span>
+                            <span className="text-xs text-blue-600 dark:text-blue-300">Processing...</span>
+                          </div>
+                          
+                          {/* Batch Size Indicator */}
+                          <div className="text-xs text-blue-700 dark:text-blue-300">
+                            Batch: {customBatchSize || batchSize} products
+                            {(customBatchSize && parseInt(customBatchSize) > 50) || batchSize > 50 ? (
+                              <span className="ml-1 text-orange-600">(Large batch)</span>
+                            ) : null}
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="w-full bg-blue-200 dark:bg-blue-800 rounded-full h-2">
+                              <div 
+                                className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                                style={{ width: '45%' }}
+                              ></div>
+                            </div>
+                            <div className="text-xs text-blue-700 dark:text-blue-300">
+                              Processing: Current page products...
+                            </div>
+                          </div>
+                          
+                          <div className="grid grid-cols-2 gap-2 text-xs">
+                            <div className="flex justify-between">
+                              <span className="text-blue-600 dark:text-blue-400">Success:</span>
+                              <span className="font-medium text-green-600">0</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-blue-600 dark:text-blue-400">Failed:</span>
+                              <span className="font-medium text-red-600">0</span>
+                            </div>
+                          </div>
+                          
+                          <div className="text-xs text-blue-600 dark:text-blue-400 text-center">
+                            Est. time: ~{Math.round((customBatchSize ? parseInt(customBatchSize) : batchSize) * 3)} seconds
+                          </div>
+                        </div>
+                      ) : autoImport ? (
+                        <div className="space-y-2 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-medium text-green-800 dark:text-green-200">Auto-Import Active</span>
+                            <div className="flex items-center gap-1">
+                              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                              <span className="text-xs text-green-600 dark:text-green-300">Live</span>
+                            </div>
+                          </div>
+                          <div className="text-xs text-green-700 dark:text-green-300">
+                            Next batch in: {Math.floor(autoImportProgress.nextBatchIn / 60)}:{(autoImportProgress.nextBatchIn % 60).toString().padStart(2, '0')}
+                          </div>
+                          <div className="text-xs text-green-600 dark:text-green-400">
+                            Interval: Every {importInterval} minutes • Batch: {customBatchSize || batchSize} products
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="flex items-center justify-center gap-2 p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
+                          {getImportStatusIcon(importStatus)}
+                          <span className="text-xs capitalize">{importStatus === 'idle' ? 'Ready' : importStatus}</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* Enhanced Today's Import Activity */}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
+                    <h3 className="font-medium">Today's Import Activity</h3>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    {/* Imported Today - Enhanced with batch info */}
+                    <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded text-sm">
+                      <span className="text-green-800 dark:text-green-200 font-medium">✅ Imported Today</span>
+                      <span className="text-green-800 dark:text-green-200 font-bold">{overviewStats?.importedToday || 0}</span>
+                    </div>
+                    
+                    {/* Current Batch Size Display */}
+                    <div className="flex items-center justify-between p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded text-sm">
+                      <span className="text-yellow-800 dark:text-yellow-200 font-medium">Current Batch Size</span>
+                      <span className="text-yellow-800 dark:text-yellow-200 font-bold">{customBatchSize || batchSize}</span>
+                    </div>
+                    
+                    {/* Auto-Import Status */}
+                    {autoImport && (
+                      <div className="flex items-center justify-between p-2 bg-emerald-50 dark:bg-emerald-900/20 rounded text-sm">
+                        <span className="text-emerald-800 dark:text-emerald-200 font-medium">Auto-Import</span>
+                        <div className="flex items-center gap-1">
+                          <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                          <span className="text-emerald-800 dark:text-emerald-200 font-bold text-xs">Active</span>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {/* Approved Today */}
+                    <div className="flex items-center justify-between p-2 bg-blue-50 dark:bg-blue-900/20 rounded text-sm">
+                      <span className="text-blue-800 dark:text-blue-200 font-medium">Approved Today</span>
+                      <span className="text-blue-800 dark:text-blue-200 font-bold">{overviewStats?.approvedToday || 0}</span>
+                    </div>
+                    
+                    {/* Published Today */}
+                    <div className="flex items-center justify-between p-2 bg-purple-50 dark:bg-purple-900/20 rounded text-sm">
+                      <span className="text-purple-800 dark:text-purple-200 font-medium">Published Today</span>
+                      <span className="text-purple-800 dark:text-purple-200 font-bold">{overviewStats?.publishedToday || 0}</span>
+                    </div>
+                    
+                    {/* Processed Today */}
+                    <div className="flex items-center justify-between p-2 bg-orange-50 dark:bg-orange-900/20 rounded text-sm">
+                      <span className="text-orange-800 dark:text-orange-200 font-medium">Processed Today</span>
+                      <span className="text-orange-800 dark:text-orange-200 font-bold">{overviewStats?.processedToday || 0}</span>
+                    </div>
+                          
+                    <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded">
+                      <p className="text-xs text-gray-600 dark:text-gray-400">
+                        <span className="font-medium" style={{ color: 'var(--primary-color)' }}>
+                          Live Connection Active
+                        </span>
+                        <br />
+                        {overviewStats?.publishedProducts || 0} products published to store
+                        {autoImport && (
+                          <>
+                            <br />
+                            <span className="text-emerald-600 dark:text-emerald-400">
+                              Auto-import: Every {importInterval} minutes
+                            </span>
+                          </>
+                        )}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Dynamic Import Page - Shows imported products or empty state */}
           <Card className="w-full">
             <CardHeader>
@@ -2248,86 +2609,6 @@ export default function ProductManagement() {
                     <Select value={selectedSource} onValueChange={setSelectedSource}>
                       <SelectTrigger className="w-40">
                         <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="woocommerce">WooCommerce</SelectItem>
-                        <SelectItem value="shopify">Shopify</SelectItem>
-                        <SelectItem value="amazon">Amazon</SelectItem>
-                        <SelectItem value="aliexpress">AliExpress</SelectItem>
-                        <SelectItem value="csv_upload">CSV Upload</SelectItem>
-                        <SelectItem value="custom_api">Custom API</SelectItem>
-                        <SelectItem value="all">All Sources</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  
-                  {/* Connection Toggle */}
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm text-gray-600 dark:text-gray-400">
-                      {getCurrentSourceConnection() ? 'Connected' : 'Disconnected'}
-                    </span>
-                    <Switch
-                      checked={getCurrentSourceConnection()}
-                      onCheckedChange={() => toggleSourceConnection(selectedSource)}
-                    />
-                  </div>
-                </div>
-              
-              {/* Connection Status */}
-              <div className="mt-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="p-3 rounded border">
-                    <div className="text-sm font-medium">Connection Status</div>
-                    <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                      {getCurrentSourceConnection() ? 'Connected' : 'Disconnected'}
-                    </div>
-                  </div>
-                  <div className="p-3 rounded border">
-                    <div className="text-sm font-medium">Source</div>
-                    <div className="text-xs text-gray-600 dark:text-gray-400 mt-1 capitalize">
-                      {selectedSource.replace('_', ' ')}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="text-center py-8">
-                  <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                  <h3 className="text-lg font-medium mb-2">Import Manager</h3>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    Import and manage products from multiple sources
-                  </p>
-                </div>
-                
-                {getCurrentSourceConnection() && (
-                  <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                      <span className="text-sm font-medium text-green-800 dark:text-green-200">
-                        Connected to {selectedSource.charAt(0).toUpperCase() + selectedSource.slice(1).replace('_', ' ')}
-                      </span>
-                    </div>
-                    <p className="text-xs text-green-700 dark:text-green-300">
-                      Ready to import products from your connected source
-                    </p>
-                  </div>
-                )}
-                
-                {!getCurrentSourceConnection() && (
-                  <div className="p-4 bg-gray-50 dark:bg-gray-900/20 border border-gray-200 dark:border-gray-800 rounded">
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Connect to a source to start importing products
-                    </p>
-                  </div>
-                )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        {/* CSV Upload Tab */}
-        <TabsContent value="csv-upload" className="space-y-5">
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="woocommerce">WooCommerce</SelectItem>
