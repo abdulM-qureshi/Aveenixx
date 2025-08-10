@@ -753,6 +753,80 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Save Preview Products to Database with Automation Actions
+  app.post('/api/woocommerce/save-preview-products', async (req, res) => {
+    try {
+      const { products } = req.body; // Array of products with their automation actions
+      
+      if (!Array.isArray(products) || products.length === 0) {
+        return res.status(400).json({
+          success: false,
+          error: 'No products provided'
+        });
+      }
+      
+      console.log(`[Save Preview] Saving ${products.length} preview products with automation actions`);
+      
+      let saved = 0;
+      let failed = 0;
+      const results = [];
+      
+      for (const previewProduct of products) {
+        try {
+          // Check if product already exists
+          const existingProduct = await storage.getProductByExternalId(previewProduct.wooId.toString());
+          
+          if (existingProduct) {
+            // Update existing product with automation action
+            await storage.updateProductAutomationAction(existingProduct.id, previewProduct.automationAction);
+            console.log(`[Save Preview] Updated automation action for existing product ${previewProduct.wooId}: ${previewProduct.automationAction}`);
+          } else {
+            // Get full product data from WooCommerce
+            const wooProducts = await wooCommerceService.fetchProducts(1, 100);
+            const wooProduct = wooProducts.find((p: any) => p.id.toString() === previewProduct.wooId.toString());
+            
+            if (wooProduct) {
+              // Transform and save as preview product
+              const productData = await wooCommerceService.transformToAveenixProduct(wooProduct);
+              productData.approvalStatus = 'preview'; // Set as preview status
+              productData.automationAction = previewProduct.automationAction; // Set automation action
+              
+              const savedProduct = await storage.createProduct(productData);
+              console.log(`[Save Preview] Created preview product ${previewProduct.wooId} as ${savedProduct.id} with automation: ${previewProduct.automationAction}`);
+            }
+          }
+          
+          results.push({ wooId: previewProduct.wooId, success: true });
+          saved++;
+        } catch (error) {
+          console.error(`[Save Preview] Failed to save product ${previewProduct.wooId}:`, error);
+          results.push({ 
+            wooId: previewProduct.wooId, 
+            success: false, 
+            error: error instanceof Error ? error.message : 'Save failed' 
+          });
+          failed++;
+        }
+      }
+      
+      console.log(`[Save Preview] Completed - Saved: ${saved}, Failed: ${failed}`);
+      
+      res.json({
+        success: true,
+        saved,
+        failed,
+        results,
+        message: `Successfully saved ${saved} preview products${failed > 0 ? `, ${failed} failed` : ''}`
+      });
+    } catch (error) {
+      console.error('[Save Preview] Error:', error);
+      res.status(500).json({
+        success: false,
+        error: error instanceof Error ? error.message : 'Save failed'
+      });
+    }
+  });
+
   // WooCommerce Import Selected Endpoint
   app.post('/api/woocommerce/import-selected', async (req, res) => {
     try {

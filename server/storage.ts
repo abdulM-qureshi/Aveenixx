@@ -34,10 +34,12 @@ export interface IStorage {
   
   // Product management
   getProduct(id: string): Promise<Product | undefined>;
+  getProductByExternalId(externalId: string): Promise<Product | undefined>;
   getProducts(filters?: any, page?: number, limit?: number, sortBy?: string, sortOrder?: string): Promise<Product[]>;
   getAllProductsForManagement(): Promise<Product[]>; // Get ALL products regardless of approval status for admin management
   createProduct(product: InsertProduct): Promise<Product>;
   updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product | undefined>;
+  updateProductAutomationAction(productId: string, automationAction: string): Promise<Product | undefined>;
   deleteProduct(id: string): Promise<boolean>;
   getProductsByType(productType: string): Promise<Product[]>;
   getImportedProductIds(platform: string): Promise<string[]>;
@@ -196,6 +198,11 @@ export class DatabaseStorage implements IStorage {
     return product;
   }
 
+  async getProductByExternalId(externalId: string): Promise<Product | undefined> {
+    const [product] = await db.select().from(products).where(eq(products.externalId, externalId));
+    return product;
+  }
+
   async getImportedProductIds(platform: string): Promise<string[]> {
     try {
       const result = await db.select()
@@ -257,6 +264,14 @@ export class DatabaseStorage implements IStorage {
 
   async updateProduct(id: string, productData: Partial<InsertProduct>): Promise<Product | undefined> {
     const [product] = await db.update(products).set(productData).where(eq(products.id, id)).returning();
+    return product;
+  }
+
+  async updateProductAutomationAction(productId: string, automationAction: string): Promise<Product | undefined> {
+    const [product] = await db.update(products)
+      .set({ automationAction, updatedAt: new Date() })
+      .where(eq(products.id, productId))
+      .returning();
     return product;
   }
 

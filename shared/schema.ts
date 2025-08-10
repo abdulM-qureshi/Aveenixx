@@ -109,6 +109,9 @@ export const products = pgTable("products", {
   rejectionReason: text("rejection_reason"), // Reason for rejection
   rejectionDate: timestamp("rejection_date"),
   
+  // Smart Import Automation Fields
+  automationAction: text("automation_action"), // 'auto-approve', 'auto-pending', 'auto-reject', 'manual-review'
+  
   // Product Intelligence & Analytics Fields
   viabilityScore: decimal("viability_score", { precision: 5, scale: 2 }).default("0"), // 0-100 product viability score
   competitiveScore: decimal("competitive_score", { precision: 5, scale: 2 }).default("0"), // 0-100 competitive advantage score

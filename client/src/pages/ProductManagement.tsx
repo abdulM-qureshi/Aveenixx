@@ -890,81 +890,51 @@ export default function ProductManagement() {
     }
   };
 
-  // Automated import execution
+  // Automated import execution - saves preview products to database for Smart Import workflow processing
   const executeAutomatedImport = async (autoApproveProducts: any[], autoPendingProducts: any[]) => {
     try {
-      const automationResults = [];
-
-      // Process auto-approve products
-      for (const product of autoApproveProducts) {
-        try {
-          const response = await fetch('/api/woocommerce/import', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              products: [{
-                ...product,
-                targetCategoryId: product.aiSuggestedCategory || product.category,
-                status: 'approved',
-                automationAction: 'auto-approve'
-              }],
-            }),
-          });
-
-          if (response.ok) {
-            automationResults.push({ product: product.name, action: 'auto-approved', success: true });
-          } else {
-            automationResults.push({ product: product.name, action: 'auto-approve-failed', success: false });
-          }
-        } catch (error) {
-          console.error(`Auto-approve failed for ${product.name}:`, error);
-          automationResults.push({ product: product.name, action: 'auto-approve-error', success: false });
-        }
+      const allProducts = [...autoApproveProducts, ...autoPendingProducts];
+      
+      if (allProducts.length === 0) {
+        return;
       }
 
-      // Process auto-pending products
-      for (const product of autoPendingProducts) {
-        try {
-          const response = await fetch('/api/woocommerce/import', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              products: [{
-                ...product,
-                targetCategoryId: product.aiSuggestedCategory || product.category,
-                status: 'pending',
-                automationAction: 'auto-pending'
-              }],
-            }),
-          });
+      // Save preview products to database with their automation actions
+      const response = await fetch('/api/woocommerce/save-preview-products', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          products: allProducts.map(product => ({
+            wooId: product.wooId,
+            automationAction: product.automationAction
+          }))
+        }),
+      });
 
-          if (response.ok) {
-            automationResults.push({ product: product.name, action: 'auto-pending', success: true });
-          } else {
-            automationResults.push({ product: product.name, action: 'auto-pending-failed', success: false });
-          }
-        } catch (error) {
-          console.error(`Auto-pending failed for ${product.name}:`, error);
-          automationResults.push({ product: product.name, action: 'auto-pending-error', success: false });
-        }
-      }
-
-      // Show automation results
-      const successCount = automationResults.filter(r => r.success).length;
-      const failCount = automationResults.filter(r => !r.success).length;
-
-      if (successCount > 0) {
+      if (response.ok) {
+        const data = await response.json();
+        
         toast({
-          title: "Smart Automation Executed",
-          description: `${successCount} products automatically processed (${autoApproveProducts.length} approved, ${autoPendingProducts.length} pending)${failCount > 0 ? `, ${failCount} failed` : ''}`,
+          title: "Smart Automation Applied",
+          description: `${data.saved} products saved to database with automation actions. Smart Import workflow will process them automatically.`,
         });
 
-        // Refresh the data
+        // Update preview display to show that products have been processed
+        setPreviewProducts(prev => prev.filter(p => 
+          !allProducts.some(ap => ap.wooId === p.wooId)
+        ));
+
+        // Refresh the data to show new preview products in workflow
         queryClient.invalidateQueries({ queryKey: ['/api/product-management'] });
+      } else {
+        const errorData = await response.json();
+        toast({
+          title: "Automation Failed",
+          description: errorData.error || "Failed to save preview products for automation",
+          variant: "destructive",
+        });
       }
 
     } catch (error) {
