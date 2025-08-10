@@ -1597,9 +1597,9 @@ export default function ProductDetailPage() {
                           Current: ${priceHistory.current.toFixed(2)}
                         </span>
                         <span className="text-gray-600 dark:text-gray-400">
-                          Previous: ${priceHistory.previous.toFixed(2)}
+                          Previous: ${priceHistory.previous?.toFixed(2) || 'N/A'}
                         </span>
-                        {priceHistory.trend === 'down' && (
+                        {priceHistory.trend === 'down' && priceHistory.previous && (
                           <span className="text-green-600 dark:text-green-400 font-medium">
                             Save ${(priceHistory.previous - priceHistory.current).toFixed(2)}
                           </span>
@@ -1647,18 +1647,11 @@ export default function ProductDetailPage() {
 
                 {/* Stock Status */}
                 <div className="flex items-center space-x-2">
-                  {product?.inStock && product?.stockCount > 0 ? (
+                  {product?.inStock ? (
                     <>
                       <Check className="w-5 h-5 text-green-500" />
                       <span className="text-green-600 dark:text-green-400 font-medium">
-                        In Stock ({product.stockCount} available)
-                      </span>
-                    </>
-                  ) : product?.inStock && product?.stockCount === 0 ? (
-                    <>
-                      <AlertTriangle className="w-5 h-5 text-yellow-500" />
-                      <span className="text-yellow-600 dark:text-yellow-400 font-medium">
-                        Stock data not available from source
+                        {product?.stockCount > 0 ? `In Stock (${product.stockCount} available)` : 'In Stock'}
                       </span>
                     </>
                   ) : (
