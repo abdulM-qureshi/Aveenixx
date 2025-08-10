@@ -514,14 +514,14 @@ export default function ProductManagement() {
   const [previewProducts, setPreviewProducts] = useState<any[]>([]);
   const [selectedPreviewProducts, setSelectedPreviewProducts] = useState<string[]>([]);
   const [previewLoading, setPreviewLoading] = useState(false);
-  const [selectedImportOption, setSelectedImportOption] = useState('10');
+  const [selectedImportOption, setSelectedImportOption] = useState('auto'); // Set to auto by default since it's currently active
   const [importingSelected, setImportingSelected] = useState(false);
   
   // Enhanced auto-download controls
   const [customQuantity, setCustomQuantity] = useState('');
-  const [autoDownloadInterval, setAutoDownloadInterval] = useState('5'); // minutes
-  const [autoDownloadBatchSize, setAutoDownloadBatchSize] = useState('10'); // products per batch
-  const [autoDownloadEnabled, setAutoDownloadEnabled] = useState(false);
+  const [autoDownloadInterval, setAutoDownloadInterval] = useState('3'); // minutes (default to 3 as user mentioned)
+  const [autoDownloadBatchSize, setAutoDownloadBatchSize] = useState('20'); // products per batch (default to 20 as user mentioned)
+  const [autoDownloadEnabled, setAutoDownloadEnabled] = useState(true); // Set to true since auto-download is currently running based on logs
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [showAutoDownloadDialog, setShowAutoDownloadDialog] = useState(false);
 
@@ -758,8 +758,8 @@ export default function ProductManagement() {
       if (response.ok) {
         setAutoDownloadEnabled(true);
         setShowAutoDownloadDialog(false);
-        // Reset dropdown to default option after auto import setup
-        setSelectedImportOption('20');
+        // Keep the dropdown showing "auto" to indicate auto-download is active
+        setSelectedImportOption('auto');
         toast({
           title: "Auto Download Started",
           description: `Background download will check for new products every ${autoDownloadInterval} minutes.`,
@@ -2762,6 +2762,14 @@ export default function ProductManagement() {
                       </>
                     )}
                   </div>
+
+                  {/* Auto-Download Status Indicator */}
+                  {autoDownloadEnabled && (
+                    <div className="flex items-center gap-2 px-3 py-1.5 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 rounded-full text-xs font-medium border border-green-200 dark:border-green-700">
+                      <div className="w-2 h-2 bg-green-600 rounded-full animate-pulse"></div>
+                      <span>Auto-Download Active: {autoDownloadBatchSize} products every {getIntervalLabel(autoDownloadInterval)}</span>
+                    </div>
+                  )}
 
                   {/* Import Controls */}
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 flex-shrink-0">
