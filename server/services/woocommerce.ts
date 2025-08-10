@@ -80,31 +80,19 @@ export class WooCommerceService {
     if (!htmlContent) return '';
     
     return htmlContent
-      // Remove complete price-related content blocks
-      .replace(/<p[^>]*>\s*Price:[^<]*<\/p>/gi, '')
-      .replace(/<p[^>]*>\s*<span[^>]*style="color:#[^"]*"[^>]*>[^<]*<\/span>\s*<\/p>/gi, '')
-      .replace(/<span[^>]*style="color:#[^"]*"[^>]*>\s*<\/span>/gi, '')
-      .replace(/Price:\s*[^<]*(?:<br[^>]*>|\n)/gi, '')
+      // Remove price-related content completely - handle all patterns
+      .replace(/<p[^>]*>.*?Price.*?<\/p>/gi, '')
+      .replace(/<span[^>]*class="wp_automatic_ama.*?<\/span>/gi, '')
+      .replace(/<i><small>.*?<\/small><\/i>/gi, '')
+      .replace(/Price:\s*[^<\n]*/gi, '')
       .replace(/\(as of[^)]*\)/gi, '')
       .replace(/– Details/gi, '')
       .replace(/\$[\d,]+\.?\d*/g, '') // Remove any standalone prices
-      // Remove raw HTML artifacts that appear in descriptions - more aggressive cleaning
-      .replace(/<p[^>]*>\s*<span[^>]*style="[^"]*"[^>]*>/gi, '')
-      .replace(/<\/span>\s*<\/p>/gi, '')
-      .replace(/<span[^>]*style="[^"]*"[^>]*>/gi, '')
-      .replace(/<\/span>/gi, '')
-      .replace(/<p[^>]*>\s*<\/p>/gi, '')
-      .replace(/<br\s*\/?>\s*<br\s*\/?>/g, '<br>')
-      // Clean up styling elements completely - remove any leftover HTML tags
-      .replace(/style="[^"]*"/gi, '')
-      .replace(/color:#[^;]*;?/gi, '')
-      .replace(/<p[^>]*>/gi, '')
-      .replace(/<\/p>/gi, '')
-      .replace(/<span[^>]*>/gi, '')
-      .replace(/<\/span>/gi, '')
-      // Remove empty and malformed elements
-      .replace(/<[^>]+>\s*<\/[^>]+>/g, '')
-      .replace(/^\s*<[^>]*>\s*$/gm, '')  // Remove lines that only contain HTML tags
+      // Strip all HTML tags completely for clean text
+      .replace(/<[^>]*>/g, '')
+      // Clean up whitespace
+      .replace(/\s+/g, ' ')
+      .replace(/^\s+|\s+$/g, '') // trim
       // Clean whitespace and normalize
       .replace(/\s+/g, ' ')
       .replace(/>\s+</g, '><')

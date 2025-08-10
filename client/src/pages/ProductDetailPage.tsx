@@ -1480,6 +1480,12 @@ export default function ProductDetailPage() {
                     <button 
                       className="text-xs hover:underline"
                       style={{ color: 'var(--primary-color)' }}
+                      onClick={() => {
+                        toast({
+                          title: "Payment Plans",
+                          description: "Multiple payment options available at checkout including installments and financing",
+                        });
+                      }}
                     >
                       See All Plans
                     </button>
@@ -1558,28 +1564,21 @@ export default function ProductDetailPage() {
                 <div className="max-w-4xl space-y-5">
                   <div>
                     <h3 className="text-xl font-semibold mb-3">Product Description</h3>
-                    <div 
-                      className="text-gray-600 dark:text-gray-400 leading-relaxed prose prose-gray dark:prose-invert max-w-none"
-                      dangerouslySetInnerHTML={{
-                        __html: product?.description 
-                          ? product.description
-                              // Remove price-related content
-                              .replace(/<p>\s*Price:[^<]*<\/p>/gi, '')
-                              .replace(/<p>\s*<span[^>]*style="color:#[^"]*"[^>]*>[^<]*<\/span>\s*<\/p>/gi, '')
-                              .replace(/Price:\s*[^<]*<br\s*\/?>/gi, '')
-                              .replace(/\(as of[^)]*\)/gi, '')
-                              .replace(/– Details/gi, '')
-                              // Clean up HTML styling
-                              .replace(/<span[^>]*style="color:#[^"]*"[^>]*>/g, '<span>')
-                              .replace(/<span>\s*<\/span>/g, '')
-                              .replace(/<p>\s*<\/p>/g, '')
-                              .replace(/<br\s*\/?>\s*<br\s*\/?>/g, '<br>')
-                              // Clean whitespace
-                              .replace(/\s+/g, ' ')
-                              .trim()
-                          : "No product description available from the source platform."
-                      }}
-                    />
+                    <div className="text-gray-600 dark:text-gray-400 leading-relaxed prose prose-gray dark:prose-invert max-w-none">
+                      {product?.description 
+                        ? product.description
+                            // Remove ALL HTML and price-related content completely
+                            .replace(/<p[^>]*>.*?Price.*?<\/p>/gi, '')
+                            .replace(/<span[^>]*class="wp_automatic_ama.*?<\/span>/gi, '')
+                            .replace(/<i><small>.*?<\/small><\/i>/gi, '')
+                            .replace(/\(as of[^)]*\)/gi, '')
+                            .replace(/– Details/gi, '')
+                            .replace(/<[^>]*>/g, '') // Strip ALL HTML tags
+                            .replace(/\s+/g, ' ')
+                            .trim()
+                        : "No product description available from the source platform."
+                      }
+                    </div>
                   </div>
                   
                   <div>
