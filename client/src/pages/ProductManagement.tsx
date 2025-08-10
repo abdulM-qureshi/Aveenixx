@@ -520,6 +520,7 @@ export default function ProductManagement() {
   // Enhanced auto-import controls
   const [customQuantity, setCustomQuantity] = useState('');
   const [autoImportInterval, setAutoImportInterval] = useState('5'); // minutes
+  const [autoImportBatchSize, setAutoImportBatchSize] = useState('10'); // products per batch
   const [autoImportEnabled, setAutoImportEnabled] = useState(false);
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [showAutoImportDialog, setShowAutoImportDialog] = useState(false);
@@ -741,6 +742,7 @@ export default function ProductManagement() {
 
   const handleAutoImportStart = async () => {
     const intervalMs = parseInt(autoImportInterval) * 60 * 1000;
+    const batchSize = parseInt(autoImportBatchSize);
     
     try {
       const response = await fetch('/api/woocommerce/auto-import', {
@@ -749,7 +751,7 @@ export default function ProductManagement() {
         body: JSON.stringify({ 
           enabled: true,
           interval: intervalMs,
-          batchSize: 10
+          batchSize: batchSize
         })
       });
       
@@ -5928,7 +5930,7 @@ export default function ProductManagement() {
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <label className="text-sm font-medium">Import Interval (minutes)</label>
+              <label className="text-sm font-medium">Import Interval</label>
               <select
                 value={autoImportInterval}
                 onChange={(e) => setAutoImportInterval(e.target.value)}
@@ -5962,10 +5964,29 @@ export default function ProductManagement() {
                 </optgroup>
               </select>
             </div>
+            
+            <div>
+              <label className="text-sm font-medium">Products per Batch</label>
+              <select
+                value={autoImportBatchSize}
+                onChange={(e) => setAutoImportBatchSize(e.target.value)}
+                className="w-full mt-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-500"
+              >
+                <option value="5">5 Products</option>
+                <option value="10">10 Products</option>
+                <option value="15">15 Products</option>
+                <option value="20">20 Products</option>
+                <option value="25">25 Products</option>
+                <option value="30">30 Products</option>
+                <option value="50">50 Products</option>
+                <option value="75">75 Products</option>
+                <option value="100">100 Products</option>
+              </select>
+            </div>
             <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-md">
               <h4 className="text-sm font-medium text-blue-800 dark:text-blue-200 mb-2">Auto-Import Features:</h4>
               <ul className="text-xs text-blue-700 dark:text-blue-300 space-y-1">
-                <li>• Automatically imports 10 products per batch</li>
+                <li>• Imports {autoImportBatchSize} products every {getIntervalLabel(autoImportInterval)}</li>
                 <li>• Applies AI categorization and confidence scoring</li>
                 <li>• Routes products based on automation rules</li>
                 <li>• Skips already imported products</li>
@@ -5975,7 +5996,7 @@ export default function ProductManagement() {
             {autoImportEnabled && (
               <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-md">
                 <p className="text-sm text-green-800 dark:text-green-200">
-                  ✅ Auto-Import is currently running every {autoImportInterval} minutes.
+                  ✅ Auto-Import is running: {autoImportBatchSize} products every {getIntervalLabel(autoImportInterval)}.
                 </p>
                 <Button
                   variant="outline"
