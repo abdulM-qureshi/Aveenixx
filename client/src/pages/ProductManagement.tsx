@@ -761,32 +761,56 @@ export default function ProductManagement() {
   };
 
   const downloadProducts = async (quantity: number) => {
-    console.log(`Starting download of ${quantity} products...`);
+    console.log(`Starting import of ${quantity} products...`);
     setPreviewLoading(true);
     
     try {
-      const response = await fetch('/api/woocommerce/preview', {
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' }
+      // First fetch products to see what's available
+      const previewResponse = await fetch('/api/woocommerce/preview');
+      if (!previewResponse.ok) {
+        throw new Error('Failed to fetch available products');
+      }
+      
+      const previewData = await previewResponse.json();
+      if (!previewData.success || !previewData.products) {
+        throw new Error(previewData.error || 'No products available');
+      }
+      
+      // Import the specified quantity
+      const response = await fetch('/api/woocommerce/import', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          page: 1,
+          per_page: quantity // Use the selected quantity
+        })
       });
       
       if (response.ok) {
         const data = await response.json();
-        if (data.success && data.products) {
-          const productsToImport = data.products.slice(0, quantity);
-          setPreviewProducts(productsToImport);
-          setImportManagerStatus('preview');
-          
-          toast({
-            title: "Products Downloaded",
-            description: `Successfully loaded ${productsToImport.length} products for preview.`,
-          });
-        } else {
-          throw new Error(data.error || 'Failed to fetch products');
-        }
+        
+        // Refresh the product lists to show newly imported products
+        await queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+        await queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
+        
+        toast({
+          title: "Products Imported Successfully",
+          description: `Imported ${data.imported || quantity} products from WooCommerce. ${data.saved || 0} new products saved to database.`,
+        });
+        
+        // Switch to pending view to see imported products
+        setImportManagerStatus('pending');
       } else {
-        throw new Error('Network error');
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Import failed');
       }
+    } catch (error) {
+      console.error('Import error:', error);
+      toast({
+        title: "Import Failed",
+        description: error instanceof Error ? error.message : 'Failed to import products',
+        variant: "destructive",
+      });
     } finally {
       setPreviewLoading(false);
     }
