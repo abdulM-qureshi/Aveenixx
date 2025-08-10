@@ -2551,8 +2551,8 @@ export default function ProductDetailPage() {
               )}
               
               {/* Instructions */}
-              <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-white text-sm bg-black/70 px-4 py-2 rounded-full border border-white/20">
-                ESC to close • Click outside • Arrow keys to navigate
+              <div className="absolute top-12 left-1/2 transform -translate-x-1/2 text-white text-xs bg-black/80 px-3 py-1 rounded-full border border-white/30 shadow-lg">
+                ESC • Click outside • ← →
               </div>
             </div>
           </div>
