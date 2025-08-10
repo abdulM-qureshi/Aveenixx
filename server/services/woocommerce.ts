@@ -1,6 +1,7 @@
 import fetch from 'node-fetch';
 import { categoryService } from './categoryService';
 import { hybridCategoryMappingService } from './hybridCategoryMappingService';
+import { detectSourcePlatform } from '../utils/sourcePlatformDetector';
 
 interface WooCommerceProduct {
   id: number;
@@ -378,7 +379,7 @@ export class WooCommerceService {
       stockStatus: wooProduct.stock_status === 'instock' ? 'in_stock' : 'out_of_stock',
       stockQuantity: wooProduct.stock_quantity || 0,
       isInStock: wooProduct.stock_status === 'instock',
-      sourcePlatform: 'woocommerce',
+      sourcePlatform: detectSourcePlatform(wooProduct.external_url).name,
       externalId: wooProduct.id.toString(),
       affiliateUrl: wooProduct.external_url || '',
       productType: detectedProductType,
@@ -422,7 +423,7 @@ export class WooCommerceService {
     return {
       productId,
       externalId: wooReview.id.toString(),
-      sourcePlatform: 'woocommerce' as const,
+      sourcePlatform: 'woocommerce' as const, // Reviews always come from WooCommerce system
       reviewerName: wooReview.reviewer || 'Anonymous',
       reviewerEmail: wooReview.reviewer_email || null,
       rating: wooReview.rating || 5,

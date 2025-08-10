@@ -3,6 +3,7 @@ import { Heart, Eye, Scale, Bell, Star } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { Link } from "wouter";
+import { detectSourcePlatform } from "@/utils/sourcePlatformDetector";
 
 interface ProductCardProps {
   product: Product;

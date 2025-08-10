@@ -1,6 +1,7 @@
 import { useParams, useLocation, Link } from "wouter";
 import { useState, useEffect } from "react";
 import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown, Activity, Linkedin, Youtube, Bell, Scale, Flame, Trophy, Sparkles } from "lucide-react";
+import { detectSourcePlatform, getSourceVerificationMessage } from "@/utils/sourcePlatformDetector";
 import { FaPinterest, FaTiktok } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -257,7 +258,7 @@ export default function ProductDetailPage() {
             "Brand": foundProduct.brand || "Not specified",
             "Category": foundProduct.category || "Not specified",
             "SKU": foundProduct.sku || foundProduct.id,
-            "Source Platform": foundProduct.sourcePlatform || "Not specified",
+            "Source Platform": detectSourcePlatform(foundProduct.affiliateUrl).displayName,
             "Product Type": foundProduct.productType || "Not specified"
           },
           features: foundProduct.features || [],
@@ -285,9 +286,12 @@ export default function ProductDetailPage() {
           trend: convertedProduct.originalPrice && convertedProduct.originalPrice > convertedProduct.price ? 'down' : 'stable'
         });
         setLastUpdated(new Date().toLocaleDateString());
+        
+        // Detect authentic source platform from affiliate URL
+        const detectedPlatform = detectSourcePlatform(foundProduct.affiliateUrl);
         setSourceInfo({
-          store: foundProduct.sourcePlatform || 'WooCommerce',
-          platform: foundProduct.sourcePlatform || 'E-commerce'
+          store: detectedPlatform.displayName,
+          platform: detectedPlatform.name
         });
         generateStructuredData(convertedProduct);
         generateSmartRecommendations(convertedProduct);
@@ -1369,7 +1373,7 @@ export default function ProductDetailPage() {
                       <div className="flex items-center space-x-2 p-2 bg-green-50 dark:bg-green-900/20 rounded-md">
                         <div className="w-2 h-2 rounded-full bg-green-500"></div>
                         <div className="flex-1 text-sm">
-                          <span className="font-semibold">Verified Product</span> from authorized WooCommerce source
+                          <span className="font-semibold">Verified Product</span> from authorized {sourceInfo?.store || 'marketplace'} source
                         </div>
                       </div>
                       <div className="flex items-center space-x-2 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-md">
@@ -1456,7 +1460,7 @@ export default function ProductDetailPage() {
                     </Badge>
                     <Badge variant="outline" className="bg-blue-50 dark:bg-blue-900/20 border-blue-500 text-blue-700 dark:text-blue-300">
                       <Package className="w-3 h-3 mr-1" />
-                      {sourceInfo?.platform || 'Authentic Data'}
+                      {sourceInfo?.store || 'Authentic Marketplace'}
                     </Badge>
                     {stockLevel && (
                       <Badge variant="outline" className={`${
