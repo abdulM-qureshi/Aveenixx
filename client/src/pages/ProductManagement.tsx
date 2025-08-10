@@ -3205,22 +3205,12 @@ export default function ProductManagement() {
                               }
                             </Button>
                             
-                            {/* Smart Import Button - Executes automation rules */}
+                            {/* Smart Import Button - Opens Automation Settings first */}
                             {aiAutomationEnabled && previewProducts.length > 0 && (
                               <Button 
-                                onClick={async () => {
-                                  const autoApproveProducts = previewProducts.filter(p => p.automationAction === 'auto-approve');
-                                  const autoPendingProducts = previewProducts.filter(p => p.automationAction === 'auto-pending');
-                                  
-                                  if (autoApproveProducts.length > 0 || autoPendingProducts.length > 0) {
-                                    await executeAutomatedImport(autoApproveProducts, autoPendingProducts);
-                                  } else {
-                                    toast({
-                                      title: "No Auto-Import Products",
-                                      description: "No products meet the automation criteria. Adjust confidence thresholds or review manually.",
-                                      variant: "destructive",
-                                    });
-                                  }
+                                onClick={() => {
+                                  // Open Automation Settings dialog first
+                                  setAutomationSettingsDialog({ open: true });
                                 }}
                                 disabled={previewLoading || isProcessing}
                                 variant="outline"
@@ -5761,17 +5751,31 @@ export default function ProductManagement() {
               Cancel
             </Button>
             <Button
-              onClick={() => {
+              onClick={async () => {
                 // Save automation rules (implement API call here)
                 toast({
                   title: "Settings Saved",
                   description: "Automation rules have been updated successfully.",
                 });
                 setAutomationSettingsDialog({ open: false });
+                
+                // Execute Smart Import with saved automation rules
+                const autoApproveProducts = previewProducts.filter(p => p.automationAction === 'auto-approve');
+                const autoPendingProducts = previewProducts.filter(p => p.automationAction === 'auto-pending');
+                
+                if (autoApproveProducts.length > 0 || autoPendingProducts.length > 0) {
+                  await executeAutomatedImport(autoApproveProducts, autoPendingProducts);
+                } else {
+                  toast({
+                    title: "Smart Import Ready",
+                    description: "Automation settings saved. Apply confidence thresholds to products and try again.",
+                    variant: "default",
+                  });
+                }
               }}
               style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
             >
-              Save Settings
+              Save Settings & Execute Smart Import
             </Button>
           </DialogFooter>
         </DialogContent>
