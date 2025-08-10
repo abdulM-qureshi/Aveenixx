@@ -1667,9 +1667,18 @@ export default function ProductDetailPage() {
                       dangerouslySetInnerHTML={{
                         __html: product?.description 
                           ? product.description
-                              .replace(/<span[^>]*style="color:#[^"]*"[^>]*>/g, '<span>')
+                              // Remove price-related content
                               .replace(/<p>\s*Price:[^<]*<\/p>/gi, '')
-                              .replace(/<p>\s*<span[^>]*>[^<]*<\/span>\s*<\/p>/gi, '')
+                              .replace(/<p>\s*<span[^>]*style="color:#[^"]*"[^>]*>[^<]*<\/span>\s*<\/p>/gi, '')
+                              .replace(/Price:\s*[^<]*<br\s*\/?>/gi, '')
+                              .replace(/\(as of[^)]*\)/gi, '')
+                              .replace(/– Details/gi, '')
+                              // Clean up HTML styling
+                              .replace(/<span[^>]*style="color:#[^"]*"[^>]*>/g, '<span>')
+                              .replace(/<span>\s*<\/span>/g, '')
+                              .replace(/<p>\s*<\/p>/g, '')
+                              .replace(/<br\s*\/?>\s*<br\s*\/?>/g, '<br>')
+                              // Clean whitespace
                               .replace(/\s+/g, ' ')
                               .trim()
                           : "No product description available from the source platform."

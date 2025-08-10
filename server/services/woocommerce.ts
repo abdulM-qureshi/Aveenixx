@@ -75,6 +75,30 @@ export class WooCommerceService {
     this.consumerSecret = process.env.WOO_CONSUMER_SECRET || 'cs_f1ec6456ac6ffb6872ad8888e9e4440b27eaf6ec';
   }
 
+  // Enhanced HTML cleaning for product descriptions
+  private cleanProductDescription(htmlContent: string): string {
+    if (!htmlContent) return '';
+    
+    return htmlContent
+      // Remove price-related content completely
+      .replace(/<p>\s*Price:[^<]*<\/p>/gi, '')
+      .replace(/<p>\s*<span[^>]*style="color:#[^"]*"[^>]*>[^<]*<\/span>\s*<\/p>/gi, '')
+      .replace(/Price:\s*[^<]*<br\s*\/?>/gi, '')
+      .replace(/\(as of[^)]*\)/gi, '')
+      .replace(/– Details/gi, '')
+      .replace(/\$[\d,]+\.?\d*/g, '') // Remove any standalone prices
+      // Clean up HTML styling that creates display issues
+      .replace(/<span[^>]*style="color:#[^"]*"[^>]*>/g, '<span>')
+      .replace(/<span>\s*<\/span>/g, '')
+      .replace(/<p>\s*<\/p>/g, '')
+      .replace(/<br\s*\/?>\s*<br\s*\/?>/g, '<br>')
+      // Remove empty elements
+      .replace(/<[^>]+>\s*<\/[^>]+>/g, '')
+      // Clean whitespace
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   private getAuthHeader(): string {
     const credentials = Buffer.from(`${this.consumerKey}:${this.consumerSecret}`).toString('base64');
     return `Basic ${credentials}`;
@@ -318,7 +342,7 @@ export class WooCommerceService {
     const transformedProduct = {
       id: `woo-${wooProduct.id}`,
       name: wooProduct.name,
-      description: wooProduct.description || wooProduct.short_description,
+      description: this.cleanProductDescription(wooProduct.description || wooProduct.short_description),
       price: parseFloat(wooProduct.price) || parseFloat(wooProduct.regular_price) || 0,
       originalPrice: parseFloat(wooProduct.regular_price) || parseFloat(wooProduct.price) || 0,
       category: aveenixCategory,
@@ -331,7 +355,7 @@ export class WooCommerceService {
       imageUrl4: wooProduct.images?.[3]?.src || null,
       
       // Tier 1 Enhancement: Enhanced Product Structure
-      shortDescription: wooProduct.short_description || null,
+      shortDescription: this.cleanProductDescription(wooProduct.short_description) || null,
       isFeatured: wooProduct.featured || false,
       
       // Tier 1 Enhancement: Sale & Pricing Intelligence
