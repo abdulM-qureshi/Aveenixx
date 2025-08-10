@@ -655,9 +655,15 @@ export default function CategoriesPage() {
                   className={`flex items-center p-1.5 rounded cursor-pointer transition-colors hover:bg-muted ${
                     selectedSubcategory === subcategory.id ? 'bg-primary/10 text-primary' : ''
                   }`}
+                  style={selectedSubcategory === subcategory.id ? { color: 'var(--primary-color)', backgroundColor: 'rgba(250, 204, 21, 0.1)' } : {}}
                   onClick={() => selectCategory(category.id, subcategory.id)}
                 >
-                  <subcategory.icon className="h-3 w-3 mr-2 text-gray-400" />
+                  <subcategory.icon 
+                    className="h-3 w-3 mr-2" 
+                    style={{ 
+                      color: selectedSubcategory === subcategory.id ? 'var(--primary-color)' : '#9CA3AF' 
+                    }} 
+                  />
                   <span className="flex-1 text-sm">{subcategory.name}</span>
                   <div className="flex items-center gap-2">
                     {subcategory.trending && (
@@ -867,7 +873,7 @@ export default function CategoriesPage() {
               <div>
                 <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Brands</label>
                 <div className="grid grid-cols-1 gap-2">
-                  {availableBrands.map((brand: string) => (
+                  {(availableBrands as string[]).map((brand: string) => (
                     <div key={brand} className="flex items-center space-x-2">
                       <Checkbox
                         id={brand}
