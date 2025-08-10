@@ -2437,7 +2437,7 @@ export default function ProductDetailPage() {
         {/* Enhanced Image Modal with Multiple Close Options */}
         {showImageModal && (
           <div 
-            className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-6"
             onClick={(e) => {
               // Close modal when clicking on backdrop
               if (e.target === e.currentTarget) {
@@ -2445,16 +2445,16 @@ export default function ProductDetailPage() {
               }
             }}
           >
-            <div className="relative max-w-4xl max-h-[90vh] w-full">
+            <div className="relative max-w-3xl max-h-[80vh] w-full flex items-center justify-center">
               {/* Close Button */}
               <Button
                 variant="ghost"
                 size="sm"
-                className="absolute top-4 right-4 text-white hover:bg-white/20 z-10 bg-black/30 rounded-full p-2"
+                className="absolute top-2 right-2 text-white hover:bg-white/20 z-20 bg-black/50 rounded-full p-3 shadow-lg"
                 onClick={() => setShowImageModal(false)}
                 title="Close (ESC)"
               >
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </Button>
               
               {/* Navigation Arrows */}
@@ -2463,23 +2463,23 @@ export default function ProductDetailPage() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:bg-white/20 z-10 bg-black/30 rounded-full p-2"
+                    className="absolute left-2 top-1/2 transform -translate-y-1/2 text-white hover:bg-white/20 z-10 bg-black/50 rounded-full p-2 shadow-lg"
                     onClick={() => setCurrentImageIndex(Math.max(0, currentImageIndex - 1))}
                     disabled={currentImageIndex === 0}
                     title="Previous Image (←)"
                   >
-                    <ChevronLeft className="w-6 h-6" />
+                    <ChevronLeft className="w-5 h-5" />
                   </Button>
                   
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:bg-white/20 z-10 bg-black/30 rounded-full p-2"
+                    className="absolute right-2 top-1/2 transform -translate-y-1/2 text-white hover:bg-white/20 z-10 bg-black/50 rounded-full p-2 shadow-lg"
                     onClick={() => setCurrentImageIndex(Math.min(product.images.length - 1, currentImageIndex + 1))}
                     disabled={currentImageIndex === product.images.length - 1}
                     title="Next Image (→)"
                   >
-                    <ChevronRightIcon className="w-6 h-6" />
+                    <ChevronRightIcon className="w-5 h-5" />
                   </Button>
                 </>
               )}
@@ -2488,26 +2488,26 @@ export default function ProductDetailPage() {
               <img
                 src={product?.images?.[currentImageIndex] || ''}
                 alt={`${product?.name || 'Product Image'} - Image ${currentImageIndex + 1}`}
-                className="w-full h-auto max-h-full object-contain cursor-zoom-in"
+                className="max-w-full max-h-[70vh] object-contain cursor-zoom-in"
                 style={{ transform: `scale(${zoomLevel})` }}
                 onClick={(e) => e.stopPropagation()} // Prevent closing when clicking on image
               />
               
               {/* Image Counter */}
               {product?.images && product.images.length > 1 && (
-                <div className="absolute top-4 left-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm">
+                <div className="absolute top-2 left-2 bg-black/70 text-white px-3 py-1 rounded-full text-sm font-medium">
                   {currentImageIndex + 1} / {product.images.length}
                 </div>
               )}
               
               {/* Zoom Controls */}
-              <div className="absolute bottom-16 right-4 flex flex-col space-y-2">
+              <div className="absolute bottom-20 right-2 flex flex-col space-y-1">
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-white hover:bg-white/20 bg-black/30 rounded-full p-2"
-                  onClick={() => setZoomLevel(Math.min(3, zoomLevel + 0.5))}
-                  disabled={zoomLevel >= 3}
+                  className="text-white hover:bg-white/20 bg-black/50 rounded-full p-2 shadow-lg"
+                  onClick={() => setZoomLevel(Math.min(2.5, zoomLevel + 0.5))}
+                  disabled={zoomLevel >= 2.5}
                   title="Zoom In"
                 >
                   <ZoomIn className="w-4 h-4" />
@@ -2515,7 +2515,7 @@ export default function ProductDetailPage() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-white hover:bg-white/20 bg-black/30 rounded-full p-2"
+                  className="text-white hover:bg-white/20 bg-black/50 rounded-full p-2 shadow-lg"
                   onClick={() => setZoomLevel(Math.max(1, zoomLevel - 0.5))}
                   disabled={zoomLevel <= 1}
                   title="Zoom Out"
@@ -2525,7 +2525,7 @@ export default function ProductDetailPage() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-white hover:bg-white/20 bg-black/30 rounded-full p-2"
+                  className="text-white hover:bg-white/20 bg-black/50 rounded-full p-2 shadow-lg"
                   onClick={() => setZoomLevel(1)}
                   disabled={zoomLevel === 1}
                   title="Reset Zoom"
@@ -2536,7 +2536,7 @@ export default function ProductDetailPage() {
               
               {/* Image Indicators */}
               {product?.images && product.images.length > 1 && (
-                <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-2">
                   {product.images.map((_, index) => (
                     <button
                       key={index}
@@ -2551,8 +2551,8 @@ export default function ProductDetailPage() {
               )}
               
               {/* Instructions */}
-              <div className="absolute bottom-4 left-4 text-white/75 text-sm">
-                Press ESC to close • Click outside to close • Use arrow keys to navigate
+              <div className="absolute bottom-2 left-2 text-white/75 text-xs bg-black/30 px-2 py-1 rounded">
+                ESC to close • Click outside • Arrow keys
               </div>
             </div>
           </div>
