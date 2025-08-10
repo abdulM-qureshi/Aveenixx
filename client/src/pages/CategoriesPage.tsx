@@ -66,6 +66,20 @@ export default function CategoriesPage() {
     return getIconByName(iconName);
   };
 
+  // Get representative product image for subcategory
+  const getSubcategoryPreviewImage = (subcategoryName: string) => {
+    const subcategoryProducts = products.filter((product: any) => 
+      product.category && product.category.toLowerCase().includes(subcategoryName.toLowerCase())
+    );
+    
+    if (subcategoryProducts.length > 0) {
+      // Return the first product's image that has one
+      const productWithImage = subcategoryProducts.find((p: any) => p.imageUrl && !p.imageUrl.includes('placeholder'));
+      return productWithImage?.imageUrl || null;
+    }
+    return null;
+  };
+
   // Legacy subcategory icon function (will be removed after backend sync is complete)
   const getSubcategoryIconLegacy = (subcategoryName: string) => {
     const iconMap: { [key: string]: any } = {
@@ -648,35 +662,76 @@ export default function CategoriesPage() {
           </div>
           
           {expandedCategories.includes(category.id) && (
-            <div className="ml-8 space-y-1">
-              {category.subcategories.map((subcategory: any) => (
-                <div
-                  key={subcategory.id}
-                  className={`flex items-center p-1.5 rounded cursor-pointer transition-colors hover:bg-muted ${
-                    selectedSubcategory === subcategory.id ? 'bg-primary/10 text-primary' : ''
-                  }`}
-                  onClick={() => selectCategory(category.id, subcategory.id)}
-                >
-                  <subcategory.icon className="h-3 w-3 mr-2 text-gray-400" />
-                  <span className="flex-1 text-sm">{subcategory.name}</span>
-                  <div className="flex items-center gap-2">
-                    {subcategory.trending && (
-                      <div className="flex items-center gap-1">
-                        <Flame className="h-3 w-3 text-orange-500" />
-                        <Badge variant="destructive" className="text-xs bg-orange-500 hover:bg-orange-600">
-                          Hot
-                        </Badge>
+            <div className="ml-4 mt-3">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                {category.subcategories.map((subcategory: any) => (
+                  <Card
+                    key={subcategory.id}
+                    className={`cursor-pointer transition-all duration-200 hover:shadow-md hover:scale-105 ${
+                      selectedSubcategory === subcategory.id 
+                        ? 'ring-2 ring-primary bg-primary/5' 
+                        : 'hover:bg-muted/50'
+                    }`}
+                    onClick={() => selectCategory(category.id, subcategory.id)}
+                  >
+                    <CardContent className="p-3">
+                      <div className="flex flex-col items-center text-center space-y-2">
+                        {/* Subcategory icon */}
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/10 to-primary/20 flex items-center justify-center">
+                          <subcategory.icon className="h-5 w-5 text-primary" />
+                        </div>
+                        
+                        {/* Subcategory name */}
+                        <div className="space-y-1">
+                          <h4 className="text-sm font-medium leading-tight">{subcategory.name}</h4>
+                          
+                          {/* Product count */}
+                          <Badge 
+                            variant="secondary" 
+                            className="text-xs"
+                          >
+                            {subcategory.productCount.toLocaleString()} items
+                          </Badge>
+                        </div>
+                        
+                        {/* Trending indicator */}
+                        {subcategory.trending && (
+                          <div className="flex items-center gap-1">
+                            <Flame className="h-3 w-3 text-orange-500" />
+                            <Badge variant="destructive" className="text-xs bg-orange-500 hover:bg-orange-600">
+                              Trending
+                            </Badge>
+                          </div>
+                        )}
+                        
+                        {/* Preview image */}
+                        <div className="w-full h-16 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 rounded-md overflow-hidden">
+                          {(() => {
+                            const previewImage = getSubcategoryPreviewImage(subcategory.name);
+                            return previewImage ? (
+                              <img 
+                                src={previewImage} 
+                                alt={`${subcategory.name} preview`}
+                                className="w-full h-full object-cover"
+                                onError={(e) => {
+                                  const target = e.target as HTMLImageElement;
+                                  target.style.display = 'none';
+                                  target.nextElementSibling!.classList.remove('hidden');
+                                }}
+                              />
+                            ) : null;
+                          })()}
+                          <div className="w-full h-full flex items-center justify-center">
+                            <span className="text-xs text-gray-500 dark:text-gray-400">
+                              {subcategory.name}
+                            </span>
+                          </div>
+                        </div>
                       </div>
-                    )}
-                    <Badge 
-                      variant="outline" 
-                      className="text-xs border-primary/20 text-primary"
-                    >
-                      {subcategory.productCount.toLocaleString()}
-                    </Badge>
-                  </div>
-                </div>
-              ))}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
             </div>
           )}
         </div>
@@ -867,7 +922,7 @@ export default function CategoriesPage() {
               <div>
                 <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Brands</label>
                 <div className="grid grid-cols-1 gap-2">
-                  {availableBrands.map((brand: string, index: number) => (
+                  {(availableBrands as string[]).map((brand: string, index: number) => (
                     <div key={brand} className="flex items-center space-x-2">
                       <Checkbox
                         id={brand}
