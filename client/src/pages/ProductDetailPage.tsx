@@ -396,40 +396,24 @@ export default function ProductDetailPage() {
           discount: foundProduct.discountPercentage,
           isPopular: foundProduct.isBestseller,
           isNew: foundProduct.isNew,
-          description: foundProduct.description || "Premium quality product with excellent features and performance.",
-          shortDescription: foundProduct.shortDescription || foundProduct.description?.substring(0, 100) + "..." || "Quality product",
+          description: foundProduct.description || "",
+          shortDescription: foundProduct.shortDescription || (foundProduct.description ? foundProduct.description.substring(0, 100) + "..." : ""),
           specifications: foundProduct.specifications || {
-            "Brand": foundProduct.brand,
-            "Category": foundProduct.category,
-            "SKU": foundProduct.id,
-            "Stock": foundProduct.stockQuantity?.toString() || "In Stock"
+            "Brand": foundProduct.brand || "Not specified",
+            "Category": foundProduct.category || "Not specified",
+            "SKU": foundProduct.sku || foundProduct.id,
+            "Source Platform": foundProduct.sourcePlatform || "Not specified",
+            "Product Type": foundProduct.productType || "Not specified"
           },
-          features: foundProduct.features || [
-            "High-quality construction",
-            "Premium materials",
-            "Excellent performance",
-            "Reliable design"
-          ],
+          features: foundProduct.features || [],
           dimensions: foundProduct.dimensions,
           weight: foundProduct.weight,
-          warranty: foundProduct.warranty || "1 year manufacturer warranty",
+          warranty: foundProduct.warranty || "",
           sku: foundProduct.sku || foundProduct.id,
-          colors: foundProduct.colors || [
-            { name: "Default", value: "#000000", images: [foundProduct.imageUrl] }
-          ],
-          sizes: foundProduct.sizes || [
-            { name: "Standard", available: true }
-          ],
-          shippingInfo: foundProduct.shippingInfo || {
-            freeShipping: true,
-            estimatedDays: 2,
-            cost: 0
-          },
-          trustBadges: foundProduct.trustBadges || [
-            { name: "Secure Payment", icon: "credit-card" },
-            { name: "Fast Shipping", icon: "truck" },
-            { name: "Easy Returns", icon: "rotate-ccw" }
-          ]
+          colors: foundProduct.colors || [],
+          sizes: foundProduct.sizes || [],
+          shippingInfo: foundProduct.shippingInfo || null,
+          trustBadges: foundProduct.trustBadges || []
         };
         
         setProduct(convertedProduct);
@@ -995,7 +979,7 @@ export default function ProductDetailPage() {
 
   const handleQuantityChange = (change: number) => {
     const newQuantity = quantity + change;
-    if (newQuantity >= 1 && newQuantity <= mockProduct.stockCount) {
+    if (newQuantity >= 1 && newQuantity <= (product?.stockCount || 10)) {
       setQuantity(newQuantity);
     }
   };
@@ -1006,7 +990,7 @@ export default function ProductDetailPage() {
     setIsAddingToCart(false);
     toast({
       title: "Added to Cart",
-      description: `${quantity} x ${mockProduct.name} added to your cart`,
+      description: `${quantity} x ${product?.name || 'Product'} added to your cart`,
     });
   };
 
@@ -1019,20 +1003,20 @@ export default function ProductDetailPage() {
 
   const nextImage = () => {
     setCurrentImageIndex((prev) => 
-      prev === mockProduct.images.length - 1 ? 0 : prev + 1
+      prev === (product?.images?.length || 1) - 1 ? 0 : prev + 1
     );
   };
 
   const prevImage = () => {
     setCurrentImageIndex((prev) => 
-      prev === 0 ? mockProduct.images.length - 1 : prev - 1
+      prev === 0 ? (product?.images?.length || 1) - 1 : prev - 1
     );
   };
   
   // Enhanced handler functions for new features
   const handleColorChange = (color: string) => {
     setSelectedColor(color);
-    const colorData = mockProduct.colors?.find(c => c.name === color);
+    const colorData = product?.colors?.find(c => c.name === color);
     if (colorData && colorData.images.length > 0) {
       setCurrentImageIndex(0);
       // Update images based on color selection
@@ -1041,11 +1025,11 @@ export default function ProductDetailPage() {
   
   const handleSizeChange = (size: string) => {
     setSelectedSize(size);
-    const sizeData = mockProduct.sizes?.find(s => s.name === size);
+    const sizeData = product?.sizes?.find(s => s.name === size);
     if (sizeData?.price) {
       setCurrentPrice(sizeData.price);
     } else {
-      setCurrentPrice(mockProduct.price);
+      setCurrentPrice(product?.price || 0);
     }
   };
   
@@ -1083,8 +1067,8 @@ export default function ProductDetailPage() {
   
   const shareProduct = async (platform: string) => {
     const url = window.location.href;
-    const title = mockProduct.name;
-    const description = `Check out ${title} - ${mockProduct.shortDescription}`;
+    const title = product?.name || 'Product';
+    const description = `Check out ${title} - ${product?.shortDescription || 'Available now'}`;
     
     if (platform === 'copy') {
       navigator.clipboard.writeText(url);
@@ -1104,7 +1088,7 @@ export default function ProductDetailPage() {
         description: "Paste this link in your Instagram story or bio",
       });
     } else if (platform === 'pinterest') {
-      const imageUrl = mockProduct.images[0];
+      const imageUrl = product?.images?.[0] || '';
       window.open(`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(imageUrl)}&description=${encodeURIComponent(description)}`, '_blank');
     } else if (platform === 'share') {
       // Use Web Share API if available, otherwise fallback to copy
@@ -1746,16 +1730,16 @@ export default function ProductDetailPage() {
 
                 {/* Short Description */}
                 <p className="text-gray-600 dark:text-gray-400">
-                  {mockProduct.shortDescription}
+                  {product?.shortDescription || "No product description available from source platform."}
                 </p>
 
                 {/* Stock Status */}
                 <div className="flex items-center space-x-2">
-                  {mockProduct.inStock ? (
+                  {product?.inStock ? (
                     <>
                       <Check className="w-5 h-5 text-green-500" />
                       <span className="text-green-600 dark:text-green-400 font-medium">
-                        In Stock ({mockProduct.stockCount} available)
+                        In Stock ({product?.stockCount || 0} available)
                       </span>
                     </>
                   ) : (
@@ -1790,13 +1774,13 @@ export default function ProductDetailPage() {
                         onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
                         className="w-20 text-center border-0 focus:ring-0"
                         min="1"
-                        max={mockProduct.stockCount}
+                        max={product?.stockCount || 10}
                       />
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={() => handleQuantityChange(1)}
-                        disabled={quantity >= mockProduct.stockCount}
+                        disabled={quantity >= (product?.stockCount || 10)}
                       >
                         <Plus className="w-4 h-4" />
                       </Button>
@@ -1865,12 +1849,12 @@ export default function ProductDetailPage() {
                   </div>
 
                   {/* Fast Shipping Banner */}
-                  {mockProduct.shippingInfo && (
+                  {product?.shippingInfo && (
                     <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-3 border border-green-200 dark:border-green-800 mb-4">
                       <div className="flex items-center space-x-2 mb-1">
                         <Truck className="w-5 h-5 text-green-600" />
                         <span className="font-semibold text-green-800 dark:text-green-200">
-                          {mockProduct.shippingInfo.freeShipping ? 'Fast Shipping' : `Shipping $${mockProduct.shippingInfo.cost}`}
+                          {product?.shippingInfo?.freeShipping ? 'Fast Shipping' : `Shipping $${product?.shippingInfo?.cost || 0}`}
                         </span>
                       </div>
                       <div className="text-sm text-green-700 dark:text-green-300">
@@ -1910,9 +1894,9 @@ export default function ProductDetailPage() {
                 </div>
 
                 {/* Trust Badges */}
-                {mockProduct.trustBadges && (
+                {product?.trustBadges && product.trustBadges.length > 0 && (
                   <div className="grid grid-cols-2 gap-2 pt-3 border-t">
-                    {mockProduct.trustBadges.map((badge, index) => (
+                    {product.trustBadges.map((badge, index) => (
                       <div key={index} className="flex items-center space-x-2">
                         {badge.icon === 'shield' && <Shield className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
                         {badge.icon === 'truck' && <Truck className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
@@ -2020,7 +2004,7 @@ export default function ProductDetailPage() {
                     className="w-full h-12 text-base font-semibold"
                     style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
                     onClick={handleAddToCart}
-                    disabled={!mockProduct.inStock || isAddingToCart}
+                    disabled={!product?.inStock || isAddingToCart}
                   >
                     {isAddingToCart ? (
                       <>
@@ -2039,7 +2023,7 @@ export default function ProductDetailPage() {
                     <Button
                       className="h-11 bg-black text-white hover:bg-gray-800"
                       onClick={() => console.log('Buy with GPay')}
-                      disabled={!mockProduct.inStock}
+                      disabled={!product?.inStock}
                     >
                       Buy with GPay
                     </Button>
@@ -2047,7 +2031,7 @@ export default function ProductDetailPage() {
                       variant="outline"
                       className="h-11 border-blue-200 text-blue-600 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-400 dark:hover:bg-blue-900/20"
                       onClick={handleBuyNow}
-                      disabled={!mockProduct.inStock || isBuyingNow}
+                      disabled={!product?.inStock || isBuyingNow}
                     >
                       {isBuyingNow ? (
                         <>
@@ -2124,7 +2108,7 @@ export default function ProductDetailPage() {
               <TabsList className="grid grid-cols-5 w-full max-w-4xl">
                 <TabsTrigger value="description">Description</TabsTrigger>
                 <TabsTrigger value="specifications">Specifications</TabsTrigger>
-                <TabsTrigger value="reviews">Reviews ({mockProduct.reviews})</TabsTrigger>
+                <TabsTrigger value="reviews">Reviews ({product?.reviews || 0})</TabsTrigger>
                 <TabsTrigger value="additional">Additional Info</TabsTrigger>
                 <TabsTrigger value="shipping">Shipping</TabsTrigger>
               </TabsList>
@@ -2134,34 +2118,42 @@ export default function ProductDetailPage() {
                   <div>
                     <h3 className="text-xl font-semibold mb-3">Product Description</h3>
                     <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                      {mockProduct.description}
+                      {product?.description || "No product description available from the source platform."}
                     </p>
                   </div>
                   
                   <div>
-                    <h4 className="text-lg font-semibold mb-2">Key Features</h4>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                      {mockProduct.features.map((feature, index) => (
-                        <div key={index} className="flex items-center space-x-2">
-                          <Check className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
-                          <span className="text-gray-600 dark:text-gray-400">{feature}</span>
+                    {product?.features && product.features.length > 0 ? (
+                      <>
+                        <h4 className="text-lg font-semibold mb-2">Key Features</h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                          {product.features.map((feature, index) => (
+                            <div key={index} className="flex items-center space-x-2">
+                              <Check className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                              <span className="text-gray-600 dark:text-gray-400">{feature}</span>
+                            </div>
+                          ))}
                         </div>
-                      ))}
-                    </div>
+                      </>
+                    ) : (
+                      <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 text-center">
+                        <p className="text-gray-500 dark:text-gray-400">Product features not available from source platform.</p>
+                      </div>
+                    )}
                   </div>
                   
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
                     <div>
                       <h4 className="font-semibold mb-2">Dimensions</h4>
-                      <p className="text-gray-600 dark:text-gray-400">{mockProduct.dimensions}</p>
+                      <p className="text-gray-600 dark:text-gray-400">{product?.dimensions || "Not specified"}</p>
                     </div>
                     <div>
                       <h4 className="font-semibold mb-2">Weight</h4>
-                      <p className="text-gray-600 dark:text-gray-400">{mockProduct.weight}</p>
+                      <p className="text-gray-600 dark:text-gray-400">{product?.weight || "Not specified"}</p>
                     </div>
                     <div>
                       <h4 className="font-semibold mb-2">Warranty</h4>
-                      <p className="text-gray-600 dark:text-gray-400">{mockProduct.warranty}</p>
+                      <p className="text-gray-600 dark:text-gray-400">{product?.warranty || "Not specified"}</p>
                     </div>
                   </div>
                 </div>
@@ -2171,7 +2163,7 @@ export default function ProductDetailPage() {
                 <div className="max-w-4xl">
                   <h3 className="text-xl font-semibold mb-4">Technical Specifications</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {Object.entries(mockProduct.specifications).map(([key, value]) => (
+                    {Object.entries(product?.specifications || {}).map(([key, value]) => (
                       <div key={key} className="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-700">
                         <span className="font-medium text-gray-900 dark:text-white">{key}</span>
                         <span className="text-gray-600 dark:text-gray-400">{value}</span>
@@ -2197,14 +2189,14 @@ export default function ProductDetailPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div className="text-center">
                       <div className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
-                        {mockProduct.rating}
+                        {product?.rating || 0}
                       </div>
                       <div className="flex justify-center mb-2">
                         {[...Array(5)].map((_, i) => (
                           <Star
                             key={i}
                             className={`w-6 h-6 ${
-                              i < Math.floor(mockProduct.rating)
+                              i < Math.floor(product?.rating || 0)
                                 ? 'fill-yellow-400 text-yellow-400'
                                 : 'text-gray-300'
                             }`}
@@ -2212,7 +2204,7 @@ export default function ProductDetailPage() {
                         ))}
                       </div>
                       <p className="text-gray-600 dark:text-gray-400">
-                        Based on {mockProduct.reviews} reviews
+                        Based on {product?.reviews || 0} reviews
                       </p>
                     </div>
                     
@@ -2236,8 +2228,9 @@ export default function ProductDetailPage() {
 
                   {/* Individual Reviews */}
                   <div className="space-y-4">
-                    {mockProduct.customerReviews?.map((review, index) => (
-                      <div key={index} className="border-b border-gray-200 dark:border-gray-700 pb-4 last:border-b-0">
+                    {product?.customerReviews && product.customerReviews.length > 0 ? (
+                      product.customerReviews.map((review, index) => (
+                        <div key={index} className="border-b border-gray-200 dark:border-gray-700 pb-4 last:border-b-0">
                         <div className="flex justify-between items-start mb-2">
                           <div className="flex items-center space-x-3">
                             <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
@@ -2286,8 +2279,13 @@ export default function ProductDetailPage() {
                             </Button>
                           </div>
                         )}
+                        </div>
+                      ))
+                    ) : (
+                      <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-6 text-center">
+                        <p className="text-gray-500 dark:text-gray-400">No customer reviews available yet.</p>
                       </div>
-                    ))}
+                    )}
                   </div>
 
                   {/* Q&A Section */}
@@ -2303,7 +2301,7 @@ export default function ProductDetailPage() {
                     </div>
                     
                     <div className="space-y-4">
-                      {mockProduct.qa?.map((qa, index) => (
+                      {product?.qa && product.qa.length > 0 ? product.qa.map((qa, index) => (
                         <div key={index} className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
                           <div className="mb-2">
                             <div className="flex items-start space-x-2">
@@ -2326,7 +2324,11 @@ export default function ProductDetailPage() {
                             </div>
                           </div>
                         </div>
-                      ))}
+                      )) : (
+                        <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-6 text-center">
+                          <p className="text-gray-500 dark:text-gray-400">No questions and answers available yet.</p>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -2472,7 +2474,7 @@ export default function ProductDetailPage() {
                         <div>
                           <h4 className="font-medium">Warranty Protection</h4>
                           <p className="text-sm text-gray-600 dark:text-gray-400">
-                            {mockProduct.warranty}
+                            {product?.warranty || "Not specified"}
                           </p>
                         </div>
                       </div>
@@ -2499,14 +2501,14 @@ export default function ProductDetailPage() {
               </Button>
               
               <img
-                src={mockProduct.images[currentImageIndex]}
-                alt={mockProduct.name}
+                src={product?.images?.[currentImageIndex] || ''}
+                alt={product?.name || 'Product Image'}
                 className="w-full h-auto max-h-full object-contain"
                 style={{ transform: `scale(${zoomLevel})` }}
               />
               
               <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
-                {mockProduct.images.map((_, index) => (
+                {product?.images?.map((_, index) => (
                   <button
                     key={index}
                     className={`w-3 h-3 rounded-full ${
