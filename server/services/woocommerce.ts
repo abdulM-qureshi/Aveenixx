@@ -569,4 +569,71 @@ export class WooCommerceService {
     // Delegate to the enhanced import method with reviews
     return this.importProductsWithReviews(page, perPage, saveToDatabase);
   }
+
+  // NEW: Proper staging workflow for product imports
+  async importProductsToStaging(page: number = 1, perPage: number = 20) {
+    try {
+      const wooProducts = await this.fetchProducts(page, perPage);
+      let stagedProducts = [];
+      let skippedDuplicates = 0;
+      
+      if (wooProducts.length > 0) {
+        const { storage } = await import('../storage');
+        
+        for (const wooProduct of wooProducts) {
+          try {
+            // Check if product already exists
+            const existingProduct = await storage.getProduct(`woo-${wooProduct.id}`);
+            if (existingProduct) {
+              console.log(`[Staging] Skipping duplicate product: woo-${wooProduct.id}`);
+              skippedDuplicates++;
+              continue;
+            }
+            
+            // Transform product for staging
+            const aveenixProduct = await this.transformToAveenixProduct(wooProduct);
+            
+            // CRITICAL: Set approval status to 'pending' for staging workflow
+            aveenixProduct.approvalStatus = 'pending';
+            
+            // Fetch and apply authentic reviews
+            const wooReviews = await this.fetchProductReviews(wooProduct.id);
+            if (wooReviews.length > 0) {
+              const totalRating = wooReviews.reduce((sum, review) => sum + review.rating, 0);
+              const averageRating = totalRating / wooReviews.length;
+              aveenixProduct.rating = Math.round(averageRating * 10) / 10;
+              aveenixProduct.reviewCount = wooReviews.length;
+            } else {
+              aveenixProduct.rating = null;
+              aveenixProduct.reviewCount = 0;
+            }
+            
+            // Save to staging (with pending status)
+            const stagedProduct = await storage.createProduct(aveenixProduct);
+            stagedProducts.push(stagedProduct);
+            
+            console.log(`[Staging] ✅ Staged product: ${stagedProduct.name} (Status: ${stagedProduct.approvalStatus})`);
+            
+          } catch (productError) {
+            console.error(`[Staging] Error staging product ${wooProduct.name}:`, productError);
+          }
+        }
+      }
+      
+      return {
+        success: true,
+        imported: wooProducts.length,
+        saved: stagedProducts.length,
+        skipped: skippedDuplicates,
+        products: stagedProducts,
+        message: `Staged ${stagedProducts.length} products for approval, skipped ${skippedDuplicates} duplicates`,
+        page,
+        perPage,
+        hasMore: wooProducts.length === perPage,
+      };
+    } catch (error) {
+      console.error('Error in importProductsToStaging:', error);
+      throw error;
+    }
+  }
 }

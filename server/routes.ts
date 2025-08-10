@@ -993,6 +993,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // WORKFLOW CORRECTIVE ACTION: Reset products from published to pending for testing approval workflow
+  app.post('/api/product-management/reset-workflow-test', async (req, res) => {
+    try {
+      const { limit = 50 } = req.body;
+      
+      // Get recently published products (last 100)
+      const recentPublished = await db.select({ id: products.id })
+        .from(products)
+        .where(eq(products.approvalStatus, 'published'))
+        .orderBy(desc(products.createdAt))
+        .limit(limit);
+      
+      if (recentPublished.length === 0) {
+        return res.json({ 
+          success: true, 
+          message: 'No published products found to reset',
+          resetCount: 0 
+        });
+      }
+      
+      const productIds = recentPublished.map(p => p.id);
+      
+      // Reset them to pending status for workflow testing
+      const resetCount = await storage.reconsiderProducts(productIds);
+      
+      res.json({
+        success: true,
+        message: `Reset ${resetCount} products from 'published' to 'pending' for approval workflow testing`,
+        resetCount,
+        productIds: productIds.slice(0, 10) // Show first 10 IDs
+      });
+    } catch (error) {
+      console.error('Error resetting workflow test products:', error);
+      res.status(500).json({ error: 'Failed to reset products for workflow testing' });
+    }
+  });
+
   // Auto Import API endpoint
   app.post('/api/woocommerce/auto-import', async (req, res) => {
     try {
@@ -1010,33 +1047,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           status: 'active'
         };
         
-        // Start the background process
-        setInterval(async () => {
-          try {
-            console.log('[Auto Import] Running background import cycle...');
-            
-            // Fetch new products from WooCommerce
-            const wooProducts = await wooCommerceService.fetchProducts(1, config.batchSize);
-            
-            if (wooProducts.length > 0) {
-              console.log(`[Auto Import] Found ${wooProducts.length} products to process`);
-              
-              // Import new products automatically
-              for (const wooProduct of wooProducts) {
-                try {
-                  const transformedProduct = await wooCommerceService.transformToAveenixProduct(wooProduct);
-                  transformedProduct.approvalStatus = 'pending'; // Auto-imported products go to pending
-                  await storage.createProduct(transformedProduct);
-                  console.log(`[Auto Import] Created product: ${transformedProduct.name}`);
-                } catch (productError) {
-                  console.error('[Auto Import] Error importing product:', productError);
-                }
-              }
-            }
-          } catch (cycleError) {
-            console.error('[Auto Import] Background cycle error:', cycleError);
-          }
-        }, config.interval);
+        // DISABLED: Auto-import temporarily stopped to fix workflow issues
+        console.log('[Auto Import] Auto-import disabled - workflow needs to be fixed first');
         
         res.json({
           success: true,
@@ -1059,13 +1071,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Import WooCommerce products to AVEENIX (legacy endpoint)
+  // Import WooCommerce products to AVEENIX (FIXED: Now uses proper approval workflow)
   app.post('/api/woocommerce/import', async (req, res) => {
     try {
       const page = parseInt(req.body.page) || 1;
       const perPage = parseInt(req.body.per_page) || 20;
       
-      const result = await wooCommerceService.importProducts(page, perPage, true);
+      // Use the new staging workflow instead of direct import
+      const result = await wooCommerceService.importProductsToStaging(page, perPage);
       console.log('Import result:', { imported: result.imported, saved: result.saved });
       res.json(result);
     } catch (error) {
@@ -1098,7 +1111,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Product Management API Routes
   app.get('/api/product-management/products', async (req, res) => {
     try {
-      const status = req.query.status as string || 'pending';
+      const status = req.query.status as string || 'all';
       
       // Set cache-busting headers to ensure fresh data after imports
       res.set({
