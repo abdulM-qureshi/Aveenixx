@@ -88,20 +88,23 @@ export class WooCommerceService {
       .replace(/\(as of[^)]*\)/gi, '')
       .replace(/– Details/gi, '')
       .replace(/\$[\d,]+\.?\d*/g, '') // Remove any standalone prices
-      // Remove raw HTML artifacts that appear in descriptions
-      .replace(/<p>\s*<span[^>]*style="[^"]*"[^>]*>/gi, '')
+      // Remove raw HTML artifacts that appear in descriptions - more aggressive cleaning
+      .replace(/<p[^>]*>\s*<span[^>]*style="[^"]*"[^>]*>/gi, '')
       .replace(/<\/span>\s*<\/p>/gi, '')
       .replace(/<span[^>]*style="[^"]*"[^>]*>/gi, '')
       .replace(/<\/span>/gi, '')
       .replace(/<p[^>]*>\s*<\/p>/gi, '')
       .replace(/<br\s*\/?>\s*<br\s*\/?>/g, '<br>')
-      // Clean up styling elements completely
+      // Clean up styling elements completely - remove any leftover HTML tags
       .replace(/style="[^"]*"/gi, '')
       .replace(/color:#[^;]*;?/gi, '')
+      .replace(/<p[^>]*>/gi, '')
+      .replace(/<\/p>/gi, '')
+      .replace(/<span[^>]*>/gi, '')
+      .replace(/<\/span>/gi, '')
       // Remove empty and malformed elements
       .replace(/<[^>]+>\s*<\/[^>]+>/g, '')
-      .replace(/<p>\s*<\/p>/g, '')
-      .replace(/<div>\s*<\/div>/g, '')
+      .replace(/^\s*<[^>]*>\s*$/gm, '')  // Remove lines that only contain HTML tags
       // Clean whitespace and normalize
       .replace(/\s+/g, ' ')
       .replace(/>\s+</g, '><')

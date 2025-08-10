@@ -1356,23 +1356,7 @@ export default function ProductDetailPage() {
                 <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4">
                   <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-3">Shipping & Delivery</h4>
                   
-                  {/* Delivery Options */}
-                  <div className="space-y-2 mb-4">
-                    <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded">
-                      <div className="flex items-center">
-                        <Truck className="w-4 h-4 text-green-600 mr-2" />
-                        <span className="text-sm">Standard Shipping (5-7 days)</span>
-                      </div>
-                      <span className="text-sm font-semibold text-green-600">FREE</span>
-                    </div>
-                    <div className="flex items-center justify-between p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded">
-                      <div className="flex items-center">
-                        <Zap className="w-4 h-4 text-orange-600 mr-2" />
-                        <span className="text-sm">Express Shipping (2-3 days)</span>
-                      </div>
-                      <span className="text-sm font-semibold">$19.99</span>
-                    </div>
-                  </div>
+
 
                   {/* Fast Shipping Banner */}
                   {product?.shippingInfo && (
@@ -1511,16 +1495,7 @@ export default function ProductDetailPage() {
                       </div>
                       <p className="text-xs text-gray-600 dark:text-gray-400">One-time payment</p>
                     </div>
-                    <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <span className="text-sm font-medium">Pay in 4</span>
-                          <span className="text-xs text-green-600 ml-2 bg-green-100 dark:bg-green-900/40 px-1.5 py-0.5 rounded">Interest-free</span>
-                        </div>
-                        <span className="text-lg font-bold">${(currentPrice * quantity / 4).toFixed(2)}</span>
-                      </div>
-                      <p className="text-xs text-gray-600 dark:text-gray-400">Every 2 weeks</p>
-                    </div>
+
                   </div>
                 </div>
 
@@ -1927,33 +1902,30 @@ export default function ProductDetailPage() {
                   <h3 className="text-xl font-semibold mb-4">Shipping Information</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-3">
-                      <div className="flex items-center space-x-3">
-                        <Truck className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                        <div>
-                          <h4 className="font-medium">Free Standard Shipping</h4>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            5-7 business days
-                          </p>
+                      {/* Only show authentic WooCommerce shipping data if available */}
+                      {product?.shippingInfo ? (
+                        <div className="flex items-center space-x-3">
+                          <Truck className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                          <div>
+                            <h4 className="font-medium">
+                              {product.shippingInfo.freeShipping ? 'Free Shipping' : `Shipping: $${product.shippingInfo.cost}`}
+                            </h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                              Estimated delivery time varies by location
+                            </p>
+                          </div>
                         </div>
-                      </div>
-                      <div className="flex items-center space-x-3">
-                        <Truck className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                        <div>
-                          <h4 className="font-medium">Express Shipping - $9.99</h4>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            2-3 business days
-                          </p>
+                      ) : (
+                        <div className="flex items-center space-x-3">
+                          <Truck className="w-5 h-5 text-gray-400" />
+                          <div>
+                            <h4 className="font-medium text-gray-500">Shipping Information</h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                              Contact seller for shipping details
+                            </p>
+                          </div>
                         </div>
-                      </div>
-                      <div className="flex items-center space-x-3">
-                        <Truck className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                        <div>
-                          <h4 className="font-medium">Overnight Shipping - $19.99</h4>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Next business day
-                          </p>
-                        </div>
-                      </div>
+                      )}
                     </div>
                     
                     <div className="space-y-3">
