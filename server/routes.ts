@@ -21,6 +21,41 @@ import { db } from "./db";
 import { categories } from "../shared/schema";
 import { sql, asc, eq } from "drizzle-orm";
 
+// Smart Import Automation Service
+let smartImportInterval: NodeJS.Timeout | null = null;
+let smartImportConfig: any = null;
+
+function startSmartImportAutomation(config: any) {
+  // Stop existing automation if running
+  stopSmartImportAutomation();
+  
+  smartImportConfig = config;
+  console.log(`[Smart Import] Starting automation: ${config.batchSize} products every ${config.intervalMinutes} minutes`);
+  
+  smartImportInterval = setInterval(async () => {
+    try {
+      console.log(`[Smart Import] Auto-importing ${config.batchSize} products...`);
+      
+      // Import products from WooCommerce to preview stage
+      const wooCommerceService = new WooCommerceService();
+      const result = await wooCommerceService.importProductsToStaging(1, config.batchSize);
+      
+      console.log(`[Smart Import] Auto-imported ${result.imported} products to preview stage`);
+    } catch (error) {
+      console.error('[Smart Import] Automation error:', error);
+    }
+  }, config.interval);
+}
+
+function stopSmartImportAutomation() {
+  if (smartImportInterval) {
+    clearInterval(smartImportInterval);
+    smartImportInterval = null;
+    console.log('[Smart Import] Automation stopped');
+  }
+  smartImportConfig = null;
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize database with sample data
   app.post('/api/seed-data', async (req, res) => {
@@ -1038,42 +1073,57 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auto Import API endpoint
   app.post('/api/woocommerce/auto-import', async (req, res) => {
     try {
-      const { enabled, interval, batchSize } = req.body;
+      const { enabled, interval, intervalMinutes, batchSize } = req.body;
       
       if (enabled) {
-        console.log(`[Auto Import] Starting background import - Interval: ${interval}ms, Batch: ${batchSize}`);
+        // Use intervalMinutes if provided, otherwise fall back to interval (in ms)
+        const intervalMs = intervalMinutes ? intervalMinutes * 60 * 1000 : (interval || 300000);
+        const batch = batchSize || 10;
+        
+        console.log(`[Smart Import] Starting automation - ${batch} product(s) every ${intervalMinutes || Math.floor((interval || 300000)/60000)} minute(s)`);
         
         // Store auto-import configuration
         const config = {
           enabled: true,
-          interval: interval || 300000, // 5 minutes default
-          batchSize: batchSize || 10,
+          interval: intervalMs,
+          intervalMinutes: intervalMinutes || Math.floor(intervalMs / 60000),
+          batchSize: batch,
           startedAt: new Date().toISOString(),
           status: 'active'
         };
         
-        // DISABLED: Auto-import temporarily stopped to fix workflow issues
-        console.log('[Auto Import] Auto-import disabled - workflow needs to be fixed first');
+        // Start the automation service
+        startSmartImportAutomation(config);
         
         res.json({
           success: true,
-          message: 'Auto Import (Background) started successfully',
+          message: `Smart Import automation started: ${batch} product(s) every ${config.intervalMinutes} minute(s)`,
           config
         });
       } else {
+        stopSmartImportAutomation();
         res.json({
           success: true,
-          message: 'Auto Import disabled',
+          message: 'Smart Import automation disabled',
           config: { enabled: false }
         });
       }
     } catch (error) {
-      console.error('Auto Import API error:', error);
+      console.error('Smart Import API error:', error);
       res.status(500).json({
         success: false,
-        error: error instanceof Error ? error.message : 'Auto Import setup failed'
+        error: error instanceof Error ? error.message : 'Smart Import setup failed'
       });
     }
+  });
+
+  // Get Smart Import automation status
+  app.get('/api/woocommerce/auto-import/status', (req, res) => {
+    res.json({
+      success: true,
+      config: smartImportConfig,
+      isRunning: smartImportInterval !== null
+    });
   });
 
   // Import WooCommerce products to AVEENIX (FIXED: Now uses proper approval workflow)

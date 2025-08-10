@@ -468,6 +468,16 @@ export default function ProductManagement() {
   });
   const [contextualFilter, setContextualFilter] = useState(false);
   
+  // Smart Import automation status
+  const [automationStatus, setAutomationStatus] = useState<{
+    isRunning: boolean;
+    config?: {
+      batchSize: number;
+      intervalMinutes: number;
+      startedAt: string;
+    } | null;
+  }>({ isRunning: false, config: null });
+  
   // State for product detail modal
   const [productDetailModal, setProductDetailModal] = useState<{ 
     open: boolean; 
@@ -683,6 +693,28 @@ export default function ProductManagement() {
       fetchPreviewProducts();
     }
   }, [importManagerStatus]);
+
+  // Fetch automation status on component mount and periodically
+  React.useEffect(() => {
+    const fetchAutomationStatus = async () => {
+      try {
+        const response = await fetch('/api/woocommerce/auto-import/status');
+        const data = await response.json();
+        if (data.success) {
+          setAutomationStatus({
+            isRunning: data.isRunning,
+            config: data.config
+          });
+        }
+      } catch (error) {
+        console.error('Error fetching automation status:', error);
+      }
+    };
+
+    fetchAutomationStatus();
+    const interval = setInterval(fetchAutomationStatus, 10000); // Check every 10 seconds
+    return () => clearInterval(interval);
+  }, []);
 
   const handleSelectPreviewProduct = (productId: string) => {
     setSelectedPreviewProducts(prev => {
@@ -3180,6 +3212,15 @@ export default function ProductManagement() {
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
+                          {/* Smart Import Automation Status Indicator */}
+                          {automationStatus.isRunning && automationStatus.config && (
+                            <div className="flex items-center gap-2 px-3 py-1 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+                              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+                              <span className="text-xs text-green-700 dark:text-green-300 font-medium">
+                                Auto-importing {automationStatus.config.batchSize} product{automationStatus.config.batchSize > 1 ? 's' : ''} every {automationStatus.config.intervalMinutes} min
+                              </span>
+                            </div>
+                          )}
                           <div className="flex gap-2">
                             <Button 
                               onClick={() => {
@@ -5752,24 +5793,74 @@ export default function ProductManagement() {
             </Button>
             <Button
               onClick={async () => {
-                // Save automation rules (implement API call here)
-                toast({
-                  title: "Settings Saved",
-                  description: "Automation rules have been updated successfully.",
-                });
-                setAutomationSettingsDialog({ open: false });
-                
-                // Execute Smart Import with saved automation rules
-                const autoApproveProducts = previewProducts.filter(p => p.automationAction === 'auto-approve');
-                const autoPendingProducts = previewProducts.filter(p => p.automationAction === 'auto-pending');
-                
-                if (autoApproveProducts.length > 0 || autoPendingProducts.length > 0) {
-                  await executeAutomatedImport(autoApproveProducts, autoPendingProducts);
-                } else {
+                try {
+                  // Save automation rules and enable backend auto-import if Auto-Import is enabled
+                  if (automationRules.autoImport.enabled) {
+                    // Enable backend auto-import with the configured settings
+                    const autoImportResponse = await fetch('/api/woocommerce/auto-import', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        enabled: true,
+                        batchSize: automationRules.autoImport.batchSize,
+                        intervalMinutes: automationRules.autoImport.interval
+                      })
+                    });
+                    
+                    if (!autoImportResponse.ok) {
+                      throw new Error('Failed to enable auto-import');
+                    }
+                    
+                    toast({
+                      title: "Smart Import Automation Started",
+                      description: `Auto-importing ${automationRules.autoImport.batchSize} product every ${automationRules.autoImport.interval} minute(s)`,
+                    });
+                  } else {
+                    // Disable backend auto-import if not enabled
+                    await fetch('/api/woocommerce/auto-import', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ enabled: false })
+                    });
+                    
+                    toast({
+                      title: "Settings Saved",
+                      description: "Automation rules updated. Auto-import disabled.",
+                    });
+                  }
+                  
+                  setAutomationSettingsDialog({ open: false });
+                  
+                  // Refresh automation status immediately
+                  setTimeout(async () => {
+                    try {
+                      const response = await fetch('/api/woocommerce/auto-import/status');
+                      const data = await response.json();
+                      if (data.success) {
+                        setAutomationStatus({
+                          isRunning: data.isRunning,
+                          config: data.config
+                        });
+                      }
+                    } catch (error) {
+                      console.error('Error refreshing automation status:', error);
+                    }
+                  }, 1000);
+                  
+                  // Execute immediate Smart Import with current preview products
+                  const autoApproveProducts = previewProducts.filter(p => p.automationAction === 'auto-approve');
+                  const autoPendingProducts = previewProducts.filter(p => p.automationAction === 'auto-pending');
+                  
+                  if (autoApproveProducts.length > 0 || autoPendingProducts.length > 0) {
+                    await executeAutomatedImport(autoApproveProducts, autoPendingProducts);
+                  }
+                  
+                } catch (error) {
+                  console.error('Error saving automation settings:', error);
                   toast({
-                    title: "Smart Import Ready",
-                    description: "Automation settings saved. Apply confidence thresholds to products and try again.",
-                    variant: "default",
+                    title: "Error",
+                    description: "Failed to save automation settings. Please try again.",
+                    variant: "destructive",
                   });
                 }
               }}
