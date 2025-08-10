@@ -2760,6 +2760,16 @@ export default function ProductManagement() {
                         <Download className="w-4 h-4 mr-2" />
                         {selectedImportOption === 'auto' ? 'Start Auto Import' : 'Download Products'}
                       </Button>
+                      <Button
+                        className="h-9 px-2 text-xs font-medium"
+                        variant="outline"
+                        onClick={() => {
+                          console.log('Force opening custom dialog');
+                          setShowCustomInput(true);
+                        }}
+                      >
+                        Test Custom
+                      </Button>
                     </div>
                   </div>
                 </div>
@@ -5841,7 +5851,7 @@ export default function ProductManagement() {
 
       {/* Custom Quantity Input Dialog */}
       <Dialog open={showCustomInput} onOpenChange={setShowCustomInput}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-md" style={{ zIndex: 9999 }}>
           <DialogHeader>
             <DialogTitle>Custom Product Import</DialogTitle>
             <DialogDescription>
@@ -5881,7 +5891,7 @@ export default function ProductManagement() {
 
       {/* Auto-Import Configuration Dialog */}
       <Dialog open={showAutoImportDialog} onOpenChange={setShowAutoImportDialog}>
-        <DialogContent className="sm:max-w-lg">
+        <DialogContent className="sm:max-w-lg" style={{ zIndex: 9999 }}>
           <DialogHeader>
             <DialogTitle>Auto-Import Configuration</DialogTitle>
             <DialogDescription>
