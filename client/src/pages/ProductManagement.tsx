@@ -517,13 +517,13 @@ export default function ProductManagement() {
   const [selectedImportOption, setSelectedImportOption] = useState('10');
   const [importingSelected, setImportingSelected] = useState(false);
   
-  // Enhanced auto-import controls
+  // Enhanced auto-download controls
   const [customQuantity, setCustomQuantity] = useState('');
-  const [autoImportInterval, setAutoImportInterval] = useState('5'); // minutes
-  const [autoImportBatchSize, setAutoImportBatchSize] = useState('10'); // products per batch
-  const [autoImportEnabled, setAutoImportEnabled] = useState(false);
+  const [autoDownloadInterval, setAutoDownloadInterval] = useState('5'); // minutes
+  const [autoDownloadBatchSize, setAutoDownloadBatchSize] = useState('10'); // products per batch
+  const [autoDownloadEnabled, setAutoDownloadEnabled] = useState(false);
   const [showCustomInput, setShowCustomInput] = useState(false);
-  const [showAutoImportDialog, setShowAutoImportDialog] = useState(false);
+  const [showAutoDownloadDialog, setShowAutoDownloadDialog] = useState(false);
 
   // Debug the dialog states
   React.useEffect(() => {
@@ -531,8 +531,8 @@ export default function ProductManagement() {
   }, [showCustomInput]);
 
   React.useEffect(() => {
-    console.log('Auto import dialog state:', showAutoImportDialog);
-  }, [showAutoImportDialog]);
+    console.log('Auto download dialog state:', showAutoDownloadDialog);
+  }, [showAutoDownloadDialog]);
 
   const [isProcessing, setIsProcessing] = useState(false);
   
@@ -709,7 +709,7 @@ export default function ProductManagement() {
       
       if (selectedImportOption === 'auto') {
         console.log('Opening auto import dialog');
-        setShowAutoImportDialog(true);
+        setShowAutoDownloadDialog(true);
       } else if (selectedImportOption === 'custom') {
         console.log('Opening custom input dialog');
         setShowCustomInput(true);
@@ -740,9 +740,9 @@ export default function ProductManagement() {
     }
   };
 
-  const handleAutoImportStart = async () => {
-    const intervalMs = parseInt(autoImportInterval) * 60 * 1000;
-    const batchSize = parseInt(autoImportBatchSize);
+  const handleAutoDownloadStart = async () => {
+    const intervalMs = parseInt(autoDownloadInterval) * 60 * 1000;
+    const batchSize = parseInt(autoDownloadBatchSize);
     
     try {
       const response = await fetch('/api/woocommerce/auto-import', {
@@ -756,27 +756,27 @@ export default function ProductManagement() {
       });
       
       if (response.ok) {
-        setAutoImportEnabled(true);
-        setShowAutoImportDialog(false);
+        setAutoDownloadEnabled(true);
+        setShowAutoDownloadDialog(false);
         // Reset dropdown to default option after auto import setup
         setSelectedImportOption('20');
         toast({
-          title: "Auto Import Started",
-          description: `Background import will check for new products every ${autoImportInterval} minutes.`,
+          title: "Auto Download Started",
+          description: `Background download will check for new products every ${autoDownloadInterval} minutes.`,
         });
       } else {
-        throw new Error('Failed to enable auto import');
+        throw new Error('Failed to enable auto download');
       }
     } catch (error) {
       toast({
-        title: "Auto Import Failed",
-        description: error instanceof Error ? error.message : 'Failed to start auto import',
+        title: "Auto Download Failed",
+        description: error instanceof Error ? error.message : 'Failed to start auto download',
         variant: "destructive",
       });
     }
   };
 
-  const handleAutoImportStop = async () => {
+  const handleAutoDownloadStop = async () => {
     try {
       const response = await fetch('/api/woocommerce/auto-import', {
         method: 'POST',
@@ -785,18 +785,18 @@ export default function ProductManagement() {
       });
       
       if (response.ok) {
-        setAutoImportEnabled(false);
+        setAutoDownloadEnabled(false);
         toast({
-          title: "Auto Import Stopped",
-          description: "Background import has been disabled.",
+          title: "Auto Download Stopped",
+          description: "Background download has been disabled.",
         });
       } else {
-        throw new Error('Failed to disable auto import');
+        throw new Error('Failed to disable auto download');
       }
     } catch (error) {
       toast({
         title: "Stop Failed",
-        description: error instanceof Error ? error.message : 'Failed to stop auto import',
+        description: error instanceof Error ? error.message : 'Failed to stop auto download',
         variant: "destructive",
       });
     }
@@ -2780,7 +2780,7 @@ export default function ProductManagement() {
                             setShowCustomInput(true);
                           } else if (e.target.value === 'auto') {
                             console.log('Opening auto dialog immediately');
-                            setShowAutoImportDialog(true);
+                            setShowAutoDownloadDialog(true);
                           }
                         }}
                       >
@@ -2789,7 +2789,7 @@ export default function ProductManagement() {
                         <option value="50">50 Products</option>
                         <option value="100">100 Products</option>
                         <option value="custom">Custom...</option>
-                        <option value="auto">Auto (Every {getIntervalLabel(autoImportInterval)})</option>
+                        <option value="auto">Auto (Every {getIntervalLabel(autoDownloadInterval)})</option>
                       </select>
                       <Button
                         className="h-9 px-4 text-sm font-medium whitespace-nowrap hover:opacity-90 transition-opacity"
@@ -2797,7 +2797,7 @@ export default function ProductManagement() {
                         onClick={handleDownloadProducts}
                       >
                         <Download className="w-4 h-4 mr-2" />
-                        {selectedImportOption === 'auto' ? 'Start Auto Import' : 'Download Products'}
+                        {selectedImportOption === 'auto' ? 'Start Auto Download' : 'Download Products'}
                       </Button>
 
                     </div>
@@ -5920,20 +5920,20 @@ export default function ProductManagement() {
       </Dialog>
 
       {/* Auto-Import Configuration Dialog */}
-      <Dialog open={showAutoImportDialog} onOpenChange={setShowAutoImportDialog}>
+      <Dialog open={showAutoDownloadDialog} onOpenChange={setShowAutoDownloadDialog}>
         <DialogContent className="sm:max-w-lg" style={{ zIndex: 9999 }}>
           <DialogHeader>
-            <DialogTitle>Auto-Import Configuration</DialogTitle>
+            <DialogTitle>Auto-Download Configuration</DialogTitle>
             <DialogDescription>
-              Configure automatic background import settings. Products will be imported and processed according to AI automation rules.
+              Configure automatic background download settings. Products will be downloaded and processed according to AI automation rules.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <label className="text-sm font-medium">Import Interval</label>
+              <label className="text-sm font-medium">Download Interval</label>
               <select
-                value={autoImportInterval}
-                onChange={(e) => setAutoImportInterval(e.target.value)}
+                value={autoDownloadInterval}
+                onChange={(e) => setAutoDownloadInterval(e.target.value)}
                 className="w-full mt-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-500"
               >
                 <optgroup label="Testing & Development">
@@ -5968,8 +5968,8 @@ export default function ProductManagement() {
             <div>
               <label className="text-sm font-medium">Products per Batch</label>
               <select
-                value={autoImportBatchSize}
-                onChange={(e) => setAutoImportBatchSize(e.target.value)}
+                value={autoDownloadBatchSize}
+                onChange={(e) => setAutoDownloadBatchSize(e.target.value)}
                 className="w-full mt-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-500"
               >
                 <option value="5">5 Products</option>
@@ -5984,41 +5984,41 @@ export default function ProductManagement() {
               </select>
             </div>
             <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-md">
-              <h4 className="text-sm font-medium text-blue-800 dark:text-blue-200 mb-2">Auto-Import Features:</h4>
+              <h4 className="text-sm font-medium text-blue-800 dark:text-blue-200 mb-2">Auto-Download Features:</h4>
               <ul className="text-xs text-blue-700 dark:text-blue-300 space-y-1">
-                <li>• Imports {autoImportBatchSize} products every {getIntervalLabel(autoImportInterval)}</li>
+                <li>• Downloads {autoDownloadBatchSize} products every {getIntervalLabel(autoDownloadInterval)}</li>
                 <li>• Applies AI categorization and confidence scoring</li>
                 <li>• Routes products based on automation rules</li>
-                <li>• Skips already imported products</li>
+                <li>• Skips already downloaded products</li>
                 <li>• Respects API rate limits</li>
               </ul>
             </div>
-            {autoImportEnabled && (
+            {autoDownloadEnabled && (
               <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-md">
                 <p className="text-sm text-green-800 dark:text-green-200">
-                  ✅ Auto-Import is running: {autoImportBatchSize} products every {getIntervalLabel(autoImportInterval)}.
+                  ✅ Auto-Download is running: {autoDownloadBatchSize} products every {getIntervalLabel(autoDownloadInterval)}.
                 </p>
                 <Button
                   variant="outline"
-                  onClick={handleAutoImportStop}
+                  onClick={handleAutoDownloadStop}
                   className="mt-2 text-red-600 border-red-300 hover:bg-red-50"
                 >
-                  Stop Auto-Import
+                  Stop Auto-Download
                 </Button>
               </div>
             )}
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setShowAutoImportDialog(false)}>
+            <Button variant="outline" onClick={() => setShowAutoDownloadDialog(false)}>
               Cancel
             </Button>
             <Button 
-              onClick={handleAutoImportStart}
+              onClick={handleAutoDownloadStart}
               style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
-              disabled={autoImportEnabled}
+              disabled={autoDownloadEnabled}
             >
               <Play className="w-4 h-4 mr-2" />
-              Start Auto-Import
+              Start Auto-Download
             </Button>
           </DialogFooter>
         </DialogContent>
