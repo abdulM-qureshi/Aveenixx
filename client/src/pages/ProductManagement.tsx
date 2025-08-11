@@ -696,9 +696,37 @@ export default function ProductManagement() {
   // Auto-load preview products when import manager status changes to preview
   React.useEffect(() => {
     if (importManagerStatus === 'preview' && previewProducts.length === 0 && !previewLoading) {
-      fetchPreviewProducts();
+      // Check if we have database products with 'preview' status first
+      const previewDbProducts = allProducts?.filter(product => product.approvalStatus === 'preview') || [];
+      
+      if (previewDbProducts.length > 0) {
+        // Convert database products to preview format and show them
+        const convertedProducts = previewDbProducts.map(product => ({
+          wooId: product.externalId,
+          name: product.name,
+          price: product.price,
+          originalPrice: product.originalPrice || product.price,
+          shortDescription: product.description || '',
+          description: product.description || '',
+          category: product.category,
+          imageUrl: product.imageUrl,
+          rating: product.rating,
+          reviewCount: product.reviewCount,
+          status: 'imported', // Mark as already imported
+          confidenceScore: 100, // High confidence for imported products
+          aiSuggestedCategory: product.category,
+          automationAction: 'imported',
+          suggestedStatus: 'preview'
+        }));
+        
+        setPreviewProducts(convertedProducts);
+        setSelectedPreviewProducts([]);
+      } else {
+        // No database products, fetch from WooCommerce API
+        fetchPreviewProducts();
+      }
     }
-  }, [importManagerStatus]);
+  }, [importManagerStatus, allProducts]);
 
   // Fetch automation status on component mount and periodically (respects polling control)
   React.useEffect(() => {
@@ -878,8 +906,7 @@ export default function ProductManagement() {
         await queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
         await queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
         
-        // Refresh the preview section to show updated counts
-        await fetchPreviewProducts();
+        // Don't refresh from WooCommerce API after import - keep database products visible
         
         const savedCount = data.saved || 0;
         const skippedCount = data.skipped || 0;
@@ -2563,7 +2590,11 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'preview' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Eye className="w-4 h-4 mr-2" />
-                    Preview ({previewProducts.length})
+                    Preview ({(() => {
+                      // Show database products count if they exist, otherwise preview products
+                      const previewDbProducts = allProducts?.filter(product => product.approvalStatus === 'preview') || [];
+                      return previewDbProducts.length > 0 ? previewDbProducts.length : previewProducts.length;
+                    })()})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'pricing' ? 'default' : 'outline'}
