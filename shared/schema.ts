@@ -14,6 +14,7 @@ export const notificationTypeEnum = pgEnum("notification_type", ["order", "messa
 export const notificationPriorityEnum = pgEnum("notification_priority", ["low", "medium", "high", "urgent"]);
 export const movementTypeEnum = pgEnum("movement_type", ["in", "out", "transfer", "adjustment", "return", "loss"]);
 export const stockStatusEnum = pgEnum("stock_status", ["in_stock", "low_stock", "out_of_stock", "overstock"]);
+export const affiliatePlatformEnum = pgEnum("affiliate_platform", ["amazon", "aliexpress", "walmart", "ebay", "shopify"]);
 
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
@@ -1422,3 +1423,37 @@ export type InventoryDashboardStats = {
   alertsCount: number;
   todaysMovements: number;
 };
+
+// Amazon Affiliate Commission Rates Table
+export const affiliateCommissionRates = pgTable("affiliate_commission_rates", {
+  id: serial("id").primaryKey(),
+  platform: affiliatePlatformEnum("platform").default("amazon").notNull(),
+  categoryName: text("category_name").notNull(), // Amazon category name
+  categoryPath: text("category_path"), // Full category hierarchy path
+  commissionRate: decimal("commission_rate", { precision: 5, scale: 2 }).notNull(), // Percentage (e.g., 2.50 for 2.5%)
+  
+  // Override capabilities for promotional rates
+  isPromotional: boolean("is_promotional").default(false),
+  promotionalRate: decimal("promotional_rate", { precision: 5, scale: 2 }), 
+  promotionalStartDate: timestamp("promotional_start_date"),
+  promotionalEndDate: timestamp("promotional_end_date"),
+  
+  // Metadata
+  isActive: boolean("is_active").default(true),
+  lastUpdated: timestamp("last_updated").defaultNow(),
+  source: text("source").default("amazon_associates"), // Data source
+  notes: text("notes"), // Additional notes about the rate
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  platformCategoryIdx: index("affiliate_rates_platform_category_idx").on(table.platform, table.categoryName),
+  categoryPathIdx: index("affiliate_rates_category_path_idx").on(table.categoryPath),
+  isActiveIdx: index("affiliate_rates_is_active_idx").on(table.isActive),
+}));
+
+// Insert and Select schemas for commission rates
+export const insertAffiliateCommissionRateSchema = createInsertSchema(affiliateCommissionRates);
+export const selectAffiliateCommissionRateSchema = createInsertSchema(affiliateCommissionRates);
+export type AffiliateCommissionRate = typeof affiliateCommissionRates.$inferSelect;
+export type InsertAffiliateCommissionRate = typeof affiliateCommissionRates.$inferInsert;

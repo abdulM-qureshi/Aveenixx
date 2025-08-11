@@ -111,6 +111,7 @@ import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
 import { motion, AnimatePresence } from 'framer-motion';
 import { QualityControlSettings } from '@/components/QualityControlSettings';
+import { CommissionCalculator } from '@/components/CommissionCalculator';
 
 
 interface Product {
@@ -3289,17 +3290,26 @@ export default function ProductManagement() {
                                           </div>
                                         </div>
                                         
-                                        {/* Profit Calculation */}
-                                        <div className="flex justify-between items-center text-xs">
-                                          <span className="text-gray-600 dark:text-gray-400">
-                                            Profit:
-                                          </span>
-                                          <span className="font-medium">
-                                            ${product.costPrice && product.price ? 
-                                              (parseFloat(product.price) - parseFloat(product.costPrice)).toFixed(2) : 
-                                              '0.00'
-                                            }
-                                          </span>
+                                        {/* Commission Calculator Integration */}
+                                        <div className="mt-3">
+                                          <CommissionCalculator
+                                            productId={product.id}
+                                            productName={product.name}
+                                            productPrice={parseFloat(product.price) || 0}
+                                            category={product.category}
+                                            productType={product.sourcePlatform === 'amazon' ? 'affiliate' : 'dropship'}
+                                            costPrice={product.costPrice ? parseFloat(product.costPrice) : undefined}
+                                            onSave={(data) => {
+                                              if (data.commissionRate !== undefined) {
+                                                console.log(`Commission rate updated to ${data.commissionRate}% for product ${product.id}`);
+                                              }
+                                              if (data.costPrice !== undefined) {
+                                                console.log(`Cost price updated to $${data.costPrice} for product ${product.id}`);
+                                              }
+                                              // Refresh product data after update
+                                              queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+                                            }}
+                                          />
                                         </div>
                                         
                                         {/* Action Buttons */}

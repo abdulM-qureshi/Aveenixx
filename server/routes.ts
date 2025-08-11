@@ -3772,5 +3772,147 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // ===== Commission API Routes =====
+  
+  // Import commission service
+  const { commissionService } = await import('./services/commissionService');
+  
+  // Seed default Amazon commission rates on startup (if not already done)
+  try {
+    await commissionService.seedDefaultRates();
+  } catch (error) {
+    console.error('Error seeding commission rates:', error);
+  }
+
+  // Get commission calculation for a single product
+  app.get('/api/products/:id/commission', async (req, res) => {
+    try {
+      const productId = req.params.id;
+      const calculation = await commissionService.calculateProductCommission(productId);
+      
+      if (!calculation) {
+        return res.status(404).json({ error: 'Product not found or commission calculation failed' });
+      }
+      
+      res.json(calculation);
+    } catch (error) {
+      console.error('Error calculating product commission:', error);
+      res.status(500).json({ error: 'Failed to calculate commission' });
+    }
+  });
+
+  // Calculate commission for multiple products (bulk)
+  app.post('/api/products/commission/bulk', async (req, res) => {
+    try {
+      const { productIds } = req.body;
+      
+      if (!Array.isArray(productIds) || productIds.length === 0) {
+        return res.status(400).json({ error: 'Product IDs array is required' });
+      }
+      
+      const calculations = await commissionService.calculateBulkCommissions(productIds);
+      res.json({ calculations, count: calculations.length });
+    } catch (error) {
+      console.error('Error calculating bulk commissions:', error);
+      res.status(500).json({ error: 'Failed to calculate bulk commissions' });
+    }
+  });
+
+  // Update commission rate for a product
+  app.put('/api/products/:id/commission-rate', async (req, res) => {
+    try {
+      const productId = req.params.id;
+      const { commissionRate } = req.body;
+      
+      if (typeof commissionRate !== 'number' || commissionRate < 0 || commissionRate > 100) {
+        return res.status(400).json({ error: 'Invalid commission rate. Must be between 0 and 100' });
+      }
+      
+      const success = await commissionService.updateProductCommissionRate(productId, commissionRate);
+      
+      if (success) {
+        res.json({ success: true, message: 'Commission rate updated successfully' });
+      } else {
+        res.status(500).json({ error: 'Failed to update commission rate' });
+      }
+    } catch (error) {
+      console.error('Error updating commission rate:', error);
+      res.status(500).json({ error: 'Failed to update commission rate' });
+    }
+  });
+
+  // Get all commission rates for admin interface
+  app.get('/api/commission-rates', async (req, res) => {
+    try {
+      const rates = await commissionService.getAllCommissionRates();
+      res.json(rates);
+    } catch (error) {
+      console.error('Error fetching commission rates:', error);
+      res.status(500).json({ error: 'Failed to fetch commission rates' });
+    }
+  });
+
+  // Update or create commission rate for a category
+  app.put('/api/commission-rates/:platform/:category', async (req, res) => {
+    try {
+      const { platform, category } = req.params;
+      const { 
+        commissionRate, 
+        isPromotional, 
+        promotionalRate, 
+        promotionalStartDate, 
+        promotionalEndDate 
+      } = req.body;
+      
+      if (!['amazon', 'aliexpress', 'walmart'].includes(platform)) {
+        return res.status(400).json({ error: 'Invalid platform' });
+      }
+      
+      if (typeof commissionRate !== 'number' || commissionRate < 0 || commissionRate > 100) {
+        return res.status(400).json({ error: 'Invalid commission rate' });
+      }
+      
+      const success = await commissionService.upsertCommissionRate(
+        platform as 'amazon' | 'aliexpress' | 'walmart',
+        decodeURIComponent(category),
+        commissionRate,
+        isPromotional,
+        promotionalRate,
+        promotionalStartDate ? new Date(promotionalStartDate) : undefined,
+        promotionalEndDate ? new Date(promotionalEndDate) : undefined
+      );
+      
+      if (success) {
+        res.json({ success: true, message: 'Commission rate updated successfully' });
+      } else {
+        res.status(500).json({ error: 'Failed to update commission rate' });
+      }
+    } catch (error) {
+      console.error('Error updating category commission rate:', error);
+      res.status(500).json({ error: 'Failed to update commission rate' });
+    }
+  });
+
+  // Get commission rate for a specific category
+  app.get('/api/commission-rates/:platform/:category', async (req, res) => {
+    try {
+      const { platform, category } = req.params;
+      
+      if (!['amazon', 'aliexpress', 'walmart'].includes(platform)) {
+        return res.status(400).json({ error: 'Invalid platform' });
+      }
+      
+      const rateInfo = await commissionService.getCommissionRate(
+        decodeURIComponent(category),
+        platform as 'amazon' | 'aliexpress' | 'walmart'
+      );
+      
+      res.json(rateInfo);
+    } catch (error) {
+      console.error('Error fetching commission rate:', error);
+      res.status(500).json({ error: 'Failed to fetch commission rate' });
+    }
+  });
+
   return httpServer;
 }
