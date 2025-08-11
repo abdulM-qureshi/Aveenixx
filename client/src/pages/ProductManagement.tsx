@@ -2988,11 +2988,18 @@ export default function ProductManagement() {
                     
                     {/* Real-time Updates Toggle */}
                     <DropdownMenuItem 
-                      onClick={() => setRealTimeUpdatesEnabled(!realTimeUpdatesEnabled)}
+                      onClick={() => {
+                        const newValue = !realTimeUpdatesEnabled;
+                        setRealTimeUpdatesEnabled(newValue);
+                        // Also control WooCommerce auto-import
+                        if (!newValue) {
+                          setAutoImport(false); // Stop WooCommerce automation when polling disabled
+                        }
+                      }}
                       className="flex items-center gap-2"
                     >
                       <Activity className="w-4 h-4" />
-                      Real-time Updates
+                      All Automation
                       <div className="ml-auto flex items-center">
                         <div 
                           className={`w-8 h-4 rounded-full transition-colors ${
