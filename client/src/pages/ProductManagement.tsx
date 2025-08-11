@@ -1313,47 +1313,8 @@ export default function ProductManagement() {
     },
   });
 
-  // WooCommerce import mutation
-  const importMutation = useMutation({
-    mutationFn: async ({ page, perPage }: { page: number; perPage: number }) => {
-      const response = await fetch('/api/woocommerce/import', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ page, per_page: perPage }),
-      });
-      return response.json();
-    },
-    onSuccess: (data) => {
-      if (data.success) {
-        setImportStatus('success');
-        toast({
-          title: "Import Successful",
-          description: `Successfully imported ${data.imported} products from WooCommerce.`,
-        });
-        // Add small delay then invalidate cache to ensure data is saved
-        setTimeout(() => {
-          queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
-          queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
-          queryClient.invalidateQueries({ queryKey: ['/api/woocommerce/imported-ids'] });
-        }, 100);
-      } else {
-        setImportStatus('error');
-        toast({
-          title: "Import Failed",
-          description: data.error || "Failed to import products.",
-          variant: "destructive",
-        });
-      }
-    },
-    onError: () => {
-      setImportStatus('error');
-      toast({
-        title: "Import Failed",
-        description: "An error occurred during import.",
-        variant: "destructive",
-      });
-    },
-  });
+  // WooCommerce import mutation - REMOVED: Manual imports now go through preview workflow
+  // All imports (both manual and smart) now use the preview → pending → approved → published workflow
 
   const handleSelectAll = () => {
     if (selectedProducts.length === products.length) {
@@ -1425,31 +1386,28 @@ export default function ProductManagement() {
       return;
     }
 
-    // Use regular batch import if no preview products selected
-    setImportStatus('importing');
+    // FIXED: Manual import now goes through preview workflow instead of bypassing it
+    // First, load preview products so user can see and select what to import
+    console.log('[Manual Import] Redirecting to preview workflow instead of direct import');
+    setImportStatus('idle');
     
-    // Determine effective batch size with validation
-    let effectiveBatchSize = batchSize;
-    if (customBatchSize) {
-      const customSize = parseInt(customBatchSize);
-      if (isNaN(customSize) || customSize < 1 || customSize > 500) {
-        toast({
-          title: "Invalid Batch Size",
-          description: "Custom batch size must be between 1 and 500.",
-          variant: "destructive",
-        });
-        setImportStatus('idle');
-        return;
-      }
-      effectiveBatchSize = customSize;
+    toast({
+      title: "Loading Preview",
+      description: "Fetching products for preview before import...",
+    });
+    
+    // Switch to preview mode and load products
+    setImportManagerStatus('preview');
+    
+    // Auto-load preview products
+    if (previewProducts.length === 0) {
+      fetchPreviewProducts();
+    } else {
+      toast({
+        title: "Preview Ready",
+        description: `${previewProducts.length} products available for selection. Choose products to import.`,
+      });
     }
-    
-    // Set progress tracking
-    setImportProgress({ current: 0, total: effectiveBatchSize, processing: true });
-    
-    console.log(`[Import] Starting import with batch size: ${effectiveBatchSize}, Auto-import: ${autoImport ? 'enabled' : 'disabled'}`);
-    
-    importMutation.mutate({ page: currentPage, perPage: effectiveBatchSize });
   };
 
   // Auto-import functionality with conflict resolution
