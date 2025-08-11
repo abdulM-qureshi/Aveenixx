@@ -1176,8 +1176,11 @@ export default function ProductManagement() {
         setSelectedPreviewProducts([]);
         // Switch to Pricing tab to see moved products
         setImportManagerStatus('pricing');
-        // Refresh preview to show updated status
-        fetchPreviewProducts();
+        // Remove moved products from preview list instead of fetching fresh data
+        const remainingProducts = previewProducts.filter(p => 
+          !selectedPreviewProducts.includes(p.wooId.toString())
+        );
+        setPreviewProducts(remainingProducts);
         // Invalidate queries to refresh data
         queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
         queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
