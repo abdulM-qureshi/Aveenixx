@@ -2902,10 +2902,10 @@ export default function ProductManagement() {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-56">
                     <DropdownMenuItem 
-                      onClick={() => {
-                        console.log('Product Automation clicked');
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
                         setAutomationSettingsDialog({ open: true });
-                        console.log('Dialog state set to open');
                       }}
                       className="flex items-center gap-2"
                     >
@@ -2914,10 +2914,10 @@ export default function ProductManagement() {
                       <span className="text-xs text-gray-500 ml-auto">Ctrl+A</span>
                     </DropdownMenuItem>
                     <DropdownMenuItem 
-                      onClick={() => {
-                        console.log('Category Automation clicked');
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
                         setCategoryAutomationDialog({ open: true });
-                        console.log('Category dialog state set to open');
                       }}
                       className="flex items-center gap-2"
                     >
