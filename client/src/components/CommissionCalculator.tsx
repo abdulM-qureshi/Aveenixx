@@ -179,8 +179,8 @@ export function CommissionCalculator({
   }
 
   return (
-    <Card className="w-full">
-      <CardHeader className="pb-3">
+    <Card className={`w-full ${productType === 'affiliate' ? 'border-orange-200 bg-gradient-to-r from-orange-50/50 to-yellow-50/50 dark:from-orange-900/10 dark:to-yellow-900/10' : 'border-green-200 bg-gradient-to-r from-green-50/50 to-blue-50/50 dark:from-green-900/10 dark:to-blue-900/10'}`}>
+      <CardHeader className="pb-2">
         <CardTitle className="flex items-center justify-between text-sm">
           <div className="flex items-center gap-2">
             {productType === 'affiliate' ? (
@@ -189,8 +189,11 @@ export function CommissionCalculator({
               <DollarSign className="h-4 w-4 text-green-500" />
             )}
             <span>
-              {productType === 'affiliate' ? 'Commission Calculator' : 'Dropship Calculator'}
+              {productType === 'affiliate' ? 'Amazon Commission Earnings' : 'Profit Calculator'}
             </span>
+            <Badge variant="outline" className={`text-xs ${productType === 'affiliate' ? 'border-orange-300 text-orange-700' : 'border-green-300 text-green-700'}`}>
+              {productType === 'affiliate' ? 'Affiliate' : 'Dropship'}
+            </Badge>
           </div>
           
           {!isEditing ? (
@@ -198,9 +201,10 @@ export function CommissionCalculator({
               variant="ghost"
               size="sm"
               onClick={() => setIsEditing(true)}
-              className="h-7 px-2"
+              className="h-7 px-2 hover:bg-white/50"
             >
-              <Edit className="h-3 w-3" />
+              <Edit className="h-3 w-3 mr-1" />
+              Edit
             </Button>
           ) : (
             <div className="flex gap-1">
@@ -209,7 +213,7 @@ export function CommissionCalculator({
                 size="sm"
                 onClick={handleSave}
                 disabled={updateCommissionMutation.isPending}
-                className="h-7 px-2 text-green-600"
+                className="h-7 px-2 text-green-600 hover:bg-green-100"
               >
                 {updateCommissionMutation.isPending ? (
                   <div className="animate-spin rounded-full h-3 w-3 border-b border-current" />
@@ -221,7 +225,7 @@ export function CommissionCalculator({
                 variant="ghost"
                 size="sm"
                 onClick={handleCancel}
-                className="h-7 px-2 text-red-600"
+                className="h-7 px-2 text-red-600 hover:bg-red-100"
               >
                 <X className="h-3 w-3" />
               </Button>
@@ -231,51 +235,44 @@ export function CommissionCalculator({
       </CardHeader>
       
       <CardContent className="pt-0">
-        <div className="space-y-4">
-          {/* Product Info */}
+        <div className="space-y-3">
+          {/* Product Info - Compact */}
           <div className="text-xs text-gray-600">
             <div className="font-medium truncate">{productName}</div>
-            <div className="flex items-center gap-2">
-              <span>{category}</span>
-              <Badge variant="outline" className="text-xs">
-                {productType === 'affiliate' ? 'Affiliate' : 'Dropship'}
-              </Badge>
-            </div>
+            <div className="text-gray-500">{category}</div>
           </div>
           
-          <Separator />
-          
-          {/* Pricing Display */}
-          <div className="space-y-3">
+          {/* Horizontal Layout for Key Metrics */}
+          <div className={`grid ${productType === 'affiliate' ? 'grid-cols-3' : 'grid-cols-4'} gap-4 p-3 rounded-lg bg-white/60 dark:bg-gray-800/40`}>
             {productType === 'affiliate' ? (
               <>
-                {/* Affiliate Model */}
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Amazon Price:</span>
-                  <span className="font-medium">${productPrice.toFixed(2)}</span>
+                {/* Affiliate Model - Horizontal Layout */}
+                <div className="text-center">
+                  <div className="text-xs text-gray-600 mb-1">Amazon Price</div>
+                  <div className="text-lg font-semibold text-blue-600">${productPrice.toFixed(2)}</div>
                 </div>
                 
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Commission Rate:</span>
-                  <div className="flex items-center gap-2">
+                <div className="text-center">
+                  <div className="text-xs text-gray-600 mb-1">Commission Rate</div>
+                  <div className="flex items-center justify-center gap-1">
                     {isEditing ? (
                       <div className="flex items-center gap-1">
                         <Input
                           type="number"
                           value={editingRate}
                           onChange={(e) => setEditingRate(parseFloat(e.target.value) || 0)}
-                          className="w-16 h-6 text-xs"
+                          className="w-16 h-7 text-sm text-center"
                           step="0.1"
                           min="0"
                           max="100"
                         />
-                        <span className="text-xs">%</span>
+                        <span className="text-sm">%</span>
                       </div>
                     ) : (
                       <div className="flex items-center gap-1">
-                        <span className="font-medium">{values.rate.toFixed(2)}%</span>
+                        <span className="text-lg font-semibold text-orange-600">{values.rate.toFixed(2)}%</span>
                         {commission?.isPromotional && (
-                          <Badge variant="secondary" className="text-xs">
+                          <Badge variant="secondary" className="text-xs ml-1">
                             <TrendingUp className="h-3 w-3 mr-1" />
                             Promo
                           </Badge>
@@ -285,61 +282,60 @@ export function CommissionCalculator({
                   </div>
                 </div>
                 
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Earnings per Sale:</span>
-                  <span className="font-bold text-green-600">
+                <div className="text-center">
+                  <div className="text-xs text-gray-600 mb-1">Earnings per Sale</div>
+                  <div className="text-xl font-bold text-green-600">
                     ${values.earnings.toFixed(2)}
-                  </span>
-                </div>
-                
-                {commission?.source === 'default' && (
-                  <div className="flex items-center gap-1 text-xs text-amber-600">
-                    <AlertTriangle className="h-3 w-3" />
-                    Using default rate
                   </div>
-                )}
+                  {commission?.source === 'default' && (
+                    <div className="flex items-center justify-center gap-1 text-xs text-amber-600 mt-1">
+                      <AlertTriangle className="h-3 w-3" />
+                      Default rate
+                    </div>
+                  )}
+                </div>
               </>
             ) : (
               <>
-                {/* Dropshipping Model */}
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Cost Price:</span>
-                  <div className="flex items-center gap-2">
+                {/* Dropshipping Model - Horizontal Layout */}
+                <div className="text-center">
+                  <div className="text-xs text-gray-600 mb-1">Cost Price</div>
+                  <div className="flex items-center justify-center">
                     {isEditing ? (
                       <div className="flex items-center gap-1">
-                        <span className="text-xs">$</span>
+                        <span className="text-sm">$</span>
                         <Input
                           type="number"
                           value={editingCostPrice}
                           onChange={(e) => setEditingCostPrice(parseFloat(e.target.value) || 0)}
-                          className="w-20 h-6 text-xs"
+                          className="w-20 h-7 text-sm text-center"
                           step="0.01"
                           min="0"
                         />
                       </div>
                     ) : (
-                      <span className="font-medium">${(values.cost || 0).toFixed(2)}</span>
+                      <span className="text-lg font-semibold text-red-600">${(values.cost || 0).toFixed(2)}</span>
                     )}
                   </div>
                 </div>
                 
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Sell Price:</span>
-                  <span className="font-medium">${productPrice.toFixed(2)}</span>
+                <div className="text-center">
+                  <div className="text-xs text-gray-600 mb-1">Sell Price</div>
+                  <div className="text-lg font-semibold text-blue-600">${productPrice.toFixed(2)}</div>
                 </div>
                 
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Profit per Sale:</span>
-                  <span className={`font-bold ${values.profit >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                <div className="text-center">
+                  <div className="text-xs text-gray-600 mb-1">Profit per Sale</div>
+                  <div className={`text-xl font-bold ${values.profit >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                     ${values.profit.toFixed(2)}
-                  </span>
+                  </div>
                 </div>
                 
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Profit Margin:</span>
-                  <span className={`font-medium ${values.margin >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                <div className="text-center">
+                  <div className="text-xs text-gray-600 mb-1">Profit Margin</div>
+                  <div className={`text-lg font-semibold ${values.margin >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                     {values.margin.toFixed(1)}%
-                  </span>
+                  </div>
                 </div>
               </>
             )}
