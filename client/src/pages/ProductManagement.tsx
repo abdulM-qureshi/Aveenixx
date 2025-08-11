@@ -2841,7 +2841,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'pricing' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Tag className="w-4 h-4 mr-2" />
-                    Pricing ({products.filter((p: Product) => p.approvalStatus === 'pricing').length})
+                    Pricing ({rawProducts.filter((p: Product) => p.approvalStatus === 'pricing').length})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'pending' ? 'default' : 'outline'}
