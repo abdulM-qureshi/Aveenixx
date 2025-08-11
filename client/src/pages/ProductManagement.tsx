@@ -3199,7 +3199,7 @@ export default function ProductManagement() {
 
                           {/* Products Grid */}
                           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                            {pricingProducts.map((product) => (
+                            {pricingProducts.map((product: any) => (
                               <Card key={product.id} className="border-green-200 dark:border-green-800">
                                 <CardContent className="p-4">
                                   <div className="flex gap-3">
