@@ -676,7 +676,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // WooCommerce Integration Routes
   const wooCommerceService = new WooCommerceService();
   
-  // In-memory store for connection status (in production, this would be in a database)
+  // In-memory store for connection status and polling settings
   let sourceConnectionStatus: Record<string, boolean> = {
     woocommerce: true,
     shopify: false,
@@ -684,6 +684,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     aliexpress: false,
     csv_upload: true,
     custom_api: false
+  };
+
+  let pollingSettings = {
+    frequency: 10000, // milliseconds (10 seconds default)
+    enabled: true
   };
 
   // Connection status management endpoints
@@ -699,6 +704,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ success: true, status: sourceConnectionStatus });
     } else {
       res.status(400).json({ error: 'Invalid source or connection status' });
+    }
+  });
+
+  // Polling settings endpoints
+  app.get('/api/polling/settings', (req, res) => {
+    res.json(pollingSettings);
+  });
+
+  app.post('/api/polling/settings', (req, res) => {
+    const { frequency, enabled } = req.body;
+    if (typeof frequency === 'number' && typeof enabled === 'boolean') {
+      pollingSettings = { frequency, enabled };
+      console.log(`[Polling] Updated: ${frequency}ms, enabled: ${enabled}`);
+      res.json({ success: true, settings: pollingSettings });
+    } else {
+      res.status(400).json({ error: 'Invalid polling settings' });
     }
   });
 
@@ -1034,6 +1055,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Fetch WooCommerce products
   app.get('/api/woocommerce/products', async (req, res) => {
     try {
+      // Check if WooCommerce is marked as disconnected
+      if (!sourceConnectionStatus.woocommerce) {
+        return res.status(503).json({
+          error: 'WooCommerce is disconnected',
+          disconnected: true
+        });
+      }
+      
       const page = parseInt(req.query.page as string) || 1;
       const perPage = parseInt(req.query.per_page as string) || 20;
       
@@ -1216,6 +1245,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Get Smart Import automation status
   app.get('/api/woocommerce/auto-import/status', (req, res) => {
+    // Check if WooCommerce is marked as disconnected
+    if (!sourceConnectionStatus.woocommerce) {
+      return res.json({
+        success: false,
+        config: { enabled: false, batchSize: 0, intervalMinutes: 0 },
+        isRunning: false,
+        message: 'WooCommerce disconnected'
+      });
+    }
+    
     res.json({
       success: true,
       config: smartImportConfig,
@@ -1420,6 +1459,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get imported product IDs from WooCommerce
   app.get('/api/woocommerce/imported-ids', async (req, res) => {
     try {
+      // Check if WooCommerce is marked as disconnected
+      if (!sourceConnectionStatus.woocommerce) {
+        return res.json({ importedIds: [] });
+      }
+      
       const importedIds = await storage.getImportedWooCommerceIds();
       res.json({ importedIds });
     } catch (error) {

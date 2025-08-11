@@ -431,6 +431,12 @@ export default function ProductManagement() {
     return saved ? { ...defaultConnections, ...JSON.parse(saved) } : defaultConnections;
   });
 
+  // Polling settings state
+  const [pollingSettings, setPollingSettings] = useState({
+    frequency: 10000, // 10 seconds default
+    enabled: true
+  });
+
   // Sync frontend state with backend on component mount
   React.useEffect(() => {
     const syncConnectionStatus = async () => {
@@ -444,8 +450,48 @@ export default function ProductManagement() {
         console.error('Failed to sync connection status:', error);
       }
     };
+    
+    const loadPollingSettings = async () => {
+      try {
+        const response = await fetch('/api/polling/settings');
+        if (response.ok) {
+          const settings = await response.json();
+          setPollingSettings(settings);
+        }
+      } catch (error) {
+        console.error('Failed to load polling settings:', error);
+      }
+    };
+    
     syncConnectionStatus();
+    loadPollingSettings();
   }, []);
+
+  // Update polling settings
+  const updatePollingSettings = async (newSettings: { frequency: number; enabled: boolean }) => {
+    try {
+      const response = await fetch('/api/polling/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newSettings)
+      });
+      
+      if (response.ok) {
+        setPollingSettings(newSettings);
+        toast({
+          title: "Polling Settings Updated",
+          description: `Frequency: ${newSettings.frequency / 1000}s, Enabled: ${newSettings.enabled}`,
+        });
+      }
+    } catch (error) {
+      console.error('Error updating polling settings:', error);
+      toast({
+        title: "Settings Error",
+        description: "Failed to update polling settings",
+        variant: "destructive",
+      });
+    }
+  };
 
   const [rejectionDialog, setRejectionDialog] = useState<{ open: boolean; productId?: string }>({ open: false });
   const [categoryAutomationDialog, setCategoryAutomationDialog] = useState<{ open: boolean }>({ open: false });
