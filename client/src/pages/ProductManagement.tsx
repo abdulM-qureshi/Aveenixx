@@ -515,6 +515,29 @@ export default function ProductManagement() {
     loadSmartImportSettings();
   }, []);
 
+  // Load Category Automation Settings from backend
+  React.useEffect(() => {
+    const loadCategoryAutomationSettings = async () => {
+      try {
+        const response = await fetch('/api/category-automation/settings');
+        if (response.ok) {
+          const settings = await response.json();
+          setAiAutomationEnabled(settings.smartAutomationEnabled);
+          setAutoApproveHigh(settings.highConfidenceEnabled);
+          setHighConfidenceThreshold(settings.highConfidenceThreshold);
+          setAutoPendingMedium(settings.mediumConfidenceEnabled);
+          setMediumConfidenceThreshold(settings.mediumConfidenceThreshold);
+          setManualReviewLow(settings.lowConfidenceEnabled);
+          setLowConfidenceThreshold(settings.lowConfidenceThreshold);
+        }
+      } catch (error) {
+        console.error('Failed to load Category Automation settings:', error);
+      }
+    };
+    
+    loadCategoryAutomationSettings();
+  }, []);
+
   // Update polling settings
   const updatePollingSettings = async (newSettings: { frequency: number; enabled: boolean }) => {
     try {
@@ -633,12 +656,13 @@ export default function ProductManagement() {
   const [autoImportProgress, setAutoImportProgress] = useState({ batchesCompleted: 0, totalBatches: 0, nextBatchIn: 0 });
   
   // AI Automation Configuration State
-  const [aiAutomationEnabled, setAiAutomationEnabled] = useState(true);
+  const [aiAutomationEnabled, setAiAutomationEnabled] = useState(false);
   const [highConfidenceThreshold, setHighConfidenceThreshold] = useState(80);
   const [mediumConfidenceThreshold, setMediumConfidenceThreshold] = useState(60);
-  const [autoApproveHigh, setAutoApproveHigh] = useState(true);
-  const [autoPendingMedium, setAutoPendingMedium] = useState(true);
-  const [manualReviewLow, setManualReviewLow] = useState(true);
+  const [lowConfidenceThreshold, setLowConfidenceThreshold] = useState(60);
+  const [autoApproveHigh, setAutoApproveHigh] = useState(false);
+  const [autoPendingMedium, setAutoPendingMedium] = useState(false);
+  const [manualReviewLow, setManualReviewLow] = useState(false);
 
   // Preview state
   const [previewProducts, setPreviewProducts] = useState<any[]>([]);
@@ -6359,12 +6383,46 @@ export default function ProductManagement() {
               Cancel
             </Button>
             <Button
-              onClick={() => {
-                toast({
-                  title: "Category Automation Saved",
-                  description: "Smart automation framework settings have been updated successfully.",
-                });
-                setCategoryAutomationDialog({ open: false });
+              onClick={async () => {
+                try {
+                  const response = await fetch('/api/category-automation/settings', {
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                      smartAutomationEnabled: aiAutomationEnabled,
+                      highConfidenceEnabled: autoApproveHigh,
+                      highConfidenceThreshold: highConfidenceThreshold,
+                      highConfidenceAction: 'auto-approve',
+                      mediumConfidenceEnabled: autoPendingMedium,
+                      mediumConfidenceThreshold: mediumConfidenceThreshold,
+                      mediumConfidenceAction: 'auto-import',
+                      lowConfidenceEnabled: manualReviewLow,
+                      lowConfidenceThreshold: lowConfidenceThreshold,
+                      lowConfidenceAction: 'hold-preview'
+                    }),
+                  });
+
+                  if (response.ok) {
+                    const data = await response.json();
+                    toast({
+                      title: "Category Automation Saved",
+                      description: "Smart automation framework settings saved successfully.",
+                    });
+                  } else {
+                    throw new Error('Failed to save settings');
+                  }
+                  
+                  setCategoryAutomationDialog({ open: false });
+                } catch (error) {
+                  console.error('Error saving category automation settings:', error);
+                  toast({
+                    title: "Error",
+                    description: "Failed to save category automation settings. Please try again.",
+                    variant: "destructive",
+                  });
+                }
               }}
               style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
             >

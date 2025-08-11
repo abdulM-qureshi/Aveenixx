@@ -1385,6 +1385,61 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
+  // Category Automation Settings storage (in-memory for now, in real app would be database)
+  let categoryAutomationSettings = {
+    smartAutomationEnabled: false,
+    highConfidenceEnabled: false,
+    highConfidenceThreshold: 80,
+    highConfidenceAction: 'auto-approve',
+    mediumConfidenceEnabled: false,
+    mediumConfidenceThreshold: 60,
+    mediumConfidenceAction: 'auto-import',
+    lowConfidenceEnabled: false,
+    lowConfidenceThreshold: 60,
+    lowConfidenceAction: 'hold-preview'
+  };
+
+  app.get('/api/category-automation/settings', (req, res) => {
+    res.json(categoryAutomationSettings);
+  });
+
+  app.post('/api/category-automation/settings', (req, res) => {
+    const {
+      smartAutomationEnabled,
+      highConfidenceEnabled,
+      highConfidenceThreshold,
+      highConfidenceAction,
+      mediumConfidenceEnabled,
+      mediumConfidenceThreshold,
+      mediumConfidenceAction,
+      lowConfidenceEnabled,
+      lowConfidenceThreshold,
+      lowConfidenceAction
+    } = req.body;
+    
+    // Update stored settings with the received data
+    categoryAutomationSettings = {
+      smartAutomationEnabled: Boolean(smartAutomationEnabled),
+      highConfidenceEnabled: Boolean(highConfidenceEnabled),
+      highConfidenceThreshold: Number(highConfidenceThreshold) || 80,
+      highConfidenceAction: String(highConfidenceAction) || 'auto-approve',
+      mediumConfidenceEnabled: Boolean(mediumConfidenceEnabled),
+      mediumConfidenceThreshold: Number(mediumConfidenceThreshold) || 60,
+      mediumConfidenceAction: String(mediumConfidenceAction) || 'auto-import',
+      lowConfidenceEnabled: Boolean(lowConfidenceEnabled),
+      lowConfidenceThreshold: Number(lowConfidenceThreshold) || 60,
+      lowConfidenceAction: String(lowConfidenceAction) || 'hold-preview'
+    };
+    
+    console.log('🎯 Category Automation Settings Updated:', categoryAutomationSettings);
+    
+    res.json({ 
+      success: true, 
+      message: 'Category automation settings saved successfully',
+      settings: categoryAutomationSettings
+    });
+  });
+
   // Import WooCommerce products to AVEENIX (FIXED: Now uses proper approval workflow)
   app.post('/api/woocommerce/import', async (req, res) => {
     try {
