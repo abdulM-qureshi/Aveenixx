@@ -106,7 +106,7 @@ function startSmartImportAutomation(config: any) {
         }
       }
       
-      const totalProcessed = previewBatch.length + pricingBatch.length + pendingBatch.length + approvedBatch.length;
+      const totalProcessed = previewBatch.length + pricingBatch.length + approvedBatch.length;
       if (totalProcessed > 0) {
         console.log(`[Smart Import] Processed ${totalProcessed} products through workflow stages`);
       } else {
