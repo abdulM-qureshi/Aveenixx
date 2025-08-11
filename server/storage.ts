@@ -40,6 +40,7 @@ export interface IStorage {
   createProduct(product: InsertProduct): Promise<Product>;
   updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product | undefined>;
   updateProductAutomationAction(productId: string, automationAction: string): Promise<Product | undefined>;
+  updateProductPrice(productId: string, price: string): Promise<Product | undefined>;
   deleteProduct(id: string): Promise<boolean>;
   getProductsByType(productType: string): Promise<Product[]>;
   getImportedProductIds(platform: string): Promise<string[]>;
@@ -270,6 +271,14 @@ export class DatabaseStorage implements IStorage {
   async updateProductAutomationAction(productId: string, automationAction: string): Promise<Product | undefined> {
     const [product] = await db.update(products)
       .set({ automationAction, updatedAt: new Date() })
+      .where(eq(products.id, productId))
+      .returning();
+    return product;
+  }
+
+  async updateProductPrice(productId: string, price: string): Promise<Product | undefined> {
+    const [product] = await db.update(products)
+      .set({ price, updatedAt: new Date() })
       .where(eq(products.id, productId))
       .returning();
     return product;

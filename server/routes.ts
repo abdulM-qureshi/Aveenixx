@@ -38,40 +38,100 @@ function startSmartImportAutomation(config: any) {
       
       const { storage } = await import('./storage');
       
-      // Get preview products ready for automation (with automation actions set)
+      // Stage 1: Preview → Pricing (Base validation + pricing)
       const previewProducts = await storage.getProductsByApprovalStatus('preview');
-      const automationReadyProducts = previewProducts.filter(p => 
-        p.automationAction && p.automationAction !== 'manual-review'
-      ).slice(0, config.batchSize);
+      const previewBatch = previewProducts.slice(0, Math.floor(config.batchSize / 4));
       
-      if (automationReadyProducts.length > 0) {
-        console.log(`[Smart Import] Processing ${automationReadyProducts.length} preview products through workflow...`);
-        
-        for (const product of automationReadyProducts) {
-          try {
-            if (product.automationAction === 'auto-approve') {
-              await storage.updateProductApprovalStatus(product.id, 'approved');
-              console.log(`[Smart Import] ✅ Auto-approved: ${product.name}`);
-            } else if (product.automationAction === 'auto-pending') {
-              await storage.updateProductApprovalStatus(product.id, 'pending');
-              console.log(`[Smart Import] ⏳ Moved to pending: ${product.name}`);
-            } else if (product.automationAction === 'auto-reject') {
-              await storage.updateProductApprovalStatus(product.id, 'rejected');
-              console.log(`[Smart Import] ❌ Auto-rejected: ${product.name}`);
-            }
-          } catch (error) {
-            console.error(`[Smart Import] Error processing ${product.name}:`, error);
+      for (const product of previewBatch) {
+        try {
+          // Base validation rules
+          const hasPrice = product.price && parseFloat(product.price) > 0;
+          const hasName = product.name && product.name.trim().length > 5;
+          const hasImage = product.images && product.images.length > 0;
+          
+          if (hasPrice && hasName && hasImage) {
+            // Apply basic 25% markup pricing
+            const basePrice = parseFloat(product.price);
+            const markedUpPrice = (basePrice * 1.25).toFixed(2);
+            
+            await storage.updateProductApprovalStatus(product.id, 'pricing');
+            await storage.updateProductPrice(product.id, markedUpPrice);
+            console.log(`[Smart Import] 💰 Preview → Pricing: ${product.name} (${product.price} → $${markedUpPrice})`);
+          } else {
+            await storage.updateProductApprovalStatus(product.id, 'rejected');
+            console.log(`[Smart Import] ❌ Preview → Rejected: ${product.name} (validation failed)`);
           }
+        } catch (error) {
+          console.error(`[Smart Import] Error processing preview ${product.name}:`, error);
         }
-        
-        console.log(`[Smart Import] Completed workflow processing for ${automationReadyProducts.length} products`);
-      } else {
-        console.log(`[Smart Import] No preview products with automation actions found - workflow idle`);
       }
+      
+      // Stage 2: Pricing → Pending (Price validation)
+      const pricingProducts = await storage.getProductsByApprovalStatus('pricing');
+      const pricingBatch = pricingProducts.slice(0, Math.floor(config.batchSize / 4));
+      
+      for (const product of pricingBatch) {
+        try {
+          const price = parseFloat(product.price);
+          // Basic price validation ($1-$500 range)
+          if (price >= 1 && price <= 500) {
+            await storage.updateProductApprovalStatus(product.id, 'pending');
+            console.log(`[Smart Import] ⏳ Pricing → Pending: ${product.name} ($${price})`);
+          } else {
+            await storage.updateProductApprovalStatus(product.id, 'rejected');
+            console.log(`[Smart Import] ❌ Pricing → Rejected: ${product.name} (price out of range: $${price})`);
+          }
+        } catch (error) {
+          console.error(`[Smart Import] Error processing pricing ${product.name}:`, error);
+        }
+      }
+      
+      // Stage 3: Pending → Approved (Quality check)
+      const pendingProducts = await storage.getProductsByApprovalStatus('pending');
+      const pendingBatch = pendingProducts.slice(0, Math.floor(config.batchSize / 4));
+      
+      for (const product of pendingBatch) {
+        try {
+          // Basic quality validation
+          const hasDescription = product.description && product.description.length > 20;
+          const hasCategory = product.categoryId && product.categoryId !== null;
+          
+          if (hasDescription && hasCategory) {
+            await storage.updateProductApprovalStatus(product.id, 'approved');
+            console.log(`[Smart Import] ✅ Pending → Approved: ${product.name}`);
+          } else {
+            await storage.updateProductApprovalStatus(product.id, 'rejected');
+            console.log(`[Smart Import] ❌ Pending → Rejected: ${product.name} (quality check failed)`);
+          }
+        } catch (error) {
+          console.error(`[Smart Import] Error processing pending ${product.name}:`, error);
+        }
+      }
+      
+      // Stage 4: Approved → Published (Final publication)
+      const approvedProducts = await storage.getProductsByApprovalStatus('approved');
+      const approvedBatch = approvedProducts.slice(0, Math.floor(config.batchSize / 4));
+      
+      for (const product of approvedBatch) {
+        try {
+          await storage.updateProductApprovalStatus(product.id, 'published');
+          console.log(`[Smart Import] 🚀 Approved → Published: ${product.name}`);
+        } catch (error) {
+          console.error(`[Smart Import] Error processing approved ${product.name}:`, error);
+        }
+      }
+      
+      const totalProcessed = previewBatch.length + pricingBatch.length + pendingBatch.length + approvedBatch.length;
+      if (totalProcessed > 0) {
+        console.log(`[Smart Import] Processed ${totalProcessed} products through workflow stages`);
+      } else {
+        console.log(`[Smart Import] No products to process - workflow idle`);
+      }
+      
     } catch (error) {
       console.error('[Smart Import] Automation error:', error);
     }
-  }, config.interval);
+  }, config.intervalMinutes * 60 * 1000); // Fixed: Convert minutes to milliseconds
 }
 
 function stopSmartImportAutomation() {
