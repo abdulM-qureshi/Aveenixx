@@ -2581,6 +2581,31 @@ export default function ProductManagement() {
                         </div>
                       </DropdownMenuItem>
                       
+                      <DropdownMenuSeparator />
+                      
+                      {/* Polling Frequency Settings */}
+                      <div className="px-3 py-2">
+                        <label className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2 block">Polling Frequency</label>
+                        <Select 
+                          value={pollingSettings.frequency.toString()} 
+                          onValueChange={(value) => updatePollingSettings({ 
+                            ...pollingSettings, 
+                            frequency: parseInt(value) 
+                          })}
+                        >
+                          <SelectTrigger className="h-8 text-sm">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="10000">10 seconds</SelectItem>
+                            <SelectItem value="30000">30 seconds</SelectItem>
+                            <SelectItem value="60000">1 minute</SelectItem>
+                            <SelectItem value="300000">5 minutes</SelectItem>
+                            <SelectItem value="1800000">30 minutes</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      
                       {!getCurrentSourceConnection() && (
                         <div className="px-3 py-2 bg-yellow-50 dark:bg-yellow-900/20 border-t">
                           <p className="text-xs text-yellow-700 dark:text-yellow-300">
