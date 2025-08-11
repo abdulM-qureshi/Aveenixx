@@ -9,6 +9,9 @@ AVEENIX Hub is a comprehensive unified SaaS + E-Commerce platform ecosystem feat
 - Enhanced image handling in Preview tab with intelligent image selection from multiple sources (Amazon, gallery, metadata)
 - Implemented persistent product display workflow preventing products from disappearing after import
 - Smart logic shows database products when imported instead of fetching fresh API data
+- Created unified Source & Connection Manager with single button popup replacing disconnected UI elements
+- Added polling frequency controls (10s/30s/1min/5min/30min) in Settings dropdown
+- Enhanced disconnect protection to properly block WooCommerce API calls when disconnected
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
