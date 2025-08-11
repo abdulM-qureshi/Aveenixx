@@ -863,11 +863,11 @@ export default function ProductManagement() {
   };
 
   const handleSelectAllPreview = () => {
-    const newProducts = previewProducts.filter(p => p.status === 'new');
-    if (selectedPreviewProducts.length === newProducts.length) {
+    // Select all products regardless of status in preview
+    if (selectedPreviewProducts.length === previewProducts.length) {
       setSelectedPreviewProducts([]);
     } else {
-      setSelectedPreviewProducts(newProducts.map(p => p.wooId.toString()));
+      setSelectedPreviewProducts(previewProducts.map(p => p.wooId.toString()));
     }
   };
 
@@ -3450,10 +3450,10 @@ export default function ProductManagement() {
                               size="sm"
                               onClick={handleSelectAllPreview}
                             >
-                              {selectedPreviewProducts.length === previewProducts.filter(p => p.status === 'new').length ? 'Deselect All' : 'Select All New'}
+                              {selectedPreviewProducts.length === previewProducts.length ? 'Deselect All' : 'Select All'}
                             </Button>
                             <span className="text-sm text-gray-600 dark:text-gray-400">
-                              {previewProducts.length} products found, {previewProducts.filter(p => p.status === 'new').length} new
+                              {selectedPreviewProducts.length} of {previewProducts.length} products selected
                             </span>
                           </div>
                         </div>
@@ -3483,7 +3483,6 @@ export default function ProductManagement() {
                                       type="checkbox"
                                       checked={selectedPreviewProducts.includes(product.wooId.toString())}
                                       onChange={() => handleSelectPreviewProduct(product.wooId.toString())}
-                                      disabled={product.status !== 'new'}
                                       className="mr-2"
                                     />
                                   </div>
