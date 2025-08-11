@@ -878,9 +878,27 @@ export default function ProductManagement() {
         await queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
         await queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
         
+        // Refresh the preview section to show updated counts
+        await fetchPreviewProducts();
+        
+        const savedCount = data.saved || 0;
+        const skippedCount = data.skipped || 0;
+        const importedCount = data.imported || quantity;
+        
+        let description;
+        if (savedCount > 0 && skippedCount > 0) {
+          description = `Imported ${importedCount} products. ${savedCount} new products saved, ${skippedCount} duplicates skipped.`;
+        } else if (savedCount > 0) {
+          description = `Imported ${importedCount} products. ${savedCount} new products saved to database.`;
+        } else if (skippedCount > 0) {
+          description = `Processed ${importedCount} products. All ${skippedCount} were duplicates already in preview.`;
+        } else {
+          description = `Processed ${importedCount} products from WooCommerce.`;
+        }
+        
         toast({
           title: "Products Imported Successfully",
-          description: `Imported ${data.imported || quantity} products from WooCommerce. ${data.saved || 0} new products saved to database.`,
+          description: description,
         });
         
         // Switch to preview view to see imported products
