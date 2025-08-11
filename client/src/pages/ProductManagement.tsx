@@ -702,24 +702,47 @@ export default function ProductManagement() {
         .then(previewDbProducts => {
           if (previewDbProducts && previewDbProducts.length > 0) {
             // Convert database products to preview format and show them
-            const convertedProducts = previewDbProducts.map((product: Product) => ({
-              wooId: product.externalId,
-              name: product.name,
-              price: product.price,
-              originalPrice: product.originalPrice || product.price,
-              shortDescription: product.description || '',
-              description: product.description || '',
-              category: product.category,
-              imageUrl: product.imageUrl,
-              rating: product.rating,
-              reviewCount: product.reviewCount,
-              status: 'imported', // Mark as already imported
-              confidenceScore: 100, // High confidence for imported products
-              aiSuggestedCategory: product.category,
-              automationAction: 'imported',
-              suggestedStatus: 'preview'
-            }));
+            const convertedProducts = previewDbProducts.map((product: Product) => {
+              // Extract best image URL from available sources
+              let bestImageUrl = product.imageUrl || '';
+              
+              // Try to get a better image from platformSpecificData if available
+              if (product.platformSpecificData?.woocommerce?.image_gallery && 
+                  Array.isArray(product.platformSpecificData.woocommerce.image_gallery) && 
+                  product.platformSpecificData.woocommerce.image_gallery.length > 0) {
+                // Use first image from gallery that has a valid src
+                const firstValidImage = product.platformSpecificData.woocommerce.image_gallery
+                  .find((img: any) => img.src && img.src.startsWith('http'));
+                if (firstValidImage) {
+                  bestImageUrl = firstValidImage.src;
+                }
+              }
+              
+              // Fallback to fifu_image_url from meta_data if still no image
+              if (!bestImageUrl && product.platformSpecificData?.woocommerce?.meta_data?.fifu_image_url) {
+                bestImageUrl = product.platformSpecificData.woocommerce.meta_data.fifu_image_url;
+              }
+              
+              return {
+                wooId: product.externalId,
+                name: product.name,
+                price: product.price,
+                originalPrice: product.originalPrice || product.price,
+                shortDescription: product.description || '',
+                description: product.description || '',
+                category: product.category,
+                imageUrl: bestImageUrl,
+                rating: product.rating,
+                reviewCount: product.reviewCount,
+                status: 'imported', // Mark as already imported
+                confidenceScore: 100, // High confidence for imported products
+                aiSuggestedCategory: product.category,
+                automationAction: 'imported',
+                suggestedStatus: 'preview'
+              };
+            });
             
+            console.log('[DEBUG] Converting database products to preview with enhanced images:', convertedProducts.slice(0, 2).map(p => ({ name: p.name, imageUrl: p.imageUrl })));
             setPreviewProducts(convertedProducts);
             setSelectedPreviewProducts([]);
           } else {
