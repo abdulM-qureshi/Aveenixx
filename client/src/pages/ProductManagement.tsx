@@ -2615,29 +2615,29 @@ export default function ProductManagement() {
                           <div className="flex items-center justify-between text-xs">
                             <span>WooCommerce</span>
                             <div className="flex items-center gap-1">
-                              <div className={`w-2 h-2 rounded-full ${connectionStatus.woocommerce ? 'bg-green-500' : 'bg-red-500'}`}></div>
-                              <span className="text-gray-500">{connectionStatus.woocommerce ? 'Connected' : 'Disconnected'}</span>
+                              <div className={`w-2 h-2 rounded-full ${sourceConnections.woocommerce ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                              <span className="text-gray-500">{sourceConnections.woocommerce ? 'Connected' : 'Disconnected'}</span>
                             </div>
                           </div>
                           <div className="flex items-center justify-between text-xs">
                             <span>Shopify</span>
                             <div className="flex items-center gap-1">
-                              <div className={`w-2 h-2 rounded-full ${connectionStatus.shopify ? 'bg-green-500' : 'bg-red-500'}`}></div>
-                              <span className="text-gray-500">{connectionStatus.shopify ? 'Connected' : 'Disconnected'}</span>
+                              <div className={`w-2 h-2 rounded-full ${sourceConnections.shopify ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                              <span className="text-gray-500">{sourceConnections.shopify ? 'Connected' : 'Disconnected'}</span>
                             </div>
                           </div>
                           <div className="flex items-center justify-between text-xs">
                             <span>Amazon</span>
                             <div className="flex items-center gap-1">
-                              <div className={`w-2 h-2 rounded-full ${connectionStatus.amazon ? 'bg-green-500' : 'bg-red-500'}`}></div>
-                              <span className="text-gray-500">{connectionStatus.amazon ? 'Connected' : 'Disconnected'}</span>
+                              <div className={`w-2 h-2 rounded-full ${sourceConnections.amazon ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                              <span className="text-gray-500">{sourceConnections.amazon ? 'Connected' : 'Disconnected'}</span>
                             </div>
                           </div>
                           <div className="flex items-center justify-between text-xs">
                             <span>AliExpress</span>
                             <div className="flex items-center gap-1">
-                              <div className={`w-2 h-2 rounded-full ${connectionStatus.aliexpress ? 'bg-green-500' : 'bg-red-500'}`}></div>
-                              <span className="text-gray-500">{connectionStatus.aliexpress ? 'Connected' : 'Disconnected'}</span>
+                              <div className={`w-2 h-2 rounded-full ${sourceConnections.aliexpress ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                              <span className="text-gray-500">{sourceConnections.aliexpress ? 'Connected' : 'Disconnected'}</span>
                             </div>
                           </div>
                         </div>
