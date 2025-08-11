@@ -2848,6 +2848,33 @@ export default function ProductManagement() {
                     </DropdownMenuItem>
                     
                     <DropdownMenuSeparator />
+                    
+                    <div className="px-2 py-1.5">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Clock className="h-4 w-4" />
+                        <span className="text-sm font-medium">Polling Frequency</span>
+                      </div>
+                      <Select 
+                        value={pollingSettings.frequency.toString()} 
+                        onValueChange={(value) => updatePollingSettings({ 
+                          ...pollingSettings, 
+                          frequency: parseInt(value) 
+                        })}
+                      >
+                        <SelectTrigger className="h-8 text-xs">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="10000">10 seconds</SelectItem>
+                          <SelectItem value="30000">30 seconds</SelectItem>
+                          <SelectItem value="60000">1 minute</SelectItem>
+                          <SelectItem value="300000">5 minutes</SelectItem>
+                          <SelectItem value="1800000">30 minutes</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    
+                    <DropdownMenuSeparator />
                     <DropdownMenuItem 
                       onClick={() => {
                         console.log('Quality Control clicked! Setting status to quality-control');
