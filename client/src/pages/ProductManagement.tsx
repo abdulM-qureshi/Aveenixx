@@ -1170,8 +1170,8 @@ export default function ProductManagement() {
       const result = await response.json();
       if (result.success) {
         toast({
-          title: "Moved to Pricing",
-          description: `${result.imported} products moved to Pricing stage`,
+          title: "Products Imported",
+          description: `${result.imported} products moved to Pricing for review`,
         });
         setSelectedPreviewProducts([]);
         // Switch to Pricing tab to see moved products
@@ -3374,18 +3374,20 @@ export default function ProductManagement() {
                             <Button 
                               onClick={() => {
                                 if (selectedPreviewProducts.length > 0) {
-                                  handleImport();
+                                  moveSelectedToPricing(); // Go directly to Pricing, not Pending
                                 } else {
                                   fetchPreviewProducts();
                                 }
                               }}
-                              disabled={previewLoading}
+                              disabled={previewLoading || importingSelected}
                               style={{ backgroundColor: 'var(--primary-color)' }}
                             >
                               {previewLoading ? (
                                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                              ) : importingSelected ? (
+                                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                               ) : selectedPreviewProducts.length > 0 ? (
-                                <Download className="w-4 h-4 mr-2" />
+                                <Tag className="w-4 h-4 mr-2" />
                               ) : (
                                 <RefreshCw className="w-4 h-4 mr-2" />
                               )}
@@ -3394,19 +3396,6 @@ export default function ProductManagement() {
                                 : 'Import Products'
                               }
                             </Button>
-                            
-                            {/* Move to Pricing Button */}
-                            {selectedPreviewProducts.length > 0 && (
-                              <Button 
-                                onClick={moveSelectedToPricing}
-                                disabled={previewLoading || importingSelected}
-                                variant="outline"
-                                style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
-                              >
-                                <Tag className="w-4 h-4 mr-2" />
-                                Move to Pricing ({selectedPreviewProducts.length})
-                              </Button>
-                            )}
                             
                             {/* Smart Import Button - Opens Automation Settings first */}
                             {aiAutomationEnabled && previewProducts.length > 0 && (
@@ -3436,7 +3425,7 @@ export default function ProductManagement() {
                           </div>
                           {selectedPreviewProducts.length > 0 && (
                             <div className="text-sm text-gray-600 dark:text-gray-400">
-                              {selectedPreviewProducts.length} products selected for import.
+                              {selectedPreviewProducts.length} products selected to move to Pricing.
                             </div>
                           )}
                         </div>
