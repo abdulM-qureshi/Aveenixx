@@ -883,8 +883,8 @@ export default function ProductManagement() {
           description: `Imported ${data.imported || quantity} products from WooCommerce. ${data.saved || 0} new products saved to database.`,
         });
         
-        // Switch to pending view to see imported products
-        setImportManagerStatus('pending');
+        // Switch to preview view to see imported products
+        setImportManagerStatus('preview');
       } else {
         const errorData = await response.json();
         throw new Error(errorData.error || 'Import failed');

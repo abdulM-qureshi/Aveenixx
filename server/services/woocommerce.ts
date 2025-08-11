@@ -603,8 +603,8 @@ export class WooCommerceService {
             // Transform product for staging
             const aveenixProduct = await this.transformToAveenixProduct(wooProduct);
             
-            // CRITICAL: Set approval status to 'pending' for staging workflow
-            aveenixProduct.approvalStatus = 'pending';
+            // CRITICAL: Set approval status to 'preview' for staging workflow
+            aveenixProduct.approvalStatus = 'preview';
             
             // Fetch and apply authentic reviews
             const wooReviews = await this.fetchProductReviews(wooProduct.id);
@@ -636,7 +636,7 @@ export class WooCommerceService {
         saved: stagedProducts.length,
         skipped: skippedDuplicates,
         products: stagedProducts,
-        message: `Staged ${stagedProducts.length} products for approval, skipped ${skippedDuplicates} duplicates`,
+        message: `Staged ${stagedProducts.length} products in preview, skipped ${skippedDuplicates} duplicates`,
         page,
         perPage,
         hasMore: wooProducts.length === perPage,
