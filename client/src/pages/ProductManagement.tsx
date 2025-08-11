@@ -1409,28 +1409,48 @@ export default function ProductManagement() {
       setImportProgress({ current: 0, total: selectedPreviewProducts.length, processing: true });
       
       try {
-        const response = await fetch('/api/woocommerce/import-selected', {
+        // Step 1: Save preview products with automation actions
+        const selectedProducts = previewProducts.filter(p => 
+          selectedPreviewProducts.includes(p.id?.toString() || p.wooId?.toString())
+        ).map(p => ({
+          wooId: p.wooId || p.id,
+          automationAction: 'auto-approve' // Set to auto-approve for immediate processing
+        }));
+
+        const saveResponse = await fetch('/api/woocommerce/save-preview-products', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ selectedProductIds: selectedPreviewProducts }),
+          body: JSON.stringify({ products: selectedProducts }),
         });
 
-        const result = await response.json();
+        const saveResult = await saveResponse.json();
         
-        if (result.success) {
+        if (!saveResult.success) {
+          throw new Error(saveResult.error || 'Failed to save preview products');
+        }
+
+        // Step 2: Manually trigger Smart Import workflow to process them
+        const processResponse = await fetch('/api/woocommerce/process-preview-products', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+        });
+
+        const processResult = await processResponse.json();
+        
+        if (processResult.success) {
           setImportStatus('success');
           toast({
             title: "Import Successful",
-            description: `${result.imported} selected products imported to Pending approval`,
+            description: `${processResult.processed} selected products imported and processed`,
           });
           setSelectedPreviewProducts([]);
           // Refresh preview to remove imported products and update counts
           setTimeout(() => {
             fetchPreviewProducts();
           }, 500);
-          // Switch to Pending tab to see imported products
-          setImportManagerStatus('pending');
-          // Invalidate pending products query
+          // Switch to Approved tab to see imported products
+          setImportManagerStatus('approved');
+          // Invalidate all queries
           queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
           queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
           queryClient.invalidateQueries({ queryKey: ['/api/woocommerce/imported-ids'] });
@@ -1438,7 +1458,7 @@ export default function ProductManagement() {
           setImportStatus('error');
           toast({
             title: "Import Failed",
-            description: result.error || "Failed to import selected products",
+            description: processResult.error || "Failed to process selected products",
             variant: "destructive",
           });
         }
@@ -3447,7 +3467,7 @@ export default function ProductManagement() {
                                   fetchPreviewProducts();
                                 }
                               }}
-                              disabled={previewLoading || !realTimeUpdatesEnabled}
+                              disabled={previewLoading}
                               style={{ backgroundColor: 'var(--primary-color)' }}
                             >
                               {previewLoading ? (
@@ -3467,7 +3487,7 @@ export default function ProductManagement() {
                             {selectedPreviewProducts.length > 0 && (
                               <Button 
                                 onClick={moveSelectedToPricing}
-                                disabled={previewLoading || importingSelected || !realTimeUpdatesEnabled}
+                                disabled={previewLoading || importingSelected}
                                 variant="outline"
                                 style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                               >
@@ -3493,7 +3513,7 @@ export default function ProductManagement() {
                                   // Open Automation Settings dialog
                                   setAutomationSettingsDialog({ open: true });
                                 }}
-                                disabled={previewLoading || isProcessing || !realTimeUpdatesEnabled}
+                                disabled={previewLoading || isProcessing}
                                 variant="outline"
                                 className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 border-purple-300 dark:border-purple-700 text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-800/30"
                               >

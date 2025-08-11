@@ -3431,6 +3431,65 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   const httpServer = createServer(app);
 
+  // Manual trigger for Smart Import workflow
+  app.post('/api/woocommerce/process-preview-products', async (req, res) => {
+    try {
+      console.log('[Manual Smart Import] Processing preview products...');
+      
+      // Get preview products ready for automation (with automation actions set)
+      const previewProducts = await storage.getProductsByApprovalStatus('preview');
+      const automationReadyProducts = previewProducts.filter(p => 
+        p.automationAction && p.automationAction !== 'manual-review'
+      );
+      
+      if (automationReadyProducts.length === 0) {
+        return res.json({
+          success: true,
+          processed: 0,
+          message: 'No preview products with automation actions found'
+        });
+      }
+
+      console.log(`[Manual Smart Import] Processing ${automationReadyProducts.length} preview products...`);
+      
+      let processed = 0;
+      for (const product of automationReadyProducts) {
+        try {
+          if (product.automationAction === 'auto-approve') {
+            await storage.updateProductApprovalStatus(product.id, 'approved');
+            console.log(`[Manual Smart Import] ✅ Auto-approved: ${product.name}`);
+            processed++;
+          } else if (product.automationAction === 'auto-pending') {
+            await storage.updateProductApprovalStatus(product.id, 'pending');
+            console.log(`[Manual Smart Import] ⏳ Moved to pending: ${product.name}`);
+            processed++;
+          } else if (product.automationAction === 'auto-reject') {
+            await storage.updateProductApprovalStatus(product.id, 'rejected');
+            console.log(`[Manual Smart Import] ❌ Auto-rejected: ${product.name}`);
+            processed++;
+          }
+        } catch (error) {
+          console.error(`[Manual Smart Import] Error processing ${product.name}:`, error);
+        }
+      }
+      
+      console.log(`[Manual Smart Import] Completed - processed ${processed} products`);
+      
+      res.json({
+        success: true,
+        processed,
+        total: automationReadyProducts.length,
+        message: `Successfully processed ${processed} preview products`
+      });
+    } catch (error) {
+      console.error('[Manual Smart Import] Error:', error);
+      res.status(500).json({
+        success: false,
+        error: error instanceof Error ? error.message : 'Processing failed'
+      });
+    }
+  });
+
   // ===== Reviews API Routes =====
   
   // Get authentic product reviews endpoint - ensures 100% real data
