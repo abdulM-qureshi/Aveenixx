@@ -86,26 +86,11 @@ function startSmartImportAutomation(config: any) {
         }
       }
       
-      // Stage 3: Pending → Approved (Quality check)
+      // Stage 3: Pending → Manual Review (STOP HERE for manual approval)
       const pendingProducts = await storage.getProductsByApprovalStatus('pending');
-      const pendingBatch = pendingProducts.slice(0, Math.floor(config.batchSize / 4));
-      
-      for (const product of pendingBatch) {
-        try {
-          // Basic quality validation
-          const hasDescription = product.description && product.description.length > 20;
-          const hasCategory = product.categoryId && product.categoryId !== null;
-          
-          if (hasDescription && hasCategory) {
-            await storage.updateProductApprovalStatus(product.id, 'approved');
-            console.log(`[Smart Import] ✅ Pending → Approved: ${product.name}`);
-          } else {
-            await storage.updateProductApprovalStatus(product.id, 'rejected');
-            console.log(`[Smart Import] ❌ Pending → Rejected: ${product.name} (quality check failed)`);
-          }
-        } catch (error) {
-          console.error(`[Smart Import] Error processing pending ${product.name}:`, error);
-        }
+      if (pendingProducts.length > 0) {
+        console.log(`[Smart Import] ⏳ ${pendingProducts.length} products awaiting manual approval in Pending stage`);
+        // Products remain in pending status for manual approval - no automatic processing
       }
       
       // Stage 4: Approved → Published (Final publication)
