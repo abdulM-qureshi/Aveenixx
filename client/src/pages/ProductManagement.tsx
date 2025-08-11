@@ -2991,9 +2991,16 @@ export default function ProductManagement() {
                       onClick={() => {
                         const newValue = !realTimeUpdatesEnabled;
                         setRealTimeUpdatesEnabled(newValue);
-                        // Also control WooCommerce auto-import
                         if (!newValue) {
-                          setAutoImport(false); // Stop WooCommerce automation when polling disabled
+                          // Stop ALL automation systems
+                          setAutoImport(false); // Stop WooCommerce auto-import
+                          setAutomationRules(prev => ({
+                            ...prev,
+                            autoImport: {
+                              ...prev.autoImport,
+                              enabled: false // Stop Smart Import automation
+                            }
+                          }));
                         }
                       }}
                       className="flex items-center gap-2"
