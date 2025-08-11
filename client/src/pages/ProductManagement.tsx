@@ -2606,6 +2606,43 @@ export default function ProductManagement() {
                         </Select>
                       </div>
                       
+                      <DropdownMenuSeparator />
+                      
+                      {/* All API Connection Status */}
+                      <div className="px-3 py-2">
+                        <label className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2 block">API Connections</label>
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between text-xs">
+                            <span>WooCommerce</span>
+                            <div className="flex items-center gap-1">
+                              <div className={`w-2 h-2 rounded-full ${connectionStatus.woocommerce ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                              <span className="text-gray-500">{connectionStatus.woocommerce ? 'Connected' : 'Disconnected'}</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-xs">
+                            <span>Shopify</span>
+                            <div className="flex items-center gap-1">
+                              <div className={`w-2 h-2 rounded-full ${connectionStatus.shopify ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                              <span className="text-gray-500">{connectionStatus.shopify ? 'Connected' : 'Disconnected'}</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-xs">
+                            <span>Amazon</span>
+                            <div className="flex items-center gap-1">
+                              <div className={`w-2 h-2 rounded-full ${connectionStatus.amazon ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                              <span className="text-gray-500">{connectionStatus.amazon ? 'Connected' : 'Disconnected'}</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-xs">
+                            <span>AliExpress</span>
+                            <div className="flex items-center gap-1">
+                              <div className={`w-2 h-2 rounded-full ${connectionStatus.aliexpress ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                              <span className="text-gray-500">{connectionStatus.aliexpress ? 'Connected' : 'Disconnected'}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
                       {!getCurrentSourceConnection() && (
                         <div className="px-3 py-2 bg-yellow-50 dark:bg-yellow-900/20 border-t">
                           <p className="text-xs text-yellow-700 dark:text-yellow-300">
