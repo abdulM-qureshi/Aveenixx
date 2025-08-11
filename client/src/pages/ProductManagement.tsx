@@ -757,16 +757,16 @@ export default function ProductManagement() {
         console.log('Opening custom input dialog');
         setShowCustomInput(true);
       } else {
-        // Handle standard quantity imports (Fixed: now calls importProducts)
+        // Handle standard quantity downloads
         const quantity = parseInt(selectedImportOption);
         console.log('Importing quantity:', quantity);
-        await importProducts(quantity);
+        await downloadProducts(quantity);
       }
     } catch (error) {
-      console.error('Import error:', error);
+      console.error('Download error:', error);
       toast({
-        title: "Import Failed",
-        description: error instanceof Error ? error.message : 'Failed to import products',
+        title: "Download Failed",
+        description: error instanceof Error ? error.message : 'Failed to download products',
         variant: "destructive",
       });
     }
@@ -845,42 +845,7 @@ export default function ProductManagement() {
     }
   };
 
-  // Fixed: Download Products (CSV Export) Function
-  const downloadProducts = async () => {
-    console.log('Starting CSV export of products...');
-    setPreviewLoading(true);
-    
-    try {
-      // Use the correct CSV export API endpoint
-      const exportUrl = `/api/product-management/export/csv?status=${importManagerStatus}`;
-      
-      // Create a temporary anchor element to trigger download
-      const link = document.createElement('a');
-      link.href = exportUrl;
-      link.style.display = 'none';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      
-      toast({
-        title: "Export Started",
-        description: `Downloading ${importManagerStatus} products as CSV file...`,
-      });
-      
-    } catch (error) {
-      console.error('Export error:', error);
-      toast({
-        title: "Export Failed",
-        description: error instanceof Error ? error.message : 'Failed to export products',
-        variant: "destructive",
-      });
-    } finally {
-      setPreviewLoading(false);
-    }
-  };
-
-  // Add Import Products function (renamed from original downloadProducts)
-  const importProducts = async (quantity: number) => {
+  const downloadProducts = async (quantity: number) => {
     console.log(`Starting import of ${quantity} products...`);
     setPreviewLoading(true);
     
