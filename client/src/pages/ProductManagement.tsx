@@ -3049,8 +3049,18 @@ export default function ProductManagement() {
                 // Handle Pricing mode
                 if (importManagerStatus === 'pricing') {
                   const pricingProducts = products.filter((product: Product) => 
-                    product.approvalStatus === 'pricing' && product.sourcePlatform === 'woocommerce'
+                    product.approvalStatus === 'pricing'
                   );
+                  
+                  console.log('[DEBUG] Pricing products filter:', {
+                    totalProducts: products.length,
+                    pricingProducts: pricingProducts.length,
+                    sampleProduct: pricingProducts[0] ? {
+                      id: pricingProducts[0].id,
+                      approvalStatus: pricingProducts[0].approvalStatus,
+                      sourcePlatform: pricingProducts[0].sourcePlatform
+                    } : 'none'
+                  });
 
                   return (
                     <div className="space-y-4">
