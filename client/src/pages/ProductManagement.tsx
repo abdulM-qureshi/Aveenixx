@@ -468,6 +468,53 @@ export default function ProductManagement() {
     loadPollingSettings();
   }, []);
 
+  // Load Smart Import Settings from backend
+  React.useEffect(() => {
+    const loadSmartImportSettings = async () => {
+      try {
+        const response = await fetch('/api/smart-import/settings');
+        if (response.ok) {
+          const settings = await response.json();
+          setAutomationRules(prev => ({
+            ...prev,
+            autoPricing: { 
+              enabled: settings.autoPriceProducts,
+              markupPercentage: settings.autoPricingMarkup || 25
+            },
+            autoImport: { 
+              enabled: settings.autoImportToPending,
+              autoSelectNew: prev.autoImport.autoSelectNew,
+              batchSize: settings.autoImportBatchSize || 50,
+              interval: settings.autoImportInterval || 30
+            },
+            autoApprove: { 
+              enabled: settings.autoApproveProducts,
+              priceThreshold: settings.autoApprovePriceThreshold || 50,
+              ratingThreshold: settings.autoApproveRatingThreshold || 4,
+              categories: prev.autoApprove.categories,
+              excludeKeywords: prev.autoApprove.excludeKeywords
+            },
+            autoReject: { 
+              enabled: settings.autoRejectProducts,
+              maxPrice: settings.autoRejectMaxPrice || 1000,
+              minRating: settings.autoRejectMinRating || 2,
+              bannedKeywords: prev.autoReject.bannedKeywords
+            },
+            autoPublish: { 
+              enabled: settings.autoPublishProducts,
+              immediately: settings.autoPublishImmediate ?? true,
+              scheduleHours: settings.autoPublishDelay || 24
+            }
+          }));
+        }
+      } catch (error) {
+        console.error('Failed to load Smart Import settings:', error);
+      }
+    };
+    
+    loadSmartImportSettings();
+  }, []);
+
   // Update polling settings
   const updatePollingSettings = async (newSettings: { frequency: number; enabled: boolean }) => {
     try {
@@ -6069,7 +6116,34 @@ export default function ProductManagement() {
             <Button
               onClick={async () => {
                 try {
-                  // Save automation rules and enable backend auto-import if Auto-Import is enabled
+                  // Save all Smart Import settings to backend first
+                  const settingsResponse = await fetch('/api/smart-import/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      autoPriceProducts: automationRules.autoPricing.enabled,
+                      autoImportToPending: automationRules.autoImport.enabled,
+                      autoApproveProducts: automationRules.autoApprove.enabled,
+                      autoRejectProducts: automationRules.autoReject.enabled,
+                      autoPublishProducts: automationRules.autoPublish.enabled,
+                      // Include additional settings for each automation type
+                      autoPricingMarkup: automationRules.autoPricing.markupPercentage,
+                      autoImportBatchSize: automationRules.autoImport.batchSize,
+                      autoImportInterval: automationRules.autoImport.interval,
+                      autoApprovePriceThreshold: automationRules.autoApprove.priceThreshold,
+                      autoApproveRatingThreshold: automationRules.autoApprove.ratingThreshold,
+                      autoRejectMaxPrice: automationRules.autoReject.maxPrice,
+                      autoRejectMinRating: automationRules.autoReject.minRating,
+                      autoPublishImmediate: automationRules.autoPublish.immediately,
+                      autoPublishDelay: automationRules.autoPublish.scheduleHours
+                    })
+                  });
+
+                  if (!settingsResponse.ok) {
+                    throw new Error('Failed to save Smart Import settings');
+                  }
+
+                  // Now handle the auto-import automation
                   if (automationRules.autoImport.enabled) {
                     // Enable backend auto-import with the configured settings
                     const autoImportResponse = await fetch('/api/woocommerce/auto-import', {
@@ -6100,7 +6174,7 @@ export default function ProductManagement() {
                     
                     toast({
                       title: "Settings Saved",
-                      description: "Automation rules updated. Auto-import disabled.",
+                      description: "Smart Import automation settings saved successfully.",
                     });
                   }
                   

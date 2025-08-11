@@ -1317,34 +1317,71 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Smart Import Settings endpoints
+  // Smart Import Settings storage (in-memory for now, in real app would be database)
+  let smartImportSettings = {
+    autoPriceProducts: false,
+    autoImportToPending: false,
+    autoApproveProducts: false,
+    autoRejectProducts: false,
+    autoPublishProducts: false,
+    // Extended settings for detailed configuration
+    autoPricingMarkup: 25,
+    autoImportBatchSize: 50,
+    autoImportInterval: 30,
+    autoApprovePriceThreshold: 50,
+    autoApproveRatingThreshold: 4,
+    autoRejectMaxPrice: 1000,
+    autoRejectMinRating: 2,
+    autoPublishImmediate: true,
+    autoPublishDelay: 24
+  };
+
   app.get('/api/smart-import/settings', (req, res) => {
-    // Default settings - all toggles OFF as shown in your image
-    const settings = {
-      autoPriceProducts: false,        // Auto-Price Products (Preview → Pricing)
-      autoImportToPending: false,      // Auto-Import to Pending (Pricing → Pending)
-      autoApproveProducts: false,      // Auto-Approve Products (Pending → Approved)
-      autoRejectProducts: false,       // Auto-Reject Products (Any Stage)
-      autoPublishProducts: false       // Auto-Publish Products (Approved → Published)
-    };
-    res.json(settings);
+    res.json(smartImportSettings);
   });
 
   app.post('/api/smart-import/settings', (req, res) => {
-    const { autoPriceProducts, autoImportToPending, autoApproveProducts, autoRejectProducts, autoPublishProducts } = req.body;
+    const {
+      autoPriceProducts,
+      autoImportToPending,
+      autoApproveProducts,
+      autoRejectProducts,
+      autoPublishProducts,
+      autoPricingMarkup,
+      autoImportBatchSize,
+      autoImportInterval,
+      autoApprovePriceThreshold,
+      autoApproveRatingThreshold,
+      autoRejectMaxPrice,
+      autoRejectMinRating,
+      autoPublishImmediate,
+      autoPublishDelay
+    } = req.body;
     
-    // Store settings (in real app, save to database)
-    const settings = {
+    // Update stored settings with the received data
+    smartImportSettings = {
       autoPriceProducts: Boolean(autoPriceProducts),
       autoImportToPending: Boolean(autoImportToPending),
       autoApproveProducts: Boolean(autoApproveProducts),
       autoRejectProducts: Boolean(autoRejectProducts),
-      autoPublishProducts: Boolean(autoPublishProducts)
+      autoPublishProducts: Boolean(autoPublishProducts),
+      autoPricingMarkup: Number(autoPricingMarkup) || 25,
+      autoImportBatchSize: Number(autoImportBatchSize) || 50,
+      autoImportInterval: Number(autoImportInterval) || 30,
+      autoApprovePriceThreshold: Number(autoApprovePriceThreshold) || 50,
+      autoApproveRatingThreshold: Number(autoApproveRatingThreshold) || 4,
+      autoRejectMaxPrice: Number(autoRejectMaxPrice) || 1000,
+      autoRejectMinRating: Number(autoRejectMinRating) || 2,
+      autoPublishImmediate: Boolean(autoPublishImmediate ?? true),
+      autoPublishDelay: Number(autoPublishDelay) || 24
     };
+    
+    console.log('📦 Smart Import Settings Updated:', smartImportSettings);
     
     res.json({ 
       success: true, 
-      message: 'Smart Import settings updated',
-      settings 
+      message: 'Smart Import settings saved successfully',
+      settings: smartImportSettings
     });
   });
 
