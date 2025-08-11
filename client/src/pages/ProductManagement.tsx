@@ -479,6 +479,17 @@ export default function ProductManagement() {
     } | null;
   }>({ isRunning: false, config: null });
   
+  // Polling control state
+  const [realTimeUpdatesEnabled, setRealTimeUpdatesEnabled] = useState(() => {
+    const saved = localStorage.getItem('realTimeUpdatesEnabled');
+    return saved ? JSON.parse(saved) : true; // Default to enabled
+  });
+  
+  // Save polling preference to localStorage when changed
+  React.useEffect(() => {
+    localStorage.setItem('realTimeUpdatesEnabled', JSON.stringify(realTimeUpdatesEnabled));
+  }, [realTimeUpdatesEnabled]);
+  
   // State for product detail modal
   const [productDetailModal, setProductDetailModal] = useState<{ 
     open: boolean; 
@@ -695,7 +706,7 @@ export default function ProductManagement() {
     }
   }, [importManagerStatus]);
 
-  // Fetch automation status on component mount and periodically
+  // Fetch automation status on component mount and periodically (respects polling control)
   React.useEffect(() => {
     const fetchAutomationStatus = async () => {
       try {
@@ -712,10 +723,15 @@ export default function ProductManagement() {
       }
     };
 
+    // Initial fetch
     fetchAutomationStatus();
-    const interval = setInterval(fetchAutomationStatus, 10000); // Check every 10 seconds
-    return () => clearInterval(interval);
-  }, []);
+    
+    // Only set up polling if real-time updates are enabled
+    if (realTimeUpdatesEnabled) {
+      const interval = setInterval(fetchAutomationStatus, 10000); // Check every 10 seconds
+      return () => clearInterval(interval);
+    }
+  }, [realTimeUpdatesEnabled]);
 
   const handleSelectPreviewProduct = (productId: string) => {
     setSelectedPreviewProducts(prev => {
@@ -1147,7 +1163,7 @@ export default function ProductManagement() {
       return fetch(`/api/${selectedSource}/connection-health`).then(res => res.json());
     },
     enabled: activeTab === 'import' && connectionTest?.success && getCurrentSourceConnection() && selectedSource !== 'all',
-    refetchInterval: 30000, // Refresh every 30 seconds for real-time monitoring
+    refetchInterval: realTimeUpdatesEnabled ? 30000 : false, // Refresh every 30 seconds when polling enabled
   });
 
   // Fetch products for selected source
@@ -2968,6 +2984,32 @@ export default function ProductManagement() {
                       Category Automation
                       <span className="text-xs text-gray-500 ml-auto">Ctrl+C</span>
                     </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    
+                    {/* Real-time Updates Toggle */}
+                    <DropdownMenuItem 
+                      onClick={() => setRealTimeUpdatesEnabled(!realTimeUpdatesEnabled)}
+                      className="flex items-center gap-2"
+                    >
+                      <Activity className="w-4 h-4" />
+                      Real-time Updates
+                      <div className="ml-auto flex items-center">
+                        <div 
+                          className={`w-8 h-4 rounded-full transition-colors ${
+                            realTimeUpdatesEnabled 
+                              ? 'bg-green-500' 
+                              : 'bg-gray-300 dark:bg-gray-600'
+                          }`}
+                        >
+                          <div 
+                            className={`w-3 h-3 bg-white rounded-full transition-transform mt-0.5 ${
+                              realTimeUpdatesEnabled ? 'translate-x-4' : 'translate-x-0.5'
+                            }`}
+                          />
+                        </div>
+                      </div>
+                    </DropdownMenuItem>
+                    
                     <DropdownMenuSeparator />
                     <DropdownMenuItem 
                       onClick={() => {
