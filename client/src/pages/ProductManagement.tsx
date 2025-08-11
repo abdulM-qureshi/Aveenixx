@@ -5718,15 +5718,9 @@ export default function ProductManagement() {
                 <div>
                   <h4 className="text-sm font-medium">Auto-Price Products (Preview → Pricing)</h4>
                   <p className="text-xs text-gray-500">Automatically move preview products to pricing stage • Preview ({overviewStats?.previewProducts || 0})</p>
-                  <div className="mt-2 p-2 bg-blue-50 dark:bg-blue-900/20 border-l-2 border-blue-200 dark:border-blue-700">
-                    <p className="text-xs text-blue-700 dark:text-blue-300 font-medium">Validation Rules:</p>
-                    <ul className="text-xs text-blue-600 dark:text-blue-400 mt-1 space-y-1">
-                      <li>• Products must have valid title, description, and images</li>
-                      <li>• Source price must be available from marketplace API</li>
-                      <li>• Product category must be mapped and approved</li>
-                      <li>• No duplicate SKUs or product IDs detected</li>
-                      <li>• Applies default markup percentage when enabled</li>
-                    </ul>
+                  <div className="mt-1 p-2 bg-blue-50 dark:bg-blue-900/20 rounded text-xs">
+                    <span className="text-blue-700 dark:text-blue-300 font-medium">Rules:</span>
+                    <span className="text-blue-600 dark:text-blue-400"> Valid title/images, mapped category, no duplicates</span>
                   </div>
                 </div>
                 <Switch
@@ -5776,15 +5770,9 @@ export default function ProductManagement() {
                 <div>
                   <h4 className="text-sm font-medium">Auto-Import to Pending (Pricing → Pending)</h4>
                   <p className="text-xs text-gray-500">Automatically move priced products to pending approval • Pricing ({overviewStats?.pricingProducts || 0})</p>
-                  <div className="mt-2 p-2 bg-green-50 dark:bg-green-900/20 border-l-2 border-green-200 dark:border-green-700">
-                    <p className="text-xs text-green-700 dark:text-green-300 font-medium">Automation Rules:</p>
-                    <ul className="text-xs text-green-600 dark:text-green-400 mt-1 space-y-1">
-                      <li>• Cost and retail prices must be calculated and valid</li>
-                      <li>• Profit margin meets minimum threshold requirements</li>
-                      <li>• Price comparison with competitors completed</li>
-                      <li>• Currency conversion applied where necessary</li>
-                      <li>• Batch processing respects configured size and interval limits</li>
-                    </ul>
+                  <div className="mt-1 p-2 bg-green-50 dark:bg-green-900/20 rounded text-xs">
+                    <span className="text-green-700 dark:text-green-300 font-medium">Rules:</span>
+                    <span className="text-green-600 dark:text-green-400"> Valid pricing, profit margins, batch limits respected</span>
                   </div>
                 </div>
                 <Switch
@@ -5858,16 +5846,9 @@ export default function ProductManagement() {
                 <div>
                   <h4 className="text-sm font-medium">Auto-Approve Products (Pending → Approved)</h4>
                   <p className="text-xs text-gray-500">Automatically approve pending products that meet your criteria • Pending ({overviewStats?.pendingProducts || 0})</p>
-                  <div className="mt-2 p-2 bg-amber-50 dark:bg-amber-900/20 border-l-2 border-amber-200 dark:border-amber-700">
-                    <p className="text-xs text-amber-700 dark:text-amber-300 font-medium">Quality Criteria:</p>
-                    <ul className="text-xs text-amber-600 dark:text-amber-400 mt-1 space-y-1">
-                      <li>• Product rating above minimum threshold (configurable)</li>
-                      <li>• Price within acceptable range limits</li>
-                      <li>• No banned keywords in title or description</li>
-                      <li>• Supplier reliability score meets standards</li>
-                      <li>• Stock availability confirmed from source</li>
-                      <li>• Legal compliance checks passed</li>
-                    </ul>
+                  <div className="mt-1 p-2 bg-amber-50 dark:bg-amber-900/20 rounded text-xs">
+                    <span className="text-amber-700 dark:text-amber-300 font-medium">Criteria:</span>
+                    <span className="text-amber-600 dark:text-amber-400"> Rating threshold, price limits, no banned keywords</span>
                   </div>
                 </div>
                 <Switch
@@ -5946,16 +5927,9 @@ export default function ProductManagement() {
                 <div>
                   <h4 className="text-sm font-medium">Auto-Reject Products (Any Stage)</h4>
                   <p className="text-xs text-gray-500">Automatically reject products that don't meet your standards at any workflow stage</p>
-                  <div className="mt-2 p-2 bg-red-50 dark:bg-red-900/20 border-l-2 border-red-200 dark:border-red-700">
-                    <p className="text-xs text-red-700 dark:text-red-300 font-medium">Rejection Triggers:</p>
-                    <ul className="text-xs text-red-600 dark:text-red-400 mt-1 space-y-1">
-                      <li>• Price exceeds maximum allowed threshold</li>
-                      <li>• Rating below minimum quality standards</li>
-                      <li>• Contains banned or restricted keywords</li>
-                      <li>• Missing required product information</li>
-                      <li>• Duplicate or prohibited content detected</li>
-                      <li>• Compliance violations or policy breaches</li>
-                    </ul>
+                  <div className="mt-1 p-2 bg-red-50 dark:bg-red-900/20 rounded text-xs">
+                    <span className="text-red-700 dark:text-red-300 font-medium">Triggers:</span>
+                    <span className="text-red-600 dark:text-red-400"> Max price exceeded, low ratings, banned keywords</span>
                   </div>
                 </div>
                 <Switch
@@ -6034,16 +6008,9 @@ export default function ProductManagement() {
                 <div>
                   <h4 className="text-sm font-medium">Auto-Publish Products (Approved → Published)</h4>
                   <p className="text-xs text-gray-500">Automatically publish approved products to your store • Approved ({overviewStats?.approvedProducts || 0}) → Published ({overviewStats?.publishedProducts || 0})</p>
-                  <div className="mt-2 p-2 bg-purple-50 dark:bg-purple-900/20 border-l-2 border-purple-200 dark:border-purple-700">
-                    <p className="text-xs text-purple-700 dark:text-purple-300 font-medium">Publishing Rules:</p>
-                    <ul className="text-xs text-purple-600 dark:text-purple-400 mt-1 space-y-1">
-                      <li>• Final SEO optimization and meta tags applied</li>
-                      <li>• Inventory sync with source marketplace confirmed</li>
-                      <li>• Product images optimized and CDN uploaded</li>
-                      <li>• Category placement and tags assigned</li>
-                      <li>• Scheduled publishing or immediate release</li>
-                      <li>• Analytics tracking and monitoring enabled</li>
-                    </ul>
+                  <div className="mt-1 p-2 bg-purple-50 dark:bg-purple-900/20 rounded text-xs">
+                    <span className="text-purple-700 dark:text-purple-300 font-medium">Rules:</span>
+                    <span className="text-purple-600 dark:text-purple-400"> SEO optimization, inventory sync, scheduled release</span>
                   </div>
                 </div>
                 <Switch
