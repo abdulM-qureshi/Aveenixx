@@ -757,16 +757,16 @@ export default function ProductManagement() {
         console.log('Opening custom input dialog');
         setShowCustomInput(true);
       } else {
-        // Handle standard quantity downloads
+        // Handle standard quantity imports (Fixed: now calls importProducts)
         const quantity = parseInt(selectedImportOption);
         console.log('Importing quantity:', quantity);
-        await downloadProducts(quantity);
+        await importProducts(quantity);
       }
     } catch (error) {
-      console.error('Download error:', error);
+      console.error('Import error:', error);
       toast({
-        title: "Download Failed",
-        description: error instanceof Error ? error.message : 'Failed to download products',
+        title: "Import Failed",
+        description: error instanceof Error ? error.message : 'Failed to import products',
         variant: "destructive",
       });
     }
@@ -845,7 +845,42 @@ export default function ProductManagement() {
     }
   };
 
-  const downloadProducts = async (quantity: number) => {
+  // Fixed: Download Products (CSV Export) Function
+  const downloadProducts = async () => {
+    console.log('Starting CSV export of products...');
+    setPreviewLoading(true);
+    
+    try {
+      // Use the correct CSV export API endpoint
+      const exportUrl = `/api/product-management/export/csv?status=${importManagerStatus}`;
+      
+      // Create a temporary anchor element to trigger download
+      const link = document.createElement('a');
+      link.href = exportUrl;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      toast({
+        title: "Export Started",
+        description: `Downloading ${importManagerStatus} products as CSV file...`,
+      });
+      
+    } catch (error) {
+      console.error('Export error:', error);
+      toast({
+        title: "Export Failed",
+        description: error instanceof Error ? error.message : 'Failed to export products',
+        variant: "destructive",
+      });
+    } finally {
+      setPreviewLoading(false);
+    }
+  };
+
+  // Add Import Products function (renamed from original downloadProducts)
+  const importProducts = async (quantity: number) => {
     console.log(`Starting import of ${quantity} products...`);
     setPreviewLoading(true);
     
@@ -2526,8 +2561,19 @@ export default function ProductManagement() {
                         style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
                         onClick={handleDownloadProducts}
                       >
+                        <Upload className="w-4 h-4 mr-2" />
+                        {selectedImportOption === 'auto' ? 'Start Auto Import' : 'Import Products'}
+                      </Button>
+                      
+                      {/* Export CSV Button */}
+                      <Button
+                        className="h-9 px-4 text-sm font-medium whitespace-nowrap hover:opacity-90 transition-opacity border-2"
+                        variant="outline"
+                        style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                        onClick={downloadProducts}
+                      >
                         <Download className="w-4 h-4 mr-2" />
-                        {selectedImportOption === 'auto' ? 'Start Auto Download' : 'Download Products'}
+                        Export CSV
                       </Button>
 
                     </div>
