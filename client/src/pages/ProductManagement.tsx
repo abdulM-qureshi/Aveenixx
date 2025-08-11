@@ -2446,7 +2446,7 @@ export default function ProductManagement() {
                       <div className="flex gap-2">
                         <Button 
                           onClick={handleImport} 
-                          disabled={!connectionTest?.success || importMutation.isPending}
+                          disabled={!connectionTest?.success || previewLoading}
                           size="sm"
                           className="flex-1"
                           style={{ 
@@ -2454,12 +2454,12 @@ export default function ProductManagement() {
                             borderColor: 'var(--primary-color)' 
                           }}
                         >
-                          {importMutation.isPending ? (
+                          {previewLoading ? (
                             <Loader2 className="w-3 h-3 mr-2 animate-spin" />
                           ) : (
                             <Download className="w-3 h-3 mr-2" />
                           )}
-                          Download Products
+                          Load Products for Preview
                         </Button>
                         {autoImport && (
                           <Button 
@@ -2475,7 +2475,7 @@ export default function ProductManagement() {
                       </div>
                       
                       {/* Enhanced Import Progress Tracker */}
-                      {importMutation.isPending ? (
+                      {previewLoading ? (
                         <div className="space-y-3 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-medium text-blue-800 dark:text-blue-200">Import Progress</span>
@@ -3412,14 +3412,14 @@ export default function ProductManagement() {
                       <div className="flex flex-col sm:flex-row gap-3 items-center justify-center">
                         <Button 
                           onClick={handleImport}
-                          disabled={!connectionTest?.success || importMutation.isPending}
+                          disabled={!connectionTest?.success || previewLoading}
                           style={{ backgroundColor: 'var(--primary-color)' }}
                           className="text-white hover:opacity-90 px-6 py-2"
                         >
-                          {importMutation.isPending ? (
+                          {previewLoading ? (
                             <>
                               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                              Importing...
+                              Loading Preview...
                             </>
                           ) : (
                             <>
