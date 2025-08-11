@@ -2841,7 +2841,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'pricing' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Tag className="w-4 h-4 mr-2" />
-                    Pricing ({rawProducts.filter((p: Product) => p.approvalStatus === 'pricing').length})
+                    Pricing ({overviewStats?.pricingProducts || rawProducts.filter((p: Product) => p.approvalStatus === 'pricing').length})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'pending' ? 'default' : 'outline'}
@@ -3134,11 +3134,42 @@ export default function ProductManagement() {
                                 variant="outline"
                                 style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                                 disabled={selectedPricingProducts.length === 0}
-                                onClick={() => {
-                                  toast({
-                                    title: "Move to Pending",
-                                    description: "Selected products will be moved to pending",
-                                  });
+                                onClick={async () => {
+                                  if (selectedPricingProducts.length === 0) return;
+                                  
+                                  try {
+                                    const response = await fetch('/api/product-management/bulk-update-status', {
+                                      method: 'POST',
+                                      headers: { 'Content-Type': 'application/json' },
+                                      body: JSON.stringify({
+                                        productIds: selectedPricingProducts,
+                                        newStatus: 'pending'
+                                      })
+                                    });
+                                    
+                                    const result = await response.json();
+                                    if (result.success) {
+                                      toast({
+                                        title: "Products Moved",
+                                        description: `${selectedPricingProducts.length} products moved to Pending`,
+                                      });
+                                      setSelectedPricingProducts([]);
+                                      // Switch to Pending tab
+                                      setImportManagerStatus('pending');
+                                      // Refresh data
+                                      queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+                                      queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
+                                    } else {
+                                      throw new Error(result.error || 'Failed to move products');
+                                    }
+                                  } catch (error) {
+                                    console.error('Error moving products to pending:', error);
+                                    toast({
+                                      title: "Move Failed",
+                                      description: error instanceof Error ? error.message : 'Failed to move products to pending',
+                                      variant: "destructive",
+                                    });
+                                  }
                                 }}
                               >
                                 <Clock className="w-4 h-4 mr-1" />

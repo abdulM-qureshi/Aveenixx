@@ -1402,6 +1402,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.post('/api/product-management/bulk-update-status', async (req, res) => {
+    try {
+      const { productIds, newStatus } = req.body;
+      
+      if (!Array.isArray(productIds) || productIds.length === 0) {
+        return res.status(400).json({ error: 'Product IDs array is required' });
+      }
+      
+      if (!newStatus) {
+        return res.status(400).json({ error: 'New status is required' });
+      }
+      
+      // Update each product's approval status
+      let updatedCount = 0;
+      for (const productId of productIds) {
+        try {
+          await storage.updateProductApprovalStatus(productId, newStatus);
+          updatedCount++;
+        } catch (error) {
+          console.error(`Error updating product ${productId} to ${newStatus}:`, error);
+        }
+      }
+      
+      res.json({ 
+        success: true, 
+        count: updatedCount,
+        message: `${updatedCount} products moved to ${newStatus}` 
+      });
+    } catch (error) {
+      console.error('Error bulk updating product status:', error);
+      res.status(500).json({ error: 'Failed to update product status' });
+    }
+  });
+
   app.post('/api/product-management/publish', async (req, res) => {
     try {
       const { productIds } = req.body;
