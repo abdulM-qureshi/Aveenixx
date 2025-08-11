@@ -2853,15 +2853,6 @@ export default function ProductManagement() {
                     Pending ({overviewStats?.pendingProducts || 0})
                   </Button>
                   <Button
-                    variant={importManagerStatus === 'approved' ? 'default' : 'outline'}
-                    className={`h-9 px-4 text-sm font-medium ${importManagerStatus === 'approved' ? 'text-white' : 'hover:bg-yellow-50 dark:hover:bg-yellow-900/20'}`}
-                    onClick={() => setImportManagerStatus('approved')}
-                    style={importManagerStatus === 'approved' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
-                  >
-                    <CheckCircle className="w-4 h-4 mr-2" />
-                    Approved ({overviewStats?.approvedProducts || 0})
-                  </Button>
-                  <Button
                     variant={importManagerStatus === 'rejected' ? 'default' : 'outline'}
                     className={`h-9 px-4 text-sm font-medium ${importManagerStatus === 'rejected' ? 'text-white' : 'hover:bg-yellow-50 dark:hover:bg-yellow-900/20'}`}
                     onClick={() => setImportManagerStatus('rejected')}
@@ -2869,6 +2860,15 @@ export default function ProductManagement() {
                   >
                     <XCircle className="w-4 h-4 mr-2" />
                     Rejected ({overviewStats?.rejectedProducts || 0})
+                  </Button>
+                  <Button
+                    variant={importManagerStatus === 'approved' ? 'default' : 'outline'}
+                    className={`h-9 px-4 text-sm font-medium ${importManagerStatus === 'approved' ? 'text-white' : 'hover:bg-yellow-50 dark:hover:bg-yellow-900/20'}`}
+                    onClick={() => setImportManagerStatus('approved')}
+                    style={importManagerStatus === 'approved' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                  >
+                    <CheckCircle className="w-4 h-4 mr-2" />
+                    Approved ({overviewStats?.approvedProducts || 0})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'published' ? 'default' : 'outline'}
