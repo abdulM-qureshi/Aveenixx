@@ -2993,6 +2993,7 @@ export default function ProductManagement() {
                         setRealTimeUpdatesEnabled(newValue);
                         if (!newValue) {
                           // Stop ALL automation systems
+                          console.log('[All Automation] Disabling all automation systems');
                           setAutoImport(false); // Stop WooCommerce auto-import
                           setAutomationRules(prev => ({
                             ...prev,
@@ -3001,6 +3002,7 @@ export default function ProductManagement() {
                               enabled: false // Stop Smart Import automation
                             }
                           }));
+                          console.log('[All Automation] All systems disabled');
                         }
                       }}
                       className="flex items-center gap-2"
