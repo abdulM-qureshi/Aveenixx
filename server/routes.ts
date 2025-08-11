@@ -939,7 +939,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
             // Set approval status (can be 'pending' or 'pricing')
             productData.approvalStatus = approvalStatus;
             
-            const savedProduct = await storage.createProduct(productData);
+            // Check if product already exists and update instead of create
+            const existingProduct = await storage.getProduct(productData.id);
+            let savedProduct;
+            
+            if (existingProduct) {
+              console.log(`[Import Selected] Product ${productId} already exists, updating approval status to ${approvalStatus}`);
+              savedProduct = await storage.updateProductApprovalStatus(productData.id, approvalStatus);
+            } else {
+              savedProduct = await storage.createProduct(productData);
+            }
             
             // Transform and save authentic reviews
             if (wooReviews.length > 0) {
