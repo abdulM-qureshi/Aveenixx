@@ -2561,19 +2561,8 @@ export default function ProductManagement() {
                         style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
                         onClick={handleDownloadProducts}
                       >
-                        <Upload className="w-4 h-4 mr-2" />
-                        {selectedImportOption === 'auto' ? 'Start Auto Import' : 'Import Products'}
-                      </Button>
-                      
-                      {/* Export CSV Button */}
-                      <Button
-                        className="h-9 px-4 text-sm font-medium whitespace-nowrap hover:opacity-90 transition-opacity border-2"
-                        variant="outline"
-                        style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
-                        onClick={downloadProducts}
-                      >
                         <Download className="w-4 h-4 mr-2" />
-                        Export CSV
+                        {selectedImportOption === 'auto' ? 'Start Auto Download' : 'Download Products'}
                       </Button>
 
                     </div>
