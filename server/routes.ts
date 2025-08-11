@@ -1316,6 +1316,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
+  // Smart Import Settings endpoints
+  app.get('/api/smart-import/settings', (req, res) => {
+    // Default settings - all toggles OFF as shown in your image
+    const settings = {
+      autoPriceProducts: false,        // Auto-Price Products (Preview → Pricing)
+      autoImportToPending: false,      // Auto-Import to Pending (Pricing → Pending)
+      autoApproveProducts: false,      // Auto-Approve Products (Pending → Approved)
+      autoRejectProducts: false,       // Auto-Reject Products (Any Stage)
+      autoPublishProducts: false       // Auto-Publish Products (Approved → Published)
+    };
+    res.json(settings);
+  });
+
+  app.post('/api/smart-import/settings', (req, res) => {
+    const { autoPriceProducts, autoImportToPending, autoApproveProducts, autoRejectProducts, autoPublishProducts } = req.body;
+    
+    // Store settings (in real app, save to database)
+    const settings = {
+      autoPriceProducts: Boolean(autoPriceProducts),
+      autoImportToPending: Boolean(autoImportToPending),
+      autoApproveProducts: Boolean(autoApproveProducts),
+      autoRejectProducts: Boolean(autoRejectProducts),
+      autoPublishProducts: Boolean(autoPublishProducts)
+    };
+    
+    res.json({ 
+      success: true, 
+      message: 'Smart Import settings updated',
+      settings 
+    });
+  });
+
   // Import WooCommerce products to AVEENIX (FIXED: Now uses proper approval workflow)
   app.post('/api/woocommerce/import', async (req, res) => {
     try {
