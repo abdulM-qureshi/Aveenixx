@@ -2841,7 +2841,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'pricing' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Tag className="w-4 h-4 mr-2" />
-                    Pricing ({overviewStats?.pricingProducts || rawProducts.filter((p: Product) => p.approvalStatus === 'pricing').length})
+                    Pricing ({overviewStats?.pricingProducts || 0})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'pending' ? 'default' : 'outline'}
@@ -3657,9 +3657,8 @@ export default function ProductManagement() {
                 }
 
                 // Show products based on selected Import Manager status
-                const importStatusProducts = products.filter((product: Product) => 
-                  product.approvalStatus === importManagerStatus && product.sourcePlatform === 'woocommerce'
-                );
+                // For import tab, products are already filtered by the API call to match importManagerStatus
+                const importStatusProducts = products;
 
                 // Debug logging for Import Manager
                 console.log('Import Manager Debug:', {
