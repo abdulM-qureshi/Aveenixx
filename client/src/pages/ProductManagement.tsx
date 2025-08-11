@@ -593,7 +593,11 @@ export default function ProductManagement() {
   const [previewProducts, setPreviewProducts] = useState<any[]>([]);
   const [selectedPreviewProducts, setSelectedPreviewProducts] = useState<string[]>([]);
   const [previewLoading, setPreviewLoading] = useState(false);
-  const [selectedImportOption, setSelectedImportOption] = useState('20'); // Set to manual selection since user wants manual control
+  const [selectedImportOption, setSelectedImportOption] = useState(() => {
+    // Load from localStorage or default to '20'
+    const saved = localStorage.getItem('selectedImportOption');
+    return saved || '20';
+  });
   const [importingSelected, setImportingSelected] = useState(false);
   
   // Enhanced auto-download controls
@@ -899,8 +903,7 @@ export default function ProductManagement() {
       await downloadProducts(quantity);
       setShowCustomInput(false);
       setCustomQuantity('');
-      // Reset dropdown to default option after custom import
-      setSelectedImportOption('20');
+      // Don't reset dropdown - keep user's selection
     }
   };
 
@@ -2779,6 +2782,8 @@ export default function ProductManagement() {
                         onChange={(e) => {
                           console.log('Import option changed to:', e.target.value);
                           setSelectedImportOption(e.target.value);
+                          // Save to localStorage to persist selection
+                          localStorage.setItem('selectedImportOption', e.target.value);
                           
                           // Immediately open dialog for custom and auto options
                           if (e.target.value === 'custom') {
