@@ -431,6 +431,22 @@ export default function ProductManagement() {
     return saved ? { ...defaultConnections, ...JSON.parse(saved) } : defaultConnections;
   });
 
+  // Sync frontend state with backend on component mount
+  React.useEffect(() => {
+    const syncConnectionStatus = async () => {
+      try {
+        const response = await fetch('/api/sources/connection-status');
+        if (response.ok) {
+          const backendStatus = await response.json();
+          setSourceConnections(prev => ({ ...prev, ...backendStatus }));
+        }
+      } catch (error) {
+        console.error('Failed to sync connection status:', error);
+      }
+    };
+    syncConnectionStatus();
+  }, []);
+
   const [rejectionDialog, setRejectionDialog] = useState<{ open: boolean; productId?: string }>({ open: false });
   const [categoryAutomationDialog, setCategoryAutomationDialog] = useState<{ open: boolean }>({ open: false });
   const [rejectionReason, setRejectionReason] = useState('');
@@ -1191,13 +1207,46 @@ export default function ProductManagement() {
 
   // Universal toggle function for any source
   // Toggle function for old WooCommerce dashboard (separate from universal system)
-  const toggleSourceConnection = (sourceId: string) => {
-    const newConnections = {
-      ...sourceConnections,
-      [sourceId]: !sourceConnections[sourceId]
-    };
-    setSourceConnections(newConnections);
-    localStorage.setItem('sourceConnections', JSON.stringify(newConnections));
+  const toggleSourceConnection = async (sourceId: string) => {
+    const newConnectionState = !sourceConnections[sourceId];
+    
+    try {
+      // Update backend connection status
+      const response = await fetch('/api/sources/connection-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ source: sourceId, connected: newConnectionState })
+      });
+      
+      if (response.ok) {
+        const newConnections = {
+          ...sourceConnections,
+          [sourceId]: newConnectionState
+        };
+        setSourceConnections(newConnections);
+        localStorage.setItem('sourceConnections', JSON.stringify(newConnections));
+        
+        toast({
+          title: `${sourceId.toUpperCase()} ${newConnectionState ? 'Connected' : 'Disconnected'}`,
+          description: newConnectionState 
+            ? `${sourceId.toUpperCase()} API calls are now enabled` 
+            : `${sourceId.toUpperCase()} API calls are now blocked`,
+        });
+      } else {
+        toast({
+          title: "Connection Toggle Failed",
+          description: "Failed to update connection status",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Error toggling connection:', error);
+      toast({
+        title: "Connection Error",
+        description: "Failed to communicate with server",
+        variant: "destructive",
+      });
+    }
   };
 
   // Get current source connection status

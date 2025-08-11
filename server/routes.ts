@@ -675,10 +675,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // WooCommerce Integration Routes
   const wooCommerceService = new WooCommerceService();
+  
+  // In-memory store for connection status (in production, this would be in a database)
+  let sourceConnectionStatus: Record<string, boolean> = {
+    woocommerce: true,
+    shopify: false,
+    amazon: false,
+    aliexpress: false,
+    csv_upload: true,
+    custom_api: false
+  };
+
+  // Connection status management endpoints
+  app.get('/api/sources/connection-status', (req, res) => {
+    res.json(sourceConnectionStatus);
+  });
+  
+  app.post('/api/sources/connection-status', (req, res) => {
+    const { source, connected } = req.body;
+    if (typeof source === 'string' && typeof connected === 'boolean') {
+      sourceConnectionStatus[source] = connected;
+      console.log(`[Connection] ${source} ${connected ? 'connected' : 'disconnected'}`);
+      res.json({ success: true, status: sourceConnectionStatus });
+    } else {
+      res.status(400).json({ error: 'Invalid source or connection status' });
+    }
+  });
 
   // Test WooCommerce connection
   app.get('/api/woocommerce/test', async (req, res) => {
     try {
+      // Check if WooCommerce is marked as disconnected
+      if (!sourceConnectionStatus.woocommerce) {
+        return res.json({ 
+          success: false, 
+          message: 'WooCommerce is disconnected',
+          connection: 'disconnected'
+        });
+      }
+      
       const products = await wooCommerceService.fetchProducts(1, 5);
       res.json({ 
         success: true, 
@@ -698,6 +733,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // WooCommerce Preview Endpoint
   app.get('/api/woocommerce/preview', async (req, res) => {
     try {
+      // Check if WooCommerce is marked as disconnected
+      if (!sourceConnectionStatus.woocommerce) {
+        return res.status(503).json({
+          success: false,
+          error: 'WooCommerce is disconnected. Please connect to fetch preview data.',
+          disconnected: true
+        });
+      }
+      
       const startTime = Date.now();
       const perPage = parseInt(req.query.per_page as string) || 20;
       const page = parseInt(req.query.page as string) || 1;
@@ -928,6 +972,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // WooCommerce Connection Health endpoint
   app.get('/api/woocommerce/connection-health', async (req, res) => {
     try {
+      // Check if WooCommerce is marked as disconnected
+      if (!sourceConnectionStatus.woocommerce) {
+        return res.json({
+          responseTime: null,
+          lastSync: null,
+          nextSync: null,
+          uptime: 0,
+          requestCount: 0,
+          requestLimit: 1000,
+          requestsRemaining: 0,
+          rateLimitReset: null,
+          connectionStatus: 'disconnected',
+          message: 'WooCommerce manually disconnected'
+        });
+      }
+      
       const startTime = Date.now();
       
       // Test connection and measure response time
