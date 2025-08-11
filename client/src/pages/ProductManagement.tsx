@@ -693,40 +693,47 @@ export default function ProductManagement() {
     }
   };
 
-  // Auto-load preview products when import manager status changes to preview
+  // Auto-load preview products when import manager status changes to preview  
   React.useEffect(() => {
     if (importManagerStatus === 'preview' && previewProducts.length === 0 && !previewLoading) {
-      // Check if we have database products with 'preview' status first
-      const previewDbProducts = allProducts?.filter(product => product.approvalStatus === 'preview') || [];
-      
-      if (previewDbProducts.length > 0) {
-        // Convert database products to preview format and show them
-        const convertedProducts = previewDbProducts.map(product => ({
-          wooId: product.externalId,
-          name: product.name,
-          price: product.price,
-          originalPrice: product.originalPrice || product.price,
-          shortDescription: product.description || '',
-          description: product.description || '',
-          category: product.category,
-          imageUrl: product.imageUrl,
-          rating: product.rating,
-          reviewCount: product.reviewCount,
-          status: 'imported', // Mark as already imported
-          confidenceScore: 100, // High confidence for imported products
-          aiSuggestedCategory: product.category,
-          automationAction: 'imported',
-          suggestedStatus: 'preview'
-        }));
-        
-        setPreviewProducts(convertedProducts);
-        setSelectedPreviewProducts([]);
-      } else {
-        // No database products, fetch from WooCommerce API
-        fetchPreviewProducts();
-      }
+      // First fetch database products with 'preview' status to check if any exist
+      fetch('/api/product-management/products?status=preview')
+        .then(res => res.json())
+        .then(previewDbProducts => {
+          if (previewDbProducts && previewDbProducts.length > 0) {
+            // Convert database products to preview format and show them
+            const convertedProducts = previewDbProducts.map((product: Product) => ({
+              wooId: product.externalId,
+              name: product.name,
+              price: product.price,
+              originalPrice: product.originalPrice || product.price,
+              shortDescription: product.description || '',
+              description: product.description || '',
+              category: product.category,
+              imageUrl: product.imageUrl,
+              rating: product.rating,
+              reviewCount: product.reviewCount,
+              status: 'imported', // Mark as already imported
+              confidenceScore: 100, // High confidence for imported products
+              aiSuggestedCategory: product.category,
+              automationAction: 'imported',
+              suggestedStatus: 'preview'
+            }));
+            
+            setPreviewProducts(convertedProducts);
+            setSelectedPreviewProducts([]);
+          } else {
+            // No database products, fetch from WooCommerce API
+            fetchPreviewProducts();
+          }
+        })
+        .catch(error => {
+          console.error('Error fetching preview products from database:', error);
+          // Fallback to WooCommerce API
+          fetchPreviewProducts();
+        });
     }
-  }, [importManagerStatus, allProducts]);
+  }, [importManagerStatus]);
 
   // Fetch automation status on component mount and periodically (respects polling control)
   React.useEffect(() => {
@@ -2590,11 +2597,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'preview' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Eye className="w-4 h-4 mr-2" />
-                    Preview ({(() => {
-                      // Show database products count if they exist, otherwise preview products
-                      const previewDbProducts = allProducts?.filter(product => product.approvalStatus === 'preview') || [];
-                      return previewDbProducts.length > 0 ? previewDbProducts.length : previewProducts.length;
-                    })()})
+                    Preview ({previewProducts.length})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'pricing' ? 'default' : 'outline'}
