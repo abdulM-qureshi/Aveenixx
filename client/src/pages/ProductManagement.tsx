@@ -706,7 +706,7 @@ export default function ProductManagement() {
     }
   }, [importManagerStatus]);
 
-  // Centralized automation status fetching (consolidated polling)
+  // Fetch automation status on component mount and periodically (respects polling control)
   React.useEffect(() => {
     const fetchAutomationStatus = async () => {
       try {
@@ -726,9 +726,9 @@ export default function ProductManagement() {
     // Initial fetch
     fetchAutomationStatus();
     
-    // Consolidated polling - reduced frequency to prevent API overload
+    // Only set up polling if real-time updates are enabled
     if (realTimeUpdatesEnabled) {
-      const interval = setInterval(fetchAutomationStatus, 30000); // Reduced to 30 seconds to align with connection health
+      const interval = setInterval(fetchAutomationStatus, 10000); // Check every 10 seconds
       return () => clearInterval(interval);
     }
   }, [realTimeUpdatesEnabled]);
@@ -1155,7 +1155,7 @@ export default function ProductManagement() {
     enabled: activeTab === 'import' && getCurrentSourceConnection() && selectedSource !== 'all',
   });
 
-  // Centralized connection health metrics (unified with automation status)
+  // Source-specific connection health metrics
   const { data: connectionHealth, isLoading: healthLoading } = useQuery({
     queryKey: [`/api/${selectedSource}/connection-health`],
     queryFn: () => {
@@ -1163,10 +1163,10 @@ export default function ProductManagement() {
       return fetch(`/api/${selectedSource}/connection-health`).then(res => res.json());
     },
     enabled: activeTab === 'import' && connectionTest?.success && getCurrentSourceConnection() && selectedSource !== 'all',
-    refetchInterval: realTimeUpdatesEnabled ? 30000 : false, // Synchronized with automation status polling
+    refetchInterval: realTimeUpdatesEnabled ? 30000 : false, // Refresh every 30 seconds when polling enabled
   });
 
-  // Centralized product fetching with optimized caching
+  // Fetch products for selected source
   const { data: sourceProducts = [], isLoading: productsLoading } = useQuery({
     queryKey: [`/api/${selectedSource}/products`, currentPage],
     queryFn: () => {
@@ -1177,10 +1177,9 @@ export default function ProductManagement() {
       return fetch(`/api/${selectedSource}/products?page=${currentPage}&per_page=10`).then(res => res.json());
     },
     enabled: activeTab === 'import' && (selectedSource === 'all' || (connectionTest?.success && getCurrentSourceConnection())),
-    staleTime: 60000, // Cache for 1 minute to reduce API calls
   });
 
-  // Optimized imported IDs fetching with caching
+  // Fetch imported product IDs for selected source
   const { data: importedData } = useQuery({
     queryKey: [`/api/${selectedSource}/imported-ids`],
     queryFn: () => {
@@ -1188,7 +1187,6 @@ export default function ProductManagement() {
       return fetch(`/api/${selectedSource}/imported-ids`).then(res => res.json());
     },
     enabled: activeTab === 'import' && (selectedSource === 'all' || (connectionTest?.success && getCurrentSourceConnection())),
-    staleTime: 120000, // Cache for 2 minutes - imported IDs don't change frequently
   });
 
   const importedIds = importedData?.importedIds || [];
@@ -2353,10 +2351,10 @@ export default function ProductManagement() {
                 <div>
                   <CardTitle className="flex items-center gap-2">
                     <ExternalLink className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                    Import Manager - Unified WooCommerce Control Center
+                    WooCommerce Import Dashboard
                   </CardTitle>
                   <CardDescription>
-                    ✅ Consolidated API connections - Single control point for all WooCommerce integrations, import workflow, and automation
+                    Complete WooCommerce integration with connection status, import controls, and activity tracking
                   </CardDescription>
                 </div>
                 <div className="flex items-center gap-2">
