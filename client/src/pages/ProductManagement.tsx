@@ -593,6 +593,9 @@ export default function ProductManagement() {
   const [previewProducts, setPreviewProducts] = useState<any[]>([]);
   const [selectedPreviewProducts, setSelectedPreviewProducts] = useState<string[]>([]);
   const [previewLoading, setPreviewLoading] = useState(false);
+  
+  // Pricing state
+  const [selectedPricingProducts, setSelectedPricingProducts] = useState<string[]>([]);
   const [selectedImportOption, setSelectedImportOption] = useState(() => {
     // Load from localStorage or default to '20'
     const saved = localStorage.getItem('selectedImportOption');
@@ -2838,7 +2841,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'pricing' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Tag className="w-4 h-4 mr-2" />
-                    Pricing ({overviewStats?.pricingProducts || 0})
+                    Pricing ({products.filter((p: Product) => p.approvalStatus === 'pricing').length})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'pending' ? 'default' : 'outline'}
@@ -3085,41 +3088,63 @@ export default function ProductManagement() {
                         </div>
                       ) : (
                         <div className="space-y-4">
-                          {/* Bulk Actions */}
-                          <div className="flex flex-wrap items-center gap-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                              Bulk Actions:
-                            </span>
-                            <Button 
-                              size="sm" 
-                              variant="outline"
-                              style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
-                              onClick={() => {
-                                // TODO: Implement bulk pricing actions
-                                toast({
-                                  title: "Bulk Pricing",
-                                  description: "Bulk pricing actions will be implemented",
-                                });
-                              }}
-                            >
-                              <Tag className="w-4 h-4 mr-1" />
-                              Apply Markup %
-                            </Button>
-                            <Button 
-                              size="sm" 
-                              variant="outline"
-                              style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
-                              onClick={() => {
-                                // TODO: Move selected to pending
-                                toast({
-                                  title: "Move to Pending",
-                                  description: "Selected products will be moved to pending",
-                                });
-                              }}
-                            >
-                              <Clock className="w-4 h-4 mr-1" />
-                              Move to Pending
-                            </Button>
+                          {/* Selection Controls */}
+                          <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                            <div className="flex items-center gap-2">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                  // Toggle select all pricing products
+                                  const allSelected = selectedPricingProducts.length === pricingProducts.length;
+                                  if (allSelected) {
+                                    setSelectedPricingProducts([]);
+                                  } else {
+                                    setSelectedPricingProducts(pricingProducts.map(p => p.id));
+                                  }
+                                }}
+                              >
+                                {selectedPricingProducts.length === pricingProducts.length ? 'Deselect All' : 'Select All'}
+                              </Button>
+                              <span className="text-sm text-gray-600 dark:text-gray-400">
+                                {selectedPricingProducts.length} of {pricingProducts.length} products selected
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                Bulk Actions:
+                              </span>
+                              <Button 
+                                size="sm" 
+                                variant="outline"
+                                style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                                disabled={selectedPricingProducts.length === 0}
+                                onClick={() => {
+                                  toast({
+                                    title: "Bulk Pricing",
+                                    description: "Bulk pricing actions will be implemented",
+                                  });
+                                }}
+                              >
+                                <Tag className="w-4 h-4 mr-1" />
+                                Apply Markup %
+                              </Button>
+                              <Button 
+                                size="sm" 
+                                variant="outline"
+                                style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                                disabled={selectedPricingProducts.length === 0}
+                                onClick={() => {
+                                  toast({
+                                    title: "Move to Pending",
+                                    description: "Selected products will be moved to pending",
+                                  });
+                                }}
+                              >
+                                <Clock className="w-4 h-4 mr-1" />
+                                Move to Pending
+                              </Button>
+                            </div>
                           </div>
 
                           {/* Products Grid */}
@@ -3128,6 +3153,20 @@ export default function ProductManagement() {
                               <Card key={product.id} className="border-green-200 dark:border-green-800">
                                 <CardContent className="p-4">
                                   <div className="flex gap-3">
+                                    <div className="flex items-start">
+                                      <input
+                                        type="checkbox"
+                                        checked={selectedPricingProducts.includes(product.id)}
+                                        onChange={() => {
+                                          if (selectedPricingProducts.includes(product.id)) {
+                                            setSelectedPricingProducts(prev => prev.filter(id => id !== product.id));
+                                          } else {
+                                            setSelectedPricingProducts(prev => [...prev, product.id]);
+                                          }
+                                        }}
+                                        className="mr-2 mt-1"
+                                      />
+                                    </div>
                                     <div className="flex-shrink-0">
                                       <img 
                                         src={product.imageUrl} 
