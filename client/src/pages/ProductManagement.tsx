@@ -5717,7 +5717,7 @@ export default function ProductManagement() {
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="text-sm font-medium">Auto-Price Products (Preview → Pricing)</h4>
-                  <p className="text-xs text-gray-500">Automatically move preview products to pricing stage</p>
+                  <p className="text-xs text-gray-500">Automatically move preview products to pricing stage • Preview ({overviewStats?.previewProducts || 0})</p>
                 </div>
                 <Switch
                   checked={automationRules.autoPricing?.enabled || false}
@@ -5765,7 +5765,7 @@ export default function ProductManagement() {
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="text-sm font-medium">Auto-Import to Pending (Pricing → Pending)</h4>
-                  <p className="text-xs text-gray-500">Automatically move priced products to pending approval</p>
+                  <p className="text-xs text-gray-500">Automatically move priced products to pending approval • Pricing ({overviewStats?.pricingProducts || 0})</p>
                 </div>
                 <Switch
                   checked={automationRules.autoImport.enabled}
@@ -5837,7 +5837,7 @@ export default function ProductManagement() {
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="text-sm font-medium">Auto-Approve Products (Pending → Approved)</h4>
-                  <p className="text-xs text-gray-500">Automatically approve pending products that meet your criteria</p>
+                  <p className="text-xs text-gray-500">Automatically approve pending products that meet your criteria • Pending ({overviewStats?.pendingProducts || 0})</p>
                 </div>
                 <Switch
                   checked={automationRules.autoApprove.enabled}
@@ -5991,7 +5991,7 @@ export default function ProductManagement() {
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="text-sm font-medium">Auto-Publish Products (Approved → Published)</h4>
-                  <p className="text-xs text-gray-500">Automatically publish approved products to your store</p>
+                  <p className="text-xs text-gray-500">Automatically publish approved products to your store • Approved ({overviewStats?.approvedProducts || 0}) → Published ({overviewStats?.publishedProducts || 0})</p>
                 </div>
                 <Switch
                   checked={automationRules.autoPublish.enabled}
