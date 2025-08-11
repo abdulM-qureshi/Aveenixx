@@ -118,10 +118,11 @@ interface Product {
   description?: string;
   price: string;
   originalPrice?: string;
+  costPrice?: string;
   category: string;
   brand: string;
   imageUrl: string;
-  approvalStatus: 'pending' | 'approved' | 'rejected' | 'published';
+  approvalStatus: 'preview' | 'pricing' | 'pending' | 'approved' | 'rejected' | 'published';
   sourcePlatform: string;
   productType: string;
   externalId: string;
@@ -501,7 +502,7 @@ export default function ProductManagement() {
   const [currentPage, setCurrentPage] = useState(1);
   const [importStatus, setImportStatus] = useState<'idle' | 'importing' | 'success' | 'error'>('idle');
   const [importFilter, setImportFilter] = useState<'all' | 'unimported' | 'imported'>('all');
-  const [importManagerStatus, setImportManagerStatus] = useState<'preview' | 'pending' | 'approved' | 'published' | 'rejected' | 'quality-control'>('preview');
+  const [importManagerStatus, setImportManagerStatus] = useState<'preview' | 'pricing' | 'pending' | 'approved' | 'published' | 'rejected' | 'quality-control'>('preview');
   const [selectedSource, setSelectedSource] = useState<string>('woocommerce');
 
   // Enhanced Import Configuration State
@@ -986,6 +987,57 @@ export default function ProductManagement() {
       toast({
         title: "Import Failed",
         description: error instanceof Error ? error.message : 'Failed to import products',
+        variant: "destructive",
+      });
+    } finally {
+      setImportingSelected(false);
+    }
+  };
+
+  // Move products from Preview to Pricing stage
+  const moveSelectedToPricing = async () => {
+    if (selectedPreviewProducts.length === 0) {
+      toast({
+        title: "No Products Selected",
+        description: "Please select products to move to pricing",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setImportingSelected(true);
+    try {
+      const response = await fetch('/api/woocommerce/import-selected', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          selectedProductIds: selectedPreviewProducts,
+          approvalStatus: 'pricing' // Set status to pricing instead of pending
+        })
+      });
+      
+      const result = await response.json();
+      if (result.success) {
+        toast({
+          title: "Moved to Pricing",
+          description: `${result.imported} products moved to Pricing stage`,
+        });
+        setSelectedPreviewProducts([]);
+        // Switch to Pricing tab to see moved products
+        setImportManagerStatus('pricing');
+        // Refresh preview to show updated status
+        fetchPreviewProducts();
+        // Invalidate queries to refresh data
+        queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+        queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
+      } else {
+        throw new Error(result.error || 'Failed to move products');
+      }
+    } catch (error) {
+      console.error('Error moving products to pricing:', error);
+      toast({
+        title: "Move Failed",
+        description: error instanceof Error ? error.message : 'Failed to move products to pricing',
         variant: "destructive",
       });
     } finally {
@@ -2829,6 +2881,15 @@ export default function ProductManagement() {
                     Preview ({previewProducts.length})
                   </Button>
                   <Button
+                    variant={importManagerStatus === 'pricing' ? 'default' : 'outline'}
+                    className={`h-9 px-4 text-sm font-medium ${importManagerStatus === 'pricing' ? 'text-white' : 'hover:bg-yellow-50 dark:hover:bg-yellow-900/20'}`}
+                    onClick={() => setImportManagerStatus('pricing')}
+                    style={importManagerStatus === 'pricing' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                  >
+                    <Tag className="w-4 h-4 mr-2" />
+                    Pricing ({overviewStats?.pricingProducts || 0})
+                  </Button>
+                  <Button
                     variant={importManagerStatus === 'pending' ? 'default' : 'outline'}
                     className={`h-9 px-4 text-sm font-medium ${importManagerStatus === 'pending' ? 'text-white' : 'hover:bg-yellow-50 dark:hover:bg-yellow-900/20'}`}
                     onClick={() => setImportManagerStatus('pending')}
@@ -2934,7 +2995,7 @@ export default function ProductManagement() {
                     <DropdownMenuItem 
                       onClick={async () => {
                         try {
-                          const currentStatus = importManagerStatus === 'all' ? 'all' : importManagerStatus;
+                          const currentStatus = importManagerStatus;
                           const response = await fetch(`/api/product-management/export/csv?status=${currentStatus}`);
                           if (response.ok) {
                             const blob = await response.blob();
@@ -2988,6 +3049,176 @@ export default function ProductManagement() {
                         </p>
                       </div>
                       <QualityControlSettings />
+                    </div>
+                  );
+                }
+
+                // Handle Pricing mode
+                if (importManagerStatus === 'pricing') {
+                  const pricingProducts = products.filter((product: Product) => 
+                    product.approvalStatus === 'pricing' && product.sourcePlatform === 'woocommerce'
+                  );
+
+                  return (
+                    <div className="space-y-4">
+                      <div className="mb-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+                        <h3 className="text-lg font-semibold mb-2 text-green-900 dark:text-green-100">💰 Pricing Management</h3>
+                        <p className="text-green-700 dark:text-green-300 text-sm">
+                          Set cost prices, retail prices, and profit margins for your products before moving to pending approval.
+                        </p>
+                      </div>
+
+                      {pricingProducts.length === 0 ? (
+                        <div className="text-center py-16">
+                          <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-green-100 to-green-200 dark:from-green-800 dark:to-green-700 flex items-center justify-center">
+                            <Tag className="w-10 h-10 text-green-600 dark:text-green-300" />
+                          </div>
+                          <h3 className="text-xl font-semibold mb-3 text-gray-900 dark:text-gray-100">
+                            No Products in Pricing Stage
+                          </h3>
+                          <p className="text-gray-600 dark:text-gray-400 max-w-md mx-auto">
+                            Products from the Preview stage will appear here when ready for pricing management.
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="space-y-4">
+                          {/* Bulk Actions */}
+                          <div className="flex flex-wrap items-center gap-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                              Bulk Actions:
+                            </span>
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                              onClick={() => {
+                                // TODO: Implement bulk pricing actions
+                                toast({
+                                  title: "Bulk Pricing",
+                                  description: "Bulk pricing actions will be implemented",
+                                });
+                              }}
+                            >
+                              <Tag className="w-4 h-4 mr-1" />
+                              Apply Markup %
+                            </Button>
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                              onClick={() => {
+                                // TODO: Move selected to pending
+                                toast({
+                                  title: "Move to Pending",
+                                  description: "Selected products will be moved to pending",
+                                });
+                              }}
+                            >
+                              <Clock className="w-4 h-4 mr-1" />
+                              Move to Pending
+                            </Button>
+                          </div>
+
+                          {/* Products Grid */}
+                          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                            {pricingProducts.map((product) => (
+                              <Card key={product.id} className="border-green-200 dark:border-green-800">
+                                <CardContent className="p-4">
+                                  <div className="flex gap-3">
+                                    <div className="flex-shrink-0">
+                                      <img 
+                                        src={product.imageUrl} 
+                                        alt={product.name}
+                                        className="w-16 h-16 object-cover rounded-lg border"
+                                        onError={(e) => {
+                                          const target = e.target as HTMLImageElement;
+                                          target.src = 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=200&h=200&fit=crop&auto=format';
+                                        }}
+                                      />
+                                    </div>
+                                    <div className="flex-1 min-w-0">
+                                      <h4 className="font-medium text-sm line-clamp-2 mb-2">
+                                        {product.name}
+                                      </h4>
+                                      
+                                      {/* Pricing Form */}
+                                      <div className="space-y-2">
+                                        <div className="grid grid-cols-2 gap-2">
+                                          <div>
+                                            <Label htmlFor={`cost-${product.id}`} className="text-xs text-gray-600 dark:text-gray-400">
+                                              Cost Price
+                                            </Label>
+                                            <Input
+                                              id={`cost-${product.id}`}
+                                              type="number"
+                                              step="0.01"
+                                              placeholder="0.00"
+                                              className="h-7 text-xs"
+                                              value={product.costPrice || ''}
+                                              onChange={(e) => {
+                                                // TODO: Update cost price
+                                                console.log('Cost price changed:', e.target.value);
+                                              }}
+                                            />
+                                          </div>
+                                          <div>
+                                            <Label htmlFor={`retail-${product.id}`} className="text-xs text-gray-600 dark:text-gray-400">
+                                              Retail Price
+                                            </Label>
+                                            <Input
+                                              id={`retail-${product.id}`}
+                                              type="number"
+                                              step="0.01"
+                                              placeholder="0.00"
+                                              className="h-7 text-xs"
+                                              value={product.price}
+                                              onChange={(e) => {
+                                                // TODO: Update retail price
+                                                console.log('Retail price changed:', e.target.value);
+                                              }}
+                                            />
+                                          </div>
+                                        </div>
+                                        
+                                        {/* Profit Calculation */}
+                                        <div className="flex justify-between items-center text-xs">
+                                          <span className="text-gray-600 dark:text-gray-400">
+                                            Profit:
+                                          </span>
+                                          <span className="font-medium">
+                                            ${product.costPrice && product.price ? 
+                                              (parseFloat(product.price) - parseFloat(product.costPrice)).toFixed(2) : 
+                                              '0.00'
+                                            }
+                                          </span>
+                                        </div>
+                                        
+                                        {/* Action Buttons */}
+                                        <div className="flex gap-1 mt-2">
+                                          <Button 
+                                            size="sm" 
+                                            className="flex-1 h-7 text-xs"
+                                            style={{ backgroundColor: 'var(--primary-color)' }}
+                                            onClick={() => {
+                                              // TODO: Save pricing and move to pending
+                                              toast({
+                                                title: "Saved",
+                                                description: `Pricing saved for ${product.name}`,
+                                              });
+                                            }}
+                                          >
+                                            Save & Move
+                                          </Button>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   );
                 }
@@ -3173,6 +3404,19 @@ export default function ProductManagement() {
                                 : 'Import Products'
                               }
                             </Button>
+                            
+                            {/* Move to Pricing Button */}
+                            {selectedPreviewProducts.length > 0 && (
+                              <Button 
+                                onClick={moveSelectedToPricing}
+                                disabled={previewLoading || importingSelected}
+                                variant="outline"
+                                style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                              >
+                                <Tag className="w-4 h-4 mr-2" />
+                                Move to Pricing ({selectedPreviewProducts.length})
+                              </Button>
+                            )}
                             
                             {/* Smart Import Button - Opens Automation Settings first */}
                             {aiAutomationEnabled && previewProducts.length > 0 && (

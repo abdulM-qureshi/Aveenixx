@@ -830,7 +830,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // WooCommerce Import Selected Endpoint
   app.post('/api/woocommerce/import-selected', async (req, res) => {
     try {
-      const { selectedProductIds } = req.body;
+      const { selectedProductIds, approvalStatus = 'pending' } = req.body;
       
       if (!Array.isArray(selectedProductIds) || selectedProductIds.length === 0) {
         return res.status(400).json({
@@ -871,8 +871,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
               productData.reviewCount = 0;
             }
             
-            // Set approval status to pending for selective import
-            productData.approvalStatus = 'pending';
+            // Set approval status (can be 'pending' or 'pricing')
+            productData.approvalStatus = approvalStatus;
             
             const savedProduct = await storage.createProduct(productData);
             
@@ -1444,12 +1444,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Get product counts by status (filter by woocommerce source to match displayed products)
       const pendingProducts = await storage.getProductsByApprovalStatus('pending');
+      const pricingProducts = await storage.getProductsByApprovalStatus('pricing');
       const approvedProducts = await storage.getProductsByApprovalStatus('approved');
       const publishedProducts = await storage.getProductsByApprovalStatus('published');
       const rejectedProducts = await storage.getProductsByApprovalStatus('rejected');
       
       // Filter to only WooCommerce products for consistent counts
       const pendingWooProducts = pendingProducts.filter(p => p.sourcePlatform === 'woocommerce');
+      const pricingWooProducts = pricingProducts.filter(p => p.sourcePlatform === 'woocommerce');
       const approvedWooProducts = approvedProducts.filter(p => p.sourcePlatform === 'woocommerce');
       const publishedWooProducts = publishedProducts.filter(p => p.sourcePlatform === 'woocommerce');
       const rejectedWooProducts = rejectedProducts.filter(p => p.sourcePlatform === 'woocommerce');
@@ -1483,7 +1485,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
 
       // Calculate total products in workflow (exclude any with null status)
-      const workflowTotal = pendingWooProducts.length + approvedWooProducts.length + 
+      const workflowTotal = pendingWooProducts.length + pricingWooProducts.length + approvedWooProducts.length + 
                            publishedWooProducts.length + rejectedWooProducts.length;
 
       // Recent activity with actual data
@@ -1512,6 +1514,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Workflow Status (current state)
         totalProducts: workflowTotal, // Only products in workflow
         pendingProducts: pendingWooProducts.length,
+        pricingProducts: pricingWooProducts.length,
         approvedProducts: approvedWooProducts.length,
         publishedProducts: publishedWooProducts.length,
         rejectedProducts: rejectedWooProducts.length,

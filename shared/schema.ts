@@ -9,7 +9,7 @@ export const paymentStatusEnum = pgEnum("payment_status", ["pending", "paid", "f
 export const vendorStatusEnum = pgEnum("vendor_status", ["pending", "approved", "rejected", "suspended"]);
 export const sourcePlatformEnum = pgEnum("source_platform", ["aveenix", "amazon", "aliexpress", "walmart", "woocommerce"]);
 export const productTypeEnum = pgEnum("product_type", ["affiliate", "dropship", "physical", "consumable", "service", "digital", "custom", "multivendor"]);
-export const approvalStatusEnum = pgEnum("approval_status", ["pending", "approved", "rejected", "published"]);
+export const approvalStatusEnum = pgEnum("approval_status", ["preview", "pricing", "pending", "approved", "rejected", "published"]);
 export const notificationTypeEnum = pgEnum("notification_type", ["order", "message", "system", "promotion", "security"]);
 export const notificationPriorityEnum = pgEnum("notification_priority", ["low", "medium", "high", "urgent"]);
 export const movementTypeEnum = pgEnum("movement_type", ["in", "out", "transfer", "adjustment", "return", "loss"]);
@@ -97,13 +97,16 @@ export const products = pgTable("products", {
   originalCurrency: text("original_currency").default("USD"),
   exchangeRate: decimal("exchange_rate", { precision: 10, scale: 6 }).default("1.0"),
   
+  // Pricing Management Fields  
+  costPrice: decimal("cost_price", { precision: 10, scale: 2 }), // Base cost from supplier/platform
+
   // Vendor/Creator fields
   vendorId: integer("vendor_id"), // For multivendor products
   creatorId: integer("creator_id"), // For creator-made products
   commissionRate: decimal("commission_rate", { precision: 5, scale: 2 }).default("0"), // For affiliate products
   
   // Approval Workflow Fields
-  approvalStatus: approvalStatusEnum("approval_status").default("pending"),
+  approvalStatus: approvalStatusEnum("approval_status").default("preview"),
   approvedBy: integer("approved_by"), // User ID who approved/rejected
   approvedAt: timestamp("approved_at"),
   rejectionReason: text("rejection_reason"), // Reason for rejection
