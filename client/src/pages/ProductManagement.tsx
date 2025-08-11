@@ -2926,48 +2926,6 @@ export default function ProductManagement() {
                       <span className="text-xs text-gray-500 ml-auto">Ctrl+C</span>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    
-                    {/* Real-time Updates Toggle */}
-                    <DropdownMenuItem 
-                      onClick={() => {
-                        const newValue = !realTimeUpdatesEnabled;
-                        setRealTimeUpdatesEnabled(newValue);
-                        if (!newValue) {
-                          // Stop ALL automation systems
-                          console.log('[All Automation] Disabling all automation systems');
-                          setAutoImport(false); // Stop WooCommerce auto-import
-                          setAutomationRules(prev => ({
-                            ...prev,
-                            autoImport: {
-                              ...prev.autoImport,
-                              enabled: false // Stop Smart Import automation
-                            }
-                          }));
-                          console.log('[All Automation] All systems disabled');
-                        }
-                      }}
-                      className="flex items-center gap-2"
-                    >
-                      <Activity className="w-4 h-4" />
-                      All Automation
-                      <div className="ml-auto flex items-center">
-                        <div 
-                          className={`w-8 h-4 rounded-full transition-colors ${
-                            realTimeUpdatesEnabled 
-                              ? 'bg-green-500' 
-                              : 'bg-gray-300 dark:bg-gray-600'
-                          }`}
-                        >
-                          <div 
-                            className={`w-3 h-3 bg-white rounded-full transition-transform mt-0.5 ${
-                              realTimeUpdatesEnabled ? 'translate-x-4' : 'translate-x-0.5'
-                            }`}
-                          />
-                        </div>
-                      </div>
-                    </DropdownMenuItem>
-                    
-                    <DropdownMenuSeparator />
                     <DropdownMenuItem 
                       onClick={() => {
                         console.log('Quality Control clicked! Setting status to quality-control');
