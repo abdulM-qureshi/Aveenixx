@@ -69,7 +69,8 @@ export function CommissionCalculator({
     mutationFn: (commissionRate: number) =>
       apiRequest(`/api/products/${productId}/commission-rate`, {
         method: 'PUT',
-        body: { commissionRate },
+        body: JSON.stringify({ commissionRate }),
+        headers: { 'Content-Type': 'application/json' }
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/products', productId, 'commission'] });
@@ -235,25 +236,19 @@ export function CommissionCalculator({
       </CardHeader>
       
       <CardContent className="pt-0">
-        <div className="space-y-3">
-          {/* Product Info - Compact */}
-          <div className="text-xs text-gray-600">
-            <div className="font-medium truncate">{productName}</div>
-            <div className="text-gray-500">{category}</div>
-          </div>
-          
-          {/* Horizontal Layout for Key Metrics */}
-          <div className={`grid ${productType === 'affiliate' ? 'grid-cols-3' : 'grid-cols-4'} gap-4 p-3 rounded-lg bg-white/60 dark:bg-gray-800/40`}>
+        <div className="space-y-2">
+          {/* Horizontal Layout for Key Metrics - Full Width */}
+          <div className={`grid ${productType === 'affiliate' ? 'grid-cols-3' : 'grid-cols-4'} gap-6 p-4 rounded-lg bg-white/60 dark:bg-gray-800/40`}>
             {productType === 'affiliate' ? (
               <>
                 {/* Affiliate Model - Horizontal Layout */}
                 <div className="text-center">
-                  <div className="text-xs text-gray-600 mb-1">Amazon Price</div>
-                  <div className="text-lg font-semibold text-blue-600">${productPrice.toFixed(2)}</div>
+                  <div className="text-xs text-gray-600 mb-2">Amazon Price</div>
+                  <div className="text-2xl font-bold text-blue-600">${productPrice.toFixed(2)}</div>
                 </div>
                 
                 <div className="text-center">
-                  <div className="text-xs text-gray-600 mb-1">Commission Rate</div>
+                  <div className="text-xs text-gray-600 mb-2">Commission Rate</div>
                   <div className="flex items-center justify-center gap-1">
                     {isEditing ? (
                       <div className="flex items-center gap-1">
@@ -261,21 +256,27 @@ export function CommissionCalculator({
                           type="number"
                           value={editingRate}
                           onChange={(e) => setEditingRate(parseFloat(e.target.value) || 0)}
-                          className="w-16 h-7 text-sm text-center"
+                          className="w-20 h-8 text-base text-center font-semibold"
                           step="0.1"
                           min="0"
                           max="100"
                         />
-                        <span className="text-sm">%</span>
+                        <span className="text-base font-semibold">%</span>
                       </div>
                     ) : (
-                      <div className="flex items-center gap-1">
-                        <span className="text-lg font-semibold text-orange-600">{values.rate.toFixed(2)}%</span>
+                      <div className="flex flex-col items-center gap-1">
+                        <span className="text-2xl font-bold text-orange-600">{values.rate.toFixed(2)}%</span>
                         {commission?.isPromotional && (
-                          <Badge variant="secondary" className="text-xs ml-1">
+                          <Badge variant="secondary" className="text-xs">
                             <TrendingUp className="h-3 w-3 mr-1" />
                             Promo
                           </Badge>
+                        )}
+                        {commission?.source === 'default' && (
+                          <div className="flex items-center gap-1 text-xs text-amber-600">
+                            <AlertTriangle className="h-3 w-3" />
+                            Default
+                          </div>
                         )}
                       </div>
                     )}
@@ -283,16 +284,10 @@ export function CommissionCalculator({
                 </div>
                 
                 <div className="text-center">
-                  <div className="text-xs text-gray-600 mb-1">Earnings per Sale</div>
-                  <div className="text-xl font-bold text-green-600">
+                  <div className="text-xs text-gray-600 mb-2">Earnings per Sale</div>
+                  <div className="text-3xl font-bold text-green-600">
                     ${values.earnings.toFixed(2)}
                   </div>
-                  {commission?.source === 'default' && (
-                    <div className="flex items-center justify-center gap-1 text-xs text-amber-600 mt-1">
-                      <AlertTriangle className="h-3 w-3" />
-                      Default rate
-                    </div>
-                  )}
                 </div>
               </>
             ) : (
@@ -343,19 +338,13 @@ export function CommissionCalculator({
           
           {/* Commission Source Info for Affiliates */}
           {productType === 'affiliate' && commission && (
-            <div className="text-xs text-gray-500 pt-2 border-t">
-              <div className="flex items-center justify-between">
-                <span>Rate source:</span>
-                <Badge variant={commission.source === 'database' ? 'default' : 'secondary'} className="text-xs">
-                  {commission.source === 'database' ? 'Custom' : 'Default'}
-                </Badge>
+            <div className="text-center pt-2 border-t border-gray-200 dark:border-gray-700">
+              <div className="text-xs text-gray-500">
+                Rate source: <span className="font-medium">{commission.source === 'database' ? 'Custom' : 'Default'}</span>
+                {commission.isPromotional && commission.promotionalRate && (
+                  <span className="text-green-600 ml-2">• Promotional rate active</span>
+                )}
               </div>
-              {commission.isPromotional && commission.promotionalRate && (
-                <div className="flex items-center gap-1 mt-1 text-green-600">
-                  <Clock className="h-3 w-3" />
-                  <span>Promotional rate active</span>
-                </div>
-              )}
             </div>
           )}
         </div>
