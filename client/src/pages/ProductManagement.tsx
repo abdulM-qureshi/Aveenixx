@@ -3447,7 +3447,7 @@ export default function ProductManagement() {
                                   fetchPreviewProducts();
                                 }
                               }}
-                              disabled={previewLoading}
+                              disabled={previewLoading || !realTimeUpdatesEnabled}
                               style={{ backgroundColor: 'var(--primary-color)' }}
                             >
                               {previewLoading ? (
@@ -3467,7 +3467,7 @@ export default function ProductManagement() {
                             {selectedPreviewProducts.length > 0 && (
                               <Button 
                                 onClick={moveSelectedToPricing}
-                                disabled={previewLoading || importingSelected}
+                                disabled={previewLoading || importingSelected || !realTimeUpdatesEnabled}
                                 variant="outline"
                                 style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                               >
@@ -3493,7 +3493,7 @@ export default function ProductManagement() {
                                   // Open Automation Settings dialog
                                   setAutomationSettingsDialog({ open: true });
                                 }}
-                                disabled={previewLoading || isProcessing}
+                                disabled={previewLoading || isProcessing || !realTimeUpdatesEnabled}
                                 variant="outline"
                                 className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 border-purple-300 dark:border-purple-700 text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-800/30"
                               >
