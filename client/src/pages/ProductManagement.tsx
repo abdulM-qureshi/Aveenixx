@@ -40,6 +40,7 @@ import {
   Activity,
   Archive,
   Edit,
+  Info,
   RefreshCw,
   Calendar,
   Settings,
@@ -2519,34 +2520,77 @@ export default function ProductManagement() {
                 </div>
                 <div className="flex items-center gap-4 ml-4">
                   {/* Source Selector */}
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm text-gray-600 dark:text-gray-400">Source:</span>
-                    <Select value={selectedSource} onValueChange={setSelectedSource}>
-                      <SelectTrigger className="w-40">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="woocommerce">WooCommerce</SelectItem>
-                        <SelectItem value="shopify">Shopify</SelectItem>
-                        <SelectItem value="amazon">Amazon</SelectItem>
-                        <SelectItem value="aliexpress">AliExpress</SelectItem>
-                        <SelectItem value="csv_upload">CSV Upload</SelectItem>
-                        <SelectItem value="custom_api">Custom API</SelectItem>
-                        <SelectItem value="all">All Sources</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  
-                  {/* Connection Toggle */}
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm text-gray-600 dark:text-gray-400">
-                      {getCurrentSourceConnection() ? 'Connected' : 'Disconnected'}
-                    </span>
-                    <Switch
-                      checked={getCurrentSourceConnection()}
-                      onCheckedChange={() => toggleSourceConnection(selectedSource)}
-                    />
-                  </div>
+                  {/* Unified Source & Connection Manager */}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="outline" className="flex items-center gap-2">
+                        <span className="text-sm">Source:</span>
+                        <span className="font-medium">{selectedSource === 'woocommerce' ? 'WooCommerce' : selectedSource}</span>
+                        <div className={`w-2 h-2 rounded-full ${getCurrentSourceConnection() ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                        <span className="text-xs text-gray-500">
+                          {getCurrentSourceConnection() ? 'Connected' : 'Disconnected'}
+                        </span>
+                        <ChevronDown className="w-4 h-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-64">
+                      <div className="px-3 py-2 border-b">
+                        <h4 className="font-medium text-sm">Source Management</h4>
+                        <p className="text-xs text-gray-500">Select source and manage connection</p>
+                      </div>
+                      
+                      {/* Source Selection */}
+                      <div className="px-3 py-2">
+                        <label className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2 block">Active Source</label>
+                        <Select value={selectedSource} onValueChange={setSelectedSource}>
+                          <SelectTrigger className="h-8 text-sm">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="woocommerce">WooCommerce</SelectItem>
+                            <SelectItem value="shopify">Shopify</SelectItem>
+                            <SelectItem value="amazon">Amazon</SelectItem>
+                            <SelectItem value="aliexpress">AliExpress</SelectItem>
+                            <SelectItem value="csv_upload">CSV Upload</SelectItem>
+                            <SelectItem value="custom_api">Custom API</SelectItem>
+                            <SelectItem value="all">All Sources</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      
+                      <DropdownMenuSeparator />
+                      
+                      {/* Connection Management */}
+                      <DropdownMenuItem 
+                        onClick={() => toggleSourceConnection(selectedSource)}
+                        className="flex items-center justify-between px-3 py-2"
+                      >
+                        <div className="flex items-center gap-2">
+                          <div className={`w-2 h-2 rounded-full ${getCurrentSourceConnection() ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                          <span className="text-sm">Connection Status</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-gray-500">
+                            {getCurrentSourceConnection() ? 'Connected' : 'Disconnected'}
+                          </span>
+                          <Switch
+                            checked={getCurrentSourceConnection()}
+                            onCheckedChange={() => toggleSourceConnection(selectedSource)}
+                            className="scale-75"
+                          />
+                        </div>
+                      </DropdownMenuItem>
+                      
+                      {!getCurrentSourceConnection() && (
+                        <div className="px-3 py-2 bg-yellow-50 dark:bg-yellow-900/20 border-t">
+                          <p className="text-xs text-yellow-700 dark:text-yellow-300">
+                            <Info className="w-3 h-3 inline mr-1" />
+                            API calls are blocked when disconnected
+                          </p>
+                        </div>
+                      )}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </div>
               </div>
               
