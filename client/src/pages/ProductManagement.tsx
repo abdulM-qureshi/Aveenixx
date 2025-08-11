@@ -1255,7 +1255,10 @@ export default function ProductManagement() {
       const timestamp = Date.now();
       return fetch(`/api/product-management/overview?_t=${timestamp}`, {
         headers: { 'Cache-Control': 'no-cache' }
-      }).then(res => res.json());
+      }).then(res => res.json()).then(data => {
+        console.log('[DEBUG Frontend] Overview stats received:', data);
+        return data;
+      });
     },
     staleTime: 0, // Always consider data stale
     gcTime: 0, // Don't cache data

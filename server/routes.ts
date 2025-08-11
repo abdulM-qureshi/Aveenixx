@@ -1525,19 +1525,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
         'Expires': '0'
       });
       
-      // Get product counts by status (filter by woocommerce source to match displayed products)
+      // Get product counts by status - return all products regardless of source platform
       const pendingProducts = await storage.getProductsByApprovalStatus('pending');
       const pricingProducts = await storage.getProductsByApprovalStatus('pricing');
       const approvedProducts = await storage.getProductsByApprovalStatus('approved');
       const publishedProducts = await storage.getProductsByApprovalStatus('published');
       const rejectedProducts = await storage.getProductsByApprovalStatus('rejected');
       
-      // Filter to only WooCommerce products for consistent counts
-      const pendingWooProducts = pendingProducts.filter(p => p.sourcePlatform === 'woocommerce');
-      const pricingWooProducts = pricingProducts.filter(p => p.sourcePlatform === 'woocommerce');
-      const approvedWooProducts = approvedProducts.filter(p => p.sourcePlatform === 'woocommerce');
-      const publishedWooProducts = publishedProducts.filter(p => p.sourcePlatform === 'woocommerce');
-      const rejectedWooProducts = rejectedProducts.filter(p => p.sourcePlatform === 'woocommerce');
+      console.log('[DEBUG Backend] Overview counts:', {
+        pending: pendingProducts.length,
+        pricing: pricingProducts.length,
+        approved: approvedProducts.length,
+        published: publishedProducts.length,
+        rejected: rejectedProducts.length
+      });
       
       // Get all products for total count (regardless of approval status)
       const allProducts = await storage.getAllProductsForManagement();
@@ -1568,8 +1569,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
 
       // Calculate total products in workflow (exclude any with null status)
-      const workflowTotal = pendingWooProducts.length + pricingWooProducts.length + approvedWooProducts.length + 
-                           publishedWooProducts.length + rejectedWooProducts.length;
+      const workflowTotal = pendingProducts.length + pricingProducts.length + approvedProducts.length + 
+                           publishedProducts.length + rejectedProducts.length;
 
       // Recent activity with actual data
       const recentActivity = [
@@ -1596,11 +1597,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const overview = {
         // Workflow Status (current state)
         totalProducts: workflowTotal, // Only products in workflow
-        pendingProducts: pendingWooProducts.length,
-        pricingProducts: pricingWooProducts.length,
-        approvedProducts: approvedWooProducts.length,
-        publishedProducts: publishedWooProducts.length,
-        rejectedProducts: rejectedWooProducts.length,
+        pendingProducts: pendingProducts.length,
+        pricingProducts: pricingProducts.length,
+        approvedProducts: approvedProducts.length,
+        publishedProducts: publishedProducts.length,
+        rejectedProducts: rejectedProducts.length,
         smartImportCount: smartImportProducts.length, // Products ready for smart import
         
         // Daily Activity Metrics (last 24 hours)
