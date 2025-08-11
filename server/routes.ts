@@ -1068,71 +1068,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Import selected WooCommerce products to AVEENIX
-  app.post('/api/woocommerce/import-selected', async (req, res) => {
-    try {
-      const { selectedProductIds } = req.body;
-      
-      if (!selectedProductIds || !Array.isArray(selectedProductIds) || selectedProductIds.length === 0) {
-        return res.status(400).json({ 
-          success: false,
-          error: 'No products selected for import'
-        });
-      }
-      
-      // Fetch the selected products from WooCommerce
-      const results = {
-        imported: 0,
-        failed: 0,
-        saved: 0,
-        errors: [] as string[]
-      };
-      
-      for (const wooId of selectedProductIds) {
-        try {
-          // Fetch individual product from WooCommerce API
-          const url = `${process.env.WOO_BASE_URL || 'https://aveenixx.com'}/wp-json/wc/v3/products/${wooId}`;
-          const response = await fetch(url, {
-            headers: {
-              'Authorization': wooCommerceService['getAuthHeader'](),
-              'Content-Type': 'application/json',
-            },
-          });
-          
-          if (!response.ok) {
-            throw new Error(`Failed to fetch product ${wooId}: ${response.statusText}`);
-          }
-          
-          const wooProduct = await response.json();
-          
-          // Transform and save to database with pending status
-          const transformedProduct = await wooCommerceService.transformToAveenixProduct(wooProduct);
-          transformedProduct.approvalStatus = 'pending'; // Ensure it's pending for import workflow
-          await storage.createProduct(transformedProduct);
-          console.log(`[Import Selected] Created product ${transformedProduct.name} with status: ${transformedProduct.approvalStatus}`);
-          
-          results.imported++;
-          results.saved++;
-        } catch (error) {
-          console.error(`Error importing product ${wooId}:`, error);
-          results.failed++;
-          results.errors.push(`Product ${wooId}: ${error instanceof Error ? error.message : 'Unknown error'}`);
-        }
-      }
-      
-      res.json({
-        success: true,
-        message: `Import completed: ${results.imported} products imported, ${results.failed} failed`,
-        ...results
-      });
-    } catch (error) {
-      console.error('Error importing selected WooCommerce products:', error);
-      res.status(500).json({ 
-        success: false,
-        error: error instanceof Error ? error.message : 'Import failed'
-      });
-    }
-  });
+
 
   // WORKFLOW CORRECTIVE ACTION: Reset products from published to pending for testing approval workflow
   app.post('/api/product-management/reset-workflow-test', async (req, res) => {
