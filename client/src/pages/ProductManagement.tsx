@@ -499,6 +499,10 @@ export default function ProductManagement() {
   const [rejectionReason, setRejectionReason] = useState('');
   const [automationSettingsDialog, setAutomationSettingsDialog] = useState<{ open: boolean }>({ open: false });
   const [automationRules, setAutomationRules] = useState({
+    autoPricing: {
+      enabled: false,
+      markupPercentage: 25,
+    },
     autoImport: {
       enabled: false,
       autoSelectNew: true,
@@ -5708,12 +5712,60 @@ export default function ProductManagement() {
           </DialogHeader>
 
           <div className="space-y-6 py-4">
-            {/* Auto-Import Rules (Preview → Pending) */}
+            {/* Auto-Pricing Rules (Preview → Pricing) */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-sm font-medium">Auto-Import from Preview</h4>
-                  <p className="text-xs text-gray-500">Automatically move preview products to pending approval</p>
+                  <h4 className="text-sm font-medium">Auto-Price Products (Preview → Pricing)</h4>
+                  <p className="text-xs text-gray-500">Automatically move preview products to pricing stage</p>
+                </div>
+                <Switch
+                  checked={automationRules.autoPricing?.enabled || false}
+                  onCheckedChange={(checked) =>
+                    setAutomationRules(prev => ({
+                      ...prev,
+                      autoPricing: { 
+                        enabled: checked,
+                        markupPercentage: prev.autoPricing?.markupPercentage || 25
+                      }
+                    }))
+                  }
+                />
+              </div>
+
+              {automationRules.autoPricing?.enabled && (
+                <div className="ml-4 space-y-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div>
+                    <Label htmlFor="markupPercentage" className="text-xs">Default Markup %</Label>
+                    <Input
+                      id="markupPercentage"
+                      type="number"
+                      min="5"
+                      max="200"
+                      value={automationRules.autoPricing?.markupPercentage || 25}
+                      onChange={(e) =>
+                        setAutomationRules(prev => ({
+                          ...prev,
+                          autoPricing: { 
+                            ...prev.autoPricing, 
+                            enabled: prev.autoPricing?.enabled || false,
+                            markupPercentage: Number(e.target.value)
+                          }
+                        }))
+                      }
+                      className="text-xs h-8 w-24"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Auto-Import Rules (Pricing → Pending) */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="text-sm font-medium">Auto-Import to Pending (Pricing → Pending)</h4>
+                  <p className="text-xs text-gray-500">Automatically move priced products to pending approval</p>
                 </div>
                 <Switch
                   checked={automationRules.autoImport.enabled}
