@@ -73,6 +73,7 @@ import {
   ArrowLeft,
   MessageCircle,
   Plus,
+  Brain,
   Wallet,
   Send,
   Paperclip,
@@ -510,16 +511,23 @@ export default function EnterpriseDashboard() {
     return sections.filter(section => {
       // Handle sections without items (like Dashboard)
       if (!section.items) {
-        return section.roles.includes('all') || section.roles.includes(userRole);
+        return section.roles && (section.roles.includes('all') || section.roles.includes(userRole));
       }
       
       const filteredItems = section.items.filter(item => 
-        item.roles.includes('all') || item.roles.includes(userRole)
+        item.roles && (item.roles.includes('all') || item.roles.includes(userRole))
       );
       
-      // Debug logging for Product Management visibility
-      if (section.id === 'ecommerce') {
-        console.log('E-Commerce section items for role', userRole, ':', filteredItems.map(item => item.label));
+      // Debug logging for section visibility
+      if (section.id === 'admin') {
+        console.log('=== DEBUG SYSTEM ADMINISTRATION ===');
+        console.log('Current user role:', userRole);
+        console.log('Section roles:', section.roles);
+        console.log('Section has roles:', !!section.roles);
+        console.log('Section items count:', section.items?.length);
+        console.log('Auto Blogs config:', section.items?.find(item => item.label === 'Auto Blogs'));
+        console.log('Filtered items:', filteredItems.map(item => item.label));
+        console.log('===================================');
       }
       
       // Only show section if user has access to at least one item
@@ -544,7 +552,7 @@ export default function EnterpriseDashboard() {
     }).map(section => ({
       ...section,
       items: section.items ? section.items.filter(item => 
-        item.roles.includes('all') || item.roles.includes(userRole)
+        item.roles && (item.roles.includes('all') || item.roles.includes(userRole))
       ) : undefined
     }));
   };
