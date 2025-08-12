@@ -3220,39 +3220,42 @@ export default function ProductManagement() {
                             {pricingProducts.map((product: any) => (
                               <Card key={product.id} className="border-green-200 dark:border-green-800">
                                 <CardContent className="p-4">
-                                  <div className="flex gap-3">
-                                    <div className="flex items-start">
-                                      <input
-                                        type="checkbox"
-                                        checked={selectedPricingProducts.includes(product.id)}
-                                        onChange={() => {
-                                          if (selectedPricingProducts.includes(product.id)) {
-                                            setSelectedPricingProducts(prev => prev.filter(id => id !== product.id));
-                                          } else {
-                                            setSelectedPricingProducts(prev => [...prev, product.id]);
-                                          }
-                                        }}
-                                        className="mr-2 mt-1"
-                                      />
-                                    </div>
-                                    <div className="flex-shrink-0">
-                                      <img 
-                                        src={product.imageUrl} 
-                                        alt={product.name}
-                                        className="w-16 h-16 object-cover rounded-lg border"
-                                        onError={(e) => {
-                                          const target = e.target as HTMLImageElement;
-                                          target.src = 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=200&h=200&fit=crop&auto=format';
-                                        }}
-                                      />
-                                    </div>
+                                  {/* Compact horizontal product info at top */}
+                                  <div className="flex items-center gap-3 mb-4">
+                                    <input
+                                      type="checkbox"
+                                      checked={selectedPricingProducts.includes(product.id)}
+                                      onChange={() => {
+                                        if (selectedPricingProducts.includes(product.id)) {
+                                          setSelectedPricingProducts(prev => prev.filter(id => id !== product.id));
+                                        } else {
+                                          setSelectedPricingProducts(prev => [...prev, product.id]);
+                                        }
+                                      }}
+                                      className="flex-shrink-0"
+                                    />
+                                    <img 
+                                      src={product.imageUrl} 
+                                      alt={product.name}
+                                      className="w-12 h-12 object-cover rounded-lg border flex-shrink-0"
+                                      onError={(e) => {
+                                        const target = e.target as HTMLImageElement;
+                                        target.src = 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=200&h=200&fit=crop&auto=format';
+                                      }}
+                                    />
                                     <div className="flex-1 min-w-0">
-                                      <h4 className="font-medium text-sm line-clamp-2 mb-2">
+                                      <h4 className="font-medium text-sm line-clamp-1 mb-1">
                                         {product.name}
                                       </h4>
-                                      
-                                      {/* Pricing Form */}
-                                      <div className="space-y-2">
+                                      <div className="flex items-center gap-3 text-xs text-gray-600 dark:text-gray-400">
+                                        <span>${product.price}</span>
+                                        <span>{product.category}</span>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  {/* Full-width calculator section */}
+                                  <div className="space-y-2">
                                         {/* Conditional Layout Based on Product Type */}
                                         {product.sourcePlatform === 'amazon' || product.productType === 'affiliate' ? (
                                           // Affiliate Product Layout - Commission Calculator Only
@@ -3333,24 +3336,22 @@ export default function ProductManagement() {
                                           </>
                                         )}
                                         
-                                        {/* Action Buttons */}
-                                        <div className="flex gap-1 mt-2">
-                                          <Button 
-                                            size="sm" 
-                                            className="flex-1 h-7 text-xs"
-                                            style={{ backgroundColor: 'var(--primary-color)' }}
-                                            onClick={() => {
-                                              // TODO: Save pricing and move to pending
-                                              toast({
-                                                title: "Saved",
-                                                description: `Pricing saved for ${product.name}`,
-                                              });
-                                            }}
-                                          >
-                                            Save & Move
-                                          </Button>
-                                        </div>
-                                      </div>
+                                    {/* Action Buttons */}
+                                    <div className="flex gap-1 mt-2">
+                                      <Button 
+                                        size="sm" 
+                                        className="flex-1 h-7 text-xs"
+                                        style={{ backgroundColor: 'var(--primary-color)' }}
+                                        onClick={() => {
+                                          // TODO: Save pricing and move to pending
+                                          toast({
+                                            title: "Saved",
+                                            description: `Pricing saved for ${product.name}`,
+                                          });
+                                        }}
+                                      >
+                                        Save & Move
+                                      </Button>
                                     </div>
                                   </div>
                                 </CardContent>
