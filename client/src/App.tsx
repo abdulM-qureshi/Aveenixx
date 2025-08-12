@@ -34,6 +34,8 @@ import TestAPI from "@/pages/TestAPI";
 import EnhancedDashboard from "@/pages/EnhancedDashboard";
 import CommunityHub from "@/pages/CommunityHub";
 import CommunityRewards from "@/pages/CommunityRewards";
+import RewardsAndTasks from "@/components/RewardsAndTasks";
+import TaskManager from "@/components/TaskManager";
 
 // User Account Pages
 import Addresses from "@/pages/Addresses";
@@ -128,6 +130,8 @@ function Router() {
       <Route path="/enhanced-dashboard" component={EnhancedDashboard} />
       <Route path="/community-hub" component={CommunityHub} />
       <Route path="/community-rewards" component={CommunityRewards} />
+      <Route path="/rewards" component={RewardsAndTasks} />
+      <Route path="/tasks" component={TaskManager} />
       
       {/* Test Pages */}
       

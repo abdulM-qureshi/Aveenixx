@@ -9,10 +9,23 @@ import {
   challengeParticipation,
   creatorProfiles,
   users,
+  // Enhanced rewards system tables
+  rewardsLedger,
+  vouchers,
+  giftCards,
+  tasks,
+  userTasks,
+  redemptions,
   type InsertCommunityReward,
   type InsertReferralTracking,
   type InsertCommunityActivity,
-  type InsertChallengeParticipation
+  type InsertChallengeParticipation,
+  type InsertRewardsLedger,
+  type InsertVoucher,
+  type InsertGiftCard,
+  type InsertTask,
+  type InsertUserTask,
+  type InsertRedemption
 } from "@shared/schema";
 import { eq, desc, sum, count, and } from "drizzle-orm";
 
@@ -456,6 +469,354 @@ router.get('/opportunities', async (req, res) => {
   } catch (error) {
     console.error('Error fetching opportunities:', error);
     res.status(500).json({ error: 'Failed to fetch earning opportunities' });
+  }
+});
+
+// Enhanced Rewards & Tasks System API Endpoints
+
+// Helper function to calculate user's rewards balance
+async function getUserRewardsBalance(userId: string) {
+  try {
+    // Get total from rewards ledger
+    const ledgerBalance = await db
+      .select({ total: sum(rewardsLedger.amountCents) })
+      .from(rewardsLedger)
+      .where(and(
+        eq(rewardsLedger.userId, userId),
+        eq(rewardsLedger.status, 'confirmed')
+      ));
+
+    // Get total redeemed amount
+    const redemptionsTotal = await db
+      .select({ total: sum(redemptions.amountCents) })
+      .from(redemptions)
+      .where(and(
+        eq(redemptions.userId, userId),
+        eq(redemptions.status, 'paid')
+      ));
+
+    const confirmed = parseInt(ledgerBalance[0]?.total || "0");
+    const redeemed = parseInt(redemptionsTotal[0]?.total || "0");
+    const available = confirmed - redeemed;
+
+    return { confirmed, redeemed, available };
+  } catch (error) {
+    console.error('Error calculating rewards balance:', error);
+    return { confirmed: 0, redeemed: 0, available: 0 };
+  }
+}
+
+// Get user's rewards summary
+router.get('/me', async (req, res) => {
+  try {
+    const userId = req.headers['x-user-id'] as string || 'demo-user'; // Get from auth
+    
+    const balance = await getUserRewardsBalance(userId);
+    
+    res.json(balance);
+  } catch (error) {
+    console.error('Error fetching user rewards:', error);
+    res.status(500).json({ error: 'Failed to fetch rewards summary' });
+  }
+});
+
+// Create voucher from user's balance
+router.post('/me/vouchers', async (req, res) => {
+  try {
+    const userId = req.headers['x-user-id'] as string || 'demo-user';
+    const { amountCents } = req.body;
+    
+    if (!amountCents || amountCents <= 0) {
+      return res.status(400).json({ error: 'Invalid amount' });
+    }
+
+    const balance = await getUserRewardsBalance(userId);
+    
+    if (balance.available < amountCents) {
+      return res.status(400).json({ error: 'Insufficient balance' });
+    }
+
+    // Generate unique voucher code
+    const voucherCode = `VCH${Date.now()}${Math.random().toString(36).substr(2, 6).toUpperCase()}`;
+
+    const voucher: InsertVoucher = {
+      code: voucherCode,
+      userId,
+      amountCents,
+      status: 'active'
+    };
+
+    await db.insert(vouchers).values(voucher);
+
+    // Create redemption record
+    const redemption: InsertRedemption = {
+      userId,
+      type: 'voucher',
+      amountCents,
+      feeCents: 0,
+      target: JSON.stringify({ voucherCode }),
+      status: 'paid',
+      provider: 'internal'
+    };
+
+    await db.insert(redemptions).values(redemption);
+
+    res.json({ voucher, message: 'Voucher created successfully' });
+  } catch (error) {
+    console.error('Error creating voucher:', error);
+    res.status(500).json({ error: 'Failed to create voucher' });
+  }
+});
+
+// Create redemption request (cash-out or gift card)
+router.post('/me/redemptions', async (req, res) => {
+  try {
+    const userId = req.headers['x-user-id'] as string || 'demo-user';
+    const { type, amountCents, target } = req.body;
+    
+    if (!type || !amountCents || amountCents <= 0) {
+      return res.status(400).json({ error: 'Invalid redemption request' });
+    }
+
+    const balance = await getUserRewardsBalance(userId);
+    
+    if (balance.available < amountCents) {
+      return res.status(400).json({ error: 'Insufficient balance' });
+    }
+
+    // Calculate fees for cash-outs
+    let feeCents = 0;
+    if (type === 'cash') {
+      feeCents = Math.max(100, Math.floor(amountCents * 0.03)); // $1 min or 3%
+    }
+
+    const redemption: InsertRedemption = {
+      userId,
+      type,
+      amountCents,
+      feeCents,
+      target: JSON.stringify(target),
+      status: 'requested',
+      provider: type === 'cash' ? 'paypal' : 'internal'
+    };
+
+    const [newRedemption] = await db.insert(redemptions).values(redemption).returning();
+
+    res.json({ redemption: newRedemption, message: 'Redemption request created' });
+  } catch (error) {
+    console.error('Error creating redemption:', error);
+    res.status(500).json({ error: 'Failed to create redemption request' });
+  }
+});
+
+// Get user's redemption history
+router.get('/me/redemptions', async (req, res) => {
+  try {
+    const userId = req.headers['x-user-id'] as string || 'demo-user';
+    
+    const userRedemptions = await db
+      .select()
+      .from(redemptions)
+      .where(eq(redemptions.userId, userId))
+      .orderBy(desc(redemptions.createdAt));
+
+    res.json({ items: userRedemptions });
+  } catch (error) {
+    console.error('Error fetching redemptions:', error);
+    res.status(500).json({ error: 'Failed to fetch redemptions' });
+  }
+});
+
+// Admin: Get rewards system summary
+router.get('/admin/summary', async (req, res) => {
+  try {
+    // Total rewards distributed
+    const totalDistributed = await db
+      .select({ total: sum(rewardsLedger.amountCents) })
+      .from(rewardsLedger)
+      .where(eq(rewardsLedger.status, 'confirmed'));
+
+    // Total redemptions paid
+    const totalRedeemed = await db
+      .select({ total: sum(redemptions.amountCents) })
+      .from(redemptions)
+      .where(eq(redemptions.status, 'paid'));
+
+    // Pending redemptions
+    const pendingRedemptions = await db
+      .select({ total: sum(redemptions.amountCents), count: count() })
+      .from(redemptions)
+      .where(eq(redemptions.status, 'requested'));
+
+    // Active vouchers
+    const activeVouchers = await db
+      .select({ total: sum(vouchers.amountCents), count: count() })
+      .from(vouchers)
+      .where(eq(vouchers.status, 'active'));
+
+    res.json({
+      totalDistributed: parseInt(totalDistributed[0]?.total || "0"),
+      totalRedeemed: parseInt(totalRedeemed[0]?.total || "0"),
+      pendingRedemptions: {
+        amount: parseInt(pendingRedemptions[0]?.total || "0"),
+        count: pendingRedemptions[0]?.count || 0
+      },
+      activeVouchers: {
+        amount: parseInt(activeVouchers[0]?.total || "0"),
+        count: activeVouchers[0]?.count || 0
+      }
+    });
+  } catch (error) {
+    console.error('Error fetching admin summary:', error);
+    res.status(500).json({ error: 'Failed to fetch admin summary' });
+  }
+});
+
+// Admin: Get all redemptions
+router.get('/admin/redemptions', async (req, res) => {
+  try {
+    const allRedemptions = await db
+      .select()
+      .from(redemptions)
+      .orderBy(desc(redemptions.createdAt));
+
+    res.json({ items: allRedemptions });
+  } catch (error) {
+    console.error('Error fetching admin redemptions:', error);
+    res.status(500).json({ error: 'Failed to fetch redemptions' });
+  }
+});
+
+// Admin: Approve redemption
+router.post('/admin/redemptions/:id/approve', async (req, res) => {
+  try {
+    const { id } = req.params;
+    
+    await db
+      .update(redemptions)
+      .set({ status: 'approved', processedAt: new Date() })
+      .where(eq(redemptions.id, parseInt(id)));
+
+    res.json({ message: 'Redemption approved' });
+  } catch (error) {
+    console.error('Error approving redemption:', error);
+    res.status(500).json({ error: 'Failed to approve redemption' });
+  }
+});
+
+// Admin: Reject redemption
+router.post('/admin/redemptions/:id/reject', async (req, res) => {
+  try {
+    const { id } = req.params;
+    
+    await db
+      .update(redemptions)
+      .set({ status: 'rejected', processedAt: new Date() })
+      .where(eq(redemptions.id, parseInt(id)));
+
+    res.json({ message: 'Redemption rejected' });
+  } catch (error) {
+    console.error('Error rejecting redemption:', error);
+    res.status(500).json({ error: 'Failed to reject redemption' });
+  }
+});
+
+// Admin: Mark redemption as paid
+router.post('/admin/redemptions/:id/mark-paid', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { providerRef } = req.body;
+    
+    await db
+      .update(redemptions)
+      .set({ 
+        status: 'paid', 
+        providerRef,
+        processedAt: new Date() 
+      })
+      .where(eq(redemptions.id, parseInt(id)));
+
+    res.json({ message: 'Redemption marked as paid' });
+  } catch (error) {
+    console.error('Error marking redemption as paid:', error);
+    res.status(500).json({ error: 'Failed to mark redemption as paid' });
+  }
+});
+
+// Award rewards for affiliate/dropship sales
+router.post('/award-sale-reward', async (req, res) => {
+  try {
+    const { userId, sourceType, sourceId, amountCents, points = 0 } = req.body;
+    
+    const reward: InsertRewardsLedger = {
+      userId,
+      sourceType, // 'affiliate' or 'dropship'
+      sourceId,
+      amountCents,
+      points,
+      status: 'confirmed'
+    };
+    
+    await db.insert(rewardsLedger).values(reward);
+    
+    res.json({ reward, message: 'Sale reward awarded' });
+  } catch (error) {
+    console.error('Error awarding sale reward:', error);
+    res.status(500).json({ error: 'Failed to award sale reward' });
+  }
+});
+
+// Demo endpoint to seed test rewards data
+router.post('/demo/seed-rewards', async (req, res) => {
+  try {
+    const userId = 'demo-user';
+    
+    // Create some sample rewards
+    const sampleRewards: InsertRewardsLedger[] = [
+      {
+        userId,
+        sourceType: 'affiliate',
+        sourceId: 'amazon-sale-001',
+        amountCents: 250, // $2.50
+        points: 0,
+        status: 'confirmed'
+      },
+      {
+        userId,
+        sourceType: 'dropship',
+        sourceId: 'dropship-sale-002',
+        amountCents: 500, // $5.00
+        points: 0,
+        status: 'confirmed'
+      },
+      {
+        userId,
+        sourceType: 'affiliate',
+        sourceId: 'amazon-sale-003',
+        amountCents: 175, // $1.75
+        points: 0,
+        status: 'confirmed'
+      },
+      {
+        userId,
+        sourceType: 'task',
+        sourceId: 'newsletter-signup',
+        amountCents: 200, // $2.00
+        points: 50,
+        status: 'confirmed'
+      }
+    ];
+    
+    await db.insert(rewardsLedger).values(sampleRewards);
+    
+    res.json({ 
+      message: 'Demo rewards seeded successfully',
+      totalAmount: sampleRewards.reduce((sum, r) => sum + r.amountCents, 0),
+      count: sampleRewards.length
+    });
+  } catch (error) {
+    console.error('Error seeding demo rewards:', error);
+    res.status(500).json({ error: 'Failed to seed demo rewards' });
   }
 });
 
