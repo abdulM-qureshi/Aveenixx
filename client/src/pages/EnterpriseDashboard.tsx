@@ -381,7 +381,7 @@ export default function EnterpriseDashboard() {
   // Comprehensive navigation structure for AVEENIX platform
   const getNavigationSections = () => {
     const sections = [
-      // First Section: Main Platform Modules
+      // Dashboard
       {
         id: 'main',
         label: 'Dashboard',
@@ -389,6 +389,8 @@ export default function EnterpriseDashboard() {
         key: 'dashboard-module',
         roles: ['superadmin', 'admin', 'vendor', 'business', 'customer']
       },
+
+      // Business Apps
       {
         id: 'jarvis',
         label: 'Business Apps',
@@ -403,6 +405,8 @@ export default function EnterpriseDashboard() {
           { icon: Target, label: 'POS System', key: 'pos', roles: ['superadmin', 'admin'] }
         ]
       },
+
+      // Custom Apps
       {
         id: 'workshop',
         label: 'Custom Apps',
@@ -415,6 +419,21 @@ export default function EnterpriseDashboard() {
           { icon: Wrench, label: 'Workshop', key: 'workshop', roles: ['superadmin', 'admin', 'business', 'customer'] }
         ]
       },
+
+      // Directory
+      {
+        id: 'directory',
+        label: 'Directory',
+        icon: Building,
+        items: [
+          { icon: Star, label: 'Claims', key: 'claims', roles: ['superadmin', 'admin', 'vendor', 'business'] },
+          { icon: TrendingUp, label: 'Commission Tracking', key: 'commission', roles: ['superadmin', 'admin', 'vendor', 'business'] },
+          { icon: Building, label: 'Listings', key: 'listings', roles: ['superadmin', 'admin', 'vendor', 'business'] },
+          { icon: MapPin, label: 'Local Businesses', key: 'local-business', roles: ['all'] }
+        ]
+      },
+
+      // E-Commerce
       {
         id: 'ecommerce',
         label: 'E-Commerce',
@@ -429,17 +448,8 @@ export default function EnterpriseDashboard() {
           { icon: Star, label: 'Wishlist', key: 'wishlist', roles: ['superadmin', 'admin', 'customer'] }
         ]
       },
-      {
-        id: 'directory',
-        label: 'Directory',
-        icon: Building,
-        items: [
-          { icon: Star, label: 'Claims', key: 'claims', roles: ['superadmin', 'admin', 'vendor', 'business'] },
-          { icon: TrendingUp, label: 'Commission Tracking', key: 'commission', roles: ['superadmin', 'admin', 'vendor', 'business'] },
-          { icon: Building, label: 'Listings', key: 'listings', roles: ['superadmin', 'admin', 'vendor', 'business'] },
-          { icon: MapPin, label: 'Local Businesses', key: 'local-business', roles: ['all'] }
-        ]
-      },
+
+      // Vendor
       {
         id: 'vendor',
         label: 'Vendor',
@@ -456,7 +466,7 @@ export default function EnterpriseDashboard() {
         ]
       },
       
-      // Second Section: Account & System
+      // My Account
       {
         id: 'account',
         label: 'My Account',
@@ -470,13 +480,17 @@ export default function EnterpriseDashboard() {
           { icon: Monitor, label: 'Session Management', key: 'session-management', roles: ['all'] }
         ]
       },
+
+      // Settings
       {
         id: 'settings',
         label: 'Settings',
         icon: Settings,
-        key: 'settings', // Add key to make it navigable
+        key: 'settings',
         roles: ['all']
       },
+
+      // System Administration
       {
         id: 'admin',
         label: 'System Administration',
