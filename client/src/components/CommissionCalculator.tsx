@@ -63,16 +63,23 @@ export function CommissionCalculator({
   const { data: commission, isLoading, error } = useQuery<CommissionCalculation>({
     queryKey: ['/api/products', productId, 'commission'],
     enabled: productType === 'affiliate' && !!productId,
-    staleTime: 1000 * 60 * 5, // 5 minutes
+    staleTime: 0, // Force fresh data
+    refetchOnMount: true,
+    refetchOnWindowFocus: true,
   });
 
   const updateCommissionMutation = useMutation({
-    mutationFn: (commissionRate: number) =>
-      apiRequest(`/api/products/${productId}/commission-rate`, {
+    mutationFn: async (commissionRate: number) => {
+      const response = await fetch(`/api/products/${productId}/commission-rate`, {
         method: 'PUT',
         body: JSON.stringify({ commissionRate }),
         headers: { 'Content-Type': 'application/json' }
-      }),
+      });
+      if (!response.ok) {
+        throw new Error('Failed to update commission rate');
+      }
+      return response.json();
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/products', productId, 'commission'] });
       toast({
@@ -92,7 +99,8 @@ export function CommissionCalculator({
 
   useEffect(() => {
     if (commission && !isEditing) {
-      setEditingRate(commission.actualRate);
+      // Use commissionRate (database stored) as primary, fallback to actualRate (calculated)
+      setEditingRate(commission.commissionRate || commission.actualRate);
     }
   }, [commission, isEditing]);
 
@@ -136,7 +144,8 @@ export function CommissionCalculator({
   // Calculate values based on product type
   const calculateValues = () => {
     if (productType === 'affiliate') {
-      const rate = isEditing ? editingRate : (commission?.actualRate || 0);
+      // Use commissionRate (database stored) as primary, fallback to actualRate (calculated)
+      const rate = isEditing ? editingRate : (commission?.commissionRate || commission?.actualRate || 0);
       const earnings = (productPrice * rate) / 100;
       
       // Debug logging
