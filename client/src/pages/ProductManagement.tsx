@@ -301,13 +301,26 @@ function DropshipProductsTab() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <RefreshCw className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-          Dropship Products
-        </CardTitle>
-        <CardDescription>
-          Manage products fulfilled directly by suppliers without holding inventory
-        </CardDescription>
+        <div className="flex items-center justify-between">
+          <div>
+            <CardTitle className="flex items-center gap-2">
+              <RefreshCw className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+              Dropship Products
+            </CardTitle>
+            <CardDescription>
+              Manage products fulfilled directly by suppliers without holding inventory
+            </CardDescription>
+          </div>
+          <Button 
+            variant="outline" 
+            size="sm"
+            onClick={() => window.location.href = '/rate-card-manager'}
+            className="flex items-center gap-2"
+          >
+            <Settings className="w-4 h-4" />
+            Rate Card
+          </Button>
+        </div>
       </CardHeader>
       <CardContent>
         {isLoading ? (
@@ -3405,10 +3418,23 @@ export default function ProductManagement() {
                   return (
                     <div className="space-y-4">
                       <div className="mb-4 p-4 bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg">
-                        <h3 className="text-lg font-semibold mb-2 text-purple-900 dark:text-purple-100">📦 Dropship Product Management</h3>
-                        <p className="text-purple-700 dark:text-purple-300 text-sm">
-                          Manage dropship products with cost-based profit calculations. Set cost prices and profit margins instead of commission rates.
-                        </p>
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <h3 className="text-lg font-semibold mb-2 text-purple-900 dark:text-purple-100">📦 Dropship Product Management</h3>
+                            <p className="text-purple-700 dark:text-purple-300 text-sm">
+                              Manage dropship products with cost-based profit calculations. Set cost prices and profit margins instead of commission rates.
+                            </p>
+                          </div>
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => window.location.href = '/rate-card-manager'}
+                            className="flex items-center gap-2 bg-white dark:bg-gray-800"
+                          >
+                            <Settings className="w-4 h-4" />
+                            Manage Rates
+                          </Button>
+                        </div>
                       </div>
 
                       {dropshipProducts.length === 0 ? (

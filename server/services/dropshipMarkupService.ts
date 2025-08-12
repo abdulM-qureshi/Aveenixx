@@ -193,15 +193,7 @@ export class DropshipMarkupService {
     }
   }
 
-  /**
-   * Get all active markup rates
-   */
-  async getAllMarkupRates(): Promise<DropshipMarkupRate[]> {
-    return await db
-      .select()
-      .from(dropshipMarkupRates)
-      .where(eq(dropshipMarkupRates.isActive, true));
-  }
+
 
   /**
    * Create or update category markup rate
@@ -261,6 +253,29 @@ export class DropshipMarkupService {
       .returning();
 
     return override;
+  }
+
+  /**
+   * Get all markup rates for display/management
+   */
+  async getAllMarkupRates() {
+    try {
+      const [categoryRates, productOverrides] = await Promise.all([
+        db.select().from(dropshipMarkupRates).orderBy(dropshipMarkupRates.categoryName),
+        db.select().from(productMarkupOverrides).orderBy(productMarkupOverrides.productId)
+      ]);
+
+      return {
+        categoryRates,
+        productOverrides
+      };
+    } catch (error) {
+      console.error('Error fetching all markup rates:', error);
+      return {
+        categoryRates: [],
+        productOverrides: []
+      };
+    }
   }
 }
 
