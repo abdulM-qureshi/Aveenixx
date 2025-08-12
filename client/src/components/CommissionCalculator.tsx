@@ -204,8 +204,7 @@ export function CommissionCalculator({
               onClick={() => setIsEditing(true)}
               className="h-7 px-2 hover:bg-white/50"
             >
-              <Edit className="h-3 w-3 mr-1" />
-              Edit
+              <Edit className="h-3 w-3" />
             </Button>
           ) : (
             <div className="flex gap-1">
