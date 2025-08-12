@@ -126,6 +126,7 @@ export default function EnterpriseDashboard() {
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [refreshInterval, setRefreshInterval] = useState(30000);
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const [activeSettingsTab, setActiveSettingsTab] = useState('general');
 
 
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -1521,8 +1522,6 @@ export default function EnterpriseDashboard() {
   );
 
   const renderSettings = () => {
-    const [activeSettingsTab, setActiveSettingsTab] = useState('general');
-
     return (
       <div className="space-y-6">
         {/* Header Banner - Matching Product Management Style with Purple/Teal Theme */}
