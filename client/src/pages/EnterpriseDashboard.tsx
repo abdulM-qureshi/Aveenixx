@@ -411,6 +411,7 @@ export default function EnterpriseDashboard() {
         id: 'workshop',
         label: 'Custom Apps',
         icon: Wrench,
+        roles: ['superadmin', 'admin', 'business', 'vendor'],
         items: [
           { icon: Calendar, label: 'Appointments', key: 'appointments', roles: ['superadmin', 'admin', 'business', 'customer'] },
           { icon: DollarSign, label: 'Billing', key: 'billing', roles: ['superadmin', 'admin', 'business', 'customer'] },
