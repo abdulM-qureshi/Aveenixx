@@ -60,9 +60,10 @@ export function CommissionCalculator({
   const queryClient = useQueryClient();
 
   // Fetch commission calculation
-  const { data: commission, isLoading } = useQuery<CommissionCalculation>({
+  const { data: commission, isLoading, error } = useQuery<CommissionCalculation>({
     queryKey: ['/api/products', productId, 'commission'],
-    enabled: productType === 'affiliate',
+    enabled: productType === 'affiliate' && !!productId,
+    staleTime: 1000 * 60 * 5, // 5 minutes
   });
 
   const updateCommissionMutation = useMutation({
@@ -90,10 +91,10 @@ export function CommissionCalculator({
   });
 
   useEffect(() => {
-    if (commission && !editingRate) {
+    if (commission && !isEditing) {
       setEditingRate(commission.actualRate);
     }
-  }, [commission]);
+  }, [commission, isEditing]);
 
   const handleSave = () => {
     if (productType === 'affiliate') {
@@ -137,6 +138,12 @@ export function CommissionCalculator({
     if (productType === 'affiliate') {
       const rate = isEditing ? editingRate : (commission?.actualRate || 0);
       const earnings = (productPrice * rate) / 100;
+      
+      // Debug logging
+      if (console && console.log && process.env.NODE_ENV === 'development') {
+        console.log(`[CommissionCalculator] Product: ${productId}, Commission:`, commission, 'Rate:', rate, 'Earnings:', earnings);
+      }
+      
       return {
         rate,
         earnings,
@@ -172,7 +179,25 @@ export function CommissionCalculator({
         <CardContent>
           <div className="flex items-center justify-center py-4">
             <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-500"></div>
-            <span className="ml-2 text-sm text-gray-600">Calculating...</span>
+            <span className="ml-2 text-sm text-gray-600">Loading commission data...</span>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (productType === 'affiliate' && error) {
+    return (
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="flex items-center gap-2 text-sm">
+            <AlertTriangle className="h-4 w-4 text-red-500" />
+            Commission Calculator - Error
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="text-sm text-red-600">
+            Failed to load commission data. API URL: /api/products/{productId}/commission
           </div>
         </CardContent>
       </Card>
