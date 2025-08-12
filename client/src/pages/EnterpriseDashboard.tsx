@@ -3,6 +3,7 @@ import { useLocation } from 'wouter';
 import { useTheme } from '@/components/providers/ThemeProvider';
 import { useLocalization } from '@/components/providers/LocalizationProvider';
 import UniversalSearch from '@/components/UniversalSearch';
+import DesktopColorPicker from '@/components/ui/DesktopColorPicker';
 import ProductManagement from './ProductManagement';
 import InventoryManagement from './InventoryManagement';
 import SalesManagement from './SalesManagement';
@@ -105,7 +106,6 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
-import DesktopColorPicker from '@/components/ui/DesktopColorPicker';
 import HeaderUtility from '@/components/layout/HeaderUtility';
 import RoleBasedDashboard from '@/components/dashboard/RoleBasedDashboard';
 
@@ -242,93 +242,7 @@ export default function EnterpriseDashboard() {
 
   const layoutClasses = getLayoutClasses();
 
-  // ColorThemeSelector component
-  const ColorThemeSelector = () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const dropdownRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-      const handleClickOutside = (event: MouseEvent) => {
-        if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-          setIsOpen(false);
-        }
-      };
-
-      document.addEventListener('mousedown', handleClickOutside);
-      return () => document.removeEventListener('mousedown', handleClickOutside);
-    }, []);
-    
-    const colorOptions = [
-      { value: 'yellow', name: 'Yellow', color: 'bg-yellow-400' },
-      { value: 'blue', name: 'Blue', color: 'bg-blue-500' },
-      { value: 'purple', name: 'Purple', color: 'bg-purple-500' },
-      { value: 'green', name: 'Green', color: 'bg-green-500' },
-      { value: 'red', name: 'Red', color: 'bg-red-500' },
-      { value: 'orange', name: 'Orange', color: 'bg-orange-500' },
-      { value: 'teal', name: 'Teal', color: 'bg-teal-500' },
-      { value: 'indigo', name: 'Indigo', color: 'bg-indigo-500' },
-      { value: 'pink', name: 'Pink', color: 'bg-pink-500' },
-    ];
-
-    return (
-      <div className="relative">
-        <button 
-          onClick={() => setIsOpen(!isOpen)}
-          className="text-xs text-purple-600 hover:text-purple-800 ml-2 transition-colors"
-        >
-          Color ↗
-        </button>
-        
-        {isOpen && (
-          <div ref={dropdownRef} className="absolute top-8 right-0 z-50 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg p-3 min-w-[200px]">
-            <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Select Color Theme</div>
-            <div className="grid grid-cols-3 gap-2">
-              {colorOptions.map((option) => (
-                <button
-                  key={option.value}
-                  onClick={() => {
-                    setColorTheme(option.value as any);
-                    setIsOpen(false);
-                  }}
-                  className={`flex flex-col items-center gap-1 p-2 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors ${
-                    colorTheme === option.value ? 'ring-2 ring-purple-500' : ''
-                  }`}
-                >
-                  <div className={`w-6 h-6 rounded-full ${option.color}`}></div>
-                  <span className="text-xs text-gray-600 dark:text-gray-400">{option.name}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    );
-  };
-
-  // Helper function to get color theme classes
-  const getColorThemeClasses = (theme: string) => {
-    const colorMap: Record<string, string> = {
-      yellow: 'bg-yellow-400',
-      blue: 'bg-blue-500',
-      green: 'bg-green-500',
-      purple: 'bg-purple-500',
-      red: 'bg-red-500',
-      orange: 'bg-orange-500',
-      teal: 'bg-teal-500',
-      indigo: 'bg-indigo-500',
-      pink: 'bg-pink-500',
-      lime: 'bg-lime-500',
-      cyan: 'bg-cyan-500',
-      amber: 'bg-amber-500',
-      emerald: 'bg-emerald-500',
-      violet: 'bg-violet-500',
-      rose: 'bg-rose-500',
-      sky: 'bg-sky-500',
-      fuchsia: 'bg-fuchsia-500',
-      slate: 'bg-slate-500'
-    };
-    return colorMap[theme] || 'bg-yellow-400';
-  };
 
   // Color theme options
   const popularColors = [
@@ -1707,44 +1621,61 @@ export default function EnterpriseDashboard() {
                     <CardTitle>Theme & Appearance</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
                           Theme Mode
                         </label>
-                        <div className="flex items-center space-x-2">
-                          <Sun className="w-4 h-4 text-yellow-500" />
-                          <span className="text-sm text-gray-600 dark:text-gray-400">Light Mode</span>
-                          <div className="relative inline-block w-12 h-6">
-                            <input 
-                              type="checkbox" 
-                              className="sr-only peer" 
-                              checked={theme === 'dark'}
-                              onChange={(e) => setTheme(e.target.checked ? 'dark' : 'light')}
-                            />
-                            <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
-                            <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                          <div className="flex items-center space-x-2">
+                            {theme === 'dark' ? (
+                              <Moon className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                            ) : (
+                              <Sun className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                            )}
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                              {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}
+                            </span>
                           </div>
-                          <span className="text-sm text-gray-600 dark:text-gray-400">Dark Mode</span>
-                          <Moon className="w-4 h-4 text-slate-600" />
+                          <button
+                            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
+                              theme === 'dark' 
+                                ? 'bg-blue-600' 
+                                : 'bg-gray-200 dark:bg-gray-700'
+                            }`}
+                          >
+                            <span
+                              className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                                theme === 'dark' ? 'translate-x-6' : 'translate-x-1'
+                              }`}
+                            />
+                          </button>
                         </div>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
                           Toggle between light and dark theme
                         </p>
                       </div>
-                      
+
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
                           Color Theme
                         </label>
-                        <div className="flex items-center space-x-2">
-                          <div className={`w-6 h-6 rounded-full ${getColorThemeClasses(colorTheme)}`}></div>
-                          <span className="text-sm text-gray-900 dark:text-white font-medium">
-                            {colorTheme.charAt(0).toUpperCase() + colorTheme.slice(1)} Theme
-                          </span>
-                          <ColorThemeSelector />
+                        <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                          <div className="flex items-center space-x-2">
+                            <div 
+                              className="w-6 h-6 rounded-lg flex items-center justify-center shadow-sm"
+                              style={{ backgroundColor: 'var(--primary-color)' }}
+                            >
+                              <Palette className="w-3 h-3 text-white" />
+                            </div>
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300 capitalize">
+                              {colorTheme} Theme
+                            </span>
+                          </div>
+                          <DesktopColorPicker />
                         </div>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
                           Click the color picker to change your theme color
                         </p>
                       </div>
