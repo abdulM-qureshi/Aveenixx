@@ -56,6 +56,21 @@ function startSmartImportAutomation(config: any) {
             
             await storage.updateProductApprovalStatus(product.id, 'pricing');
             await storage.updateProductPrice(product.id, markedUpPrice);
+            
+            // Auto-calculate commission for affiliate products
+            if (product.productType === 'affiliate' && product.affiliateUrl) {
+              const { commissionService } = await import('./services/commissionService');
+              const commission = await commissionService.calculateAmazonCommissionForProduct(
+                product.id, 
+                product.category || 'default', 
+                parseFloat(markedUpPrice)
+              );
+              
+              if (commission) {
+                console.log(`[Smart Import] 💰 Commission: ${commission.commissionRate}% = $${commission.commissionAmount.toFixed(2)} (${commission.source})`);
+              }
+            }
+            
             console.log(`[Smart Import] 💰 Preview → Pricing: ${product.name} (${product.price} → $${markedUpPrice})`);
           } else {
             await storage.updateProductApprovalStatus(product.id, 'rejected');
@@ -993,6 +1008,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
               savedProduct = await storage.updateProductApprovalStatus(productData.id, approvalStatus);
             } else {
               savedProduct = await storage.createProduct(productData);
+            }
+
+            // Auto-calculate Amazon commission rates for affiliate products
+            if (savedProduct && productData.productType === 'affiliate' && productData.affiliateUrl) {
+              const { commissionService } = await import('./services/commissionService');
+              const price = parseFloat(productData.price || '0');
+              
+              if (price > 0) {
+                console.log(`[Commission] Calculating commission for ${productData.name} (${productData.category}) - $${price}`);
+                const commission = await commissionService.calculateAmazonCommissionForProduct(
+                  savedProduct.id, 
+                  productData.category || 'default', 
+                  price
+                );
+                
+                if (commission) {
+                  console.log(`[Commission] Applied ${commission.commissionRate}% rate = $${commission.commissionAmount.toFixed(2)} from ${commission.source}`);
+                }
+              }
             }
             
             // Transform and save authentic reviews

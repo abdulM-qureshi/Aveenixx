@@ -1,6 +1,6 @@
 import { eq, and } from "drizzle-orm";
 import { db } from "../db";
-import { affiliateCommissionRates, products, type AffiliateCommissionRate } from "@shared/schema";
+import { affiliateCommissionRates, products, amazonCommissionRates, type AffiliateCommissionRate } from "@shared/schema";
 
 export interface CommissionCalculation {
   productId: string;
@@ -72,17 +72,31 @@ export class CommissionService {
   }> {
     try {
       // First, try to get from database
-      const dbRate = await db
-        .select()
-        .from(affiliateCommissionRates)
-        .where(
-          and(
-            eq(affiliateCommissionRates.platform, platform),
-            eq(affiliateCommissionRates.categoryName, category),
-            eq(affiliateCommissionRates.isActive, true)
+      // Use the amazonCommissionRates table instead since we only have Amazon rates for now
+      if (platform === 'amazon') {
+        const dbRate = await db
+          .select()
+          .from(amazonCommissionRates)
+          .where(
+            and(
+              eq(amazonCommissionRates.categoryName, category),
+              eq(amazonCommissionRates.isActive, true)
+            )
           )
-        )
-        .limit(1);
+          .limit(1);
+        
+        if (dbRate.length > 0) {
+          const rate = dbRate[0];
+          return {
+            rate: Number(rate.commissionRate),
+            isPromotional: false,
+            source: 'database' as const
+          };
+        }
+      }
+      
+      // If not found in database, use default rates
+      const dbRate: any[] = [];
 
       if (dbRate.length > 0) {
         const rate = dbRate[0];
@@ -210,22 +224,20 @@ export class CommissionService {
       const ratesToInsert = Object.entries(CommissionService.DEFAULT_AMAZON_RATES)
         .filter(([category]) => category !== 'default')
         .map(([category, rate]) => ({
-          platform: 'amazon' as const,
           categoryName: category,
           commissionRate: rate.toString(),
+          rateSource: 'amazon_official',
           isActive: true,
-          source: 'amazon_associates',
-          notes: 'Default Amazon Associates commission rate',
         }));
 
-      // Insert rates, ignoring duplicates
+      // Insert rates into amazonCommissionRates table, ignoring duplicates
       for (const rate of ratesToInsert) {
         try {
-          await db.insert(affiliateCommissionRates).values(rate);
+          await db.insert(amazonCommissionRates).values(rate);
         } catch (error) {
           // Ignore duplicate key errors
           const errorMessage = error instanceof Error ? error.message : String(error);
-          if (!errorMessage.includes('duplicate key')) {
+          if (!errorMessage.includes('duplicate key') && !errorMessage.includes('unique constraint')) {
             console.error(`Error inserting rate for ${rate.categoryName}:`, error);
           }
         }
@@ -234,6 +246,99 @@ export class CommissionService {
       console.log('✅ Default Amazon commission rates seeded successfully');
     } catch (error) {
       console.error('Error seeding default rates:', error);
+    }
+  }
+
+  /**
+   * Automatically calculate and apply commission rate for Amazon affiliate products
+   */
+  async calculateAmazonCommissionForProduct(productId: string, category: string, price: number): Promise<{
+    commissionRate: number;
+    commissionAmount: number;
+    source: string;
+  } | null> {
+    try {
+      // First try to get rate from amazon_commission_rates table
+      const [amazonRate] = await db.select()
+        .from(amazonCommissionRates)
+        .where(eq(amazonCommissionRates.categoryName, category))
+        .limit(1);
+
+      let commissionRate: number;
+      let source: string;
+
+      if (amazonRate) {
+        commissionRate = parseFloat(amazonRate.commissionRate);
+        source = amazonRate.rateSource || 'amazon_official';
+      } else {
+        // Try category matching with fallback to default rates
+        const matchedRate = this.findBestCategoryMatch(category);
+        commissionRate = matchedRate;
+        source = 'default_mapping';
+      }
+
+      const commissionAmount = (price * commissionRate) / 100;
+
+      // Update the product with commission information
+      await db.update(products)
+        .set({
+          commissionRate: commissionRate.toString(),
+          updatedAt: new Date()
+        })
+        .where(eq(products.id, productId));
+
+      console.log(`[Commission] Applied ${commissionRate}% rate to product ${productId} (${category}) = $${commissionAmount.toFixed(2)}`);
+
+      return {
+        commissionRate,
+        commissionAmount,
+        source
+      };
+    } catch (error) {
+      console.error('Error calculating Amazon commission:', error);
+      return null;
+    }
+  }
+
+  /**
+   * Find the best matching commission rate for a category
+   */
+  private findBestCategoryMatch(category: string): number {
+    const categoryLower = category.toLowerCase();
+    
+    // Direct matches
+    if (categoryLower.includes('electronics') || categoryLower.includes('technology')) return 2.50;
+    if (categoryLower.includes('computer') || categoryLower.includes('laptop')) return 2.50;
+    if (categoryLower.includes('home') || categoryLower.includes('kitchen') || categoryLower.includes('garden')) return 8.00;
+    if (categoryLower.includes('automotive') && categoryLower.includes('tool')) return 12.00;
+    if (categoryLower.includes('automotive')) return 4.50;
+    if (categoryLower.includes('fashion') || categoryLower.includes('clothing') || categoryLower.includes('jewelry')) return 10.00;
+    if (categoryLower.includes('beauty') || categoryLower.includes('personal care')) return 4.50;
+    if (categoryLower.includes('health') || categoryLower.includes('household')) return 4.50;
+    if (categoryLower.includes('baby')) return 4.50;
+    if (categoryLower.includes('sports') || categoryLower.includes('outdoor')) return 4.50;
+    if (categoryLower.includes('book')) return 4.50;
+    if (categoryLower.includes('movie') || categoryLower.includes('tv') || categoryLower.includes('music')) return 4.50;
+    if (categoryLower.includes('toy') || categoryLower.includes('game')) return 4.50;
+    if (categoryLower.includes('pet')) return 5.00;
+    if (categoryLower.includes('office')) return 6.00;
+    if (categoryLower.includes('art') || categoryLower.includes('craft')) return 4.50;
+    if (categoryLower.includes('grocery') || categoryLower.includes('food')) return 5.00;
+    if (categoryLower.includes('industrial') || categoryLower.includes('scientific')) return 3.00;
+    
+    // Default fallback rate
+    return 3.00;
+  }
+
+  /**
+   * Process commission for multiple Amazon products during import
+   */
+  async processAmazonCommissionsForImport(productData: Array<{id: string, category: string, price: string}>): Promise<void> {
+    for (const product of productData) {
+      const price = parseFloat(product.price);
+      if (price > 0) {
+        await this.calculateAmazonCommissionForProduct(product.id, product.category, price);
+      }
     }
   }
 
