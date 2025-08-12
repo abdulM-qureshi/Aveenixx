@@ -115,6 +115,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { QualityControlSettings } from '@/components/QualityControlSettings';
 import { CommissionCalculator } from '@/components/CommissionCalculator';
 import { AmazonRatesManagement } from '@/components/AmazonRatesManagement';
+import DropshipRateCardModal from '@/components/DropshipRateCardModal';
 
 
 interface Product {
@@ -314,7 +315,7 @@ function DropshipProductsTab() {
           <Button 
             variant="outline" 
             size="sm"
-            onClick={() => window.location.href = '/rate-card-manager'}
+            onClick={() => setShowDropshipRateModal(true)}
             className="flex items-center gap-2"
           >
             <Settings className="w-4 h-4" />
@@ -433,6 +434,7 @@ export default function ProductManagement() {
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
   const [showAmazonRatesModal, setShowAmazonRatesModal] = useState(false);
+  const [showDropshipRateModal, setShowDropshipRateModal] = useState(false);
   
   // Universal connection states for all sources  
   const [sourceConnections, setSourceConnections] = useState<Record<string, boolean>>(() => {
@@ -3428,7 +3430,7 @@ export default function ProductManagement() {
                           <Button 
                             variant="outline" 
                             size="sm"
-                            onClick={() => window.location.href = '/rate-card-manager'}
+                            onClick={() => setShowDropshipRateModal(true)}
                             className="flex items-center gap-2 bg-white dark:bg-gray-800"
                           >
                             <Settings className="w-4 h-4" />
@@ -6895,6 +6897,12 @@ export default function ProductManagement() {
           <AmazonRatesManagement />
         </DialogContent>
       </Dialog>
+
+      {/* Dropship Rate Card Modal */}
+      <DropshipRateCardModal 
+        isOpen={showDropshipRateModal} 
+        onClose={() => setShowDropshipRateModal(false)} 
+      />
     </div>
   );
 }
