@@ -130,7 +130,6 @@ function Router() {
       <Route path="/enhanced-dashboard" component={EnhancedDashboard} />
       <Route path="/community-hub" component={CommunityHub} />
       <Route path="/community-rewards" component={CommunityRewards} />
-      <Route path="/rewards" component={RewardsAndTasks} />
       <Route path="/tasks" component={TaskManager} />
       
       {/* Test Pages */}
