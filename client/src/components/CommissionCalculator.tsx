@@ -41,7 +41,7 @@ interface CommissionCalculatorProps {
   category: string;
   productType: 'affiliate' | 'dropship';
   costPrice?: number;
-  onSave: (data: { commissionRate?: number; costPrice?: number }) => void;
+  onSave: (data: { commissionRate?: number; costPrice?: number; profitMargin?: number }) => void;
 }
 
 export function CommissionCalculator({

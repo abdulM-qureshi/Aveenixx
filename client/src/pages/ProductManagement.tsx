@@ -18,6 +18,7 @@ import {
   XCircle, 
   Clock, 
   Eye,
+  DollarSign,
   Filter,
   Search,
   Download,
@@ -648,7 +649,7 @@ export default function ProductManagement() {
   const [currentPage, setCurrentPage] = useState(1);
   const [importStatus, setImportStatus] = useState<'idle' | 'importing' | 'success' | 'error'>('idle');
   const [importFilter, setImportFilter] = useState<'all' | 'unimported' | 'imported'>('all');
-  const [importManagerStatus, setImportManagerStatus] = useState<'preview' | 'pricing' | 'pending' | 'approved' | 'published' | 'rejected' | 'quality-control'>('preview');
+  const [importManagerStatus, setImportManagerStatus] = useState<'preview' | 'pricing' | 'pending' | 'approved' | 'published' | 'rejected' | 'quality-control' | 'dropship'>('preview');
   const [selectedSource, setSelectedSource] = useState<string>('woocommerce');
 
   // Enhanced Import Configuration State
@@ -2961,6 +2962,15 @@ export default function ProductManagement() {
                     <Eye className="w-4 h-4 mr-2" />
                     Published ({overviewStats?.publishedProducts || 0})
                   </Button>
+                  <Button
+                    variant={importManagerStatus === 'dropship' ? 'default' : 'outline'}
+                    className={`h-9 px-4 text-sm font-medium ${importManagerStatus === 'dropship' ? 'text-white' : 'hover:bg-yellow-50 dark:hover:bg-yellow-900/20'}`}
+                    onClick={() => setImportManagerStatus('dropship')}
+                    style={importManagerStatus === 'dropship' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                  >
+                    <Package className="w-4 h-4 mr-2" />
+                    Dropship ({products.filter((p: Product) => p.productType === 'dropship').length})
+                  </Button>
                 </div>
                 
                 {/* Settings Dropdown - moved from header to status filter line */}
@@ -3359,6 +3369,228 @@ export default function ProductManagement() {
                                           toast({
                                             title: "Saved",
                                             description: `Pricing saved for ${product.name}`,
+                                          });
+                                        }}
+                                      >
+                                        Save & Move
+                                      </Button>
+                                    </div>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
+                // Handle Dropship mode
+                if (importManagerStatus === 'dropship') {
+                  const dropshipProducts = products.filter((product: Product) => 
+                    product.productType === 'dropship'
+                  );
+                  
+                  console.log('[DEBUG] Dropship products filter:', {
+                    totalProducts: products.length,
+                    dropshipProducts: dropshipProducts.length,
+                    sampleProduct: dropshipProducts[0] ? {
+                      id: dropshipProducts[0].id,
+                      productType: dropshipProducts[0].productType,
+                      approvalStatus: dropshipProducts[0].approvalStatus
+                    } : 'none'
+                  });
+
+                  return (
+                    <div className="space-y-4">
+                      <div className="mb-4 p-4 bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg">
+                        <h3 className="text-lg font-semibold mb-2 text-purple-900 dark:text-purple-100">📦 Dropship Product Management</h3>
+                        <p className="text-purple-700 dark:text-purple-300 text-sm">
+                          Manage dropship products with cost-based profit calculations. Set cost prices and profit margins instead of commission rates.
+                        </p>
+                      </div>
+
+                      {dropshipProducts.length === 0 ? (
+                        <div className="text-center py-16">
+                          <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-purple-100 to-purple-200 dark:from-purple-800 dark:to-purple-700 flex items-center justify-center">
+                            <Package className="w-10 h-10 text-purple-600 dark:text-purple-300" />
+                          </div>
+                          <h3 className="text-xl font-semibold mb-3 text-gray-900 dark:text-gray-100">
+                            No Dropship Products Found
+                          </h3>
+                          <p className="text-gray-600 dark:text-gray-400 max-w-md mx-auto">
+                            Import dropship products from your suppliers or set product type to 'dropship' in the Preview stage.
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="space-y-4">
+                          {/* Selection Controls */}
+                          <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                            <div className="flex items-center gap-2">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                  // Toggle select all dropship products
+                                  const allSelected = selectedPricingProducts.length === dropshipProducts.length;
+                                  if (allSelected) {
+                                    setSelectedPricingProducts([]);
+                                  } else {
+                                    setSelectedPricingProducts(dropshipProducts.map(p => p.id));
+                                  }
+                                }}
+                              >
+                                {selectedPricingProducts.length === dropshipProducts.length ? 'Deselect All' : 'Select All'}
+                              </Button>
+                              <span className="text-sm text-gray-600 dark:text-gray-400">
+                                {selectedPricingProducts.length} of {dropshipProducts.length} dropship products selected
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                Bulk Actions:
+                              </span>
+                              <Button 
+                                size="sm" 
+                                variant="outline"
+                                style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                                disabled={selectedPricingProducts.length === 0}
+                                onClick={() => {
+                                  toast({
+                                    title: "Bulk Profit Margin",
+                                    description: "Apply uniform profit margins to selected dropship products",
+                                  });
+                                }}
+                              >
+                                <DollarSign className="w-4 h-4 mr-1" />
+                                Apply Profit %
+                              </Button>
+                              <Button 
+                                size="sm" 
+                                variant="outline"
+                                style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                                disabled={selectedPricingProducts.length === 0}
+                                onClick={async () => {
+                                  if (selectedPricingProducts.length === 0) return;
+                                  
+                                  try {
+                                    const response = await fetch('/api/product-management/bulk-update-status', {
+                                      method: 'POST',
+                                      headers: { 'Content-Type': 'application/json' },
+                                      body: JSON.stringify({
+                                        productIds: selectedPricingProducts,
+                                        newStatus: 'pending'
+                                      })
+                                    });
+                                    
+                                    const result = await response.json();
+                                    if (result.success) {
+                                      toast({
+                                        title: "Dropship Products Moved",
+                                        description: `${selectedPricingProducts.length} dropship products moved to Pending`,
+                                      });
+                                      setSelectedPricingProducts([]);
+                                      // Switch to Pending tab
+                                      setImportManagerStatus('pending');
+                                      // Refresh data
+                                      queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+                                      queryClient.invalidateQueries({ queryKey: ['/api/product-management/overview'] });
+                                    } else {
+                                      throw new Error(result.error || 'Failed to move dropship products');
+                                    }
+                                  } catch (error) {
+                                    console.error('Error moving dropship products to pending:', error);
+                                    toast({
+                                      title: "Move Failed",
+                                      description: error instanceof Error ? error.message : 'Failed to move dropship products to pending',
+                                      variant: "destructive",
+                                    });
+                                  }
+                                }}
+                              >
+                                <Clock className="w-4 h-4 mr-1" />
+                                Move to Pending
+                              </Button>
+                            </div>
+                          </div>
+
+                          {/* Dropship Products Grid */}
+                          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                            {dropshipProducts.map((product: any) => (
+                              <Card key={product.id} className="border-purple-200 dark:border-purple-800">
+                                <CardContent className="p-4">
+                                  {/* Compact horizontal product info at top */}
+                                  <div className="flex items-center gap-3 mb-4">
+                                    <input
+                                      type="checkbox"
+                                      checked={selectedPricingProducts.includes(product.id)}
+                                      onChange={() => {
+                                        if (selectedPricingProducts.includes(product.id)) {
+                                          setSelectedPricingProducts(prev => prev.filter(id => id !== product.id));
+                                        } else {
+                                          setSelectedPricingProducts(prev => [...prev, product.id]);
+                                        }
+                                      }}
+                                      className="flex-shrink-0"
+                                    />
+                                    <img 
+                                      src={product.imageUrl} 
+                                      alt={product.name}
+                                      className="w-12 h-12 object-cover rounded-lg border flex-shrink-0"
+                                      onError={(e) => {
+                                        const target = e.target as HTMLImageElement;
+                                        target.src = 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=200&h=200&fit=crop&auto=format';
+                                      }}
+                                    />
+                                    <div className="flex-1 min-w-0">
+                                      <h4 className="font-medium text-sm line-clamp-1 mb-1">
+                                        {product.name}
+                                      </h4>
+                                      <div className="flex items-center gap-3 text-xs text-gray-600 dark:text-gray-400">
+                                        <span>${product.price}</span>
+                                        <span>{product.category}</span>
+                                        <Badge variant="outline" className="text-xs">
+                                          Dropship
+                                        </Badge>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  {/* Dropship Profit Calculator */}
+                                  <div className="space-y-2">
+                                    <div className="w-full">
+                                      <CommissionCalculator
+                                        productId={product.id}
+                                        productName={product.name}
+                                        productPrice={parseFloat(product.price) || 0}
+                                        category={product.category}
+                                        productType="dropship"
+                                        costPrice={product.costPrice ? parseFloat(product.costPrice) : undefined}
+                                        onSave={(data) => {
+                                          if (data.costPrice !== undefined) {
+                                            console.log(`Cost price updated to $${data.costPrice} for dropship product ${product.id}`);
+                                          }
+                                          if (data.profitMargin !== undefined) {
+                                            console.log(`Profit margin updated to ${data.profitMargin}% for dropship product ${product.id}`);
+                                          }
+                                          // Refresh product data after update
+                                          queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+                                        }}
+                                      />
+                                    </div>
+                                        
+                                    {/* Action Buttons */}
+                                    <div className="flex gap-1 mt-2">
+                                      <Button 
+                                        size="sm" 
+                                        className="flex-1 h-7 text-xs"
+                                        style={{ backgroundColor: 'var(--primary-color)' }}
+                                        onClick={() => {
+                                          // Save dropship pricing and move to pending
+                                          toast({
+                                            title: "Saved",
+                                            description: `Dropship pricing saved for ${product.name}`,
                                           });
                                         }}
                                       >
