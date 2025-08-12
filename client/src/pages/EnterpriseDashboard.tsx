@@ -7280,16 +7280,25 @@ export default function EnterpriseDashboard() {
               <div key={section.id} className="space-y-1">
                 {/* Section Header */}
                 <Button
-                  variant="ghost"
+                  variant={activeTab === section.key ? "default" : "ghost"}
                   size="sm"
                   onClick={() => {
-                    if (section.items) {
+                    // Handle sections with both key and items (like Settings)
+                    if (section.key && section.items) {
+                      setActiveTab(section.key); // Navigate to main section page
+                      toggleSection(section.id); // Also toggle sub-items visibility
+                    } else if (section.items) {
                       toggleSection(section.id);
                     } else if (section.key) {
                       setActiveTab(section.key);
                     }
                   }}
                   className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-between'} text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700`}
+                  style={activeTab === section.key ? { 
+                    backgroundColor: 'var(--primary-color)', 
+                    borderColor: 'var(--primary-color)',
+                    color: 'white'
+                  } : {}}
                 >
                   <div className="flex items-center">
                     <section.icon className="w-4 h-4 mr-2" />
