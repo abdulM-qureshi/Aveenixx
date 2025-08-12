@@ -1582,6 +1582,7 @@ export type InventoryDashboardStats = {
   todaysMovements: number;
 };
 
+
 // Amazon Affiliate Commission Rates Table
 export const affiliateCommissionRates = pgTable("affiliate_commission_rates", {
   id: serial("id").primaryKey(),

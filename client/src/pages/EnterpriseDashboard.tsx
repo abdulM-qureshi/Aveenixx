@@ -73,6 +73,12 @@ import {
   Phone,
   Mail,
   Video,
+  Search,
+  Calculator,
+  Receipt,
+  Building2,
+  ImageIcon,
+  Trash2,
   Book,
   History,
   HelpCircle,
@@ -136,6 +142,14 @@ export default function EnterpriseDashboard() {
   // Overview page state
   const [timeRange, setTimeRange] = useState('7d');
   const [refreshing, setRefreshing] = useState(false);
+  
+  // Missing state variables to fix errors
+  const [showHeaderDropdown, setShowHeaderDropdown] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<any[]>([]);
+  const [showSearchResults, setShowSearchResults] = useState(false);
+  const [menuItems] = useState<any[]>([]);
+  const [setActiveSection] = useState(() => (section: string) => {});
   
   // Theme state
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
@@ -1349,7 +1363,7 @@ export default function EnterpriseDashboard() {
             { action: 'Payment successful', time: '1 day ago', user: 'You', status: 'success' }
           ]
         };
-      case 'workshop':
+      case 'business':
         return {
           stats: [
             { title: 'Appointments Today', value: '12', change: '+3', icon: Calendar, color: 'blue' },
@@ -4802,7 +4816,7 @@ export default function EnterpriseDashboard() {
                     <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
                       {item.type === 'Image' ? <ImageIcon className="w-5 h-5 text-blue-600" /> : 
                        item.type === 'Template' ? <FileText className="w-5 h-5 text-green-600" /> : 
-                       <File className="w-5 h-5 text-purple-600" />}
+                       <FileText className="w-5 h-5 text-purple-600" />}
                     </div>
                     <div>
                       <div className="font-medium text-gray-900 dark:text-white">{item.name}</div>
@@ -6819,8 +6833,11 @@ export default function EnterpriseDashboard() {
                   Country/Region
                 </label>
                 <select 
-                  value={selectedCountry} 
-                  onChange={(e) => setSelectedCountry(e.target.value)}
+                  value={selectedCountry?.code || ''} 
+                  onChange={(e) => {
+                    const country = countries.find(c => c.code === e.target.value);
+                    setSelectedCountry(country);
+                  }}
                   className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                 >
                   {countries.map((country) => (

@@ -11,6 +11,8 @@ import userPreferencesRoutes from "./user-preferences-routes";
 import communityRoutes from "./routes/communityRoutes";
 import creatorEconomyRoutes from "./routes/creatorEconomyRoutes";
 import rewardsRoutes from "./routes/rewardsRoutes";
+import rewardsEnhanced from "./routes/rewardsEnhanced";
+import adminRewards from "./routes/adminRewards";
 import notificationsRoutes from "./routes/notificationsRoutes";
 import { WooCommerceService } from "./services/woocommerce";
 import { categoryService } from "./services/categoryService";
@@ -463,6 +465,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Register community rewards routes
   app.use('/api/rewards', rewardsRoutes);
+
+  // Register enhanced rewards system routes
+  app.use('/api/rewards', rewardsEnhanced);
+  app.use('/api/admin', adminRewards);
 
   // Register notifications routes
   app.use(notificationsRoutes);
