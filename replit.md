@@ -4,8 +4,6 @@
 AVEENIX Hub is a comprehensive unified SaaS + E-Commerce platform ecosystem featuring an Odoo-style modular architecture with role-based access control and shared components. The platform currently boasts a complete enterprise-level e-commerce module with advanced payment processing, inventory management, analytics, and a 360° reward system. Future modules include a Jarvis Business Suite, SuperAdmin Panel, Automotive Workshop, Customer Portal, Network directory, and Autoblog System, all designed for a seamless user growth progression from basic user to enterprise seller with zero initial investment.
 
 ## Recent Progress
-- **Customer Role Navigation Fix Completed (Jan 12, 2025)**: Fixed Custom Apps visibility issue for Customer role by removing 'workshop' section from customer allowed sections
-- **Role-Based Access Control Enhanced**: Customer role now properly restricted to Dashboard, E-Commerce, My Account, Settings sections only
 - **Navigation Menu Reorganization Completed (Jan 12, 2025)**: Successfully reorganized left sidebar navigation in user-specified order
 - **Menu Order Implementation**: Dashboard → Business Apps → Custom Apps → Directory → E-Commerce → Vendor → My Account → Settings → System Administration
 - **Blogs Section Cleanup Completed**: Removed duplicate navigation structure; Content Library and SEO Tools now accessible only through System Administration
