@@ -1540,50 +1540,7 @@ export default function EnterpriseDashboard() {
             </div>
           </div>
 
-          {/* Settings Metric Cards - Matching Product Management Style */}
-          <div className="mt-5 pt-4 border-t border-purple-200 dark:border-purple-600">
-            <div className="flex flex-wrap gap-2 sm:gap-3">
-              <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <Settings className="w-4 h-4 text-purple-600" />
-                  <span className="text-sm font-medium text-purple-600 dark:text-purple-400">4</span>
-                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Active Modules</span>
-                </div>
-              </div>
 
-              <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <Shield className="w-4 h-4 text-teal-500" />
-                  <span className="text-sm font-medium text-teal-600 dark:text-teal-400">Secure</span>
-                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Security</span>
-                </div>
-              </div>
-
-              <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <Bell className="w-4 h-4 text-orange-500" />
-                  <span className="text-sm font-medium text-orange-600 dark:text-orange-400">6</span>
-                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Notifications</span>
-                </div>
-              </div>
-
-              <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <Globe className="w-4 h-4 text-blue-500" />
-                  <span className="text-sm font-medium text-blue-600 dark:text-blue-400">EN</span>
-                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Language</span>
-                </div>
-              </div>
-
-              <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <Database className="w-4 h-4 text-green-500" />
-                  <span className="text-sm font-medium text-green-600 dark:text-green-400">99.8%</span>
-                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Uptime</span>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Settings Tab Navigation */}
