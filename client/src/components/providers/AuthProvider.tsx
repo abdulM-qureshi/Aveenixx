@@ -5,6 +5,7 @@ export interface User {
   name: string;
   email: string;
   avatar?: string;
+  role?: 'superadmin' | 'admin' | 'vendor' | 'customer' | 'business';
 }
 
 interface AuthContextType {
@@ -58,7 +59,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         id: '1',
         name: email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1),
         email: email,
-        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`
+        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`,
+        role: email.includes('admin') ? 'admin' : email.includes('vendor') ? 'vendor' : email.includes('superadmin') ? 'superadmin' : 'customer'
       };
       
       setUser(mockUser);

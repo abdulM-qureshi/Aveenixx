@@ -474,6 +474,146 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Register notifications routes
   app.use(notificationsRoutes);
 
+  // Role-based dashboard endpoints
+  app.get('/api/dashboard/stats/:role', async (req, res) => {
+    try {
+      const { role } = req.params;
+      const userId = req.query.userId || 'demo-user';
+      
+      let dashboardData;
+      
+      switch (role) {
+        case 'superadmin':
+          dashboardData = {
+            totalUsers: 2543,
+            totalRevenue: 1247500,
+            monthlyGrowth: 23.5,
+            totalOrders: 8247,
+            activeVendors: 127,
+            platformMetrics: {
+              systemUptime: 99.9,
+              apiCallsToday: 45234,
+              storageUsed: 67.8,
+              bandwidthUsed: 45.2
+            },
+            topSellingCategories: [
+              { name: 'Electronics', revenue: 425000, growth: 18.5 },
+              { name: 'Fashion', revenue: 312000, growth: 25.2 },
+              { name: 'Home & Garden', revenue: 198000, growth: 12.8 }
+            ],
+            vendorPerformance: {
+              topVendors: [
+                { name: 'TechMaster Store', revenue: 85000, orders: 423 },
+                { name: 'Fashion Forward', revenue: 67000, orders: 312 },
+                { name: 'Home Essentials', revenue: 54000, orders: 267 }
+              ]
+            }
+          };
+          break;
+          
+        case 'admin':
+          dashboardData = {
+            totalRevenue: 425000,
+            monthlyGrowth: 18.5,
+            totalOrders: 2147,
+            activeCustomers: 1245,
+            conversionRate: 3.8,
+            averageOrderValue: 198.50,
+            teamMetrics: {
+              totalTeamMembers: 15,
+              supportTickets: 23,
+              processingOrders: 45,
+              pendingReviews: 12
+            },
+            departmentPerformance: [
+              { department: 'Sales', target: 100000, achieved: 118500, percentage: 118.5 },
+              { department: 'Marketing', target: 75000, achieved: 68200, percentage: 90.9 },
+              { department: 'Customer Service', satisfaction: 94.5, tickets: 156, resolved: 142 }
+            ]
+          };
+          break;
+          
+        case 'vendor':
+          dashboardData = {
+            myRevenue: 45250,
+            monthlyGrowth: 15.2,
+            myOrders: 287,
+            myProducts: 45,
+            myCustomers: 189,
+            conversionRate: 4.2,
+            averageOrderValue: 157.75,
+            inventory: {
+              inStock: 38,
+              lowStock: 5,
+              outOfStock: 2,
+              pendingRestock: 8
+            },
+            topSellingProducts: [
+              { name: 'Wireless Headphones Pro', sales: 156, revenue: 15600 },
+              { name: 'Smart Watch Series X', sales: 89, revenue: 17800 },
+              { name: 'Bluetooth Speaker Mini', sales: 67, revenue: 6700 }
+            ]
+          };
+          break;
+          
+        case 'customer':
+          dashboardData = {
+            totalOrders: 23,
+            totalSpent: 2145.67,
+            rewardsPoints: 1250,
+            membershipLevel: 'Silver',
+            recentOrders: [
+              { id: 'ORD-2024-001', date: '2024-01-10', amount: 156.99, status: 'delivered' },
+              { id: 'ORD-2024-002', date: '2024-01-08', amount: 89.50, status: 'shipped' },
+              { id: 'ORD-2024-003', date: '2024-01-05', amount: 234.75, status: 'processing' }
+            ],
+            wishlistItems: 8,
+            favoriteCategories: [
+              { name: 'Electronics', orders: 12, spent: 1456.78 },
+              { name: 'Books', orders: 8, spent: 287.99 },
+              { name: 'Home & Garden', orders: 3, spent: 400.90 }
+            ],
+            recommendations: 15
+          };
+          break;
+          
+        case 'business':
+          dashboardData = {
+            businessRevenue: 125000,
+            monthlyGrowth: 12.8,
+            totalProjects: 34,
+            activeClients: 18,
+            teamSize: 8,
+            businessMetrics: {
+              projectsCompleted: 156,
+              clientSatisfaction: 96.2,
+              averageProjectValue: 3680,
+              recurringClients: 12
+            },
+            servicePerformance: [
+              { service: 'Consulting', revenue: 45000, clients: 8 },
+              { service: 'Development', revenue: 38000, clients: 6 },
+              { service: 'Design', revenue: 25000, clients: 9 },
+              { service: 'Maintenance', revenue: 17000, clients: 12 }
+            ]
+          };
+          break;
+          
+        default:
+          dashboardData = {
+            totalOrders: 0,
+            totalRevenue: 0,
+            monthlyGrowth: 0
+          };
+      }
+      
+      res.json(dashboardData);
+    } catch (error) {
+      console.error('Error fetching role-based dashboard stats:', error);
+      res.status(500).json({ error: 'Failed to fetch dashboard data' });
+    }
+  });
+
   // Product Intelligence & Analytics Routes
   const { productIntelligenceService } = await import('./services/productIntelligenceService');
 
