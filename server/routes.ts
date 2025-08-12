@@ -3293,6 +3293,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Fix pricing structure for existing dropship products
+  app.post('/api/dropship/fix-pricing', async (req, res) => {
+    try {
+      const dropshipProducts = await storage.getProducts({ productType: 'dropship' });
+      
+      let updated = 0;
+      
+      for (const product of dropshipProducts) {
+        if (!product.costPrice || parseFloat(product.costPrice) === 0) {
+          // Move current price to costPrice and set new sell price with margin
+          const currentPrice = parseFloat(product.price);
+          const newSellPrice = currentPrice * 1.5; // 50% margin
+          
+          await storage.updateProduct(product.id, {
+            costPrice: currentPrice.toString(),
+            price: newSellPrice.toString(),
+            originalPrice: newSellPrice.toString()
+          });
+          
+          updated++;
+          console.log(`[Dropship Fix] Updated ${product.id}: Cost=${currentPrice}, Sell=${newSellPrice}`);
+        }
+      }
+      
+      res.json({
+        success: true,
+        message: `Updated ${updated} dropship products with correct pricing structure`,
+        updatedCount: updated,
+        totalDropshipProducts: dropshipProducts.length
+      });
+    } catch (error) {
+      console.error('Error fixing dropship pricing:', error);
+      res.status(500).json({
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to fix dropship pricing'
+      });
+    }
+  });
+
   // Delete single product endpoint
   app.delete('/api/product-management/products/:id', async (req, res) => {
     try {

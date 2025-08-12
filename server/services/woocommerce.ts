@@ -25,6 +25,10 @@ interface WooCommerceProduct {
   virtual?: boolean;
   downloadable?: boolean;
   manage_stock?: boolean;
+  featured?: boolean;
+  date_on_sale_from?: string;
+  date_on_sale_to?: string;
+  total_sales?: number;
   // Enhanced fields available from WooCommerce API
   sku?: string;
   tags: { id: number; name: string; slug: string }[];
@@ -354,12 +358,33 @@ export class WooCommerceService {
       }
     };
 
+    // Calculate pricing based on product type
+    const basePrice = parseFloat(wooProduct.price) || parseFloat(wooProduct.regular_price) || 0;
+    const regularPrice = parseFloat(wooProduct.regular_price) || parseFloat(wooProduct.price) || 0;
+    
+    let finalPrice: number;
+    let finalOriginalPrice: number;
+    let costPrice: number | null = null;
+    
+    if (detectedProductType === 'dropship') {
+      // For dropship products: imported price becomes cost price, set sell price with margin
+      costPrice = basePrice;
+      // Set sell price with 50% margin by default (can be adjusted manually)
+      finalPrice = basePrice * 1.5;
+      finalOriginalPrice = regularPrice * 1.5;
+    } else {
+      // For non-dropship products: keep original pricing logic
+      finalPrice = basePrice;
+      finalOriginalPrice = regularPrice;
+    }
+
     const transformedProduct = {
       id: `woo-${wooProduct.id}`,
       name: wooProduct.name,
       description: this.cleanProductDescription(wooProduct.description || wooProduct.short_description),
-      price: parseFloat(wooProduct.price) || parseFloat(wooProduct.regular_price) || 0,
-      originalPrice: parseFloat(wooProduct.regular_price) || parseFloat(wooProduct.price) || 0,
+      price: finalPrice,
+      originalPrice: finalOriginalPrice,
+      costPrice: costPrice,
       category: aveenixCategory,
       brand: 'AVEENIX',
       imageUrl: wooProduct.images?.[0]?.src || '/placeholder-image.jpg',
