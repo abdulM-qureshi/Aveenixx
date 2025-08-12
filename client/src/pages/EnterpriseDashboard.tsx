@@ -485,6 +485,7 @@ export default function EnterpriseDashboard() {
         items: [
           { icon: FileText, label: 'Auto Blogs', key: 'auto-blogs', roles: ['superadmin'] },
           { icon: MessageSquare, label: 'Content Library', key: 'content-library', roles: ['superadmin', 'admin'] },
+          { icon: TrendingUp, label: 'SEO Tools', key: 'seo-tools', roles: ['superadmin', 'admin'] },
           { icon: Database, label: 'Database', key: 'database', roles: ['superadmin'] },
           { icon: Building, label: 'Module Management', key: 'module-management', roles: ['superadmin'] },
           { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] },
@@ -2095,6 +2096,312 @@ export default function EnterpriseDashboard() {
     </div>
   );
 
+  const renderSeoTools = () => (
+    <div className="space-y-6">
+      {/* Header Banner - Product Management Template with Green/Teal Theme */}
+      <div className="bg-gradient-to-r from-green-50 to-teal-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-5 border border-green-200 dark:border-gray-600 mb-5">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="p-3 bg-white dark:bg-gray-800 rounded-full shadow-sm">
+              <TrendingUp className="w-8 h-8 text-green-600" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">SEO Tools</h2>
+              <p className="text-gray-600 dark:text-gray-300 mt-1">
+                Optimize your website performance with comprehensive SEO analysis and monitoring tools
+              </p>
+            </div>
+          </div>
+          
+          <div className="hidden md:flex items-center gap-2">
+            <Button 
+              className="bg-green-600 hover:bg-green-700 text-white"
+            >
+              <Search className="w-4 h-4 mr-2" />
+              Run SEO Audit
+            </Button>
+            <Button variant="outline">
+              <RefreshCw className="w-4 h-4 mr-2" />
+              Refresh Data
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Metric Cards - Horizontal Layout */}
+      <div className="flex flex-wrap gap-2 sm:gap-3 mb-6">
+        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Globe className="w-4 h-4 text-green-600" />
+            <span className="text-sm font-medium text-green-600">152</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Pages Analyzed</span>
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Target className="w-4 h-4 text-green-600" />
+            <span className="text-sm font-medium text-green-600">347</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Keywords Tracked</span>
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <AlertTriangle className="w-4 h-4 text-amber-600" />
+            <span className="text-sm font-medium text-amber-600">23</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Issues Found</span>
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Star className="w-4 h-4 text-green-600" />
+            <span className="text-sm font-medium text-green-600">87</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">SEO Score</span>
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <TrendingUp className="w-4 h-4 text-green-600" />
+            <span className="text-sm font-medium text-green-600">+24%</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Organic Traffic</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* SEO Audit Dashboard */}
+        <div className="lg:col-span-2 space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Search className="w-5 h-5 mr-2 text-green-600" />
+                SEO Performance Overview
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div className="text-center p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                  <div className="text-3xl font-bold text-green-600 mb-2">87</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Overall SEO Score</div>
+                  <div className="text-xs text-green-600 mt-1">↗ +5 this week</div>
+                </div>
+                <div className="text-center p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                  <div className="text-3xl font-bold text-blue-600 mb-2">2.3s</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Page Load Speed</div>
+                  <div className="text-xs text-green-600 mt-1">↗ Improved</div>
+                </div>
+                <div className="text-center p-4 bg-amber-50 dark:bg-amber-900/20 rounded-lg">
+                  <div className="text-3xl font-bold text-amber-600 mb-2">95%</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Mobile Friendly</div>
+                  <div className="text-xs text-green-600 mt-1">↗ Optimized</div>
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                    </div>
+                    <div>
+                      <h4 className="font-medium text-gray-900 dark:text-white">Meta Tags</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">All pages have proper meta descriptions</p>
+                    </div>
+                  </div>
+                  <Badge className="bg-green-100 text-green-800">Optimized</Badge>
+                </div>
+
+                <div className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-amber-100 dark:bg-amber-900 rounded-full flex items-center justify-center">
+                      <AlertTriangle className="w-4 h-4 text-amber-600" />
+                    </div>
+                    <div>
+                      <h4 className="font-medium text-gray-900 dark:text-white">Image Alt Tags</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">12 images missing alt attributes</p>
+                    </div>
+                  </div>
+                  <Badge variant="secondary" className="bg-amber-100 text-amber-800">Needs Fix</Badge>
+                </div>
+
+                <div className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                    </div>
+                    <div>
+                      <h4 className="font-medium text-gray-900 dark:text-white">SSL Certificate</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">Valid SSL certificate installed</p>
+                    </div>
+                  </div>
+                  <Badge className="bg-green-100 text-green-800">Secure</Badge>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Target className="w-5 h-5 mr-2 text-green-600" />
+                Top Keywords Performance
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {[
+                  { keyword: 'e-commerce platform', position: 3, change: '+2', volume: '12k', difficulty: 'Medium' },
+                  { keyword: 'online marketplace', position: 7, change: '+1', volume: '8.5k', difficulty: 'High' },
+                  { keyword: 'product management', position: 12, change: '-3', volume: '5.2k', difficulty: 'Low' },
+                  { keyword: 'inventory system', position: 8, change: '+5', volume: '3.8k', difficulty: 'Medium' },
+                  { keyword: 'business automation', position: 15, change: '0', volume: '2.1k', difficulty: 'High' }
+                ].map((keyword, index) => (
+                  <div key={index} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                    <div className="flex-1">
+                      <h4 className="font-medium text-gray-900 dark:text-white">{keyword.keyword}</h4>
+                      <div className="flex items-center space-x-4 text-sm text-gray-600 dark:text-gray-400 mt-1">
+                        <span>Volume: {keyword.volume}</span>
+                        <span>•</span>
+                        <span>Difficulty: {keyword.difficulty}</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-4">
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-gray-900 dark:text-white">#{keyword.position}</div>
+                        <div className="text-xs text-gray-500">Position</div>
+                      </div>
+                      <div className={`text-sm font-medium ${
+                        keyword.change.startsWith('+') ? 'text-green-600' : 
+                        keyword.change.startsWith('-') ? 'text-red-600' : 'text-gray-600'
+                      }`}>
+                        {keyword.change !== '0' ? keyword.change : '—'}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Sidebar */}
+        <div className="space-y-6">
+          {/* Quick Actions */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Zap className="w-5 h-5 mr-2 text-green-600" />
+                Quick Actions
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <Button variant="outline" className="w-full justify-start">
+                <Search className="w-4 h-4 mr-2" />
+                Run SEO Audit
+              </Button>
+              <Button variant="outline" className="w-full justify-start">
+                <Globe className="w-4 h-4 mr-2" />
+                Check Site Health
+              </Button>
+              <Button variant="outline" className="w-full justify-start">
+                <Target className="w-4 h-4 mr-2" />
+                Keyword Research
+              </Button>
+              <Button variant="outline" className="w-full justify-start">
+                <TrendingUp className="w-4 h-4 mr-2" />
+                Performance Report
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Recent Audits */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <History className="w-5 h-5 mr-2 text-green-600" />
+                Recent Audits
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {[
+                  { name: 'Full Site Audit', date: '2 hours ago', score: 87, status: 'completed' },
+                  { name: 'Mobile Optimization', date: '1 day ago', score: 92, status: 'completed' },
+                  { name: 'Page Speed Test', date: '3 days ago', score: 78, status: 'completed' },
+                  { name: 'Content Analysis', date: '1 week ago', score: 84, status: 'completed' }
+                ].map((audit, index) => (
+                  <div key={index} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                    <div className="flex-1">
+                      <h4 className="font-medium text-gray-900 dark:text-white text-sm">{audit.name}</h4>
+                      <p className="text-xs text-gray-600 dark:text-gray-400">{audit.date}</p>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <div className={`text-sm font-medium ${
+                        audit.score >= 90 ? 'text-green-600' :
+                        audit.score >= 70 ? 'text-amber-600' : 'text-red-600'
+                      }`}>
+                        {audit.score}
+                      </div>
+                      <Button variant="ghost" size="sm">
+                        <Eye className="w-3 h-3" />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* SEO Health Summary */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Activity className="w-5 h-5 mr-2 text-green-600" />
+                SEO Health
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-gray-600 dark:text-gray-400">Technical SEO</span>
+                    <span className="font-medium text-green-600">92%</span>
+                  </div>
+                  <Progress value={92} className="h-2" />
+                </div>
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-gray-600 dark:text-gray-400">Content Quality</span>
+                    <span className="font-medium text-amber-600">78%</span>
+                  </div>
+                  <Progress value={78} className="h-2" />
+                </div>
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-gray-600 dark:text-gray-400">Page Speed</span>
+                    <span className="font-medium text-green-600">85%</span>
+                  </div>
+                  <Progress value={85} className="h-2" />
+                </div>
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-gray-600 dark:text-gray-400">Mobile Friendly</span>
+                    <span className="font-medium text-green-600">95%</span>
+                  </div>
+                  <Progress value={95} className="h-2" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+
   const renderSettings = () => {
     return (
       <div className="space-y-6">
@@ -3221,6 +3528,8 @@ export default function EnterpriseDashboard() {
       case 'auto-blogs': return renderAutoBlogs();
       // Content Library
       case 'content-library': return renderContentLibrary();
+      // SEO Tools
+      case 'seo-tools': return renderSeoTools();
       // Settings main view
       case 'settings': return renderSettings();
       case 'help-support': return renderHelpSupport();
