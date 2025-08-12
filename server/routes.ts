@@ -3332,6 +3332,72 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get all dropship markup rates
+  app.get('/api/dropship/rates', async (req, res) => {
+    try {
+      const { dropshipMarkupService } = await import('./services/dropshipMarkupService');
+      const rates = await dropshipMarkupService.getAllMarkupRates();
+      res.json({ success: true, rates });
+    } catch (error) {
+      console.error('Error fetching dropship rates:', error);
+      res.status(500).json({ error: 'Failed to fetch dropship rates' });
+    }
+  });
+
+  // Seed default dropship markup rates
+  app.post('/api/dropship/seed-rates', async (req, res) => {
+    try {
+      const { dropshipMarkupService } = await import('./services/dropshipMarkupService');
+      await dropshipMarkupService.seedDefaultRates();
+      res.json({ success: true, message: 'Default dropship markup rates seeded successfully' });
+    } catch (error) {
+      console.error('Error seeding dropship rates:', error);
+      res.status(500).json({ error: 'Failed to seed dropship rates' });
+    }
+  });
+
+  // Set category markup rate
+  app.post('/api/dropship/rates/category', async (req, res) => {
+    try {
+      const { categoryName, markupPercentage, notes } = req.body;
+      
+      if (!categoryName || !markupPercentage) {
+        return res.status(400).json({ error: 'categoryName and markupPercentage are required' });
+      }
+
+      const { dropshipMarkupService } = await import('./services/dropshipMarkupService');
+      const rate = await dropshipMarkupService.setCategoryMarkupRate(categoryName, markupPercentage, notes);
+      
+      res.json({ success: true, rate });
+    } catch (error) {
+      console.error('Error setting category markup rate:', error);
+      res.status(500).json({ error: 'Failed to set category markup rate' });
+    }
+  });
+
+  // Set individual product markup override
+  app.post('/api/dropship/rates/product', async (req, res) => {
+    try {
+      const { productId, customMarkupPercentage, reason } = req.body;
+      
+      if (!productId || !customMarkupPercentage) {
+        return res.status(400).json({ error: 'productId and customMarkupPercentage are required' });
+      }
+
+      const { dropshipMarkupService } = await import('./services/dropshipMarkupService');
+      const override = await dropshipMarkupService.setProductMarkupOverride(
+        productId, 
+        customMarkupPercentage, 
+        reason
+      );
+      
+      res.json({ success: true, override });
+    } catch (error) {
+      console.error('Error setting product markup override:', error);
+      res.status(500).json({ error: 'Failed to set product markup override' });
+    }
+  });
+
   // Delete single product endpoint
   app.delete('/api/product-management/products/:id', async (req, res) => {
     try {

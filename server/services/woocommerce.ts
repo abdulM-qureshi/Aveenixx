@@ -3,6 +3,7 @@ import { categoryService } from './categoryService';
 import { hybridCategoryMappingService } from './hybridCategoryMappingService';
 import { detectSourcePlatform } from '../utils/sourcePlatformDetector';
 import { apiRateTracker } from './apiRateTracker';
+import { dropshipMarkupService } from './dropshipMarkupService';
 
 interface WooCommerceProduct {
   id: number;
@@ -367,11 +368,24 @@ export class WooCommerceService {
     let costPrice: number | null = null;
     
     if (detectedProductType === 'dropship') {
-      // For dropship products: imported price becomes cost price, set sell price with margin
+      // For dropship products: use rate card system for pricing
       costPrice = basePrice;
-      // Set sell price with 50% margin by default (can be adjusted manually)
-      finalPrice = basePrice * 1.5;
-      finalOriginalPrice = regularPrice * 1.5;
+      
+      try {
+        // Get markup percentage from rate card system
+        const markupInfo = await dropshipMarkupService.getMarkupPercentage(aveenixCategory, `woo-${wooProduct.id}`);
+        const markupMultiplier = 1 + (markupInfo.percentage / 100);
+        
+        finalPrice = basePrice * markupMultiplier;
+        finalOriginalPrice = regularPrice * markupMultiplier;
+        
+        console.log(`[Dropship Pricing] ${wooProduct.name}: Cost=${costPrice}, Markup=${markupInfo.percentage}%, Sell=${finalPrice} (${markupInfo.source})`);
+      } catch (error) {
+        console.error(`[Dropship Pricing Error] ${wooProduct.name}:`, error);
+        // Fallback to 50% margin if rate card fails
+        finalPrice = basePrice * 1.5;
+        finalOriginalPrice = regularPrice * 1.5;
+      }
     } else {
       // For non-dropship products: keep original pricing logic
       finalPrice = basePrice;

@@ -610,6 +610,50 @@ export const amazonCommissionRates = pgTable("amazon_commission_rates", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Dropship Markup Rates table for category-based pricing
+export const dropshipMarkupRates = pgTable("dropship_markup_rates", {
+  id: serial("id").primaryKey(),
+  categoryName: varchar("category_name", { length: 255 }).notNull().unique(),
+  markupPercentage: decimal("markup_percentage", { precision: 5, scale: 2 }).notNull(), // e.g., 50.00 for 50%
+  minMargin: decimal("min_margin", { precision: 5, scale: 2 }).default("30.00"), // Minimum profit margin %
+  maxMargin: decimal("max_margin", { precision: 5, scale: 2 }).default("100.00"), // Maximum profit margin %
+  isActive: boolean("is_active").default(true),
+  priority: integer("priority").default(1), // Higher priority overrides lower
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Individual Product Markup Overrides table for custom product pricing
+export const productMarkupOverrides = pgTable("product_markup_overrides", {
+  id: serial("id").primaryKey(),
+  productId: text("product_id").notNull().unique(),
+  customMarkupPercentage: decimal("custom_markup_percentage", { precision: 5, scale: 2 }).notNull(),
+  reason: text("reason"), // Why this product has custom markup
+  setBy: integer("set_by"), // User ID who set this override
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Insert schemas for dropship tables
+export const insertDropshipMarkupRateSchema = createInsertSchema(dropshipMarkupRates).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertProductMarkupOverrideSchema = createInsertSchema(productMarkupOverrides).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertDropshipMarkupRate = z.infer<typeof insertDropshipMarkupRateSchema>;
+export type DropshipMarkupRate = typeof dropshipMarkupRates.$inferSelect;
+export type InsertProductMarkupOverride = z.infer<typeof insertProductMarkupOverrideSchema>;
+export type ProductMarkupOverride = typeof productMarkupOverrides.$inferSelect;
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
