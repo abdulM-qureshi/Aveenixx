@@ -7672,42 +7672,78 @@ export default function EnterpriseDashboard() {
                 {(sidebarCollapsed || expandedSections.includes(section.id)) && (
                   <div className={`space-y-1 ${!sidebarCollapsed ? 'ml-4' : ''}`}>
                     {section.items.map((item) => (
-                      <Button
-                        key={item.key}
-                        variant={activeTab === item.key ? "default" : "ghost"}
-                        size="sm"
-                        onClick={() => {
-                          // Handle vendor-specific navigation
-                          if (item.key === 'products' && userRole === 'vendor') {
-                            setLocation('/vendor/products');
-                          } else if (item.key === 'upload-product') {
-                            setLocation('/vendor/upload');
-                          } else if (item.key === 'product-gallery') {
-                            setLocation('/vendor/products/listing');
-                          } else if (item.key === 'vendor-orders') {
-                            setLocation('/vendor/orders');
-                          } else if (item.key === 'vendor-analytics') {
-                            setLocation('/vendor/analytics');
-                          } else if (item.key === 'customers' && userRole === 'vendor') {
-                            setLocation('/vendor/customers');
-                          } else if (item.key === 'payouts') {
-                            setLocation('/vendor/payouts');
-                          } else if (item.key === 'reports') {
-                            setLocation('/vendor/reports');
-                          } else {
-                            setActiveTab(item.key);
-                          }
-                        }}
-                        className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
-                        style={activeTab === item.key ? { 
-                          backgroundColor: 'var(--primary-color)', 
-                          borderColor: 'var(--primary-color)',
-                          color: 'white'
-                        } : {}}
-                      >
-                        <item.icon className="w-3 h-3 mr-2" />
-                        {!sidebarCollapsed && item.label}
-                      </Button>
+                      <div key={item.key} className="space-y-1">
+                        <Button
+                          variant={activeTab === item.key ? "default" : "ghost"}
+                          size="sm"
+                          onClick={() => {
+                            // Handle items with submenu
+                            if (item.hasSubmenu) {
+                              toggleSubsection(item.key);
+                              return;
+                            }
+                            // Handle vendor-specific navigation
+                            if (item.key === 'products' && userRole === 'vendor') {
+                              setLocation('/vendor/products');
+                            } else if (item.key === 'upload-product') {
+                              setLocation('/vendor/upload');
+                            } else if (item.key === 'product-gallery') {
+                              setLocation('/vendor/products/listing');
+                            } else if (item.key === 'vendor-orders') {
+                              setLocation('/vendor/orders');
+                            } else if (item.key === 'vendor-analytics') {
+                              setLocation('/vendor/analytics');
+                            } else if (item.key === 'customers' && userRole === 'vendor') {
+                              setLocation('/vendor/customers');
+                            } else if (item.key === 'payouts') {
+                              setLocation('/vendor/payouts');
+                            } else if (item.key === 'reports') {
+                              setLocation('/vendor/reports');
+                            } else {
+                              setActiveTab(item.key);
+                            }
+                          }}
+                          className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-between'} text-sm`}
+                          style={activeTab === item.key ? { 
+                            backgroundColor: 'var(--primary-color)', 
+                            borderColor: 'var(--primary-color)',
+                            color: 'white'
+                          } : {}}
+                        >
+                          <div className="flex items-center">
+                            <item.icon className="w-3 h-3 mr-2" />
+                            {!sidebarCollapsed && item.label}
+                          </div>
+                          {!sidebarCollapsed && item.hasSubmenu && (
+                            <ChevronDown className={`w-3 h-3 transition-transform ${
+                              expandedSubsections.includes(item.key) ? 'transform rotate-180' : ''
+                            }`} />
+                          )}
+                        </Button>
+                        
+                        {/* Submenu Items */}
+                        {item.hasSubmenu && item.submenu && (sidebarCollapsed || expandedSubsections.includes(item.key)) && (
+                          <div className={`space-y-1 ${!sidebarCollapsed ? 'ml-6' : ''}`}>
+                            {item.submenu.map((subitem) => (
+                              <Button
+                                key={subitem.key}
+                                variant={activeTab === subitem.key ? "default" : "ghost"}
+                                size="sm"
+                                onClick={() => setActiveTab(subitem.key)}
+                                className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
+                                style={activeTab === subitem.key ? { 
+                                  backgroundColor: 'var(--primary-color)', 
+                                  borderColor: 'var(--primary-color)',
+                                  color: 'white'
+                                } : {}}
+                              >
+                                <subitem.icon className="w-3 h-3 mr-2" />
+                                {!sidebarCollapsed && subitem.label}
+                              </Button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     ))}
                   </div>
                 )}
