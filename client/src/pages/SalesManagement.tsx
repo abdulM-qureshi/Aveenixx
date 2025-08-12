@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent } from '@/components/ui/card';
+import CustomerRewardsManagement from '@/components/CustomerRewardsManagement';
 import { 
   DollarSign, 
   TrendingUp, 
@@ -12,7 +13,9 @@ import {
   Activity,
   ShoppingCart,
   TrendingDown,
-  Eye
+  Eye,
+  Gift,
+  Award
 } from 'lucide-react';
 
 interface SalesStats {
@@ -169,6 +172,9 @@ const SalesManagement = () => {
           </div>
         );
 
+      case 'customer-rewards':
+        return <CustomerRewardsManagement />;
+
       default:
         return null;
     }
@@ -238,7 +244,8 @@ const SalesManagement = () => {
           { key: 'sales-targets', label: 'Sales Targets', icon: Target },
           { key: 'customer-insights', label: 'Customer Insights', icon: Users },
           { key: 'performance-reports', label: 'Performance Reports', icon: TrendingUp },
-          { key: 'revenue-tracking', label: 'Revenue Tracking', icon: DollarSign }
+          { key: 'revenue-tracking', label: 'Revenue Tracking', icon: DollarSign },
+          { key: 'customer-rewards', label: 'Customer Rewards', icon: Award }
         ].map(({ key, label, icon: Icon }) => (
           <button
             key={key}

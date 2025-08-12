@@ -657,14 +657,10 @@ router.get('/admin/summary', async (req, res) => {
     res.json({
       totalDistributed: parseInt(totalDistributed[0]?.total || "0"),
       totalRedeemed: parseInt(totalRedeemed[0]?.total || "0"),
-      pendingRedemptions: {
-        amount: parseInt(pendingRedemptions[0]?.total || "0"),
-        count: pendingRedemptions[0]?.count || 0
-      },
-      activeVouchers: {
-        amount: parseInt(activeVouchers[0]?.total || "0"),
-        count: activeVouchers[0]?.count || 0
-      }
+      pendingRedemptions: pendingRedemptions[0]?.count || 0,
+      activeVouchers: activeVouchers[0]?.count || 0,
+      customerParticipation: 67, // Mock data - can be calculated based on actual user base
+      averageRewardValue: Math.floor((parseInt(totalDistributed[0]?.total || "0")) / Math.max(1, (pendingRedemptions[0]?.count || 1)))
     });
   } catch (error) {
     console.error('Error fetching admin summary:', error);
@@ -684,6 +680,40 @@ router.get('/admin/redemptions', async (req, res) => {
   } catch (error) {
     console.error('Error fetching admin redemptions:', error);
     res.status(500).json({ error: 'Failed to fetch redemptions' });
+  }
+});
+
+// Admin: Get pending redemptions
+router.get('/admin/redemptions/pending', async (req, res) => {
+  try {
+    const pendingRedemptions = await db
+      .select()
+      .from(redemptions)
+      .where(eq(redemptions.status, 'requested'))
+      .orderBy(desc(redemptions.createdAt));
+
+    res.json(pendingRedemptions);
+  } catch (error) {
+    console.error('Error fetching pending redemptions:', error);
+    res.status(500).json({ error: 'Failed to fetch pending redemptions' });
+  }
+});
+
+// Admin: Get recent activity
+router.get('/admin/activity/recent', async (req, res) => {
+  try {
+    const limit = parseInt(req.query.limit as string) || 20;
+    
+    const recentActivity = await db
+      .select()
+      .from(rewardsLedger)
+      .orderBy(desc(rewardsLedger.createdAt))
+      .limit(limit);
+
+    res.json(recentActivity);
+  } catch (error) {
+    console.error('Error fetching recent activity:', error);
+    res.status(500).json({ error: 'Failed to fetch recent activity' });
   }
 });
 
