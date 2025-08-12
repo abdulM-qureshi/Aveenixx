@@ -482,8 +482,17 @@ export default function EnterpriseDashboard() {
           { icon: DollarSign, label: 'Sales', key: 'sales-management', roles: ['superadmin', 'admin', 'vendor'] },
           { icon: Shield, label: 'System Admin', key: 'system-admin', roles: ['superadmin'] },
           { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
-          { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] },
-          { icon: FileText, label: 'Blogs', key: 'blogs', roles: ['superadmin'] }
+          { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] }
+        ]
+      },
+      {
+        id: 'content',
+        label: 'Blogs',
+        icon: FileText,
+        items: [
+          { icon: FileText, label: 'Autoblog', key: 'autoblog', roles: ['superadmin'] },
+          { icon: MessageSquare, label: 'Content Library', key: 'content-library', roles: ['superadmin'] },
+          { icon: Globe, label: 'SEO Tools', key: 'seo', roles: ['superadmin'] }
         ]
       }
     ];
@@ -507,8 +516,8 @@ export default function EnterpriseDashboard() {
         case 'superadmin':
           return true; // SuperAdmin sees all sections including System Administration and Blogs
         case 'admin':
-          // Admin sees all sections EXCEPT System Administration (which now contains Blogs)
-          return !['admin'].includes(section.id);
+          // Admin sees all sections EXCEPT System Administration and Blogs (unless granted access)
+          return !['admin', 'content'].includes(section.id);
         case 'vendor':
           return ['main', 'ecommerce', 'directory', 'vendor', 'account', 'settings'].includes(section.id);
         case 'customer':
@@ -2050,95 +2059,6 @@ export default function EnterpriseDashboard() {
     </div>
   );
 
-  const renderBlogs = () => (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Blog Management</h2>
-        <Button style={{ backgroundColor: 'var(--primary-color)' }}>
-          <Plus className="w-4 h-4 mr-2" />
-          Create New Post
-        </Button>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Total Posts</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-blue-600">156</div>
-            <div className="text-xs text-gray-500">+12 this month</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Published</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-green-600">142</div>
-            <div className="text-xs text-gray-500">Live content</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Drafts</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-orange-600">14</div>
-            <div className="text-xs text-gray-500">Pending review</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Total Views</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-purple-600">45.2K</div>
-            <div className="text-xs text-gray-500">This month</div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Recent Blog Posts</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {[
-              { title: 'Getting Started with E-commerce', status: 'Published', views: '2.1K', date: '2024-01-15' },
-              { title: 'Advanced SEO Strategies', status: 'Published', views: '1.8K', date: '2024-01-12' },
-              { title: 'Social Media Integration', status: 'Draft', views: '-', date: '2024-01-10' },
-              { title: 'Customer Retention Tips', status: 'Published', views: '3.2K', date: '2024-01-08' }
-            ].map((post, index) => (
-              <div key={index} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
-                <div>
-                  <div className="font-medium text-gray-900 dark:text-white">{post.title}</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">
-                    {post.views !== '-' ? `${post.views} views` : 'Draft'} • {post.date}
-                  </div>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className={`px-2 py-1 rounded-full text-xs ${
-                    post.status === 'Published' 
-                      ? 'bg-green-100 text-green-800 dark:bg-green-800/20 dark:text-green-400'
-                      : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-800/20 dark:text-yellow-400'
-                  }`}>
-                    {post.status}
-                  </span>
-                  <Button variant="outline" size="sm">
-                    <FileText className="w-4 h-4 mr-1" />
-                    Edit
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
-
   const renderContent = () => {
     switch (activeTab) {
       case 'overview': return renderOverview();
@@ -2196,7 +2116,6 @@ export default function EnterpriseDashboard() {
       case 'help-support': return renderHelpSupport();
       case 'rewards-tasks': return renderRewardsAndTasks();
       case 'session-management': return renderSessionManagement();
-      case 'blogs': return renderBlogs();
       default: return renderOverview();
     }
   };
