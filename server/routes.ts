@@ -14,6 +14,7 @@ import rewardsRoutes from "./routes/rewardsRoutes";
 import rewardsEnhanced from "./routes/rewardsEnhanced";
 import adminRewards from "./routes/adminRewards";
 import notificationsRoutes from "./routes/notificationsRoutes";
+import salesRoutes from "./routes/sales";
 import { WooCommerceService } from "./services/woocommerce";
 import { categoryService } from "./services/categoryService";
 import { hybridCategoryMappingService } from "./services/hybridCategoryMappingService";
@@ -3759,6 +3760,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use('/api/rewards', rewardsRoutes);
   app.use('/api/notifications', notificationsRoutes);
   app.use('/api/inventory', inventoryRoutes);
+  app.use('/api', salesRoutes);
 
   // Sales Dashboard Stats API
   app.get('/api/sales/dashboard/stats', async (req, res) => {

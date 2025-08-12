@@ -1616,3 +1616,7 @@ export const insertAffiliateCommissionRateSchema = createInsertSchema(affiliateC
 export const selectAffiliateCommissionRateSchema = createInsertSchema(affiliateCommissionRates);
 export type AffiliateCommissionRate = typeof affiliateCommissionRates.$inferSelect;
 export type InsertAffiliateCommissionRate = typeof affiliateCommissionRates.$inferInsert;
+
+
+// Export sales schema
+export * from './salesSchema';
