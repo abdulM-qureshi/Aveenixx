@@ -64,63 +64,125 @@ const DashboardModule = () => {
 
   const renderOverviewTab = () => (
     <div className="space-y-6">
-      {/* Key Metrics Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Users</p>
-                <div className="flex items-center gap-2">
-                  <span className="text-2xl font-bold">{stats.totalUsers?.toLocaleString()}</span>
-                  <Badge variant="secondary" className="text-green-600 bg-green-50">
-                    <ArrowUp className="w-3 h-3 mr-1" />
-                    +12%
-                  </Badge>
+      {/* Header Banner - Matching Product Management Style */}
+      <div className="bg-gradient-to-r from-blue-50 to-indigo-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-5 border border-blue-200 dark:border-gray-600 mb-5">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="p-3 bg-white dark:bg-gray-800 rounded-full shadow-sm">
+              <LayoutDashboard className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Dashboard Overview</h2>
+              <p className="text-gray-600 dark:text-gray-300 mt-1">
+                Monitor your platform performance with comprehensive analytics and insights
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Metric Cards - Matching Product Management Style */}
+        <div className="mt-5 pt-4 border-t border-blue-200 dark:border-gray-600">
+          {isLoading ? (
+            <div className="flex flex-wrap gap-2 sm:gap-3">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md px-3 py-2 min-w-[120px]">
+                  <div className="animate-pulse flex items-center gap-2">
+                    <div className="w-4 h-4 bg-gray-300 dark:bg-gray-600 rounded"></div>
+                    <div className="h-3 bg-gray-300 dark:bg-gray-600 rounded w-12"></div>
+                    <div className="h-4 bg-gray-300 dark:bg-gray-600 rounded w-6 ml-auto"></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-wrap gap-2 sm:gap-3">
+              <div 
+                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
+                onClick={() => setActiveTab('users')}
+              >
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Users className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                  <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{stats.totalUsers?.toLocaleString()}</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Users</span>
                 </div>
               </div>
-              <div className="p-3 bg-blue-50 rounded-lg">
-                <Users className="w-6 h-6 text-blue-600" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
 
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Orders</p>
-                <div className="flex items-center gap-2">
-                  <span className="text-2xl font-bold">{stats.totalOrders?.toLocaleString()}</span>
-                  <Badge variant="secondary" className="text-green-600 bg-green-50">
-                    <ArrowUp className="w-3 h-3 mr-1" />
-                    +8%
-                  </Badge>
+              <div 
+                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
+                onClick={() => setActiveTab('orders')}
+              >
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <ShoppingCart className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                  <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{stats.totalOrders?.toLocaleString()}</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Orders</span>
                 </div>
               </div>
-              <div className="p-3 bg-purple-50 rounded-lg">
-                <ShoppingCart className="w-6 h-6 text-purple-600" />
+
+              <div 
+                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
+                onClick={() => setActiveTab('revenue')}
+              >
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <DollarSign className="w-4 h-4 text-green-500" />
+                  <span className="text-sm font-medium text-green-600 dark:text-green-400">${stats.totalRevenue?.toLocaleString()}</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Revenue</span>
+                </div>
+              </div>
+
+              <div 
+                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
+                onClick={() => setActiveTab('pending')}
+              >
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Clock className="w-4 h-4 text-orange-500" />
+                  <span className="text-sm font-medium text-orange-600 dark:text-orange-400">{stats.pendingOrders}</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Pending</span>
+                </div>
+              </div>
+
+              <div 
+                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
+                onClick={() => setActiveTab('today')}
+              >
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <CheckCircle className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                  <span className="text-sm font-medium" style={{ color: 'var(--primary-color)' }}>{stats.completedToday}</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Today</span>
+                </div>
+              </div>
+
+              <div 
+                className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]"
+                onClick={() => setActiveTab('active')}
+              >
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Activity className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />
+                  <span className="text-sm text-gray-900 dark:text-white font-medium">{stats.activeUsers?.toLocaleString()}</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Active Users</span>
+                </div>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          )}
+        </div>
+      </div>
 
+      {/* Detailed Analytics Content */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Revenue</p>
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Growth Rate</p>
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl font-bold">${stats.totalRevenue?.toLocaleString()}</span>
+                  <span className="text-2xl font-bold">{stats.growthRate}%</span>
                   <Badge variant="secondary" className="text-green-600 bg-green-50">
                     <ArrowUp className="w-3 h-3 mr-1" />
-                    +15%
+                    +{stats.growthRate}%
                   </Badge>
                 </div>
               </div>
               <div className="p-3 bg-green-50 rounded-lg">
-                <DollarSign className="w-6 h-6 text-green-600" />
+                <TrendingUp className="w-6 h-6 text-green-600" />
               </div>
             </div>
           </CardContent>
@@ -130,22 +192,72 @@ const DashboardModule = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Active Users</p>
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Conversion Rate</p>
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl font-bold">{stats.activeUsers?.toLocaleString()}</span>
-                  <Badge variant="secondary" className="text-orange-600 bg-orange-50">
-                    <Clock className="w-3 h-3 mr-1" />
-                    Live
+                  <span className="text-2xl font-bold">{stats.conversionRate}%</span>
+                  <Badge variant="secondary" className="text-blue-600 bg-blue-50">
+                    <Target className="w-3 h-3 mr-1" />
+                    {stats.conversionRate}%
                   </Badge>
                 </div>
               </div>
-              <div className="p-3 bg-teal-50 rounded-lg">
-                <Activity className="w-6 h-6 text-teal-600" />
+              <div className="p-3 bg-blue-50 rounded-lg">
+                <Target className="w-6 h-6 text-blue-600" />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Platform Activity</p>
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl font-bold">Live</span>
+                  <Badge variant="secondary" className="text-green-600 bg-green-50">
+                    <Activity className="w-3 h-3 mr-1" />
+                    Active
+                  </Badge>
+                </div>
+              </div>
+              <div className="p-3 bg-orange-50 rounded-lg">
+                <Activity className="w-6 h-6 text-orange-600" />
               </div>
             </div>
           </CardContent>
         </Card>
       </div>
+
+      {/* Quick Actions */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Zap className="w-5 h-5 mr-2" />
+            Quick Actions
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <Button variant="outline" className="flex flex-col items-center p-4 h-auto">
+              <Users className="w-6 h-6 mb-2 text-blue-600" />
+              <span className="text-sm">Manage Users</span>
+            </Button>
+            <Button variant="outline" className="flex flex-col items-center p-4 h-auto">
+              <ShoppingCart className="w-6 h-6 mb-2 text-green-600" />
+              <span className="text-sm">View Orders</span>
+            </Button>
+            <Button variant="outline" className="flex flex-col items-center p-4 h-auto">
+              <BarChart3 className="w-6 h-6 mb-2 text-purple-600" />
+              <span className="text-sm">Analytics</span>
+            </Button>
+            <Button variant="outline" className="flex flex-col items-center p-4 h-auto">
+              <Package className="w-6 h-6 mb-2 text-orange-600" />
+              <span className="text-sm">Products</span>
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Role-Based Dashboard Content */}
       <div className="mt-8">
@@ -365,129 +477,8 @@ const DashboardModule = () => {
   }
 
   return (
-    <div className="flex-1 space-y-6 p-6">
-      {/* Header Section - Matching Inventory Management Style */}
-      <div className="bg-gradient-to-r from-teal-50 to-emerald-50 dark:from-teal-900/20 dark:to-emerald-900/20 rounded-lg p-8">
-        <div className="flex items-start gap-4">
-          <div className="p-3 bg-teal-100 dark:bg-teal-800/50 rounded-lg">
-            <LayoutDashboard className="w-8 h-8 text-teal-600 dark:text-teal-400" />
-          </div>
-          <div className="flex-1">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-              Dashboard
-            </h1>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">
-              Monitor and analyze your platform performance and key metrics
-            </p>
-
-            {/* Key Stats Row - Horizontal Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="flex items-center gap-3 bg-white dark:bg-gray-800 p-4 rounded-lg border">
-                <div className="p-2 bg-teal-100 dark:bg-teal-800/50 rounded-lg">
-                  <Users className="w-5 h-5 text-teal-600 dark:text-teal-400" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg font-bold text-gray-900 dark:text-white">
-                      {stats.totalUsers?.toLocaleString()}
-                    </span>
-                    <span className="text-sm text-gray-500 dark:text-gray-400">Total Users</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 bg-white dark:bg-gray-800 p-4 rounded-lg border">
-                <div className="p-2 bg-red-100 dark:bg-red-800/50 rounded-lg">
-                  <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg font-bold text-gray-900 dark:text-white">
-                      {stats.pendingOrders}
-                    </span>
-                    <span className="text-sm text-gray-500 dark:text-gray-400">Pending</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 bg-white dark:bg-gray-800 p-4 rounded-lg border">
-                <div className="p-2 bg-purple-100 dark:bg-purple-800/50 rounded-lg">
-                  <Building2 className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg font-bold text-gray-900 dark:text-white">
-                      ${stats.totalRevenue?.toLocaleString()}
-                    </span>
-                    <span className="text-sm text-gray-500 dark:text-gray-400">Total Revenue</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 bg-white dark:bg-gray-800 p-4 rounded-lg border">
-                <div className="p-2 bg-green-100 dark:bg-green-800/50 rounded-lg">
-                  <TrendingUp className="w-5 h-5 text-green-600 dark:text-green-400" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg font-bold text-gray-900 dark:text-white">
-                      {stats.growthRate}%
-                    </span>
-                    <span className="text-sm text-gray-500 dark:text-gray-400">Growth</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Navigation Tabs - Matching Inventory Management Style */}
-      <div className="bg-white dark:bg-gray-900 rounded-lg border">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="h-12 p-1 bg-gray-50 dark:bg-gray-800 rounded-t-lg border-b">
-            <TabsTrigger 
-              value="overview" 
-              className="flex items-center gap-2 px-4 py-2 text-sm font-medium"
-            >
-              <LayoutDashboard className="w-4 h-4" />
-              Overview ({stats.totalUsers})
-            </TabsTrigger>
-            <TabsTrigger 
-              value="analytics" 
-              className="flex items-center gap-2 px-4 py-2 text-sm font-medium"
-            >
-              <BarChart3 className="w-4 h-4" />
-              Analytics
-            </TabsTrigger>
-            <TabsTrigger 
-              value="performance" 
-              className="flex items-center gap-2 px-4 py-2 text-sm font-medium"
-            >
-              <TrendingUp className="w-4 h-4" />
-              Performance
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="overview" className="p-0">
-            <div className="p-6">
-              {renderOverviewTab()}
-            </div>
-          </TabsContent>
-
-          <TabsContent value="analytics" className="p-0">
-            <div className="p-6">
-              {renderAnalyticsTab()}
-            </div>
-          </TabsContent>
-
-          <TabsContent value="performance" className="p-0">
-            <div className="p-6">
-              {renderPerformanceTab()}
-            </div>
-          </TabsContent>
-        </Tabs>
-      </div>
+    <div className="space-y-6">
+      {renderOverviewTab()}
     </div>
   );
 };
