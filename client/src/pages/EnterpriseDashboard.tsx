@@ -94,7 +94,11 @@ import {
   ChevronUp,
   Grid3x3,
   MoreHorizontal,
-  Store
+  Store,
+  Save,
+  UserCheck,
+  Tablet,
+  Cog
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -1516,195 +1520,1095 @@ export default function EnterpriseDashboard() {
     </div>
   );
 
-  const renderSettings = () => (
-    <div className="space-y-6">
-      {/* Header Banner - Matching Product Management Style with Purple/Teal Theme */}
-      <div className="bg-gradient-to-r from-purple-50 to-teal-100 dark:from-purple-900/20 dark:to-teal-900/20 rounded-lg p-5 border border-purple-200 dark:border-purple-600 mb-5">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="p-3 bg-white dark:bg-gray-800 rounded-full shadow-sm">
-              <Settings className="w-8 h-8 text-purple-600 dark:text-purple-400" />
-            </div>
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Settings Overview</h2>
-              <p className="text-gray-600 dark:text-gray-300 mt-1">
-                Configure your platform preferences and system settings
-              </p>
-            </div>
-          </div>
-        </div>
+  const renderSettings = () => {
+    const [activeSettingsTab, setActiveSettingsTab] = useState('general');
 
-        {/* Settings Metric Cards - Matching Product Management Style */}
-        <div className="mt-5 pt-4 border-t border-purple-200 dark:border-purple-600">
-          <div className="flex flex-wrap gap-2 sm:gap-3">
-            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <Settings className="w-4 h-4 text-purple-600" />
-                <span className="text-sm font-medium text-purple-600 dark:text-purple-400">4</span>
-                <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Active Modules</span>
+    return (
+      <div className="space-y-6">
+        {/* Header Banner - Matching Product Management Style with Purple/Teal Theme */}
+        <div className="bg-gradient-to-r from-purple-50 to-teal-100 dark:from-purple-900/20 dark:to-teal-900/20 rounded-lg p-5 border border-purple-200 dark:border-purple-600 mb-5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="p-3 bg-white dark:bg-gray-800 rounded-full shadow-sm">
+                <Settings className="w-8 h-8 text-purple-600 dark:text-purple-400" />
               </div>
-            </div>
-
-            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <Shield className="w-4 h-4 text-teal-500" />
-                <span className="text-sm font-medium text-teal-600 dark:text-teal-400">Secure</span>
-                <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Security</span>
-              </div>
-            </div>
-
-            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <Bell className="w-4 h-4 text-orange-500" />
-                <span className="text-sm font-medium text-orange-600 dark:text-orange-400">6</span>
-                <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Notifications</span>
-              </div>
-            </div>
-
-            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <Globe className="w-4 h-4 text-blue-500" />
-                <span className="text-sm font-medium text-blue-600 dark:text-blue-400">EN</span>
-                <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Language</span>
-              </div>
-            </div>
-
-            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <Database className="w-4 h-4 text-green-500" />
-                <span className="text-sm font-medium text-green-600 dark:text-green-400">99.8%</span>
-                <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Uptime</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Settings Content Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* General Settings */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center">
-              <Settings className="w-5 h-5 mr-2 text-purple-600" />
-              General Settings
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-6">
-              {/* Dashboard Layout */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-3">
-                  Dashboard Layout
-                </label>
-                <select 
-                  value={dashboardLayout} 
-                  onChange={(e) => setDashboardLayout(e.target.value)}
-                  className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-sm"
-                >
-                  <option value="default">Default Layout</option>
-                  <option value="compact">Compact View</option>
-                  <option value="expanded">Expanded View</option>
-                  <option value="minimal">Minimal View</option>
-                </select>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Choose how your dashboard content is displayed
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Settings Overview</h2>
+                <p className="text-gray-600 dark:text-gray-300 mt-1">
+                  Configure your platform preferences and system settings
                 </p>
               </div>
-              
-              {/* Auto-refresh Settings */}
-              <div className="border-t border-gray-200 dark:border-gray-600 pt-4">
-                <div className="flex items-center justify-between mb-3">
-                  <div>
-                    <label className="text-sm font-medium text-gray-700 dark:text-gray-200">
-                      Auto-refresh
-                    </label>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
-                      Automatically refresh dashboard data
-                    </p>
-                  </div>
-                  <button
-                    onClick={() => setAutoRefresh(!autoRefresh)}
-                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                      autoRefresh ? 'bg-purple-600' : 'bg-gray-200 dark:bg-gray-600'
-                    }`}
-                  >
-                    <span
-                      className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                        autoRefresh ? 'translate-x-6' : 'translate-x-1'
-                      }`}
-                    />
-                  </button>
-                </div>
-                {autoRefresh && (
-                  <div className="mt-3">
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                      Refresh interval
-                    </label>
-                    <select 
-                      value={refreshInterval} 
-                      onChange={(e) => setRefreshInterval(Number(e.target.value))}
-                      className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-sm"
-                    >
-                      <option value="15000">15 seconds</option>
-                      <option value="30000">30 seconds</option>
-                      <option value="60000">1 minute</option>
-                      <option value="300000">5 minutes</option>
-                    </select>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                      How often to refresh dashboard data
-                    </p>
-                  </div>
-                )}
-              </div>
             </div>
-          </CardContent>
-        </Card>
+          </div>
 
-        {/* Quick Settings Access */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center">
-              <Zap className="w-5 h-5 mr-2 text-teal-600" />
-              Quick Settings
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-sm font-medium text-gray-900 dark:text-white">Notifications</h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Manage your notification preferences</p>
+          {/* Settings Metric Cards - Matching Product Management Style */}
+          <div className="mt-5 pt-4 border-t border-purple-200 dark:border-purple-600">
+            <div className="flex flex-wrap gap-2 sm:gap-3">
+              <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Settings className="w-4 h-4 text-purple-600" />
+                  <span className="text-sm font-medium text-purple-600 dark:text-purple-400">4</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Active Modules</span>
                 </div>
-                <Button variant="outline" size="sm" onClick={() => setActiveTab('notifications')}>Configure</Button>
               </div>
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-sm font-medium text-gray-900 dark:text-white">Security</h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Update password and security settings</p>
+
+              <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Shield className="w-4 h-4 text-teal-500" />
+                  <span className="text-sm font-medium text-teal-600 dark:text-teal-400">Secure</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Security</span>
                 </div>
-                <Button variant="outline" size="sm" onClick={() => setActiveTab('security')}>Configure</Button>
               </div>
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-sm font-medium text-gray-900 dark:text-white">Language & Region</h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Set your preferred language and region</p>
+
+              <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Bell className="w-4 h-4 text-orange-500" />
+                  <span className="text-sm font-medium text-orange-600 dark:text-orange-400">6</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Notifications</span>
                 </div>
-                <Button variant="outline" size="sm" onClick={() => setActiveTab('language')}>Configure</Button>
               </div>
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-sm font-medium text-gray-900 dark:text-white">System Administration</h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Advanced system configuration</p>
+
+              <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Globe className="w-4 h-4 text-blue-500" />
+                  <span className="text-sm font-medium text-blue-600 dark:text-blue-400">EN</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Language</span>
                 </div>
-                <Button variant="outline" size="sm" onClick={() => setActiveTab('system-admin')}>Configure</Button>
+              </div>
+
+              <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Database className="w-4 h-4 text-green-500" />
+                  <span className="text-sm font-medium text-green-600 dark:text-green-400">99.8%</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Uptime</span>
+                </div>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
+
+        {/* Settings Tab Navigation */}
+        <div className="border-b border-gray-200 dark:border-gray-700">
+          <nav className="-mb-px flex space-x-8">
+            <button
+              onClick={() => setActiveSettingsTab('general')}
+              className={`py-2 px-1 border-b-2 font-medium text-sm ${
+                activeSettingsTab === 'general'
+                  ? 'border-purple-500 text-purple-600 dark:text-purple-400'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Settings className="w-4 h-4" />
+                General Settings
+              </div>
+            </button>
+            <button
+              onClick={() => setActiveSettingsTab('language')}
+              className={`py-2 px-1 border-b-2 font-medium text-sm ${
+                activeSettingsTab === 'language'
+                  ? 'border-purple-500 text-purple-600 dark:text-purple-400'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Globe className="w-4 h-4" />
+                Language & Region
+              </div>
+            </button>
+            <button
+              onClick={() => setActiveSettingsTab('notifications')}
+              className={`py-2 px-1 border-b-2 font-medium text-sm ${
+                activeSettingsTab === 'notifications'
+                  ? 'border-purple-500 text-purple-600 dark:text-purple-400'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Bell className="w-4 h-4" />
+                Notifications
+              </div>
+            </button>
+            <button
+              onClick={() => setActiveSettingsTab('security')}
+              className={`py-2 px-1 border-b-2 font-medium text-sm ${
+                activeSettingsTab === 'security'
+                  ? 'border-purple-500 text-purple-600 dark:text-purple-400'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Shield className="w-4 h-4" />
+                Security
+              </div>
+            </button>
+          </nav>
+        </div>
+
+        {/* Settings Tab Content */}
+        <div className="mt-6">
+          {activeSettingsTab === 'general' && (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">General Settings</h3>
+                <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+                  <Save className="w-4 h-4 mr-2" />
+                  Save Settings
+                </Button>
+              </div>
+              {/* General Settings Content */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Theme & Appearance</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Theme Mode
+                        </label>
+                        <div className="flex items-center space-x-2">
+                          <Sun className="w-4 h-4 text-yellow-500" />
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Light Mode</span>
+                          <div className="relative inline-block w-12 h-6">
+                            <input type="checkbox" className="sr-only peer" />
+                            <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                            <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                          </div>
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Dark Mode</span>
+                          <Moon className="w-4 h-4 text-slate-600" />
+                        </div>
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                          Toggle between light and dark theme
+                        </p>
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Color Theme
+                        </label>
+                        <div className="flex items-center space-x-2">
+                          <div className="w-6 h-6 bg-yellow-400 rounded-full"></div>
+                          <span className="text-sm text-gray-900 dark:text-white font-medium">Yellow Theme</span>
+                          <button className="text-xs text-purple-600 hover:text-purple-800 ml-2">
+                            Color ↗
+                          </button>
+                        </div>
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                          Click the color picker to change your theme color
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Performance Settings</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Auto-refresh Interval
+                        </label>
+                        <select 
+                          value={refreshInterval} 
+                          onChange={(e) => setRefreshInterval(Number(e.target.value))}
+                          className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                        >
+                          <option value="15000">15 seconds</option>
+                          <option value="30000">30 seconds</option>
+                          <option value="60000">1 minute</option>
+                          <option value="300000">5 minutes</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Animation Speed
+                        </label>
+                        <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                          <option value="slow">Slow</option>
+                          <option value="normal">Normal</option>
+                          <option value="fast">Fast</option>
+                          <option value="none">No animations</option>
+                        </select>
+                      </div>
+
+                      <div className="flex items-center space-x-2">
+                        <input type="checkbox" id="enable-lazy" className="rounded" defaultChecked />
+                        <label htmlFor="enable-lazy" className="text-sm text-gray-700 dark:text-gray-300">
+                          Enable lazy loading
+                        </label>
+                      </div>
+
+                      <div className="flex items-center space-x-2">
+                        <input type="checkbox" id="cache-data" className="rounded" defaultChecked />
+                        <label htmlFor="cache-data" className="text-sm text-gray-700 dark:text-gray-300">
+                          Cache data for faster loading
+                        </label>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Display Preferences</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Dashboard Layout
+                        </label>
+                        <select 
+                          value={dashboardLayout} 
+                          onChange={(e) => setDashboardLayout(e.target.value)}
+                          className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                        >
+                          <option value="default">Default Layout</option>
+                          <option value="compact">Compact Layout</option>
+                          <option value="expanded">Expanded Layout</option>
+                          <option value="minimal">Minimal Layout</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Items per Page
+                        </label>
+                        <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                          <option value="10">10 items</option>
+                          <option value="25">25 items</option>
+                          <option value="50">50 items</option>
+                          <option value="100">100 items</option>
+                        </select>
+                      </div>
+
+                      <div className="flex items-center space-x-2">
+                        <input type="checkbox" id="collapse-sidebar" className="rounded" />
+                        <label htmlFor="collapse-sidebar" className="text-sm text-gray-700 dark:text-gray-300">
+                          Collapse sidebar by default
+                        </label>
+                      </div>
+
+                      <div className="flex items-center space-x-2">
+                        <input type="checkbox" id="breadcrumb-nav" className="rounded" defaultChecked />
+                        <label htmlFor="breadcrumb-nav" className="text-sm text-gray-700 dark:text-gray-300">
+                          Show breadcrumb navigation
+                        </label>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Accessibility</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="flex items-center space-x-2">
+                        <input type="checkbox" id="high-contrast" className="rounded" />
+                        <label htmlFor="high-contrast" className="text-sm text-gray-700 dark:text-gray-300">
+                          High contrast mode
+                        </label>
+                      </div>
+
+                      <div className="flex items-center space-x-2">
+                        <input type="checkbox" id="large-text" className="rounded" />
+                        <label htmlFor="large-text" className="text-sm text-gray-700 dark:text-gray-300">
+                          Large text size
+                        </label>
+                      </div>
+
+                      <div className="flex items-center space-x-2">
+                        <input type="checkbox" id="reduce-motion" className="rounded" />
+                        <label htmlFor="reduce-motion" className="text-sm text-gray-700 dark:text-gray-300">
+                          Reduce motion and animations
+                        </label>
+                      </div>
+
+                      <div className="flex items-center space-x-2">
+                        <input type="checkbox" id="screen-reader" className="rounded" />
+                        <label htmlFor="screen-reader" className="text-sm text-gray-700 dark:text-gray-300">
+                          Screen reader optimizations
+                        </label>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          )}
+
+          {activeSettingsTab === 'language' && (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Language & Region Settings</h3>
+                <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+                  <Globe className="w-4 h-4 mr-2" />
+                  Auto-Detect
+                </Button>
+              </div>
+              {/* Language & Region Content */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Language Preferences</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Interface Language
+                        </label>
+                        <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                          <option value="en">English (US)</option>
+                          <option value="es">Spanish</option>
+                          <option value="fr">French</option>
+                          <option value="de">German</option>
+                          <option value="it">Italian</option>
+                          <option value="pt">Portuguese</option>
+                          <option value="zh">Chinese (Simplified)</option>
+                          <option value="ja">Japanese</option>
+                          <option value="ko">Korean</option>
+                          <option value="ru">Russian</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Secondary Language
+                        </label>
+                        <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                          <option value="">None</option>
+                          <option value="en">English (US)</option>
+                          <option value="es">Spanish</option>
+                          <option value="fr">French</option>
+                          <option value="de">German</option>
+                        </select>
+                      </div>
+
+                      <div className="flex items-center space-x-2">
+                        <input type="checkbox" id="auto-translate" className="rounded" />
+                        <label htmlFor="auto-translate" className="text-sm text-gray-700 dark:text-gray-300">
+                          Auto-translate content when available
+                        </label>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Regional Settings</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Country/Region
+                        </label>
+                        <select 
+                          value={selectedCountry?.code || ''} 
+                          onChange={(e) => {
+                            const country = countries.find(c => c.code === e.target.value);
+                            setSelectedCountry(country || null);
+                          }}
+                          className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                        >
+                          {countries.map((country) => (
+                            <option key={country.code} value={country.code}>
+                              {country.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Time Zone
+                        </label>
+                        <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                          <option value="UTC-8">Pacific Time (UTC-8)</option>
+                          <option value="UTC-7">Mountain Time (UTC-7)</option>
+                          <option value="UTC-6">Central Time (UTC-6)</option>
+                          <option value="UTC-5">Eastern Time (UTC-5)</option>
+                          <option value="UTC+0">UTC (GMT)</option>
+                          <option value="UTC+1">Central European Time (UTC+1)</option>
+                          <option value="UTC+8">China Standard Time (UTC+8)</option>
+                          <option value="UTC+9">Japan Standard Time (UTC+9)</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Date Format
+                        </label>
+                        <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                          <option value="MM/DD/YYYY">MM/DD/YYYY (US)</option>
+                          <option value="DD/MM/YYYY">DD/MM/YYYY (International)</option>
+                          <option value="YYYY-MM-DD">YYYY-MM-DD (ISO)</option>
+                          <option value="DD.MM.YYYY">DD.MM.YYYY (European)</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Number Format
+                        </label>
+                        <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                          <option value="1,234.56">1,234.56 (US)</option>
+                          <option value="1.234,56">1.234,56 (European)</option>
+                          <option value="1 234,56">1 234,56 (French)</option>
+                          <option value="1'234.56">1'234.56 (Swiss)</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Currency
+                        </label>
+                        <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                          <option value="USD">US Dollar ($)</option>
+                          <option value="EUR">Euro (€)</option>
+                          <option value="GBP">British Pound (£)</option>
+                          <option value="JPY">Japanese Yen (¥)</option>
+                          <option value="CAD">Canadian Dollar (C$)</option>
+                          <option value="AUD">Australian Dollar (A$)</option>
+                        </select>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Keyboard & Input</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Keyboard Layout
+                      </label>
+                      <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                        <option value="qwerty">QWERTY (US)</option>
+                        <option value="qwertz">QWERTZ (German)</option>
+                        <option value="azerty">AZERTY (French)</option>
+                        <option value="dvorak">Dvorak</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Input Method
+                      </label>
+                      <select className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                        <option value="standard">Standard</option>
+                        <option value="ime">Input Method Editor (IME)</option>
+                        <option value="phonetic">Phonetic</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 space-y-3">
+                    <div className="flex items-center space-x-2">
+                      <input type="checkbox" id="spell-check" className="rounded" defaultChecked />
+                      <label htmlFor="spell-check" className="text-sm text-gray-700 dark:text-gray-300">
+                        Enable spell check
+                      </label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <input type="checkbox" id="auto-correct" className="rounded" />
+                      <label htmlFor="auto-correct" className="text-sm text-gray-700 dark:text-gray-300">
+                        Auto-correct typos
+                      </label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <input type="checkbox" id="voice-input" className="rounded" />
+                      <label htmlFor="voice-input" className="text-sm text-gray-700 dark:text-gray-300">
+                        Enable voice input
+                      </label>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {activeSettingsTab === 'notifications' && (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Notification Settings</h3>
+                <Button variant="outline" className="flex items-center">
+                  <Bell className="w-4 h-4 mr-2" />
+                  Test Notification
+                </Button>
+              </div>
+              {/* Notifications Content */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Mail className="w-5 h-5" />
+                      Email Notifications
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Order Updates</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Shipping, delivery, and order status changes</p>
+                      </div>
+                      <div className="relative inline-block w-12 h-6">
+                        <input type="checkbox" className="sr-only peer" defaultChecked />
+                        <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                        <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Promotions & Deals</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Special offers and sales notifications</p>
+                      </div>
+                      <div className="relative inline-block w-12 h-6">
+                        <input type="checkbox" className="sr-only peer" defaultChecked />
+                        <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                        <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">New Products</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Notifications about new arrivals</p>
+                      </div>
+                      <div className="relative inline-block w-12 h-6">
+                        <input type="checkbox" className="sr-only peer" />
+                        <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                        <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Price Drops</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">When items in your wishlist go on sale</p>
+                      </div>
+                      <div className="relative inline-block w-12 h-6">
+                        <input type="checkbox" className="sr-only peer" defaultChecked />
+                        <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                        <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Restock Alerts</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Notifications when out-of-stock items become available</p>
+                      </div>
+                      <div className="relative inline-block w-12 h-6">
+                        <input type="checkbox" className="sr-only peer" defaultChecked />
+                        <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                        <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Review Reminders</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Reminders to review your purchases</p>
+                      </div>
+                      <div className="relative inline-block w-12 h-6">
+                        <input type="checkbox" className="sr-only peer" />
+                        <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                        <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Newsletter</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Monthly newsletters with tips and updates</p>
+                      </div>
+                      <div className="relative inline-block w-12 h-6">
+                        <input type="checkbox" className="sr-only peer" defaultChecked />
+                        <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                        <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <MessageSquare className="w-5 h-5" />
+                      SMS Notifications
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Order Updates</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Critical order status changes only</p>
+                      </div>
+                      <div className="relative inline-block w-12 h-6">
+                        <input type="checkbox" className="sr-only peer" defaultChecked />
+                        <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                        <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Delivery Notifications</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">When your package is out for delivery</p>
+                      </div>
+                      <div className="relative inline-block w-12 h-6">
+                        <input type="checkbox" className="sr-only peer" defaultChecked />
+                        <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                        <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Security Alerts</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Account security and login notifications</p>
+                      </div>
+                      <div className="relative inline-block w-12 h-6">
+                        <input type="checkbox" className="sr-only peer" defaultChecked />
+                        <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                        <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Flash Sales</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Time-limited deals and promotions</p>
+                      </div>
+                      <div className="relative inline-block w-12 h-6">
+                        <input type="checkbox" className="sr-only peer" />
+                        <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                        <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Smartphone className="w-5 h-5" />
+                    Push Notifications
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="font-medium text-gray-900 dark:text-white">Order Updates</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">Real-time order status changes</p>
+                        </div>
+                        <div className="relative inline-block w-12 h-6">
+                          <input type="checkbox" className="sr-only peer" defaultChecked />
+                          <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                          <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="font-medium text-gray-900 dark:text-white">Wishlist Updates</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">Price changes and stock alerts</p>
+                        </div>
+                        <div className="relative inline-block w-12 h-6">
+                          <input type="checkbox" className="sr-only peer" />
+                          <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                          <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="font-medium text-gray-900 dark:text-white">Customer Support</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">Messages from support team</p>
+                        </div>
+                        <div className="relative inline-block w-12 h-6">
+                          <input type="checkbox" className="sr-only peer" defaultChecked />
+                          <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                          <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="font-medium text-gray-900 dark:text-white">Product Recommendations</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">Personalized product suggestions</p>
+                        </div>
+                        <div className="relative inline-block w-12 h-6">
+                          <input type="checkbox" className="sr-only peer" />
+                          <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                          <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Clock className="w-5 h-5" />
+                    Recent Notifications
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between p-3 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
+                      <div className="flex items-center gap-3">
+                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                        <div>
+                          <p className="text-sm font-medium text-gray-900 dark:text-white">Order #ORD-2024-001 has been delivered</p>
+                          <p className="text-xs text-gray-500 dark:text-gray-400">Your package was delivered to 123 Main Street</p>
+                          <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">2 hours ago</p>
+                        </div>
+                      </div>
+                      <Button variant="ghost" size="sm" className="text-gray-400 hover:text-gray-600">
+                        <X className="w-4 h-4" />
+                      </Button>
+                    </div>
+
+                    <div className="flex items-center justify-between p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                      <div className="flex items-center gap-3">
+                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        <div>
+                          <p className="text-sm font-medium text-gray-900 dark:text-white">Flash Sale: 50% off Electronics</p>
+                          <p className="text-xs text-gray-500 dark:text-gray-400">Limited time offer on selected Electronics items</p>
+                          <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">1 day ago</p>
+                        </div>
+                      </div>
+                      <Button variant="ghost" size="sm" className="text-gray-400 hover:text-gray-600">
+                        <X className="w-4 h-4" />
+                      </Button>
+                    </div>
+
+                    <div className="flex items-center justify-between p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
+                      <div className="flex items-center gap-3">
+                        <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                        <div>
+                          <p className="text-sm font-medium text-gray-900 dark:text-white">Item back in stock: Wireless Headphones</p>
+                          <p className="text-xs text-gray-500 dark:text-gray-400">An item from your wishlist is now available</p>
+                          <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">2 days ago</p>
+                        </div>
+                      </div>
+                      <Button variant="ghost" size="sm" className="text-gray-400 hover:text-gray-600">
+                        <X className="w-4 h-4" />
+                      </Button>
+                    </div>
+
+                    <div className="flex items-center justify-between p-3 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
+                      <div className="flex items-center gap-3">
+                        <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                        <div>
+                          <p className="text-sm font-medium text-gray-900 dark:text-white">New login detected: Chrome on Windows</p>
+                          <p className="text-xs text-gray-500 dark:text-gray-400">We detected a new login from New York. If this wasn't you, please secure your account</p>
+                          <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">3 days ago</p>
+                        </div>
+                      </div>
+                      <Button variant="ghost" size="sm" className="text-gray-400 hover:text-gray-600">
+                        <X className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-4 text-center">
+                    <Button variant="outline" size="sm">
+                      View All Notifications
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {activeSettingsTab === 'security' && (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Security Settings</h3>
+                <div className="flex gap-2">
+                  <Button variant="outline" size="sm" className="text-green-600 border-green-300">
+                    <Shield className="w-4 h-4 mr-2" />
+                    Status
+                  </Button>
+                </div>
+              </div>
+              {/* Security Content */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Lock className="w-5 h-5" />
+                      Password & Authentication
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        Password
+                      </label>
+                      <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Last changed 30 days ago</p>
+                      <Button variant="outline" size="sm" className="text-purple-600 border-purple-300">
+                        Change Password
+                      </Button>
+                    </div>
+
+                    <div className="border-t pt-4">
+                      <div className="flex items-center justify-between mb-2">
+                        <div>
+                          <p className="font-medium text-gray-900 dark:text-white">Two-Factor Authentication</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">Add an extra layer of security</p>
+                        </div>
+                        <Button variant="outline" size="sm" className="text-green-600 border-green-300">
+                          Enable
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div className="border-t pt-4">
+                      <div className="flex items-center justify-between mb-2">
+                        <div>
+                          <p className="font-medium text-gray-900 dark:text-white">Backup Codes</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">Recovery codes for account access</p>
+                        </div>
+                        <Button variant="outline" size="sm" className="text-purple-600 border-purple-300">
+                          View Codes
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <UserCheck className="w-5 h-5" />
+                      Account Security
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Email Verification</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">michael@example.com</p>
+                      </div>
+                      <span className="px-2 py-1 text-xs font-medium text-green-700 bg-green-100 dark:text-green-400 dark:bg-green-900/30 rounded-full">
+                        Verified
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Phone Verification</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">+1 (555) 123-4567</p>
+                      </div>
+                      <span className="px-2 py-1 text-xs font-medium text-green-700 bg-green-100 dark:text-green-400 dark:bg-green-900/30 rounded-full">
+                        Verified
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Account Recovery</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Recovery email configured</p>
+                      </div>
+                      <Button variant="outline" size="sm" className="text-purple-600 border-purple-300">
+                        Update
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Clock className="w-5 h-5" />
+                    Recent Login Activity
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
+                          <Monitor className="w-5 h-5 text-green-600 dark:text-green-400" />
+                        </div>
+                        <div>
+                          <p className="font-medium text-gray-900 dark:text-white">Chrome on Windows</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">New York, NY • Current session</p>
+                          <p className="text-xs text-gray-400 dark:text-gray-500">2 hours ago</p>
+                        </div>
+                      </div>
+                      <span className="px-2 py-1 text-xs font-medium text-green-700 bg-green-100 dark:text-green-400 dark:bg-green-900/30 rounded-full">
+                        Current
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+                          <Smartphone className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                        </div>
+                        <div>
+                          <p className="font-medium text-gray-900 dark:text-white">iPhone Safari</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">New York, NY • 1 day ago</p>
+                          <p className="text-xs text-gray-400 dark:text-gray-500">Nov 15, 2024 at 3:45 PM</p>
+                        </div>
+                      </div>
+                      <Button variant="outline" size="sm" className="text-red-600 border-red-300">
+                        Revoke
+                      </Button>
+                    </div>
+
+                    <div className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center">
+                          <Tablet className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+                        </div>
+                        <div>
+                          <p className="font-medium text-gray-900 dark:text-white">Firefox on MacOS</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">Los Angeles, CA • 3 days ago</p>
+                          <p className="text-xs text-gray-400 dark:text-gray-500">Nov 13, 2024 at 10:22 AM</p>
+                        </div>
+                      </div>
+                      <Button variant="outline" size="sm" className="text-red-600 border-red-300">
+                        Revoke
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 text-center">
+                    <Button variant="outline" size="sm">
+                      View All Sessions
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Lock className="w-5 h-5" />
+                    Privacy Settings
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Profile Visibility</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Control who can see your profile information</p>
+                      </div>
+                      <select className="p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                        <option value="public">Public</option>
+                        <option value="private">Private</option>
+                        <option value="friends">Friends Only</option>
+                      </select>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Order History Privacy</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Keep your purchase history private</p>
+                      </div>
+                      <div className="relative inline-block w-12 h-6">
+                        <input type="checkbox" className="sr-only peer" />
+                        <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                        <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Activity Tracking</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Allow tracking for personalized recommendations</p>
+                      </div>
+                      <div className="relative inline-block w-12 h-6">
+                        <input type="checkbox" className="sr-only peer" defaultChecked />
+                        <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                        <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Data Sharing</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Share anonymous data to improve services</p>
+                      </div>
+                      <div className="relative inline-block w-12 h-6">
+                        <input type="checkbox" className="sr-only peer" />
+                        <div className="w-full h-full bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-purple-500 transition-colors duration-200"></div>
+                        <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transform peer-checked:translate-x-6 transition-transform duration-200"></div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-red-600 dark:text-red-400">
+                    <AlertTriangle className="w-5 h-5" />
+                    Account Actions
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between p-4 border border-orange-200 dark:border-orange-800 rounded-lg bg-orange-50 dark:bg-orange-900/20">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Download Account Data</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Export all your account data</p>
+                      </div>
+                      <Button variant="outline" size="sm" className="text-orange-600 border-orange-300">
+                        Download
+                      </Button>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 border border-red-200 dark:border-red-800 rounded-lg bg-red-50 dark:bg-red-900/20">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Delete Account</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Permanently delete your account and all data</p>
+                      </div>
+                      <Button variant="outline" size="sm" className="text-red-600 border-red-300">
+                        Delete Account
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   const renderDashboardModule = () => {
     return <DashboardModule />;
