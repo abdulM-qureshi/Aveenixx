@@ -474,7 +474,12 @@ export default function EnterpriseDashboard() {
         icon: Settings,
         key: 'settings', // Add key to make it navigable
         roles: ['all'],
-        items: []
+        items: [
+          { icon: Settings, label: 'General Settings', key: 'general-settings', roles: ['all'] },
+          { icon: Globe, label: 'Language & Region', key: 'language', roles: ['all'] },
+          { icon: Bell, label: 'Notifications', key: 'notifications', roles: ['all'] },
+          { icon: Shield, label: 'Security', key: 'security', roles: ['all'] }
+        ]
       },
       {
         id: 'admin',
