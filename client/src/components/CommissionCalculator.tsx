@@ -235,28 +235,28 @@ export function CommissionCalculator({
         </CardTitle>
       </CardHeader>
       
-      <CardContent className="pt-0">
-        <div className="space-y-2">
-          {/* Horizontal Layout for Key Metrics - Consistent with Preview Cards */}
-          <div className={`grid ${productType === 'affiliate' ? 'grid-cols-3' : 'grid-cols-4'} gap-4 p-3 rounded-lg bg-white/60 dark:bg-gray-800/40`}>
+      <CardContent className="pt-0 px-0">
+        <div className="space-y-3 px-4">
+          {/* Full Width Horizontal Layout */}
+          <div className={`grid ${productType === 'affiliate' ? 'grid-cols-3' : 'grid-cols-4'} gap-3 text-sm`}>
             {productType === 'affiliate' ? (
               <>
-                {/* Affiliate Model - Consistent Sizing */}
-                <div className="text-center">
+                {/* Affiliate Model - Full Width */}
+                <div>
                   <div className="text-xs text-gray-600 mb-1">Amazon Price</div>
                   <div className="text-base font-semibold text-blue-600">${productPrice.toFixed(2)}</div>
                 </div>
                 
-                <div className="text-center">
+                <div>
                   <div className="text-xs text-gray-600 mb-1">Commission Rate</div>
-                  <div className="flex items-center justify-center gap-1">
+                  <div className="flex items-center gap-1">
                     {isEditing ? (
                       <div className="flex items-center gap-1">
                         <Input
                           type="number"
                           value={editingRate}
                           onChange={(e) => setEditingRate(parseFloat(e.target.value) || 0)}
-                          className="w-16 h-7 text-sm text-center"
+                          className="w-16 h-7 text-sm"
                           step="0.1"
                           min="0"
                           max="100"
@@ -264,7 +264,7 @@ export function CommissionCalculator({
                         <span className="text-sm">%</span>
                       </div>
                     ) : (
-                      <div className="flex flex-col items-center gap-1">
+                      <div className="flex items-center gap-2">
                         <span className="text-base font-semibold text-orange-600">{values.rate.toFixed(2)}%</span>
                         {commission?.isPromotional && (
                           <Badge variant="secondary" className="text-xs">
@@ -283,7 +283,7 @@ export function CommissionCalculator({
                   </div>
                 </div>
                 
-                <div className="text-center">
+                <div>
                   <div className="text-xs text-gray-600 mb-1">Earnings per Sale</div>
                   <div className="text-base font-semibold text-green-600">
                     ${values.earnings.toFixed(2)}
@@ -338,13 +338,11 @@ export function CommissionCalculator({
           
           {/* Commission Source Info for Affiliates */}
           {productType === 'affiliate' && commission && (
-            <div className="pt-2 border-t border-gray-200 dark:border-gray-700">
-              <div className="text-xs text-gray-500 text-center">
-                Rate source: <span className="font-medium">{commission.source === 'database' ? 'Custom' : 'Default'}</span>
-                {commission.isPromotional && commission.promotionalRate && (
-                  <span className="text-green-600 ml-1">• Promo active</span>
-                )}
-              </div>
+            <div className="text-xs text-gray-500">
+              Rate source: <span className="font-medium">{commission.source === 'database' ? 'Custom' : 'Default'}</span>
+              {commission.isPromotional && commission.promotionalRate && (
+                <span className="text-green-600 ml-2">• Promo active</span>
+              )}
             </div>
           )}
         </div>
