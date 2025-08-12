@@ -473,13 +473,7 @@ export default function EnterpriseDashboard() {
         label: 'Settings',
         icon: Settings,
         key: 'settings', // Add key to make it navigable
-        roles: ['all'],
-        items: [
-          { icon: Settings, label: 'General Settings', key: 'general-settings', roles: ['all'] },
-          { icon: Globe, label: 'Language & Region', key: 'language', roles: ['all'] },
-          { icon: Bell, label: 'Notifications', key: 'notifications', roles: ['all'] },
-          { icon: Shield, label: 'Security', key: 'security', roles: ['all'] }
-        ]
+        roles: ['all']
       },
       {
         id: 'admin',
@@ -2645,10 +2639,7 @@ export default function EnterpriseDashboard() {
       case 'module-management': return renderModuleManagement();
       case 'system-logs': return renderSystemLogs();
       case 'platform-settings': return renderPlatformSettings();
-      case 'general-settings': return renderGeneralSettings();
-      case 'language': return renderLanguage();
-      case 'notification-settings': return renderNotificationSettings();
-      case 'privacy': return renderPrivacy();
+
       // Settings main view
       case 'settings': return renderSettings();
       case 'help-support': return renderHelpSupport();
