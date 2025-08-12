@@ -100,7 +100,8 @@ import {
   Save,
   UserCheck,
   Tablet,
-  Cog
+  Cog,
+  Tag
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -483,6 +484,7 @@ export default function EnterpriseDashboard() {
         roles: ['superadmin', 'admin'],
         items: [
           { icon: FileText, label: 'Auto Blogs', key: 'auto-blogs', roles: ['superadmin'] },
+          { icon: MessageSquare, label: 'Content Library', key: 'content-library', roles: ['superadmin', 'admin'] },
           { icon: Database, label: 'Database', key: 'database', roles: ['superadmin'] },
           { icon: Building, label: 'Module Management', key: 'module-management', roles: ['superadmin'] },
           { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] },
@@ -1797,6 +1799,302 @@ export default function EnterpriseDashboard() {
     </div>
   );
 
+  const renderContentLibrary = () => (
+    <div className="space-y-6">
+      {/* Header Banner - Product Management Template with Purple Theme */}
+      <div className="bg-gradient-to-r from-purple-50 to-violet-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-5 border border-purple-200 dark:border-gray-600 mb-5">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="p-3 bg-white dark:bg-gray-800 rounded-full shadow-sm">
+              <MessageSquare className="w-8 h-8 text-purple-600" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Content Library</h2>
+              <p className="text-gray-600 dark:text-gray-300 mt-1">
+                Manage content templates, media assets, and reusable components for your campaigns
+              </p>
+            </div>
+          </div>
+          
+          <div className="hidden md:flex items-center gap-2">
+            <Button 
+              className="bg-purple-600 hover:bg-purple-700 text-white"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              New Template
+            </Button>
+            <Button variant="outline">
+              <Upload className="w-4 h-4 mr-2" />
+              Upload Media
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Metric Cards - Horizontal Layout */}
+      <div className="flex flex-wrap gap-2 sm:gap-3 mb-6">
+        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <FileText className="w-4 h-4 text-purple-600" />
+            <span className="text-sm font-medium text-purple-600">48</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Templates</span>
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <CheckCircle className="w-4 h-4 text-purple-600" />
+            <span className="text-sm font-medium text-purple-600">124</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Published</span>
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Clock className="w-4 h-4 text-purple-600" />
+            <span className="text-sm font-medium text-purple-600">16</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Drafts</span>
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <ImageIcon className="w-4 h-4 text-purple-600" />
+            <span className="text-sm font-medium text-purple-600">892</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Media Files</span>
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Download className="w-4 h-4 text-purple-600" />
+            <span className="text-sm font-medium text-purple-600">3.2k</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Downloads</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Template Gallery */}
+        <div className="lg:col-span-2 space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <FileText className="w-5 h-5 mr-2 text-purple-600" />
+                Content Templates
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[
+                  {
+                    name: 'Product Review Template',
+                    category: 'Reviews',
+                    usage: 45,
+                    type: 'Article',
+                    preview: 'Comprehensive product analysis with pros, cons, and ratings...'
+                  },
+                  {
+                    name: 'Social Media Post',
+                    category: 'Social',
+                    usage: 128,
+                    type: 'Short Form',
+                    preview: 'Engaging social media content with hashtags and CTAs...'
+                  },
+                  {
+                    name: 'Email Newsletter',
+                    category: 'Email',
+                    usage: 32,
+                    type: 'Newsletter',
+                    preview: 'Professional email template with product highlights...'
+                  },
+                  {
+                    name: 'Comparison Guide',
+                    category: 'Guides',
+                    usage: 67,
+                    type: 'Long Form',
+                    preview: 'Side-by-side product comparison with detailed analysis...'
+                  }
+                ].map((template) => (
+                  <div key={template.name} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:border-purple-300 transition-colors">
+                    <div className="flex items-start justify-between mb-2">
+                      <div>
+                        <h4 className="font-medium text-gray-900 dark:text-white">{template.name}</h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">{template.category} • {template.type}</p>
+                      </div>
+                      <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+                        {template.usage} uses
+                      </Badge>
+                    </div>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">{template.preview}</p>
+                    <div className="flex space-x-2">
+                      <Button size="sm" variant="outline">
+                        <Eye className="w-3 h-3 mr-1" />
+                        Preview
+                      </Button>
+                      <Button size="sm" className="bg-purple-600 hover:bg-purple-700">
+                        Use Template
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Clock className="w-5 h-5 mr-2 text-purple-600" />
+                Recent Content
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {[
+                  {
+                    title: 'Summer Fashion Trends 2024',
+                    type: 'Article Template',
+                    status: 'published',
+                    updated: '2 hours ago',
+                    downloads: 23
+                  },
+                  {
+                    title: 'Tech Product Comparison Layout',
+                    type: 'Comparison Guide',
+                    status: 'draft',
+                    updated: '1 day ago',
+                    downloads: 0
+                  },
+                  {
+                    title: 'Holiday Shopping Email',
+                    type: 'Newsletter Template',
+                    status: 'published',
+                    updated: '3 days ago',
+                    downloads: 47
+                  }
+                ].map((content) => (
+                  <div key={content.title} className="flex items-start justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                    <div className="flex-1">
+                      <h4 className="font-medium text-gray-900 dark:text-white mb-1">{content.title}</h4>
+                      <div className="flex items-center space-x-4 text-sm text-gray-600 dark:text-gray-400">
+                        <span>{content.type}</span>
+                        <span>•</span>
+                        <span>{content.downloads} downloads</span>
+                        <span>•</span>
+                        <span>{content.updated}</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Badge variant={content.status === 'published' ? 'default' : 'secondary'} className="bg-purple-100 text-purple-800">
+                        {content.status}
+                      </Badge>
+                      <Button variant="ghost" size="sm">
+                        <MoreHorizontal className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Sidebar */}
+        <div className="space-y-6">
+          {/* Media Manager */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <ImageIcon className="w-5 h-5 mr-2 text-purple-600" />
+                Media Library
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-2">
+                  {[1, 2, 3, 4].map((i) => (
+                    <div key={i} className="aspect-square bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                      <ImageIcon className="w-8 h-8 text-gray-400" />
+                    </div>
+                  ))}
+                </div>
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-gray-600 dark:text-gray-400">Storage Used</span>
+                    <span className="font-medium text-purple-600">2.4 GB / 10 GB</span>
+                  </div>
+                  <Progress value={24} className="h-2" />
+                </div>
+                <Button variant="outline" className="w-full">
+                  <Upload className="w-4 h-4 mr-2" />
+                  Upload Media
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Categories */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Tag className="w-5 h-5 mr-2 text-purple-600" />
+                Categories
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2">
+                {[
+                  { name: 'Product Reviews', count: 28 },
+                  { name: 'Social Media', count: 45 },
+                  { name: 'Email Templates', count: 18 },
+                  { name: 'Comparison Guides', count: 22 },
+                  { name: 'Landing Pages', count: 12 }
+                ].map((category) => (
+                  <div key={category.name} className="flex items-center justify-between p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded cursor-pointer">
+                    <span className="text-sm text-gray-900 dark:text-white">{category.name}</span>
+                    <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+                      {category.count}
+                    </Badge>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Quick Actions */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Zap className="w-5 h-5 mr-2 text-purple-600" />
+                Quick Actions
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <Button variant="outline" className="w-full justify-start">
+                <Plus className="w-4 h-4 mr-2" />
+                Create Template
+              </Button>
+              <Button variant="outline" className="w-full justify-start">
+                <Upload className="w-4 h-4 mr-2" />
+                Bulk Upload
+              </Button>
+              <Button variant="outline" className="w-full justify-start">
+                <Download className="w-4 h-4 mr-2" />
+                Export Library
+              </Button>
+              <Button variant="outline" className="w-full justify-start">
+                <Settings className="w-4 h-4 mr-2" />
+                Library Settings
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+
   const renderSettings = () => {
     return (
       <div className="space-y-6">
@@ -2901,7 +3199,6 @@ export default function EnterpriseDashboard() {
       case 'commission': return renderCommission();
       case 'autoblog': return renderAutoblog();
       case 'seo': return renderSEO();
-      case 'content-library': return renderContentLibrary();
       case 'profile': return renderProfile();
       case 'addresses': return renderAddresses();
       case 'payment-methods': return renderPaymentMethods();
@@ -2922,6 +3219,8 @@ export default function EnterpriseDashboard() {
 
       // Auto Blogs
       case 'auto-blogs': return renderAutoBlogs();
+      // Content Library
+      case 'content-library': return renderContentLibrary();
       // Settings main view
       case 'settings': return renderSettings();
       case 'help-support': return renderHelpSupport();
@@ -5542,142 +5841,6 @@ export default function EnterpriseDashboard() {
                     <div className="bg-purple-600 h-2 rounded-full" style={{ width: '78%' }}></div>
                   </div>
                   <span className="text-sm text-purple-600">78%</span>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  );
-
-  const renderContentLibrary = () => (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Content Library</h2>
-        <div className="flex space-x-3">
-          <Button variant="outline" className="flex items-center">
-            <Upload className="w-4 h-4 mr-2" />
-            Upload Content
-          </Button>
-          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
-            <Plus className="w-4 h-4 mr-2" />
-            New Template
-          </Button>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Total Assets</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-gray-900 dark:text-white">1,247</div>
-            <div className="text-xs text-gray-500">+23 this week</div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Templates</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-blue-600">89</div>
-            <div className="text-xs text-gray-500">+5 new</div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Media Files</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-green-600">456</div>
-            <div className="text-xs text-gray-500">2.3 GB used</div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Documents</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-purple-600">702</div>
-            <div className="text-xs text-gray-500">+18 today</div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle>Recent Content</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              {[
-                { name: "Product Launch Template", type: "Template", size: "2.3 MB", date: "2 hours ago", status: "Active" },
-                { name: "Hero Banner Image", type: "Image", size: "1.8 MB", date: "5 hours ago", status: "Published" },
-                { name: "Email Newsletter HTML", type: "Document", size: "45 KB", date: "1 day ago", status: "Draft" },
-                { name: "Company Logo SVG", type: "Image", size: "12 KB", date: "2 days ago", status: "Active" },
-                { name: "Blog Post Template", type: "Template", size: "156 KB", date: "3 days ago", status: "Published" }
-              ].map((item, index) => (
-                <div key={index} className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
-                      {item.type === 'Image' ? <ImageIcon className="w-5 h-5 text-blue-600" /> : 
-                       item.type === 'Template' ? <FileText className="w-5 h-5 text-green-600" /> : 
-                       <FileText className="w-5 h-5 text-purple-600" />}
-                    </div>
-                    <div>
-                      <div className="font-medium text-gray-900 dark:text-white">{item.name}</div>
-                      <div className="text-sm text-gray-600 dark:text-gray-400">{item.type} • {item.size} • {item.date}</div>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <span className={`px-2 py-1 rounded-full text-xs ${
-                      item.status === 'Published' || item.status === 'Active' 
-                        ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300' 
-                        : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300'
-                    }`}>
-                      {item.status}
-                    </span>
-                    <Button variant="outline" size="sm">
-                      <Download className="w-4 h-4" />
-                    </Button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Storage Usage</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-gray-900 dark:text-white">2.3 GB</div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">of 10 GB used</div>
-              </div>
-              <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
-                <div className="bg-blue-600 h-3 rounded-full" style={{ width: '23%' }}></div>
-              </div>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Images</span>
-                  <span className="text-gray-900 dark:text-white">1.2 GB</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Documents</span>
-                  <span className="text-gray-900 dark:text-white">0.8 GB</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Templates</span>
-                  <span className="text-gray-900 dark:text-white">0.3 GB</span>
                 </div>
               </div>
             </div>
