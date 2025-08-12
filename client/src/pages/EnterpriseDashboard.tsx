@@ -465,6 +465,8 @@ export default function EnterpriseDashboard() {
         id: 'settings',
         label: 'Settings',
         icon: Settings,
+        key: 'settings', // Add key to make it navigable
+        roles: ['all'],
         items: [
           { icon: Settings, label: 'General Settings', key: 'general-settings', roles: ['all'] },
           { icon: Globe, label: 'Language & Region', key: 'language', roles: ['all'] },
@@ -1516,117 +1518,191 @@ export default function EnterpriseDashboard() {
 
   const renderSettings = () => (
     <div className="space-y-6">
-      {/* View Settings */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center">
-            <Settings className="w-5 h-5 mr-2" />
-            View Settings
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-6">
-            {/* Dashboard Layout */}
+      {/* Header Banner - Matching Product Management Style with Purple/Teal Theme */}
+      <div className="bg-gradient-to-r from-purple-50 to-teal-100 dark:from-purple-900/20 dark:to-teal-900/20 rounded-lg p-5 border border-purple-200 dark:border-purple-600 mb-5">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="p-3 bg-white dark:bg-gray-800 rounded-full shadow-sm">
+              <Settings className="w-8 h-8 text-purple-600 dark:text-purple-400" />
+            </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-3">
-                Dashboard Layout
-              </label>
-              <select 
-                value={dashboardLayout} 
-                onChange={(e) => setDashboardLayout(e.target.value)}
-                className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-sm"
-              >
-                <option value="default">Default Layout</option>
-                <option value="compact">Compact View</option>
-                <option value="expanded">Expanded View</option>
-                <option value="minimal">Minimal View</option>
-              </select>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                Choose how your dashboard content is displayed
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Settings Overview</h2>
+              <p className="text-gray-600 dark:text-gray-300 mt-1">
+                Configure your platform preferences and system settings
               </p>
             </div>
-            
-            {/* Auto-refresh Settings */}
-            <div className="border-t border-gray-200 dark:border-gray-600 pt-4">
-              <div className="flex items-center justify-between mb-3">
-                <div>
-                  <label className="text-sm font-medium text-gray-700 dark:text-gray-200">
-                    Auto-refresh
-                  </label>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
-                    Automatically refresh dashboard data
-                  </p>
-                </div>
-                <button
-                  onClick={() => setAutoRefresh(!autoRefresh)}
-                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                    autoRefresh ? 'bg-primary' : 'bg-gray-200 dark:bg-gray-600'
-                  }`}
-                  style={autoRefresh ? { backgroundColor: 'var(--primary-color)' } : {}}
-                >
-                  <span
-                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                      autoRefresh ? 'translate-x-6' : 'translate-x-1'
-                    }`}
-                  />
-                </button>
-              </div>
-              {autoRefresh && (
-                <div className="mt-3">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                    Refresh interval
-                  </label>
-                  <select 
-                    value={refreshInterval} 
-                    onChange={(e) => setRefreshInterval(Number(e.target.value))}
-                    className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-sm"
-                  >
-                    <option value="15000">15 seconds</option>
-                    <option value="30000">30 seconds</option>
-                    <option value="60000">1 minute</option>
-                    <option value="300000">5 minutes</option>
-                  </select>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    How often to refresh dashboard data
-                  </p>
-                </div>
-              )}
-            </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
 
-      {/* Other Settings */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Account Settings</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-medium text-gray-900 dark:text-white">Notifications</h3>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Manage your notification preferences</p>
+        {/* Settings Metric Cards - Matching Product Management Style */}
+        <div className="mt-5 pt-4 border-t border-purple-200 dark:border-purple-600">
+          <div className="flex flex-wrap gap-2 sm:gap-3">
+            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <Settings className="w-4 h-4 text-purple-600" />
+                <span className="text-sm font-medium text-purple-600 dark:text-purple-400">4</span>
+                <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Active Modules</span>
               </div>
-              <Button variant="outline" size="sm">Configure</Button>
             </div>
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-medium text-gray-900 dark:text-white">Security</h3>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Update password and security settings</p>
+
+            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <Shield className="w-4 h-4 text-teal-500" />
+                <span className="text-sm font-medium text-teal-600 dark:text-teal-400">Secure</span>
+                <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Security</span>
               </div>
-              <Button variant="outline" size="sm">Configure</Button>
             </div>
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-medium text-gray-900 dark:text-white">Preferences</h3>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Customize your dashboard experience</p>
+
+            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <Bell className="w-4 h-4 text-orange-500" />
+                <span className="text-sm font-medium text-orange-600 dark:text-orange-400">6</span>
+                <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Notifications</span>
               </div>
-              <Button variant="outline" size="sm">Configure</Button>
+            </div>
+
+            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <Globe className="w-4 h-4 text-blue-500" />
+                <span className="text-sm font-medium text-blue-600 dark:text-blue-400">EN</span>
+                <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Language</span>
+              </div>
+            </div>
+
+            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md px-2 sm:px-3 py-2 cursor-pointer transition-colors duration-200 min-w-[100px] sm:min-w-[120px]">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <Database className="w-4 h-4 text-green-500" />
+                <span className="text-sm font-medium text-green-600 dark:text-green-400">99.8%</span>
+                <span className="text-xs text-gray-600 dark:text-gray-400 ml-0.5 sm:ml-1">Uptime</span>
+              </div>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
+
+      {/* Settings Content Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* General Settings */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <Settings className="w-5 h-5 mr-2 text-purple-600" />
+              General Settings
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-6">
+              {/* Dashboard Layout */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-3">
+                  Dashboard Layout
+                </label>
+                <select 
+                  value={dashboardLayout} 
+                  onChange={(e) => setDashboardLayout(e.target.value)}
+                  className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-sm"
+                >
+                  <option value="default">Default Layout</option>
+                  <option value="compact">Compact View</option>
+                  <option value="expanded">Expanded View</option>
+                  <option value="minimal">Minimal View</option>
+                </select>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  Choose how your dashboard content is displayed
+                </p>
+              </div>
+              
+              {/* Auto-refresh Settings */}
+              <div className="border-t border-gray-200 dark:border-gray-600 pt-4">
+                <div className="flex items-center justify-between mb-3">
+                  <div>
+                    <label className="text-sm font-medium text-gray-700 dark:text-gray-200">
+                      Auto-refresh
+                    </label>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      Automatically refresh dashboard data
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => setAutoRefresh(!autoRefresh)}
+                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                      autoRefresh ? 'bg-purple-600' : 'bg-gray-200 dark:bg-gray-600'
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                        autoRefresh ? 'translate-x-6' : 'translate-x-1'
+                      }`}
+                    />
+                  </button>
+                </div>
+                {autoRefresh && (
+                  <div className="mt-3">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                      Refresh interval
+                    </label>
+                    <select 
+                      value={refreshInterval} 
+                      onChange={(e) => setRefreshInterval(Number(e.target.value))}
+                      className="w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-sm"
+                    >
+                      <option value="15000">15 seconds</option>
+                      <option value="30000">30 seconds</option>
+                      <option value="60000">1 minute</option>
+                      <option value="300000">5 minutes</option>
+                    </select>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                      How often to refresh dashboard data
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Quick Settings Access */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <Zap className="w-5 h-5 mr-2 text-teal-600" />
+              Quick Settings
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-medium text-gray-900 dark:text-white">Notifications</h3>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Manage your notification preferences</p>
+                </div>
+                <Button variant="outline" size="sm" onClick={() => setActiveTab('notifications')}>Configure</Button>
+              </div>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-medium text-gray-900 dark:text-white">Security</h3>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Update password and security settings</p>
+                </div>
+                <Button variant="outline" size="sm" onClick={() => setActiveTab('security')}>Configure</Button>
+              </div>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-medium text-gray-900 dark:text-white">Language & Region</h3>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Set your preferred language and region</p>
+                </div>
+                <Button variant="outline" size="sm" onClick={() => setActiveTab('language')}>Configure</Button>
+              </div>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-medium text-gray-900 dark:text-white">System Administration</h3>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Advanced system configuration</p>
+                </div>
+                <Button variant="outline" size="sm" onClick={() => setActiveTab('system-admin')}>Configure</Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 
@@ -1689,6 +1765,8 @@ export default function EnterpriseDashboard() {
       case 'language': return renderLanguage();
       case 'notification-settings': return renderNotificationSettings();
       case 'privacy': return renderPrivacy();
+      // Settings main view
+      case 'settings': return renderSettings();
       case 'help-support': return renderHelpSupport();
       case 'rewards-tasks': return renderRewardsAndTasks();
       case 'session-management': return renderSessionManagement();
