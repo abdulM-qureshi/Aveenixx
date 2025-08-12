@@ -27,14 +27,9 @@ interface DropshipRate {
   updatedAt: string;
 }
 
-interface ProductOverride {
-  id: string;
+interface ProductOverride extends DropshipRate {
   productId: string;
-  markupPercentage: string;
   reason?: string;
-  isActive: boolean;
-  createdAt: string;
-  updatedAt: string;
 }
 
 export default function DropshipRateCardModal({ isOpen, onClose }: DropshipRateCardModalProps) {
@@ -48,6 +43,9 @@ export default function DropshipRateCardModal({ isOpen, onClose }: DropshipRateC
   const [newProductId, setNewProductId] = useState('');
   const [newProductRate, setNewProductRate] = useState('');
   const [newProductReason, setNewProductReason] = useState('');
+  
+  const [showAddDialog, setShowAddDialog] = useState(false);
+  const [addType, setAddType] = useState<'category' | 'product'>('category');
 
   // Fetch rates data
   const { data: ratesData, isLoading } = useQuery({
@@ -208,211 +206,241 @@ export default function DropshipRateCardModal({ isOpen, onClose }: DropshipRateC
           </Card>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Category Markup Rates */}
-          <Card>
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <div>
-                  <CardTitle className="flex items-center gap-2">
-                    <Settings className="w-5 h-5" />
-                    Category Markup Rates
-                  </CardTitle>
-                  <CardDescription>Default markup percentages by product category</CardDescription>
-                </div>
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  onClick={() => seedRatesMutation.mutate()}
-                  disabled={seedRatesMutation.isPending}
-                >
-                  <RefreshCw className="w-4 h-4 mr-2" />
-                  Load Defaults
-                </Button>
-              </div>
-            </CardHeader>
-            <CardContent>
-              {/* Add New Category Rate */}
-              <div className="space-y-4 mb-6 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                <h4 className="font-medium flex items-center gap-2">
-                  <Plus className="w-4 h-4" />
-                  Add Category Rate
-                </h4>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <Label htmlFor="categoryName">Category Name</Label>
-                    <Input
-                      id="categoryName"
-                      placeholder="e.g. Electronics, Fashion"
-                      value={newCategoryName}
-                      onChange={(e) => setNewCategoryName(e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="markupPercentage">Markup Percentage</Label>
-                    <Input
-                      id="markupPercentage"
-                      type="number"
-                      placeholder="e.g. 40"
-                      value={newCategoryRate}
-                      onChange={(e) => setNewCategoryRate(e.target.value)}
-                    />
-                  </div>
-                </div>
-                <div>
-                  <Label htmlFor="notes">Notes (Optional)</Label>
-                  <Textarea
-                    id="notes"
-                    placeholder="Notes about this rate..."
-                    value={newCategoryNotes}
-                    onChange={(e) => setNewCategoryNotes(e.target.value)}
-                    rows={2}
-                  />
-                </div>
-                <Button 
-                  onClick={handleAddCategory}
-                  disabled={addCategoryMutation.isPending}
-                  className="w-full"
-                  style={{ backgroundColor: 'var(--primary-color)' }}
-                >
-                  <Plus className="w-4 h-4 mr-2" />
-                  Add Category Rate
-                </Button>
-              </div>
+        {/* Markup Rates Table - Amazon Style */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Markup Rates Table</h3>
+            <div className="flex space-x-2">
+              <Button
+                variant="outline"
+                onClick={() => seedRatesMutation.mutate()}
+                disabled={seedRatesMutation.isPending}
+                className="border-purple-300 text-purple-700 hover:bg-purple-100 dark:border-purple-700 dark:text-purple-300 dark:hover:bg-purple-900"
+              >
+                <RefreshCw className="h-4 w-4 mr-2" />
+                Load Defaults
+              </Button>
+              <Button
+                onClick={() => setShowAddDialog(true)}
+                className="bg-yellow-500 hover:bg-yellow-600 text-yellow-900 font-medium"
+              >
+                <Plus className="h-4 w-4 mr-2" />
+                Add Rate
+              </Button>
+            </div>
+          </div>
 
-              {/* Existing Category Rates */}
-              <div className="space-y-2 max-h-64 overflow-y-auto">
+          {/* Table */}
+          <div className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+            <table className="w-full">
+              <thead className="bg-gray-50 dark:bg-gray-800">
+                <tr>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    Category/Product
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    Markup Rate
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    Source
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    Last Updated
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    Status
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    Actions
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-700">
                 {isLoading ? (
-                  <div className="text-center py-4">
-                    <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2" />
-                    <p className="text-sm text-gray-600">Loading rates...</p>
-                  </div>
-                ) : categoryRates.length === 0 ? (
-                  <div className="text-center py-8">
-                    <Database className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                    <p className="text-gray-600">No category rates defined. Click "Load Defaults" to get started.</p>
-                  </div>
+                  <tr>
+                    <td colSpan={6} className="px-6 py-12 text-center">
+                      <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2 text-purple-600" />
+                      <p className="text-gray-500 dark:text-gray-400">Loading markup rates...</p>
+                    </td>
+                  </tr>
+                ) : categoryRates.length === 0 && productOverrides.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="px-6 py-12 text-center">
+                      <Database className="h-12 w-12 text-gray-400 mx-auto mb-3" />
+                      <p className="text-gray-500 dark:text-gray-400">No markup rates defined. Click "Load Defaults" to get started.</p>
+                    </td>
+                  </tr>
                 ) : (
-                  categoryRates.map((rate: DropshipRate) => (
-                    <div key={rate.id} className="flex items-center justify-between p-3 border rounded-lg">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2">
-                          <span className="font-medium">{rate.categoryName}</span>
-                          <Badge variant="secondary">{rate.markupPercentage}%</Badge>
-                          {rate.isActive && <Badge variant="outline" className="text-green-600">Active</Badge>}
-                        </div>
-                        {rate.notes && (
-                          <p className="text-xs text-gray-600 mt-1">{rate.notes}</p>
-                        )}
-                      </div>
-                      <div className="flex gap-1">
-                        <Button variant="ghost" size="sm">
-                          <Edit className="w-4 h-4" />
-                        </Button>
-                        <Button variant="ghost" size="sm">
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  ))
+                  <>
+                    {/* Category Rates */}
+                    {categoryRates.map((rate: DropshipRate) => (
+                      <tr key={rate.id} className="hover:bg-gray-50 dark:hover:bg-gray-800">
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="text-sm font-medium text-gray-900 dark:text-white">{rate.categoryName}</div>
+                          {rate.notes && <div className="text-sm text-gray-500 dark:text-gray-400">{rate.notes}</div>}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <span className="text-sm font-medium text-green-600 dark:text-green-400">{rate.markupPercentage}%</span>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">
+                            Default
+                          </span>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                          {new Date().toLocaleDateString()}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                            rate.isActive 
+                              ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' 
+                              : 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200'
+                          }`}>
+                            {rate.isActive ? 'Active' : 'Inactive'}
+                          </span>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                          <div className="flex space-x-2">
+                            <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-purple-600 hover:text-purple-700">
+                              <Edit className="h-4 w-4" />
+                            </Button>
+                            <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-red-600 hover:text-red-700">
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                    
+                    {/* Product Overrides */}
+                    {productOverrides.map((override: ProductOverride) => (
+                      <tr key={override.id} className="hover:bg-gray-50 dark:hover:bg-gray-800">
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="text-sm font-medium text-gray-900 dark:text-white">{override.productId}</div>
+                          {override.reason && <div className="text-sm text-gray-500 dark:text-gray-400">{override.reason}</div>}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <span className="text-sm font-medium text-purple-600 dark:text-purple-400">{override.markupPercentage}%</span>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
+                            Override
+                          </span>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                          {new Date().toLocaleDateString()}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                            override.isActive 
+                              ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' 
+                              : 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200'
+                          }`}>
+                            {override.isActive ? 'Active' : 'Inactive'}
+                          </span>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                          <div className="flex space-x-2">
+                            <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-purple-600 hover:text-purple-700">
+                              <Edit className="h-4 w-4" />
+                            </Button>
+                            <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-red-600 hover:text-red-700">
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </>
                 )}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Product Overrides */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Package className="w-5 h-5" />
-                Product Overrides
-              </CardTitle>
-              <CardDescription>Custom markup rates for specific products</CardDescription>
-            </CardHeader>
-            <CardContent>
-              {/* Add New Product Override */}
-              <div className="space-y-4 mb-6 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                <h4 className="font-medium flex items-center gap-2">
-                  <Plus className="w-4 h-4" />
-                  Add Product Override
-                </h4>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <Label htmlFor="productId">Product ID</Label>
-                    <Input
-                      id="productId"
-                      placeholder="e.g. woo-12345"
-                      value={newProductId}
-                      onChange={(e) => setNewProductId(e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="customMarkup">Custom Markup %</Label>
-                    <Input
-                      id="customMarkup"
-                      type="number"
-                      placeholder="e.g. 75"
-                      value={newProductRate}
-                      onChange={(e) => setNewProductRate(e.target.value)}
-                    />
-                  </div>
-                </div>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        {/* Add Rate Dialog */}
+        {showAddDialog && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-6 w-96 max-w-full mx-4">
+              <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Add New Rate</h3>
+              
+              <div className="space-y-4">
                 <div>
-                  <Label htmlFor="reason">Reason (Optional)</Label>
-                  <Textarea
-                    id="reason"
-                    placeholder="Reason for custom rate..."
-                    value={newProductReason}
-                    onChange={(e) => setNewProductReason(e.target.value)}
-                    rows={2}
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Type
+                  </label>
+                  <select
+                    value={addType}
+                    onChange={(e) => setAddType(e.target.value as 'category' | 'product')}
+                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md text-sm focus:ring-2 focus:ring-purple-500 dark:bg-gray-700 dark:text-white"
+                  >
+                    <option value="category">Category Rate</option>
+                    <option value="product">Product Override</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    {addType === 'category' ? 'Category Name' : 'Product ID'}
+                  </label>
+                  <input
+                    type="text"
+                    placeholder={addType === 'category' ? 'e.g. Electronics, Fashion' : 'e.g. woo-12345'}
+                    value={addType === 'category' ? newCategoryName : newProductId}
+                    onChange={(e) => addType === 'category' ? setNewCategoryName(e.target.value) : setNewProductId(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md text-sm focus:ring-2 focus:ring-purple-500 dark:bg-gray-700 dark:text-white"
                   />
                 </div>
-                <Button 
-                  onClick={handleAddProduct}
-                  disabled={addProductMutation.isPending}
-                  className="w-full"
-                  style={{ backgroundColor: 'var(--primary-color)' }}
-                >
-                  <Plus className="w-4 h-4 mr-2" />
-                  Add Product Override
-                </Button>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Markup Percentage
+                  </label>
+                  <input
+                    type="number"
+                    placeholder="e.g. 40"
+                    value={addType === 'category' ? newCategoryRate : newProductRate}
+                    onChange={(e) => addType === 'category' ? setNewCategoryRate(e.target.value) : setNewProductRate(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md text-sm focus:ring-2 focus:ring-purple-500 dark:bg-gray-700 dark:text-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    {addType === 'category' ? 'Notes (Optional)' : 'Reason (Optional)'}
+                  </label>
+                  <textarea
+                    placeholder={addType === 'category' ? 'Notes about this rate...' : 'Reason for custom rate...'}
+                    value={addType === 'category' ? newCategoryNotes : newProductReason}
+                    onChange={(e) => addType === 'category' ? setNewCategoryNotes(e.target.value) : setNewProductReason(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md text-sm focus:ring-2 focus:ring-purple-500 dark:bg-gray-700 dark:text-white resize-none"
+                    rows={3}
+                  />
+                </div>
               </div>
 
-              {/* Existing Product Overrides */}
-              <div className="space-y-2 max-h-64 overflow-y-auto">
-                {productOverrides.length === 0 ? (
-                  <div className="text-center py-8">
-                    <Package className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                    <p className="text-gray-600">No product overrides defined.</p>
-                  </div>
-                ) : (
-                  productOverrides.map((override: ProductOverride) => (
-                    <div key={override.id} className="flex items-center justify-between p-3 border rounded-lg">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2">
-                          <span className="font-medium">{override.productId}</span>
-                          <Badge variant="secondary">{override.markupPercentage}%</Badge>
-                          {override.isActive && <Badge variant="outline" className="text-green-600">Active</Badge>}
-                        </div>
-                        {override.reason && (
-                          <p className="text-xs text-gray-600 mt-1">{override.reason}</p>
-                        )}
-                      </div>
-                      <div className="flex gap-1">
-                        <Button variant="ghost" size="sm">
-                          <Edit className="w-4 h-4" />
-                        </Button>
-                        <Button variant="ghost" size="sm">
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  ))
-                )}
+              <div className="flex justify-end space-x-3 mt-6">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowAddDialog(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={addType === 'category' ? handleAddCategory : handleAddProduct}
+                  disabled={
+                    addType === 'category' 
+                      ? (!newCategoryName || !newCategoryRate || addCategoryMutation.isPending)
+                      : (!newProductId || !newProductRate || addProductMutation.isPending)
+                  }
+                  className="bg-yellow-500 hover:bg-yellow-600 text-yellow-900 font-medium"
+                >
+                  Add Rate
+                </Button>
               </div>
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+          </div>
+        )}
 
         {/* Rate Card Summary */}
         <Card>
