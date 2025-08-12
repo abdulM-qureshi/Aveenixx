@@ -483,19 +483,7 @@ export default function EnterpriseDashboard() {
           { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] },
           { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] },
           { icon: Archive, label: 'Inventory', key: 'inventory-management', roles: ['superadmin', 'admin', 'vendor'] },
-          { 
-            icon: DollarSign, 
-            label: 'Sales', 
-            key: 'sales-management', 
-            roles: ['superadmin', 'admin', 'vendor'],
-            hasSubmenu: true,
-            submenu: [
-              { icon: BarChart3, label: 'Sales Dashboard', key: 'sales-dashboard', roles: ['superadmin', 'admin', 'vendor'] },
-              { icon: ShoppingCart, label: 'Orders Management', key: 'orders-management', roles: ['superadmin', 'admin', 'vendor'] },
-              { icon: RefreshCw, label: 'Returns & RMA', key: 'returns-management', roles: ['superadmin', 'admin', 'vendor'] },
-              { icon: ShoppingCart, label: 'My Orders', key: 'my-orders', roles: ['superadmin', 'admin', 'vendor', 'customer'] }
-            ]
-          },
+          { icon: DollarSign, label: 'Sales', key: 'sales-management', roles: ['superadmin', 'admin', 'vendor'] },
           { icon: Shield, label: 'System Admin', key: 'system-admin', roles: ['superadmin'] },
           { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
           { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] }
@@ -2090,10 +2078,6 @@ export default function EnterpriseDashboard() {
       case 'product-management': return renderProductManagement();
       case 'inventory-management': return renderInventoryManagement();
       case 'sales-management': return renderSalesManagement();
-      case 'sales-dashboard': return renderSalesDashboard();
-      case 'orders-management': return renderOrdersManagement();
-      case 'returns-management': return renderReturnsManagement();
-      case 'my-orders': return renderMyOrders();
       case 'ai-assistant': return renderAIAssistant();
       case 'crm': return renderCRM();
       case 'invoicing': return renderInvoicing();
@@ -2547,10 +2531,6 @@ export default function EnterpriseDashboard() {
   const renderProductManagement = () => <ProductManagement />;
   const renderInventoryManagement = () => <InventoryManagement />;
   const renderSalesManagement = () => <SalesManagement />;
-  const renderSalesDashboard = () => <SalesDashboard />;
-  const renderOrdersManagement = () => <OrdersManagement />;
-  const renderReturnsManagement = () => <ReturnsManagement />;
-  const renderMyOrders = () => <MyOrders />;
   const renderRewardsAndTasks = () => <RewardsAndTasks />;
   
   const renderFavourites = () => (

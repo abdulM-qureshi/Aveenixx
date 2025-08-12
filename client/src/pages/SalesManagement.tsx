@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent } from '@/components/ui/card';
 import CustomerRewardsManagement from '@/components/CustomerRewardsManagement';
+import SalesDashboard from './SalesDashboard';
+import OrdersManagement from './OrdersManagement';
+import ReturnsManagement from './ReturnsManagement';
+import MyOrders from './MyOrders';
 import { 
   DollarSign, 
   TrendingUp, 
@@ -15,7 +19,9 @@ import {
   TrendingDown,
   Eye,
   Gift,
-  Award
+  Award,
+  RefreshCw,
+  List
 } from 'lucide-react';
 
 interface SalesStats {
@@ -175,6 +181,18 @@ const SalesManagement = () => {
       case 'customer-rewards':
         return <CustomerRewardsManagement />;
 
+      case 'sales-dashboard':
+        return <SalesDashboard />;
+
+      case 'orders-management':
+        return <OrdersManagement />;
+
+      case 'returns-management':
+        return <ReturnsManagement />;
+
+      case 'my-orders':
+        return <MyOrders />;
+
       default:
         return null;
     }
@@ -241,6 +259,10 @@ const SalesManagement = () => {
       <div className="flex flex-wrap gap-2 bg-gray-50 dark:bg-gray-800 p-2 rounded-lg">
         {[
           { key: 'sales-analytics', label: 'Sales Analytics', icon: BarChart3 },
+          { key: 'sales-dashboard', label: 'Sales Dashboard', icon: Activity },
+          { key: 'orders-management', label: 'Orders Management', icon: ShoppingCart },
+          { key: 'returns-management', label: 'Returns & RMA', icon: RefreshCw },
+          { key: 'my-orders', label: 'My Orders', icon: List },
           { key: 'sales-targets', label: 'Sales Targets', icon: Target },
           { key: 'customer-insights', label: 'Customer Insights', icon: Users },
           { key: 'performance-reports', label: 'Performance Reports', icon: TrendingUp },
