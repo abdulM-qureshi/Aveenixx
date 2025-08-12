@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'wouter';
 import { useTheme } from '@/components/providers/ThemeProvider';
 import { useLocalization } from '@/components/providers/LocalizationProvider';
