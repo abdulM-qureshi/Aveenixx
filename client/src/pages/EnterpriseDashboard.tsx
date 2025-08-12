@@ -443,23 +443,6 @@ export default function EnterpriseDashboard() {
           { icon: Upload, label: 'Upload Product', key: 'upload-product', roles: ['superadmin', 'admin', 'vendor'] }
         ]
       },
-      {
-        id: 'admin',
-        label: 'System Administration',
-        icon: Shield,
-        items: [
-          { icon: Database, label: 'Database', key: 'database', roles: ['superadmin'] },
-          { icon: Building, label: 'Module Management', key: 'module-management', roles: ['superadmin'] },
-          { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] },
-          { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] },
-          { icon: Archive, label: 'Inventory', key: 'inventory-management', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: DollarSign, label: 'Sales', key: 'sales-management', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Shield, label: 'System Admin', key: 'system-admin', roles: ['superadmin'] },
-          { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
-          { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] },
-          { icon: FileText, label: 'Blogs', key: 'blogs', roles: ['superadmin'] }
-        ]
-      },
       
       // Second Section: Account & System
       {
@@ -484,6 +467,23 @@ export default function EnterpriseDashboard() {
           { icon: Globe, label: 'Language & Region', key: 'language', roles: ['all'] },
           { icon: Bell, label: 'Notifications', key: 'notifications', roles: ['all'] },
           { icon: Shield, label: 'Security', key: 'security', roles: ['all'] }
+        ]
+      },
+      {
+        id: 'admin',
+        label: 'System Administration',
+        icon: Shield,
+        items: [
+          { icon: Database, label: 'Database', key: 'database', roles: ['superadmin'] },
+          { icon: Building, label: 'Module Management', key: 'module-management', roles: ['superadmin'] },
+          { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] },
+          { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] },
+          { icon: Archive, label: 'Inventory', key: 'inventory-management', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: DollarSign, label: 'Sales', key: 'sales-management', roles: ['superadmin', 'admin', 'vendor'] },
+          { icon: Shield, label: 'System Admin', key: 'system-admin', roles: ['superadmin'] },
+          { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
+          { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] },
+          { icon: FileText, label: 'Blogs', key: 'blogs', roles: ['superadmin'] }
         ]
       }
     ];
