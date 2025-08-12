@@ -256,6 +256,45 @@ export class DropshipMarkupService {
   }
 
   /**
+   * Seed default industry-standard markup rates
+   */
+  async seedDefaultRates(): Promise<void> {
+    try {
+      const defaultRates = Object.entries(DropshipMarkupService.DEFAULT_MARKUP_RATES)
+        .filter(([category]) => category !== 'default')
+        .map(([categoryName, markupPercentage]) => ({
+          categoryName,
+          markupPercentage: markupPercentage.toString(),
+          source: 'official' as const,
+          notes: 'Industry-standard markup rate',
+          isActive: true
+        }));
+
+      // Insert or update default rates
+      for (const rate of defaultRates) {
+        await db
+          .insert(dropshipMarkupRates)
+          .values(rate)
+          .onConflictDoUpdate({
+            target: dropshipMarkupRates.categoryName,
+            set: {
+              markupPercentage: rate.markupPercentage,
+              source: rate.source,
+              notes: rate.notes,
+              isActive: rate.isActive,
+              updatedAt: new Date()
+            }
+          });
+      }
+
+      console.log(`✅ Seeded ${defaultRates.length} default dropship markup rates`);
+    } catch (error) {
+      console.error('Error seeding default dropship rates:', error);
+      throw error;
+    }
+  }
+
+  /**
    * Get all markup rates for display/management
    */
   async getAllMarkupRates() {

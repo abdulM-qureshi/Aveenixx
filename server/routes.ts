@@ -3356,7 +3356,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Set category markup rate
+  // Set category markup rate (matches frontend expectation)
+  app.post('/api/dropship/rates', async (req, res) => {
+    try {
+      const { categoryName, markupPercentage, notes } = req.body;
+      
+      if (!categoryName || !markupPercentage) {
+        return res.status(400).json({ error: 'categoryName and markupPercentage are required' });
+      }
+
+      const { dropshipMarkupService } = await import('./services/dropshipMarkupService');
+      const rate = await dropshipMarkupService.setCategoryMarkupRate(categoryName, markupPercentage, notes);
+      
+      res.json({ success: true, rate });
+    } catch (error) {
+      console.error('Error setting category markup rate:', error);
+      res.status(500).json({ error: 'Failed to set category markup rate' });
+    }
+  });
+
+  // Set category markup rate (legacy endpoint)
   app.post('/api/dropship/rates/category', async (req, res) => {
     try {
       const { categoryName, markupPercentage, notes } = req.body;
@@ -3375,7 +3394,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Set individual product markup override
+  // Set individual product markup override (matches frontend expectation)
+  app.post('/api/dropship/product-overrides', async (req, res) => {
+    try {
+      const { productId, markupPercentage, reason } = req.body;
+      
+      if (!productId || !markupPercentage) {
+        return res.status(400).json({ error: 'productId and markupPercentage are required' });
+      }
+
+      const { dropshipMarkupService } = await import('./services/dropshipMarkupService');
+      const override = await dropshipMarkupService.setProductMarkupOverride(
+        productId, 
+        markupPercentage, 
+        reason
+      );
+      
+      res.json({ success: true, override });
+    } catch (error) {
+      console.error('Error setting product markup override:', error);
+      res.status(500).json({ error: 'Failed to set product markup override' });
+    }
+  });
+
+  // Set individual product markup override (legacy endpoint)
   app.post('/api/dropship/rates/product', async (req, res) => {
     try {
       const { productId, customMarkupPercentage, reason } = req.body;
