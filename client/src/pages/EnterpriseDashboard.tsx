@@ -497,17 +497,7 @@ export default function EnterpriseDashboard() {
           { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] }
         ]
       },
-      {
-        id: 'content',
-        label: 'Blogs',
-        icon: FileText,
-        roles: ['superadmin'],
-        items: [
-          { icon: FileText, label: 'Autoblog', key: 'autoblog', roles: ['superadmin'] },
-          { icon: MessageSquare, label: 'Content Library', key: 'content-library', roles: ['superadmin'] },
-          { icon: Globe, label: 'SEO Tools', key: 'seo', roles: ['superadmin'] }
-        ]
-      }
+
     ];
 
     // Filter sections and items based on user role
@@ -3504,8 +3494,7 @@ export default function EnterpriseDashboard() {
       case 'local-business': return renderLocalBusiness();
       case 'claims': return renderClaims();
       case 'commission': return renderCommission();
-      case 'autoblog': return renderAutoblog();
-      case 'seo': return renderSEO();
+
       case 'profile': return renderProfile();
       case 'addresses': return renderAddresses();
       case 'payment-methods': return renderPaymentMethods();
