@@ -9,6 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useToast } from '@/hooks/use-toast';
 import { CSVUploader } from '../components/CSVUploader';
 import { 
@@ -112,6 +113,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { motion, AnimatePresence } from 'framer-motion';
 import { QualityControlSettings } from '@/components/QualityControlSettings';
 import { CommissionCalculator } from '@/components/CommissionCalculator';
+import { AmazonRatesManagement } from '@/components/AmazonRatesManagement';
 
 
 interface Product {
@@ -416,6 +418,7 @@ export default function ProductManagement() {
   const [activeTab, setActiveTab] = useState('import');
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [intelligenceProductId, setIntelligenceProductId] = useState<string | null>(null);
+  const [showAmazonRatesModal, setShowAmazonRatesModal] = useState(false);
   
   // Universal connection states for all sources  
   const [sourceConnections, setSourceConnections] = useState<Record<string, boolean>>(() => {
@@ -3151,6 +3154,15 @@ export default function ProductManagement() {
                               <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                                 Bulk Actions:
                               </span>
+                              <Button 
+                                size="sm" 
+                                variant="outline"
+                                style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                                onClick={() => setShowAmazonRatesModal(true)}
+                              >
+                                <Database className="w-4 h-4 mr-1" />
+                                Amazon Rates
+                              </Button>
                               <Button 
                                 size="sm" 
                                 variant="outline"
@@ -6606,6 +6618,23 @@ export default function ProductManagement() {
               Start Auto-Download
             </Button>
           </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Amazon Rates Management Modal */}
+      <Dialog open={showAmazonRatesModal} onOpenChange={setShowAmazonRatesModal}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Database className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+              Amazon Commission Rates Management
+            </DialogTitle>
+            <DialogDescription>
+              Configure and manage Amazon affiliate commission rates for automated earning calculations during product imports.
+            </DialogDescription>
+          </DialogHeader>
+          
+          <AmazonRatesManagement />
         </DialogContent>
       </Dialog>
     </div>

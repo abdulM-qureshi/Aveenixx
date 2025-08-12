@@ -18,7 +18,7 @@ import { hybridCategoryMappingService } from "./services/hybridCategoryMappingSe
 import { apiRateTracker } from "./services/apiRateTracker";
 import inventoryRoutes from "./inventory-routes";
 import { db } from "./db";
-import { categories } from "../shared/schema";
+import { categories, amazonCommissionRates } from "../shared/schema";
 import { sql, asc, eq } from "drizzle-orm";
 
 // Smart Import Automation Service
@@ -3911,6 +3911,138 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error fetching commission rate:', error);
       res.status(500).json({ error: 'Failed to fetch commission rate' });
+    }
+  });
+
+  // Amazon Commission Rates Management API endpoints
+  app.get('/api/amazon-rates', async (req, res) => {
+    try {
+      const rates = await db.select().from(amazonCommissionRates).orderBy(amazonCommissionRates.categoryName);
+      res.json(rates);
+    } catch (error) {
+      console.error('Error fetching Amazon rates:', error);
+      res.status(500).json({ error: 'Failed to fetch Amazon commission rates' });
+    }
+  });
+
+  app.post('/api/amazon-rates', async (req, res) => {
+    try {
+      const { categoryName, commissionRate, rateSource } = req.body;
+      
+      if (!categoryName || !commissionRate) {
+        return res.status(400).json({ error: 'Category name and commission rate are required' });
+      }
+
+      const [newRate] = await db.insert(amazonCommissionRates).values({
+        categoryName,
+        commissionRate: commissionRate.toString(),
+        rateSource: rateSource || 'amazon_official'
+      }).returning();
+
+      res.json(newRate);
+    } catch (error) {
+      console.error('Error creating Amazon rate:', error);
+      res.status(500).json({ error: 'Failed to create Amazon commission rate' });
+    }
+  });
+
+  app.put('/api/amazon-rates/:id', async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { categoryName, commissionRate, rateSource } = req.body;
+
+      const [updatedRate] = await db.update(amazonCommissionRates)
+        .set({
+          categoryName,
+          commissionRate: commissionRate.toString(),
+          rateSource: rateSource || 'custom',
+          lastUpdated: new Date()
+        })
+        .where(eq(amazonCommissionRates.id, parseInt(id)))
+        .returning();
+
+      if (!updatedRate) {
+        return res.status(404).json({ error: 'Commission rate not found' });
+      }
+
+      res.json(updatedRate);
+    } catch (error) {
+      console.error('Error updating Amazon rate:', error);
+      res.status(500).json({ error: 'Failed to update Amazon commission rate' });
+    }
+  });
+
+  app.delete('/api/amazon-rates/:id', async (req, res) => {
+    try {
+      const { id } = req.params;
+
+      const [deletedRate] = await db.delete(amazonCommissionRates)
+        .where(eq(amazonCommissionRates.id, parseInt(id)))
+        .returning();
+
+      if (!deletedRate) {
+        return res.status(404).json({ error: 'Commission rate not found' });
+      }
+
+      res.json({ success: true, message: 'Commission rate deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting Amazon rate:', error);
+      res.status(500).json({ error: 'Failed to delete Amazon commission rate' });
+    }
+  });
+
+  app.post('/api/amazon-rates/seed-defaults', async (req, res) => {
+    try {
+      // Amazon affiliate commission rates (as of 2024)
+      const defaultRates = [
+        { categoryName: 'Electronics & Technology', commissionRate: '2.50' },
+        { categoryName: 'Computers & Accessories', commissionRate: '2.50' },
+        { categoryName: 'Home & Garden', commissionRate: '8.00' },
+        { categoryName: 'Sports & Outdoors', commissionRate: '4.50' },
+        { categoryName: 'Health & Household', commissionRate: '4.50' },
+        { categoryName: 'Beauty & Personal Care', commissionRate: '4.50' },
+        { categoryName: 'Baby Products', commissionRate: '4.50' },
+        { categoryName: 'Toys & Games', commissionRate: '4.50' },
+        { categoryName: 'Books', commissionRate: '4.50' },
+        { categoryName: 'Movies & TV', commissionRate: '4.50' },
+        { categoryName: 'Music', commissionRate: '4.50' },
+        { categoryName: 'Automotive', commissionRate: '4.50' },
+        { categoryName: 'Automotive Tools & Equipment', commissionRate: '12.00' },
+        { categoryName: 'Fashion', commissionRate: '10.00' },
+        { categoryName: 'Jewelry', commissionRate: '10.00' },
+        { categoryName: 'Pet Supplies', commissionRate: '5.00' },
+        { categoryName: 'Office Products', commissionRate: '6.00' },
+        { categoryName: 'Arts, Crafts & Sewing', commissionRate: '4.50' },
+        { categoryName: 'Grocery & Gourmet Food', commissionRate: '5.00' },
+        { categoryName: 'Industrial & Scientific', commissionRate: '3.00' },
+      ];
+
+      // Insert rates, handling duplicates
+      for (const rate of defaultRates) {
+        try {
+          await db.insert(amazonCommissionRates)
+            .values({
+              categoryName: rate.categoryName,
+              commissionRate: rate.commissionRate,
+              rateSource: 'amazon_official'
+            })
+            .onConflictDoUpdate({
+              target: amazonCommissionRates.categoryName,
+              set: {
+                commissionRate: rate.commissionRate,
+                lastUpdated: new Date(),
+                rateSource: 'amazon_official'
+              }
+            });
+        } catch (error) {
+          console.log(`Rate already exists for ${rate.categoryName}, skipping...`);
+        }
+      }
+
+      res.json({ success: true, message: 'Default Amazon commission rates seeded successfully' });
+    } catch (error) {
+      console.error('Error seeding default rates:', error);
+      res.status(500).json({ error: 'Failed to seed default Amazon commission rates' });
     }
   });
 

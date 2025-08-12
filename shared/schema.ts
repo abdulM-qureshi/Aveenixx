@@ -599,6 +599,17 @@ export const importQualityLogs = pgTable("import_quality_logs", {
   importDate: timestamp("import_date").defaultNow(),
 });
 
+// Amazon Commission Rates Table
+export const amazonCommissionRates = pgTable("amazon_commission_rates", {
+  id: serial("id").primaryKey(),
+  categoryName: varchar("category_name", { length: 255 }).notNull().unique(),
+  commissionRate: decimal("commission_rate", { precision: 5, scale: 2 }).notNull(), // e.g., 4.50 for 4.5%
+  rateSource: varchar("rate_source", { length: 100 }).default("amazon_official"), // 'amazon_official', 'estimated', 'custom'
+  lastUpdated: timestamp("last_updated").defaultNow(),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
@@ -668,6 +679,12 @@ export const insertImportQualityLogsSchema = createInsertSchema(importQualityLog
   importDate: true,
 });
 
+export const insertAmazonCommissionRatesSchema = createInsertSchema(amazonCommissionRates).omit({
+  id: true,
+  lastUpdated: true,
+  createdAt: true,
+});
+
 export const insertVendorSchema = createInsertSchema(vendors).omit({
   id: true,
   createdAt: true,
@@ -728,6 +745,8 @@ export type QualityControlSettings = typeof qualityControlSettings.$inferSelect;
 export type InsertQualityControlSettings = z.infer<typeof insertQualityControlSettingsSchema>;
 export type ImportQualityLogs = typeof importQualityLogs.$inferSelect;
 export type InsertImportQualityLogs = z.infer<typeof insertImportQualityLogsSchema>;
+export type AmazonCommissionRate = typeof amazonCommissionRates.$inferSelect;
+export type InsertAmazonCommissionRate = z.infer<typeof insertAmazonCommissionRatesSchema>;
 
 // Product Attribute schemas
 export const insertProductAttributeSchema = createInsertSchema(productAttributes).omit({
