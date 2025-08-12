@@ -479,6 +479,7 @@ export default function EnterpriseDashboard() {
         id: 'admin',
         label: 'System Administration',
         icon: Shield,
+        roles: ['superadmin', 'admin'],
         items: [
           { icon: FileText, label: 'Auto Blogs', key: 'auto-blogs', roles: ['superadmin'] },
           { icon: Database, label: 'Database', key: 'database', roles: ['superadmin'] },
@@ -496,6 +497,7 @@ export default function EnterpriseDashboard() {
         id: 'content',
         label: 'Blogs',
         icon: FileText,
+        roles: ['superadmin'],
         items: [
           { icon: FileText, label: 'Autoblog', key: 'autoblog', roles: ['superadmin'] },
           { icon: MessageSquare, label: 'Content Library', key: 'content-library', roles: ['superadmin'] },
