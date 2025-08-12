@@ -190,7 +190,7 @@ export function CommissionCalculator({
               <DollarSign className="h-4 w-4 text-green-500" />
             )}
             <span>
-              {productType === 'affiliate' ? 'Amazon Commission Earnings' : 'Profit Calculator'}
+              {productType === 'affiliate' ? 'Commission Calculator' : 'Profit Calculator'}
             </span>
             <Badge variant="outline" className={`text-xs ${productType === 'affiliate' ? 'border-orange-300 text-orange-700' : 'border-green-300 text-green-700'}`}>
               {productType === 'affiliate' ? 'Affiliate' : 'Dropship'}
@@ -237,18 +237,18 @@ export function CommissionCalculator({
       
       <CardContent className="pt-0">
         <div className="space-y-2">
-          {/* Horizontal Layout for Key Metrics - Full Width */}
-          <div className={`grid ${productType === 'affiliate' ? 'grid-cols-3' : 'grid-cols-4'} gap-6 p-4 rounded-lg bg-white/60 dark:bg-gray-800/40`}>
+          {/* Horizontal Layout for Key Metrics - Consistent with Preview Cards */}
+          <div className={`grid ${productType === 'affiliate' ? 'grid-cols-3' : 'grid-cols-4'} gap-4 p-3 rounded-lg bg-white/60 dark:bg-gray-800/40`}>
             {productType === 'affiliate' ? (
               <>
-                {/* Affiliate Model - Horizontal Layout */}
+                {/* Affiliate Model - Consistent Sizing */}
                 <div className="text-center">
-                  <div className="text-xs text-gray-600 mb-2">Amazon Price</div>
-                  <div className="text-2xl font-bold text-blue-600">${productPrice.toFixed(2)}</div>
+                  <div className="text-xs text-gray-600 mb-1">Amazon Price</div>
+                  <div className="text-base font-semibold text-blue-600">${productPrice.toFixed(2)}</div>
                 </div>
                 
                 <div className="text-center">
-                  <div className="text-xs text-gray-600 mb-2">Commission Rate</div>
+                  <div className="text-xs text-gray-600 mb-1">Commission Rate</div>
                   <div className="flex items-center justify-center gap-1">
                     {isEditing ? (
                       <div className="flex items-center gap-1">
@@ -256,16 +256,16 @@ export function CommissionCalculator({
                           type="number"
                           value={editingRate}
                           onChange={(e) => setEditingRate(parseFloat(e.target.value) || 0)}
-                          className="w-20 h-8 text-base text-center font-semibold"
+                          className="w-16 h-7 text-sm text-center"
                           step="0.1"
                           min="0"
                           max="100"
                         />
-                        <span className="text-base font-semibold">%</span>
+                        <span className="text-sm">%</span>
                       </div>
                     ) : (
                       <div className="flex flex-col items-center gap-1">
-                        <span className="text-2xl font-bold text-orange-600">{values.rate.toFixed(2)}%</span>
+                        <span className="text-base font-semibold text-orange-600">{values.rate.toFixed(2)}%</span>
                         {commission?.isPromotional && (
                           <Badge variant="secondary" className="text-xs">
                             <TrendingUp className="h-3 w-3 mr-1" />
@@ -284,8 +284,8 @@ export function CommissionCalculator({
                 </div>
                 
                 <div className="text-center">
-                  <div className="text-xs text-gray-600 mb-2">Earnings per Sale</div>
-                  <div className="text-3xl font-bold text-green-600">
+                  <div className="text-xs text-gray-600 mb-1">Earnings per Sale</div>
+                  <div className="text-base font-semibold text-green-600">
                     ${values.earnings.toFixed(2)}
                   </div>
                 </div>
@@ -303,32 +303,32 @@ export function CommissionCalculator({
                           type="number"
                           value={editingCostPrice}
                           onChange={(e) => setEditingCostPrice(parseFloat(e.target.value) || 0)}
-                          className="w-20 h-7 text-sm text-center"
+                          className="w-16 h-7 text-sm text-center"
                           step="0.01"
                           min="0"
                         />
                       </div>
                     ) : (
-                      <span className="text-lg font-semibold text-red-600">${(values.cost || 0).toFixed(2)}</span>
+                      <span className="text-base font-semibold text-red-600">${(values.cost || 0).toFixed(2)}</span>
                     )}
                   </div>
                 </div>
                 
                 <div className="text-center">
                   <div className="text-xs text-gray-600 mb-1">Sell Price</div>
-                  <div className="text-lg font-semibold text-blue-600">${productPrice.toFixed(2)}</div>
+                  <div className="text-base font-semibold text-blue-600">${productPrice.toFixed(2)}</div>
                 </div>
                 
                 <div className="text-center">
                   <div className="text-xs text-gray-600 mb-1">Profit per Sale</div>
-                  <div className={`text-xl font-bold ${values.profit >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  <div className={`text-base font-semibold ${values.profit >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                     ${values.profit.toFixed(2)}
                   </div>
                 </div>
                 
                 <div className="text-center">
                   <div className="text-xs text-gray-600 mb-1">Profit Margin</div>
-                  <div className={`text-lg font-semibold ${values.margin >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  <div className={`text-base font-semibold ${values.margin >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                     {values.margin.toFixed(1)}%
                   </div>
                 </div>
@@ -338,11 +338,11 @@ export function CommissionCalculator({
           
           {/* Commission Source Info for Affiliates */}
           {productType === 'affiliate' && commission && (
-            <div className="text-center pt-2 border-t border-gray-200 dark:border-gray-700">
-              <div className="text-xs text-gray-500">
+            <div className="pt-2 border-t border-gray-200 dark:border-gray-700">
+              <div className="text-xs text-gray-500 text-center">
                 Rate source: <span className="font-medium">{commission.source === 'database' ? 'Custom' : 'Default'}</span>
                 {commission.isPromotional && commission.promotionalRate && (
-                  <span className="text-green-600 ml-2">• Promotional rate active</span>
+                  <span className="text-green-600 ml-1">• Promo active</span>
                 )}
               </div>
             </div>
