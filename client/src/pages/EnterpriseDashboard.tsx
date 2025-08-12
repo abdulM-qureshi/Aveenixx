@@ -431,7 +431,7 @@ export default function EnterpriseDashboard() {
       },
       {
         id: 'directory',
-        label: 'Network',
+        label: 'Directory',
         icon: Building,
         items: [
           { icon: Star, label: 'Claims', key: 'claims', roles: ['superadmin', 'admin', 'vendor', 'business'] },
