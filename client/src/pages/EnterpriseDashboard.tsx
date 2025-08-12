@@ -11,6 +11,7 @@ import SalesDashboard from './SalesDashboard';
 import OrdersManagement from './OrdersManagement';
 import ReturnsManagement from './ReturnsManagement';
 import MyOrders from './MyOrders';
+import DashboardModule from './DashboardModule';
 import { 
   LayoutDashboard, 
   ShoppingCart, 
@@ -376,11 +377,8 @@ export default function EnterpriseDashboard() {
         id: 'main',
         label: 'Dashboard',
         icon: LayoutDashboard,
-        items: [
-          { icon: Home, label: 'Overview', key: 'overview', roles: ['superadmin', 'admin', 'vendor', 'business', 'customer'] },
-          { icon: BarChart3, label: 'Analytics', key: 'analytics', roles: ['superadmin', 'admin', 'vendor', 'business', 'customer'] },
-          { icon: TrendingUp, label: 'Performance', key: 'performance', roles: ['superadmin', 'admin', 'vendor', 'business', 'customer'] }
-        ]
+        key: 'dashboard-module',
+        roles: ['superadmin', 'admin', 'vendor', 'business', 'customer']
       },
       {
         id: 'jarvis',
@@ -504,6 +502,11 @@ export default function EnterpriseDashboard() {
 
     // Filter sections and items based on user role
     return sections.filter(section => {
+      // Handle sections without items (like Dashboard)
+      if (!section.items) {
+        return section.roles.includes('all') || section.roles.includes(userRole);
+      }
+      
       const filteredItems = section.items.filter(item => 
         item.roles.includes('all') || item.roles.includes(userRole)
       );
@@ -534,9 +537,9 @@ export default function EnterpriseDashboard() {
       }
     }).map(section => ({
       ...section,
-      items: section.items.filter(item => 
+      items: section.items ? section.items.filter(item => 
         item.roles.includes('all') || item.roles.includes(userRole)
-      )
+      ) : undefined
     }));
   };
 
@@ -1627,8 +1630,13 @@ export default function EnterpriseDashboard() {
     </div>
   );
 
+  const renderDashboardModule = () => {
+    return <DashboardModule />;
+  };
+
   const renderContent = () => {
     switch (activeTab) {
+      case 'dashboard-module': return renderDashboardModule();
       case 'overview': return renderOverview();
       case 'analytics': return renderAnalytics();
       case 'performance': return renderPerformance();
@@ -7196,7 +7204,13 @@ export default function EnterpriseDashboard() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => toggleSection(section.id)}
+                  onClick={() => {
+                    if (section.items) {
+                      toggleSection(section.id);
+                    } else if (section.key) {
+                      setActiveTab(section.key);
+                    }
+                  }}
                   className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-between'} text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700`}
                 >
                   <div className="flex items-center">
@@ -7205,22 +7219,23 @@ export default function EnterpriseDashboard() {
                       <span className="text-sm font-medium">{section.label}</span>
                     )}
                   </div>
-                  {!sidebarCollapsed && (
+                  {!sidebarCollapsed && section.items && (
                     <ChevronDown className={`w-3 h-3 transition-transform ${
                       expandedSections.includes(section.id) ? 'transform rotate-180' : ''
                     }`} />
                   )}
                 </Button>
 
-                {/* Section Items */}
-                {(sidebarCollapsed || expandedSections.includes(section.id)) && (
-                  <div className={`space-y-1 ${!sidebarCollapsed ? 'ml-4' : ''}`}>
-                    {section.items.map((item) => (
-                      <Button
-                        key={item.key}
-                        variant={activeTab === item.key ? "default" : "ghost"}
-                        size="sm"
-                        onClick={() => {
+                {/* Section Items or Direct Section Click */}
+                {section.items ? 
+                  (sidebarCollapsed || expandedSections.includes(section.id)) && (
+                    <div className={`space-y-1 ${!sidebarCollapsed ? 'ml-4' : ''}`}>
+                      {section.items.map((item) => (
+                        <Button
+                          key={item.key}
+                          variant={activeTab === item.key ? "default" : "ghost"}
+                          size="sm"
+                          onClick={() => {
                           // Handle vendor-specific navigation
                           if (item.key === 'products' && userRole === 'vendor') {
                             setLocation('/vendor/products');
@@ -7254,7 +7269,7 @@ export default function EnterpriseDashboard() {
                       </Button>
                     ))}
                   </div>
-                )}
+                ) : null}
               </div>
             ))}
           </div>
