@@ -378,16 +378,6 @@ export default function EnterpriseDashboard() {
         ]
       },
       {
-        id: 'content',
-        label: 'Blogs',
-        icon: FileText,
-        items: [
-          { icon: FileText, label: 'Autoblog', key: 'autoblog', roles: ['superadmin', 'admin'] },
-          { icon: MessageSquare, label: 'Content Library', key: 'content-library', roles: ['superadmin', 'admin'] },
-          { icon: Globe, label: 'SEO Tools', key: 'seo', roles: ['superadmin', 'admin'] }
-        ]
-      },
-      {
         id: 'jarvis',
         label: 'Business Apps',
         icon: Bot,
@@ -494,6 +484,16 @@ export default function EnterpriseDashboard() {
           { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
           { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] }
         ]
+      },
+      {
+        id: 'content',
+        label: 'Blogs',
+        icon: FileText,
+        items: [
+          { icon: FileText, label: 'Autoblog', key: 'autoblog', roles: ['superadmin'] },
+          { icon: MessageSquare, label: 'Content Library', key: 'content-library', roles: ['superadmin'] },
+          { icon: Globe, label: 'SEO Tools', key: 'seo', roles: ['superadmin'] }
+        ]
       }
     ];
 
@@ -514,15 +514,16 @@ export default function EnterpriseDashboard() {
       // Additional section-level filtering based on user role
       switch (userRole) {
         case 'superadmin':
-          return true; // SuperAdmin sees all sections
+          return true; // SuperAdmin sees all sections including System Administration and Blogs
         case 'admin':
-          return true; // Admin sees all sections except superadmin-only features
+          // Admin sees all sections EXCEPT System Administration and Blogs (unless granted access)
+          return !['admin', 'content'].includes(section.id);
         case 'vendor':
-          return ['main', 'ecommerce', 'directory', 'vendor', 'account', 'settings', 'admin'].includes(section.id);
+          return ['main', 'ecommerce', 'directory', 'vendor', 'account', 'settings'].includes(section.id);
         case 'customer':
           return ['main', 'ecommerce', 'workshop', 'account', 'settings'].includes(section.id);
         case 'business':
-          return ['main', 'content', 'jarvis', 'workshop', 'ecommerce', 'directory', 'account', 'settings'].includes(section.id);
+          return ['main', 'jarvis', 'workshop', 'ecommerce', 'directory', 'account', 'settings'].includes(section.id);
         default:
           return true;
       }
@@ -6836,7 +6837,7 @@ export default function EnterpriseDashboard() {
                   value={selectedCountry?.code || ''} 
                   onChange={(e) => {
                     const country = countries.find(c => c.code === e.target.value);
-                    setSelectedCountry(country);
+                    setSelectedCountry(country || null);
                   }}
                   className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                 >
@@ -7647,92 +7648,42 @@ export default function EnterpriseDashboard() {
                 {(sidebarCollapsed || expandedSections.includes(section.id)) && (
                   <div className={`space-y-1 ${!sidebarCollapsed ? 'ml-4' : ''}`}>
                     {section.items.map((item) => (
-                      <div key={item.key}>
-                        {/* Check if item is a subsection */}
-                        {item.isSubsection ? (
-                          <div className="space-y-1">
-                            {/* Subsection Header */}
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => toggleSubsection(item.key)}
-                              className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-between'} text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700`}
-                            >
-                              <div className="flex items-center">
-                                <item.icon className="w-3 h-3 mr-2" />
-                                {!sidebarCollapsed && (
-                                  <span className="text-sm">{item.label}</span>
-                                )}
-                              </div>
-                              {!sidebarCollapsed && (
-                                <ChevronDown className={`w-3 h-3 transition-transform ${
-                                  expandedSubsections.includes(item.key) ? 'transform rotate-180' : ''
-                                }`} />
-                              )}
-                            </Button>
-                            
-                            {/* Subsection Items */}
-                            {(sidebarCollapsed || expandedSubsections.includes(item.key)) && (
-                              <div className={`space-y-1 ${!sidebarCollapsed ? 'ml-4' : ''}`}>
-                                {item.items?.map((subItem) => (
-                                  <Button
-                                    key={subItem.key}
-                                    variant={activeTab === subItem.key ? "default" : "ghost"}
-                                    size="sm"
-                                    onClick={() => setActiveTab(subItem.key)}
-                                    className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
-                                    style={activeTab === subItem.key ? { 
-                                      backgroundColor: 'var(--primary-color)', 
-                                      borderColor: 'var(--primary-color)',
-                                      color: 'white'
-                                    } : {}}
-                                  >
-                                    <subItem.icon className="w-3 h-3 mr-2" />
-                                    {!sidebarCollapsed && subItem.label}
-                                  </Button>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        ) : (
-                          /* Regular Item */
-                          <Button
-                            variant={activeTab === item.key ? "default" : "ghost"}
-                            size="sm"
-                            onClick={() => {
-                              // Handle vendor-specific navigation
-                              if (item.key === 'products' && userRole === 'vendor') {
-                                setLocation('/vendor/products');
-                              } else if (item.key === 'upload-product') {
-                                setLocation('/vendor/upload');
-                              } else if (item.key === 'product-gallery') {
-                                setLocation('/vendor/products/listing');
-                              } else if (item.key === 'vendor-orders') {
-                                setLocation('/vendor/orders');
-                              } else if (item.key === 'vendor-analytics') {
-                                setLocation('/vendor/analytics');
-                              } else if (item.key === 'customers' && userRole === 'vendor') {
-                                setLocation('/vendor/customers');
-                              } else if (item.key === 'payouts') {
-                                setLocation('/vendor/payouts');
-                              } else if (item.key === 'reports') {
-                                setLocation('/vendor/reports');
-                              } else {
-                                setActiveTab(item.key);
-                              }
-                            }}
-                            className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
-                            style={activeTab === item.key ? { 
-                              backgroundColor: 'var(--primary-color)', 
-                              borderColor: 'var(--primary-color)',
-                              color: 'white'
-                            } : {}}
-                          >
-                            <item.icon className="w-3 h-3 mr-2" />
-                            {!sidebarCollapsed && item.label}
-                          </Button>
-                        )}
-                      </div>
+                      <Button
+                        key={item.key}
+                        variant={activeTab === item.key ? "default" : "ghost"}
+                        size="sm"
+                        onClick={() => {
+                          // Handle vendor-specific navigation
+                          if (item.key === 'products' && userRole === 'vendor') {
+                            setLocation('/vendor/products');
+                          } else if (item.key === 'upload-product') {
+                            setLocation('/vendor/upload');
+                          } else if (item.key === 'product-gallery') {
+                            setLocation('/vendor/products/listing');
+                          } else if (item.key === 'vendor-orders') {
+                            setLocation('/vendor/orders');
+                          } else if (item.key === 'vendor-analytics') {
+                            setLocation('/vendor/analytics');
+                          } else if (item.key === 'customers' && userRole === 'vendor') {
+                            setLocation('/vendor/customers');
+                          } else if (item.key === 'payouts') {
+                            setLocation('/vendor/payouts');
+                          } else if (item.key === 'reports') {
+                            setLocation('/vendor/reports');
+                          } else {
+                            setActiveTab(item.key);
+                          }
+                        }}
+                        className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
+                        style={activeTab === item.key ? { 
+                          backgroundColor: 'var(--primary-color)', 
+                          borderColor: 'var(--primary-color)',
+                          color: 'white'
+                        } : {}}
+                      >
+                        <item.icon className="w-3 h-3 mr-2" />
+                        {!sidebarCollapsed && item.label}
+                      </Button>
                     ))}
                   </div>
                 )}
