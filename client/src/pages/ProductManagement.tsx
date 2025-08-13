@@ -2939,7 +2939,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'pricing' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Tag className="w-4 h-4 mr-2" />
-                    Pricing ({overviewStats?.pricingProducts || 0})
+                    Pricing ({products.filter((p: Product) => p.approvalStatus === 'pricing').length})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'pending' ? 'default' : 'outline'}
@@ -2948,7 +2948,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'pending' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Clock className="w-4 h-4 mr-2" />
-                    Pending ({overviewStats?.pendingProducts || 0})
+                    Pending ({products.filter((p: Product) => p.approvalStatus === 'pending').length})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'rejected' ? 'default' : 'outline'}
@@ -2957,7 +2957,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'rejected' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <XCircle className="w-4 h-4 mr-2" />
-                    Rejected ({overviewStats?.rejectedProducts || 0})
+                    Rejected ({products.filter((p: Product) => p.approvalStatus === 'rejected').length})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'approved' ? 'default' : 'outline'}
@@ -2966,7 +2966,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'approved' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <CheckCircle className="w-4 h-4 mr-2" />
-                    Approved ({overviewStats?.approvedProducts || 0})
+                    Approved ({products.filter((p: Product) => p.approvalStatus === 'approved').length})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'published' ? 'default' : 'outline'}
@@ -2975,7 +2975,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'published' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Eye className="w-4 h-4 mr-2" />
-                    Published ({overviewStats?.publishedProducts || 0})
+                    Published ({products.filter((p: Product) => p.approvalStatus === 'published').length})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'dropship' ? 'default' : 'outline'}

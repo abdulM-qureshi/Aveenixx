@@ -5533,7 +5533,7 @@ export default function EnterpriseDashboard() {
           <div className="grid grid-cols-3 gap-2">
             <Button 
               variant="outline" 
-              className="h-14 flex-col space-y-1 text-xs hover:shadow-md transition-all duration-200"
+              className="h-14 flex flex-col items-center justify-center gap-1 text-xs hover:shadow-md transition-all duration-200"
               style={{ 
                 borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent 70%)', 
                 backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
@@ -5544,7 +5544,7 @@ export default function EnterpriseDashboard() {
             </Button>
             <Button 
               variant="outline" 
-              className="h-14 flex-col space-y-1 text-xs hover:shadow-md transition-all duration-200"
+              className="h-14 flex flex-col items-center justify-center gap-1 text-xs hover:shadow-md transition-all duration-200"
               style={{ 
                 borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent 70%)', 
                 backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
@@ -5555,7 +5555,7 @@ export default function EnterpriseDashboard() {
             </Button>
             <Button 
               variant="outline" 
-              className="h-14 flex-col space-y-1 text-xs hover:shadow-md transition-all duration-200"
+              className="h-14 flex flex-col items-center justify-center gap-1 text-xs hover:shadow-md transition-all duration-200"
               style={{ 
                 borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent 70%)', 
                 backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
@@ -5566,7 +5566,7 @@ export default function EnterpriseDashboard() {
             </Button>
             <Button 
               variant="outline" 
-              className="h-14 flex-col space-y-1 text-xs hover:shadow-md transition-all duration-200"
+              className="h-14 flex flex-col items-center justify-center gap-1 text-xs hover:shadow-md transition-all duration-200"
               style={{ 
                 borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent 70%)', 
                 backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
@@ -5577,7 +5577,7 @@ export default function EnterpriseDashboard() {
             </Button>
             <Button 
               variant="outline" 
-              className="h-14 flex-col space-y-1 text-xs hover:shadow-md transition-all duration-200"
+              className="h-14 flex flex-col items-center justify-center gap-1 text-xs hover:shadow-md transition-all duration-200"
               style={{ 
                 borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent 70%)', 
                 backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
@@ -5588,7 +5588,7 @@ export default function EnterpriseDashboard() {
             </Button>
             <Button 
               variant="outline" 
-              className="h-14 flex-col space-y-1 text-xs hover:shadow-md transition-all duration-200"
+              className="h-14 flex flex-col items-center justify-center gap-1 text-xs hover:shadow-md transition-all duration-200"
               style={{ 
                 borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent 70%)', 
                 backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
