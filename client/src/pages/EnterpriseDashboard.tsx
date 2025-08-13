@@ -4244,6 +4244,7 @@ export default function EnterpriseDashboard() {
                       <div className="text-green-600 dark:text-green-400">✓ My Account</div>
                       <div className="text-green-600 dark:text-green-400">✓ Settings</div>
                       <div className="text-green-600 dark:text-green-400">✓ System Administration</div>
+                      <div className="text-xs text-gray-500 dark:text-gray-400 mt-2 italic col-span-2">Super Admin sees all 9 menus - complete platform access</div>
                     </div>
                   </div>
                 )}
@@ -4269,7 +4270,7 @@ export default function EnterpriseDashboard() {
                       <div className="text-green-600 dark:text-green-400">✓ Vendor</div>
                       <div className="text-green-600 dark:text-green-400">✓ My Account</div>
                       <div className="text-green-600 dark:text-green-400">✓ Settings</div>
-                      <div className="text-red-500 dark:text-red-400">✗ System Administration</div>
+                      <div className="text-xs text-gray-500 dark:text-gray-400 mt-2 italic col-span-2">Admin role sees 8 menus (no System Administration access)</div>
                     </div>
                   </div>
                 )}
@@ -4288,14 +4289,12 @@ export default function EnterpriseDashboard() {
                     <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Sidebar Menu Access:</div>
                     <div className="grid grid-cols-2 gap-1 text-xs">
                       <div className="text-green-600 dark:text-green-400">✓ Dashboard</div>
-                      <div className="text-red-500 dark:text-red-400">✗ Business Apps</div>
-                      <div className="text-red-500 dark:text-red-400">✗ Custom Apps</div>
                       <div className="text-green-600 dark:text-green-400">✓ Directory</div>
                       <div className="text-green-600 dark:text-green-400">✓ E-Commerce</div>
                       <div className="text-green-600 dark:text-green-400">✓ Vendor</div>
                       <div className="text-green-600 dark:text-green-400">✓ My Account</div>
                       <div className="text-green-600 dark:text-green-400">✓ Settings</div>
-                      <div className="text-red-500 dark:text-red-400">✗ System Administration</div>
+                      <div className="text-xs text-gray-500 dark:text-gray-400 mt-2 italic col-span-2">Vendor role sees 6 menus focused on selling & account management</div>
                     </div>
                   </div>
                 )}
@@ -4312,16 +4311,12 @@ export default function EnterpriseDashboard() {
                 {selectedRoleView === 'customer' && (
                   <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
                     <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Sidebar Menu Access:</div>
-                    <div className="grid grid-cols-2 gap-1 text-xs">
+                    <div className="grid grid-cols-1 gap-1 text-xs">
                       <div className="text-green-600 dark:text-green-400">✓ Dashboard</div>
-                      <div className="text-red-500 dark:text-red-400">✗ Business Apps</div>
-                      <div className="text-red-500 dark:text-red-400">✗ Custom Apps</div>
-                      <div className="text-red-500 dark:text-red-400">✗ Directory</div>
                       <div className="text-green-600 dark:text-green-400">✓ E-Commerce</div>
-                      <div className="text-red-500 dark:text-red-400">✗ Vendor</div>
                       <div className="text-green-600 dark:text-green-400">✓ My Account</div>
                       <div className="text-green-600 dark:text-green-400">✓ Settings</div>
-                      <div className="text-red-500 dark:text-red-400">✗ System Administration</div>
+                      <div className="text-xs text-gray-500 dark:text-gray-400 mt-2 italic">Customer role sees only 4 core shopping & account menus</div>
                     </div>
                   </div>
                 )}
