@@ -11000,7 +11000,7 @@ export default function EnterpriseDashboard() {
       </div>
 
       {/* Footer - Full Width Across Screen */}
-      <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-8 py-4 flex-shrink-0 w-full">
+      <footer className="border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-8 py-4 flex-shrink-0 w-full">
         <div className="flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0 max-w-[1500px] mx-auto">
           {/* Left side - Legal Links */}
           <div className="flex flex-wrap items-center gap-6 text-sm">
