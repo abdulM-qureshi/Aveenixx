@@ -467,13 +467,19 @@ export default function EnterpriseDashboard() {
         ]
       },
       
-      // My Account - Main Section Button
+      // My Account
       {
         id: 'account',
         label: 'My Account',
         icon: User,
-        key: 'my-account',
-        roles: ['all']
+        items: [
+          { icon: MapPin, label: 'Address Management', key: 'address-management', roles: ['superadmin', 'admin', 'customer'] },
+          { icon: HelpCircle, label: 'Support Center', key: 'support-center', roles: ['all'] },
+          { icon: CreditCard, label: 'Payment Management', key: 'payment-management', roles: ['superadmin', 'admin', 'customer'] },
+          { icon: User, label: 'Profile Settings', key: 'settings', roles: ['all'] },
+          { icon: Target, label: 'Rewards Dashboard', key: 'rewards-dashboard', roles: ['all'] },
+          { icon: Monitor, label: 'Session Management', key: 'settings', roles: ['all'] }
+        ]
       },
 
       // Settings
@@ -3504,6 +3510,21 @@ export default function EnterpriseDashboard() {
       case 'claims': return renderClaims();
       case 'commission': return renderCommission();
 
+      // Redirect to standalone modules instead of rendering internal content
+      case 'address-management': 
+        setLocation('/address-management');
+        return <div>Redirecting to Address Management...</div>;
+      case 'support-center': 
+        setLocation('/support-center');
+        return <div>Redirecting to Support Center...</div>;
+      case 'payment-management': 
+        setLocation('/payment-management');
+        return <div>Redirecting to Payment Management...</div>;
+      case 'rewards-dashboard': 
+        setLocation('/rewards-dashboard');
+        return <div>Redirecting to Rewards Dashboard...</div>;
+      
+      // Legacy internal renderers (will be removed after migration)
       case 'profile': return renderProfile();
       case 'addresses': return renderAddresses();
       case 'payment-methods': return renderPaymentMethods();

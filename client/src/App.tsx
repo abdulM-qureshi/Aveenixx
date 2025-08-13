@@ -72,8 +72,13 @@ import Community from "@/pages/Community";
 // Admin Pages
 import AdminHome from "@/pages/admin/AdminHome";
 import ProductManagement from "@/pages/ProductManagement";
-import MyAccount from "@/pages/MyAccount";
 import RateCardManager from "@/pages/RateCardManager";
+
+// New Main Modules (migrated from My Account)
+import AddressManagement from "@/pages/AddressManagement";
+import SupportCenter from "@/pages/SupportCenter";
+import PaymentManagement from "@/pages/PaymentManagement";
+import RewardsDashboard from "@/pages/RewardsDashboard";
 import InventoryManagement from "@/pages/InventoryManagement";
 import SalesManagement from "@/pages/SalesManagement";
 
@@ -162,12 +167,16 @@ function Router() {
       
       {/* Admin Routes */}
       <Route path="/admin" component={AdminHome} />
-      <Route path="/dashboard" component={EnterpriseDashboard} />
       <Route path="/product-management" component={ProductManagement} />
-      <Route path="/my-account" component={MyAccount} />
       <Route path="/rate-card-manager" component={RateCardManager} />
       <Route path="/inventory-management" component={InventoryManagement} />
       <Route path="/sales-management" component={SalesManagement} />
+      
+      {/* New Main Module Routes */}
+      <Route path="/address-management" component={AddressManagement} />
+      <Route path="/support-center" component={SupportCenter} />
+      <Route path="/payment-management" component={PaymentManagement} />
+      <Route path="/rewards-dashboard" component={RewardsDashboard} />
       
       {/* Jarvis Business Suite Routes */}
       <Route path="/jarvis" component={JarvisDashboard} />
