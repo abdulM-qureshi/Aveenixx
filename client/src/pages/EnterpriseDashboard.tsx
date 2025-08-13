@@ -3576,7 +3576,7 @@ export default function EnterpriseDashboard() {
             <div className="flex items-center space-x-3 text-xs">
               <div 
                 className="flex items-center gap-1.5 px-2 py-1.5 rounded"
-                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.08)' }}
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.12)' }}
               >
                 <Bot className="w-3 h-3" />
                 <span className="font-medium">7</span>
@@ -3584,7 +3584,7 @@ export default function EnterpriseDashboard() {
               </div>
               <div 
                 className="flex items-center gap-1.5 px-2 py-1.5 rounded"
-                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.08)' }}
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.12)' }}
               >
                 <Users className="w-3 h-3" />
                 <span className="font-medium">1,249</span>
@@ -3592,7 +3592,7 @@ export default function EnterpriseDashboard() {
               </div>
               <div 
                 className="flex items-center gap-1.5 px-2 py-1.5 rounded"
-                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.08)' }}
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.12)' }}
               >
                 <MessageSquare className="w-3 h-3" />
                 <span className="font-medium">34</span>
@@ -3600,7 +3600,7 @@ export default function EnterpriseDashboard() {
               </div>
               <div 
                 className="flex items-center gap-1.5 px-2 py-1.5 rounded"
-                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.08)' }}
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.12)' }}
               >
                 <HelpCircle className="w-3 h-3" />
                 <span className="font-medium">87</span>
@@ -3608,7 +3608,7 @@ export default function EnterpriseDashboard() {
               </div>
               <div 
                 className="flex items-center gap-1.5 px-2 py-1.5 rounded"
-                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.08)' }}
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.12)' }}
               >
                 <DollarSign className="w-3 h-3" />
                 <span className="font-medium">$42.8K</span>
