@@ -3546,7 +3546,16 @@ export default function EnterpriseDashboard() {
     return (
       <div className="bg-gray-50 dark:bg-gray-900">
         {/* Optimized Compact Header Banner with Integrated Stats */}
-        <div className="bg-gradient-to-r from-teal-500 via-cyan-600 to-blue-500 text-white p-4 rounded-lg mb-6">
+        <div 
+          className={`p-4 rounded-lg mb-6 theme-${colorTheme}`}
+          style={{
+            background: `linear-gradient(135deg, 
+              color-mix(in srgb, var(--primary-color) 85%, transparent 15%), 
+              color-mix(in srgb, var(--primary-color) 95%, #000 5%), 
+              color-mix(in srgb, var(--primary-color) 90%, #fff 10%))`,
+            color: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? '#000' : '#fff'
+          }}
+        >
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="bg-white/20 p-2 rounded-lg">
@@ -3554,36 +3563,56 @@ export default function EnterpriseDashboard() {
               </div>
               <div>
                 <h1 className="text-2xl font-bold">Business Apps</h1>
-                <p className="text-teal-100 text-sm mt-1">Manage your business operations with AI assistant, CRM, email marketing, and support tools</p>
+                <p 
+                  className="text-sm mt-1"
+                  style={{ opacity: 0.8 }}
+                >
+                  Manage your business operations with AI assistant, CRM, email marketing, and support tools
+                </p>
               </div>
             </div>
             
             {/* Compact Inline Stats */}
             <div className="flex items-center space-x-3 text-xs">
-              <div className="flex items-center gap-1.5 bg-white/10 px-2 py-1.5 rounded">
+              <div 
+                className="flex items-center gap-1.5 px-2 py-1.5 rounded"
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)' }}
+              >
                 <Bot className="w-3 h-3" />
                 <span className="font-medium">7</span>
-                <span className="text-white/80">Active Apps</span>
+                <span style={{ opacity: 0.8 }}>Active Apps</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-white/10 px-2 py-1.5 rounded">
+              <div 
+                className="flex items-center gap-1.5 px-2 py-1.5 rounded"
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)' }}
+              >
                 <Users className="w-3 h-3" />
                 <span className="font-medium">1,249</span>
-                <span className="text-white/80">CRM Contacts</span>
+                <span style={{ opacity: 0.8 }}>CRM Contacts</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-white/10 px-2 py-1.5 rounded">
+              <div 
+                className="flex items-center gap-1.5 px-2 py-1.5 rounded"
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)' }}
+              >
                 <MessageSquare className="w-3 h-3" />
                 <span className="font-medium">34</span>
-                <span className="text-white/80">Email Campaigns</span>
+                <span style={{ opacity: 0.8 }}>Email Campaigns</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-white/10 px-2 py-1.5 rounded">
+              <div 
+                className="flex items-center gap-1.5 px-2 py-1.5 rounded"
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)' }}
+              >
                 <HelpCircle className="w-3 h-3" />
                 <span className="font-medium">87</span>
-                <span className="text-white/80">Support Tickets</span>
+                <span style={{ opacity: 0.8 }}>Support Tickets</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-white/10 px-2 py-1.5 rounded">
+              <div 
+                className="flex items-center gap-1.5 px-2 py-1.5 rounded"
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)' }}
+              >
                 <DollarSign className="w-3 h-3" />
                 <span className="font-medium">$42.8K</span>
-                <span className="text-white/80">Monthly Revenue</span>
+                <span style={{ opacity: 0.8 }}>Monthly Revenue</span>
               </div>
             </div>
           </div>
