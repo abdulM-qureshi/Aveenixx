@@ -3911,12 +3911,12 @@ export default function ProductManagement() {
                                     className="mt-1 flex-shrink-0"
                                   />
                                   <img
-                                    src={product.image || '/placeholder-product.jpg'}
+                                    src={product.image || product.featuredImage || "/api/placeholder/64/64"}
                                     alt={product.name}
                                     className="preview-product-image"
                                     onError={(e) => {
                                       const target = e.target as HTMLImageElement;
-                                      target.src = 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=200&h=200&fit=crop&auto=format';
+                                      target.src = "/api/placeholder/64/64";
                                     }}
                                   />
                                   <div className="flex-1 min-w-0">
@@ -3970,7 +3970,7 @@ export default function ProductManagement() {
                                       variant={product.status === 'new' ? 'default' : product.status === 'updated' ? 'secondary' : 'outline'}
                                       className="text-xs px-1.5 py-0.5 h-auto"
                                     >
-                                      {product.status === 'new' ? 'New' : product.status === 'updated' ? 'Updated' : 'Already Imported'}
+                                      {product.status === 'new' ? 'New' : product.status === 'updated' ? 'Updated' : 'Downloaded'}
                                     </Badge>
                                     <Badge variant="outline" className="text-xs px-1.5 py-0.5 h-auto">
                                       {product.type}
