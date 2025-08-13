@@ -3549,10 +3549,7 @@ export default function EnterpriseDashboard() {
         <div 
           className={`p-4 rounded-lg mb-6 theme-${colorTheme}`}
           style={{
-            background: `linear-gradient(135deg, 
-              color-mix(in srgb, var(--primary-color) 95%, transparent 5%), 
-              color-mix(in srgb, var(--primary-color) 100%, transparent 0%), 
-              color-mix(in srgb, var(--primary-color) 90%, #fff 10%))`,
+            background: `var(--primary-color)`,
             color: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? '#000' : '#fff'
           }}
         >
