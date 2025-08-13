@@ -132,6 +132,7 @@ export default function EnterpriseDashboard() {
   const [activeMyAccountTab, setActiveMyAccountTab] = useState('profile');
   const [activeECommerceTab, setActiveECommerceTab] = useState('orders');
   const [activeDirectoryTab, setActiveDirectoryTab] = useState('listings');
+  const [activeCustomAppsTab, setActiveCustomAppsTab] = useState('appointments');
 
 
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -414,14 +415,8 @@ export default function EnterpriseDashboard() {
         id: 'workshop',
         label: 'Custom Apps',
         icon: Wrench,
-        roles: ['superadmin', 'admin', 'business', 'vendor'],
-        items: [
-          { icon: Calendar, label: 'Appointments', key: 'appointments', roles: ['superadmin', 'admin', 'business', 'customer'] },
-          { icon: DollarSign, label: 'Billing', key: 'billing', roles: ['superadmin', 'admin', 'business', 'customer'] },
-          { icon: FileText, label: 'Service Records', key: 'service-records', roles: ['superadmin', 'admin', 'business', 'customer'] },
-          { icon: Wrench, label: 'Services', key: 'services', roles: ['superadmin', 'admin', 'business', 'customer'] },
-          { icon: Wrench, label: 'Workshop', key: 'workshop', roles: ['superadmin', 'admin', 'business', 'customer'] }
-        ]
+        key: 'custom-apps',
+        roles: ['superadmin', 'admin', 'business', 'vendor']
       },
 
       // Directory
@@ -3475,6 +3470,115 @@ export default function EnterpriseDashboard() {
     );
   };
 
+  const renderCustomApps = () => {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        {/* Purple/Violet Gradient Header Banner */}
+        <div className="bg-gradient-to-r from-purple-500 via-violet-600 to-indigo-500 text-white p-8 rounded-lg mb-8">
+          <div className="flex items-center space-x-4 mb-4">
+            <div className="bg-white/20 p-3 rounded-lg">
+              <Wrench className="w-8 h-8" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold">Custom Apps</h1>
+              <p className="text-purple-100 mt-2">Manage appointments, billing, services, workshop operations, and business records</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Custom Apps Metrics Cards */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-purple-200 dark:border-purple-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Active Apps</p>
+                <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">5</p>
+              </div>
+              <Wrench className="w-5 h-5 text-purple-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-purple-200 dark:border-purple-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Total Bookings</p>
+                <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">127</p>
+              </div>
+              <Calendar className="w-5 h-5 text-purple-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-purple-200 dark:border-purple-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Service Revenue</p>
+                <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">$18.9K</p>
+              </div>
+              <DollarSign className="w-5 h-5 text-purple-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-purple-200 dark:border-purple-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Service Requests</p>
+                <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">43</p>
+              </div>
+              <FileText className="w-5 h-5 text-purple-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-purple-200 dark:border-purple-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Workshop Jobs</p>
+                <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">21</p>
+              </div>
+              <Wrench className="w-5 h-5 text-purple-500" />
+            </div>
+          </div>
+        </div>
+
+        {/* Tab Navigation */}
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+          <div className="border-b border-gray-200 dark:border-gray-700">
+            <nav className="flex space-x-8 px-6">
+              {[
+                { id: 'appointments', label: 'Appointments', icon: Calendar },
+                { id: 'billing', label: 'Billing', icon: DollarSign },
+                { id: 'service-records', label: 'Service Records', icon: FileText },
+                { id: 'services', label: 'Services', icon: Wrench },
+                { id: 'workshop', label: 'Workshop', icon: Wrench }
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveCustomAppsTab(tab.id)}
+                  className={`flex items-center space-x-2 py-4 px-2 border-b-2 font-medium text-sm ${
+                    activeCustomAppsTab === tab.id
+                      ? 'border-purple-500 text-purple-600 dark:text-purple-400'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
+                  }`}
+                >
+                  <tab.icon className="w-4 h-4" />
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          {/* Tab Content */}
+          <div className="p-6">
+            {activeCustomAppsTab === 'appointments' && renderAppointments()}
+            {activeCustomAppsTab === 'billing' && renderBilling()}
+            {activeCustomAppsTab === 'service-records' && renderServiceRecords()}
+            {activeCustomAppsTab === 'services' && renderServices()}
+            {activeCustomAppsTab === 'workshop' && renderWorkshop()}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   const renderDirectory = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -3840,6 +3944,7 @@ export default function EnterpriseDashboard() {
       case 'claims': return renderClaims();
       case 'commission': return renderCommission();
 
+      case 'custom-apps': return renderCustomApps();
       case 'directory': return renderDirectory();
       case 'e-commerce': return renderECommerce();
       case 'my-account': return renderMyAccount();
