@@ -133,6 +133,7 @@ export default function EnterpriseDashboard() {
   const [activeECommerceTab, setActiveECommerceTab] = useState('orders');
   const [activeDirectoryTab, setActiveDirectoryTab] = useState('listings');
   const [activeCustomAppsTab, setActiveCustomAppsTab] = useState('appointments');
+  const [activeBusinessAppsTab, setActiveBusinessAppsTab] = useState('ai-assistant');
 
 
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -399,15 +400,8 @@ export default function EnterpriseDashboard() {
         id: 'jarvis',
         label: 'Business Apps',
         icon: Bot,
-        items: [
-          { icon: Bot, label: 'AI Assistant', key: 'ai-assistant', roles: ['all'] },
-          { icon: Calendar, label: 'Calendar', key: 'calendar', roles: ['all'] },
-          { icon: Users, label: 'CRM', key: 'crm', roles: ['superadmin', 'admin', 'business'] },
-          { icon: MessageSquare, label: 'Email Marketing', key: 'email-marketing', roles: ['superadmin', 'admin'] },
-          { icon: HelpCircle, label: 'Helpdesk', key: 'helpdesk', roles: ['superadmin', 'admin', 'business'] },
-          { icon: FileText, label: 'Invoicing', key: 'invoicing', roles: ['superadmin', 'admin', 'business'] },
-          { icon: Target, label: 'POS System', key: 'pos', roles: ['superadmin', 'admin'] }
-        ]
+        key: 'business-apps',
+        roles: ['all']
       },
 
       // Custom Apps
@@ -3470,6 +3464,119 @@ export default function EnterpriseDashboard() {
     );
   };
 
+  const renderBusinessApps = () => {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        {/* Teal/Cyan Gradient Header Banner */}
+        <div className="bg-gradient-to-r from-teal-500 via-cyan-600 to-blue-500 text-white p-8 rounded-lg mb-8">
+          <div className="flex items-center space-x-4 mb-4">
+            <div className="bg-white/20 p-3 rounded-lg">
+              <Bot className="w-8 h-8" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold">Business Apps</h1>
+              <p className="text-teal-100 mt-2">Manage your business operations with AI assistant, CRM, email marketing, and support tools</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Business Apps Metrics Cards */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-teal-200 dark:border-teal-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Active Apps</p>
+                <p className="text-2xl font-bold text-teal-600 dark:text-teal-400">7</p>
+              </div>
+              <Bot className="w-5 h-5 text-teal-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-teal-200 dark:border-teal-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">CRM Contacts</p>
+                <p className="text-2xl font-bold text-teal-600 dark:text-teal-400">1,249</p>
+              </div>
+              <Users className="w-5 h-5 text-teal-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-teal-200 dark:border-teal-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Email Campaigns</p>
+                <p className="text-2xl font-bold text-teal-600 dark:text-teal-400">34</p>
+              </div>
+              <MessageSquare className="w-5 h-5 text-teal-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-teal-200 dark:border-teal-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Support Tickets</p>
+                <p className="text-2xl font-bold text-teal-600 dark:text-teal-400">87</p>
+              </div>
+              <HelpCircle className="w-5 h-5 text-teal-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-teal-200 dark:border-teal-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Monthly Revenue</p>
+                <p className="text-2xl font-bold text-teal-600 dark:text-teal-400">$42.8K</p>
+              </div>
+              <DollarSign className="w-5 h-5 text-teal-500" />
+            </div>
+          </div>
+        </div>
+
+        {/* Tab Navigation */}
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+          <div className="border-b border-gray-200 dark:border-gray-700">
+            <nav className="flex space-x-8 px-6">
+              {[
+                { id: 'ai-assistant', label: 'AI Assistant', icon: Bot },
+                { id: 'calendar', label: 'Calendar', icon: Calendar },
+                { id: 'crm', label: 'CRM', icon: Users },
+                { id: 'email-marketing', label: 'Email Marketing', icon: MessageSquare },
+                { id: 'helpdesk', label: 'Helpdesk', icon: HelpCircle },
+                { id: 'invoicing', label: 'Invoicing', icon: FileText },
+                { id: 'pos', label: 'POS System', icon: Target }
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveBusinessAppsTab(tab.id)}
+                  className={`flex items-center space-x-2 py-4 px-2 border-b-2 font-medium text-sm ${
+                    activeBusinessAppsTab === tab.id
+                      ? 'border-teal-500 text-teal-600 dark:text-teal-400'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
+                  }`}
+                >
+                  <tab.icon className="w-4 h-4" />
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          {/* Tab Content */}
+          <div className="p-6">
+            {activeBusinessAppsTab === 'ai-assistant' && renderAIAssistant()}
+            {activeBusinessAppsTab === 'calendar' && renderCalendar()}
+            {activeBusinessAppsTab === 'crm' && renderCRM()}
+            {activeBusinessAppsTab === 'email-marketing' && renderEmailMarketing()}
+            {activeBusinessAppsTab === 'helpdesk' && renderHelpdesk()}
+            {activeBusinessAppsTab === 'invoicing' && renderInvoicing()}
+            {activeBusinessAppsTab === 'pos' && renderPOS()}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   const renderCustomApps = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -3944,6 +4051,7 @@ export default function EnterpriseDashboard() {
       case 'claims': return renderClaims();
       case 'commission': return renderCommission();
 
+      case 'business-apps': return renderBusinessApps();
       case 'custom-apps': return renderCustomApps();
       case 'directory': return renderDirectory();
       case 'e-commerce': return renderECommerce();
