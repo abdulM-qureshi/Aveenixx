@@ -130,6 +130,7 @@ export default function EnterpriseDashboard() {
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [activeSettingsTab, setActiveSettingsTab] = useState('general');
   const [activeMyAccountTab, setActiveMyAccountTab] = useState('profile');
+  const [activeECommerceTab, setActiveECommerceTab] = useState('orders');
 
 
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -440,15 +441,8 @@ export default function EnterpriseDashboard() {
         id: 'ecommerce',
         label: 'E-Commerce',
         icon: ShoppingCart,
-        items: [
-          { icon: Heart, label: 'Favourites', key: 'favourites', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: Archive, label: 'Inventory', key: 'inventory-management', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: ShoppingCart, label: 'Orders', key: 'orders', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: CreditCard, label: 'Payments', key: 'payments', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: Star, label: 'Reviews', key: 'reviews', roles: ['all'] },
-          { icon: DollarSign, label: 'Sales', key: 'sales-management', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Star, label: 'Wishlist', key: 'wishlist', roles: ['superadmin', 'admin', 'customer'] }
-        ]
+        key: 'e-commerce',
+        roles: ['all']
       },
 
       // Vendor
@@ -3484,6 +3478,119 @@ export default function EnterpriseDashboard() {
     );
   };
 
+  const renderECommerce = () => {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        {/* Green/Emerald Gradient Header Banner */}
+        <div className="bg-gradient-to-r from-green-500 via-emerald-600 to-teal-500 text-white p-8 rounded-lg mb-8">
+          <div className="flex items-center space-x-4 mb-4">
+            <div className="bg-white/20 p-3 rounded-lg">
+              <ShoppingCart className="w-8 h-8" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold">E-Commerce</h1>
+              <p className="text-green-100 mt-2">Manage your online store, orders, inventory, and customer experience</p>
+            </div>
+          </div>
+        </div>
+
+        {/* E-Commerce Metrics Cards */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-green-200 dark:border-green-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Total Orders</p>
+                <p className="text-2xl font-bold text-green-600 dark:text-green-400">156</p>
+              </div>
+              <ShoppingCart className="w-5 h-5 text-green-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-green-200 dark:border-green-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Revenue</p>
+                <p className="text-2xl font-bold text-green-600 dark:text-green-400">$24.5K</p>
+              </div>
+              <DollarSign className="w-5 h-5 text-green-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-green-200 dark:border-green-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Products</p>
+                <p className="text-2xl font-bold text-green-600 dark:text-green-400">387</p>
+              </div>
+              <Package className="w-5 h-5 text-green-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-green-200 dark:border-green-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Customers</p>
+                <p className="text-2xl font-bold text-green-600 dark:text-green-400">2,849</p>
+              </div>
+              <Users className="w-5 h-5 text-green-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-green-200 dark:border-green-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Conversion</p>
+                <p className="text-2xl font-bold text-green-600 dark:text-green-400">3.2%</p>
+              </div>
+              <TrendingUp className="w-5 h-5 text-green-500" />
+            </div>
+          </div>
+        </div>
+
+        {/* Tab Navigation */}
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+          <div className="border-b border-gray-200 dark:border-gray-700">
+            <nav className="flex space-x-8 px-6">
+              {[
+                { id: 'orders', label: 'Orders', icon: ShoppingCart },
+                { id: 'inventory', label: 'Inventory', icon: Archive },
+                { id: 'payments', label: 'Payments', icon: CreditCard },
+                { id: 'sales', label: 'Sales', icon: DollarSign },
+                { id: 'reviews', label: 'Reviews', icon: Star },
+                { id: 'favourites', label: 'Favourites', icon: Heart },
+                { id: 'wishlist', label: 'Wishlist', icon: Star }
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveECommerceTab(tab.id)}
+                  className={`flex items-center space-x-2 py-4 px-2 border-b-2 font-medium text-sm ${
+                    activeECommerceTab === tab.id
+                      ? 'border-green-500 text-green-600 dark:text-green-400'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
+                  }`}
+                >
+                  <tab.icon className="w-4 h-4" />
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          {/* Tab Content */}
+          <div className="p-6">
+            {activeECommerceTab === 'orders' && renderOrders()}
+            {activeECommerceTab === 'inventory' && renderInventoryManagement()}
+            {activeECommerceTab === 'payments' && renderPayments()}
+            {activeECommerceTab === 'sales' && renderSalesManagement()}
+            {activeECommerceTab === 'reviews' && renderReviews()}
+            {activeECommerceTab === 'favourites' && renderFavourites()}
+            {activeECommerceTab === 'wishlist' && renderWishlist()}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   const renderMyAccount = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -3629,6 +3736,7 @@ export default function EnterpriseDashboard() {
       case 'claims': return renderClaims();
       case 'commission': return renderCommission();
 
+      case 'e-commerce': return renderECommerce();
       case 'my-account': return renderMyAccount();
       case 'profile': return renderProfile();
       case 'addresses': return renderAddresses();
