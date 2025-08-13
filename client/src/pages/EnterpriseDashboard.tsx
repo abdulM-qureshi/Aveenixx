@@ -136,6 +136,7 @@ export default function EnterpriseDashboard() {
   const [activeBusinessAppsTab, setActiveBusinessAppsTab] = useState('ai-assistant');
   const [activeVendorTab, setActiveVendorTab] = useState('analytics');
   const [activeSystemAdminTab, setActiveSystemAdminTab] = useState('products');
+  const [selectedRoleView, setSelectedRoleView] = useState<string | null>(null);
 
 
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -4201,8 +4202,6 @@ export default function EnterpriseDashboard() {
       <SalesManagement />
     </div>
   );
-
-  const [selectedRoleView, setSelectedRoleView] = useState<string | null>(null);
 
   const renderSystemAdminUserManagement = () => (
     <div className="space-y-6">
