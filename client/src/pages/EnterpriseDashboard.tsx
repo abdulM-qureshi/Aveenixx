@@ -3547,7 +3547,7 @@ export default function EnterpriseDashboard() {
       <div className="bg-gray-50 dark:bg-gray-900">
         {/* Optimized Compact Header Banner with Integrated Stats */}
         <div 
-          className={`p-4 rounded-lg mb-6 theme-${colorTheme}`}
+          className={`p-4 rounded-lg mb-3 theme-${colorTheme}`}
           style={{
             background: `linear-gradient(135deg, 
               color-mix(in srgb, var(--primary-color) 85%, transparent 15%), 
@@ -3651,8 +3651,8 @@ export default function EnterpriseDashboard() {
             </nav>
           </div>
 
-          {/* Tab Content */}
-          <div className="p-6">
+          {/* Tab Content - Optimized spacing and layout */}
+          <div className="p-4">
             {activeBusinessAppsTab === 'ai-assistant' && renderAIAssistant()}
             {activeBusinessAppsTab === 'calendar' && renderCalendar()}
             {activeBusinessAppsTab === 'crm' && renderCRM()}
@@ -5496,9 +5496,10 @@ export default function EnterpriseDashboard() {
   );
 
   const renderAIAssistant = () => (
-    <div className="space-y-4">
+    <div className="space-y-3">
+      {/* Jarvis AI Assistant Card - Enhanced Template Layout */}
       <Card className="border-0 shadow-lg">
-        <CardHeader className="pb-3">
+        <CardHeader className="pb-2">
           <CardTitle className="flex items-center text-lg">
             <Bot 
               className="w-5 h-5 mr-2" 
@@ -5507,88 +5508,109 @@ export default function EnterpriseDashboard() {
             Jarvis AI Assistant
           </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-900/30 dark:to-cyan-900/30 p-4 rounded-lg border border-blue-200 dark:border-blue-700">
-            <p className="text-blue-800 dark:text-blue-200 text-sm">
+        <CardContent className="space-y-3">
+          {/* Enhanced Welcome Message with Dynamic Theming */}
+          <div 
+            className="p-3 rounded-lg border"
+            style={{
+              backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' 
+                ? 'color-mix(in srgb, var(--primary-color) 8%, transparent 92%)'
+                : 'color-mix(in srgb, var(--primary-color) 8%, transparent 92%)',
+              borderColor: 'color-mix(in srgb, var(--primary-color) 20%, transparent 80%)'
+            }}
+          >
+            <p 
+              className="text-sm font-medium"
+              style={{ 
+                color: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? '#000' : 'inherit'
+              }}
+            >
               👋 Hello! I'm Jarvis, your AI business assistant. I can help you with analytics, customer insights, inventory management, and more.
             </p>
           </div>
           
-          {/* Enhanced Action Grid - Optimized */}
-          <div className="grid grid-cols-3 gap-3">
+          {/* Optimized Action Grid - Better Spacing and Visual Hierarchy */}
+          <div className="grid grid-cols-3 gap-2">
             <Button 
               variant="outline" 
-              className="h-16 flex-col space-y-1 dark:text-gray-200"
+              className="h-14 flex-col space-y-1 text-xs hover:shadow-md transition-all duration-200"
               style={{ 
-                borderColor: 'var(--primary-color)', 
-                backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)' : 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
+                borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent 70%)', 
+                backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
               }}
             >
               <div className="text-lg">📊</div>
-              <span className="text-xs font-medium">Sales Analysis</span>
+              <span className="font-medium">Sales Analysis</span>
             </Button>
             <Button 
               variant="outline" 
-              className="h-16 flex-col space-y-1 dark:text-gray-200"
+              className="h-14 flex-col space-y-1 text-xs hover:shadow-md transition-all duration-200"
               style={{ 
-                borderColor: 'var(--primary-color)', 
-                backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)' : 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
+                borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent 70%)', 
+                backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
               }}
             >
               <div className="text-lg">👥</div>
-              <span className="text-xs font-medium">Customer Insights</span>
+              <span className="font-medium">Customer Insights</span>
             </Button>
             <Button 
               variant="outline" 
-              className="h-16 flex-col space-y-1 dark:text-gray-200"
+              className="h-14 flex-col space-y-1 text-xs hover:shadow-md transition-all duration-200"
               style={{ 
-                borderColor: 'var(--primary-color)', 
-                backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)' : 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
+                borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent 70%)', 
+                backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
               }}
             >
               <div className="text-lg">📦</div>
-              <span className="text-xs font-medium">Inventory Check</span>
+              <span className="font-medium">Inventory Check</span>
             </Button>
             <Button 
               variant="outline" 
-              className="h-16 flex-col space-y-1 dark:text-gray-200"
+              className="h-14 flex-col space-y-1 text-xs hover:shadow-md transition-all duration-200"
               style={{ 
-                borderColor: 'var(--primary-color)', 
-                backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)' : 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
+                borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent 70%)', 
+                backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
               }}
             >
               <div className="text-lg">💰</div>
-              <span className="text-xs font-medium">Revenue Report</span>
+              <span className="font-medium">Revenue Report</span>
             </Button>
             <Button 
               variant="outline" 
-              className="h-16 flex-col space-y-1 dark:text-gray-200"
+              className="h-14 flex-col space-y-1 text-xs hover:shadow-md transition-all duration-200"
               style={{ 
-                borderColor: 'var(--primary-color)', 
-                backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)' : 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
+                borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent 70%)', 
+                backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
               }}
             >
               <div className="text-lg">⚠️</div>
-              <span className="text-xs font-medium">Risk Analysis</span>
+              <span className="font-medium">Risk Analysis</span>
             </Button>
             <Button 
               variant="outline" 
-              className="h-16 flex-col space-y-1 dark:text-gray-200"
+              className="h-14 flex-col space-y-1 text-xs hover:shadow-md transition-all duration-200"
               style={{ 
-                borderColor: 'var(--primary-color)', 
-                backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)' : 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
+                borderColor: 'color-mix(in srgb, var(--primary-color) 30%, transparent 70%)', 
+                backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent 95%)'
               }}
             >
               <div className="text-lg">🎯</div>
-              <span className="text-xs font-medium">Goal Tracking</span>
+              <span className="font-medium">Goal Tracking</span>
             </Button>
           </div>
 
-          {/* Compact Stats Section */}
-          <div className="grid grid-cols-3 gap-4 pt-3 border-t border-gray-200 dark:border-gray-700">
+          {/* Performance Metrics - Better Integrated Bottom Stats */}
+          <div 
+            className="grid grid-cols-3 gap-4 p-3 rounded-lg"
+            style={{
+              backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' 
+                ? 'color-mix(in srgb, var(--primary-color) 4%, transparent 96%)'
+                : 'color-mix(in srgb, var(--primary-color) 4%, transparent 96%)'
+            }}
+          >
             <div className="text-center">
               <div 
-                className="text-lg font-bold"
+                className="text-xl font-bold"
                 style={{ color: 'var(--primary-color)' }}
               >
                 24/7
@@ -5597,7 +5619,7 @@ export default function EnterpriseDashboard() {
             </div>
             <div className="text-center">
               <div 
-                className="text-lg font-bold"
+                className="text-xl font-bold"
                 style={{ color: 'var(--primary-color)' }}
               >
                 150+
@@ -5606,7 +5628,7 @@ export default function EnterpriseDashboard() {
             </div>
             <div className="text-center">
               <div 
-                className="text-lg font-bold"
+                className="text-xl font-bold"
                 style={{ color: 'var(--primary-color)' }}
               >
                 99.9%
