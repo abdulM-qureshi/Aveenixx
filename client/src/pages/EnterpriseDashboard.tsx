@@ -387,6 +387,7 @@ export default function EnterpriseDashboard() {
 
   // Comprehensive navigation structure for AVEENIX platform
   const getNavigationSections = () => {
+    const effectiveRole = getEffectiveRole(); // Use selectedRoleView if in role view mode
     const sections = [
       // Dashboard
       {
@@ -471,39 +472,37 @@ export default function EnterpriseDashboard() {
 
     ];
 
-    // Filter sections and items based on user role
+    // Filter sections and items based on effective role (selectedRoleView or userRole)
     return sections.filter(section => {
       // Handle sections without items (like Dashboard)
       if (!section.items) {
-        return section.roles && (section.roles.includes('all') || section.roles.includes(userRole));
+        return section.roles && (section.roles.includes('all') || section.roles.includes(effectiveRole));
       }
       
       const filteredItems = section.items.filter(item => 
-        item.roles && (item.roles.includes('all') || item.roles.includes(userRole))
+        item.roles && (item.roles.includes('all') || item.roles.includes(effectiveRole))
       );
       
-      // Debug logging for section visibility
-      if (section.id === 'admin') {
-        console.log('=== DEBUG SYSTEM ADMINISTRATION ===');
-        console.log('Current user role:', userRole);
+      // Debug logging for section visibility when in role view mode
+      if (selectedRoleView && section.id === 'admin') {
+        console.log('=== DEBUG ROLE VIEW FILTERING ===');
+        console.log('Selected role view:', selectedRoleView);
+        console.log('Effective role:', effectiveRole);
+        console.log('Original user role:', userRole);
         console.log('Section roles:', section.roles);
-        console.log('Section has roles:', !!section.roles);
-        console.log('Section items count:', section.items?.length);
-        console.log('Auto Blogs config:', section.items?.find(item => item.label === 'Auto Blogs'));
-        console.log('Filtered items:', filteredItems.map(item => item.label));
         console.log('===================================');
       }
       
       // Only show section if user has access to at least one item
       if (filteredItems.length === 0) return false;
       
-      // Additional section-level filtering based on user role
-      switch (userRole) {
+      // Additional section-level filtering based on effective role
+      switch (effectiveRole) {
         case 'superadmin':
-          return true; // SuperAdmin sees all sections including System Administration and Blogs
+          return true; // SuperAdmin sees all sections including System Administration
         case 'admin':
-          // Admin sees all sections EXCEPT System Administration and Blogs (unless granted access)
-          return !['admin', 'content'].includes(section.id);
+          // Admin sees all sections EXCEPT System Administration
+          return section.id !== 'admin';
         case 'vendor':
           return ['main', 'ecommerce', 'directory', 'vendor', 'account', 'settings'].includes(section.id);
         case 'customer':
@@ -516,12 +515,21 @@ export default function EnterpriseDashboard() {
     }).map(section => ({
       ...section,
       items: section.items ? section.items.filter(item => 
-        item.roles && (item.roles.includes('all') || item.roles.includes(userRole))
+        item.roles && (item.roles.includes('all') || item.roles.includes(effectiveRole))
       ) : undefined
     }));
   };
 
   const navigationSections = getNavigationSections();
+  
+  // Update navigation sections when selectedRoleView changes
+  useEffect(() => {
+    // Force re-render of navigation when role view changes
+    if (selectedRoleView) {
+      console.log('Role view changed to:', selectedRoleView);
+      console.log('Filtered navigation sections:', getNavigationSections().map(s => s.label));
+    }
+  }, [selectedRoleView]);
 
   const toggleSection = (sectionId: string) => {
     setExpandedSections(prev => 
@@ -4194,6 +4202,11 @@ export default function EnterpriseDashboard() {
   );
 
   const [selectedRoleView, setSelectedRoleView] = useState<string | null>(null);
+  
+  // Get effective role for navigation filtering - use selectedRoleView when in role view mode
+  const getEffectiveRole = () => {
+    return selectedRoleView || userRole;
+  };
 
   const renderSystemAdminUserManagement = () => (
     <div className="space-y-6">
@@ -4220,7 +4233,22 @@ export default function EnterpriseDashboard() {
         
         <div className="space-y-6">
           <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
-            <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">User Roles Overview</h4>
+            <div className="flex items-center justify-between mb-4">
+              <h4 className="text-lg font-semibold text-gray-900 dark:text-white">User Roles Overview</h4>
+              {selectedRoleView && (
+                <div className="flex items-center space-x-3">
+                  <div className="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm font-medium">
+                    Role View: {selectedRoleView === 'superadmin' ? 'Super Admin' : selectedRoleView === 'admin' ? 'Admin' : selectedRoleView === 'vendor' ? 'Vendor' : 'Customer'}
+                  </div>
+                  <button 
+                    onClick={() => setSelectedRoleView(null)}
+                    className="text-sm bg-gray-500 hover:bg-gray-600 text-white px-3 py-1 rounded transition-colors"
+                  >
+                    Reset View
+                  </button>
+                </div>
+              )}
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <button 
                 onClick={() => setSelectedRoleView(selectedRoleView === 'superadmin' ? null : 'superadmin')}
