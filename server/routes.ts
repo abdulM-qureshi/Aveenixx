@@ -3900,7 +3900,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use('/api/rewards', rewardsRoutes);
   app.use('/api/notifications', notificationsRoutes);
   app.use('/api/inventory', inventoryRoutes);
-  app.use('/api/sales', salesRoutes);
+  app.use('/api', salesRoutes);
 
   // Sales Dashboard Stats API
   app.get('/api/sales/dashboard/stats', async (req, res) => {

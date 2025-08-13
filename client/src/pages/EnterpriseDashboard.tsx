@@ -338,9 +338,9 @@ export default function EnterpriseDashboard() {
 
     const interval = setInterval(() => {
       // Update dashboard data at customizable intervals
-      setDashboardData((prev: any) => ({
+      setDashboardData(prev => ({
         ...prev,
-        stats: prev.stats.map((stat: any) => ({
+        stats: prev.stats.map(stat => ({
           ...stat,
           value: stat.title === 'Active Users' ? 
             `${(Math.random() * 1000 + 12000).toFixed(0)}` : 
@@ -473,12 +473,12 @@ export default function EnterpriseDashboard() {
         label: 'My Account',
         icon: User,
         items: [
-          { icon: MapPin, label: 'Address Management', key: 'address-management', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: HelpCircle, label: 'Support Center', key: 'support-center', roles: ['all'] },
-          { icon: CreditCard, label: 'Payment Management', key: 'payment-management', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: User, label: 'Profile Settings', key: 'settings', roles: ['all'] },
-          { icon: Target, label: 'Rewards Dashboard', key: 'rewards-dashboard', roles: ['all'] },
-          { icon: Monitor, label: 'Session Management', key: 'settings', roles: ['all'] }
+          { icon: MapPin, label: 'Addresses', key: 'addresses', roles: ['superadmin', 'admin', 'customer'] },
+          { icon: HelpCircle, label: 'Help & Support', key: 'help-support', roles: ['all'] },
+          { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['superadmin', 'admin', 'customer'] },
+          { icon: User, label: 'Profile', key: 'profile', roles: ['all'] },
+          { icon: Target, label: 'Rewards & Tasks', key: 'rewards-tasks', roles: ['all'] },
+          { icon: Monitor, label: 'Session Management', key: 'session-management', roles: ['all'] }
         ]
       },
 
@@ -3510,21 +3510,6 @@ export default function EnterpriseDashboard() {
       case 'claims': return renderClaims();
       case 'commission': return renderCommission();
 
-      // Redirect to standalone modules instead of rendering internal content
-      case 'address-management': 
-        setLocation('/address-management');
-        return <div>Redirecting to Address Management...</div>;
-      case 'support-center': 
-        setLocation('/support-center');
-        return <div>Redirecting to Support Center...</div>;
-      case 'payment-management': 
-        setLocation('/payment-management');
-        return <div>Redirecting to Payment Management...</div>;
-      case 'rewards-dashboard': 
-        setLocation('/rewards-dashboard');
-        return <div>Redirecting to Rewards Dashboard...</div>;
-      
-      // Legacy internal renderers (will be removed after migration)
       case 'profile': return renderProfile();
       case 'addresses': return renderAddresses();
       case 'payment-methods': return renderPaymentMethods();
