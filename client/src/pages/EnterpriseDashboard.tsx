@@ -28,7 +28,7 @@ import {
   MapPin,
   CreditCard,
   Bell,
-  Star,
+
   Users,
   BarChart3,
   Database,
@@ -139,7 +139,7 @@ export default function EnterpriseDashboard() {
   const [selectedRoleView, setSelectedRoleView] = useState<string | null>(null);
   
   // State for navigation enhancements
-  const [favoriteItems, setFavoriteItems] = useState<Set<string>>(new Set());
+
   const [searchSuggestions, setSearchSuggestions] = useState<string[]>([]);
   const [showSearchSuggestions, setShowSearchSuggestions] = useState(false);
   const [breadcrumbHistory, setBreadcrumbHistory] = useState<Array<{key: string, label: string}>>([
@@ -181,17 +181,7 @@ export default function EnterpriseDashboard() {
   const [setActiveSection] = useState(() => (section: string) => {});
   
   // Navigation enhancement functions
-  const toggleFavorite = (itemKey: string) => {
-    setFavoriteItems(prev => {
-      const newFavorites = new Set(prev);
-      if (newFavorites.has(itemKey)) {
-        newFavorites.delete(itemKey);
-      } else {
-        newFavorites.add(itemKey);
-      }
-      return newFavorites;
-    });
-  };
+
   
   const updateBreadcrumbs = (key: string, label: string) => {
     setBreadcrumbHistory(prev => {
@@ -987,11 +977,11 @@ export default function EnterpriseDashboard() {
           case '4':
           case '5':
             e.preventDefault();
-            // Quick access to favorites
-            const favoritesList = Array.from(favoriteItems);
+            // Quick navigation shortcuts for common sections
+            const commonSections = ['dashboard-module', 'product-management', 'inventory-management', 'sales-management', 'e-commerce'];
             const index = parseInt(e.key) - 1;
-            if (favoritesList[index]) {
-              setActiveTab(favoritesList[index]);
+            if (commonSections[index]) {
+              setActiveTab(commonSections[index]);
             }
             break;
           case '?':
@@ -1015,7 +1005,7 @@ export default function EnterpriseDashboard() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [sidebarCollapsed, showExportDropdown, showFilters, favoriteItems, showSearchSuggestions, showNotifications, showShortcuts, showBulkActions]);
+  }, [sidebarCollapsed, showExportDropdown, showFilters, showSearchSuggestions, showNotifications, showShortcuts, showBulkActions]);
 
   // Lazy loading functionality
   const lazyLoadData = async (dataType: string, params: any = {}) => {
@@ -1516,7 +1506,7 @@ export default function EnterpriseDashboard() {
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-                      <h4 className="font-semibold text-blue-900 dark:text-blue-300">Favorite Category</h4>
+                      <h4 className="font-semibold text-blue-900 dark:text-blue-300">Popular Category</h4>
                       <p className="text-blue-700 dark:text-blue-400">Electronics (40%)</p>
                     </div>
                     <div className="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg">
@@ -4593,7 +4583,7 @@ export default function EnterpriseDashboard() {
                   </div>
                   <div className="flex items-center space-x-2">
                     <Check className="w-4 h-4 text-green-500" />
-                    <span className="text-gray-600 dark:text-gray-400">Wishlist & Favorites</span>
+                    <span className="text-gray-600 dark:text-gray-400">Customer Management</span>
                   </div>
                   <div className="flex items-center space-x-2">
                     <Check className="w-4 h-4 text-green-500" />
@@ -10537,55 +10527,7 @@ export default function EnterpriseDashboard() {
 
         {/* Navigation */}
         <nav className="flex-1 p-4 overflow-y-auto">
-          {/* Favorites Section (Enhancement #1) */}
-          {!sidebarCollapsed && favoriteItems.size > 0 && (
-            <div className="mb-4">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                  Favorites
-                </span>
-                <Star className="w-3 h-3 text-yellow-500" />
-              </div>
-              <div className="space-y-1 pl-2 border-l-2 border-yellow-200 dark:border-yellow-700">
-                {Array.from(favoriteItems).slice(0, 5).map((itemKey) => {
-                  const section = navigationSections.find(s => s.key === itemKey || s.items?.some(i => i.key === itemKey));
-                  const item = section?.items?.find(i => i.key === itemKey) || section;
-                  if (!item) return null;
-                  
-                  return (
-                    <Button
-                      key={itemKey}
-                      variant={activeTab === itemKey ? "default" : "ghost"}
-                      size="sm"
-                      onClick={() => {
-                        setNavigationLoadingState(itemKey, true);
-                        setTimeout(() => {
-                          setActiveTab(itemKey);
-                          updateBreadcrumbs(itemKey, item.label);
-                          setNavigationLoadingState(itemKey, false);
-                        }, 150);
-                      }}
-                      className="w-full justify-start text-xs"
-                      style={activeTab === itemKey ? { 
-                        backgroundColor: 'var(--primary-color)', 
-                        borderColor: 'var(--primary-color)',
-                        color: 'white'
-                      } : {}}
-                    >
-                      {navigationLoading.has(itemKey) ? (
-                        <div className="w-3 h-3 mr-2 border border-gray-400 border-t-transparent rounded-full animate-spin" />
-                      ) : (
-                        <item.icon className="w-3 h-3 mr-2" />
-                      )}
-                      {item.label}
-                    </Button>
-                  );
-                })}
-              </div>
-              {/* Visual Divider (Enhancement #2) */}
-              <div className="my-3 border-t border-gray-200 dark:border-gray-700"></div>
-            </div>
-          )}
+
           
           <div className="space-y-1">
             {navigationSections.map((section) => (
@@ -10636,35 +10578,10 @@ export default function EnterpriseDashboard() {
                     )}
                   </div>
                   
-                  {!sidebarCollapsed && (
-                    <div className="flex items-center space-x-1">
-                      {/* Favorite button for sections (Enhancement #1) */}
-                      {section.key && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            toggleFavorite(section.key);
-                          }}
-                          className="p-0 w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity"
-                        >
-                          <Star 
-                            className={`w-3 h-3 ${
-                              favoriteItems.has(section.key) 
-                                ? 'text-yellow-500 fill-current' 
-                                : 'text-gray-400'
-                            }`} 
-                          />
-                        </Button>
-                      )}
-                      
-                      {section.items && (
-                        <ChevronDown className={`w-3 h-3 transition-transform ${
-                          expandedSections.includes(section.id) ? 'transform rotate-180' : ''
-                        }`} />
-                      )}
-                    </div>
+                  {!sidebarCollapsed && section.items && (
+                    <ChevronDown className={`w-3 h-3 transition-transform ${
+                      expandedSections.includes(section.id) ? 'transform rotate-180' : ''
+                    }`} />
                   )}
                 </Button>
 
@@ -10727,26 +10644,7 @@ export default function EnterpriseDashboard() {
                             {!sidebarCollapsed && item.label}
                           </div>
                           
-                          {/* Favorite button for sub-items (Enhancement #1) */}
-                          {!sidebarCollapsed && (
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                toggleFavorite(item.key);
-                              }}
-                              className="p-0 w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity"
-                            >
-                              <Star 
-                                className={`w-3 h-3 ${
-                                  favoriteItems.has(item.key) 
-                                    ? 'text-yellow-500 fill-current' 
-                                    : 'text-gray-400'
-                                }`} 
-                              />
-                            </Button>
-                          )}
+
                         </Button>
                       ))}
                     </div>
@@ -11229,7 +11127,7 @@ export default function EnterpriseDashboard() {
                 <h4 className="font-medium text-gray-900 dark:text-white mb-2">Quick Access</h4>
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Favorites 1-5</span>
+                    <span className="text-gray-600 dark:text-gray-400">Quick Navigation 1-5</span>
                     <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">Ctrl+1-5</kbd>
                   </div>
                   <div className="flex justify-between">
