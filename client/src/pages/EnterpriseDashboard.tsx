@@ -10473,11 +10473,19 @@ export default function EnterpriseDashboard() {
             variant="ghost"
             size="sm"
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            className="p-2 flex-shrink-0"
+            className={`p-2 flex-shrink-0 transition-all duration-200 ${
+              sidebarCollapsed 
+                ? 'hover:bg-blue-50 dark:hover:bg-blue-900/20 border border-blue-200 dark:border-blue-700 bg-blue-50/50 dark:bg-blue-900/10' 
+                : 'hover:bg-gray-100 dark:hover:bg-gray-700'
+            }`}
             aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             title={sidebarCollapsed ? "Expand sidebar (Ctrl+B)" : "Collapse sidebar (Ctrl+B)"}
           >
-            {sidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+            {sidebarCollapsed ? (
+              <ChevronRight className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            ) : (
+              <ChevronLeft className="w-4 h-4" />
+            )}
           </Button>
         </div>
 
@@ -10528,8 +10536,6 @@ export default function EnterpriseDashboard() {
 
         {/* Navigation */}
         <nav className="flex-1 p-4 overflow-y-auto">
-
-          
           <div className="space-y-1">
             {navigationSections.map((section) => (
               <div key={section.id} className="space-y-1">
@@ -10659,6 +10665,21 @@ export default function EnterpriseDashboard() {
             ))}
           </div>
         </nav>
+
+        {/* Floating Expand Button for Collapsed Sidebar */}
+        {sidebarCollapsed && (
+          <div className="p-4 border-t border-gray-200 dark:border-gray-700">
+            <Button
+              onClick={() => setSidebarCollapsed(false)}
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white border-0 shadow-lg hover:shadow-xl transition-all duration-200 animate-pulse"
+              size="sm"
+              aria-label="Expand sidebar"
+              title="Expand sidebar (Ctrl+B)"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </Button>
+          </div>
+        )}
       </div>
 
       {/* Main Content */}
