@@ -10442,7 +10442,7 @@ export default function EnterpriseDashboard() {
       <div className="flex flex-1 bg-gray-50 dark:bg-gray-900 overflow-hidden w-full max-w-[1500px] mx-auto">
         {/* Sidebar - Optimized for 1500px layout */}
       <div 
-        className={`${sidebarCollapsed ? 'w-16' : 'w-72'} bg-white dark:bg-gray-800 shadow-xl border-r border-gray-200 dark:border-gray-700 transition-all duration-300 flex flex-col 
+        className={`${sidebarCollapsed ? 'w-16' : 'w-60'} bg-white dark:bg-gray-800 shadow-xl border-r border-gray-200 dark:border-gray-700 transition-all duration-300 flex flex-col 
         md:relative md:translate-x-0 z-30 flex-shrink-0
         ${!sidebarCollapsed ? 'block' : 'hidden md:block'}`}
         role="navigation"
