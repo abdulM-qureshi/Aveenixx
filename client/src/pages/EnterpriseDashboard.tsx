@@ -4216,28 +4216,252 @@ export default function EnterpriseDashboard() {
           </div>
         </div>
         
-        <div className="space-y-4">
-          <h4 className="text-lg font-semibold text-gray-900 dark:text-white">User Roles & Permissions</h4>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-              <h5 className="font-medium text-gray-900 dark:text-white">Super Admin</h5>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Full system access</p>
-              <div className="text-sm text-indigo-600 dark:text-indigo-400">5 users</div>
+        <div className="space-y-6">
+          <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+            <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">User Roles Overview</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                <h5 className="font-medium text-gray-900 dark:text-white">Super Admin</h5>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Full system access</p>
+                <div className="text-sm text-indigo-600 dark:text-indigo-400">5 users</div>
+              </div>
+              <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                <h5 className="font-medium text-gray-900 dark:text-white">Admin</h5>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Limited admin access</p>
+                <div className="text-sm text-indigo-600 dark:text-indigo-400">10 users</div>
+              </div>
+              <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                <h5 className="font-medium text-gray-900 dark:text-white">Vendor</h5>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Product & order management</p>
+                <div className="text-sm text-indigo-600 dark:text-indigo-400">127 users</div>
+              </div>
+              <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                <h5 className="font-medium text-gray-900 dark:text-white">Customer</h5>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Basic user access</p>
+                <div className="text-sm text-indigo-600 dark:text-indigo-400">2,705 users</div>
+              </div>
             </div>
-            <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-              <h5 className="font-medium text-gray-900 dark:text-white">Admin</h5>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Limited admin access</p>
-              <div className="text-sm text-indigo-600 dark:text-indigo-400">10 users</div>
+          </div>
+
+          <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+            <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Role Configuration & Permissions</h4>
+            <div className="space-y-4">
+              <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <h5 className="font-medium text-gray-900 dark:text-white">Super Admin Role</h5>
+                  <button className="text-sm bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700">
+                    Edit Permissions
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">System Administration</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">User Management</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Product Management</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Financial Access</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Database Management</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Module Configuration</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">API Access</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">All Sections</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <h5 className="font-medium text-gray-900 dark:text-white">Admin Role</h5>
+                  <button className="text-sm bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700">
+                    Edit Permissions
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Product Management</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Inventory Management</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Sales Management</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Basic User Management</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <XCircle className="w-4 h-4 text-red-500" />
+                    <span className="text-gray-600 dark:text-gray-400">System Administration</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <XCircle className="w-4 h-4 text-red-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Database Management</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <XCircle className="w-4 h-4 text-red-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Financial Access</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Reporting Access</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <h5 className="font-medium text-gray-900 dark:text-white">Vendor Role</h5>
+                  <button className="text-sm bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700">
+                    Edit Permissions
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Own Products Only</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Order Management</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Vendor Dashboard</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Analytics (Own Data)</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <XCircle className="w-4 h-4 text-red-500" />
+                    <span className="text-gray-600 dark:text-gray-400">System Administration</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <XCircle className="w-4 h-4 text-red-500" />
+                    <span className="text-gray-600 dark:text-gray-400">User Management</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <XCircle className="w-4 h-4 text-red-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Global Settings</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Payout Management</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <h5 className="font-medium text-gray-900 dark:text-white">Customer Role</h5>
+                  <button className="text-sm bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700">
+                    Edit Permissions
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Shopping & Orders</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Profile Management</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Wishlist & Favorites</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Reward System</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <XCircle className="w-4 h-4 text-red-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Admin Functions</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <XCircle className="w-4 h-4 text-red-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Product Management</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <XCircle className="w-4 h-4 text-red-500" />
+                    <span className="text-gray-600 dark:text-gray-400">System Settings</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-green-500" />
+                    <span className="text-gray-600 dark:text-gray-400">Support Access</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-              <h5 className="font-medium text-gray-900 dark:text-white">Vendor</h5>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Product & order management</p>
-              <div className="text-sm text-indigo-600 dark:text-indigo-400">127 users</div>
-            </div>
-            <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-              <h5 className="font-medium text-gray-900 dark:text-white">Customer</h5>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Basic user access</p>
-              <div className="text-sm text-indigo-600 dark:text-indigo-400">2,705 users</div>
+          </div>
+
+          <div>
+            <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">User Assignment & Management</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h5 className="font-medium text-gray-900 dark:text-white mb-3">Assign User Role</h5>
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">User Email</label>
+                    <input type="email" placeholder="user@example.com" className="w-full px-3 py-2 border border-gray-300 rounded-md" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Role</label>
+                    <select className="w-full px-3 py-2 border border-gray-300 rounded-md">
+                      <option>Customer</option>
+                      <option>Vendor</option>
+                      <option>Admin</option>
+                      <option>Super Admin</option>
+                    </select>
+                  </div>
+                  <button className="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700">
+                    Assign Role
+                  </button>
+                </div>
+              </div>
+              
+              <div>
+                <h5 className="font-medium text-gray-900 dark:text-white mb-3">Recent Role Changes</h5>
+                <div className="space-y-2">
+                  <div className="p-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+                    <div className="text-sm font-medium text-gray-900 dark:text-white">john@example.com</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400">Customer → Vendor • 2 hours ago</div>
+                  </div>
+                  <div className="p-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+                    <div className="text-sm font-medium text-gray-900 dark:text-white">sarah@example.com</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400">Admin → Super Admin • 1 day ago</div>
+                  </div>
+                  <div className="p-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+                    <div className="text-sm font-medium text-gray-900 dark:text-white">mike@example.com</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400">Customer → Admin • 3 days ago</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
