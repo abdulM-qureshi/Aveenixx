@@ -135,6 +135,7 @@ export default function EnterpriseDashboard() {
   const [activeCustomAppsTab, setActiveCustomAppsTab] = useState('appointments');
   const [activeBusinessAppsTab, setActiveBusinessAppsTab] = useState('ai-assistant');
   const [activeVendorTab, setActiveVendorTab] = useState('analytics');
+  const [activeSystemAdminTab, setActiveSystemAdminTab] = useState('products');
 
 
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -464,21 +465,8 @@ export default function EnterpriseDashboard() {
         id: 'admin',
         label: 'System Administration',
         icon: Shield,
-        roles: ['superadmin', 'admin'],
-        items: [
-          { icon: FileText, label: 'Auto Blogs', key: 'auto-blogs', roles: ['superadmin'] },
-          { icon: MessageSquare, label: 'Content Library', key: 'content-library', roles: ['superadmin', 'admin'] },
-          { icon: TrendingUp, label: 'SEO Tools', key: 'seo-tools', roles: ['superadmin', 'admin'] },
-          { icon: Database, label: 'Database', key: 'database', roles: ['superadmin'] },
-          { icon: Building, label: 'Module Management', key: 'module-management', roles: ['superadmin'] },
-          { icon: Settings, label: 'Platform Settings', key: 'platform-settings', roles: ['superadmin'] },
-          { icon: Package, label: 'Products', key: 'product-management', roles: ['superadmin'] },
-          { icon: Archive, label: 'Inventory', key: 'inventory-management', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: DollarSign, label: 'Sales', key: 'sales-management', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Shield, label: 'System Admin', key: 'system-admin', roles: ['superadmin'] },
-          { icon: Activity, label: 'System Logs', key: 'system-logs', roles: ['superadmin', 'admin'] },
-          { icon: Users, label: 'User Management', key: 'user-management', roles: ['superadmin', 'admin'] }
-        ]
+        key: 'system-administration',
+        roles: ['superadmin', 'admin']
       },
 
     ];
@@ -4071,6 +4059,226 @@ export default function EnterpriseDashboard() {
     </div>
   );
 
+  const renderSystemAdministration = () => {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        {/* Deep Indigo/Purple Gradient Header Banner */}
+        <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 text-white p-8 rounded-lg mb-8">
+          <div className="flex items-center space-x-4 mb-4">
+            <div className="bg-white/20 p-3 rounded-lg">
+              <Shield className="w-8 h-8" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold">System Administration</h1>
+              <p className="text-indigo-100 mt-2">Manage platform settings, users, database, and system operations</p>
+            </div>
+          </div>
+        </div>
+
+        {/* System Admin Metrics Cards */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-indigo-200 dark:border-indigo-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">System Health</p>
+                <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">98.5%</p>
+              </div>
+              <Activity className="w-5 h-5 text-indigo-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-indigo-200 dark:border-indigo-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Active Users</p>
+                <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">2,847</p>
+              </div>
+              <Users className="w-5 h-5 text-indigo-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-indigo-200 dark:border-indigo-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Database Size</p>
+                <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">2.4 GB</p>
+              </div>
+              <Database className="w-5 h-5 text-indigo-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-indigo-200 dark:border-indigo-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Security Score</p>
+                <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">9.2/10</p>
+              </div>
+              <Shield className="w-5 h-5 text-indigo-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-indigo-200 dark:border-indigo-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Active Modules</p>
+                <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">12/15</p>
+              </div>
+              <Building className="w-5 h-5 text-indigo-500" />
+            </div>
+          </div>
+        </div>
+
+        {/* Tab Navigation */}
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+          <div className="border-b border-gray-200 dark:border-gray-700">
+            <nav className="flex space-x-8 px-6">
+              {[
+                { id: 'products', label: 'Products', icon: Package },
+                { id: 'inventory', label: 'Inventory', icon: Archive },
+                { id: 'sales', label: 'Sales', icon: DollarSign },
+                { id: 'user-management', label: 'User Management', icon: Users },
+                { id: 'platform-settings', label: 'Platform Settings', icon: Settings },
+                { id: 'database', label: 'Database', icon: Database },
+                { id: 'system-logs', label: 'System Logs', icon: Activity },
+                { id: 'module-management', label: 'Module Management', icon: Building }
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveSystemAdminTab(tab.id)}
+                  className={`flex items-center space-x-2 py-4 px-2 border-b-2 font-medium text-sm ${
+                    activeSystemAdminTab === tab.id
+                      ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
+                  }`}
+                >
+                  <tab.icon className="w-4 h-4" />
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          {/* Tab Content */}
+          <div className="p-6">
+            {activeSystemAdminTab === 'products' && renderSystemAdminProducts()}
+            {activeSystemAdminTab === 'inventory' && renderSystemAdminInventory()}
+            {activeSystemAdminTab === 'sales' && renderSystemAdminSales()}
+            {activeSystemAdminTab === 'user-management' && renderSystemAdminUserManagement()}
+            {activeSystemAdminTab === 'platform-settings' && renderSystemAdminPlatformSettings()}
+            {activeSystemAdminTab === 'database' && renderSystemAdminDatabase()}
+            {activeSystemAdminTab === 'system-logs' && renderSystemAdminSystemLogs()}
+            {activeSystemAdminTab === 'module-management' && renderSystemAdminModuleManagement()}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // System Administration Tab Render Functions
+  const renderSystemAdminProducts = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Product Management</h3>
+      <p className="text-gray-600 dark:text-gray-400">Access the complete product management system with import, approval workflow, and catalog management.</p>
+      <button 
+        onClick={() => setActiveTab('product-management')}
+        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
+      >
+        Open Product Management
+      </button>
+    </div>
+  );
+
+  const renderSystemAdminInventory = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Inventory Management</h3>
+      <p className="text-gray-600 dark:text-gray-400">Manage inventory levels, stock locations, and supply chain operations.</p>
+      <button 
+        onClick={() => setActiveTab('inventory-management')}
+        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
+      >
+        Open Inventory Management
+      </button>
+    </div>
+  );
+
+  const renderSystemAdminSales = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Sales Management</h3>
+      <p className="text-gray-600 dark:text-gray-400">Track sales performance, manage orders, and analyze revenue data.</p>
+      <button 
+        onClick={() => setActiveTab('sales-management')}
+        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
+      >
+        Open Sales Management
+      </button>
+    </div>
+  );
+
+  const renderSystemAdminUserManagement = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">User Management</h3>
+      <p className="text-gray-600 dark:text-gray-400">Manage user accounts, roles, permissions, and access controls.</p>
+      <button 
+        onClick={() => setActiveTab('user-management')}
+        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
+      >
+        Open User Management
+      </button>
+    </div>
+  );
+
+  const renderSystemAdminPlatformSettings = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Platform Settings</h3>
+      <p className="text-gray-600 dark:text-gray-400">Configure global platform settings, integrations, and system preferences.</p>
+      <button 
+        onClick={() => setActiveTab('platform-settings')}
+        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
+      >
+        Open Platform Settings
+      </button>
+    </div>
+  );
+
+  const renderSystemAdminDatabase = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Database Management</h3>
+      <p className="text-gray-600 dark:text-gray-400">Monitor database performance, manage backups, and view system statistics.</p>
+      <button 
+        onClick={() => setActiveTab('database')}
+        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
+      >
+        Open Database Tools
+      </button>
+    </div>
+  );
+
+  const renderSystemAdminSystemLogs = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">System Logs</h3>
+      <p className="text-gray-600 dark:text-gray-400">View system activity logs, error reports, and audit trails.</p>
+      <button 
+        onClick={() => setActiveTab('system-logs')}
+        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
+      >
+        Open System Logs
+      </button>
+    </div>
+  );
+
+  const renderSystemAdminModuleManagement = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Module Management</h3>
+      <p className="text-gray-600 dark:text-gray-400">Enable, disable, and configure platform modules and extensions.</p>
+      <button 
+        onClick={() => setActiveTab('module-management')}
+        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
+      >
+        Open Module Management
+      </button>
+    </div>
+  );
+
   const renderMyAccount = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -4248,6 +4456,7 @@ export default function EnterpriseDashboard() {
       case 'seo-tools': return renderSeoTools();
       // Settings main view
       case 'settings': return renderSettings();
+      case 'system-administration': return renderSystemAdministration();
       case 'help-support': return renderHelpSupport();
       case 'rewards-tasks': return renderRewardsAndTasks();
       default: return renderDashboardModule();
