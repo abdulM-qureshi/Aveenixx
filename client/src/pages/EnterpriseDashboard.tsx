@@ -3619,7 +3619,7 @@ export default function EnterpriseDashboard() {
           </div>
 
           {/* Tab Content */}
-          <div className="p-4">
+          <div className="p-6">
             {activeBusinessAppsTab === 'ai-assistant' && renderAIAssistant()}
             {activeBusinessAppsTab === 'calendar' && renderCalendar()}
             {activeBusinessAppsTab === 'crm' && renderCRM()}
@@ -6255,7 +6255,7 @@ export default function EnterpriseDashboard() {
 
   const renderEmailMarketing = () => (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Email Marketing</h2>
         <div className="flex space-x-3">
           <Button variant="outline" className="flex items-center">
@@ -6269,44 +6269,44 @@ export default function EnterpriseDashboard() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Total Subscribers</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Subscribers</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-blue-600">12,456</div>
-            <div className="text-xs text-gray-500">+234 this month</div>
+          <CardContent className="pt-0">
+            <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">12,456</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">+234 this month</div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Open Rate</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600 dark:text-gray-400">Open Rate</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-green-600">28.5%</div>
-            <div className="text-xs text-gray-500">+2.1% improvement</div>
+          <CardContent className="pt-0">
+            <div className="text-2xl font-bold text-green-600 dark:text-green-400">28.5%</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">+2.1% improvement</div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Click Rate</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600 dark:text-gray-400">Click Rate</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-purple-600">4.2%</div>
-            <div className="text-xs text-gray-500">+0.8% improvement</div>
+          <CardContent className="pt-0">
+            <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">4.2%</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">+0.8% improvement</div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Campaigns Sent</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600 dark:text-gray-400">Campaigns Sent</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-orange-600">47</div>
-            <div className="text-xs text-gray-500">This month</div>
+          <CardContent className="pt-0">
+            <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">47</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">This month</div>
           </CardContent>
         </Card>
       </div>
@@ -11014,7 +11014,7 @@ export default function EnterpriseDashboard() {
             aria-label="Dashboard content"
             tabIndex={-1}
           >
-            <div className="max-w-[1200px] mx-auto">
+            <div className="max-w-[1200px] mx-auto h-full">
               {renderContent()}
             </div>
           </main>
