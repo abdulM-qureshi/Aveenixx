@@ -12,7 +12,7 @@ import SalesDashboard from './SalesDashboard';
 import OrdersManagement from './OrdersManagement';
 import ReturnsManagement from './ReturnsManagement';
 import MyOrders from './MyOrders';
-import DashboardModule from './DashboardModule';
+import DashboardModuleSimple from './DashboardModuleSimple';
 import { 
   LayoutDashboard, 
   ShoppingCart, 
@@ -5080,7 +5080,7 @@ export default function EnterpriseDashboard() {
   };
 
   const renderDashboardModule = () => {
-    return <DashboardModule />;
+    return <DashboardModuleSimple />;
   };
 
   const renderContent = () => {
@@ -10435,36 +10435,36 @@ export default function EnterpriseDashboard() {
   }
 
   return (
-    <div className="h-screen bg-gray-100 dark:bg-gray-900 flex flex-col overflow-hidden">
+    <div className="h-screen bg-gray-50 dark:bg-gray-900 flex flex-col overflow-hidden">
       {/* Header Utility Bar */}
       <HeaderUtility />
       
-      <div className="flex flex-1 bg-gray-100 dark:bg-gray-900 overflow-hidden w-full">
-        {/* Sidebar */}
+      <div className="flex flex-1 bg-gray-50 dark:bg-gray-900 overflow-hidden w-full max-w-[1500px] mx-auto">
+        {/* Sidebar - Optimized for 1500px layout */}
       <div 
-        className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-gray-50 dark:bg-gray-800 shadow-lg transition-all duration-300 flex flex-col 
+        className={`${sidebarCollapsed ? 'w-16' : 'w-72'} bg-white dark:bg-gray-800 shadow-xl border-r border-gray-200 dark:border-gray-700 transition-all duration-300 flex flex-col 
         md:relative md:translate-x-0 z-30 flex-shrink-0
         ${!sidebarCollapsed ? 'block' : 'hidden md:block'}`}
         role="navigation"
         aria-label="Main navigation"
         aria-expanded={!sidebarCollapsed}
       >
-        {/* Sidebar Header */}
-        <div className="h-16 px-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+        {/* Sidebar Header - Enhanced for 1500px layout */}
+        <div className="h-16 px-6 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between bg-gradient-to-r from-gray-50 to-white dark:from-gray-800 dark:to-gray-700">
           {!sidebarCollapsed && (
             <div className="flex items-center">
-              <div className="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold">
+              <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 via-orange-500 to-red-500 rounded-xl flex items-center justify-center text-white font-bold shadow-lg">
                 A
               </div>
-              <div className="ml-2 flex flex-col">
-                <span className="text-lg font-semibold text-gray-900 dark:text-white leading-tight">AVEENIX</span>
-                <span className="text-sm text-gray-500 dark:text-gray-400 leading-tight ml-12">Hub</span>
+              <div className="ml-3 flex flex-col">
+                <span className="text-xl font-bold text-gray-900 dark:text-white leading-tight tracking-tight">AVEENIX</span>
+                <span className="text-sm font-medium text-orange-600 dark:text-orange-400 leading-tight">Enterprise Hub</span>
               </div>
             </div>
           )}
           {sidebarCollapsed && (
             <div className="flex items-center justify-center w-full">
-              <div className="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold">
+              <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 via-orange-500 to-red-500 rounded-xl flex items-center justify-center text-white font-bold shadow-lg">
                 A
               </div>
             </div>
@@ -10672,9 +10672,9 @@ export default function EnterpriseDashboard() {
       )}
 
       <div className="flex-1 flex flex-col min-h-0 overflow-hidden w-full">
-          {/* Enhanced Top Header with Mobile Toggle (Enhancement #7) */}
-          <header className="bg-gray-50 dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
-            <div className="flex items-center justify-between h-16 px-4 md:px-6">
+          {/* Enhanced Top Header with Mobile Toggle - Optimized for 1500px */}
+          <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
+            <div className="flex items-center justify-between h-16 px-6 md:px-8">
             {/* Mobile Menu Button (Enhancement #7) */}
             <div className="flex items-center md:hidden">
               <Button
@@ -10998,14 +10998,16 @@ export default function EnterpriseDashboard() {
           </div>
         </header>
 
-          {/* Enhanced Main Content Area (Enhancement #7 & #10) */}
+          {/* Enhanced Main Content Area - Optimized for 1500px layout */}
           <main 
-            className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-4 md:p-6 w-full"
+            className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-6 md:p-8 w-full bg-gray-50 dark:bg-gray-900"
             role="main"
             aria-label="Dashboard content"
             tabIndex={-1}
           >
-            {renderContent()}
+            <div className="max-w-[1200px] mx-auto">
+              {renderContent()}
+            </div>
           </main>
 
           {/* Footer - Within Main Content Area */}

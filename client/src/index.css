@@ -65,9 +65,148 @@ body {
   box-sizing: border-box;
 }
 
-/* Smooth theme color transitions */
+/* Enhanced color system for 1500px dashboard layout */
 :root {
   --theme-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Dashboard Layout Colors */
+  --dashboard-bg: #f9fafb;
+  --dashboard-sidebar: #ffffff;
+  --dashboard-header: #ffffff;
+  --dashboard-content: #f3f4f6;
+  --dashboard-card: #ffffff;
+  
+  /* Enhanced Text Colors */
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  
+  /* Enhanced Border Colors */
+  --border-light: #e5e7eb;
+  --border-medium: #d1d5db;
+  --border-strong: #9ca3af;
+  
+  /* Brand Colors - Enhanced */
+  --primary-yellow: #fbbf24;
+  --primary-orange: #ea580c;
+  --accent-red: #dc2626;
+  
+  /* Section Theme Colors */
+  --analytics-color: #3b82f6;
+  --sales-color: #10b981;
+  --inventory-color: #f59e0b;
+  --customers-color: #8b5cf6;
+  --directory-color: #ea580c;
+}
+
+.dark {
+  /* Dark Mode Dashboard Colors */
+  --dashboard-bg: #0f172a;
+  --dashboard-sidebar: #1e293b;
+  --dashboard-header: #1e293b;
+  --dashboard-content: #0f172a;
+  --dashboard-card: #1e293b;
+  
+  /* Dark Mode Text Colors */
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  
+  /* Dark Mode Border Colors */
+  --border-light: #334155;
+  --border-medium: #475569;
+  --border-strong: #64748b;
+}
+
+/* Enhanced dashboard grid system for 1500px layout */
+.dashboard-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.dashboard-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.dashboard-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dashboard-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-grid-4,
+  .dashboard-grid-3,
+  .dashboard-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Enhanced section headers with colored underlines */
+.section-header {
+  position: relative;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 3rem;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--primary-orange), var(--primary-yellow));
+}
+
+.section-header-analytics::after {
+  background: var(--analytics-color);
+}
+
+.section-header-sales::after {
+  background: var(--sales-color);
+}
+
+.section-header-inventory::after {
+  background: var(--inventory-color);
+}
+
+.section-header-customers::after {
+  background: var(--customers-color);
+}
+
+.section-header-directory::after {
+  background: var(--directory-color);
+}
+
+/* Enhanced cards for 1500px layout */
+.dashboard-card {
+  background: var(--dashboard-card);
+  border: 1px solid var(--border-light);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dashboard-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  border-color: var(--border-medium);
 }
 
 /* Prevent transition on page load */
