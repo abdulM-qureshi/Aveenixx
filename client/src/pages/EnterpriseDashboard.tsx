@@ -3605,7 +3605,7 @@ export default function EnterpriseDashboard() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveBusinessAppsTab(tab.id)}
-                  className={`flex items-center space-x-2 py-3 px-2 border-b-2 font-medium text-sm ${
+                  className={`flex items-center space-x-2 py-3 px-2 border-b-2 font-medium text-sm transition-colors ${
                     activeBusinessAppsTab === tab.id
                       ? 'border-teal-500 text-teal-600 dark:text-teal-400'
                       : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
@@ -6075,41 +6075,44 @@ export default function EnterpriseDashboard() {
             <Search className="w-4 h-4 mr-2" />
             Find Invoice
           </Button>
-          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+          <Button 
+            className="flex items-center text-black hover:text-black" 
+            style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+          >
             <Plus className="w-4 h-4 mr-2" />
             New Invoice
           </Button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Total Revenue</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Revenue</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-green-600">$45,678</div>
-            <div className="text-xs text-gray-500">+12% this month</div>
+          <CardContent className="pt-0">
+            <div className="text-2xl font-bold text-green-600 dark:text-green-400">$45,678</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">+12% this month</div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Outstanding</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600 dark:text-gray-400">Outstanding</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-orange-600">$8,420</div>
-            <div className="text-xs text-gray-500">5 invoices</div>
+          <CardContent className="pt-0">
+            <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">$8,420</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">5 invoices</div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Overdue</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600 dark:text-gray-400">Overdue</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-red-600">$2,145</div>
-            <div className="text-xs text-gray-500">2 invoices</div>
+          <CardContent className="pt-0">
+            <div className="text-2xl font-bold text-red-600 dark:text-red-400">$2,145</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">2 invoices</div>
           </CardContent>
         </Card>
 
@@ -6262,7 +6265,10 @@ export default function EnterpriseDashboard() {
             <Mail className="w-4 h-4 mr-2" />
             Templates
           </Button>
-          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+          <Button 
+            className="flex items-center text-black hover:text-black" 
+            style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+          >
             <Plus className="w-4 h-4 mr-2" />
             New Campaign
           </Button>
@@ -7237,41 +7243,44 @@ export default function EnterpriseDashboard() {
             <MapPin className="w-4 h-4 mr-2" />
             View Map
           </Button>
-          <Button className="flex items-center" style={{ backgroundColor: 'var(--primary-color)' }}>
+          <Button 
+            className="flex items-center text-black hover:text-black" 
+            style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}
+          >
             <Plus className="w-4 h-4 mr-2" />
             Add Business
           </Button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Local Businesses</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600 dark:text-gray-400">Local Businesses</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-blue-600">567</div>
-            <div className="text-xs text-gray-500">In your area</div>
+          <CardContent className="pt-0">
+            <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">567</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">In your area</div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Verified Locations</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600 dark:text-gray-400">Verified Locations</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-green-600">432</div>
-            <div className="text-xs text-gray-500">76.2% verified</div>
+          <CardContent className="pt-0">
+            <div className="text-2xl font-bold text-green-600 dark:text-green-400">432</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">76.2% verified</div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="text-sm">Average Rating</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600 dark:text-gray-400">Average Rating</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-yellow-600">4.3</div>
-            <div className="text-xs text-gray-500">Based on 1,234 reviews</div>
+          <CardContent className="pt-0">
+            <div className="text-2xl font-bold text-yellow-600 dark:text-yellow-400">4.3</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">Based on 1,234 reviews</div>
           </CardContent>
         </Card>
 
