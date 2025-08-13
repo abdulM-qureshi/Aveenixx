@@ -3900,9 +3900,9 @@ export default function ProductManagement() {
                       ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                           {previewProducts.map((product: any) => (
-                            <Card key={product.wooId} className="hover:shadow-md transition-shadow">
-                              <CardContent className="p-4">
-                                <div className="flex items-start gap-3">
+                            <Card key={product.wooId} className="hover:shadow-md transition-shadow preview-product-card">
+                              <CardContent className="p-4 card-content">
+                                <div className="flex items-start gap-3 mb-4">
                                   <div className="flex items-center">
                                     <input
                                       type="checkbox"
@@ -3914,90 +3914,97 @@ export default function ProductManagement() {
                                   <img
                                     src={product.image || '/placeholder-product.jpg'}
                                     alt={product.name}
-                                    className="w-16 h-16 object-cover rounded-lg"
+                                    className="preview-product-image"
                                   />
-                                  <div className="flex-1 min-w-0">
-                                    <h4 className="font-medium text-sm mb-1 truncate">{product.name}</h4>
-                                    
-                                    {/* Original WooCommerce Category */}
-                                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{product.category}</p>
-                                    
-                                    {/* AI Category Suggestion Section */}
-                                    {product.aiSuggestedCategory && (
-                                      <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-2 mb-2">
-                                        <div className="flex items-center gap-2 mb-1">
-                                          <Brain className="w-3 h-3 text-blue-600" />
-                                          <span className="text-xs font-medium text-blue-800 dark:text-blue-200">AI Suggestion</span>
-                                          <Badge 
-                                            variant="outline" 
-                                            className={`text-xs ${
-                                              product.confidenceScore >= 80 ? 'bg-green-100 text-green-800 border-green-300' :
-                                              product.confidenceScore >= 60 ? 'bg-yellow-100 text-yellow-800 border-yellow-300' :
-                                              'bg-red-100 text-red-800 border-red-300'
-                                            }`}
-                                          >
-                                            {product.confidenceScore >= 80 ? 'High' : 
-                                             product.confidenceScore >= 60 ? 'Medium' : 'Low'} Confidence
-                                          </Badge>
-                                        </div>
-                                        <p className="text-xs text-blue-700 dark:text-blue-300 font-medium">
-                                          → {product.aiSuggestedCategory}
-                                        </p>
-                                        {product.confidenceScore && (
-                                          <p className="text-xs text-blue-600 dark:text-blue-400">
-                                            {product.confidenceScore}% confidence
-                                          </p>
-                                        )}
-                                        {product.requiresReview && (
-                                          <div className="flex items-center gap-1 mt-1">
-                                            <AlertTriangle className="w-3 h-3 text-orange-500" />
-                                            <span className="text-xs text-orange-600 dark:text-orange-400">
-                                              Requires manual review
-                                            </span>
-                                          </div>
-                                        )}
-                                      </div>
-                                    )}
-                                    
-                                    <p className="text-sm font-semibold mb-2" style={{ color: 'var(--primary-color)' }}>
-                                      ${product.price}
-                                    </p>
-                                    <div className="flex items-center gap-2 mb-2">
-                                      <Badge 
-                                        variant={product.status === 'new' ? 'default' : product.status === 'updated' ? 'secondary' : 'outline'}
-                                        className="text-xs"
-                                      >
-                                        {product.status === 'new' ? 'New' : product.status === 'updated' ? 'Updated' : 'Already Imported'}
-                                      </Badge>
-                                      <Badge variant="outline" className="text-xs">
-                                        {product.type}
-                                      </Badge>
-                                      
-                                      {/* Smart Categorization Badge */}
+                                  <div className="preview-product-content">
+                                    {/* Fixed Top Section */}
+                                    <div className="mb-2">
+                                      <h4 className="font-medium text-sm mb-1 line-clamp-2 leading-tight">{product.name}</h4>
+                                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{product.category}</p>
+                                      <p className="text-sm font-semibold" style={{ color: 'var(--primary-color)' }}>
+                                        ${product.price}
+                                      </p>
+                                    </div>
+
+                                    {/* Variable Content Section */}
+                                    <div className="flex-1 space-y-2">
+                                      {/* AI Category Suggestion Section */}
                                       {product.aiSuggestedCategory && (
-                                        <Badge className="text-xs bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
-                                          <Zap className="w-3 h-3 mr-1" />
-                                          Smart
-                                        </Badge>
-                                      )}
-                                      
-                                      {/* Automation Action Badge */}
-                                      {product.automationAction && product.automationAction !== 'manual-review' && (
-                                        <Badge 
-                                          className={`text-xs ${
-                                            product.automationAction === 'auto-approve' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
-                                            product.automationAction === 'auto-pending' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200' :
-                                            'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200'
-                                          }`}
-                                        >
-                                          {product.automationAction === 'auto-approve' ? '🚀 Auto-Approve' :
-                                           product.automationAction === 'auto-pending' ? '⏳ Auto-Pending' : 'Manual'}
-                                        </Badge>
+                                        <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-2">
+                                          <div className="flex items-center gap-2 mb-1">
+                                            <Brain className="w-3 h-3 text-blue-600" />
+                                            <span className="text-xs font-medium text-blue-800 dark:text-blue-200">AI Suggestion</span>
+                                            <Badge 
+                                              variant="outline" 
+                                              className={`text-xs ${
+                                                product.confidenceScore >= 80 ? 'bg-green-100 text-green-800 border-green-300' :
+                                                product.confidenceScore >= 60 ? 'bg-yellow-100 text-yellow-800 border-yellow-300' :
+                                                'bg-red-100 text-red-800 border-red-300'
+                                              }`}
+                                            >
+                                              {product.confidenceScore >= 80 ? 'High' : 
+                                               product.confidenceScore >= 60 ? 'Medium' : 'Low'} Confidence
+                                            </Badge>
+                                          </div>
+                                          <p className="text-xs text-blue-700 dark:text-blue-300 font-medium">
+                                            → {product.aiSuggestedCategory}
+                                          </p>
+                                          {product.confidenceScore && (
+                                            <p className="text-xs text-blue-600 dark:text-blue-400">
+                                              {product.confidenceScore}% confidence
+                                            </p>
+                                          )}
+                                          {product.requiresReview && (
+                                            <div className="flex items-center gap-1 mt-1">
+                                              <AlertTriangle className="w-3 h-3 text-orange-500" />
+                                              <span className="text-xs text-orange-600 dark:text-orange-400">
+                                                Requires manual review
+                                              </span>
+                                            </div>
+                                          )}
+                                        </div>
                                       )}
                                     </div>
-                                    <p className="text-xs text-gray-500">
-                                      Stock: {product.stockStatus}
-                                    </p>
+
+                                    {/* Fixed Bottom Section */}
+                                    <div className="mt-auto pt-2 space-y-2">
+                                      <div className="flex items-center gap-1 flex-wrap">
+                                        <Badge 
+                                          variant={product.status === 'new' ? 'default' : product.status === 'updated' ? 'secondary' : 'outline'}
+                                          className="text-xs"
+                                        >
+                                          {product.status === 'new' ? 'New' : product.status === 'updated' ? 'Updated' : 'Already Imported'}
+                                        </Badge>
+                                        <Badge variant="outline" className="text-xs">
+                                          {product.type}
+                                        </Badge>
+                                        
+                                        {/* Smart Categorization Badge */}
+                                        {product.aiSuggestedCategory && (
+                                          <Badge className="text-xs bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
+                                            <Zap className="w-3 h-3 mr-1" />
+                                            Smart
+                                          </Badge>
+                                        )}
+                                        
+                                        {/* Automation Action Badge */}
+                                        {product.automationAction && product.automationAction !== 'manual-review' && (
+                                          <Badge 
+                                            className={`text-xs ${
+                                              product.automationAction === 'auto-approve' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
+                                              product.automationAction === 'auto-pending' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200' :
+                                              'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200'
+                                            }`}
+                                          >
+                                            {product.automationAction === 'auto-approve' ? 'Auto-Approve' :
+                                             product.automationAction === 'auto-pending' ? 'Auto-Pending' : 'Manual'}
+                                          </Badge>
+                                        )}
+                                      </div>
+                                      <p className="text-xs text-gray-500">
+                                        Stock: {product.stockStatus}
+                                      </p>
+                                    </div>
                                   </div>
                                 </div>
                               </CardContent>

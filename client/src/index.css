@@ -12,6 +12,36 @@
   overflow: hidden;
 }
 
+/* Product card consistency fixes */
+.preview-product-card {
+  min-height: 300px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-product-card .card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-product-image {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.preview-product-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 /* Layout and scrolling optimizations */
 html {
   scroll-behavior: smooth;
