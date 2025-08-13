@@ -129,6 +129,7 @@ export default function EnterpriseDashboard() {
   const [refreshInterval, setRefreshInterval] = useState(30000);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [activeSettingsTab, setActiveSettingsTab] = useState('general');
+  const [activeMyAccountTab, setActiveMyAccountTab] = useState('profile');
 
 
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -472,13 +473,8 @@ export default function EnterpriseDashboard() {
         id: 'account',
         label: 'My Account',
         icon: User,
-        items: [
-          { icon: MapPin, label: 'Addresses', key: 'addresses', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: HelpCircle, label: 'Help & Support', key: 'help-support', roles: ['all'] },
-          { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: User, label: 'Profile', key: 'profile', roles: ['all'] },
-          { icon: Target, label: 'Rewards & Tasks', key: 'rewards-tasks', roles: ['all'] }
-        ]
+        key: 'my-account',
+        roles: ['all']
       },
 
       // Settings
@@ -3488,6 +3484,115 @@ export default function EnterpriseDashboard() {
     );
   };
 
+  const renderMyAccount = () => {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        {/* Blue/Cyan Gradient Header Banner */}
+        <div className="bg-gradient-to-r from-blue-500 via-blue-600 to-cyan-500 text-white p-8 rounded-lg mb-8">
+          <div className="flex items-center space-x-4 mb-4">
+            <div className="bg-white/20 p-3 rounded-lg">
+              <User className="w-8 h-8" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold">My Account</h1>
+              <p className="text-blue-100 mt-2">Manage your personal information, preferences, and account settings</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Account Metrics Cards */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Total Orders</p>
+                <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">23</p>
+              </div>
+              <ShoppingCart className="w-5 h-5 text-blue-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Account Age</p>
+                <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">2.5Y</p>
+              </div>
+              <Calendar className="w-5 h-5 text-blue-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Reward Points</p>
+                <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">1,250</p>
+              </div>
+              <Star className="w-5 h-5 text-blue-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Total Spent</p>
+                <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">$2,145</p>
+              </div>
+              <DollarSign className="w-5 h-5 text-blue-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Last Login</p>
+                <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">Today</p>
+              </div>
+              <Clock className="w-5 h-5 text-blue-500" />
+            </div>
+          </div>
+        </div>
+
+        {/* Tab Navigation */}
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+          <div className="border-b border-gray-200 dark:border-gray-700">
+            <nav className="flex space-x-8 px-6">
+              {[
+                { id: 'profile', label: 'Profile', icon: User },
+                { id: 'addresses', label: 'Addresses', icon: MapPin },
+                { id: 'payment-methods', label: 'Payment Methods', icon: CreditCard },
+                { id: 'help-support', label: 'Help & Support', icon: HelpCircle },
+                { id: 'rewards-tasks', label: 'Rewards & Tasks', icon: Target }
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveMyAccountTab(tab.id)}
+                  className={`flex items-center space-x-2 py-4 px-2 border-b-2 font-medium text-sm ${
+                    activeMyAccountTab === tab.id
+                      ? 'border-blue-500 text-blue-600 dark:text-blue-400'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
+                  }`}
+                >
+                  <tab.icon className="w-4 h-4" />
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          {/* Tab Content */}
+          <div className="p-6">
+            {activeMyAccountTab === 'profile' && renderProfile()}
+            {activeMyAccountTab === 'addresses' && renderAddresses()}
+            {activeMyAccountTab === 'payment-methods' && renderPaymentMethods()}
+            {activeMyAccountTab === 'help-support' && renderHelpSupport()}
+            {activeMyAccountTab === 'rewards-tasks' && renderRewardsAndTasks()}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   const renderDashboardModule = () => {
     return <DashboardModule />;
   };
@@ -3524,6 +3629,7 @@ export default function EnterpriseDashboard() {
       case 'claims': return renderClaims();
       case 'commission': return renderCommission();
 
+      case 'my-account': return renderMyAccount();
       case 'profile': return renderProfile();
       case 'addresses': return renderAddresses();
       case 'payment-methods': return renderPaymentMethods();
