@@ -3930,38 +3930,33 @@ export default function ProductManagement() {
 
                                 {/* Body Section - Variable Content */}
                                 <div className="preview-product-body">
-                                  {/* AI Category Suggestion Section */}
+                                  {/* AI Category Suggestion Section - Compact */}
                                   {product.aiSuggestedCategory && (
-                                    <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-2 mb-3">
-                                      <div className="flex items-center gap-2 mb-1">
-                                        <Brain className="w-3 h-3 text-blue-600" />
-                                        <span className="text-xs font-medium text-blue-800 dark:text-blue-200">AI Suggestion</span>
+                                    <div className="preview-ai-suggestion bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-md p-2">
+                                      <div className="flex items-center justify-between gap-2 mb-1">
+                                        <div className="flex items-center gap-1">
+                                          <Brain className="w-3 h-3 text-blue-600" />
+                                          <span className="text-xs font-medium text-blue-800 dark:text-blue-200">AI Suggestion</span>
+                                        </div>
                                         <Badge 
                                           variant="outline" 
-                                          className={`text-xs ${
+                                          className={`text-xs px-1 py-0 h-auto ${
                                             product.confidenceScore >= 80 ? 'bg-green-100 text-green-800 border-green-300' :
                                             product.confidenceScore >= 60 ? 'bg-yellow-100 text-yellow-800 border-yellow-300' :
                                             'bg-red-100 text-red-800 border-red-300'
                                           }`}
                                         >
                                           {product.confidenceScore >= 80 ? 'High' : 
-                                           product.confidenceScore >= 60 ? 'Medium' : 'Low'} Confidence
+                                           product.confidenceScore >= 60 ? 'Med' : 'Low'}
                                         </Badge>
                                       </div>
-                                      <p className="text-xs text-blue-700 dark:text-blue-300 font-medium">
+                                      <p className="text-xs text-blue-700 dark:text-blue-300 font-medium line-clamp-1">
                                         → {product.aiSuggestedCategory}
                                       </p>
-                                      {product.confidenceScore && (
-                                        <p className="text-xs text-blue-600 dark:text-blue-400">
-                                          {product.confidenceScore}% confidence
-                                        </p>
-                                      )}
                                       {product.requiresReview && (
                                         <div className="flex items-center gap-1 mt-1">
                                           <AlertTriangle className="w-3 h-3 text-orange-500" />
-                                          <span className="text-xs text-orange-600 dark:text-orange-400">
-                                            Requires manual review
-                                          </span>
+                                          <span className="text-xs text-orange-600 dark:text-orange-400">Manual review</span>
                                         </div>
                                       )}
                                     </div>
@@ -3970,21 +3965,21 @@ export default function ProductManagement() {
 
                                 {/* Footer Section - Fixed Bottom */}
                                 <div className="preview-product-footer">
-                                  <div className="flex items-center gap-1 flex-wrap mb-2">
+                                  <div className="flex items-center gap-1 flex-wrap mb-1">
                                     <Badge 
                                       variant={product.status === 'new' ? 'default' : product.status === 'updated' ? 'secondary' : 'outline'}
-                                      className="text-xs"
+                                      className="text-xs px-1.5 py-0.5 h-auto"
                                     >
                                       {product.status === 'new' ? 'New' : product.status === 'updated' ? 'Updated' : 'Already Imported'}
                                     </Badge>
-                                    <Badge variant="outline" className="text-xs">
+                                    <Badge variant="outline" className="text-xs px-1.5 py-0.5 h-auto">
                                       {product.type}
                                     </Badge>
                                     
                                     {/* Smart Categorization Badge */}
                                     {product.aiSuggestedCategory && (
-                                      <Badge className="text-xs bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
-                                        <Zap className="w-3 h-3 mr-1" />
+                                      <Badge className="text-xs px-1.5 py-0.5 h-auto bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
+                                        <Zap className="w-3 h-3 mr-0.5" />
                                         Smart
                                       </Badge>
                                     )}
@@ -3992,7 +3987,7 @@ export default function ProductManagement() {
                                     {/* Automation Action Badge */}
                                     {product.automationAction && product.automationAction !== 'manual-review' && (
                                       <Badge 
-                                        className={`text-xs ${
+                                        className={`text-xs px-1.5 py-0.5 h-auto ${
                                           product.automationAction === 'auto-approve' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
                                           product.automationAction === 'auto-pending' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200' :
                                           'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200'

@@ -14,8 +14,8 @@
 
 /* Product card consistency fixes */
 .preview-product-card {
-  min-height: 320px;
-  height: 320px;
+  min-height: 280px;
+  height: 280px;
   display: flex;
   flex-direction: column;
 }
@@ -24,7 +24,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 16px;
+  padding: 12px;
 }
 
 .preview-product-image {
@@ -45,18 +45,27 @@
 }
 
 .preview-product-header {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .preview-product-body {
   flex: 1;
   display: flex;
   flex-direction: column;
+  min-height: 0;
 }
 
 .preview-product-footer {
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 6px;
+}
+
+.preview-ai-suggestion {
+  margin-bottom: 6px;
+}
+
+.preview-ai-suggestion:last-child {
+  margin-bottom: 0;
 }
 
 /* Layout and scrolling optimizations */
