@@ -3545,68 +3545,46 @@ export default function EnterpriseDashboard() {
   const renderBusinessApps = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-        {/* Teal/Cyan Gradient Header Banner */}
-        <div className="bg-gradient-to-r from-teal-500 via-cyan-600 to-blue-500 text-white p-8 rounded-lg mb-8">
-          <div className="flex items-center space-x-4 mb-4">
-            <div className="bg-white/20 p-3 rounded-lg">
-              <Bot className="w-8 h-8" />
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold">Business Apps</h1>
-              <p className="text-teal-100 mt-2">Manage your business operations with AI assistant, CRM, email marketing, and support tools</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Business Apps Metrics Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-teal-200 dark:border-teal-700">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Active Apps</p>
-                <p className="text-2xl font-bold text-teal-600 dark:text-teal-400">7</p>
+        {/* Optimized Compact Header Banner with Integrated Stats */}
+        <div className="bg-gradient-to-r from-teal-500 via-cyan-600 to-blue-500 text-white p-6 rounded-lg mb-8">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className="bg-white/20 p-3 rounded-lg">
+                <Bot className="w-8 h-8" />
               </div>
-              <Bot className="w-5 h-5 text-teal-500" />
-            </div>
-          </div>
-          
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-teal-200 dark:border-teal-700">
-            <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">CRM Contacts</p>
-                <p className="text-2xl font-bold text-teal-600 dark:text-teal-400">1,249</p>
+                <h1 className="text-3xl font-bold">Business Apps</h1>
+                <p className="text-teal-100 mt-1">Manage your business operations with AI assistant, CRM, email marketing, and support tools</p>
               </div>
-              <Users className="w-5 h-5 text-teal-500" />
             </div>
-          </div>
-          
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-teal-200 dark:border-teal-700">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Email Campaigns</p>
-                <p className="text-2xl font-bold text-teal-600 dark:text-teal-400">34</p>
+            
+            {/* Compact Inline Stats */}
+            <div className="flex items-center space-x-4 text-sm">
+              <div className="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-lg">
+                <Bot className="w-4 h-4" />
+                <span className="font-medium">7</span>
+                <span className="text-white/80">Active Apps</span>
               </div>
-              <MessageSquare className="w-5 h-5 text-teal-500" />
-            </div>
-          </div>
-          
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-teal-200 dark:border-teal-700">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Support Tickets</p>
-                <p className="text-2xl font-bold text-teal-600 dark:text-teal-400">87</p>
+              <div className="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-lg">
+                <Users className="w-4 h-4" />
+                <span className="font-medium">1,249</span>
+                <span className="text-white/80">CRM Contacts</span>
               </div>
-              <HelpCircle className="w-5 h-5 text-teal-500" />
-            </div>
-          </div>
-          
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-teal-200 dark:border-teal-700">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Monthly Revenue</p>
-                <p className="text-2xl font-bold text-teal-600 dark:text-teal-400">$42.8K</p>
+              <div className="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-lg">
+                <MessageSquare className="w-4 h-4" />
+                <span className="font-medium">34</span>
+                <span className="text-white/80">Email Campaigns</span>
               </div>
-              <DollarSign className="w-5 h-5 text-teal-500" />
+              <div className="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-lg">
+                <HelpCircle className="w-4 h-4" />
+                <span className="font-medium">87</span>
+                <span className="text-white/80">Support Tickets</span>
+              </div>
+              <div className="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-lg">
+                <DollarSign className="w-4 h-4" />
+                <span className="font-medium">$42.8K</span>
+                <span className="text-white/80">Monthly Revenue</span>
+              </div>
             </div>
           </div>
         </div>
@@ -5486,24 +5464,63 @@ export default function EnterpriseDashboard() {
 
   const renderAIAssistant = () => (
     <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center">
-            <Bot className="w-5 h-5 mr-2" />
+      <Card className="border-0 shadow-lg">
+        <CardHeader className="pb-4">
+          <CardTitle className="flex items-center text-xl">
+            <Bot className="w-6 h-6 mr-3 text-blue-600" />
             Jarvis AI Assistant
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4">
-            <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-              <p className="text-sm text-blue-800 dark:text-blue-200">
+          <div className="space-y-6">
+            <div className="bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 p-6 rounded-lg border border-blue-200 dark:border-blue-800">
+              <p className="text-blue-800 dark:text-blue-200 font-medium">
                 👋 Hello! I'm Jarvis, your AI business assistant. I can help you with analytics, customer insights, inventory management, and more.
               </p>
             </div>
-            <div className="flex space-x-2">
-              <Button variant="outline" size="sm">📊 Sales Analysis</Button>
-              <Button variant="outline" size="sm">👥 Customer Insights</Button>
-              <Button variant="outline" size="sm">📦 Inventory Check</Button>
+            
+            {/* Enhanced Action Grid */}
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <Button variant="outline" className="h-20 flex-col space-y-2 border-blue-200 hover:bg-blue-50">
+                <div className="text-2xl">📊</div>
+                <span className="text-sm font-medium">Sales Analysis</span>
+              </Button>
+              <Button variant="outline" className="h-20 flex-col space-y-2 border-green-200 hover:bg-green-50">
+                <div className="text-2xl">👥</div>
+                <span className="text-sm font-medium">Customer Insights</span>
+              </Button>
+              <Button variant="outline" className="h-20 flex-col space-y-2 border-purple-200 hover:bg-purple-50">
+                <div className="text-2xl">📦</div>
+                <span className="text-sm font-medium">Inventory Check</span>
+              </Button>
+              <Button variant="outline" className="h-20 flex-col space-y-2 border-orange-200 hover:bg-orange-50">
+                <div className="text-2xl">💰</div>
+                <span className="text-sm font-medium">Revenue Report</span>
+              </Button>
+              <Button variant="outline" className="h-20 flex-col space-y-2 border-red-200 hover:bg-red-50">
+                <div className="text-2xl">⚠️</div>
+                <span className="text-sm font-medium">Risk Analysis</span>
+              </Button>
+              <Button variant="outline" className="h-20 flex-col space-y-2 border-indigo-200 hover:bg-indigo-50">
+                <div className="text-2xl">🎯</div>
+                <span className="text-sm font-medium">Goal Tracking</span>
+              </Button>
+            </div>
+
+            {/* Quick Stats Section */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-blue-600">24/7</div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">AI Availability</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-green-600">150+</div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">Business Functions</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-purple-600">99.9%</div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">Accuracy Rate</div>
+              </div>
             </div>
           </div>
         </CardContent>
