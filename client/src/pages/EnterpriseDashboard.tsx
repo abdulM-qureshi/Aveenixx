@@ -4014,6 +4014,63 @@ export default function EnterpriseDashboard() {
     );
   };
 
+  // Vendor Tab Render Functions
+  const renderVendorAnalytics = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Vendor Analytics</h3>
+      <p className="text-gray-600 dark:text-gray-400">Track your vendor performance metrics and analytics.</p>
+    </div>
+  );
+
+  const renderVendorCustomers = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Customer Management</h3>
+      <p className="text-gray-600 dark:text-gray-400">Manage your vendor customers and relationships.</p>
+    </div>
+  );
+
+  const renderVendorOrders = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Vendor Orders</h3>
+      <p className="text-gray-600 dark:text-gray-400">View and manage orders from your vendor store.</p>
+    </div>
+  );
+
+  const renderVendorPayouts = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Payout Management</h3>
+      <p className="text-gray-600 dark:text-gray-400">Track and manage your vendor payouts and earnings.</p>
+    </div>
+  );
+
+  const renderVendorProductGallery = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Product Gallery</h3>
+      <p className="text-gray-600 dark:text-gray-400">Showcase your products in an attractive gallery format.</p>
+    </div>
+  );
+
+  const renderVendorProducts = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Product Management</h3>
+      <p className="text-gray-600 dark:text-gray-400">Manage your vendor product catalog and inventory.</p>
+    </div>
+  );
+
+  const renderVendorReports = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Vendor Reports</h3>
+      <p className="text-gray-600 dark:text-gray-400">Generate and view detailed vendor performance reports.</p>
+    </div>
+  );
+
+  const renderVendorUploadProduct = () => (
+    <div className="space-y-6">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Upload New Product</h3>
+      <p className="text-gray-600 dark:text-gray-400">Add new products to your vendor catalog.</p>
+    </div>
+  );
+
   const renderMyAccount = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
