@@ -4233,7 +4233,7 @@ export default function EnterpriseDashboard() {
                 <div className="text-sm text-indigo-600 dark:text-indigo-400">5 users</div>
                 {selectedRoleView === 'superadmin' && (
                   <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
-                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Accessible Modules:</div>
+                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Sidebar Menu Access:</div>
                     <div className="grid grid-cols-2 gap-1 text-xs">
                       <div className="text-green-600 dark:text-green-400">✓ Dashboard</div>
                       <div className="text-green-600 dark:text-green-400">✓ Business Apps</div>
@@ -4259,7 +4259,7 @@ export default function EnterpriseDashboard() {
                 <div className="text-sm text-indigo-600 dark:text-indigo-400">10 users</div>
                 {selectedRoleView === 'admin' && (
                   <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
-                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Accessible Modules:</div>
+                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Sidebar Menu Access:</div>
                     <div className="grid grid-cols-2 gap-1 text-xs">
                       <div className="text-green-600 dark:text-green-400">✓ Dashboard</div>
                       <div className="text-green-600 dark:text-green-400">✓ Business Apps</div>
@@ -4285,7 +4285,7 @@ export default function EnterpriseDashboard() {
                 <div className="text-sm text-indigo-600 dark:text-indigo-400">127 users</div>
                 {selectedRoleView === 'vendor' && (
                   <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
-                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Accessible Modules:</div>
+                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Sidebar Menu Access:</div>
                     <div className="grid grid-cols-2 gap-1 text-xs">
                       <div className="text-green-600 dark:text-green-400">✓ Dashboard</div>
                       <div className="text-red-500 dark:text-red-400">✗ Business Apps</div>
@@ -4311,7 +4311,7 @@ export default function EnterpriseDashboard() {
                 <div className="text-sm text-indigo-600 dark:text-indigo-400">2,705 users</div>
                 {selectedRoleView === 'customer' && (
                   <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
-                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Accessible Modules:</div>
+                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Sidebar Menu Access:</div>
                     <div className="grid grid-cols-2 gap-1 text-xs">
                       <div className="text-green-600 dark:text-green-400">✓ Dashboard</div>
                       <div className="text-red-500 dark:text-red-400">✗ Business Apps</div>
