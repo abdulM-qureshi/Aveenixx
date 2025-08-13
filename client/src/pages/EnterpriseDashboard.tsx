@@ -137,7 +137,15 @@ export default function EnterpriseDashboard() {
   const [activeVendorTab, setActiveVendorTab] = useState('analytics');
   const [activeSystemAdminTab, setActiveSystemAdminTab] = useState('products');
   const [selectedRoleView, setSelectedRoleView] = useState<string | null>(null);
-
+  
+  // State for navigation enhancements
+  const [favoriteItems, setFavoriteItems] = useState<Set<string>>(new Set());
+  const [searchSuggestions, setSearchSuggestions] = useState<string[]>([]);
+  const [showSearchSuggestions, setShowSearchSuggestions] = useState(false);
+  const [breadcrumbHistory, setBreadcrumbHistory] = useState<Array<{key: string, label: string}>>([
+    { key: 'dashboard-module', label: 'Dashboard' }
+  ]);
+  const [navigationLoading, setNavigationLoading] = useState<Set<string>>(new Set());
 
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
   const [showBulkActions, setShowBulkActions] = useState(false);
@@ -171,6 +179,51 @@ export default function EnterpriseDashboard() {
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [menuItems] = useState<any[]>([]);
   const [setActiveSection] = useState(() => (section: string) => {});
+  
+  // Navigation enhancement functions
+  const toggleFavorite = (itemKey: string) => {
+    setFavoriteItems(prev => {
+      const newFavorites = new Set(prev);
+      if (newFavorites.has(itemKey)) {
+        newFavorites.delete(itemKey);
+      } else {
+        newFavorites.add(itemKey);
+      }
+      return newFavorites;
+    });
+  };
+  
+  const updateBreadcrumbs = (key: string, label: string) => {
+    setBreadcrumbHistory(prev => {
+      const newHistory = [...prev];
+      const existingIndex = newHistory.findIndex(item => item.key === key);
+      
+      if (existingIndex !== -1) {
+        // Remove items after the clicked breadcrumb
+        return newHistory.slice(0, existingIndex + 1);
+      } else {
+        // Add new breadcrumb
+        newHistory.push({ key, label });
+        // Keep only last 4 breadcrumbs
+        if (newHistory.length > 4) {
+          return newHistory.slice(-4);
+        }
+        return newHistory;
+      }
+    });
+  };
+  
+  const setNavigationLoadingState = (itemKey: string, isLoading: boolean) => {
+    setNavigationLoading(prev => {
+      const newLoading = new Set(prev);
+      if (isLoading) {
+        newLoading.add(itemKey);
+      } else {
+        newLoading.delete(itemKey);
+      }
+      return newLoading;
+    });
+  };
   
   // Theme state
   const { theme, setTheme, colorTheme, setColorTheme } = useTheme();
@@ -877,41 +930,84 @@ export default function EnterpriseDashboard() {
     }
   };
 
-  // Keyboard shortcuts
+  // Enhanced keyboard shortcuts (Enhancement #8)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      // Don't interfere with inputs unless it's a global shortcut
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
+        if (e.ctrlKey || e.metaKey) {
+          switch(e.key.toLowerCase()) {
+            case 'k':
+              e.preventDefault();
+              const searchInput = document.querySelector('input[type="text"]') as HTMLInputElement;
+              if (searchInput) {
+                searchInput.focus();
+                searchInput.select();
+              }
+              break;
+          }
+        }
+        return;
+      }
+
       if (e.ctrlKey || e.metaKey) {
-        switch(e.key) {
+        switch(e.key.toLowerCase()) {
           case 'k':
             e.preventDefault();
-            // Focus search
+            // Focus search with selection
             const searchInput = document.querySelector('input[type="text"]') as HTMLInputElement;
-            if (searchInput) searchInput.focus();
+            if (searchInput) {
+              searchInput.focus();
+              searchInput.select();
+            }
             break;
           case 'n':
             e.preventDefault();
-            // Open notifications
             setShowNotifications(true);
             break;
           case 'r':
             e.preventDefault();
-            // Refresh dashboard
             window.location.reload();
             break;
           case 'b':
             e.preventDefault();
-            // Toggle sidebar
             setSidebarCollapsed(!sidebarCollapsed);
             break;
           case 'e':
             e.preventDefault();
-            // Export data
-            handleBulkAction('export');
+            setShowExportDropdown(!showExportDropdown);
+            break;
+          case 'f':
+            e.preventDefault();
+            setShowFilters(!showFilters);
+            break;
+          case '1':
+          case '2':
+          case '3':
+          case '4':
+          case '5':
+            e.preventDefault();
+            // Quick access to favorites
+            const favoritesList = Array.from(favoriteItems);
+            const index = parseInt(e.key) - 1;
+            if (favoritesList[index]) {
+              setActiveTab(favoritesList[index]);
+            }
             break;
           case '?':
             e.preventDefault();
-            // Show shortcuts help
             setShowShortcuts(true);
+            break;
+        }
+      } else {
+        switch (e.key) {
+          case 'Escape':
+            // Close all open dropdowns and modals
+            setShowExportDropdown(false);
+            setShowBulkActions(false);
+            setShowSearchSuggestions(false);
+            setShowNotifications(false);
+            setShowShortcuts(false);
             break;
         }
       }
@@ -919,7 +1015,7 @@ export default function EnterpriseDashboard() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [sidebarCollapsed]);
+  }, [sidebarCollapsed, showExportDropdown, showFilters, favoriteItems, showSearchSuggestions, showNotifications, showShortcuts, showBulkActions]);
 
   // Lazy loading functionality
   const lazyLoadData = async (dataType: string, params: any = {}) => {
@@ -10354,7 +10450,14 @@ export default function EnterpriseDashboard() {
       
       <div className="flex flex-1 bg-gray-100 dark:bg-gray-900 overflow-hidden w-full">
         {/* Sidebar */}
-      <div className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-gray-50 dark:bg-gray-800 shadow-lg transition-all duration-300 flex flex-col`}>
+      <div 
+        className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-gray-50 dark:bg-gray-800 shadow-lg transition-all duration-300 flex flex-col 
+        md:relative md:translate-x-0 z-30 flex-shrink-0
+        ${!sidebarCollapsed ? 'block' : 'hidden md:block'}`}
+        role="navigation"
+        aria-label="Main navigation"
+        aria-expanded={!sidebarCollapsed}
+      >
         {/* Sidebar Header */}
         <div className="h-16 px-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
           {!sidebarCollapsed && (
@@ -10380,6 +10483,8 @@ export default function EnterpriseDashboard() {
             size="sm"
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
             className="p-2 flex-shrink-0"
+            aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={sidebarCollapsed ? "Expand sidebar (Ctrl+B)" : "Collapse sidebar (Ctrl+B)"}
           >
             {sidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
           </Button>
@@ -10432,45 +10537,138 @@ export default function EnterpriseDashboard() {
 
         {/* Navigation */}
         <nav className="flex-1 p-4 overflow-y-auto">
+          {/* Favorites Section (Enhancement #1) */}
+          {!sidebarCollapsed && favoriteItems.size > 0 && (
+            <div className="mb-4">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                  Favorites
+                </span>
+                <Star className="w-3 h-3 text-yellow-500" />
+              </div>
+              <div className="space-y-1 pl-2 border-l-2 border-yellow-200 dark:border-yellow-700">
+                {Array.from(favoriteItems).slice(0, 5).map((itemKey) => {
+                  const section = navigationSections.find(s => s.key === itemKey || s.items?.some(i => i.key === itemKey));
+                  const item = section?.items?.find(i => i.key === itemKey) || section;
+                  if (!item) return null;
+                  
+                  return (
+                    <Button
+                      key={itemKey}
+                      variant={activeTab === itemKey ? "default" : "ghost"}
+                      size="sm"
+                      onClick={() => {
+                        setNavigationLoadingState(itemKey, true);
+                        setTimeout(() => {
+                          setActiveTab(itemKey);
+                          updateBreadcrumbs(itemKey, item.label);
+                          setNavigationLoadingState(itemKey, false);
+                        }, 150);
+                      }}
+                      className="w-full justify-start text-xs"
+                      style={activeTab === itemKey ? { 
+                        backgroundColor: 'var(--primary-color)', 
+                        borderColor: 'var(--primary-color)',
+                        color: 'white'
+                      } : {}}
+                    >
+                      {navigationLoading.has(itemKey) ? (
+                        <div className="w-3 h-3 mr-2 border border-gray-400 border-t-transparent rounded-full animate-spin" />
+                      ) : (
+                        <item.icon className="w-3 h-3 mr-2" />
+                      )}
+                      {item.label}
+                    </Button>
+                  );
+                })}
+              </div>
+              {/* Visual Divider (Enhancement #2) */}
+              <div className="my-3 border-t border-gray-200 dark:border-gray-700"></div>
+            </div>
+          )}
+          
           <div className="space-y-1">
             {navigationSections.map((section) => (
               <div key={section.id} className="space-y-1">
-                {/* Section Header */}
+                {/* Section Header with Enhanced Active States (Enhancement #3) */}
                 <Button
                   variant={activeTab === section.key ? "default" : "ghost"}
                   size="sm"
                   onClick={() => {
-                    // Handle sections with both key and items (like Settings)
-                    if (section.key && section.items) {
-                      setActiveTab(section.key); // Navigate to main section page
-                      toggleSection(section.id); // Also toggle sub-items visibility
-                    } else if (section.items) {
-                      toggleSection(section.id);
-                    } else if (section.key) {
-                      setActiveTab(section.key);
-                    }
+                    setNavigationLoadingState(section.key || section.id, true);
+                    
+                    setTimeout(() => {
+                      // Handle sections with both key and items (like Settings)
+                      if (section.key && section.items) {
+                        setActiveTab(section.key);
+                        updateBreadcrumbs(section.key, section.label);
+                        toggleSection(section.id);
+                      } else if (section.items) {
+                        toggleSection(section.id);
+                      } else if (section.key) {
+                        setActiveTab(section.key);
+                        updateBreadcrumbs(section.key, section.label);
+                      }
+                      setNavigationLoadingState(section.key || section.id, false);
+                    }, 150);
                   }}
-                  className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-between'} text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700`}
+                  className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-between'} text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 group relative transition-all duration-200`}
                   style={activeTab === section.key ? { 
                     backgroundColor: 'var(--primary-color)', 
                     borderColor: 'var(--primary-color)',
-                    color: 'white'
+                    color: 'white',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
                   } : {}}
                 >
+                  {/* Active indicator (Enhancement #3) */}
+                  {activeTab === section.key && !sidebarCollapsed && (
+                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-white rounded-r-full" />
+                  )}
+                  
                   <div className="flex items-center">
-                    <section.icon className="w-4 h-4 mr-2" />
+                    {navigationLoading.has(section.key || section.id) ? (
+                      <div className="w-4 h-4 mr-2 border border-gray-400 border-t-transparent rounded-full animate-spin" />
+                    ) : (
+                      <section.icon className="w-4 h-4 mr-2" />
+                    )}
                     {!sidebarCollapsed && (
                       <span className="text-sm font-medium">{section.label}</span>
                     )}
                   </div>
-                  {!sidebarCollapsed && section.items && (
-                    <ChevronDown className={`w-3 h-3 transition-transform ${
-                      expandedSections.includes(section.id) ? 'transform rotate-180' : ''
-                    }`} />
+                  
+                  {!sidebarCollapsed && (
+                    <div className="flex items-center space-x-1">
+                      {/* Favorite button for sections (Enhancement #1) */}
+                      {section.key && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleFavorite(section.key);
+                          }}
+                          className="p-0 w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity"
+                        >
+                          <Star 
+                            className={`w-3 h-3 ${
+                              favoriteItems.has(section.key) 
+                                ? 'text-yellow-500 fill-current' 
+                                : 'text-gray-400'
+                            }`} 
+                          />
+                        </Button>
+                      )}
+                      
+                      {section.items && (
+                        <ChevronDown className={`w-3 h-3 transition-transform ${
+                          expandedSections.includes(section.id) ? 'transform rotate-180' : ''
+                        }`} />
+                      )}
+                    </div>
                   )}
                 </Button>
 
-                {/* Section Items or Direct Section Click */}
+                {/* Section Items with Enhanced Features */}
                 {section.items ? 
                   (sidebarCollapsed || expandedSections.includes(section.id)) && (
                     <div className={`space-y-1 ${!sidebarCollapsed ? 'ml-4' : ''}`}>
@@ -10480,40 +10678,84 @@ export default function EnterpriseDashboard() {
                           variant={activeTab === item.key ? "default" : "ghost"}
                           size="sm"
                           onClick={() => {
-                          // Handle vendor-specific navigation
-                          if (item.key === 'products' && userRole === 'vendor') {
-                            setLocation('/vendor/products');
-                          } else if (item.key === 'upload-product') {
-                            setLocation('/vendor/upload');
-                          } else if (item.key === 'product-gallery') {
-                            setLocation('/vendor/products/listing');
-                          } else if (item.key === 'vendor-orders') {
-                            setLocation('/vendor/orders');
-                          } else if (item.key === 'vendor-analytics') {
-                            setLocation('/vendor/analytics');
-                          } else if (item.key === 'customers' && userRole === 'vendor') {
-                            setLocation('/vendor/customers');
-                          } else if (item.key === 'payouts') {
-                            setLocation('/vendor/payouts');
-                          } else if (item.key === 'reports') {
-                            setLocation('/vendor/reports');
-                          } else {
-                            setActiveTab(item.key);
-                          }
-                        }}
-                        className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-start'} text-sm`}
-                        style={activeTab === item.key ? { 
-                          backgroundColor: 'var(--primary-color)', 
-                          borderColor: 'var(--primary-color)',
-                          color: 'white'
-                        } : {}}
-                      >
-                        <item.icon className="w-3 h-3 mr-2" />
-                        {!sidebarCollapsed && item.label}
-                      </Button>
-                    ))}
-                  </div>
-                ) : null}
+                            setNavigationLoadingState(item.key, true);
+                            
+                            setTimeout(() => {
+                              // Handle vendor-specific navigation
+                              if (item.key === 'products' && userRole === 'vendor') {
+                                setLocation('/vendor/products');
+                              } else if (item.key === 'upload-product') {
+                                setLocation('/vendor/upload');
+                              } else if (item.key === 'product-gallery') {
+                                setLocation('/vendor/products/listing');
+                              } else if (item.key === 'vendor-orders') {
+                                setLocation('/vendor/orders');
+                              } else if (item.key === 'vendor-analytics') {
+                                setLocation('/vendor/analytics');
+                              } else if (item.key === 'customers' && userRole === 'vendor') {
+                                setLocation('/vendor/customers');
+                              } else if (item.key === 'payouts') {
+                                setLocation('/vendor/payouts');
+                              } else if (item.key === 'reports') {
+                                setLocation('/vendor/reports');
+                              } else {
+                                setActiveTab(item.key);
+                              }
+                              updateBreadcrumbs(item.key, item.label);
+                              setNavigationLoadingState(item.key, false);
+                            }, 150);
+                          }}
+                          className={`w-full ${sidebarCollapsed ? 'px-2' : 'justify-between'} text-sm group relative transition-all duration-200 hover:bg-gray-100 dark:hover:bg-gray-700`}
+                          style={activeTab === item.key ? { 
+                            backgroundColor: 'var(--primary-color)', 
+                            borderColor: 'var(--primary-color)',
+                            color: 'white',
+                            boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+                          } : {}}
+                        >
+                          {/* Active indicator for sub-items (Enhancement #3) */}
+                          {activeTab === item.key && !sidebarCollapsed && (
+                            <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-white rounded-r-full" />
+                          )}
+                          
+                          <div className="flex items-center">
+                            {navigationLoading.has(item.key) ? (
+                              <div className="w-3 h-3 mr-2 border border-gray-400 border-t-transparent rounded-full animate-spin" />
+                            ) : (
+                              <item.icon className="w-3 h-3 mr-2" />
+                            )}
+                            {!sidebarCollapsed && item.label}
+                          </div>
+                          
+                          {/* Favorite button for sub-items (Enhancement #1) */}
+                          {!sidebarCollapsed && (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleFavorite(item.key);
+                              }}
+                              className="p-0 w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity"
+                            >
+                              <Star 
+                                className={`w-3 h-3 ${
+                                  favoriteItems.has(item.key) 
+                                    ? 'text-yellow-500 fill-current' 
+                                    : 'text-gray-400'
+                                }`} 
+                              />
+                            </Button>
+                          )}
+                        </Button>
+                      ))}
+                    </div>
+                  ) : null}
+                
+                {/* Visual dividers between sections (Enhancement #2) */}
+                {!sidebarCollapsed && (
+                  <div className="my-2 border-t border-gray-200 dark:border-gray-700 opacity-50"></div>
+                )}
               </div>
             ))}
           </div>
@@ -10521,43 +10763,180 @@ export default function EnterpriseDashboard() {
       </div>
 
       {/* Main Content */}
+      {/* Mobile Sidebar Overlay (Enhancement #7) */}
+      {!sidebarCollapsed && (
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-50 z-20 md:hidden"
+          onClick={() => setSidebarCollapsed(true)}
+          aria-hidden="true"
+        />
+      )}
+
       <div className="flex-1 flex flex-col min-h-0 overflow-hidden w-full">
-          {/* Top Header */}
+          {/* Enhanced Top Header with Mobile Toggle (Enhancement #7) */}
           <header className="bg-gray-50 dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
-            <div className="flex items-center justify-between h-16 px-6">
+            <div className="flex items-center justify-between h-16 px-4 md:px-6">
+            {/* Mobile Menu Button (Enhancement #7) */}
+            <div className="flex items-center md:hidden">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+                className="mr-2 p-2"
+                aria-label="Toggle navigation menu"
+              >
+                <Menu className="w-5 h-5" />
+              </Button>
+            </div>
             <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-2 text-sm">
+              {/* Enhanced Breadcrumbs (Enhancement #5) */}
+              <nav className="flex items-center space-x-2 text-sm">
                 <Home className="w-4 h-4 text-gray-500" />
-                <ChevronRight className="w-4 h-4 text-gray-500" />
-                <span className="text-gray-900 dark:text-white capitalize">{activeTab}</span>
+                {breadcrumbHistory.map((breadcrumb, index) => (
+                  <div key={breadcrumb.key} className="flex items-center space-x-2">
+                    <ChevronRight className="w-4 h-4 text-gray-500" />
+                    <button
+                      onClick={() => {
+                        setActiveTab(breadcrumb.key);
+                        setBreadcrumbHistory(prev => prev.slice(0, index + 1));
+                      }}
+                      className={`hover:text-primary transition-colors ${
+                        index === breadcrumbHistory.length - 1 
+                          ? 'text-gray-900 dark:text-white font-medium' 
+                          : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                      }`}
+                    >
+                      {breadcrumb.label}
+                    </button>
+                  </div>
+                ))}
+              </nav>
+            </div>
+            
+            {/* Enhanced Universal Search Bar with Autocomplete (Enhancement #4) */}
+            <div className="flex-1 max-w-lg mx-2 md:mx-4 relative">
+              <div className="relative">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    if (e.target.value.length > 1) {
+                      // Generate search suggestions based on navigation items
+                      const suggestions = navigationSections
+                        .flatMap(section => [
+                          { key: section.key, label: section.label, type: 'section' },
+                          ...(section.items || []).map(item => ({ 
+                            key: item.key, 
+                            label: item.label, 
+                            type: 'item',
+                            parent: section.label 
+                          }))
+                        ])
+                        .filter(item => 
+                          item.label.toLowerCase().includes(e.target.value.toLowerCase()) ||
+                          item.key?.toLowerCase().includes(e.target.value.toLowerCase())
+                        )
+                        .slice(0, 6);
+                      
+                      setSearchSuggestions(suggestions.map(s => `${s.label}${s.parent ? ` (${s.parent})` : ''}`));
+                      setShowSearchSuggestions(suggestions.length > 0);
+                    } else {
+                      setShowSearchSuggestions(false);
+                    }
+                  }}
+                  onFocus={() => {
+                    if (searchQuery.length > 1 && searchSuggestions.length > 0) {
+                      setShowSearchSuggestions(true);
+                    }
+                  }}
+                  onBlur={() => {
+                    // Delay hiding suggestions to allow clicking
+                    setTimeout(() => setShowSearchSuggestions(false), 200);
+                  }}
+                  className="w-full px-4 py-2 pl-10 pr-16 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                  placeholder="Search navigation, data, or help..."
+                  aria-label="Search navigation and data"
+                  aria-describedby="search-help"
+                  autoComplete="off"
+                />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                
+                {/* Keyboard shortcut hint */}
+                <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                  <kbd className="px-2 py-1 text-xs text-gray-500 bg-gray-100 dark:bg-gray-600 rounded border border-gray-300 dark:border-gray-500">
+                    Ctrl+K
+                  </kbd>
+                </div>
               </div>
+              
+              {/* Search Suggestions Dropdown (Enhancement #4) */}
+              {showSearchSuggestions && searchSuggestions.length > 0 && (
+                <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50 max-h-64 overflow-y-auto">
+                  <div className="py-2">
+                    {searchSuggestions.map((suggestion, index) => (
+                      <button
+                        key={index}
+                        onClick={() => {
+                          const suggestionText = suggestion.split(' (')[0];
+                          const matchingSection = navigationSections.find(section => 
+                            section.label === suggestionText || 
+                            section.items?.some(item => item.label === suggestionText)
+                          );
+                          
+                          if (matchingSection) {
+                            const matchingItem = matchingSection.items?.find(item => item.label === suggestionText);
+                            const targetKey = matchingItem?.key || matchingSection.key;
+                            
+                            if (targetKey) {
+                              setActiveTab(targetKey);
+                              updateBreadcrumbs(targetKey, suggestionText);
+                            }
+                          }
+                          
+                          setSearchQuery('');
+                          setShowSearchSuggestions(false);
+                        }}
+                        className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center"
+                      >
+                        <Search className="w-4 h-4 mr-3 text-gray-400" />
+                        <span>{suggestion}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
             
-            {/* Universal Search Bar */}
-            <div className="flex-1 max-w-lg mx-4">
-              <UniversalSearch 
-                className="w-full"
-                placeholder="Search navigation, data, or help..."
-              />
-            </div>
-            
-            {/* Filter and Export Buttons */}
+            {/* Enhanced Action Buttons (Enhancement #6) */}
             <div className="flex items-center space-x-2 mr-4">
-              <Button variant="outline" size="sm" className="flex items-center">
+              <Button 
+                variant="outline" 
+                size="sm" 
+                className="flex items-center hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200"
+                title="Filter data (Ctrl+F)"
+              >
                 <Filter className="w-4 h-4 mr-2" />
                 Filter
+                <kbd className="ml-2 px-1 py-0.5 text-xs bg-gray-100 dark:bg-gray-600 rounded">
+                  ⌘F
+                </kbd>
               </Button>
               
-              {/* Export Dropdown */}
+              {/* Enhanced Export Dropdown (Enhancement #6) */}
               <div className="relative export-dropdown">
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="flex items-center w-36"
+                  className="flex items-center w-36 hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200"
                   onClick={() => setShowExportDropdown(!showExportDropdown)}
+                  title="Export data (Ctrl+E)"
                 >
                   <Download className="w-4 h-4 mr-2" />
                   Export
+                  <kbd className="ml-2 px-1 py-0.5 text-xs bg-gray-100 dark:bg-gray-600 rounded">
+                    ⌘E
+                  </kbd>
                 </Button>
                 
                 {showExportDropdown && (
@@ -10720,8 +11099,13 @@ export default function EnterpriseDashboard() {
           </div>
         </header>
 
-          {/* Main Content Area */}
-          <main className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-6 w-full">
+          {/* Enhanced Main Content Area (Enhancement #7 & #10) */}
+          <main 
+            className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-4 md:p-6 w-full"
+            role="main"
+            aria-label="Dashboard content"
+            tabIndex={-1}
+          >
             {renderContent()}
           </main>
 
@@ -10786,6 +11170,82 @@ export default function EnterpriseDashboard() {
           </footer>
         </div>
       </div>
+
+      {/* Keyboard Shortcuts Help Modal (Enhancement #10) */}
+      {showShortcuts && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-md w-full mx-4 max-h-96 overflow-y-auto">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                Keyboard Shortcuts
+              </h3>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowShortcuts(false)}
+                aria-label="Close shortcuts help"
+              >
+                <X className="w-4 h-4" />
+              </Button>
+            </div>
+            <div className="space-y-3 text-sm">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <h4 className="font-medium text-gray-900 dark:text-white mb-2">Navigation</h4>
+                  <div className="space-y-2">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600 dark:text-gray-400">Search</span>
+                      <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">Ctrl+K</kbd>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600 dark:text-gray-400">Toggle Sidebar</span>
+                      <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">Ctrl+B</kbd>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600 dark:text-gray-400">Notifications</span>
+                      <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">Ctrl+N</kbd>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <h4 className="font-medium text-gray-900 dark:text-white mb-2">Actions</h4>
+                  <div className="space-y-2">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600 dark:text-gray-400">Export</span>
+                      <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">Ctrl+E</kbd>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600 dark:text-gray-400">Filter</span>
+                      <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">Ctrl+F</kbd>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600 dark:text-gray-400">Refresh</span>
+                      <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">Ctrl+R</kbd>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="border-t border-gray-200 dark:border-gray-700 pt-3">
+                <h4 className="font-medium text-gray-900 dark:text-white mb-2">Quick Access</h4>
+                <div className="space-y-2">
+                  <div className="flex justify-between">
+                    <span className="text-gray-600 dark:text-gray-400">Favorites 1-5</span>
+                    <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">Ctrl+1-5</kbd>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600 dark:text-gray-400">Close Dialogs</span>
+                    <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">Esc</kbd>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600 dark:text-gray-400">Show This Help</span>
+                    <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">Ctrl+?</kbd>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
