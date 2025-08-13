@@ -72,6 +72,7 @@ import Community from "@/pages/Community";
 // Admin Pages
 import AdminHome from "@/pages/admin/AdminHome";
 import ProductManagement from "@/pages/ProductManagement";
+import MyAccount from "@/pages/MyAccount";
 import RateCardManager from "@/pages/RateCardManager";
 import InventoryManagement from "@/pages/InventoryManagement";
 import SalesManagement from "@/pages/SalesManagement";
@@ -161,7 +162,9 @@ function Router() {
       
       {/* Admin Routes */}
       <Route path="/admin" component={AdminHome} />
+      <Route path="/dashboard" component={EnterpriseDashboard} />
       <Route path="/product-management" component={ProductManagement} />
+      <Route path="/my-account" component={MyAccount} />
       <Route path="/rate-card-manager" component={RateCardManager} />
       <Route path="/inventory-management" component={InventoryManagement} />
       <Route path="/sales-management" component={SalesManagement} />

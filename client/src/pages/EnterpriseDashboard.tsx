@@ -467,19 +467,13 @@ export default function EnterpriseDashboard() {
         ]
       },
       
-      // My Account
+      // My Account - Main Section Button
       {
         id: 'account',
         label: 'My Account',
         icon: User,
-        items: [
-          { icon: MapPin, label: 'Addresses', key: 'addresses', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: HelpCircle, label: 'Help & Support', key: 'help-support', roles: ['all'] },
-          { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['superadmin', 'admin', 'customer'] },
-          { icon: User, label: 'Profile', key: 'profile', roles: ['all'] },
-          { icon: Target, label: 'Rewards & Tasks', key: 'rewards-tasks', roles: ['all'] },
-          { icon: Monitor, label: 'Session Management', key: 'session-management', roles: ['all'] }
-        ]
+        key: 'my-account',
+        roles: ['all']
       },
 
       // Settings
@@ -551,7 +545,7 @@ export default function EnterpriseDashboard() {
         case 'vendor':
           return ['main', 'ecommerce', 'directory', 'vendor', 'account', 'settings'].includes(section.id);
         case 'customer':
-          return ['main', 'ecommerce', 'workshop', 'account', 'settings'].includes(section.id);
+          return ['main', 'ecommerce', 'account', 'settings'].includes(section.id);
         case 'business':
           return ['main', 'jarvis', 'workshop', 'ecommerce', 'directory', 'account', 'settings'].includes(section.id);
         default:
