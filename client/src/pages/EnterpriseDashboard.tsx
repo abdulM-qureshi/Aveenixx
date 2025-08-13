@@ -4177,105 +4177,381 @@ export default function EnterpriseDashboard() {
   // System Administration Tab Render Functions
   const renderSystemAdminProducts = () => (
     <div className="space-y-6">
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Product Management</h3>
-      <p className="text-gray-600 dark:text-gray-400">Access the complete product management system with import, approval workflow, and catalog management.</p>
-      <button 
-        onClick={() => setActiveTab('product-management')}
-        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
-      >
-        Open Product Management
-      </button>
+      <ProductManagement />
     </div>
   );
 
   const renderSystemAdminInventory = () => (
     <div className="space-y-6">
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Inventory Management</h3>
-      <p className="text-gray-600 dark:text-gray-400">Manage inventory levels, stock locations, and supply chain operations.</p>
-      <button 
-        onClick={() => setActiveTab('inventory-management')}
-        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
-      >
-        Open Inventory Management
-      </button>
+      <InventoryManagement />
     </div>
   );
 
   const renderSystemAdminSales = () => (
     <div className="space-y-6">
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Sales Management</h3>
-      <p className="text-gray-600 dark:text-gray-400">Track sales performance, manage orders, and analyze revenue data.</p>
-      <button 
-        onClick={() => setActiveTab('sales-management')}
-        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
-      >
-        Open Sales Management
-      </button>
+      <SalesManagement />
     </div>
   );
 
   const renderSystemAdminUserManagement = () => (
     <div className="space-y-6">
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">User Management</h3>
-      <p className="text-gray-600 dark:text-gray-400">Manage user accounts, roles, permissions, and access controls.</p>
-      <button 
-        onClick={() => setActiveTab('user-management')}
-        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
-      >
-        Open User Management
-      </button>
+      <div className="bg-white dark:bg-gray-800 rounded-lg p-6">
+        <div className="flex items-center space-x-3 mb-6">
+          <Users className="w-6 h-6 text-indigo-600" />
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white">User Management</h3>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div className="bg-indigo-50 dark:bg-indigo-900/20 rounded-lg p-4">
+            <div className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">2,847</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Total Users</div>
+          </div>
+          <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4">
+            <div className="text-2xl font-bold text-green-600 dark:text-green-400">2,645</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Active Users</div>
+          </div>
+          <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-lg p-4">
+            <div className="text-2xl font-bold text-yellow-600 dark:text-yellow-400">15</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Admin Users</div>
+          </div>
+        </div>
+        
+        <div className="space-y-4">
+          <h4 className="text-lg font-semibold text-gray-900 dark:text-white">User Roles & Permissions</h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+              <h5 className="font-medium text-gray-900 dark:text-white">Super Admin</h5>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Full system access</p>
+              <div className="text-sm text-indigo-600 dark:text-indigo-400">5 users</div>
+            </div>
+            <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+              <h5 className="font-medium text-gray-900 dark:text-white">Admin</h5>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Limited admin access</p>
+              <div className="text-sm text-indigo-600 dark:text-indigo-400">10 users</div>
+            </div>
+            <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+              <h5 className="font-medium text-gray-900 dark:text-white">Vendor</h5>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Product & order management</p>
+              <div className="text-sm text-indigo-600 dark:text-indigo-400">127 users</div>
+            </div>
+            <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+              <h5 className="font-medium text-gray-900 dark:text-white">Customer</h5>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Basic user access</p>
+              <div className="text-sm text-indigo-600 dark:text-indigo-400">2,705 users</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 
   const renderSystemAdminPlatformSettings = () => (
     <div className="space-y-6">
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Platform Settings</h3>
-      <p className="text-gray-600 dark:text-gray-400">Configure global platform settings, integrations, and system preferences.</p>
-      <button 
-        onClick={() => setActiveTab('platform-settings')}
-        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
-      >
-        Open Platform Settings
-      </button>
+      <div className="bg-white dark:bg-gray-800 rounded-lg p-6">
+        <div className="flex items-center space-x-3 mb-6">
+          <Settings className="w-6 h-6 text-indigo-600" />
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Platform Settings</h3>
+        </div>
+        
+        <div className="space-y-6">
+          <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+            <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">General Configuration</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Platform Name</label>
+                <input type="text" value="AVEENIX Hub" className="w-full px-3 py-2 border border-gray-300 rounded-md" readOnly />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Default Currency</label>
+                <select className="w-full px-3 py-2 border border-gray-300 rounded-md">
+                  <option>USD ($)</option>
+                  <option>EUR (€)</option>
+                  <option>GBP (£)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
+            <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Integrations</h4>
+            <div className="space-y-3">
+              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                <div>
+                  <div className="font-medium text-gray-900 dark:text-white">WooCommerce</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Product import integration</div>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  <span className="text-sm text-green-600 dark:text-green-400">Connected</span>
+                </div>
+              </div>
+              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                <div>
+                  <div className="font-medium text-gray-900 dark:text-white">Stripe</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Payment processing</div>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                  <span className="text-sm text-yellow-600 dark:text-yellow-400">Pending</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">System Maintenance</h4>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <button className="flex items-center justify-center px-4 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+                <RefreshCw className="w-4 h-4 mr-2" />
+                Clear Cache
+              </button>
+              <button className="flex items-center justify-center px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                <Database className="w-4 h-4 mr-2" />
+                Backup Database
+              </button>
+              <button className="flex items-center justify-center px-4 py-3 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700">
+                <Activity className="w-4 h-4 mr-2" />
+                System Health Check
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 
   const renderSystemAdminDatabase = () => (
     <div className="space-y-6">
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Database Management</h3>
-      <p className="text-gray-600 dark:text-gray-400">Monitor database performance, manage backups, and view system statistics.</p>
-      <button 
-        onClick={() => setActiveTab('database')}
-        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
-      >
-        Open Database Tools
-      </button>
+      <div className="bg-white dark:bg-gray-800 rounded-lg p-6">
+        <div className="flex items-center space-x-3 mb-6">
+          <Database className="w-6 h-6 text-indigo-600" />
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Database Management</h3>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+          <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
+            <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">2.4 GB</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Database Size</div>
+          </div>
+          <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4">
+            <div className="text-2xl font-bold text-green-600 dark:text-green-400">386</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Total Tables</div>
+          </div>
+          <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4">
+            <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">15ms</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Avg Response</div>
+          </div>
+          <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-lg p-4">
+            <div className="text-2xl font-bold text-yellow-600 dark:text-yellow-400">99.9%</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Uptime</div>
+          </div>
+        </div>
+        
+        <div className="space-y-6">
+          <div>
+            <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Recent Backups</h4>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                <div className="flex items-center space-x-3">
+                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">Daily Backup - Jan 13, 2025</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">Completed at 2:00 AM</div>
+                  </div>
+                </div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">2.4 GB</div>
+              </div>
+              <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                <div className="flex items-center space-x-3">
+                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">Daily Backup - Jan 12, 2025</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">Completed at 2:00 AM</div>
+                  </div>
+                </div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">2.3 GB</div>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Database Operations</h4>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <button className="flex items-center justify-center px-4 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+                <Database className="w-4 h-4 mr-2" />
+                Create Backup
+              </button>
+              <button className="flex items-center justify-center px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                <Activity className="w-4 h-4 mr-2" />
+                Performance Monitor
+              </button>
+              <button className="flex items-center justify-center px-4 py-3 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700">
+                <RefreshCw className="w-4 h-4 mr-2" />
+                Optimize Tables
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 
   const renderSystemAdminSystemLogs = () => (
     <div className="space-y-6">
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">System Logs</h3>
-      <p className="text-gray-600 dark:text-gray-400">View system activity logs, error reports, and audit trails.</p>
-      <button 
-        onClick={() => setActiveTab('system-logs')}
-        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
-      >
-        Open System Logs
-      </button>
+      <div className="bg-white dark:bg-gray-800 rounded-lg p-6">
+        <div className="flex items-center space-x-3 mb-6">
+          <Activity className="w-6 h-6 text-indigo-600" />
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white">System Logs</h3>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+          <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4">
+            <div className="text-2xl font-bold text-green-600 dark:text-green-400">1,247</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Info Logs Today</div>
+          </div>
+          <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-lg p-4">
+            <div className="text-2xl font-bold text-yellow-600 dark:text-yellow-400">23</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Warnings Today</div>
+          </div>
+          <div className="bg-red-50 dark:bg-red-900/20 rounded-lg p-4">
+            <div className="text-2xl font-bold text-red-600 dark:text-red-400">2</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Errors Today</div>
+          </div>
+          <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
+            <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">45</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">API Calls/min</div>
+          </div>
+        </div>
+        
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Recent Activity</h4>
+            <select className="px-3 py-2 border border-gray-300 rounded-md text-sm">
+              <option>All Logs</option>
+              <option>Errors Only</option>
+              <option>Warnings Only</option>
+              <option>Info Only</option>
+            </select>
+          </div>
+          
+          <div className="space-y-2 max-h-96 overflow-y-auto">
+            <div className="flex items-center space-x-3 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+              <CheckCircle className="w-5 h-5 text-green-500" />
+              <div className="flex-1">
+                <div className="text-sm font-medium text-gray-900 dark:text-white">Product import completed successfully</div>
+                <div className="text-xs text-gray-600 dark:text-gray-400">5:17:32 AM - Import Manager</div>
+              </div>
+            </div>
+            <div className="flex items-center space-x-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+              <Activity className="w-5 h-5 text-blue-500" />
+              <div className="flex-1">
+                <div className="text-sm font-medium text-gray-900 dark:text-white">User authentication successful</div>
+                <div className="text-xs text-gray-600 dark:text-gray-400">5:16:45 AM - Auth System</div>
+              </div>
+            </div>
+            <div className="flex items-center space-x-3 p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+              <AlertTriangle className="w-5 h-5 text-yellow-500" />
+              <div className="flex-1">
+                <div className="text-sm font-medium text-gray-900 dark:text-white">High API rate detected</div>
+                <div className="text-xs text-gray-600 dark:text-gray-400">5:15:23 AM - Rate Limiter</div>
+              </div>
+            </div>
+            <div className="flex items-center space-x-3 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+              <CheckCircle className="w-5 h-5 text-green-500" />
+              <div className="flex-1">
+                <div className="text-sm font-medium text-gray-900 dark:text-white">Database backup completed</div>
+                <div className="text-xs text-gray-600 dark:text-gray-400">2:00:15 AM - Database Manager</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 
   const renderSystemAdminModuleManagement = () => (
     <div className="space-y-6">
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Module Management</h3>
-      <p className="text-gray-600 dark:text-gray-400">Enable, disable, and configure platform modules and extensions.</p>
-      <button 
-        onClick={() => setActiveTab('module-management')}
-        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
-      >
-        Open Module Management
-      </button>
+      <div className="bg-white dark:bg-gray-800 rounded-lg p-6">
+        <div className="flex items-center space-x-3 mb-6">
+          <Building className="w-6 h-6 text-indigo-600" />
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Module Management</h3>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+          <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4">
+            <div className="text-2xl font-bold text-green-600 dark:text-green-400">12</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Active Modules</div>
+          </div>
+          <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+            <div className="text-2xl font-bold text-gray-600 dark:text-gray-400">3</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Inactive Modules</div>
+          </div>
+          <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
+            <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">2</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Updates Available</div>
+          </div>
+          <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4">
+            <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">15</div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">Total Modules</div>
+          </div>
+        </div>
+        
+        <div className="space-y-4">
+          <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Platform Modules</h4>
+          <div className="space-y-3">
+            <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+              <div className="flex items-center space-x-4">
+                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                <div>
+                  <div className="font-medium text-gray-900 dark:text-white">E-Commerce Module</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Product management, orders, payments</div>
+                </div>
+              </div>
+              <div className="text-sm text-green-600 dark:text-green-400">Active</div>
+            </div>
+            <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+              <div className="flex items-center space-x-4">
+                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                <div>
+                  <div className="font-medium text-gray-900 dark:text-white">Business Apps Suite</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">CRM, invoicing, calendar, helpdesk</div>
+                </div>
+              </div>
+              <div className="text-sm text-green-600 dark:text-green-400">Active</div>
+            </div>
+            <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+              <div className="flex items-center space-x-4">
+                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                <div>
+                  <div className="font-medium text-gray-900 dark:text-white">Custom Apps Workshop</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Service booking, billing, records</div>
+                </div>
+              </div>
+              <div className="text-sm text-green-600 dark:text-green-400">Active</div>
+            </div>
+            <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+              <div className="flex items-center space-x-4">
+                <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
+                <div>
+                  <div className="font-medium text-gray-900 dark:text-white">Analytics & Reporting</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Advanced analytics and reporting tools</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Inactive</div>
+            </div>
+            <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+              <div className="flex items-center space-x-4">
+                <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                <div>
+                  <div className="font-medium text-gray-900 dark:text-white">AI Assistant</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Intelligent automation and assistance</div>
+                </div>
+              </div>
+              <div className="text-sm text-yellow-600 dark:text-yellow-400">Update Available</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 
