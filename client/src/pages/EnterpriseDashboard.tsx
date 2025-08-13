@@ -385,14 +385,10 @@ export default function EnterpriseDashboard() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [showUserDropdown, showExportDropdown, showProfileDropdown, showBulkActions]);
 
-  // Get effective role for navigation filtering - use selectedRoleView when in role view mode
-  const getEffectiveRole = () => {
-    return selectedRoleView || userRole;
-  };
-
   // Comprehensive navigation structure for AVEENIX platform
   const getNavigationSections = () => {
-    const effectiveRole = getEffectiveRole(); // Use selectedRoleView if in role view mode
+    // Get effective role for navigation filtering - use selectedRoleView when in role view mode
+    const effectiveRole = selectedRoleView || userRole;
     const sections = [
       // Dashboard
       {
