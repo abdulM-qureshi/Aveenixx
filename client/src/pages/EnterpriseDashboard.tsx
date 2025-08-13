@@ -131,6 +131,7 @@ export default function EnterpriseDashboard() {
   const [activeSettingsTab, setActiveSettingsTab] = useState('general');
   const [activeMyAccountTab, setActiveMyAccountTab] = useState('profile');
   const [activeECommerceTab, setActiveECommerceTab] = useState('orders');
+  const [activeDirectoryTab, setActiveDirectoryTab] = useState('listings');
 
 
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -428,12 +429,8 @@ export default function EnterpriseDashboard() {
         id: 'directory',
         label: 'Directory',
         icon: Building,
-        items: [
-          { icon: Star, label: 'Claims', key: 'claims', roles: ['superadmin', 'admin', 'vendor', 'business'] },
-          { icon: TrendingUp, label: 'Commission Tracking', key: 'commission', roles: ['superadmin', 'admin', 'vendor', 'business'] },
-          { icon: Building, label: 'Listings', key: 'listings', roles: ['superadmin', 'admin', 'vendor', 'business'] },
-          { icon: MapPin, label: 'Local Businesses', key: 'local-business', roles: ['all'] }
-        ]
+        key: 'directory',
+        roles: ['all']
       },
 
       // E-Commerce
@@ -3478,6 +3475,113 @@ export default function EnterpriseDashboard() {
     );
   };
 
+  const renderDirectory = () => {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        {/* Orange/Amber Gradient Header Banner */}
+        <div className="bg-gradient-to-r from-orange-500 via-amber-600 to-yellow-500 text-white p-8 rounded-lg mb-8">
+          <div className="flex items-center space-x-4 mb-4">
+            <div className="bg-white/20 p-3 rounded-lg">
+              <Building className="w-8 h-8" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold">Directory</h1>
+              <p className="text-orange-100 mt-2">Manage business listings, local partnerships, claims, and commission tracking</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Directory Metrics Cards */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-orange-200 dark:border-orange-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Total Listings</p>
+                <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">342</p>
+              </div>
+              <Building className="w-5 h-5 text-orange-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-orange-200 dark:border-orange-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Active Claims</p>
+                <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">28</p>
+              </div>
+              <Star className="w-5 h-5 text-orange-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-orange-200 dark:border-orange-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Commission Earned</p>
+                <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">$3.2K</p>
+              </div>
+              <DollarSign className="w-5 h-5 text-orange-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-orange-200 dark:border-orange-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Local Partners</p>
+                <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">158</p>
+              </div>
+              <MapPin className="w-5 h-5 text-orange-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-orange-200 dark:border-orange-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Growth Rate</p>
+                <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">+12%</p>
+              </div>
+              <TrendingUp className="w-5 h-5 text-orange-500" />
+            </div>
+          </div>
+        </div>
+
+        {/* Tab Navigation */}
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+          <div className="border-b border-gray-200 dark:border-gray-700">
+            <nav className="flex space-x-8 px-6">
+              {[
+                { id: 'listings', label: 'Listings', icon: Building },
+                { id: 'local-business', label: 'Local Businesses', icon: MapPin },
+                { id: 'claims', label: 'Claims', icon: Star },
+                { id: 'commission', label: 'Commission Tracking', icon: TrendingUp }
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveDirectoryTab(tab.id)}
+                  className={`flex items-center space-x-2 py-4 px-2 border-b-2 font-medium text-sm ${
+                    activeDirectoryTab === tab.id
+                      ? 'border-orange-500 text-orange-600 dark:text-orange-400'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
+                  }`}
+                >
+                  <tab.icon className="w-4 h-4" />
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          {/* Tab Content */}
+          <div className="p-6">
+            {activeDirectoryTab === 'listings' && renderListings()}
+            {activeDirectoryTab === 'local-business' && renderLocalBusiness()}
+            {activeDirectoryTab === 'claims' && renderClaims()}
+            {activeDirectoryTab === 'commission' && renderCommission()}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   const renderECommerce = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -3736,6 +3840,7 @@ export default function EnterpriseDashboard() {
       case 'claims': return renderClaims();
       case 'commission': return renderCommission();
 
+      case 'directory': return renderDirectory();
       case 'e-commerce': return renderECommerce();
       case 'my-account': return renderMyAccount();
       case 'profile': return renderProfile();
