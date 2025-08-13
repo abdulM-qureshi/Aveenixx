@@ -3576,43 +3576,43 @@ export default function EnterpriseDashboard() {
             <div className="flex items-center space-x-3 text-xs">
               <div 
                 className="flex items-center gap-1.5 px-2 py-1.5 rounded"
-                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.25)' }}
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.4)' }}
               >
                 <Bot className="w-3 h-3" />
                 <span className="font-medium">7</span>
-                <span style={{ opacity: 0.9 }}>Active Apps</span>
+                <span style={{ opacity: 0.95 }}>Active Apps</span>
               </div>
               <div 
                 className="flex items-center gap-1.5 px-2 py-1.5 rounded"
-                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.25)' }}
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.4)' }}
               >
                 <Users className="w-3 h-3" />
                 <span className="font-medium">1,249</span>
-                <span style={{ opacity: 0.9 }}>CRM Contacts</span>
+                <span style={{ opacity: 0.95 }}>CRM Contacts</span>
               </div>
               <div 
                 className="flex items-center gap-1.5 px-2 py-1.5 rounded"
-                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.25)' }}
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.4)' }}
               >
                 <MessageSquare className="w-3 h-3" />
                 <span className="font-medium">34</span>
-                <span style={{ opacity: 0.9 }}>Email Campaigns</span>
+                <span style={{ opacity: 0.95 }}>Email Campaigns</span>
               </div>
               <div 
                 className="flex items-center gap-1.5 px-2 py-1.5 rounded"
-                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.25)' }}
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.4)' }}
               >
                 <HelpCircle className="w-3 h-3" />
                 <span className="font-medium">87</span>
-                <span style={{ opacity: 0.9 }}>Support Tickets</span>
+                <span style={{ opacity: 0.95 }}>Support Tickets</span>
               </div>
               <div 
                 className="flex items-center gap-1.5 px-2 py-1.5 rounded"
-                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.25)' }}
+                style={{ backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.4)' }}
               >
                 <DollarSign className="w-3 h-3" />
                 <span className="font-medium">$42.8K</span>
-                <span style={{ opacity: 0.9 }}>Monthly Revenue</span>
+                <span style={{ opacity: 0.95 }}>Monthly Revenue</span>
               </div>
             </div>
           </div>
