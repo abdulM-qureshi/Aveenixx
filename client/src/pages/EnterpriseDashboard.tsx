@@ -10450,7 +10450,7 @@ export default function EnterpriseDashboard() {
         aria-expanded={!sidebarCollapsed}
       >
         {/* Sidebar Header - Enhanced for 1500px layout */}
-        <div className="h-16 px-6 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between bg-gradient-to-r from-gray-50 to-white dark:from-gray-800 dark:to-gray-700">
+        <div className={`h-16 ${sidebarCollapsed ? 'px-2' : 'px-6'} border-b border-gray-200 dark:border-gray-700 flex items-center justify-between bg-gradient-to-r from-gray-50 to-white dark:from-gray-800 dark:to-gray-700`}>
           {!sidebarCollapsed && (
             <div className="flex items-center">
               <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 via-orange-500 to-red-500 rounded-xl flex items-center justify-center text-white font-bold shadow-lg">
