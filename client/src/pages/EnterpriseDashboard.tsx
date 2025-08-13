@@ -4193,6 +4193,8 @@ export default function EnterpriseDashboard() {
     </div>
   );
 
+  const [selectedRoleView, setSelectedRoleView] = useState<string | null>(null);
+
   const renderSystemAdminUserManagement = () => (
     <div className="space-y-6">
       <div className="bg-white dark:bg-gray-800 rounded-lg p-6">
@@ -4220,26 +4222,110 @@ export default function EnterpriseDashboard() {
           <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
             <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">User Roles Overview</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+              <button 
+                onClick={() => setSelectedRoleView(selectedRoleView === 'superadmin' ? null : 'superadmin')}
+                className={`border border-gray-200 dark:border-gray-700 rounded-lg p-4 text-left transition-all hover:border-indigo-300 hover:shadow-md ${
+                  selectedRoleView === 'superadmin' ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20' : ''
+                }`}
+              >
                 <h5 className="font-medium text-gray-900 dark:text-white">Super Admin</h5>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Full system access</p>
                 <div className="text-sm text-indigo-600 dark:text-indigo-400">5 users</div>
-              </div>
-              <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                {selectedRoleView === 'superadmin' && (
+                  <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Accessible Modules:</div>
+                    <div className="grid grid-cols-2 gap-1 text-xs">
+                      <div className="text-green-600 dark:text-green-400">✓ Dashboard</div>
+                      <div className="text-green-600 dark:text-green-400">✓ Business Apps</div>
+                      <div className="text-green-600 dark:text-green-400">✓ Custom Apps</div>
+                      <div className="text-green-600 dark:text-green-400">✓ Directory</div>
+                      <div className="text-green-600 dark:text-green-400">✓ E-Commerce</div>
+                      <div className="text-green-600 dark:text-green-400">✓ Vendor</div>
+                      <div className="text-green-600 dark:text-green-400">✓ My Account</div>
+                      <div className="text-green-600 dark:text-green-400">✓ Settings</div>
+                      <div className="text-green-600 dark:text-green-400">✓ System Administration</div>
+                    </div>
+                  </div>
+                )}
+              </button>
+              <button 
+                onClick={() => setSelectedRoleView(selectedRoleView === 'admin' ? null : 'admin')}
+                className={`border border-gray-200 dark:border-gray-700 rounded-lg p-4 text-left transition-all hover:border-indigo-300 hover:shadow-md ${
+                  selectedRoleView === 'admin' ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20' : ''
+                }`}
+              >
                 <h5 className="font-medium text-gray-900 dark:text-white">Admin</h5>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Limited admin access</p>
                 <div className="text-sm text-indigo-600 dark:text-indigo-400">10 users</div>
-              </div>
-              <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                {selectedRoleView === 'admin' && (
+                  <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Accessible Modules:</div>
+                    <div className="grid grid-cols-2 gap-1 text-xs">
+                      <div className="text-green-600 dark:text-green-400">✓ Dashboard</div>
+                      <div className="text-green-600 dark:text-green-400">✓ Business Apps</div>
+                      <div className="text-green-600 dark:text-green-400">✓ Custom Apps</div>
+                      <div className="text-green-600 dark:text-green-400">✓ Directory</div>
+                      <div className="text-green-600 dark:text-green-400">✓ E-Commerce</div>
+                      <div className="text-green-600 dark:text-green-400">✓ Vendor</div>
+                      <div className="text-green-600 dark:text-green-400">✓ My Account</div>
+                      <div className="text-green-600 dark:text-green-400">✓ Settings</div>
+                      <div className="text-red-500 dark:text-red-400">✗ System Administration</div>
+                    </div>
+                  </div>
+                )}
+              </button>
+              <button 
+                onClick={() => setSelectedRoleView(selectedRoleView === 'vendor' ? null : 'vendor')}
+                className={`border border-gray-200 dark:border-gray-700 rounded-lg p-4 text-left transition-all hover:border-indigo-300 hover:shadow-md ${
+                  selectedRoleView === 'vendor' ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20' : ''
+                }`}
+              >
                 <h5 className="font-medium text-gray-900 dark:text-white">Vendor</h5>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Product & order management</p>
                 <div className="text-sm text-indigo-600 dark:text-indigo-400">127 users</div>
-              </div>
-              <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                {selectedRoleView === 'vendor' && (
+                  <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Accessible Modules:</div>
+                    <div className="grid grid-cols-2 gap-1 text-xs">
+                      <div className="text-green-600 dark:text-green-400">✓ Dashboard</div>
+                      <div className="text-red-500 dark:text-red-400">✗ Business Apps</div>
+                      <div className="text-red-500 dark:text-red-400">✗ Custom Apps</div>
+                      <div className="text-green-600 dark:text-green-400">✓ Directory</div>
+                      <div className="text-green-600 dark:text-green-400">✓ E-Commerce</div>
+                      <div className="text-green-600 dark:text-green-400">✓ Vendor</div>
+                      <div className="text-green-600 dark:text-green-400">✓ My Account</div>
+                      <div className="text-green-600 dark:text-green-400">✓ Settings</div>
+                      <div className="text-red-500 dark:text-red-400">✗ System Administration</div>
+                    </div>
+                  </div>
+                )}
+              </button>
+              <button 
+                onClick={() => setSelectedRoleView(selectedRoleView === 'customer' ? null : 'customer')}
+                className={`border border-gray-200 dark:border-gray-700 rounded-lg p-4 text-left transition-all hover:border-indigo-300 hover:shadow-md ${
+                  selectedRoleView === 'customer' ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20' : ''
+                }`}
+              >
                 <h5 className="font-medium text-gray-900 dark:text-white">Customer</h5>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Basic user access</p>
                 <div className="text-sm text-indigo-600 dark:text-indigo-400">2,705 users</div>
-              </div>
+                {selectedRoleView === 'customer' && (
+                  <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Accessible Modules:</div>
+                    <div className="grid grid-cols-2 gap-1 text-xs">
+                      <div className="text-green-600 dark:text-green-400">✓ Dashboard</div>
+                      <div className="text-red-500 dark:text-red-400">✗ Business Apps</div>
+                      <div className="text-red-500 dark:text-red-400">✗ Custom Apps</div>
+                      <div className="text-red-500 dark:text-red-400">✗ Directory</div>
+                      <div className="text-green-600 dark:text-green-400">✓ E-Commerce</div>
+                      <div className="text-red-500 dark:text-red-400">✗ Vendor</div>
+                      <div className="text-green-600 dark:text-green-400">✓ My Account</div>
+                      <div className="text-green-600 dark:text-green-400">✓ Settings</div>
+                      <div className="text-red-500 dark:text-red-400">✗ System Administration</div>
+                    </div>
+                  </div>
+                )}
+              </button>
             </div>
           </div>
 
