@@ -3911,7 +3911,12 @@ export default function ProductManagement() {
                                     className="mt-1 flex-shrink-0"
                                   />
                                   <img
-                                    src={product.image || product.featuredImage || "/api/placeholder/64/64"}
+                                    src={
+                                      product.image || 
+                                      product.featuredImage || 
+                                      (product.images && product.images.length > 0 ? product.images[0].src : null) ||
+                                      "/api/placeholder/64/64"
+                                    }
                                     alt={product.name}
                                     className="preview-product-image"
                                     onError={(e) => {
@@ -3930,35 +3935,30 @@ export default function ProductManagement() {
 
                                 {/* Body Section - Variable Content */}
                                 <div className="preview-product-body">
-                                  {/* AI Category Suggestion Section - Compact */}
+                                  {/* AI Category Suggestion Section - Ultra Compact */}
                                   {product.aiSuggestedCategory && (
-                                    <div className="preview-ai-suggestion bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-md p-2">
-                                      <div className="flex items-center justify-between gap-2 mb-1">
+                                    <div className="preview-ai-suggestion bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-md p-1">
+                                      <div className="flex items-center justify-between gap-1">
                                         <div className="flex items-center gap-1">
                                           <Brain className="w-3 h-3 text-blue-600" />
-                                          <span className="text-xs font-medium text-blue-800 dark:text-blue-200">AI Suggestion</span>
+                                          <span className="text-xs font-medium text-blue-800 dark:text-blue-200">AI</span>
+                                          <Badge 
+                                            variant="outline" 
+                                            className={`text-xs px-1 py-0 h-auto ${
+                                              product.confidenceScore >= 80 ? 'bg-green-100 text-green-800 border-green-300' :
+                                              product.confidenceScore >= 60 ? 'bg-yellow-100 text-yellow-800 border-yellow-300' :
+                                              'bg-red-100 text-red-800 border-red-300'
+                                            }`}
+                                          >
+                                            {product.confidenceScore >= 80 ? 'High' : 
+                                             product.confidenceScore >= 60 ? 'Med' : 'Low'}
+                                          </Badge>
                                         </div>
-                                        <Badge 
-                                          variant="outline" 
-                                          className={`text-xs px-1 py-0 h-auto ${
-                                            product.confidenceScore >= 80 ? 'bg-green-100 text-green-800 border-green-300' :
-                                            product.confidenceScore >= 60 ? 'bg-yellow-100 text-yellow-800 border-yellow-300' :
-                                            'bg-red-100 text-red-800 border-red-300'
-                                          }`}
-                                        >
-                                          {product.confidenceScore >= 80 ? 'High' : 
-                                           product.confidenceScore >= 60 ? 'Med' : 'Low'}
-                                        </Badge>
+                                        {product.requiresReview && <AlertTriangle className="w-3 h-3 text-orange-500" />}
                                       </div>
-                                      <p className="text-xs text-blue-700 dark:text-blue-300 font-medium line-clamp-1">
+                                      <p className="text-xs text-blue-700 dark:text-blue-300 font-medium line-clamp-1 mt-1">
                                         → {product.aiSuggestedCategory}
                                       </p>
-                                      {product.requiresReview && (
-                                        <div className="flex items-center gap-1 mt-1">
-                                          <AlertTriangle className="w-3 h-3 text-orange-500" />
-                                          <span className="text-xs text-orange-600 dark:text-orange-400">Manual review</span>
-                                        </div>
-                                      )}
                                     </div>
                                   )}
                                 </div>
