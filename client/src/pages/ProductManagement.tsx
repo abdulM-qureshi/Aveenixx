@@ -1298,6 +1298,21 @@ export default function ProductManagement() {
   };
 
   // Fetch products by approval status or all products (exclude categories tab)
+  // Separate query for all products to get accurate tab counts
+  const { data: allProductsForCounts = [] } = useQuery({
+    queryKey: ['/api/product-management/products', 'all-for-counts'],
+    queryFn: () => {
+      const timestamp = Date.now();
+      return fetch(`/api/product-management/products?status=all&_t=${timestamp}`, {
+        headers: { 'Cache-Control': 'no-cache' }
+      }).then(res => res.json()).then(data => {
+        console.log(`[DEBUG Frontend] All products for counts API returned ${data.length} products`);
+        return data;
+      });
+    },
+    staleTime: 30000, // Cache for 30 seconds since this is just for counts
+  });
+
   const { data: rawProducts = [], isLoading } = useQuery({
     queryKey: ['/api/product-management/products', activeTab, importManagerStatus],
     queryFn: () => {
@@ -2939,7 +2954,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'pricing' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Tag className="w-4 h-4 mr-2" />
-                    Pricing ({products.filter((p: Product) => p.approvalStatus === 'pricing').length})
+                    Pricing ({allProductsForCounts.filter((p: Product) => p.approvalStatus === 'pricing').length})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'pending' ? 'default' : 'outline'}
@@ -2948,7 +2963,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'pending' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Clock className="w-4 h-4 mr-2" />
-                    Pending ({products.filter((p: Product) => p.approvalStatus === 'pending').length})
+                    Pending ({allProductsForCounts.filter((p: Product) => p.approvalStatus === 'pending').length})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'rejected' ? 'default' : 'outline'}
@@ -2957,7 +2972,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'rejected' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <XCircle className="w-4 h-4 mr-2" />
-                    Rejected ({products.filter((p: Product) => p.approvalStatus === 'rejected').length})
+                    Rejected ({allProductsForCounts.filter((p: Product) => p.approvalStatus === 'rejected').length})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'approved' ? 'default' : 'outline'}
@@ -2966,7 +2981,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'approved' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <CheckCircle className="w-4 h-4 mr-2" />
-                    Approved ({products.filter((p: Product) => p.approvalStatus === 'approved').length})
+                    Approved ({allProductsForCounts.filter((p: Product) => p.approvalStatus === 'approved').length})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'published' ? 'default' : 'outline'}
@@ -2975,7 +2990,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'published' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Eye className="w-4 h-4 mr-2" />
-                    Published ({products.filter((p: Product) => p.approvalStatus === 'published').length})
+                    Published ({allProductsForCounts.filter((p: Product) => p.approvalStatus === 'published').length})
                   </Button>
                   <Button
                     variant={importManagerStatus === 'dropship' ? 'default' : 'outline'}
@@ -2984,7 +2999,7 @@ export default function ProductManagement() {
                     style={importManagerStatus === 'dropship' ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                   >
                     <Package className="w-4 h-4 mr-2" />
-                    Dropship ({products.filter((p: Product) => p.productType === 'dropship').length})
+                    Dropship ({allProductsForCounts.filter((p: Product) => p.productType === 'dropship').length})
                   </Button>
                 </div>
                 
