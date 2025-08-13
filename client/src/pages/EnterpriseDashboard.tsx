@@ -5508,7 +5508,7 @@ export default function EnterpriseDashboard() {
             Jarvis AI Assistant
           </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-3 pb-4">
+        <CardContent className="space-y-3">
           {/* Enhanced Welcome Message with Dynamic Theming */}
           <div 
             className="p-3 rounded-lg border"
@@ -5599,36 +5599,36 @@ export default function EnterpriseDashboard() {
             </Button>
           </div>
 
-          {/* Performance Metrics - Better Integrated Bottom Stats with Proper Spacing */}
+          {/* Performance Metrics - Better Integrated Bottom Stats */}
           <div 
-            className="grid grid-cols-3 gap-4 px-3 py-4 rounded-lg"
+            className="grid grid-cols-3 gap-4 p-3 rounded-lg"
             style={{
               backgroundColor: colorTheme === 'yellow' || colorTheme === 'lime' || colorTheme === 'amber' 
                 ? 'color-mix(in srgb, var(--primary-color) 4%, transparent 96%)'
                 : 'color-mix(in srgb, var(--primary-color) 4%, transparent 96%)'
             }}
           >
-            <div className="text-center py-1">
+            <div className="text-center">
               <div 
-                className="text-xl font-bold mb-1"
+                className="text-xl font-bold"
                 style={{ color: 'var(--primary-color)' }}
               >
                 24/7
               </div>
               <div className="text-xs text-gray-600 dark:text-gray-400">AI Availability</div>
             </div>
-            <div className="text-center py-1">
+            <div className="text-center">
               <div 
-                className="text-xl font-bold mb-1"
+                className="text-xl font-bold"
                 style={{ color: 'var(--primary-color)' }}
               >
                 150+
               </div>
               <div className="text-xs text-gray-600 dark:text-gray-400">Business Functions</div>
             </div>
-            <div className="text-center py-1">
+            <div className="text-center">
               <div 
-                className="text-xl font-bold mb-1"
+                className="text-xl font-bold"
                 style={{ color: 'var(--primary-color)' }}
               >
                 99.9%
