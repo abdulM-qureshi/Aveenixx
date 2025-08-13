@@ -10809,19 +10809,6 @@ export default function EnterpriseDashboard() {
             
             {/* Enhanced Action Buttons (Enhancement #6) */}
             <div className="flex items-center space-x-2 mr-4">
-              <Button 
-                variant="outline" 
-                size="sm" 
-                className="flex items-center hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200"
-                title="Filter data (Ctrl+F)"
-              >
-                <Filter className="w-4 h-4 mr-2" />
-                Filter
-                <kbd className="ml-2 px-1 py-0.5 text-xs bg-gray-100 dark:bg-gray-600 rounded">
-                  ⌘F
-                </kbd>
-              </Button>
-              
               {/* Enhanced Export Dropdown (Enhancement #6) */}
               <div className="relative export-dropdown">
                 <Button 
@@ -11114,10 +11101,6 @@ export default function EnterpriseDashboard() {
                     <div className="flex justify-between">
                       <span className="text-gray-600 dark:text-gray-400">Export</span>
                       <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">Ctrl+E</kbd>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600 dark:text-gray-400">Filter</span>
-                      <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">Ctrl+F</kbd>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-600 dark:text-gray-400">Refresh</span>
