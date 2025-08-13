@@ -3495,7 +3495,7 @@ export default function EnterpriseDashboard() {
   const renderContent = () => {
     switch (activeTab) {
       case 'dashboard-module': return renderDashboardModule();
-      case 'overview': return renderOverview();
+      case 'overview': return renderDashboardModule();
       case 'analytics': return renderAnalytics();
       case 'performance': return renderPerformance();
       case 'orders': return renderOrders();
@@ -3552,7 +3552,7 @@ export default function EnterpriseDashboard() {
       case 'settings': return renderSettings();
       case 'help-support': return renderHelpSupport();
       case 'rewards-tasks': return renderRewardsAndTasks();
-      default: return renderOverview();
+      default: return renderDashboardModule();
     }
   };
 
