@@ -28,6 +28,7 @@ import {
   MapPin,
   CreditCard,
   Bell,
+  Star,
 
   Users,
   BarChart3,
@@ -3797,7 +3798,7 @@ export default function EnterpriseDashboard() {
                 <p className="text-sm text-gray-600 dark:text-gray-400">Active Claims</p>
                 <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">28</p>
               </div>
-              <Star className="w-5 h-5 text-orange-500" />
+              <FileText className="w-5 h-5 text-orange-500" />
             </div>
           </div>
           
