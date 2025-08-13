@@ -477,8 +477,7 @@ export default function EnterpriseDashboard() {
           { icon: HelpCircle, label: 'Help & Support', key: 'help-support', roles: ['all'] },
           { icon: CreditCard, label: 'Payment Methods', key: 'payment-methods', roles: ['superadmin', 'admin', 'customer'] },
           { icon: User, label: 'Profile', key: 'profile', roles: ['all'] },
-          { icon: Target, label: 'Rewards & Tasks', key: 'rewards-tasks', roles: ['all'] },
-          { icon: Monitor, label: 'Session Management', key: 'session-management', roles: ['all'] }
+          { icon: Target, label: 'Rewards & Tasks', key: 'rewards-tasks', roles: ['all'] }
         ]
       },
 
@@ -2484,6 +2483,19 @@ export default function EnterpriseDashboard() {
                 Security
               </div>
             </button>
+            <button
+              onClick={() => setActiveSettingsTab('sessions')}
+              className={`py-2 px-1 border-b-2 font-medium text-sm ${
+                activeSettingsTab === 'sessions'
+                  ? 'border-purple-500 text-purple-600 dark:text-purple-400'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Monitor className="w-4 h-4" />
+                Session & Device Management
+              </div>
+            </button>
           </nav>
         </div>
 
@@ -3469,6 +3481,8 @@ export default function EnterpriseDashboard() {
               </Card>
             </div>
           )}
+
+          {activeSettingsTab === 'sessions' && renderSessionManagement()}
         </div>
       </div>
     );
@@ -3538,7 +3552,6 @@ export default function EnterpriseDashboard() {
       case 'settings': return renderSettings();
       case 'help-support': return renderHelpSupport();
       case 'rewards-tasks': return renderRewardsAndTasks();
-      case 'session-management': return renderSessionManagement();
       default: return renderOverview();
     }
   };
