@@ -134,6 +134,7 @@ export default function EnterpriseDashboard() {
   const [activeDirectoryTab, setActiveDirectoryTab] = useState('listings');
   const [activeCustomAppsTab, setActiveCustomAppsTab] = useState('appointments');
   const [activeBusinessAppsTab, setActiveBusinessAppsTab] = useState('ai-assistant');
+  const [activeVendorTab, setActiveVendorTab] = useState('analytics');
 
 
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -436,16 +437,8 @@ export default function EnterpriseDashboard() {
         id: 'vendor',
         label: 'Vendor',
         icon: Store,
-        items: [
-          { icon: BarChart3, label: 'Analytics', key: 'vendor-analytics', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Users, label: 'Customers', key: 'customers', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: ShoppingCart, label: 'Orders', key: 'vendor-orders', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: DollarSign, label: 'Payouts', key: 'payouts', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Grid3X3, label: 'Product Gallery', key: 'product-gallery', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Package, label: 'Products', key: 'products', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: FileText, label: 'Reports', key: 'reports', roles: ['superadmin', 'admin', 'vendor'] },
-          { icon: Upload, label: 'Upload Product', key: 'upload-product', roles: ['superadmin', 'admin', 'vendor'] }
-        ]
+        key: 'vendor',
+        roles: ['superadmin', 'admin', 'vendor']
       },
       
       // My Account
@@ -3906,6 +3899,121 @@ export default function EnterpriseDashboard() {
     );
   };
 
+  const renderVendor = () => {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        {/* Rose/Pink Gradient Header Banner */}
+        <div className="bg-gradient-to-r from-rose-500 via-pink-600 to-red-500 text-white p-8 rounded-lg mb-8">
+          <div className="flex items-center space-x-4 mb-4">
+            <div className="bg-white/20 p-3 rounded-lg">
+              <Store className="w-8 h-8" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold">Vendor Dashboard</h1>
+              <p className="text-rose-100 mt-2">Manage your vendor operations, track sales, and monitor customer analytics</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Vendor Metrics Cards */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-rose-200 dark:border-rose-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Total Products</p>
+                <p className="text-2xl font-bold text-rose-600 dark:text-rose-400">247</p>
+              </div>
+              <Package className="w-5 h-5 text-rose-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-rose-200 dark:border-rose-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Monthly Sales</p>
+                <p className="text-2xl font-bold text-rose-600 dark:text-rose-400">$18.4K</p>
+              </div>
+              <TrendingUp className="w-5 h-5 text-rose-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-rose-200 dark:border-rose-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Customer Count</p>
+                <p className="text-2xl font-bold text-rose-600 dark:text-rose-400">1,892</p>
+              </div>
+              <Users className="w-5 h-5 text-rose-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-rose-200 dark:border-rose-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Pending Payouts</p>
+                <p className="text-2xl font-bold text-rose-600 dark:text-rose-400">$3.2K</p>
+              </div>
+              <DollarSign className="w-5 h-5 text-rose-500" />
+            </div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-rose-200 dark:border-rose-700">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Analytics Score</p>
+                <p className="text-2xl font-bold text-rose-600 dark:text-rose-400">8.7/10</p>
+              </div>
+              <BarChart3 className="w-5 h-5 text-rose-500" />
+            </div>
+          </div>
+        </div>
+
+        {/* Tab Navigation */}
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+          <div className="border-b border-gray-200 dark:border-gray-700">
+            <nav className="flex space-x-8 px-6">
+              {[
+                { id: 'analytics', label: 'Analytics', icon: BarChart3 },
+                { id: 'customers', label: 'Customers', icon: Users },
+                { id: 'orders', label: 'Orders', icon: ShoppingCart },
+                { id: 'payouts', label: 'Payouts', icon: DollarSign },
+                { id: 'product-gallery', label: 'Product Gallery', icon: Grid3X3 },
+                { id: 'products', label: 'Products', icon: Package },
+                { id: 'reports', label: 'Reports', icon: FileText },
+                { id: 'upload-product', label: 'Upload Product', icon: Upload }
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveVendorTab(tab.id)}
+                  className={`flex items-center space-x-2 py-4 px-2 border-b-2 font-medium text-sm ${
+                    activeVendorTab === tab.id
+                      ? 'border-rose-500 text-rose-600 dark:text-rose-400'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
+                  }`}
+                >
+                  <tab.icon className="w-4 h-4" />
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          {/* Tab Content */}
+          <div className="p-6">
+            {activeVendorTab === 'analytics' && renderVendorAnalytics()}
+            {activeVendorTab === 'customers' && renderVendorCustomers()}
+            {activeVendorTab === 'orders' && renderVendorOrders()}
+            {activeVendorTab === 'payouts' && renderVendorPayouts()}
+            {activeVendorTab === 'product-gallery' && renderVendorProductGallery()}
+            {activeVendorTab === 'products' && renderVendorProducts()}
+            {activeVendorTab === 'reports' && renderVendorReports()}
+            {activeVendorTab === 'upload-product' && renderVendorUploadProduct()}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   const renderMyAccount = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -4055,6 +4163,7 @@ export default function EnterpriseDashboard() {
       case 'custom-apps': return renderCustomApps();
       case 'directory': return renderDirectory();
       case 'e-commerce': return renderECommerce();
+      case 'vendor': return renderVendor();
       case 'my-account': return renderMyAccount();
       case 'profile': return renderProfile();
       case 'addresses': return renderAddresses();
