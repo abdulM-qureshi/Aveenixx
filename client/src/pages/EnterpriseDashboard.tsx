@@ -11001,59 +11001,65 @@ export default function EnterpriseDashboard() {
 
       {/* Footer - Full Width Across Screen */}
       <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm flex-shrink-0 w-full">
-        <div className="flex items-center justify-between h-16 px-6 md:px-8 max-w-[1500px] mx-auto">
-          {/* Left side - Legal Links */}
-          <div className="flex items-center space-x-6">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between min-h-16 px-4 py-3 md:px-8 md:py-0 max-w-[1500px] mx-auto space-y-3 md:space-y-0">
+          {/* Mobile: Copyright first, Desktop: Left side links */}
+          <div className="order-2 md:order-1 flex flex-wrap items-center gap-4 md:gap-6">
             <button 
               onClick={() => setLocation('/legal')}
-              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-2 text-sm font-medium"
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5 text-xs md:text-sm font-medium"
             >
-              <FileText className="w-4 h-4" />
-              Legal Policy
+              <FileText className="w-3 h-3 md:w-4 md:h-4" />
+              <span className="hidden sm:inline">Legal Policy</span>
+              <span className="sm:hidden">Legal</span>
             </button>
             <button 
               onClick={() => setLocation('/privacy')}
-              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-2 text-sm font-medium"
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5 text-xs md:text-sm font-medium"
             >
-              <Shield className="w-4 h-4" />
-              Privacy Policy
+              <Shield className="w-3 h-3 md:w-4 md:h-4" />
+              <span className="hidden sm:inline">Privacy Policy</span>
+              <span className="sm:hidden">Privacy</span>
             </button>
             <button 
               onClick={() => setLocation('/returns')}
-              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-2 text-sm font-medium"
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5 text-xs md:text-sm font-medium"
             >
-              <Package className="w-4 h-4" />
-              Returns Policy
+              <Package className="w-3 h-3 md:w-4 md:h-4" />
+              <span className="hidden sm:inline">Returns Policy</span>
+              <span className="sm:hidden">Returns</span>
             </button>
           </div>
 
           {/* Center - Copyright */}
-          <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">
+          <div className="order-1 md:order-2 text-xs md:text-sm text-gray-600 dark:text-gray-400 font-medium text-center">
             © 2025 AVEENIX. All rights reserved.
           </div>
 
           {/* Right side - More Legal Links */}
-          <div className="flex items-center space-x-6">
+          <div className="order-3 flex flex-wrap items-center gap-4 md:gap-6">
             <button 
               onClick={() => setLocation('/security')}
-              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-2 text-sm font-medium"
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5 text-xs md:text-sm font-medium"
             >
-              <Shield className="w-4 h-4" />
-              Security Policy
+              <Shield className="w-3 h-3 md:w-4 md:h-4" />
+              <span className="hidden sm:inline">Security Policy</span>
+              <span className="sm:hidden">Security</span>
             </button>
             <button 
               onClick={() => setLocation('/seller')}
-              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-2 text-sm font-medium"
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5 text-xs md:text-sm font-medium"
             >
-              <User className="w-4 h-4" />
-              Seller Policy
+              <User className="w-3 h-3 md:w-4 md:h-4" />
+              <span className="hidden sm:inline">Seller Policy</span>
+              <span className="sm:hidden">Seller</span>
             </button>
             <button 
               onClick={() => setLocation('/shipping')}
-              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-2 text-sm font-medium"
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5 text-xs md:text-sm font-medium"
             >
-              <Package className="w-3 h-3" />
-              Shipping Policy
+              <Package className="w-3 h-3 md:w-4 md:h-4" />
+              <span className="hidden sm:inline">Shipping Policy</span>
+              <span className="sm:hidden">Shipping</span>
             </button>
           </div>
         </div>
