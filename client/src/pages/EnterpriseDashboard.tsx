@@ -10996,68 +10996,68 @@ export default function EnterpriseDashboard() {
               {renderContent()}
             </div>
           </main>
-
-          {/* Footer - Within Main Content Area */}
-          <footer className="border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-8 py-3 flex-shrink-0 max-w-[1500px] mx-auto w-full">
-            <div className="flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0">
-              {/* Left side - Legal Links */}
-              <div className="flex flex-wrap items-center gap-6 text-sm">
-                <button 
-                  onClick={() => setLocation('/legal')}
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
-                >
-                  <FileText className="w-3 h-3" />
-                  Legal Policy
-                </button>
-                <button 
-                  onClick={() => setLocation('/privacy')}
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
-                >
-                  <Shield className="w-3 h-3" />
-                  Privacy Policy
-                </button>
-                <button 
-                  onClick={() => setLocation('/returns')}
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
-                >
-                  <Package className="w-3 h-3" />
-                  Returns Policy
-                </button>
-              </div>
-
-              {/* Center - Copyright */}
-              <div className="text-sm text-gray-600 dark:text-gray-400 order-first md:order-none font-medium">
-                © 2025 AVEENIX. All rights reserved.
-              </div>
-
-              {/* Right side - More Legal Links */}
-              <div className="flex flex-wrap items-center gap-6 text-sm">
-                <button 
-                  onClick={() => setLocation('/security')}
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
-                >
-                  <Shield className="w-3 h-3" />
-                  Security Policy
-                </button>
-                <button 
-                  onClick={() => setLocation('/seller')}
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
-                >
-                  <User className="w-3 h-3" />
-                  Seller Policy
-                </button>
-                <button 
-                  onClick={() => setLocation('/shipping')}
-                  className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
-                >
-                  <Package className="w-3 h-3" />
-                  Shipping Policy
-                </button>
-              </div>
-            </div>
-          </footer>
         </div>
       </div>
+
+      {/* Footer - Full Width Across Screen */}
+      <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-8 py-4 flex-shrink-0 w-full">
+        <div className="flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0 max-w-[1500px] mx-auto">
+          {/* Left side - Legal Links */}
+          <div className="flex flex-wrap items-center gap-6 text-sm">
+            <button 
+              onClick={() => setLocation('/legal')}
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
+            >
+              <FileText className="w-3 h-3" />
+              Legal Policy
+            </button>
+            <button 
+              onClick={() => setLocation('/privacy')}
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
+            >
+              <Shield className="w-3 h-3" />
+              Privacy Policy
+            </button>
+            <button 
+              onClick={() => setLocation('/returns')}
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
+            >
+              <Package className="w-3 h-3" />
+              Returns Policy
+            </button>
+          </div>
+
+          {/* Center - Copyright */}
+          <div className="text-sm text-gray-600 dark:text-gray-400 order-first md:order-none font-medium">
+            © 2025 AVEENIX. All rights reserved.
+          </div>
+
+          {/* Right side - More Legal Links */}
+          <div className="flex flex-wrap items-center gap-6 text-sm">
+            <button 
+              onClick={() => setLocation('/security')}
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
+            >
+              <Shield className="w-3 h-3" />
+              Security Policy
+            </button>
+            <button 
+              onClick={() => setLocation('/seller')}
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
+            >
+              <User className="w-3 h-3" />
+              Seller Policy
+            </button>
+            <button 
+              onClick={() => setLocation('/shipping')}
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex items-center gap-1.5"
+            >
+              <Package className="w-3 h-3" />
+              Shipping Policy
+            </button>
+          </div>
+        </div>
+      </footer>
 
       {/* Keyboard Shortcuts Help Modal (Enhancement #10) */}
       {showShortcuts && (
