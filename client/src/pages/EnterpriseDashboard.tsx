@@ -3636,9 +3636,13 @@ export default function EnterpriseDashboard() {
                   onClick={() => setActiveBusinessAppsTab(tab.id)}
                   className={`flex items-center space-x-2 py-3 px-2 border-b-2 font-medium text-sm transition-colors ${
                     activeBusinessAppsTab === tab.id
-                      ? 'border-teal-500 text-teal-600 dark:text-teal-400'
+                      ? 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
                       : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
                   }`}
+                  style={activeBusinessAppsTab === tab.id ? {
+                    borderBottomColor: 'var(--primary-color)',
+                    color: 'var(--primary-color)'
+                  } : {}}
                 >
                   <tab.icon className="w-4 h-4" />
                   <span>{tab.label}</span>
