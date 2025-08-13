@@ -338,9 +338,9 @@ export default function EnterpriseDashboard() {
 
     const interval = setInterval(() => {
       // Update dashboard data at customizable intervals
-      setDashboardData(prev => ({
+      setDashboardData((prev: any) => ({
         ...prev,
-        stats: prev.stats.map(stat => ({
+        stats: prev.stats.map((stat: any) => ({
           ...stat,
           value: stat.title === 'Active Users' ? 
             `${(Math.random() * 1000 + 12000).toFixed(0)}` : 

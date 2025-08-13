@@ -2,6 +2,7 @@ import {
   users, products, categories, orders, orderItems, reviews, wishlist, cart, 
   addresses, promoCodes, vendors, productAttributes, attributeValues,
   inventoryLocations, inventoryItems, stockMovements, inventoryAlerts, stockTransfers,
+  payments, shipments, returns, orderNotes, salesOrders, salesOrderItems,
   type User, type InsertUser, type Product, type InsertProduct, 
   type Category, type InsertCategory, type Order, type InsertOrder,
   type OrderItem, type InsertOrderItem, type Review, type InsertReview,
@@ -11,7 +12,11 @@ import {
   type InventoryLocation, type InsertInventoryLocation, type InventoryItem, type InsertInventoryItem,
   type StockMovement, type InsertStockMovement, type InventoryAlert, type InsertInventoryAlert,
   type StockTransfer, type InsertStockTransfer, type InventoryDashboardStats,
-  type InventoryItemWithProduct, type InventoryLocationWithItems, type StockMovementWithDetails
+  type InventoryItemWithProduct, type InventoryLocationWithItems, type StockMovementWithDetails,
+  type Payment, type InsertPayment, type Shipment, type InsertShipment,
+  type Return, type InsertReturn, type OrderNote, type InsertOrderNote,
+  type SalesOrder, type InsertSalesOrder, type SalesOrderItem, type InsertSalesOrderItem,
+  type SalesOrderWithItems
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, like, or, desc, asc, gte, lte, count, sql, inArray, ilike } from "drizzle-orm";
@@ -149,6 +154,44 @@ export interface IStorage {
   getOutOfStockItems(): Promise<InventoryItemWithProduct[]>;
   getOverstockItems(): Promise<InventoryItemWithProduct[]>;
   getReorderItems(): Promise<InventoryItemWithProduct[]>;
+
+  // ===== SALES MODULE =====
+  
+  // Sales Orders
+  getSalesOrders(): Promise<SalesOrder[]>;
+  getSalesOrder(id: string): Promise<SalesOrderWithItems | undefined>;
+  createSalesOrder(order: InsertSalesOrder, items: InsertSalesOrderItem[]): Promise<SalesOrder>;
+  updateSalesOrderStatus(id: string, status: Partial<{ status: string; paymentStatus: string; fulfillmentStatus: string }>): Promise<SalesOrder | undefined>;
+  
+  // Sales Order Items
+  getSalesOrderItems(orderId: string): Promise<SalesOrderItem[]>;
+  
+  // Payments
+  getPayments(orderId?: string): Promise<Payment[]>;
+  createPayment(payment: InsertPayment): Promise<Payment>;
+  
+  // Shipments
+  getShipments(orderId?: string): Promise<Shipment[]>;
+  createShipment(shipment: InsertShipment): Promise<Shipment>;
+  
+  // Returns
+  getReturns(): Promise<Return[]>;
+  createReturn(returnData: InsertReturn): Promise<Return>;
+  updateReturnStatus(id: number, status: string): Promise<Return | undefined>;
+  
+  // Order Notes
+  getOrderNotes(orderId: string): Promise<OrderNote[]>;
+  createOrderNote(note: InsertOrderNote): Promise<OrderNote>;
+  
+  // Sales Metrics
+  getSalesMetrics(): Promise<{
+    totalOrders: number;
+    totalRevenueCents: number;
+    avgOrderCents: number;
+    activeCustomers: number;
+    conversionRate: number;
+  }>;
+  getSalesDailyReport(): Promise<{ rows: { date: string; cents: number }[] }>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1271,6 +1314,158 @@ export class DatabaseStorage implements IStorage {
     
     const created = await db.insert(reviews).values(reviewsList).returning();
     return created;
+  }
+
+  // ===== SALES MODULE IMPLEMENTATION =====
+
+  async getSalesOrders(): Promise<SalesOrder[]> {
+    return await db.select().from(salesOrders).orderBy(desc(salesOrders.createdAt));
+  }
+
+  async getSalesOrder(id: string): Promise<SalesOrderWithItems | undefined> {
+    const [order] = await db.select().from(salesOrders).where(eq(salesOrders.id, id));
+    if (!order) return undefined;
+
+    const items = await db.select().from(salesOrderItems).where(eq(salesOrderItems.orderId, id));
+    const orderPayments = await db.select().from(payments).where(eq(payments.orderId, id));
+    const orderShipments = await db.select().from(shipments).where(eq(shipments.orderId, id));
+    const notes = await db.select().from(orderNotes).where(eq(orderNotes.orderId, id));
+
+    return {
+      ...order,
+      items,
+      payments: orderPayments,
+      shipments: orderShipments,
+      notes
+    };
+  }
+
+  async createSalesOrder(order: InsertSalesOrder, items: InsertSalesOrderItem[]): Promise<SalesOrder> {
+    // Generate order ID
+    const orderId = 'ORD_' + Math.random().toString(36).slice(2, 10).toUpperCase();
+    
+    // Insert order
+    const [created] = await db.insert(salesOrders).values({
+      ...order,
+      id: orderId
+    }).returning();
+
+    // Insert order items
+    if (items.length > 0) {
+      await db.insert(salesOrderItems).values(
+        items.map(item => ({
+          ...item,
+          orderId,
+          id: 'ITM_' + Math.random().toString(36).slice(2, 10).toUpperCase()
+        }))
+      );
+    }
+
+    return created;
+  }
+
+  async updateSalesOrderStatus(id: string, status: Partial<{ status: string; paymentStatus: string; fulfillmentStatus: string }>): Promise<SalesOrder | undefined> {
+    const [updated] = await db.update(salesOrders)
+      .set({ ...status, updatedAt: new Date() })
+      .where(eq(salesOrders.id, id))
+      .returning();
+    return updated;
+  }
+
+  async getSalesOrderItems(orderId: string): Promise<SalesOrderItem[]> {
+    return await db.select().from(salesOrderItems).where(eq(salesOrderItems.orderId, orderId));
+  }
+
+  async getPayments(orderId?: string): Promise<Payment[]> {
+    if (orderId) {
+      return await db.select().from(payments).where(eq(payments.orderId, orderId)).orderBy(desc(payments.createdAt));
+    }
+    return await db.select().from(payments).orderBy(desc(payments.createdAt));
+  }
+
+  async createPayment(payment: InsertPayment): Promise<Payment> {
+    const [created] = await db.insert(payments).values(payment).returning();
+    return created;
+  }
+
+  async getShipments(orderId?: string): Promise<Shipment[]> {
+    if (orderId) {
+      return await db.select().from(shipments).where(eq(shipments.orderId, orderId)).orderBy(desc(shipments.createdAt));
+    }
+    return await db.select().from(shipments).orderBy(desc(shipments.createdAt));
+  }
+
+  async createShipment(shipment: InsertShipment): Promise<Shipment> {
+    const [created] = await db.insert(shipments).values(shipment).returning();
+    return created;
+  }
+
+  async getReturns(): Promise<Return[]> {
+    return await db.select().from(returns).orderBy(desc(returns.createdAt));
+  }
+
+  async createReturn(returnData: InsertReturn): Promise<Return> {
+    const [created] = await db.insert(returns).values(returnData).returning();
+    return created;
+  }
+
+  async updateReturnStatus(id: number, status: string): Promise<Return | undefined> {
+    const [updated] = await db.update(returns)
+      .set({ status, updatedAt: new Date() })
+      .where(eq(returns.id, id))
+      .returning();
+    return updated;
+  }
+
+  async getOrderNotes(orderId: string): Promise<OrderNote[]> {
+    return await db.select().from(orderNotes).where(eq(orderNotes.orderId, orderId)).orderBy(desc(orderNotes.createdAt));
+  }
+
+  async createOrderNote(note: InsertOrderNote): Promise<OrderNote> {
+    const [created] = await db.insert(orderNotes).values(note).returning();
+    return created;
+  }
+
+  async getSalesMetrics(): Promise<{
+    totalOrders: number;
+    totalRevenueCents: number;
+    avgOrderCents: number;
+    activeCustomers: number;
+    conversionRate: number;
+  }> {
+    const orders = await this.getSalesOrders();
+    const start = new Date();
+    start.setDate(start.getDate() - 30);
+    
+    const recentOrders = orders.filter(o => new Date(o.createdAt!) >= start);
+    const totalOrders = recentOrders.length;
+    const totalRevenueCents = recentOrders.reduce((a, b) => a + (b.totals?.totalCents || 0), 0);
+    const avgOrderCents = totalOrders ? Math.round(totalRevenueCents / totalOrders) : 0;
+    const activeCustomers = new Set(recentOrders.map(o => o.userId)).size;
+    
+    return { 
+      totalOrders, 
+      totalRevenueCents, 
+      avgOrderCents, 
+      activeCustomers, 
+      conversionRate: 0 
+    };
+  }
+
+  async getSalesDailyReport(): Promise<{ rows: { date: string; cents: number }[] }> {
+    const orders = await this.getSalesOrders();
+    const map: Record<string, number> = {};
+    
+    for (const o of orders) {
+      const d = new Date(o.createdAt!).toISOString().slice(0, 10);
+      map[d] = (map[d] || 0) + (o.totals?.totalCents || 0);
+    }
+    
+    const rows = Object.entries(map)
+      .sort((a, b) => a[0] < b[0] ? -1 : 1)
+      .map(([date, cents]) => ({ date, cents }));
+    
+    return { rows };
   }
 }
 

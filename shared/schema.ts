@@ -15,6 +15,8 @@ export const notificationPriorityEnum = pgEnum("notification_priority", ["low", 
 export const movementTypeEnum = pgEnum("movement_type", ["in", "out", "transfer", "adjustment", "return", "loss"]);
 export const stockStatusEnum = pgEnum("stock_status", ["in_stock", "low_stock", "out_of_stock", "overstock"]);
 export const affiliatePlatformEnum = pgEnum("affiliate_platform", ["amazon", "aliexpress", "walmart", "ebay", "shopify"]);
+export const fulfillmentStatusEnum = pgEnum('fulfillment_status', ['unfulfilled','partial','shipped','delivered','canceled']);
+export const returnStatusEnum = pgEnum('return_status', ['requested','approved','rejected','received','refunded','completed']);
 
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
@@ -1616,6 +1618,142 @@ export const insertAffiliateCommissionRateSchema = createInsertSchema(affiliateC
 export const selectAffiliateCommissionRateSchema = createInsertSchema(affiliateCommissionRates);
 export type AffiliateCommissionRate = typeof affiliateCommissionRates.$inferSelect;
 export type InsertAffiliateCommissionRate = typeof affiliateCommissionRates.$inferInsert;
+
+// --- BEGIN: Sales module schema additions ---
+export const payments = pgTable('sales_payments', {
+  id: serial('id').primaryKey(),
+  orderId: varchar('order_id', { length: 64 }).notNull(),
+  method: varchar('method', { length: 24 }).notNull(),      // stripe|paypal|manual
+  amountCents: integer('amount_cents').notNull(),
+  currency: varchar('currency', { length: 8 }).default('USD'),
+  status: varchar('status', { length: 24 }).notNull(),      // authorized|captured|refunded|failed
+  providerRef: varchar('provider_ref', { length: 128 }),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at')
+});
+
+export const shipments = pgTable('sales_shipments', {
+  id: serial('id').primaryKey(),
+  orderId: varchar('order_id', { length: 64 }).notNull(),
+  carrier: varchar('carrier', { length: 64 }).notNull(),    // e.g., UPS, FedEx, Manual
+  tracking: varchar('tracking', { length: 64 }),
+  labelUrl: text('label_url'),
+  status: varchar('status', { length: 24 }).default('shipped'),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at')
+});
+
+export const returns = pgTable('sales_returns', {
+  id: serial('id').primaryKey(),
+  orderId: varchar('order_id', { length: 64 }).notNull(),
+  userId: varchar('user_id', { length: 64 }),
+  reason: text('reason'),
+  lines: text('lines'),                                     // JSON string of returned lines
+  status: varchar('status', { length: 24 }).default('requested'),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at')
+});
+
+export const orderNotes = pgTable('sales_order_notes', {
+  id: serial('id').primaryKey(),
+  orderId: varchar('order_id', { length: 64 }).notNull(),
+  authorId: varchar('author_id', { length: 64 }),
+  text: text('text').notNull(),
+  visibility: varchar('visibility', { length: 16 }).default('internal'), // internal|public
+  createdAt: timestamp('created_at').defaultNow()
+});
+
+export const salesOrders = pgTable('sales_orders', {
+  id: varchar('id', { length: 64 }).primaryKey(),
+  userId: varchar('user_id', { length: 64 }).notNull(),
+  status: varchar('status', { length: 24 }).default('created'),
+  paymentStatus: varchar('payment_status', { length: 24 }).default('pending'),
+  fulfillmentStatus: varchar('fulfillment_status', { length: 24 }).default('unfulfilled'),
+  totals: jsonb('totals').$type<{
+    dropshipSubtotalCents: number;
+    otherSubtotalCents: number;
+    subtotalCents: number;
+    discountCents: number;
+    shippingCents: number;
+    taxCents: number;
+    totalCents: number;
+  }>().notNull(),
+  voucherCents: integer('voucher_cents').default(0),
+  shippingAddress: jsonb('shipping_address').$type<Record<string, any>>().notNull(),
+  billingAddress: jsonb('billing_address').$type<Record<string, any>>().notNull(),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow()
+});
+
+export const salesOrderItems = pgTable('sales_order_items', {
+  id: varchar('id', { length: 64 }).primaryKey(),
+  orderId: varchar('order_id', { length: 64 }).notNull(),
+  productId: text('product_id'),
+  productName: text('product_name').notNull(),
+  qty: integer('qty').notNull(),
+  priceCents: integer('price_cents').notNull(),
+  type: varchar('type', { length: 24 }).default('dropship'),
+  lineTotalCents: integer('line_total_cents').notNull(),
+  createdAt: timestamp('created_at').defaultNow()
+});
+
+// Insert schemas for sales module
+export const insertPaymentSchema = createInsertSchema(payments).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertShipmentSchema = createInsertSchema(shipments).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertReturnSchema = createInsertSchema(returns).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertOrderNoteSchema = createInsertSchema(orderNotes).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertSalesOrderSchema = createInsertSchema(salesOrders).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertSalesOrderItemSchema = createInsertSchema(salesOrderItems).omit({
+  id: true,
+  createdAt: true,
+});
+
+// Type exports for sales module
+export type Payment = typeof payments.$inferSelect;
+export type InsertPayment = z.infer<typeof insertPaymentSchema>;
+export type Shipment = typeof shipments.$inferSelect;
+export type InsertShipment = z.infer<typeof insertShipmentSchema>;
+export type Return = typeof returns.$inferSelect;
+export type InsertReturn = z.infer<typeof insertReturnSchema>;
+export type OrderNote = typeof orderNotes.$inferSelect;
+export type InsertOrderNote = z.infer<typeof insertOrderNoteSchema>;
+export type SalesOrder = typeof salesOrders.$inferSelect;
+export type InsertSalesOrder = z.infer<typeof insertSalesOrderSchema>;
+export type SalesOrderItem = typeof salesOrderItems.$inferSelect;
+export type InsertSalesOrderItem = z.infer<typeof insertSalesOrderItemSchema>;
+
+// Extended types for sales module API responses
+export type SalesOrderWithItems = SalesOrder & {
+  items: SalesOrderItem[];
+  payments: Payment[];
+  shipments: Shipment[];
+  notes: OrderNote[];
+};
+// --- END: Sales module schema additions ---
 
 
 // Export sales schema
