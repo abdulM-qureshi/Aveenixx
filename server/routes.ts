@@ -880,6 +880,61 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Product Q&A Knowledge Base API
+  app.post('/api/products/qa', async (req, res) => {
+    try {
+      const { productId, question, answer, isPublic = true, userId, customerName } = req.body;
+      
+      if (!productId || !question || !answer) {
+        return res.status(400).json({ error: 'Product ID, question, and answer are required' });
+      }
+
+      const qaData = await storage.createProductQA({
+        productId,
+        question: question.trim(),
+        answer: answer.trim(),
+        isPublic,
+        isHelpful: true,
+        helpfulVotes: 0,
+        userId: userId || null,
+        customerName: customerName || null
+      });
+
+      res.status(201).json({ success: true, qa: qaData });
+    } catch (error) {
+      console.error('Error saving Q&A:', error);
+      res.status(500).json({ error: 'Failed to save Q&A' });
+    }
+  });
+
+  // Get Q&A for a specific product
+  app.get('/api/products/:productId/qa', async (req, res) => {
+    try {
+      const { productId } = req.params;
+      const { includePrivate = false } = req.query;
+      
+      const qaList = await storage.getProductQA(productId, includePrivate === 'true');
+      res.json(qaList);
+    } catch (error) {
+      console.error('Error fetching product Q&A:', error);
+      res.status(500).json({ error: 'Failed to fetch Q&A' });
+    }
+  });
+
+  // Update Q&A helpfulness
+  app.patch('/api/products/qa/:qaId/helpful', async (req, res) => {
+    try {
+      const { qaId } = req.params;
+      const { helpful } = req.body;
+      
+      await storage.updateQAHelpfulness(parseInt(qaId), helpful);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error updating Q&A helpfulness:', error);
+      res.status(500).json({ error: 'Failed to update Q&A helpfulness' });
+    }
+  });
+
   // WooCommerce Integration Routes
   const wooCommerceService = new WooCommerceService();
   

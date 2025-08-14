@@ -2,6 +2,7 @@ import {
   users, products, categories, orders, orderItems, reviews, wishlist, cart, 
   addresses, promoCodes, vendors, productAttributes, attributeValues,
   inventoryLocations, inventoryItems, stockMovements, inventoryAlerts, stockTransfers,
+  productQA,
   type User, type InsertUser, type Product, type InsertProduct, 
   type Category, type InsertCategory, type Order, type InsertOrder,
   type OrderItem, type InsertOrderItem, type Review, type InsertReview,
@@ -11,7 +12,8 @@ import {
   type InventoryLocation, type InsertInventoryLocation, type InventoryItem, type InsertInventoryItem,
   type StockMovement, type InsertStockMovement, type InventoryAlert, type InsertInventoryAlert,
   type StockTransfer, type InsertStockTransfer, type InventoryDashboardStats,
-  type InventoryItemWithProduct, type InventoryLocationWithItems, type StockMovementWithDetails
+  type InventoryItemWithProduct, type InventoryLocationWithItems, type StockMovementWithDetails,
+  type ProductQA, type InsertProductQA
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, like, or, desc, asc, gte, lte, count, sql, inArray, ilike } from "drizzle-orm";
@@ -149,6 +151,11 @@ export interface IStorage {
   getOutOfStockItems(): Promise<InventoryItemWithProduct[]>;
   getOverstockItems(): Promise<InventoryItemWithProduct[]>;
   getReorderItems(): Promise<InventoryItemWithProduct[]>;
+  
+  // Product Q&A Knowledge Base
+  createProductQA(qa: InsertProductQA): Promise<ProductQA>;
+  getProductQA(productId: string, includePrivate?: boolean): Promise<ProductQA[]>;
+  updateQAHelpfulness(qaId: number, helpful: boolean): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1271,6 +1278,43 @@ export class DatabaseStorage implements IStorage {
     
     const created = await db.insert(reviews).values(reviewsList).returning();
     return created;
+  }
+
+  // Product Q&A Knowledge Base implementation
+  async createProductQA(qa: InsertProductQA): Promise<ProductQA> {
+    const [created] = await db.insert(productQA).values(qa).returning();
+    return created;
+  }
+
+  async getProductQA(productId: string, includePrivate: boolean = false): Promise<ProductQA[]> {
+    let query = db.select().from(productQA).where(eq(productQA.productId, productId));
+    
+    if (!includePrivate) {
+      query = query.where(eq(productQA.isPublic, true));
+    }
+    
+    return await query.orderBy(desc(productQA.timestamp));
+  }
+
+  async updateQAHelpfulness(qaId: number, helpful: boolean): Promise<boolean> {
+    try {
+      if (helpful) {
+        await db.update(productQA)
+          .set({ 
+            isHelpful: true,
+            helpfulVotes: sql`${productQA.helpfulVotes} + 1`
+          })
+          .where(eq(productQA.id, qaId));
+      } else {
+        await db.update(productQA)
+          .set({ isHelpful: false })
+          .where(eq(productQA.id, qaId));
+      }
+      return true;
+    } catch (error) {
+      console.error('Error updating Q&A helpfulness:', error);
+      return false;
+    }
   }
 }
 

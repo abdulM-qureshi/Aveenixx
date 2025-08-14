@@ -752,12 +752,33 @@ export const insertCategoryMappingSchema = createInsertSchema(categoryMappings).
 });
 
 // Type exports
+// Product Q&A Knowledge Base
+export const productQA = pgTable('product_qa', {
+  id: serial('id').primaryKey(),
+  productId: varchar('product_id', { length: 255 }).notNull(),
+  question: text('question').notNull(),
+  answer: text('answer').notNull(),
+  isPublic: boolean('is_public').default(false).notNull(),
+  isHelpful: boolean('is_helpful').default(true).notNull(),
+  helpfulVotes: integer('helpful_votes').default(0).notNull(),
+  timestamp: timestamp('timestamp').defaultNow().notNull(),
+  userId: varchar('user_id', { length: 255 }), // Optional - for tracking contributors
+  customerName: varchar('customer_name', { length: 255 }), // Optional display name
+});
+
+export const insertProductQASchema = createInsertSchema(productQA).omit({
+  id: true,
+  timestamp: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type Product = typeof products.$inferSelect;
 export type InsertProduct = z.infer<typeof insertProductSchema>;
 export type Category = typeof categories.$inferSelect;
 export type InsertCategory = z.infer<typeof insertCategorySchema>;
+export type ProductQA = typeof productQA.$inferSelect;
+export type InsertProductQA = z.infer<typeof insertProductQASchema>;
 export type Address = typeof addresses.$inferSelect;
 export type InsertAddress = z.infer<typeof insertAddressSchema>;
 export type Order = typeof orders.$inferSelect;
@@ -775,6 +796,8 @@ export type PromoCode = typeof promoCodes.$inferSelect;
 export type InsertPromoCode = z.infer<typeof insertPromoCodeSchema>;
 export type Vendor = typeof vendors.$inferSelect;
 export type InsertVendor = z.infer<typeof insertVendorSchema>;
+export type ProductQA = typeof productQA.$inferSelect;
+export type InsertProductQA = z.infer<typeof insertProductQASchema>;
 export type ImportSession = typeof importSessions.$inferSelect;
 export type InsertImportSession = z.infer<typeof insertImportSessionSchema>;
 export type PlatformSyncLog = typeof platformSyncLogs.$inferSelect;

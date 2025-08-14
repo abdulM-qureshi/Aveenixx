@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Shield, MessageCircle, X, Send } from 'lucide-react';
+import { Shield, MessageCircle, X, Send, Heart, Users } from 'lucide-react';
 
 interface ChatMessage {
   id: string;
@@ -10,11 +10,20 @@ interface ChatMessage {
   time: string;
 }
 
+interface ProductContext {
+  productName?: string;
+  productId?: string;
+  productPrice?: string;
+}
+
 export default function JarvisFloatingChat() {
   const [isOpen, setIsOpen] = useState(false);
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [currentQuestion, setCurrentQuestion] = useState('');
   const [isInitialized, setIsInitialized] = useState(false);
+  const [productContext, setProductContext] = useState<ProductContext | null>(null);
+  const [showSharePrompt, setShowSharePrompt] = useState(false);
+  const [lastQAPair, setLastQAPair] = useState<{question: string, answer: string} | null>(null);
 
   const initializeChat = () => {
     if (!isInitialized) {
@@ -48,6 +57,9 @@ export default function JarvisFloatingChat() {
       // Handle product context if provided
       if (event.detail && event.detail.productContext) {
         const { productContext, productName, productId } = event.detail;
+        
+        // Store product context for sharing Q&A later
+        setProductContext({ productName, productId });
         
         // Initialize with product-specific welcome message
         setChatMessages([{
@@ -104,6 +116,13 @@ export default function JarvisFloatingChat() {
           time: new Date().toLocaleTimeString()
         };
         setChatMessages(prev => [...prev, jarvisResponse]);
+        
+        // Store Q&A pair for potential sharing (only for product-related questions)
+        if (productContext && productContext.productId) {
+          setLastQAPair({ question: questionText, answer: result.answer });
+          // Show share prompt after a brief delay
+          setTimeout(() => setShowSharePrompt(true), 2000);
+        }
       } else {
         throw new Error('API call failed');
       }
@@ -117,6 +136,39 @@ export default function JarvisFloatingChat() {
       };
       setChatMessages(prev => [...prev, jarvisResponse]);
     }
+  };
+
+  const handleShareQA = async (shouldShare: boolean) => {
+    if (shouldShare && lastQAPair && productContext) {
+      try {
+        // Save Q&A to knowledge base
+        await fetch('/api/products/qa', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            productId: productContext.productId,
+            question: lastQAPair.question,
+            answer: lastQAPair.answer,
+            isPublic: true,
+            timestamp: new Date().toISOString()
+          })
+        });
+        
+        // Add a system message to chat
+        setChatMessages(prev => [...prev, {
+          id: 'shared-notification',
+          text: "✅ Thank you! Your Q&A has been shared to help future customers.",
+          sender: 'jarvis',
+          time: new Date().toLocaleTimeString()
+        }]);
+      } catch (error) {
+        console.error('Error sharing Q&A:', error);
+      }
+    }
+    
+    // Reset sharing states
+    setShowSharePrompt(false);
+    setLastQAPair(null);
   };
 
   return (
@@ -203,6 +255,49 @@ export default function JarvisFloatingChat() {
                 <Shield className="w-3 h-3" />
                 Private conversation - encrypted in your profile
               </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Share Q&A Prompt */}
+      {showSharePrompt && lastQAPair && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-60 p-4">
+          <div className="bg-white dark:bg-gray-800 rounded-lg max-w-md w-full p-6 shadow-2xl">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 flex items-center justify-center">
+                <Heart className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Help Other Customers</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Share this Q&A to build knowledge base</p>
+              </div>
+            </div>
+            
+            <div className="bg-gray-50 dark:bg-gray-700 p-3 rounded-lg mb-4">
+              <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">Q: {lastQAPair.question}</p>
+              <p className="text-sm text-gray-700 dark:text-gray-300">A: {lastQAPair.answer.substring(0, 100)}...</p>
+            </div>
+            
+            <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
+              Would you like to share this helpful Q&A with future customers? It will help them get instant answers about {productContext?.productName}.
+            </p>
+            
+            <div className="flex gap-3">
+              <Button
+                onClick={() => handleShareQA(false)}
+                variant="outline"
+                className="flex-1"
+              >
+                Keep Private
+              </Button>
+              <Button
+                onClick={() => handleShareQA(true)}
+                className="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:opacity-90"
+              >
+                <Users className="w-4 h-4 mr-2" />
+                Share to Help Others
+              </Button>
             </div>
           </div>
         </div>
