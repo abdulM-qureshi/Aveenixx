@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { LocalizationProvider } from "@/components/providers/LocalizationProvider";
+import { CartProvider } from "@/contexts/CartContext";
 import JarvisFloatingChat from "@/components/JarvisFloatingChat";
 
 // E-commerce Pages
@@ -186,11 +187,13 @@ function App() {
       <AuthProvider>
         <LocalizationProvider>
           <ThemeProvider>
-            <TooltipProvider>
-              <Toaster />
-              <Router />
-              <JarvisFloatingChat />
-            </TooltipProvider>
+            <CartProvider>
+              <TooltipProvider>
+                <Toaster />
+                <Router />
+                <JarvisFloatingChat />
+              </TooltipProvider>
+            </CartProvider>
           </ThemeProvider>
         </LocalizationProvider>
       </AuthProvider>

@@ -1,14 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { X, Trash2, Plus, Minus, ShoppingCart, Heart } from 'lucide-react';
 import { useLocation } from 'wouter';
+import { useCart } from '@/contexts/CartContext';
 
-interface CartItem {
-  id: string;
-  name: string;
-  price: number;
-  quantity: number;
-  image: string;
-}
+// CartItem interface is now imported from context
 
 interface CartDropdownProps {
   isOpen: boolean;
@@ -18,51 +13,9 @@ interface CartDropdownProps {
 export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
   const [isAnimating, setIsAnimating] = useState(false);
   const [, setLocation] = useLocation();
-  
-  const [cartItems, setCartItems] = useState<CartItem[]>([
-    {
-      id: '1',
-      name: 'Wireless Bluetooth Headphones',
-      price: 79.99,
-      quantity: 1,
-      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&crop=center'
-    },
-    {
-      id: '2',
-      name: 'Smart Watch Series 7',
-      price: 199.99,
-      quantity: 2,
-      image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop&crop=center'
-    },
-    {
-      id: '3',
-      name: 'Gaming Mouse Pro',
-      price: 89.99,
-      quantity: 1,
-      image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?w=400&h=400&fit=crop&crop=center'
-    },
-    {
-      id: '4',
-      name: 'iPhone 15 Pro Max',
-      price: 1199.99,
-      quantity: 1,
-      image: 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&h=400&fit=crop&crop=center'
-    },
-    {
-      id: '5',
-      name: 'MacBook Pro 16"',
-      price: 2499.99,
-      quantity: 1,
-      image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop&crop=center'
-    },
-    {
-      id: '6',
-      name: 'AirPods Pro 2',
-      price: 249.99,
-      quantity: 2,
-      image: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400&h=400&fit=crop&crop=center'
-    }
-  ]);
+  const { cartItems, updateQuantity, removeFromCart, getTotalPrice } = useCart();
+
+  const subtotal = getTotalPrice();
 
   // Add body scroll lock effects and animation timing
   useEffect(() => {
@@ -79,28 +32,14 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
     };
   }, [isOpen]);
 
-  const removeItem = (id: string) => {
-    setCartItems(prev => prev.filter(item => item.id !== id));
-  };
-
-  const updateQuantity = (id: string, newQuantity: number) => {
-    if (newQuantity === 0) {
-      removeItem(id);
-      return;
-    }
-    setCartItems(prev => 
-      prev.map(item => 
-        item.id === id ? { ...item, quantity: newQuantity } : item
-      )
-    );
-  };
+  // Using cart functions from context
 
   const moveToWishlist = (id: string) => {
     const item = cartItems.find(item => item.id === id);
     if (item) {
       // In a real app, this would save to wishlist
       console.log('Moving to wishlist:', item);
-      removeItem(id);
+      removeFromCart(id);
     }
   };
 
@@ -119,7 +58,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
     setLocation('/');
   };
 
-  const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  // Subtotal already calculated above
 
   if (!isOpen) return null;
 

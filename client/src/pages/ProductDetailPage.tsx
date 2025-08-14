@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { useCart } from "@/contexts/CartContext";
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 import ProductCard from "@/components/ProductCard";
 import type { Product } from "@shared/schema";
@@ -102,6 +103,7 @@ export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const { addToCart } = useCart();
   
   // Product data state
   const [product, setProduct] = useState<ExtendedProduct | null>(null);
@@ -562,13 +564,7 @@ export default function ProductDetailPage() {
     );
   };
 
-  const addToCart = (product: any) => {
-    console.log('Adding to cart:', product.name);
-    toast({
-      title: "Added to Cart",
-      description: `${product.name} has been added to your cart`,
-    });
-  };
+  // Using addToCart from context hook
 
   // ProductCard component (same styling as Categories page)
   const ProductCard = ({ product }: { product: any }) => {
@@ -795,8 +791,21 @@ export default function ProductDetailPage() {
   };
 
   const handleAddToCart = async () => {
+    if (!product) return;
+    
     setIsAddingToCart(true);
     await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // Add to cart using the context
+    addToCart({
+      id: product.id,
+      name: product.name,
+      price: parseFloat(currentPrice.toString()),
+      image: product.images?.[0] || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&crop=center',
+      sku: product.sku,
+      brand: product.brand
+    }, quantity);
+    
     setIsAddingToCart(false);
     toast({
       title: "Added to Cart",
