@@ -2056,24 +2056,7 @@ export default function ProductDetailPage() {
                   </div>
                 </div>
 
-                {/* Payment Options */}
-                <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-3">
-                  <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-sm font-medium text-gray-900 dark:text-white">Payment Options</h4>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="p-2.5 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-medium">Pay in Full</span>
-                        <span className="text-lg font-bold">${(parseFloat(currentPrice.toString()) * quantity).toFixed(2)}</span>
-                      </div>
-                      <p className="text-xs text-gray-600 dark:text-gray-400">One-time payment</p>
-                    </div>
-
-                  </div>
-                </div>
-
-                {/* Add to Cart */}
+                {/* Purchase Actions */}
                 <div className="space-y-2">
                   <Button
                     className="w-full h-12 text-base font-semibold"
