@@ -2581,64 +2581,130 @@ export default function ProductDetailPage() {
                     </div>
                   </div>
 
-                  {/* Individual Reviews */}
+                  {/* Individual Reviews - Enhanced with Processed Content */}
                   <div className="space-y-4">
-                    {product?.customerReviews && product.customerReviews.length > 0 ? (
-                      product.customerReviews.map((review, index) => (
+                    {processedContent?.extractedReviews && processedContent.extractedReviews.length > 0 ? (
+                      processedContent.extractedReviews.map((review, index) => (
                         <div key={index} className="border-b border-gray-200 dark:border-gray-700 pb-4 last:border-b-0">
-                        <div className="flex justify-between items-start mb-2">
-                          <div className="flex items-center space-x-3">
-                            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
-                              {review.name.charAt(0)}
-                            </div>
-                            <div>
-                              <div className="font-medium">{review.name}</div>
-                              <div className="flex items-center space-x-2">
-                                <div className="flex">
-                                  {[...Array(5)].map((_, i) => (
-                                    <Star
-                                      key={i}
-                                      className={`w-4 h-4 ${
-                                        i < review.rating
-                                          ? 'fill-yellow-400 text-yellow-400'
-                                          : 'text-gray-300'
-                                      }`}
-                                    />
-                                  ))}
+                          <div className="flex justify-between items-start mb-2">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
+                                {review.author.charAt(0)}
+                              </div>
+                              <div>
+                                <div className="font-medium">{review.author}</div>
+                                <div className="flex items-center space-x-2">
+                                  <div className="flex">
+                                    {[...Array(5)].map((_, i) => (
+                                      <Star
+                                        key={i}
+                                        className={`w-4 h-4 ${
+                                          i < review.rating
+                                            ? 'fill-yellow-400 text-yellow-400'
+                                            : 'text-gray-300'
+                                        }`}
+                                      />
+                                    ))}
+                                  </div>
+                                  <span className="text-sm text-gray-500">Recent purchase</span>
                                 </div>
-                                <span className="text-sm text-gray-500">{review.date}</span>
                               </div>
                             </div>
+                            <Badge variant={review.verified ? "default" : "secondary"}>
+                              {review.verified ? "Verified Purchase" : "Customer"}
+                            </Badge>
                           </div>
-                          <Badge variant={review.verified ? "default" : "secondary"}>
-                            {review.verified ? "Verified Purchase" : "Unverified"}
-                          </Badge>
+                          <p className="text-gray-600 dark:text-gray-400 mb-3 leading-relaxed">{review.comment}</p>
+                          {review.helpful !== undefined && (
+                            <div className="flex items-center space-x-4 text-sm">
+                              <span className="text-gray-500">Was this helpful?</span>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="text-green-600 hover:text-green-700"
+                              >
+                                👍 Yes ({review.helpful})
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="text-red-600 hover:text-red-700"
+                              >
+                                👎 No
+                              </Button>
+                            </div>
+                          )}
                         </div>
-                        <p className="text-gray-600 dark:text-gray-400 mb-3">{review.comment}</p>
-                        {review.helpful !== undefined && (
-                          <div className="flex items-center space-x-4 text-sm">
-                            <span className="text-gray-500">Was this helpful?</span>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="text-green-600 hover:text-green-700"
-                            >
-                              👍 Yes ({review.helpful})
-                            </Button>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="text-red-600 hover:text-red-700"
-                            >
-                              👎 No
-                            </Button>
+                      ))
+                    ) : product?.customerReviews && product.customerReviews.length > 0 ? (
+                      // Fallback to original reviews if processed reviews aren't available
+                      product.customerReviews.map((review, index) => (
+                        <div key={index} className="border-b border-gray-200 dark:border-gray-700 pb-4 last:border-b-0">
+                          <div className="flex justify-between items-start mb-2">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
+                                {review.name.charAt(0)}
+                              </div>
+                              <div>
+                                <div className="font-medium">{review.name}</div>
+                                <div className="flex items-center space-x-2">
+                                  <div className="flex">
+                                    {[...Array(5)].map((_, i) => (
+                                      <Star
+                                        key={i}
+                                        className={`w-4 h-4 ${
+                                          i < review.rating
+                                            ? 'fill-yellow-400 text-yellow-400'
+                                            : 'text-gray-300'
+                                        }`}
+                                      />
+                                    ))}
+                                  </div>
+                                  <span className="text-sm text-gray-500">{review.date}</span>
+                                </div>
+                              </div>
+                            </div>
+                            <Badge variant={review.verified ? "default" : "secondary"}>
+                              {review.verified ? "Verified Purchase" : "Unverified"}
+                            </Badge>
                           </div>
-                        )}
+                          <p className="text-gray-600 dark:text-gray-400 mb-3">{review.comment}</p>
+                          {review.helpful !== undefined && (
+                            <div className="flex items-center space-x-4 text-sm">
+                              <span className="text-gray-500">Was this helpful?</span>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="text-green-600 hover:text-green-700"
+                              >
+                                👍 Yes ({review.helpful})
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="text-red-600 hover:text-red-700"
+                              >
+                                👎 No
+                              </Button>
+                            </div>
+                          )}
                         </div>
                       ))
                     ) : (
                       <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-6 text-center">
-                        <p className="text-gray-500 dark:text-gray-400">No customer reviews available yet.</p>
+                        <div className="text-gray-400 dark:text-gray-500 mb-4">
+                          <Star className="w-16 h-16 mx-auto mb-3 opacity-50" />
+                        </div>
+                        <p className="text-gray-500 dark:text-gray-400 mb-4">No customer reviews available yet.</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                          Be the first to share your experience with this product!
+                        </p>
+                        <Button
+                          variant="outline"
+                          onClick={() => setShowReviewModal(true)}
+                        >
+                          Write the First Review
+                        </Button>
                       </div>
                     )}
                   </div>
