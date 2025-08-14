@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown, Activity, Linkedin, Youtube, Bell, Scale, Flame, Trophy, Sparkles, Tag, BarChart3, Globe, FileText, Settings, Shirt, Info, Calendar, Bot } from "lucide-react";
 import { detectSourcePlatform, getSourceVerificationMessage } from "@/utils/sourcePlatformDetector";
 import { ProductContentProcessor, type ProcessedProductContent } from "@/utils/productContentProcessor";
-import { FaPinterest, FaTiktok } from "react-icons/fa";
+import { FaPinterest, FaTiktok, FaWhatsapp } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -1037,6 +1037,16 @@ export default function ProductDetailPage() {
     } else if (platform === 'pinterest') {
       const imageUrl = product?.images?.[0] || '';
       window.open(`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(imageUrl)}&description=${encodeURIComponent(description)}`, '_blank');
+    } else if (platform === 'tiktok') {
+      // TikTok doesn't support direct URL sharing, so copy link with toast message
+      navigator.clipboard.writeText(url);
+      toast({
+        title: "Link Copied",
+        description: "Paste this link in your TikTok bio or video description",
+      });
+    } else if (platform === 'whatsapp') {
+      const message = `${title}\n${description}\n${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
     } else if (platform === 'share') {
       // Use Web Share API if available, otherwise fallback to copy
       if (navigator.share) {
@@ -1913,14 +1923,6 @@ export default function ProductDetailPage() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      onClick={() => shareProduct('twitter')}
-                      className="hover:bg-sky-50 dark:hover:bg-sky-900/20"
-                    >
-                      <Twitter className="w-4 h-4 text-sky-500" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
                       onClick={() => shareProduct('instagram')}
                       className="hover:bg-pink-50 dark:hover:bg-pink-900/20"
                     >
@@ -1937,10 +1939,26 @@ export default function ProductDetailPage() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      onClick={() => shareProduct('copy')}
-                      className="hover:bg-gray-50 dark:hover:bg-gray-700"
+                      onClick={() => shareProduct('tiktok')}
+                      className="hover:bg-gray-50 dark:hover:bg-gray-800"
                     >
-                      <Copy className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+                      <FaTiktok className="w-4 h-4 text-black dark:text-white" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => shareProduct('twitter')}
+                      className="hover:bg-sky-50 dark:hover:bg-sky-900/20"
+                    >
+                      <Twitter className="w-4 h-4 text-sky-500" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => shareProduct('whatsapp')}
+                      className="hover:bg-green-50 dark:hover:bg-green-900/20"
+                    >
+                      <FaWhatsapp className="w-4 h-4 text-green-500" />
                     </Button>
                   </div>
                 </div>
