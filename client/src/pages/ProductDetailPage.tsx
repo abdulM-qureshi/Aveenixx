@@ -1201,7 +1201,7 @@ export default function ProductDetailPage() {
 
   return (
     <MainEcommerceLayout>
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pb-16 md:pb-0">
         {/* Enhanced Breadcrumb with Real Category Path */}
         <div className="max-w-[1500px] mx-auto px-4 py-3">
           <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
@@ -1244,15 +1244,15 @@ export default function ProductDetailPage() {
           )}
         </div>
 
-        <div className="max-w-[1500px] mx-auto px-4 py-6">
+        <div className="max-w-[1500px] mx-auto px-4 py-4">
           {/* Product Details Section */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4 mb-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Product Images */}
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {/* Main Image */}
                 <div className="relative group">
-                  <div className="aspect-square bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden border border-gray-100 dark:border-gray-600">
+                  <div className="aspect-square sm:aspect-[4/3] md:aspect-square bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden border border-gray-100 dark:border-gray-600">
                     {product?.images && product.images.length > 0 ? (
                       <img
                         src={product.images[currentImageIndex] || product.images[0]}
@@ -1469,11 +1469,11 @@ export default function ProductDetailPage() {
                           </span>
                         )}
                       </div>
-                      <div className="flex space-x-2 overflow-x-auto pb-2">
+                      <div className="flex space-x-1.5 overflow-x-auto pb-2">
                         {displayImages.map((image, index) => (
                           <button
                             key={index}
-                            className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
+                            className={`flex-shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-md overflow-hidden border-2 transition-all ${
                               index === currentImageIndex 
                                 ? 'border-yellow-500 shadow-md' 
                                 : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
@@ -1531,7 +1531,7 @@ export default function ProductDetailPage() {
               </div>
 
               {/* Product Info */}
-              <div className="space-y-5">
+              <div className="space-y-4">
                 {/* Header */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
@@ -1546,8 +1546,8 @@ export default function ProductDetailPage() {
                   </h1>
 
                   {/* Key Highlights - New Addition */}
-                  <div className="mb-4">
-                    <div className="flex flex-wrap items-center gap-4 text-sm">
+                  <div className="mb-3">
+                    <div className="flex flex-wrap items-center gap-3 text-sm">
                       {product.brand && (
                         <div className="flex items-center text-green-600 dark:text-green-400">
                           <Check className="w-4 h-4 mr-1" />
@@ -1576,9 +1576,9 @@ export default function ProductDetailPage() {
                   </div>
 
                   {/* Enhanced Source Attribution & Trust Indicators */}
-                  <div className="space-y-3 mb-4">
+                  <div className="space-y-2 mb-3">
                     {/* Primary Source Attribution */}
-                    <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                    <div className="flex items-center gap-3 p-2.5 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
                       <div className="flex items-center gap-2">
                         <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-sm">
                           <Package className="w-4 h-4 text-blue-600" />
@@ -1629,7 +1629,7 @@ export default function ProductDetailPage() {
                     </div>
                   </div>
                   
-                  <div className="flex items-center space-x-4 mb-3">
+                  <div className="flex items-center space-x-4 mb-2">
                     <div className="flex items-center space-x-1">
                       <button 
                         onClick={() => {
@@ -1722,7 +1722,7 @@ export default function ProductDetailPage() {
 
                 {/* Color Selection */}
                 {product?.colors && product.colors.length > 0 && (
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     <div className="flex items-center space-x-2">
                       <Label className="text-sm font-medium">Color:</Label>
                       <span className="text-sm text-gray-600 dark:text-gray-400">{selectedColor}</span>
@@ -1747,7 +1747,7 @@ export default function ProductDetailPage() {
 
                 {/* Size Selection */}
                 {product?.sizes && product.sizes.length > 0 && (
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     <Label className="text-sm font-medium">Size:</Label>
                     <div className="flex space-x-2">
                       {product.sizes.map((size) => (
@@ -1774,7 +1774,7 @@ export default function ProductDetailPage() {
                 )}
 
                 {/* Price */}
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <div className="flex items-center space-x-3">
                     <span className="text-3xl font-bold text-gray-900 dark:text-white">
                       ${parseFloat(currentPrice.toString()).toFixed(2)}
@@ -1837,7 +1837,7 @@ export default function ProductDetailPage() {
                 </div>
 
                 {/* Trust Badges - Moved under price for better conversion */}
-                <div className="grid grid-cols-2 gap-2 p-3 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-700">
+                <div className="grid grid-cols-2 gap-2 p-2.5 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-700">
                   <div className="flex items-center space-x-2">
                     <Shield className="w-4 h-4 text-green-600 dark:text-green-400" />
                     <span className="text-sm text-gray-700 dark:text-gray-300">Secure Payment</span>
@@ -1858,7 +1858,7 @@ export default function ProductDetailPage() {
 
                 {/* Smart Product Recommendations Panel */}
                 {smartRecommendations.length > 0 && (
-                  <div className="space-y-3 p-4 bg-gradient-to-r from-violet-50 to-purple-50 dark:from-violet-900/20 dark:to-purple-900/20 rounded-lg border border-violet-200 dark:border-violet-800">
+                  <div className="space-y-2 p-3 bg-gradient-to-r from-violet-50 to-purple-50 dark:from-violet-900/20 dark:to-purple-900/20 rounded-lg border border-violet-200 dark:border-violet-800">
                     <h4 className="font-semibold text-violet-800 dark:text-violet-200 flex items-center">
                       <Sparkles className="w-4 h-4 mr-2" />
                       Smart Recommendations
@@ -1912,9 +1912,9 @@ export default function ProductDetailPage() {
                 </div>
 
                 {/* Quantity Selector */}
-                <div className="space-y-3">
-                  <div className="flex items-center space-x-4">
-                    <Label htmlFor="quantity" className="font-medium">
+                <div className="space-y-2">
+                  <div className="flex items-center space-x-3">
+                    <Label htmlFor="quantity" className="font-medium text-sm">
                       Quantity:
                     </Label>
                     <div className="flex items-center border rounded-lg">
@@ -1954,7 +1954,7 @@ export default function ProductDetailPage() {
 
 
                 {/* Share Product */}
-                <div className="flex items-center justify-between pt-3 border-t border-gray-200 dark:border-gray-700">
+                <div className="flex items-center justify-between pt-2 border-t border-gray-200 dark:border-gray-700">
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Share this product:</span>
                   <div className="flex space-x-1">
                     <Button
@@ -2009,12 +2009,12 @@ export default function ProductDetailPage() {
                 </div>
 
                 {/* Payment Options */}
-                <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-                  <div className="flex items-center justify-between mb-3">
+                <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-3">
+                  <div className="flex items-center justify-between mb-2">
                     <h4 className="text-sm font-medium text-gray-900 dark:text-white">Payment Options</h4>
                   </div>
                   <div className="space-y-2">
-                    <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
+                    <div className="p-2.5 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-medium">Pay in Full</span>
                         <span className="text-lg font-bold">${(parseFloat(currentPrice.toString()) * quantity).toFixed(2)}</span>
@@ -2073,7 +2073,7 @@ export default function ProductDetailPage() {
 
 
           {/* Product Details Tabs */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5 mb-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4 mb-6">
             <Tabs value={activeTab} onValueChange={setActiveTab}>
               <TabsList className="grid grid-cols-5 w-full max-w-[1500px]">
                 <TabsTrigger value="description">Description</TabsTrigger>
@@ -2083,11 +2083,11 @@ export default function ProductDetailPage() {
                 <TabsTrigger value="specifications">Specifications</TabsTrigger>
               </TabsList>
 
-              <TabsContent value="description" className="mt-6">
-                <div className="max-w-[1500px] space-y-6">
+              <TabsContent value="description" className="mt-5">
+                <div className="max-w-[1500px] space-y-5">
                   <div>
                     <h3 className="text-xl font-semibold mb-4">Product Description</h3>
-                    <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
+                    <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
                       {product?.description ? (
                         <div className="text-gray-700 dark:text-gray-300 leading-relaxed">
                           {processedContent?.cleanDescription ? (
@@ -2677,7 +2677,7 @@ export default function ProductDetailPage() {
                 </div>
               </TabsContent>
 
-              <TabsContent value="gallery" className="mt-6">
+              <TabsContent value="gallery" className="mt-5">
                 <div className="max-w-[1500px] space-y-6">
                   <div>
                     <h3 className="text-xl font-semibold mb-4">Product Gallery</h3>
@@ -2738,7 +2738,7 @@ export default function ProductDetailPage() {
                 </div>
               </TabsContent>
 
-              <TabsContent value="reviews" className="mt-6" id="reviews-section">
+              <TabsContent value="reviews" className="mt-5" id="reviews-section">
                 <div className="max-w-[1500px]">
                   <div className="flex justify-between items-center mb-4">
                     <h3 className="text-xl font-semibold">Customer Reviews</h3>
@@ -3590,6 +3590,47 @@ export default function ProductDetailPage() {
         </div>
 
         {/* Q&A Modal removed - using direct Jarvis chat integration */}
+        
+        {/* Mobile Sticky Purchase Panel - Only visible on mobile */}
+        <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 p-3 md:hidden z-50">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex-1">
+              <div className="text-lg font-bold text-gray-900 dark:text-white">
+                ${parseFloat(currentPrice.toString()).toFixed(2)}
+              </div>
+              <div className="text-xs text-gray-600 dark:text-gray-400">
+                {product?.inStock !== false ? 'In Stock' : 'Out of Stock'}
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleAddToCart}
+                disabled={product?.isInStock === false || isAddingToCart}
+                className="px-4"
+              >
+                {isAddingToCart ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  'Add to Cart'
+                )}
+              </Button>
+              <Button
+                size="sm"
+                onClick={handleBuyNow}
+                disabled={product?.isInStock === false || isBuyingNow}
+                className="px-4 bg-yellow-500 hover:bg-yellow-600 text-black"
+              >
+                {isBuyingNow ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  'Buy Now'
+                )}
+              </Button>
+            </div>
+          </div>
+        </div>
       </div>
     </MainEcommerceLayout>
   );
