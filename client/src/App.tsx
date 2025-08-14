@@ -102,6 +102,7 @@ function Router() {
       <Route path="/" component={HomePage} />
 
       <Route path="/product/:id" component={ProductDetailPage} />
+      <Route path="/products/:id" component={ProductDetailPage} />
       <Route path="/cart" component={CartPage} />
       <Route path="/checkout" component={CheckoutPage} />
       <Route path="/checkout/success" component={CheckoutSuccessPage} />

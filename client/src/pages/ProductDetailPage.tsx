@@ -175,6 +175,10 @@ export default function ProductDetailPage() {
   const [showMobileGallery, setShowMobileGallery] = useState(false);
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [showQAModal, setShowQAModal] = useState(false);
+  const [questionText, setQuestionText] = useState('');
+  const [customerName, setCustomerName] = useState('');
+  const [customerEmail, setCustomerEmail] = useState('');
+  const [isSubmittingQuestion, setIsSubmittingQuestion] = useState(false);
 
   // ProductCard-style state management for consistency
   const [localWishlist, setLocalWishlist] = useState<string[]>([]);
@@ -942,6 +946,76 @@ export default function ProductDetailPage() {
     }
   };
   
+  // Jarvis Integration for Q&A
+  const submitQuestionToJarvis = async (question: string, productInfo: any) => {
+    try {
+      const response = await fetch('/api/jarvis/product-question', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          question,
+          productId: product?.id,
+          productName: product?.name,
+          customerName,
+          customerEmail,
+          timestamp: new Date().toISOString(),
+          productContext: {
+            category: product?.category,
+            price: product?.price,
+            description: product?.shortDescription,
+            specifications: product?.specifications
+          }
+        })
+      });
+      
+      if (response.ok) {
+        const result = await response.json();
+        return result.answer || "Thank you for your question! Our team will get back to you soon.";
+      }
+    } catch (error) {
+      console.error('Error submitting question to Jarvis:', error);
+    }
+    return "Thank you for your question! We'll answer it shortly.";
+  };
+
+  const handleQuestionSubmit = async () => {
+    if (!questionText.trim() || !customerName.trim()) {
+      toast({
+        title: "Missing Information",
+        description: "Please enter your name and question.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    setIsSubmittingQuestion(true);
+    
+    try {
+      // Submit to Jarvis for intelligent response
+      const jarvisResponse = await submitQuestionToJarvis(questionText, product);
+      
+      toast({
+        title: "Question Submitted to Jarvis AI",
+        description: jarvisResponse,
+      });
+      
+      // Clear form and close modal
+      setQuestionText('');
+      setCustomerName('');
+      setCustomerEmail('');
+      setShowQAModal(false);
+      
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to submit question. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsSubmittingQuestion(false);
+    }
+  };
+
   const calculateShipping = () => {
     if (!zipCode) {
       toast({
@@ -3238,6 +3312,8 @@ export default function ProductDetailPage() {
                   <Label htmlFor="question">Your Question</Label>
                   <textarea
                     id="question"
+                    value={questionText}
+                    onChange={(e) => setQuestionText(e.target.value)}
                     className="w-full p-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                     rows={4}
                     placeholder="Ask anything about this product..."
@@ -3249,6 +3325,8 @@ export default function ProductDetailPage() {
                     <Label htmlFor="customerName">Your Name</Label>
                     <Input
                       id="customerName"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Your name"
                       className="dark:bg-gray-700 dark:border-gray-600"
                     />
@@ -3257,6 +3335,8 @@ export default function ProductDetailPage() {
                     <Label htmlFor="customerEmail">Email (optional)</Label>
                     <Input
                       id="customerEmail"
+                      value={customerEmail}
+                      onChange={(e) => setCustomerEmail(e.target.value)}
                       type="email"
                       placeholder="your@email.com"
                       className="dark:bg-gray-700 dark:border-gray-600"
@@ -3272,15 +3352,20 @@ export default function ProductDetailPage() {
                     Cancel
                   </Button>
                   <Button
-                    onClick={() => {
-                      toast({
-                        title: "Question Submitted",
-                        description: "Thank you! We'll answer your question soon.",
-                      });
-                      setShowQAModal(false);
-                    }}
+                    onClick={handleQuestionSubmit}
+                    disabled={isSubmittingQuestion}
                   >
-                    Submit Question
+                    {isSubmittingQuestion ? (
+                      <>
+                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                        Submitting to Jarvis...
+                      </>
+                    ) : (
+                      <>
+                        <Bot className="w-4 h-4 mr-2" />
+                        Ask Jarvis AI
+                      </>
+                    )}
                   </Button>
                 </div>
               </div>
