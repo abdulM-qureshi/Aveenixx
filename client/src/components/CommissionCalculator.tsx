@@ -56,6 +56,8 @@ export function CommissionCalculator({
   const [isEditing, setIsEditing] = useState(false);
   const [editingRate, setEditingRate] = useState<number>(0);
   const [editingCostPrice, setEditingCostPrice] = useState<number>(costPrice || 0);
+  const [editingProfitAmount, setEditingProfitAmount] = useState<number>(0);
+  const [editingProfitMargin, setEditingProfitMargin] = useState<number>(0);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -235,7 +237,17 @@ export function CommissionCalculator({
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => setIsEditing(true)}
+              onClick={() => {
+                setIsEditing(true);
+                // Initialize editing values with current values
+                if (productType === 'affiliate') {
+                  setEditingRate(values.rate);
+                } else {
+                  setEditingCostPrice(costPrice || 0);
+                  setEditingProfitAmount(values.profit);
+                  setEditingProfitMargin(values.margin);
+                }
+              }}
               className="h-7 px-2 hover:bg-white/50"
             >
               <Edit className="h-3 w-3" />
@@ -325,7 +337,7 @@ export function CommissionCalculator({
               </>
             ) : (
               <>
-                {/* Dropshipping Model - Horizontal Layout */}
+                {/* Dropshipping Model - Reordered Layout: Cost -> Profit -> Margin -> Sell */}
                 <div className="text-center">
                   <div className="text-xs text-gray-600 mb-1">Cost Price</div>
                   <div className="flex items-center justify-center">
@@ -335,7 +347,13 @@ export function CommissionCalculator({
                         <Input
                           type="number"
                           value={editingCostPrice}
-                          onChange={(e) => setEditingCostPrice(parseFloat(e.target.value) || 0)}
+                          onChange={(e) => {
+                            const cost = parseFloat(e.target.value) || 0;
+                            setEditingCostPrice(cost);
+                            // Recalculate margin based on current profit amount
+                            const margin = cost > 0 ? (editingProfitAmount / cost * 100) : 0;
+                            setEditingProfitMargin(margin);
+                          }}
                           className="w-16 h-7 text-sm text-center"
                           step="0.01"
                           min="0"
@@ -348,21 +366,68 @@ export function CommissionCalculator({
                 </div>
                 
                 <div className="text-center">
-                  <div className="text-xs text-gray-600 mb-1">Sell Price</div>
-                  <div className="text-base font-semibold text-blue-600">${productPrice.toFixed(2)}</div>
-                </div>
-                
-                <div className="text-center">
                   <div className="text-xs text-gray-600 mb-1">Profit per Sale</div>
-                  <div className={`text-base font-semibold ${values.profit >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-                    ${values.profit.toFixed(2)}
+                  <div className="flex items-center justify-center">
+                    {isEditing ? (
+                      <div className="flex items-center gap-1">
+                        <span className="text-sm">$</span>
+                        <Input
+                          type="number"
+                          value={editingProfitAmount}
+                          onChange={(e) => {
+                            const profit = parseFloat(e.target.value) || 0;
+                            setEditingProfitAmount(profit);
+                            // Calculate margin from profit: margin = profit / cost * 100
+                            const margin = editingCostPrice > 0 ? (profit / editingCostPrice * 100) : 0;
+                            setEditingProfitMargin(margin);
+                          }}
+                          className="w-16 h-7 text-sm text-center"
+                          step="0.01"
+                          min="0"
+                        />
+                      </div>
+                    ) : (
+                      <span className={`text-base font-semibold ${values.profit >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                        ${values.profit.toFixed(2)}
+                      </span>
+                    )}
                   </div>
                 </div>
                 
                 <div className="text-center">
                   <div className="text-xs text-gray-600 mb-1">Profit Margin</div>
-                  <div className={`text-base font-semibold ${values.margin >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-                    {values.margin.toFixed(1)}%
+                  <div className="flex items-center justify-center">
+                    {isEditing ? (
+                      <div className="flex items-center gap-1">
+                        <Input
+                          type="number"
+                          value={editingProfitMargin}
+                          onChange={(e) => {
+                            const margin = parseFloat(e.target.value) || 0;
+                            setEditingProfitMargin(margin);
+                            // Calculate profit from margin: profit = cost * (margin / 100)
+                            const profit = editingCostPrice * (margin / 100);
+                            setEditingProfitAmount(profit);
+                          }}
+                          className="w-16 h-7 text-sm text-center"
+                          step="0.1"
+                          min="0"
+                          max="1000"
+                        />
+                        <span className="text-sm">%</span>
+                      </div>
+                    ) : (
+                      <span className={`text-base font-semibold ${values.margin >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                        {values.margin.toFixed(1)}%
+                      </span>
+                    )}
+                  </div>
+                </div>
+                
+                <div className="text-center">
+                  <div className="text-xs text-gray-600 mb-1">Sell Price</div>
+                  <div className="text-base font-semibold text-blue-600">
+                    ${isEditing ? (editingCostPrice + editingProfitAmount).toFixed(2) : productPrice.toFixed(2)}
                   </div>
                 </div>
               </>
