@@ -2875,169 +2875,138 @@ export default function ProductDetailPage() {
                     </div>
                   </div>
 
-                  {/* Enhanced Package Information with Processed Data */}
-                  <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6 border border-blue-200 dark:border-blue-800">
-                    <h4 className="text-lg font-semibold mb-4 text-blue-800 dark:text-blue-200 flex items-center">
-                      <Package className="w-5 h-5 mr-2" />
-                      Package Details
-                    </h4>
-                    <div className="space-y-3">
-                      {processedContent?.shippingInfo?.dimensions && (
-                        <div className="flex items-start space-x-3">
-                          <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
-                          <div className="flex-1">
-                            <span className="font-medium text-blue-700 dark:text-blue-300">Package Size: </span>
-                            <span className="text-blue-600 dark:text-blue-400">
-                              {processedContent.shippingInfo.dimensions}
-                            </span>
+                  {/* Package Information - Only Show Authentic Import Data */}
+                  {(processedContent?.shippingInfo?.dimensions || 
+                    processedContent?.shippingInfo?.weight || 
+                    processedContent?.shippingInfo?.origin ||
+                    processedContent?.shippingInfo?.sku ||
+                    processedContent?.shippingInfo?.bestselerRank) && (
+                    <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6 border border-blue-200 dark:border-blue-800">
+                      <h4 className="text-lg font-semibold mb-4 text-blue-800 dark:text-blue-200 flex items-center">
+                        <Package className="w-5 h-5 mr-2" />
+                        Package Details
+                      </h4>
+                      <div className="space-y-3">
+                        {processedContent?.shippingInfo?.dimensions && (
+                          <div className="flex items-start space-x-3">
+                            <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div className="flex-1">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Package Size: </span>
+                              <span className="text-blue-600 dark:text-blue-400">
+                                {processedContent.shippingInfo.dimensions}
+                              </span>
+                            </div>
                           </div>
-                        </div>
-                      )}
-                      {processedContent?.shippingInfo?.weight && (
-                        <div className="flex items-start space-x-3">
-                          <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
-                          <div className="flex-1">
-                            <span className="font-medium text-blue-700 dark:text-blue-300">Weight: </span>
-                            <span className="text-blue-600 dark:text-blue-400">{processedContent.shippingInfo.weight}</span>
+                        )}
+                        {processedContent?.shippingInfo?.weight && (
+                          <div className="flex items-start space-x-3">
+                            <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div className="flex-1">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Weight: </span>
+                              <span className="text-blue-600 dark:text-blue-400">{processedContent.shippingInfo.weight}</span>
+                            </div>
                           </div>
-                        </div>
-                      )}
-                      {processedContent?.shippingInfo?.shippingPriority && (
-                        <div className="flex items-start space-x-3">
-                          <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
-                          <div className="flex-1">
-                            <span className="font-medium text-blue-700 dark:text-blue-300">Shipping Priority: </span>
-                            <span className="text-blue-600 dark:text-blue-400">{processedContent.shippingInfo.shippingPriority}</span>
+                        )}
+                        {processedContent?.shippingInfo?.origin && (
+                          <div className="flex items-start space-x-3">
+                            <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div className="flex-1">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Origin: </span>
+                              <span className="text-blue-600 dark:text-blue-400">{processedContent.shippingInfo.origin}</span>
+                            </div>
                           </div>
-                        </div>
-                      )}
-                      {processedContent?.shippingInfo?.origin && (
-                        <div className="flex items-start space-x-3">
-                          <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
-                          <div className="flex-1">
-                            <span className="font-medium text-blue-700 dark:text-blue-300">Origin: </span>
-                            <span className="text-blue-600 dark:text-blue-400">{processedContent.shippingInfo.origin}</span>
+                        )}
+                        {processedContent?.shippingInfo?.sku && (
+                          <div className="flex items-start space-x-3">
+                            <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div className="flex-1">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">SKU: </span>
+                              <span className="text-blue-600 dark:text-blue-400 font-mono text-sm">{processedContent.shippingInfo.sku}</span>
+                            </div>
                           </div>
-                        </div>
-                      )}
-                      {processedContent?.shippingInfo?.sku && (
-                        <div className="flex items-start space-x-3">
-                          <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
-                          <div className="flex-1">
-                            <span className="font-medium text-blue-700 dark:text-blue-300">SKU: </span>
-                            <span className="text-blue-600 dark:text-blue-400 font-mono text-sm">{processedContent.shippingInfo.sku}</span>
+                        )}
+                        {processedContent?.shippingInfo?.bestselerRank && (
+                          <div className="flex items-start space-x-3">
+                            <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div className="flex-1">
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Bestseller Rank: </span>
+                              <span className="text-blue-600 dark:text-blue-400 text-sm">{processedContent.shippingInfo.bestselerRank}</span>
+                            </div>
                           </div>
-                        </div>
-                      )}
-                      {processedContent?.shippingInfo?.bestselerRank && (
-                        <div className="flex items-start space-x-3">
-                          <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
-                          <div className="flex-1">
-                            <span className="font-medium text-blue-700 dark:text-blue-300">Bestseller Rank: </span>
-                            <span className="text-blue-600 dark:text-blue-400 text-sm">{processedContent.shippingInfo.bestselerRank}</span>
+                        )}
+                      </div>
+                      
+                      {/* Full Package Information */}
+                      {processedContent?.shippingInfo?.packageInfo && processedContent.shippingInfo.packageInfo.length > 10 && !processedContent.shippingInfo.packageInfo.includes('function') && (
+                        <div className="mt-4 pt-4 border-t border-blue-200 dark:border-blue-700">
+                          <div className="flex items-start space-x-3">
+                            <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-1 flex-shrink-0" />
+                            <div>
+                              <span className="font-medium text-blue-700 dark:text-blue-300">Complete Package Details: </span>
+                              <span className="text-blue-600 dark:text-blue-400">{processedContent.shippingInfo.packageInfo}</span>
+                            </div>
                           </div>
                         </div>
                       )}
                     </div>
-                    
-                    {/* Full Package Information */}
-                    {processedContent?.shippingInfo?.packageInfo && processedContent.shippingInfo.packageInfo.length > 10 && !processedContent.shippingInfo.packageInfo.includes('function') && (
-                      <div className="mt-4 pt-4 border-t border-blue-200 dark:border-blue-700">
-                        <div className="flex items-start space-x-3">
-                          <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-1 flex-shrink-0" />
-                          <div>
-                            <span className="font-medium text-blue-700 dark:text-blue-300">Complete Package Details: </span>
-                            <span className="text-blue-600 dark:text-blue-400">{processedContent.shippingInfo.packageInfo}</span>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
+                  )}
 
-                  {/* Returns & Warranty */}
-                  <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-lg p-6 border border-yellow-200 dark:border-yellow-800">
-                    <h4 className="text-lg font-semibold mb-4 text-yellow-800 dark:text-yellow-200 flex items-center">
-                      <RotateCcw className="w-5 h-5 mr-2" />
-                      Returns & Warranty
-                    </h4>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Returns & Warranty - Only show when authentic return policy data exists */}
+                  {processedContent?.specifications?.['Return Policy'] && (
+                    <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-lg p-6 border border-yellow-200 dark:border-yellow-800">
+                      <h4 className="text-lg font-semibold mb-4 text-yellow-800 dark:text-yellow-200 flex items-center">
+                        <RotateCcw className="w-5 h-5 mr-2" />
+                        Returns & Warranty
+                      </h4>
                       <div className="space-y-3">
                         <div className="flex items-start space-x-3">
                           <div className="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <Check className="w-3 h-3 text-white" />
+                            <Info className="w-3 h-3 text-white" />
                           </div>
                           <div>
-                            <h5 className="font-semibold text-yellow-700 dark:text-yellow-300">30-Day Return Policy</h5>
+                            <h5 className="font-semibold text-yellow-700 dark:text-yellow-300">Return Policy</h5>
                             <p className="text-sm text-yellow-600 dark:text-yellow-400 mt-1">
-                              Return for any reason within 30 days of purchase
+                              {processedContent.specifications['Return Policy']}
                             </p>
                           </div>
                         </div>
-                        <div className="flex items-start space-x-3">
-                          <div className="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <Check className="w-3 h-3 text-white" />
+                        {processedContent?.specifications?.['Warranty'] && (
+                          <div className="flex items-start space-x-3">
+                            <div className="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                              <Shield className="w-3 h-3 text-white" />
+                            </div>
+                            <div>
+                              <h5 className="font-semibold text-yellow-700 dark:text-yellow-300">Warranty</h5>
+                              <p className="text-sm text-yellow-600 dark:text-yellow-400 mt-1">
+                                {processedContent.specifications['Warranty']}
+                              </p>
+                            </div>
                           </div>
-                          <div>
-                            <h5 className="font-semibold text-yellow-700 dark:text-yellow-300">Free Return Shipping</h5>
-                            <p className="text-sm text-yellow-600 dark:text-yellow-400 mt-1">
-                              We cover return shipping costs for defective items
-                            </p>
-                          </div>
-                        </div>
+                        )}
                       </div>
-                      <div className="space-y-3">
-                        <div className="flex items-start space-x-3">
-                          <div className="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <Shield className="w-3 h-3 text-white" />
-                          </div>
+                    </div>
+                  )}
+
+
+
+                  {/* International Shipping - Only show if authentic shipping data exists */}
+                  {processedContent?.shippingInfo?.origin && (
+                    <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+                      <h4 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200 flex items-center">
+                        <Globe className="w-5 h-5 mr-2" />
+                        International Shipping
+                      </h4>
+                      <div className="p-4 bg-white dark:bg-gray-700 rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <MapPin className="w-6 h-6 text-blue-500 flex-shrink-0" />
                           <div>
-                            <h5 className="font-semibold text-yellow-700 dark:text-yellow-300">Quality Guarantee</h5>
-                            <p className="text-sm text-yellow-600 dark:text-yellow-400 mt-1">
-                              1-year manufacturer warranty included
-                            </p>
-                          </div>
-                        </div>
-                        <div className="flex items-start space-x-3">
-                          <div className="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <Headphones className="w-3 h-3 text-white" />
-                          </div>
-                          <div>
-                            <h5 className="font-semibold text-yellow-700 dark:text-yellow-300">Customer Support</h5>
-                            <p className="text-sm text-yellow-600 dark:text-yellow-400 mt-1">
-                              24/7 customer service for any questions
-                            </p>
+                            <h5 className="font-medium mb-1">Ships From</h5>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">{processedContent.shippingInfo.origin}</p>
                           </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-
-
-
-                  {/* International Shipping */}
-                  <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
-                    <h4 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200 flex items-center">
-                      <Globe className="w-5 h-5 mr-2" />
-                      International Shipping
-                    </h4>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                      <div className="p-4 bg-white dark:bg-gray-700 rounded-lg">
-                        <MapPin className="w-8 h-8 mx-auto mb-2 text-blue-500" />
-                        <h5 className="font-medium mb-1">Worldwide Delivery</h5>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">Ships to 190+ countries</p>
-                      </div>
-                      <div className="p-4 bg-white dark:bg-gray-700 rounded-lg">
-                        <Clock className="w-8 h-8 mx-auto mb-2 text-green-500" />
-                        <h5 className="font-medium mb-1">Tracking Included</h5>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">Real-time order tracking</p>
-                      </div>
-                      <div className="p-4 bg-white dark:bg-gray-700 rounded-lg">
-                        <Shield className="w-8 h-8 mx-auto mb-2 text-purple-500" />
-                        <h5 className="font-medium mb-1">Customs Handled</h5>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">Import duties calculated</p>
-                      </div>
-                    </div>
-                  </div>
+                  )}
                 </div>
               </TabsContent>
             </Tabs>
