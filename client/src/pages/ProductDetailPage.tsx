@@ -1598,7 +1598,7 @@ export default function ProductDetailPage() {
                             className={`w-4 h-4 ${
                               i < Math.floor(parseFloat(product?.rating?.toString() || '0'))
                                 ? 'fill-yellow-400 text-yellow-400'
-                                : 'text-gray-300 dark:text-gray-600'
+                                : 'fill-gray-300 text-gray-300 dark:fill-gray-600 dark:text-gray-600'
                             }`}
                           />
                         ))}
