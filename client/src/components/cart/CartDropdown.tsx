@@ -230,6 +230,14 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
                       </div>
                       <div className="flex items-center space-x-1">
                         <button
+                          onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                          className="px-2 py-1 text-xs font-medium text-white rounded transition-colors"
+                          style={{ backgroundColor: 'var(--primary-color)' }}
+                          title="Add to Cart"
+                        >
+                          Add
+                        </button>
+                        <button
                           onClick={() => moveToWishlist(item.id)}
                           className="p-1 text-pink-500 hover:bg-pink-50 dark:hover:bg-pink-900/20 rounded transition-colors"
                           title="Save for later"
