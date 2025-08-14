@@ -2904,7 +2904,7 @@ export default function ProductDetailPage() {
                     </div>
                     
                     {/* Full Package Information */}
-                    {processedContent?.shippingInfo?.packageInfo && (
+                    {processedContent?.shippingInfo?.packageInfo && processedContent.shippingInfo.packageInfo.length > 10 && !processedContent.shippingInfo.packageInfo.includes('function') && (
                       <div className="mt-4 pt-4 border-t border-blue-200 dark:border-blue-700">
                         <div className="flex items-start space-x-3">
                           <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-1 flex-shrink-0" />

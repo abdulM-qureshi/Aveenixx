@@ -340,13 +340,53 @@ export class ProductContentProcessor {
   /**
    * Extract shipping and product info from authentic import data
    */
+  /**
+   * Clean text by removing JavaScript, HTML tags, and tracking code
+   */
+  private static sanitizeText(text: string): string {
+    // Remove JavaScript code blocks
+    let cleanedText = text.replace(/<script[^>]*>.*?<\/script>/gsi, '');
+    
+    // Remove inline JavaScript and event handlers
+    cleanedText = cleanedText.replace(/on\w+="[^"]*"/gi, '');
+    
+    // Remove common tracking code patterns
+    cleanedText = cleanedText.replace(/[PA]\.when\([^}]+\}\);?/gi, '');
+    cleanedText = cleanedText.replace(/ue\.count\([^}]+\}\);?/gi, '');
+    cleanedText = cleanedText.replace(/dpAcrHasRegistered[^}]+/gi, '');
+    cleanedText = cleanedText.replace(/acrLinkClickAction[^}]+/gi, '');
+    cleanedText = cleanedText.replace(/P\.when\(['"][^'"]*['"][^}]+\}/gi, '');
+    cleanedText = cleanedText.replace(/\$\.declarative\([^}]+\}/gi, '');
+    cleanedText = cleanedText.replace(/A\.declarative\([^}]+\}/gi, '');
+    
+    // Remove function declarations and calls
+    cleanedText = cleanedText.replace(/function\s*\([^}]+\}/gi, '');
+    cleanedText = cleanedText.replace(/\w+\s*:\s*function\s*\([^}]+\}/gi, '');
+    
+    // Remove HTML tags but preserve content
+    cleanedText = cleanedText.replace(/<[^>]+>/g, ' ');
+    
+    // Remove tracking pixel and analytics patterns
+    cleanedText = cleanedText.replace(/if\s*\([^}]+window\.ue[^}]+\}/gi, '');
+    cleanedText = cleanedText.replace(/\(window\.ue[^)]+\)/gi, '');
+    
+    // Clean up multiple spaces, line breaks, and special characters
+    cleanedText = cleanedText.replace(/[{}();]/g, ' ');
+    cleanedText = cleanedText.replace(/\s+/g, ' ');
+    
+    return cleanedText.trim();
+  }
+
   private static extractShippingInfo(text: string): ProcessedProductContent['shippingInfo'] {
     const info: ProcessedProductContent['shippingInfo'] = {};
     
+    // Sanitize input text first
+    const cleanText = this.sanitizeText(text);
+    
     // Extract package dimensions from import data
-    const dimensionsMatch = text.match(/Package Dimensions[^:]*:\s*([^\n]+)/i);
+    const dimensionsMatch = cleanText.match(/Package Dimensions[^:]*:\s*([^\n<]+)/i);
     if (dimensionsMatch) {
-      const dimText = dimensionsMatch[1];
+      const dimText = this.sanitizeText(dimensionsMatch[1]);
       // Parse format like "12.71 x 10.39 x 1.3 inches; 1.23 Pounds"
       const sizeMatch = dimText.match(/([\d.]+)\s*x\s*([\d.]+)\s*x\s*([\d.]+)\s*inches/i);
       const weightMatch = dimText.match(/([\d.]+)\s*Pounds?/i);
@@ -357,29 +397,39 @@ export class ProductContentProcessor {
       if (weightMatch) {
         info.weight = `${weightMatch[1]} lbs`;
       }
-      info.packageInfo = dimText.trim();
+      
+      // Only set packageInfo if it's clean and doesn't contain code
+      if (dimText && !dimText.includes('function') && !dimText.includes('P.when') && dimText.length < 200) {
+        info.packageInfo = dimText.trim();
+      }
     }
     
     // Extract department/origin information
-    const departmentMatch = text.match(/Department[^:]*:\s*([^\n]+)/i);
+    const departmentMatch = cleanText.match(/Department[^:]*:\s*([^\n<]+)/i);
     if (departmentMatch) {
-      info.origin = departmentMatch[1].trim();
+      const cleanOrigin = this.sanitizeText(departmentMatch[1]);
+      if (!cleanOrigin.includes('function') && cleanOrigin.length < 50) {
+        info.origin = cleanOrigin.trim();
+      }
     }
     
     // Extract ASIN for tracking
-    const asinMatch = text.match(/ASIN[^:]*:\s*([^\n]+)/i);
+    const asinMatch = cleanText.match(/ASIN[^:]*:\s*([A-Z0-9]+)/i);
     if (asinMatch) {
       info.sku = asinMatch[1].trim();
     }
     
     // Extract availability date
-    const dateMatch = text.match(/Date First Available[^:]*:\s*([^\n]+)/i);
+    const dateMatch = cleanText.match(/Date First Available[^:]*:\s*([^\n<]+)/i);
     if (dateMatch) {
-      info.firstAvailable = dateMatch[1].trim();
+      const cleanDate = this.sanitizeText(dateMatch[1]);
+      if (!cleanDate.includes('function') && cleanDate.length < 50) {
+        info.firstAvailable = cleanDate.trim();
+      }
     }
     
     // Determine shipping priority from bestseller rank
-    const rankMatch = text.match(/Best Sellers Rank:\s*#([\d,]+)\s*in\s*([^(]+)/i);
+    const rankMatch = cleanText.match(/Best Sellers Rank:\s*#([\d,]+)\s*in\s*([^(<]+)/i);
     if (rankMatch) {
       const rank = parseInt(rankMatch[1].replace(/,/g, ''));
       if (rank < 50000) {
@@ -387,11 +437,14 @@ export class ProductContentProcessor {
       } else {
         info.shippingPriority = "Standard Priority";
       }
-      info.bestselerRank = `#${rankMatch[1]} in ${rankMatch[2].trim()}`;
+      const cleanCategory = this.sanitizeText(rankMatch[2]);
+      if (!cleanCategory.includes('function') && cleanCategory.length < 100) {
+        info.bestselerRank = `#${rankMatch[1]} in ${cleanCategory.trim()}`;
+      }
     }
     
     // Extract care instructions
-    if (text.toLowerCase().includes('machine wash')) {
+    if (cleanText.toLowerCase().includes('machine wash')) {
       info.careInstructions = "Machine washable";
     }
     
