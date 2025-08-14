@@ -1,4 +1,4 @@
-import { useParams, useLocation, Link } from "wouter";
+import { useParams, useLocation, setLocation, Link } from "wouter";
 import { useState, useEffect } from "react";
 import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown, Activity, Linkedin, Youtube, Bell, Scale, Flame, Trophy, Sparkles, Tag, BarChart3, Globe, FileText, Settings, Shirt, Info, Calendar, Bot } from "lucide-react";
 import { detectSourcePlatform, getSourceVerificationMessage } from "@/utils/sourcePlatformDetector";
@@ -2438,17 +2438,26 @@ export default function ProductDetailPage() {
 
                     {/* Trust & Security Badges */}
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                      <div 
+                        className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
+                        onClick={() => setLocation('/security-policy')}
+                      >
                         <Shield className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
                         <span className="font-semibold">Secure Payment</span>
                         <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">SSL Protected</span>
                       </div>
-                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                      <div 
+                        className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
+                        onClick={() => setLocation('/shipping-policy')}
+                      >
                         <Truck className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
                         <span className="font-semibold">Fast Shipping</span>
                         <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">1-2 Days</span>
                       </div>
-                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                      <div 
+                        className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
+                        onClick={() => setLocation('/legal-policy')}
+                      >
                         <Gift className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
                         <span className="font-semibold">Earn Rewards</span>
                         <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">Points & Cashback</span>
