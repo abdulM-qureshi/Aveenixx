@@ -443,9 +443,15 @@ export class ProductContentProcessor {
       }
     }
     
-    // Extract care instructions
+    // Extract care instructions and add to shipping info
     if (cleanText.toLowerCase().includes('machine wash')) {
       info.careInstructions = "Machine washable";
+    } else if (cleanText.toLowerCase().includes('hand wash')) {
+      info.careInstructions = "Hand wash only";
+    } else if (cleanText.toLowerCase().includes('dry clean')) {
+      info.careInstructions = "Dry clean only";
+    } else if (cleanText.toLowerCase().includes('air dry')) {
+      info.careInstructions = "Air dry recommended";
     }
     
     return Object.keys(info).length > 0 ? info : undefined;

@@ -2289,6 +2289,25 @@ export default function ProductDetailPage() {
                     </div>
                   )}
 
+                  {/* Care Instructions - Moved from Shipping Tab */}
+                  {processedContent?.shippingInfo?.careInstructions && (
+                    <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-6 border border-purple-200 dark:border-purple-800">
+                      <h4 className="text-lg font-semibold mb-4 text-purple-800 dark:text-purple-200 flex items-center">
+                        <Heart className="w-5 h-5 mr-2" />
+                        Care Instructions
+                      </h4>
+                      <div className="flex items-center space-x-3">
+                        <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+                          <Check className="w-4 h-4 text-white" />
+                        </div>
+                        <div>
+                          <span className="font-medium text-purple-700 dark:text-purple-300">{processedContent.shippingInfo.careInstructions}</span>
+                          <p className="text-sm text-purple-600 dark:text-purple-400 mt-1">Easy maintenance for long-lasting quality</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Additional Information Section - Combined from Additional Tab */}
                   <div className="space-y-6">
                     <h4 className="text-lg font-semibold">Additional Information</h4>
@@ -2975,34 +2994,7 @@ export default function ProductDetailPage() {
                     </div>
                   </div>
 
-                  {/* Care Instructions - Enhanced with Processed Data */}
-                  {processedContent?.shippingInfo?.careInstructions && (
-                    <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-6 border border-purple-200 dark:border-purple-800">
-                      <h4 className="text-lg font-semibold mb-4 text-purple-800 dark:text-purple-200 flex items-center">
-                        <Heart className="w-5 h-5 mr-2" />
-                        Care Instructions
-                      </h4>
-                      <div className="flex items-center space-x-3">
-                        <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
-                          <Check className="w-4 h-4 text-white" />
-                        </div>
-                        <div>
-                          <span className="font-medium text-purple-700 dark:text-purple-300">{processedContent.shippingInfo.careInstructions}</span>
-                          <p className="text-sm text-purple-600 dark:text-purple-400 mt-1">Easy maintenance for long-lasting quality</p>
-                        </div>
-                      </div>
-                      {processedContent?.shippingInfo?.firstAvailable && (
-                        <div className="mt-4 pt-4 border-t border-purple-200 dark:border-purple-700">
-                          <div className="flex items-center space-x-2">
-                            <Calendar className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-                            <span className="text-sm text-purple-600 dark:text-purple-400">
-                              First available: {processedContent.shippingInfo.firstAvailable}
-                            </span>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  )}
+
 
                   {/* International Shipping */}
                   <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
