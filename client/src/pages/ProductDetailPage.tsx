@@ -1936,7 +1936,7 @@ export default function ProductDetailPage() {
               <TabsList className="grid grid-cols-5 w-full max-w-[1500px]">
                 <TabsTrigger value="description">Description</TabsTrigger>
                 <TabsTrigger value="gallery">Gallery</TabsTrigger>
-                <TabsTrigger value="reviews">Reviews ({product?.reviews || 0})</TabsTrigger>
+                <TabsTrigger value="reviews">Reviews ({processedContent?.reviewSummary?.totalReviews || product?.reviews || 0})</TabsTrigger>
                 <TabsTrigger value="shipping">Shipping</TabsTrigger>
                 <TabsTrigger value="specifications">Specifications</TabsTrigger>
               </TabsList>

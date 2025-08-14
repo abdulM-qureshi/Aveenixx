@@ -196,29 +196,55 @@ export class ProductContentProcessor {
    * Extract review summary information
    */
   private static extractReviewSummary(text: string): ProcessedProductContent['reviewSummary'] {
-    // Look for Amazon-style rating patterns
-    const ratingPattern = /(\d+\.?\d*)\s*out of\s*(\d+)\s*stars?\s*[\s,]*([\d,]+)\s*(?:ratings?|reviews?)/i;
-    const ratingMatch = text.match(ratingPattern);
+    const cleanText = this.sanitizeText(text);
     
-    if (ratingMatch) {
-      const rating = parseFloat(ratingMatch[1]);
-      const totalReviews = parseInt(ratingMatch[3].replace(/,/g, ''));
-      
-      // Extract customer highlights from "Customers say" sections
-      const highlights: string[] = [];
-      const customerSayMatch = text.match(/Customers say\s+(.*?)(?:AI Generated|$)/is);
-      if (customerSayMatch) {
-        const customerFeedback = customerSayMatch[1];
-        // Split into sentences and extract key points
-        const sentences = customerFeedback.split(/[.!?]+/).filter(s => s.trim().length > 20);
-        highlights.push(...sentences.slice(0, 3).map(s => s.trim()));
+    // Look for various review count patterns
+    const patterns = [
+      // Amazon-style: "4.4 out of 5 stars 2,217 ratings"
+      /(\d+\.?\d*)\s*out of\s*(\d+)\s*stars?\s*[\s,]*([\d,]+)\s*(?:ratings?|reviews?)/i,
+      // Alternative: "Based on 2,217 reviews"
+      /Based on\s*([\d,]+)\s*(?:ratings?|reviews?)/i,
+      // Simple count: "2,217 reviews" or "2217 total reviews"  
+      /([\d,]+)\s*(?:total\s*)?(?:ratings?|reviews?)/i,
+      // Customer reviews section
+      /Customer Reviews.*?(\d+\.?\d*)\s*[\s\S]*?([\d,]+)\s*(?:ratings?|reviews?)/i
+    ];
+    
+    for (const pattern of patterns) {
+      const match = cleanText.match(pattern);
+      if (match) {
+        let rating = 0;
+        let totalReviews = 0;
+        
+        if (pattern === patterns[0] || pattern === patterns[3]) {
+          // Patterns with rating and count
+          rating = parseFloat(match[1]);
+          totalReviews = parseInt(match[pattern === patterns[0] ? 3 : 2].replace(/,/g, ''));
+        } else {
+          // Patterns with just count
+          totalReviews = parseInt(match[1].replace(/,/g, ''));
+          // Try to find rating separately
+          const ratingMatch = cleanText.match(/(\d+\.?\d*)\s*(?:stars?|\/5|out of)/i);
+          if (ratingMatch) {
+            rating = parseFloat(ratingMatch[1]);
+          }
+        }
+        
+        // Extract customer highlights from "Customers say" sections
+        const highlights: string[] = [];
+        const customerSayMatch = cleanText.match(/Customers say\s+(.*?)(?:AI Generated|$)/is);
+        if (customerSayMatch) {
+          const customerFeedback = customerSayMatch[1];
+          const sentences = customerFeedback.split(/[.!?]+/).filter(s => s.trim().length > 20);
+          highlights.push(...sentences.slice(0, 3).map(s => s.trim()));
+        }
+        
+        return {
+          averageRating: rating > 0 ? rating : undefined,
+          totalReviews: totalReviews,
+          highlights: highlights.length > 0 ? highlights : undefined
+        };
       }
-      
-      return {
-        averageRating: rating,
-        totalReviews: totalReviews,
-        highlights: highlights.length > 0 ? highlights : undefined
-      };
     }
     
     return undefined;
