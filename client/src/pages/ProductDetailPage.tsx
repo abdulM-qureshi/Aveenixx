@@ -2158,6 +2158,32 @@ export default function ProductDetailPage() {
                         </div>
                       </div>
                     )}
+
+                    {/* Platform Features & Benefits - Also in Description for early trust building */}
+                    <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center hover:shadow-md transition-shadow cursor-pointer">
+                          <Shield className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                          <span className="font-semibold">Secure Payment</span>
+                          <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">SSL Protected</span>
+                        </div>
+                        <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center hover:shadow-md transition-shadow cursor-pointer">
+                          <Zap className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                          <span className="font-semibold">Fast Shipping</span>
+                          <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">Express Available</span>
+                        </div>
+                        <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center hover:shadow-md transition-shadow cursor-pointer">
+                          <Star className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                          <span className="font-semibold">Earn Rewards</span>
+                          <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">Cashback Program</span>
+                        </div>
+                        <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center hover:shadow-md transition-shadow cursor-pointer">
+                          <HelpCircle className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                          <span className="font-semibold">Help Centre</span>
+                          <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">24/7 Support</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </TabsContent>
