@@ -2161,10 +2161,10 @@ export default function ProductDetailPage() {
                   </div>
 
                   {/* Trust & Security Badges in Description Tab */}
-                  <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 mt-8">
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="mt-8">
+                    <div className="grid grid-cols-4 gap-4">
                       <div 
-                        className="flex flex-col items-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
+                        className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
                         onClick={() => setLocation('/security')}
                       >
                         <Shield className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
@@ -2172,7 +2172,7 @@ export default function ProductDetailPage() {
                         <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">SSL Protected</span>
                       </div>
                       <div 
-                        className="flex flex-col items-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
+                        className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
                         onClick={() => setLocation('/shipping')}
                       >
                         <Truck className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
@@ -2180,7 +2180,7 @@ export default function ProductDetailPage() {
                         <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">1-2 Days</span>
                       </div>
                       <div 
-                        className="flex flex-col items-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
+                        className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
                         onClick={() => setLocation('/legal')}
                       >
                         <Gift className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
@@ -2188,7 +2188,7 @@ export default function ProductDetailPage() {
                         <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">Points & Cashback</span>
                       </div>
                       <div 
-                        className="flex flex-col items-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
+                        className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
                         onClick={() => {
                           // Trigger Jarvis chat with help context
                           const helpContext = `I need help with this product: ${product?.name}. I'm looking at the description and have questions about the product details, features, or specifications.`;
