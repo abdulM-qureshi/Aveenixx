@@ -2346,6 +2346,18 @@ export default function ProductDetailPage() {
                               <span>1x User Manual</span>
                             </div>
                           </>
+                        ) : product?.name?.includes('2 Piece') || product?.name?.includes('Linen Sets') ? (
+                          /* 2-Piece Linen Set Contents - Authentic from product data */
+                          <>
+                            <div className="flex items-center space-x-3">
+                              <Shirt className="w-4 h-4 text-green-500" />
+                              <span>1x Long Sleeve Button Down Cuban Shirt</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <Package className="w-4 h-4 text-green-500" />
+                              <span>1x Drawstring Pants</span>
+                            </div>
+                          </>
                         ) : (
                           /* General product package contents */
                           <div className="col-span-2 text-center py-8">
