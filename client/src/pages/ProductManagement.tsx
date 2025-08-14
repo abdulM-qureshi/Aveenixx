@@ -3316,15 +3316,18 @@ export default function ProductManagement() {
                               <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                                 Bulk Actions:
                               </span>
-                              <Button 
-                                size="sm" 
-                                variant="outline"
-                                style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
-                                onClick={() => setShowAmazonRatesModal(true)}
-                              >
-                                <Database className="w-4 h-4 mr-1" />
-                                Amazon Rates
-                              </Button>
+                              {/* Only show Amazon Rates for affiliate products */}
+                              {importManagerStatus !== 'pricing-dropship' && (
+                                <Button 
+                                  size="sm" 
+                                  variant="outline"
+                                  style={{ borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
+                                  onClick={() => setShowAmazonRatesModal(true)}
+                                >
+                                  <Database className="w-4 h-4 mr-1" />
+                                  Amazon Rates
+                                </Button>
+                              )}
                               <Button 
                                 size="sm" 
                                 variant="outline"
