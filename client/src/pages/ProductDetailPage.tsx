@@ -402,14 +402,15 @@ export default function ProductDetailPage() {
       if (!product) return;
       
       try {
-        const response = await fetch(`/api/products?category=${encodeURIComponent(product.category)}&limit=8`);
+        const response = await fetch(`/api/products?category=${encodeURIComponent(product.category)}&limit=12`);
         if (response.ok) {
           const data = await response.json();
           // Handle different API response formats
           const productsArray = Array.isArray(data) ? data : (data.products || []);
-          // Filter out current product and take first 4 for related
-          const filtered = productsArray.filter((p: any) => p.id !== product.id).slice(0, 4);
+          // Filter out current product and take up to 8 products for recommendations
+          const filtered = productsArray.filter((p: any) => p.id !== product.id).slice(0, 8);
           setRelatedProducts(filtered);
+          console.log('Fetched related products:', filtered.length, 'for category:', product.category);
         }
       } catch (error) {
         console.error('Error fetching related products:', error);
@@ -3459,32 +3460,38 @@ export default function ProductDetailPage() {
                 {/* Product Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                   {hasAmazonCrossSells ? (
-                    // Show message about Amazon cross-sell products not available in Aveenix yet
-                    <div className="col-span-full bg-gray-50 dark:bg-gray-700 rounded-lg p-6 text-center">
-                      <div className="text-gray-400 dark:text-gray-500 mb-3">
-                        <ExternalLink className="w-12 h-12 mx-auto opacity-50" />
-                      </div>
-                      <p className="text-gray-600 dark:text-gray-400 mb-2">
-                        Amazon cross-sell products not available in Aveenix catalog yet
-                      </p>
-                      <p className="text-sm text-gray-500 mb-4">
-                        These products are available on Amazon's marketplace
-                      </p>
-                      <div className="flex justify-center space-x-3">
-                        <a 
-                          href={product?.platformSpecificData?.woocommerce?.meta_data?.original_link || '#'}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center px-3 py-2 text-sm bg-orange-600 text-white rounded-lg hover:bg-orange-700"
-                        >
-                          <ExternalLink className="w-4 h-4 mr-1" />
-                          View on Amazon
-                        </a>
-                        <div className="text-sm text-gray-500 flex items-center">
-                          <span>or browse similar products below</span>
+                    // When Amazon cross-sell data exists but products aren't in our catalog, show category-based fallback
+                    categoryBasedRecommendations.length > 0 ? (
+                      categoryBasedRecommendations.map((product) => (
+                        <ProductCard key={product.id} product={product} />
+                      ))
+                    ) : (
+                      <div className="col-span-full bg-gray-50 dark:bg-gray-700 rounded-lg p-6 text-center">
+                        <div className="text-gray-400 dark:text-gray-500 mb-3">
+                          <ExternalLink className="w-12 h-12 mx-auto opacity-50" />
+                        </div>
+                        <p className="text-gray-600 dark:text-gray-400 mb-2">
+                          Amazon cross-sell products not available in Aveenix catalog yet
+                        </p>
+                        <p className="text-sm text-gray-500 mb-4">
+                          These products are available on Amazon's marketplace
+                        </p>
+                        <div className="flex justify-center space-x-3">
+                          <a 
+                            href={product?.platformSpecificData?.woocommerce?.meta_data?.original_link || '#'}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center px-3 py-2 text-sm bg-orange-600 text-white rounded-lg hover:bg-orange-700"
+                          >
+                            <ExternalLink className="w-4 h-4 mr-1" />
+                            View on Amazon
+                          </a>
+                          <div className="text-sm text-gray-500 flex items-center">
+                            <span>or browse similar products below</span>
+                          </div>
                         </div>
                       </div>
-                    </div>
+                    )
                   ) : categoryBasedRecommendations.length > 0 ? (
                     categoryBasedRecommendations.slice(0, 5).map((product) => (
                       <ProductCard key={product.id} product={product} />
