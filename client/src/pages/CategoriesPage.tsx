@@ -592,7 +592,7 @@ export default function CategoriesPage() {
             variant="outline"
             size="sm"
             onClick={toggleAllCategories}
-            className="text-xs h-8 px-3 gap-1 border-primary/20 hover:border-primary/40 text-primary hover:text-primary"
+            className="text-xs h-8 px-3 gap-1 border-primary hover:border-primary bg-primary/10 hover:bg-primary/20 text-primary hover:text-primary"
           >
             {allExpanded ? (
               <>
