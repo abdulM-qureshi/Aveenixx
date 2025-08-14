@@ -127,9 +127,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     // Add new color theme class
     root.classList.add(`theme-${colorTheme}`);
     
-    // Debug: Log the applied theme
-    console.log(`Applied color theme: theme-${colorTheme}`, root.className);
-    
     localStorage.setItem("colorTheme", colorTheme);
   }, [colorTheme]);
 
