@@ -1681,10 +1681,15 @@ export default function ProductDetailPage() {
                     <div className="flex items-center space-x-1">
                       <button 
                         onClick={() => {
-                          const reviewsSection = document.getElementById('reviews-section');
-                          if (reviewsSection) {
-                            reviewsSection.scrollIntoView({ behavior: 'smooth' });
-                          }
+                          // Switch to Reviews tab first
+                          setActiveTab('reviews');
+                          // Then scroll to the reviews section
+                          setTimeout(() => {
+                            const reviewsSection = document.getElementById('reviews-section');
+                            if (reviewsSection) {
+                              reviewsSection.scrollIntoView({ behavior: 'smooth' });
+                            }
+                          }, 100);
                         }}
                         className="flex items-center space-x-1 hover:opacity-80 transition-opacity cursor-pointer"
                       >
