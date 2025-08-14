@@ -57,31 +57,41 @@ export class ProductContentProcessor {
     // Remove repetitive "JUST BUY IT!" and similar marketing text
     cleanText = cleanText.replace(/JUST BUY IT！?/gi, '');
     
-    // Extract brand description and main product info
-    const brandMatch = text.match(/Product Description ([A-Z]+).*?(?=The video|video|$)/i);
-    const productInfoMatch = text.match(/([A-Z]+ Men's.*?Set).*?(?=The video|video|You can wear|$)/i);
-    
     let description = '';
     
-    // Add brand information
+    // Generate product overview paragraph
+    const productOverview = this.generateProductOverview(text);
+    if (productOverview) {
+      description += productOverview + '\n\n';
+    }
+    
+    // Extract brand description and main product info
+    const brandMatch = text.match(/Product Description ([A-Z]+).*?(?=The video|video|$)/i);
     if (brandMatch) {
-      const brandInfo = brandMatch[1];
-      description += this.cleanSentence(brandInfo) + '\n\n';
+      const brandInfo = this.cleanSentence(brandMatch[1]);
+      description += brandInfo + '\n\n';
     }
     
-    // Add main product description
-    if (productInfoMatch) {
-      description += this.cleanSentence(productInfoMatch[1]) + '\n\n';
+    // Add key benefits section
+    const benefits = this.extractKeyBenefits(text);
+    if (benefits.length > 0) {
+      description += 'Why Choose This Product:\n' + benefits.map(b => `• ${b}`).join('\n') + '\n\n';
     }
     
-    // Extract key features and benefits
-    const features = this.extractKeyBenefits(text);
+    // Add usage scenarios
+    const usageScenarios = this.extractUsageScenarios(text);
+    if (usageScenarios.length > 0) {
+      description += 'Perfect For:\n' + usageScenarios.map(u => `• ${u}`).join('\n') + '\n\n';
+    }
+    
+    // Extract and format key features
+    const features = this.extractFeatures(text);
     if (features.length > 0) {
       description += 'Key Features:\n' + features.map(f => `• ${f}`).join('\n');
     }
     
-    // Limit to reasonable length (200-400 words)
-    return this.limitWordCount(description, 400);
+    // Limit to reasonable length (300-500 words)
+    return this.limitWordCount(description, 500);
   }
 
   /**
@@ -204,26 +214,102 @@ export class ProductContentProcessor {
   }
 
   /**
+   * Generate compelling product overview paragraph
+   */
+  private static generateProductOverview(text: string): string {
+    // Extract product type and key characteristics
+    const productTypeMatch = text.match(/(Men's|Women's|Unisex)?\s*([\w\s]+?(?:Set|Shirt|Pants|Dress|Top|Bottom|Outfit))/i);
+    const materialMatch = text.match(/(\d+%\s*\w+(?:,\s*\d+%\s*\w+)*)/);
+    
+    let overview = '';
+    
+    if (productTypeMatch) {
+      const productType = productTypeMatch[0];
+      
+      // Create engaging opening based on product characteristics
+      if (text.toLowerCase().includes('beach') || text.toLowerCase().includes('vacation')) {
+        overview = `This stylish ${productType.toLowerCase()} is designed for your perfect beach getaway and vacation adventures. `;
+      } else if (text.toLowerCase().includes('casual') || text.toLowerCase().includes('comfortable')) {
+        overview = `Experience ultimate comfort with this premium ${productType.toLowerCase()}, crafted for everyday casual wear. `;
+      } else {
+        overview = `Discover the perfect blend of style and comfort with this carefully designed ${productType.toLowerCase()}. `;
+      }
+      
+      // Add material benefits if available
+      if (materialMatch) {
+        overview += `Made from ${materialMatch[1]}, it offers exceptional breathability and long-lasting durability. `;
+      } else if (text.toLowerCase().includes('lightweight')) {
+        overview += `The lightweight fabric ensures all-day comfort while maintaining a sophisticated appearance.`;
+      } else {
+        overview += `Quality construction and attention to detail make this an essential addition to your wardrobe.`;
+      }
+    }
+    
+    return overview;
+  }
+
+  /**
    * Helper: Extract key benefits from text
    */
   private static extractKeyBenefits(text: string): string[] {
     const benefits: string[] = [];
     
-    const benefitPatterns = [
-      /breathable and comfortable/i,
-      /ideal for.*?(?=\.|$)/i,
-      /perfect.*?(?=\.|$)/i,
-      /lightweight.*?(?=\.|$)/i
-    ];
+    if (text.toLowerCase().includes('breathable') && text.toLowerCase().includes('comfortable')) {
+      benefits.push('Superior breathability and comfort for all-day wear');
+    }
     
-    benefitPatterns.forEach(pattern => {
-      const match = text.match(pattern);
-      if (match) {
-        benefits.push(this.cleanSentence(match[0]));
-      }
-    });
+    if (text.toLowerCase().includes('lightweight')) {
+      benefits.push('Lightweight construction that moves with you');
+    }
+    
+    if (text.toLowerCase().includes('versatile') || text.includes('wear them separately')) {
+      benefits.push('Versatile pieces that can be styled multiple ways');
+    }
+    
+    if (text.toLowerCase().includes('stylish') || text.toLowerCase().includes('sophisticated')) {
+      benefits.push('Sophisticated design that elevates any look');
+    }
+    
+    if (text.toLowerCase().includes('easy care') || text.toLowerCase().includes('machine wash')) {
+      benefits.push('Easy care and maintenance for busy lifestyles');
+    }
     
     return benefits;
+  }
+
+  /**
+   * Helper: Extract usage scenarios
+   */
+  private static extractUsageScenarios(text: string): string[] {
+    const scenarios: string[] = [];
+    
+    if (text.toLowerCase().includes('beach') || text.toLowerCase().includes('vacation')) {
+      scenarios.push('Beach vacations and tropical getaways');
+    }
+    
+    if (text.toLowerCase().includes('casual') || text.toLowerCase().includes('everyday')) {
+      scenarios.push('Casual everyday wear and weekend activities');
+    }
+    
+    if (text.toLowerCase().includes('date') || text.toLowerCase().includes('dinner')) {
+      scenarios.push('Date nights and casual dining');
+    }
+    
+    if (text.toLowerCase().includes('work') || text.toLowerCase().includes('office')) {
+      scenarios.push('Relaxed office environments and work-from-home days');
+    }
+    
+    if (text.toLowerCase().includes('summer') || text.toLowerCase().includes('warm weather')) {
+      scenarios.push('Summer outings and warm weather activities');
+    }
+    
+    // Default scenarios if none detected
+    if (scenarios.length === 0) {
+      scenarios.push('Casual outings and comfortable everyday wear');
+      scenarios.push('Weekend adventures and relaxed social gatherings');
+    }
+    
+    return scenarios;
   }
 
   /**
