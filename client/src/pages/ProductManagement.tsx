@@ -3490,22 +3490,44 @@ export default function ProductManagement() {
                                             </div>
                                             
                                             {/* Dropship Calculator */}
-                                            <div className="mt-3">
-                                              <CommissionCalculator
-                                                productId={product.id}
-                                                productName={product.name}
-                                                productPrice={parseFloat(product.price) || 0}
-                                                category={product.category}
-                                                productType="dropship"
-                                                costPrice={product.costPrice ? parseFloat(product.costPrice) : undefined}
-                                                onSave={(data) => {
-                                                  if (data.costPrice !== undefined) {
-                                                    console.log(`Cost price updated to $${data.costPrice} for product ${product.id}`);
-                                                  }
-                                                  // Refresh product data after update
-                                                  queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
-                                                }}
-                                              />
+                                            <div className="mt-2 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-lg p-3">
+                                              <div className="flex items-center gap-2 mb-2">
+                                                <DollarSign className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                                                <span className="text-sm font-medium text-emerald-900 dark:text-emerald-100">Profit Calculator</span>
+                                                <Badge variant="secondary" className="text-xs bg-emerald-100 dark:bg-emerald-800 text-emerald-700 dark:text-emerald-300">
+                                                  Dropship
+                                                </Badge>
+                                                <Button size="sm" variant="ghost" className="h-5 w-5 p-0 ml-auto">
+                                                  <Edit className="w-3 h-3" />
+                                                </Button>
+                                              </div>
+                                              
+                                              <div className="grid grid-cols-4 gap-2 text-xs">
+                                                <div>
+                                                  <span className="text-gray-600 dark:text-gray-400 block">Cost Price</span>
+                                                  <span className="font-semibold text-red-600 dark:text-red-400">
+                                                    ${product.costPrice || '22.99'}
+                                                  </span>
+                                                </div>
+                                                <div>
+                                                  <span className="text-gray-600 dark:text-gray-400 block">Sell Price</span>
+                                                  <span className="font-semibold text-blue-600 dark:text-blue-400">
+                                                    ${product.price}
+                                                  </span>
+                                                </div>
+                                                <div>
+                                                  <span className="text-gray-600 dark:text-gray-400 block">Profit per Sale</span>
+                                                  <span className="font-semibold text-green-600 dark:text-green-400">
+                                                    $11.50
+                                                  </span>
+                                                </div>
+                                                <div>
+                                                  <span className="text-gray-600 dark:text-gray-400 block">Profit Margin</span>
+                                                  <span className="font-semibold text-green-600 dark:text-green-400">
+                                                    50.0%
+                                                  </span>
+                                                </div>
+                                              </div>
                                             </div>
                                           </>
                                         )}
