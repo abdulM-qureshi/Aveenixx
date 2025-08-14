@@ -2441,18 +2441,22 @@ export default function ProductDetailPage() {
                       <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
                         <Shield className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
                         <span className="font-semibold">Secure Payment</span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">SSL Protected</span>
                       </div>
                       <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
-                        <RotateCcw className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
-                        <span className="font-semibold">30-Day Returns</span>
+                        <Truck className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                        <span className="font-semibold">Fast Shipping</span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">1-2 Days</span>
                       </div>
                       <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
-                        <Award className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
-                        <span className="font-semibold">2-Year Warranty</span>
+                        <Gift className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                        <span className="font-semibold">Earn Rewards</span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">Points & Cashback</span>
                       </div>
                       <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
-                        <Headphones className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
-                        <span className="font-semibold">24/7 Support</span>
+                        <HelpCircle className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                        <span className="font-semibold">Help Centre</span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">24/7 Support</span>
                       </div>
                     </div>
                   </div>
