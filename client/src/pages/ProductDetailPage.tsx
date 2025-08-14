@@ -1545,6 +1545,36 @@ export default function ProductDetailPage() {
                     {product?.name}
                   </h1>
 
+                  {/* Key Highlights - New Addition */}
+                  <div className="mb-4">
+                    <div className="flex flex-wrap items-center gap-4 text-sm">
+                      {product.brand && (
+                        <div className="flex items-center text-green-600 dark:text-green-400">
+                          <Check className="w-4 h-4 mr-1" />
+                          <span>Brand: {product.brand}</span>
+                        </div>
+                      )}
+                      {product.colors && product.colors.length > 0 && (
+                        <div className="flex items-center text-green-600 dark:text-green-400">
+                          <Check className="w-4 h-4 mr-1" />
+                          <span>{product.colors.length} Colors Available</span>
+                        </div>
+                      )}
+                      {product.sizes && product.sizes.length > 0 && (
+                        <div className="flex items-center text-green-600 dark:text-green-400">
+                          <Check className="w-4 h-4 mr-1" />
+                          <span>Multiple Sizes</span>
+                        </div>
+                      )}
+                      {product.shippingInfo?.freeShipping && (
+                        <div className="flex items-center text-green-600 dark:text-green-400">
+                          <Check className="w-4 h-4 mr-1" />
+                          <span>Free Shipping</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
                   {/* Enhanced Source Attribution & Trust Indicators */}
                   <div className="space-y-3 mb-4">
                     {/* Primary Source Attribution */}
@@ -1601,26 +1631,36 @@ export default function ProductDetailPage() {
                   
                   <div className="flex items-center space-x-4 mb-3">
                     <div className="flex items-center space-x-1">
-                      <div className="flex">
-                        {[...Array(5)].map((_, i) => {
-                          const rating = parseFloat(String(product?.rating || '0'));
-                          const filled = i < Math.floor(rating);
-                          return (
-                            <Star
-                              key={i}
-                              fill={filled ? '#facc15' : '#d1d5db'}
-                              className={`w-4 h-4 ${
-                                filled
-                                  ? 'text-yellow-400'
-                                  : 'text-gray-300 dark:text-gray-600'
-                              }`}
-                            />
-                          );
-                        })}
-                      </div>
-                      <span className="text-sm text-gray-600 dark:text-gray-400">
-                        {product?.rating || 0} ({Array.isArray(product?.reviews) ? product.reviews.length : 0} reviews)
-                      </span>
+                      <button 
+                        onClick={() => {
+                          const reviewsSection = document.getElementById('reviews-section');
+                          if (reviewsSection) {
+                            reviewsSection.scrollIntoView({ behavior: 'smooth' });
+                          }
+                        }}
+                        className="flex items-center space-x-1 hover:opacity-80 transition-opacity cursor-pointer"
+                      >
+                        <div className="flex">
+                          {[...Array(5)].map((_, i) => {
+                            const rating = parseFloat(String(product?.rating || '0'));
+                            const filled = i < Math.floor(rating);
+                            return (
+                              <Star
+                                key={i}
+                                fill={filled ? '#facc15' : '#d1d5db'}
+                                className={`w-4 h-4 ${
+                                  filled
+                                    ? 'text-yellow-400'
+                                    : 'text-gray-300 dark:text-gray-600'
+                                }`}
+                              />
+                            );
+                          })}
+                        </div>
+                        <span className="text-sm text-gray-600 dark:text-gray-400 hover:underline">
+                          {product?.rating || 0} ({Array.isArray(product?.reviews) ? product.reviews.length : 0} reviews)
+                        </span>
+                      </button>
                     </div>
                     <span className="text-sm text-gray-500">
                       SKU: {(() => {
@@ -1796,6 +1836,26 @@ export default function ProductDetailPage() {
                   )}
                 </div>
 
+                {/* Trust Badges - Moved under price for better conversion */}
+                <div className="grid grid-cols-2 gap-2 p-3 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-700">
+                  <div className="flex items-center space-x-2">
+                    <Shield className="w-4 h-4 text-green-600 dark:text-green-400" />
+                    <span className="text-sm text-gray-700 dark:text-gray-300">Secure Payment</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Truck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                    <span className="text-sm text-gray-700 dark:text-gray-300">Fast Shipping</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RotateCcw className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                    <span className="text-sm text-gray-700 dark:text-gray-300">30-Day Returns</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <CreditCard className="w-4 h-4 text-orange-600 dark:text-orange-400" />
+                    <span className="text-sm text-gray-700 dark:text-gray-300">Buyer Protection</span>
+                  </div>
+                </div>
+
                 {/* Smart Product Recommendations Panel */}
                 {smartRecommendations.length > 0 && (
                   <div className="space-y-3 p-4 bg-gradient-to-r from-violet-50 to-purple-50 dark:from-violet-900/20 dark:to-purple-900/20 rounded-lg border border-violet-200 dark:border-violet-800">
@@ -1891,22 +1951,7 @@ export default function ProductDetailPage() {
 
 
 
-                {/* Trust Badges */}
-                {product?.trustBadges && product.trustBadges.length > 0 && (
-                  <div className="grid grid-cols-2 gap-2 pt-3 border-t">
-                    {product.trustBadges.map((badge, index) => (
-                      <div key={index} className="flex items-center space-x-2">
-                        {badge.icon === 'shield' && <Shield className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
-                        {badge.icon === 'truck' && <Truck className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
-                        {badge.icon === 'rotate-ccw' && <RotateCcw className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
-                        {badge.icon === 'credit-card' && <CreditCard className="w-4 h-4" style={{ color: 'var(--primary-color)' }} />}
-                        <span className="text-sm text-gray-600 dark:text-gray-400">
-                          {badge.name}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
+
 
                 {/* Share Product */}
                 <div className="flex items-center justify-between pt-3 border-t border-gray-200 dark:border-gray-700">
@@ -2693,7 +2738,7 @@ export default function ProductDetailPage() {
                 </div>
               </TabsContent>
 
-              <TabsContent value="reviews" className="mt-6">
+              <TabsContent value="reviews" className="mt-6" id="reviews-section">
                 <div className="max-w-[1500px]">
                   <div className="flex justify-between items-center mb-4">
                     <h3 className="text-xl font-semibold">Customer Reviews</h3>
