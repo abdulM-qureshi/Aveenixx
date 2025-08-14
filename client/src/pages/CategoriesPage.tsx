@@ -673,15 +673,19 @@ export default function CategoriesPage() {
                   <div className="flex items-center gap-2">
                     {subcategory.trending && (
                       <div className="flex items-center gap-1">
-                        <Flame className="h-3 w-3 text-orange-500" />
-                        <Badge variant="destructive" className="text-xs bg-orange-500 hover:bg-orange-600">
+                        <Flame className="h-3 w-3" style={{ color: 'var(--primary-color)' }} />
+                        <Badge variant="destructive" className="text-xs" style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}>
                           Hot
                         </Badge>
                       </div>
                     )}
                     <Badge 
                       variant="outline" 
-                      className="text-xs border-primary/20 text-primary"
+                      className="text-xs"
+                      style={{ 
+                        borderColor: 'var(--primary-color)', 
+                        color: 'var(--primary-color)' 
+                      }}
                     >
                       {subcategory.productCount.toLocaleString()}
                     </Badge>
