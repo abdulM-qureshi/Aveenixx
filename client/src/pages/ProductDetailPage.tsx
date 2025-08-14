@@ -2011,7 +2011,7 @@ export default function ProductDetailPage() {
                       onClick={() => shareProduct('facebook')}
                       className="hover:bg-blue-50 dark:hover:bg-blue-900/20"
                     >
-                      <Facebook className="w-4 h-4 text-blue-600" />
+                      <Facebook className="w-5 h-5 text-blue-600" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -2019,7 +2019,7 @@ export default function ProductDetailPage() {
                       onClick={() => shareProduct('instagram')}
                       className="hover:bg-pink-50 dark:hover:bg-pink-900/20"
                     >
-                      <Instagram className="w-4 h-4 text-pink-500" />
+                      <Instagram className="w-5 h-5 text-pink-500" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -2027,7 +2027,7 @@ export default function ProductDetailPage() {
                       onClick={() => shareProduct('pinterest')}
                       className="hover:bg-red-50 dark:hover:bg-red-900/20"
                     >
-                      <FaPinterest className="w-4 h-4 text-red-600" />
+                      <FaPinterest className="w-5 h-5 text-red-600" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -2035,7 +2035,7 @@ export default function ProductDetailPage() {
                       onClick={() => shareProduct('tiktok')}
                       className="hover:bg-gray-50 dark:hover:bg-gray-800"
                     >
-                      <FaTiktok className="w-4 h-4 text-black dark:text-white" />
+                      <FaTiktok className="w-5 h-5 text-black dark:text-white" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -2043,7 +2043,7 @@ export default function ProductDetailPage() {
                       onClick={() => shareProduct('twitter')}
                       className="hover:bg-sky-50 dark:hover:bg-sky-900/20"
                     >
-                      <Twitter className="w-4 h-4 text-sky-500" />
+                      <Twitter className="w-5 h-5 text-sky-500" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -2051,7 +2051,7 @@ export default function ProductDetailPage() {
                       onClick={() => shareProduct('whatsapp')}
                       className="hover:bg-green-50 dark:hover:bg-green-900/20"
                     >
-                      <FaWhatsapp className="w-4 h-4 text-green-500" />
+                      <FaWhatsapp className="w-5 h-5 text-green-500" />
                     </Button>
                   </div>
                 </div>
