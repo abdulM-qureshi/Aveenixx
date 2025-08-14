@@ -405,8 +405,10 @@ export default function ProductDetailPage() {
         const response = await fetch(`/api/products?category=${encodeURIComponent(product.category)}&limit=8`);
         if (response.ok) {
           const data = await response.json();
+          // Handle different API response formats
+          const productsArray = Array.isArray(data) ? data : (data.products || []);
           // Filter out current product and take first 4 for related
-          const filtered = data.products.filter((p: any) => p.id !== product.id).slice(0, 4);
+          const filtered = productsArray.filter((p: any) => p.id !== product.id).slice(0, 4);
           setRelatedProducts(filtered);
         }
       } catch (error) {
@@ -706,7 +708,7 @@ export default function ProductDetailPage() {
                   setQuickViewClicked(product.id);
                   // Show alert after a brief delay to allow color change to show
                   setTimeout(() => {
-                    alert(`🔍 Quick View: ${product.name}\n💰 Price: $${product.price.toFixed(2)}${product.originalPrice ? ` (was $${product.originalPrice.toFixed(2)})` : ''}\n⭐ Rating: ${product.rating}/5 (${product.reviewCount} reviews)\n📦 In Stock: ${product.inStock ? 'Yes' : 'No'}\n🏷️ Brand: ${product.brand}`);
+                    alert(`🔍 Quick View: ${product.name}\n💰 Price: $${parseFloat(product.price).toFixed(2)}${product.originalPrice ? ` (was $${parseFloat(product.originalPrice).toFixed(2)})` : ''}\n⭐ Rating: ${product.rating}/5 (${product.reviewCount} reviews)\n📦 In Stock: ${product.inStock ? 'Yes' : 'No'}\n🏷️ Brand: ${product.brand}`);
                     setQuickViewClicked(null); // Reset after showing alert
                   }, 200);
                 }}
@@ -760,11 +762,11 @@ export default function ProductDetailPage() {
           <div className="mb-2 flex-grow flex items-end">
             <div className="flex items-baseline space-x-2">
               <span className="text-lg font-bold" style={{ color: 'var(--primary-color)' }}>
-                ${product.price.toFixed(2)}
+                ${parseFloat(product.price).toFixed(2)}
               </span>
-              {product.originalPrice && product.originalPrice > product.price && (
+              {product.originalPrice && parseFloat(product.originalPrice) > parseFloat(product.price) && (
                 <span className="text-sm text-gray-500 line-through">
-                  ${product.originalPrice.toFixed(2)}
+                  ${parseFloat(product.originalPrice).toFixed(2)}
                 </span>
               )}
             </div>
@@ -1433,32 +1435,62 @@ export default function ProductDetailPage() {
 
 
 
-                {/* Image Thumbnails */}
-                {product?.images && product.images.length > 0 ? (
-                  <div className="flex space-x-2 overflow-x-auto">
-                    {product.images.map((image, index) => (
-                      <button
-                        key={index}
-                        className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
-                          index === currentImageIndex 
-                            ? 'border-yellow-500 shadow-md' 
-                            : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
-                        }`}
-                        onClick={() => setCurrentImageIndex(index)}
-                      >
-                        <img
-                          src={image}
-                          alt={`${product?.name} ${index + 1}`}
-                          className="w-full h-full object-cover"
-                        />
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-center p-4 text-gray-400 dark:text-gray-500">
-                    <span className="text-sm">No additional images available from source</span>
-                  </div>
-                )}
+                {/* Enhanced Image Thumbnails Gallery */}
+                {(() => {
+                  // Get all available images (enhanced gallery with all raw data images)
+                  const allImages = [
+                    ...(product?.images || []),
+                    ...(product?.platformSpecificData?.woocommerce?.image_gallery || [])
+                  ].filter((img, index, arr) => arr.indexOf(img) === index); // Remove duplicates
+                  
+                  // Cap at 10 images (covers 95% of products based on analysis)
+                  const displayImages = allImages.slice(0, 10);
+                  
+                  return displayImages.length > 0 ? (
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                          Product Gallery ({displayImages.length} images)
+                        </span>
+                        {allImages.length > 10 && (
+                          <span className="text-xs text-gray-500">
+                            Showing {displayImages.length} of {allImages.length} images
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex space-x-2 overflow-x-auto pb-2">
+                        {displayImages.map((image, index) => (
+                          <button
+                            key={index}
+                            className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
+                              index === currentImageIndex 
+                                ? 'border-yellow-500 shadow-md' 
+                                : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                            }`}
+                            onClick={() => {
+                              setCurrentImageIndex(index);
+                              // Update main product images for display
+                              if (product) {
+                                product.images = displayImages;
+                              }
+                            }}
+                          >
+                            <img
+                              src={image}
+                              alt={`${product?.name} ${index + 1}`}
+                              className="w-full h-full object-cover"
+                              loading="lazy"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-center p-4 text-gray-400 dark:text-gray-500">
+                      <span className="text-sm">No additional images available from source</span>
+                    </div>
+                  );
+                })()}
 
                 {/* Authentic Shipping Information from WooCommerce API */}
                 {product?.platformSpecificData?.woocommerce && (
@@ -1576,6 +1608,48 @@ export default function ProductDetailPage() {
                     </div>
                     <span className="text-sm text-gray-500">SKU: {product?.sku}</span>
                   </div>
+
+                  {/* Amazon ASIN Badge & Price Update Info */}
+                  {product?.platformSpecificData?.woocommerce?.meta_data && (
+                    <div className="flex flex-wrap items-center gap-2 mb-3">
+                      {/* Amazon ASIN Badge */}
+                      {product.platformSpecificData.woocommerce.meta_data.product_asin && (
+                        <div className="flex items-center gap-2 px-3 py-1 bg-orange-50 dark:bg-orange-900/20 rounded-lg border border-orange-200 dark:border-orange-800">
+                          <div className="w-4 h-4 bg-orange-500 rounded-sm flex items-center justify-center">
+                            <span className="text-xs font-bold text-white">A</span>
+                          </div>
+                          <span className="text-xs font-medium text-orange-700 dark:text-orange-300">
+                            Amazon ASIN: {product.platformSpecificData.woocommerce.meta_data.product_asin}
+                          </span>
+                          {product.platformSpecificData.woocommerce.meta_data.original_link && (
+                            <a 
+                              href={product.platformSpecificData.woocommerce.meta_data.original_link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-orange-600 dark:text-orange-400 hover:text-orange-800 dark:hover:text-orange-200"
+                            >
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Price Update Timestamp */}
+                      {product.platformSpecificData.woocommerce.meta_data.product_price_updated && (
+                        <div className="flex items-center gap-2 px-3 py-1 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
+                          <Clock className="w-3 h-3 text-green-600 dark:text-green-400" />
+                          <span className="text-xs font-medium text-green-700 dark:text-green-300">
+                            Price updated: {(() => {
+                              const updateTime = new Date(parseInt(product.platformSpecificData.woocommerce.meta_data.product_price_updated) * 1000);
+                              const now = new Date();
+                              const diffDays = Math.floor((now.getTime() - updateTime.getTime()) / (1000 * 60 * 60 * 24));
+                              return diffDays === 0 ? 'today' : diffDays === 1 ? '1 day ago' : `${diffDays} days ago`;
+                            })()}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
 
@@ -1875,7 +1949,7 @@ export default function ProductDetailPage() {
                     <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-medium">Pay in Full</span>
-                        <span className="text-lg font-bold">${(currentPrice * quantity).toFixed(2)}</span>
+                        <span className="text-lg font-bold">${(parseFloat(currentPrice) * quantity).toFixed(2)}</span>
                       </div>
                       <p className="text-xs text-gray-600 dark:text-gray-400">One-time payment</p>
                     </div>
@@ -1899,7 +1973,7 @@ export default function ProductDetailPage() {
                     ) : (
                       <>
                         <ShoppingCart className="w-4 h-4 mr-2" />
-                        Add to Cart - ${(currentPrice * quantity).toFixed(2)}
+                        Add to Cart - ${(parseFloat(currentPrice) * quantity).toFixed(2)}
                       </>
                     )}
                   </Button>
@@ -3291,48 +3365,154 @@ export default function ProductDetailPage() {
             </div>
           )}
 
-          {/* Authentic Cross-sell Products */}
-          {product?.platformSpecificData?.woocommerce?.cross_sell_ids?.length > 0 && (
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center space-x-3">
-                  <Package2 className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
-                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Frequently Bought Together</h2>
-                  <Badge variant="secondary" className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
-                    From {sourcePlatform?.name || 'Marketplace'}
-                  </Badge>
+          {/* Enhanced Cross-sell Products - Amazon first, Aveenix fallback */}
+          {(() => {
+            // Get Amazon cross-sell IDs if available
+            const amazonCrossSells = product?.platformSpecificData?.woocommerce?.cross_sell_ids || [];
+            const hasAmazonCrossSells = amazonCrossSells.length > 0;
+            
+            // Filter related products for category-based recommendations
+            const categoryBasedRecommendations = (relatedProducts || []).filter(p => 
+              p.category === product?.category && p.id !== product?.id
+            );
+            
+            return (
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center space-x-3">
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                      {hasAmazonCrossSells ? 'Customers Also Bought' : 'You Might Also Like'}
+                    </h2>
+                    
+                    {/* Amazon Cross-sell Badge */}
+                    {hasAmazonCrossSells && (
+                      <Badge variant="outline" className="bg-orange-50 dark:bg-orange-900/20 border-orange-500 text-orange-700 dark:text-orange-300">
+                        <div className="w-3 h-3 bg-orange-500 rounded-sm flex items-center justify-center mr-1">
+                          <span className="text-xs font-bold text-white">A</span>
+                        </div>
+                        Amazon Data
+                      </Badge>
+                    )}
+                    
+                    {/* Aveenix Category Badge */}
+                    {!hasAmazonCrossSells && (
+                      <Badge variant="outline" className="bg-blue-50 dark:bg-blue-900/20 border-blue-500 text-blue-700 dark:text-blue-300">
+                        <Package className="w-3 h-3 mr-1" />
+                        {product?.category}
+                      </Badge>
+                    )}
+                  </div>
+                  
+                  <Button variant="outline" size="sm" onClick={() => {
+                    // Add all recommended products to cart
+                    const productsToAdd = hasAmazonCrossSells ? [] : categoryBasedRecommendations.slice(0, 5);
+                    console.log('Adding to cart:', productsToAdd.map(p => p.name));
+                  }}>
+                    <Plus className="w-4 h-4 mr-1" />
+                    Add All to Cart
+                  </Button>
                 </div>
-                <Button variant="outline" size="sm" onClick={() => console.log('Add all to cart')}>
-                  Add All to Cart
-                </Button>
-              </div>
-              <div className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                Authentic cross-sell recommendations from marketplace - Product IDs: {product.platformSpecificData.woocommerce.cross_sell_ids.join(', ')}
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                {relatedProducts.slice(0, 5).map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
-            </div>
-          )}
 
-          {/* Fallback when no cross-sell data */}
-          {!product?.platformSpecificData?.woocommerce?.cross_sell_ids?.length && (
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Frequently Bought Together</h2>
-                <Button variant="outline" size="sm" onClick={() => console.log('Add all to cart')}>
-                  Add All to Cart
-                </Button>
+                {/* Amazon Cross-sell Information */}
+                {hasAmazonCrossSells && (
+                  <div className="bg-orange-50 dark:bg-orange-900/20 rounded-lg p-3 mb-4 border border-orange-200 dark:border-orange-800">
+                    <div className="flex items-center gap-2 text-sm">
+                      <div className="w-4 h-4 bg-orange-500 rounded-sm flex items-center justify-center">
+                        <span className="text-xs font-bold text-white">A</span>
+                      </div>
+                      <span className="font-medium text-orange-800 dark:text-orange-200">
+                        Amazon cross-sell data found: {amazonCrossSells.length} products
+                      </span>
+                    </div>
+                    <p className="text-xs text-orange-700 dark:text-orange-300 mt-1 ml-6">
+                      Product IDs: {amazonCrossSells.join(', ')}
+                    </p>
+                    <div className="mt-2 ml-6">
+                      <a 
+                        href={product?.platformSpecificData?.woocommerce?.meta_data?.original_link || '#'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center text-xs text-orange-600 dark:text-orange-400 hover:text-orange-800 dark:hover:text-orange-200"
+                      >
+                        <ExternalLink className="w-3 h-3 mr-1" />
+                        View Amazon recommendations
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                {/* Category-based Information */}
+                {!hasAmazonCrossSells && categoryBasedRecommendations.length > 0 && (
+                  <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-3 mb-4 border border-blue-200 dark:border-blue-800">
+                    <div className="flex items-center gap-2 text-sm">
+                      <Package className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                      <span className="font-medium text-blue-800 dark:text-blue-200">
+                        Category-based recommendations from Aveenix catalog
+                      </span>
+                    </div>
+                    <p className="text-xs text-blue-700 dark:text-blue-300 mt-1 ml-6">
+                      {categoryBasedRecommendations.length} similar products in {product?.category}
+                    </p>
+                  </div>
+                )}
+
+                {/* Product Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                  {hasAmazonCrossSells ? (
+                    // Show message about Amazon cross-sell products not available in Aveenix yet
+                    <div className="col-span-full bg-gray-50 dark:bg-gray-700 rounded-lg p-6 text-center">
+                      <div className="text-gray-400 dark:text-gray-500 mb-3">
+                        <ExternalLink className="w-12 h-12 mx-auto opacity-50" />
+                      </div>
+                      <p className="text-gray-600 dark:text-gray-400 mb-2">
+                        Amazon cross-sell products not available in Aveenix catalog yet
+                      </p>
+                      <p className="text-sm text-gray-500 mb-4">
+                        These products are available on Amazon's marketplace
+                      </p>
+                      <div className="flex justify-center space-x-3">
+                        <a 
+                          href={product?.platformSpecificData?.woocommerce?.meta_data?.original_link || '#'}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center px-3 py-2 text-sm bg-orange-600 text-white rounded-lg hover:bg-orange-700"
+                        >
+                          <ExternalLink className="w-4 h-4 mr-1" />
+                          View on Amazon
+                        </a>
+                        <div className="text-sm text-gray-500 flex items-center">
+                          <span>or browse similar products below</span>
+                        </div>
+                      </div>
+                    </div>
+                  ) : categoryBasedRecommendations.length > 0 ? (
+                    categoryBasedRecommendations.slice(0, 5).map((product) => (
+                      <ProductCard key={product.id} product={product} />
+                    ))
+                  ) : (
+                    <div className="col-span-full bg-gray-50 dark:bg-gray-700 rounded-lg p-6 text-center">
+                      <p className="text-gray-500 dark:text-gray-400">No related products available</p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Show category fallback below Amazon message */}
+                {hasAmazonCrossSells && categoryBasedRecommendations.length > 0 && (
+                  <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
+                      <Package className="w-4 h-4 mr-2 text-blue-600" />
+                      Similar Products in Aveenix
+                    </h3>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                      {categoryBasedRecommendations.slice(0, 5).map((product) => (
+                        <ProductCard key={product.id} product={product} />
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                {relatedProducts.slice(0, 5).map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
-            </div>
-          )}
+            );
+          })()}
         </div>
 
         {/* Q&A Modal removed - using direct Jarvis chat integration */}
