@@ -1469,7 +1469,22 @@ export default function ProductDetailPage() {
                           </span>
                         )}
                       </div>
-                      <div className="flex space-x-1.5 overflow-x-auto pb-2">
+                      <div className="relative">
+                        <div 
+                          ref={(el) => {
+                            if (el) {
+                              el.style.scrollbarWidth = 'none';
+                              el.style.msOverflowStyle = 'none';
+                            }
+                          }}
+                          className="flex space-x-1.5 overflow-x-auto pb-2 scrollbar-hide scroll-smooth"
+                          style={{
+                            scrollbarWidth: 'none',
+                            msOverflowStyle: 'none',
+                            WebkitScrollbar: { display: 'none' }
+                          }}
+                          id="thumbnail-gallery"
+                        >
                         {displayImages.map((image, index) => (
                           <button
                             key={index}
@@ -1494,6 +1509,39 @@ export default function ProductDetailPage() {
                             />
                           </button>
                         ))}
+                        </div>
+                        
+                        {/* Desktop Navigation Arrows - Only show when needed */}
+                        {displayImages.length > 5 && (
+                          <>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="absolute left-0 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white shadow-md border hidden sm:flex z-10"
+                              onClick={() => {
+                                const gallery = document.getElementById('thumbnail-gallery');
+                                if (gallery) {
+                                  gallery.scrollBy({ left: -200, behavior: 'smooth' });
+                                }
+                              }}
+                            >
+                              <ChevronLeft className="w-4 h-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="absolute right-0 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white shadow-md border hidden sm:flex z-10"
+                              onClick={() => {
+                                const gallery = document.getElementById('thumbnail-gallery');
+                                if (gallery) {
+                                  gallery.scrollBy({ left: 200, behavior: 'smooth' });
+                                }
+                              }}
+                            >
+                              <ChevronRightIcon className="w-4 h-4" />
+                            </Button>
+                          </>
+                        )}
                       </div>
                     </div>
                   ) : (
