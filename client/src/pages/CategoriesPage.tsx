@@ -634,14 +634,12 @@ export default function CategoriesPage() {
               <ChevronRight className="h-4 w-4 mr-2" />
             )}
             {React.createElement(category.icon, { 
-              className: "h-4 w-4 mr-2", 
-              style: { color: 'var(--primary-color)' } 
+              className: "h-4 w-4 mr-2 !text-green-600", 
             })}
             <span className="flex-1 text-sm font-medium">{category.name}</span>
             <Badge 
               variant="secondary" 
-              className="text-xs font-semibold px-2 py-1"
-              style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
+              className="text-xs font-semibold px-2 py-1 !bg-green-600 !text-white"
             >
               {category.productCount.toLocaleString()}
             </Badge>
@@ -653,16 +651,14 @@ export default function CategoriesPage() {
                 <div
                   key={subcategory.id}
                   className={`flex items-center p-1.5 rounded cursor-pointer transition-colors hover:bg-muted ${
-                    selectedSubcategory === subcategory.id ? 'bg-primary/10 text-primary' : ''
+                    selectedSubcategory === subcategory.id ? '!text-green-600 !bg-green-50 dark:!bg-green-900/20' : ''
                   }`}
-                  style={selectedSubcategory === subcategory.id ? { color: 'var(--primary-color)', backgroundColor: 'rgba(250, 204, 21, 0.1)' } : {}}
                   onClick={() => selectCategory(category.id, subcategory.id)}
                 >
                   <subcategory.icon 
-                    className="h-3 w-3 mr-2" 
-                    style={{ 
-                      color: selectedSubcategory === subcategory.id ? 'var(--primary-color)' : '#9CA3AF' 
-                    }} 
+                    className={`h-3 w-3 mr-2 ${
+                      selectedSubcategory === subcategory.id ? '!text-green-600' : 'text-gray-400'
+                    }`}
                   />
                   <span className="flex-1 text-sm">{subcategory.name}</span>
                   <div className="flex items-center gap-2">
