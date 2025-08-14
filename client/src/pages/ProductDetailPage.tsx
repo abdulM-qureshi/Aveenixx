@@ -2842,41 +2842,6 @@ export default function ProductDetailPage() {
                   
                   {/* Shipping Information - 2-Column Layout */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    {/* Shipping Options */}
-                    <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-6 border border-green-200 dark:border-green-800">
-                      <h4 className="text-lg font-semibold mb-4 text-green-800 dark:text-green-200 flex items-center">
-                        <Truck className="w-5 h-5 mr-2" />
-                        Shipping Options
-                      </h4>
-                      <div className="space-y-4">
-                        {product?.shippingInfo?.freeShipping && (
-                          <div className="flex items-center space-x-3">
-                            <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                              <Check className="w-4 h-4 text-white" />
-                            </div>
-                            <div>
-                              <h5 className="font-semibold text-green-700 dark:text-green-300">Free Shipping</h5>
-                              <p className="text-sm text-green-600 dark:text-green-400">
-                                Standard delivery 5-7 business days
-                              </p>
-                            </div>
-                          </div>
-                        )}
-                        
-                        <div className="flex items-center space-x-3">
-                          <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
-                            <Zap className="w-4 h-4 text-white" />
-                          </div>
-                          <div>
-                            <h5 className="font-semibold text-green-700 dark:text-green-300">Express Shipping</h5>
-                            <p className="text-sm text-green-600 dark:text-green-400">
-                              2-3 business days (Additional cost may apply)
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
                     {/* Package Details - Only Show Authentic Import Data */}
                     {(processedContent?.shippingInfo?.dimensions || 
                       processedContent?.shippingInfo?.weight || 
@@ -2952,6 +2917,41 @@ export default function ProductDetailPage() {
                         )}
                       </div>
                     )}
+
+                    {/* Shipping Options */}
+                    <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-6 border border-green-200 dark:border-green-800">
+                      <h4 className="text-lg font-semibold mb-4 text-green-800 dark:text-green-200 flex items-center">
+                        <Truck className="w-5 h-5 mr-2" />
+                        Shipping Options
+                      </h4>
+                      <div className="space-y-4">
+                        {product?.shippingInfo?.freeShipping && (
+                          <div className="flex items-center space-x-3">
+                            <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                              <Check className="w-4 h-4 text-white" />
+                            </div>
+                            <div>
+                              <h5 className="font-semibold text-green-700 dark:text-green-300">Free Shipping</h5>
+                              <p className="text-sm text-green-600 dark:text-green-400">
+                                Standard delivery 5-7 business days
+                              </p>
+                            </div>
+                          </div>
+                        )}
+                        
+                        <div className="flex items-center space-x-3">
+                          <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                            <Zap className="w-4 h-4 text-white" />
+                          </div>
+                          <div>
+                            <h5 className="font-semibold text-green-700 dark:text-green-300">Express Shipping</h5>
+                            <p className="text-sm text-green-600 dark:text-green-400">
+                              2-3 business days (Additional cost may apply)
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
                   {/* Returns & Warranty - Only show when authentic return policy data exists */}
