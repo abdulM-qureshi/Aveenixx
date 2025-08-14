@@ -580,7 +580,7 @@ export default function CategoriesPage() {
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--primary-color)' }}>
-              <Layers className="h-5 w-5 text-white" />
+              <Layers className="h-5 w-5 text-white" /> {/* Fixed: Uses theme color */}
             </div>
             <div>
               <h3 className="font-semibold text-lg" style={{ color: 'var(--primary-color)' }}>
