@@ -3453,64 +3453,24 @@ export default function ProductManagement() {
                                             />
                                           </div>
                                         ) : (
-                                          // Dropshipping Product Layout - Cost/Retail Price Inputs + Calculator
-                                          <>
-                                            <div className="grid grid-cols-2 gap-2">
-                                              <div>
-                                                <Label htmlFor={`cost-${product.id}`} className="text-xs text-gray-600 dark:text-gray-400">
-                                                  Cost Price
-                                                </Label>
-                                                <Input
-                                                  id={`cost-${product.id}`}
-                                                  type="number"
-                                                  step="0.01"
-                                                  placeholder="0.00"
-                                                  className="h-7 text-xs"
-                                                  value={product.costPrice || ''}
-                                                  onChange={(e) => {
-                                                    // TODO: Update cost price
-                                                    console.log('Cost price changed:', e.target.value);
-                                                  }}
-                                                />
-                                              </div>
-                                              <div>
-                                                <Label htmlFor={`retail-${product.id}`} className="text-xs text-gray-600 dark:text-gray-400">
-                                                  Retail Price
-                                                </Label>
-                                                <Input
-                                                  id={`retail-${product.id}`}
-                                                  type="number"
-                                                  step="0.01"
-                                                  placeholder="0.00"
-                                                  className="h-7 text-xs"
-                                                  value={product.price}
-                                                  onChange={(e) => {
-                                                    // TODO: Update retail price
-                                                    console.log('Retail price changed:', e.target.value);
-                                                  }}
-                                                />
-                                              </div>
-                                            </div>
-                                            
-                                            {/* Dropship Calculator - Professional Amazon-style design */}
-                                            <div className="mt-2">
-                                              <CommissionCalculator
-                                                productId={product.id}
-                                                productName={product.name}
-                                                productPrice={parseFloat(product.price) || 0}
-                                                category={product.category}
-                                                productType="dropship"
-                                                costPrice={product.costPrice ? parseFloat(product.costPrice) : undefined}
-                                                onSave={(data) => {
-                                                  if (data.costPrice !== undefined) {
-                                                    console.log(`Cost price updated to $${data.costPrice} for product ${product.id}`);
-                                                  }
-                                                  // Refresh product data after update
-                                                  queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
-                                                }}
-                                              />
-                                            </div>
-                                          </>
+                                          // Dropshipping Product Layout - Calculator Only
+                                          <div className="w-full">
+                                            <CommissionCalculator
+                                              productId={product.id}
+                                              productName={product.name}
+                                              productPrice={parseFloat(product.price) || 0}
+                                              category={product.category}
+                                              productType="dropship"
+                                              costPrice={product.costPrice ? parseFloat(product.costPrice) : undefined}
+                                              onSave={(data) => {
+                                                if (data.costPrice !== undefined) {
+                                                  console.log(`Cost price updated to $${data.costPrice} for product ${product.id}`);
+                                                }
+                                                // Refresh product data after update
+                                                queryClient.invalidateQueries({ queryKey: ['/api/product-management/products'] });
+                                              }}
+                                            />
+                                          </div>
                                         )}
                                         
                                     {/* Action Buttons */}
