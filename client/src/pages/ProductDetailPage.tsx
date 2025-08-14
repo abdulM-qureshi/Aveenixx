@@ -2,6 +2,7 @@ import { useParams, useLocation, Link } from "wouter";
 import { useState, useEffect } from "react";
 import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown, Activity, Linkedin, Youtube, Bell, Scale, Flame, Trophy, Sparkles, Tag, BarChart3, Globe, FileText, Settings, Shirt } from "lucide-react";
 import { detectSourcePlatform, getSourceVerificationMessage } from "@/utils/sourcePlatformDetector";
+import { ProductContentProcessor, type ProcessedProductContent } from "@/utils/productContentProcessor";
 import { FaPinterest, FaTiktok } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -117,6 +118,9 @@ export default function ProductDetailPage() {
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [showImageModal, setShowImageModal] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
+  
+  // State for processed content
+  const [processedContent, setProcessedContent] = useState<ProcessedProductContent | null>(null);
   
   // Enhancement 1: Enhanced Product Gallery
   const [imagesLoaded, setImagesLoaded] = useState<{ [key: number]: boolean }>({});
@@ -257,6 +261,10 @@ export default function ProductDetailPage() {
           img && arr.indexOf(img) === index // Remove duplicates
         );
 
+        // Process the product content using our intelligent processor
+        const processed = ProductContentProcessor.processProductContent(foundProduct.description || '');
+        setProcessedContent(processed);
+
         // Convert API product to our ExtendedProduct interface format
         const convertedProduct: ExtendedProduct = {
           id: foundProduct.id,
@@ -288,14 +296,19 @@ export default function ProductDetailPage() {
               .replace(/\s+/g, ' ')
               .trim()
               .substring(0, 100) + "..." : ""),
-          specifications: foundProduct.specifications || {
+          specifications: {
+            // Start with processed specifications from content
+            ...processed.specifications,
+            // Merge with existing specifications
+            ...foundProduct.specifications,
+            // Ensure key fields are always present
             "Brand": foundProduct.brand || "Not specified",
-            "Category": foundProduct.category || "Not specified",
+            "Category": foundProduct.category || "Not specified", 
             "SKU": foundProduct.sku || foundProduct.id,
             "Source Platform": detectSourcePlatform(foundProduct.affiliateUrl).displayName,
             "Product Type": foundProduct.productType || "Not specified"
           },
-          features: foundProduct.features || [],
+          features: [...(processed.features || []), ...(foundProduct.features || [])],
           dimensions: foundProduct.dimensions,
           weight: foundProduct.weight,
           warranty: foundProduct.warranty || "",
@@ -1902,24 +1915,45 @@ export default function ProductDetailPage() {
                     <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
                       {product?.description ? (
                         <div className="text-gray-700 dark:text-gray-300 leading-relaxed space-y-4">
-                          {product.description
-                            // Clean and format the description
-                            .replace(/<p[^>]*>.*?Price.*?<\/p>/gi, '')
-                            .replace(/<span[^>]*class="wp_automatic_ama.*?<\/span>/gi, '')
-                            .replace(/<i><small>.*?<\/small><\/i>/gi, '')
-                            .replace(/\(as of[^)]*\)/gi, '')
-                            .replace(/– Details/gi, '')
-                            .replace(/<[^>]*>/g, '')
-                            .replace(/\s+/g, ' ')
-                            .trim()
-                            // Split into paragraphs and format
-                            .split(/[.!?]\s+/)
-                            .filter(sentence => sentence.length > 20)
-                            .map((sentence, index) => (
-                              <p key={index} className="text-base leading-7">
-                                {sentence.trim()}{sentence.trim().match(/[.!?]$/) ? '' : '.'}
-                              </p>
-                            ))}
+                          {processedContent?.cleanDescription ? (
+                            // Use the intelligently processed description
+                            processedContent.cleanDescription
+                              .split('\n')
+                              .filter(paragraph => paragraph.trim().length > 0)
+                              .map((paragraph, index) => (
+                                <div key={index} className="text-base leading-7">
+                                  {paragraph.startsWith('•') ? (
+                                    <ul className="list-disc list-inside space-y-1 ml-4">
+                                      {paragraph.split('\n').map((item, itemIndex) => (
+                                        <li key={itemIndex} className="text-gray-700 dark:text-gray-300">
+                                          {item.replace('•', '').trim()}
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  ) : (
+                                    <p>{paragraph}</p>
+                                  )}
+                                </div>
+                              ))
+                          ) : (
+                            // Fallback to original cleaned description
+                            product.description
+                              .replace(/<p[^>]*>.*?Price.*?<\/p>/gi, '')
+                              .replace(/<span[^>]*class="wp_automatic_ama.*?<\/span>/gi, '')
+                              .replace(/<i><small>.*?<\/small><\/i>/gi, '')
+                              .replace(/\(as of[^)]*\)/gi, '')
+                              .replace(/– Details/gi, '')
+                              .replace(/<[^>]*>/g, '')
+                              .replace(/\s+/g, ' ')
+                              .trim()
+                              .split(/[.!?]\s+/)
+                              .filter(sentence => sentence.length > 20)
+                              .map((sentence, index) => (
+                                <p key={index} className="text-base leading-7">
+                                  {sentence.trim()}{sentence.trim().match(/[.!?]$/) ? '' : '.'}
+                                </p>
+                              ))
+                          )}
                         </div>
                       ) : (
                         <div className="text-center py-8">
