@@ -184,7 +184,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
                           <Heart className="w-4 h-4" />
                         </button>
                         <button
-                          onClick={() => removeItem(item.id)}
+                          onClick={() => removeFromCart(item.id)}
                           className="p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded transition-colors"
                           title="Remove item"
                         >
