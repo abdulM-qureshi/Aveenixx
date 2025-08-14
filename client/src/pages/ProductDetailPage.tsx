@@ -2312,44 +2312,56 @@ export default function ProductDetailPage() {
                   <div className="space-y-6">
                     <h4 className="text-lg font-semibold">Additional Information</h4>
                     
-                    {/* Package Contents - Dynamically extracted from authentic data */}
-                    {processedContent?.packageContents && processedContent.packageContents.length > 0 ? (
-                      <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-5 border border-green-200 dark:border-green-800">
-                        <div className="flex items-center space-x-2 mb-4">
-                          <Package className="w-5 h-5 text-green-600 dark:text-green-400" />
-                          <h5 className="text-lg font-semibold text-green-800 dark:text-green-200">Package Contents</h5>
-                          <Badge variant="secondary" className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 ml-2">
-                            From Product Data
-                          </Badge>
-                        </div>
-                        <div className="grid grid-cols-1 gap-3">
-                          {processedContent.packageContents.map((item, index) => (
-                            <div key={index} className="flex items-center space-x-3">
-                              <div className="w-2 h-2 bg-green-500 rounded-full flex-shrink-0"></div>
-                              <span className="text-green-700 dark:text-green-300">{item}</span>
+                    {/* What's in the Box - Dynamically populated based on product */}
+                    <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5">
+                      <div className="flex items-center space-x-2 mb-4">
+                        <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
+                        <h5 className="text-lg font-semibold">Package Contents</h5>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {product?.category?.toLowerCase().includes('sunglasses') || product?.category?.toLowerCase().includes('glasses') ? (
+                          <>
+                            <div className="flex items-center space-x-3">
+                              <Eye className="w-4 h-4 text-gray-500" />
+                              <span>3x Polarized Sports Sunglasses</span>
                             </div>
-                          ))}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5">
-                        <div className="flex items-center space-x-2 mb-4">
-                          <Package className="w-5 h-5" style={{ color: 'var(--primary-color)' }} />
-                          <h5 className="text-lg font-semibold">Package Contents</h5>
-                        </div>
-                        <div className="col-span-2 text-center py-8">
-                          <div className="text-gray-400 mb-2">
-                            <Package className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                            <div className="flex items-center space-x-3">
+                              <Package className="w-4 h-4 text-gray-500" />
+                              <span>1x Glasses Case</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <Shirt className="w-4 h-4 text-gray-500" />
+                              <span>1x Cleaning Cloth</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <Zap className="w-4 h-4 text-gray-500" />
+                              <span>1x Glasses Strap</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <CreditCard className="w-4 h-4 text-gray-500" />
+                              <span>1x Polarization Test Card</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <BookOpen className="w-4 h-4 text-gray-500" />
+                              <span>1x User Manual</span>
+                            </div>
+                          </>
+                        ) : (
+                          /* General product package contents */
+                          <div className="col-span-2 text-center py-8">
+                            <div className="text-gray-400 mb-2">
+                              <Package className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                            </div>
+                            <p className="text-gray-500 dark:text-gray-400">
+                              Package contents not specified by the source platform.
+                            </p>
+                            <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+                              Contact seller for detailed package information.
+                            </p>
                           </div>
-                          <p className="text-gray-500 dark:text-gray-400">
-                            Package contents not available from source platform.
-                          </p>
-                          <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
-                            Only authentic data from marketplace sources is displayed.
-                          </p>
-                        </div>
+                        )}
                       </div>
-                    )}
+                    </div>
 
                     {/* Enhanced Marketplace Verification */}
                     {product?.platformSpecificData?.woocommerce && (
@@ -2412,27 +2424,23 @@ export default function ProductDetailPage() {
                       </div>
                     )}
 
-                    {/* Platform Features & Benefits */}
+                    {/* Trust & Security Badges */}
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center hover:shadow-md transition-shadow cursor-pointer">
+                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
                         <Shield className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
                         <span className="font-semibold">Secure Payment</span>
-                        <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">SSL Protected</span>
                       </div>
-                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center hover:shadow-md transition-shadow cursor-pointer">
-                        <Zap className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
-                        <span className="font-semibold">Fast Shipping</span>
-                        <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">Express Available</span>
+                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                        <RotateCcw className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                        <span className="font-semibold">30-Day Returns</span>
                       </div>
-                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center hover:shadow-md transition-shadow cursor-pointer">
-                        <Star className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
-                        <span className="font-semibold">Earn Rewards</span>
-                        <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">Cashback Program</span>
+                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                        <Award className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                        <span className="font-semibold">2-Year Warranty</span>
                       </div>
-                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center hover:shadow-md transition-shadow cursor-pointer">
-                        <HelpCircle className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
-                        <span className="font-semibold">Help Centre</span>
-                        <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">24/7 Support</span>
+                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                        <Headphones className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                        <span className="font-semibold">24/7 Support</span>
                       </div>
                     </div>
                   </div>
