@@ -174,11 +174,8 @@ export default function ProductDetailPage() {
   const [showStickyCart, setShowStickyCart] = useState(false);
   const [showMobileGallery, setShowMobileGallery] = useState(false);
   const [showReviewModal, setShowReviewModal] = useState(false);
-  const [showQAModal, setShowQAModal] = useState(false);
-  const [questionText, setQuestionText] = useState('');
-  const [customerName, setCustomerName] = useState('');
-  const [customerEmail, setCustomerEmail] = useState('');
-  const [isSubmittingQuestion, setIsSubmittingQuestion] = useState(false);
+  // Removed Q&A modal - using direct Jarvis chat instead
+  // Q&A states removed - using direct Jarvis integration instead
 
   // ProductCard-style state management for consistency
   const [localWishlist, setLocalWishlist] = useState<string[]>([]);
@@ -978,43 +975,7 @@ export default function ProductDetailPage() {
     return "Thank you for your question! We'll answer it shortly.";
   };
 
-  const handleQuestionSubmit = async () => {
-    if (!questionText.trim() || !customerName.trim()) {
-      toast({
-        title: "Missing Information",
-        description: "Please enter your name and question.",
-        variant: "destructive"
-      });
-      return;
-    }
-
-    setIsSubmittingQuestion(true);
-    
-    try {
-      // Submit to Jarvis for intelligent response
-      const jarvisResponse = await submitQuestionToJarvis(questionText, product);
-      
-      toast({
-        title: "Question Submitted to Jarvis AI",
-        description: jarvisResponse,
-      });
-      
-      // Clear form and close modal
-      setQuestionText('');
-      setCustomerName('');
-      setCustomerEmail('');
-      setShowQAModal(false);
-      
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to submit question. Please try again.",
-        variant: "destructive"
-      });
-    } finally {
-      setIsSubmittingQuestion(false);
-    }
-  };
+  // Question submission function removed - using direct Jarvis integration
 
   const calculateShipping = () => {
     if (!zipCode) {
@@ -2802,9 +2763,21 @@ export default function ProductDetailPage() {
                       <h4 className="text-lg font-semibold">Questions & Answers</h4>
                       <Button
                         variant="outline"
-                        onClick={() => setShowQAModal(true)}
+                        className="text-blue-600 border-blue-600 hover:bg-blue-50"
+                        onClick={() => {
+                          // Trigger Jarvis chat with product context
+                          const productContext = `I have a question about the ${product?.name}. Current price: $${product?.price}. Category: ${product?.category}.`;
+                          window.dispatchEvent(new CustomEvent('openJarvisChat', { 
+                            detail: { 
+                              productContext,
+                              productName: product?.name,
+                              productId: product?.id 
+                            } 
+                          }));
+                        }}
                       >
-                        Ask a Question
+                        <Bot className="w-4 h-4 mr-2" />
+                        Ask Jarvis AI
                       </Button>
                     </div>
                     
@@ -3292,86 +3265,7 @@ export default function ProductDetailPage() {
           )}
         </div>
 
-        {/* Q&A Modal */}
-        {showQAModal && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-            <div className="bg-white dark:bg-gray-800 rounded-lg max-w-md w-full p-6">
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="text-lg font-semibold">Ask a Question</h3>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowQAModal(false)}
-                >
-                  <X className="w-4 h-4" />
-                </Button>
-              </div>
-              
-              <div className="space-y-4">
-                <div>
-                  <Label htmlFor="question">Your Question</Label>
-                  <textarea
-                    id="question"
-                    value={questionText}
-                    onChange={(e) => setQuestionText(e.target.value)}
-                    className="w-full p-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-                    rows={4}
-                    placeholder="Ask anything about this product..."
-                  />
-                </div>
-                
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <Label htmlFor="customerName">Your Name</Label>
-                    <Input
-                      id="customerName"
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                      placeholder="Your name"
-                      className="dark:bg-gray-700 dark:border-gray-600"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="customerEmail">Email (optional)</Label>
-                    <Input
-                      id="customerEmail"
-                      value={customerEmail}
-                      onChange={(e) => setCustomerEmail(e.target.value)}
-                      type="email"
-                      placeholder="your@email.com"
-                      className="dark:bg-gray-700 dark:border-gray-600"
-                    />
-                  </div>
-                </div>
-                
-                <div className="flex justify-end space-x-3 pt-4">
-                  <Button
-                    variant="outline"
-                    onClick={() => setShowQAModal(false)}
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    onClick={handleQuestionSubmit}
-                    disabled={isSubmittingQuestion}
-                  >
-                    {isSubmittingQuestion ? (
-                      <>
-                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                        Submitting to Jarvis...
-                      </>
-                    ) : (
-                      <>
-                        <Bot className="w-4 h-4 mr-2" />
-                        Ask Jarvis AI
-                      </>
-                    )}
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+        {/* Q&A Modal removed - using direct Jarvis chat integration */}
       </div>
     </MainEcommerceLayout>
   );

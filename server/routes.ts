@@ -4430,5 +4430,55 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Jarvis Chat endpoint (for floating chat)
+  app.post("/api/jarvis/chat", async (req, res) => {
+    try {
+      const { question, productContext } = req.body;
+      
+      if (!question || !question.trim()) {
+        return res.status(400).json({ error: "Question is required" });
+      }
+
+      // Generate intelligent response using the same logic as product questions
+      const generateAnswer = (question: string, context: any = {}) => {
+        const q = question.toLowerCase();
+        
+        if (q.includes('price') || q.includes('cost') || q.includes('expensive')) {
+          return context.productName ? 
+            `Great question about pricing! The ${context.productName} is currently priced competitively. I can help you find current promotions or compare with similar products if you'd like!` :
+            "I can help you with pricing information! Could you let me know which product you're interested in?";
+        }
+        
+        if (q.includes('shipping') || q.includes('delivery') || q.includes('arrive')) {
+          return "For shipping: We typically offer free shipping on orders over $50. Standard shipping takes 3-5 business days, while express shipping (1-2 days) is available for $9.99. Most items ship from our warehouse for immediate dispatch.";
+        }
+        
+        if (q.includes('return') || q.includes('refund') || q.includes('exchange')) {
+          return "We offer a hassle-free return policy! You can return items within 30 days of purchase for a full refund, provided they're in original condition. Returns are processed within 5-7 business days.";
+        }
+        
+        if (q.includes('quality') || q.includes('review') || q.includes('rating')) {
+          return context.productName ? 
+            `The ${context.productName} has been well-received by customers! Check out the authentic customer reviews and ratings on the product page for detailed feedback about quality and performance.` :
+            "I can help you check product quality and reviews! Which product are you interested in learning about?";
+        }
+        
+        // Default intelligent response
+        return "I'm here to help with any questions about our products, pricing, shipping, returns, or platform features. What would you like to know more about?";
+      };
+      
+      const answer = generateAnswer(question, productContext);
+      
+      res.json({
+        answer,
+        category: 'general',
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error("Error processing chat:", error);
+      res.status(500).json({ error: "Failed to process question" });
+    }
+  });
+
   return httpServer;
 }

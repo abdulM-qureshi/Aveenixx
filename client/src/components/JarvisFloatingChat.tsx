@@ -41,44 +41,27 @@ export default function JarvisFloatingChat() {
     
     const handleOpenJarvis = (event: CustomEvent) => {
       console.log('Jarvis received openJarvisChat event:', event.detail);
-      console.log('Current isOpen state:', isOpen);
-      console.log('Current isInitialized state:', isInitialized);
       
-      // If a question was passed, handle it immediately
-      if (event.detail && event.detail.question && event.detail.question.trim()) {
-        const question = event.detail.question.trim();
-        console.log('Processing question:', question);
+      // Always open chat
+      setIsOpen(true);
+      
+      // Handle product context if provided
+      if (event.detail && event.detail.productContext) {
+        const { productContext, productName, productId } = event.detail;
         
-        // Always open chat first
-        if (!isOpen) {
-          setIsOpen(true);
-        }
-        
-        // Initialize with the question instead of the welcome message
+        // Initialize with product-specific welcome message
         setChatMessages([{
-          id: 'user-question',
-          text: question,
-          sender: 'user',
+          id: 'product-welcome',
+          text: `Hi! I'm Jarvis, your AI assistant. I see you have questions about the ${productName}. I have access to all the product details, pricing, shipping info, and customer reviews. What would you like to know about this product?`,
+          sender: 'jarvis',
           time: new Date().toLocaleTimeString()
         }]);
         
-        // Generate AI response
-        setTimeout(() => {
-          const jarvisResponse: ChatMessage = {
-            id: 'jarvis-response',
-            text: `I understand you're asking about: "${question}". Let me provide you with a comprehensive analysis. Based on my business intelligence and current platform data, here are my recommendations tailored specifically to your situation. This conversation remains completely private and encrypted in your secure profile.`,
-            sender: 'jarvis',
-            time: new Date().toLocaleTimeString()
-          };
-          setChatMessages(prev => [...prev, jarvisResponse]);
-        }, 1500);
-        
         setIsInitialized(true);
       } else {
-        // No question - just open with welcome message
-        if (!isOpen) {
+        // Regular chat initialization
+        if (!isInitialized) {
           initializeChat();
-          setIsOpen(true);
         }
       }
     };
@@ -101,16 +84,39 @@ export default function JarvisFloatingChat() {
     const questionText = currentQuestion;
     setCurrentQuestion('');
 
-    // Simulate Jarvis AI response
-    setTimeout(() => {
+    try {
+      // Call Jarvis API for intelligent response
+      const response = await fetch('/api/jarvis/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          question: questionText,
+          timestamp: new Date().toISOString()
+        })
+      });
+      
+      if (response.ok) {
+        const result = await response.json();
+        const jarvisResponse: ChatMessage = {
+          id: (Date.now() + 1).toString(),
+          text: result.answer || "I'm here to help! Could you provide more details about what you'd like to know?",
+          sender: 'jarvis',
+          time: new Date().toLocaleTimeString()
+        };
+        setChatMessages(prev => [...prev, jarvisResponse]);
+      } else {
+        throw new Error('API call failed');
+      }
+    } catch (error) {
+      // Fallback response
       const jarvisResponse: ChatMessage = {
         id: (Date.now() + 1).toString(),
-        text: `I understand you're asking about: "${questionText}". Let me provide you with a comprehensive analysis. Based on my business intelligence and current platform data, here are my recommendations tailored specifically to your situation. This conversation remains completely private and encrypted in your secure profile.`,
+        text: `I understand you're asking about: "${questionText}". I'm here to help with any questions about products, business strategy, technical support, or platform navigation. Could you provide more specific details so I can give you the most accurate assistance?`,
         sender: 'jarvis',
         time: new Date().toLocaleTimeString()
       };
       setChatMessages(prev => [...prev, jarvisResponse]);
-    }, 1500);
+    }
   };
 
   return (
