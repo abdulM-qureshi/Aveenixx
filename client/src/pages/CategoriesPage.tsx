@@ -1,207 +1,36 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link } from 'wouter';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
-import LazyProductCard from '@/components/LazyProductCard';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
-import { MobileFilterDrawer } from '@/components/MobileFilterDrawer';
-import { ProductGridSkeleton } from '@/components/ProductCardSkeleton';
 import { SEO } from '@/components/SEO';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { CategorySidebar } from '@/components/categories/CategorySidebar';
+import { ProductGrid } from '@/components/categories/ProductGrid';
+import { MobileFilters } from '@/components/categories/MobileFilters';
 import { Badge } from '@/components/ui/badge';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Slider } from '@/components/ui/slider';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { 
-  Layers, ChevronRight, ChevronDown, Filter, 
-  Grid3x3, List, Star, Heart, Eye, Scale,
-  ShoppingCart, ChevronUp, Bell, Smartphone, Laptop,
-  Headphones, Camera, Shirt, Home, Utensils, Dumbbell,
-  Car, Book, Baby, Zap, Flame, Expand, Minimize,
-  BarChart3, Trophy, Briefcase, Backpack
-} from 'lucide-react';
-import { getIconByName } from '@/utils/iconMapping';
+import { ChevronRight, Home } from 'lucide-react';
 
 export default function CategoriesPage() {
-  // State management
+  // Core state management
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('');
   const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [sortBy, setSortBy] = useState('relevance');
-  const [displayedProducts, setDisplayedProducts] = useState(12); // How many products to show
-  const [productsPerPage] = useState(12);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const [isSwitchingCategory, setIsSwitchingCategory] = useState(false);
-  
-  // Filter states - initialized with dynamic values
-  const [priceRange, setPriceRange] = useState<[number, number]>([0, 0]); // Will be set dynamically
-  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
-  const [ratingFilter, setRatingFilter] = useState(0);
-
-  const [showOnSaleOnly, setShowOnSaleOnly] = useState(false);
-  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
+  const [displayedProducts, setDisplayedProducts] = useState(12);
   const [allExpanded, setAllExpanded] = useState(false);
   
-
+  // Filter states
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, 0]);
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
+  const [ratingFilter, setRatingFilter] = useState(0);
+  const [showOnSaleOnly, setShowOnSaleOnly] = useState(false);
   
-  // Advanced filter features
-  const [savedFilters, setSavedFilters] = useState<any[]>([]);
-  const [recentlyViewed, setRecentlyViewed] = useState<string[]>([]);
-  const [showSaveFilterModal, setShowSaveFilterModal] = useState(false);
-  const [filterName, setFilterName] = useState('');
-  const [showFilterHistory, setShowFilterHistory] = useState(false);
-  const [showMobileFilters, setShowMobileFilters] = useState(false);
+  // Loading states
+  const [isLoading, setIsLoading] = useState(false);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
 
-  // Helper function to get category icon from backend data
-  const getCategoryIcon = (iconName: string | undefined) => {
-    return getIconByName(iconName);
-  };
-
-  // Helper function to get icon for subcategory from backend data
-  const getSubcategoryIcon = (iconName: string | undefined) => {
-    return getIconByName(iconName);
-  };
-
-  // Legacy subcategory icon function (will be removed after backend sync is complete)
-  const getSubcategoryIconLegacy = (subcategoryName: string) => {
-    const iconMap: { [key: string]: any } = {
-      // Electronics subcategories
-      'Laptops': Laptop,
-      'Computers': Laptop,
-      'Smartphones': Smartphone,
-      'Mobile Phones': Smartphone,
-      'Headphones': Headphones,
-      'Audio': Headphones,
-      'Cameras': Camera,
-      'Photography': Camera,
-      'Gaming': Baby,
-      'Video Games': Baby,
-      'Wearable Tech': Smartphone,
-      'Smart Home': Home,
-      'Tablets': Laptop,
-      'TV & Video': Camera,
-      'Networking': Zap,
-      
-      // Fashion subcategories
-      "Men's Clothing": Shirt,
-      "Women's Clothing": Shirt,
-      'Shoes': Layers,
-      'Footwear': Layers,
-      'Accessories': Trophy,
-      'Bags': Backpack,
-      'Jewelry': Trophy,
-      'Watches': Trophy,
-      'Sunglasses': Eye,
-      'Activewear': Dumbbell,
-      
-      // Home & Garden
-      'Furniture': Home,
-      'Home Decor': Home,
-      'Kitchen': Utensils,
-      'Appliances': Home,
-      'Bedding': Home,
-      'Bath': Home,
-      'Garden': Layers,
-      'Tools': Layers,
-      'Storage': Home,
-      'Lighting': Zap,
-      
-      // Health & Beauty
-      'Skincare': Heart,
-      'Makeup': Heart,
-      'Hair Care': Heart,
-      'Personal Care': Heart,
-      'Vitamins': Heart,
-      'Medical': Heart,
-      
-      // Sports & Outdoors
-      'Exercise & Fitness': Dumbbell,
-      'Outdoor Recreation': Dumbbell,
-      'Team Sports': Dumbbell,
-      'Water Sports': Dumbbell,
-      'Winter Sports': Dumbbell,
-      'Hunting': Dumbbell,
-      'Fishing': Dumbbell,
-      
-      // Automotive
-      'Car Accessories': Car,
-      'Car Electronics': Car,
-      'Car Care': Car,
-      'Motorcycle': Car,
-      'Auto Parts': Car,
-      'Tires': Car,
-      
-      // Books & Media
-      'Books': Book,
-      'E-books': Book,
-      'Audiobooks': Book,
-      'Movies': Camera,
-      'Music': Heart,
-      'Magazines': Book,
-      
-      // Toys & Games
-      'Action Figures': Baby,
-      'Board Games': Baby,
-      'Educational': Baby,
-      'Dolls': Baby,
-      'Building Sets': Baby,
-      'Outdoor Play': Baby,
-      
-      // Office & Business
-      'Office Supplies': Briefcase,
-      'Office Furniture': Briefcase,
-      'Office Electronics': Briefcase,
-      'Software': Briefcase,
-      
-      // Other categories
-      'Pet Food': Heart,
-      'Pet Toys': Heart,
-      'Pet Care': Heart,
-      'Baby Gear': Baby,
-      'Baby Clothing': Baby,
-      'Baby Feeding': Baby,
-      'Fine Jewelry': Trophy,
-      'Fashion Jewelry': Trophy,
-      'Power Tools': Layers,
-      'Hand Tools': Layers,
-      'Hardware': Layers,
-      'Industrial Equipment': Zap,
-      'Scientific Instruments': Zap,
-      'Musical Instruments': Heart,
-      'Audio Equipment': Headphones,
-      'Collectibles': Trophy,
-      'Antiques': Trophy,
-      'Party Supplies': Flame,
-      'Event Planning': Flame,
-      'Travel Accessories': Backpack,
-      'Luggage': Backpack,
-      'Religious Items': Heart,
-      'Spiritual': Heart
-    };
-    return iconMap[subcategoryName] || Layers;
-  };
-
-  // Loading skeleton component for categories
-  const CategoryLoadingSkeleton = () => (
-    <div className="space-y-4">
-      {[1, 2, 3, 4, 5].map(i => (
-        <div key={i} className="space-y-2">
-          <div className="flex items-center p-3 mx-2 rounded-lg">
-            <div className="w-4 h-4 bg-gray-300 dark:bg-gray-600 rounded animate-pulse mr-2"></div>
-            <div className="w-4 h-4 bg-gray-300 dark:bg-gray-600 rounded animate-pulse mr-2"></div>
-            <div className="flex-1 h-4 bg-gray-300 dark:bg-gray-600 rounded animate-pulse mr-2"></div>
-            <div className="w-12 h-5 bg-gray-300 dark:bg-gray-600 rounded animate-pulse"></div>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-
-  // Fetch master categories from API - this includes subcategories now
+  // Fetch categories from API
   const { data: apiCategories = [], isLoading: categoriesLoading } = useQuery({
     queryKey: ['/api/categories/master'],
     queryFn: async () => {
@@ -211,25 +40,10 @@ export default function CategoriesPage() {
     },
   });
 
-  // Helper function to get subcategories for a category from API data (now included in master categories)
-  const getSubcategoriesForCategory = (category: any) => {
-    if (!category.subcategories || !Array.isArray(category.subcategories)) return [];
-    
-    // Transform subcategories to UI format
-    return category.subcategories.map((sub: any) => ({
-      id: sub.slug || sub.name.toLowerCase().replace(/\s+/g, '-'),
-      name: sub.name,
-      icon: getSubcategoryIcon(sub.icon), // Use backend icon data for subcategories
-      productCount: sub.productCount || 0,
-      trending: sub.isTrending || false // Use real trending data from API
-    }));
-  };
-
-  // Transform API categories to include UI data (icons, subcategories, etc.)
+  // Transform API categories
   const categories = useMemo(() => {
     if (categoriesLoading) return [];
     
-    // Filter out uncategorized and deduplicate categories by name using Set
     const filteredCategories = apiCategories.filter((cat: any) => 
       cat.name && cat.name.toLowerCase() !== 'uncategorized'
     );
@@ -241,33 +55,35 @@ export default function CategoriesPage() {
     return uniqueCategories.map((cat: any) => ({
       id: cat.slug || cat.name.toLowerCase().replace(/\s+/g, '-'),
       name: cat.name,
-      icon: getCategoryIcon(cat.icon),
+      icon: cat.icon,
       productCount: cat.productCount || 0,
-      subcategories: getSubcategoriesForCategory(cat)
+      subcategories: cat.subcategories?.map((sub: any) => ({
+        id: sub.slug || sub.name.toLowerCase().replace(/\s+/g, '-'),
+        name: sub.name,
+        icon: sub.icon,
+        productCount: sub.productCount || 0,
+        trending: sub.isTrending || false
+      })) || []
     }));
   }, [apiCategories, categoriesLoading]);
 
-  // Using only real approved products from API - no mock data
-
-  // Fetch products from API - this is the master source of truth
+  // Fetch products from API
   const { data: apiProducts, isLoading: isProductsLoading } = useQuery({
     queryKey: ['/api/products'],
     queryFn: async () => {
-      const response = await fetch('/api/products?limit=200'); // Fetch more products to ensure we get all categories
+      const response = await fetch('/api/products?limit=200');
       if (!response.ok) throw new Error('Failed to fetch products');
       return response.json();
     }
   });
 
-  // Transform API products to match the component's expected format
-  const apiProductsTransformed = useMemo(() => {
+  // Transform API products
+  const products = useMemo(() => {
     if (!apiProducts) return [];
     
     return apiProducts.filter((product: any) => 
-      // Show published and approved products (exclude only rejected/pending)
       ['published', 'approved'].includes(product.approvalStatus)
     ).map((product: any) => {
-      // Get the category name from the product
       const categoryName = product.category || 'Uncategorized';
       const categoryId = categoryName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       
@@ -275,16 +91,16 @@ export default function CategoriesPage() {
         id: product.id,
         name: product.name,
         image: product.imageUrl || `/api/placeholder/300/200?text=${encodeURIComponent(product.name)}`,
-        imageUrl: product.imageUrl || `/api/placeholder/300/200?text=${encodeURIComponent(product.name)}`, // Add this for ProductCard compatibility
+        imageUrl: product.imageUrl || `/api/placeholder/300/200?text=${encodeURIComponent(product.name)}`,
         images: [product.imageUrl || `/api/placeholder/300/200?text=${encodeURIComponent(product.name)}`],
         price: parseFloat(product.price) || 0,
         originalPrice: product.originalPrice ? parseFloat(product.originalPrice) : parseFloat(product.price),
         rating: parseFloat(product.rating) || 0,
         reviewCount: product.reviewCount || 0,
-        brand: product.brand || '', // Don't create fake "Unknown" brands
+        brand: product.brand || '',
         categoryId: categoryId,
         inStock: product.isInStock !== false,
-        isNew: product.isNew || (new Date(product.createdAt) > new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)), // New if created within last 30 days
+        isNew: product.isNew || (new Date(product.createdAt) > new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)),
         isHot: product.isBestseller || false,
         lowStock: (product.stockQuantity || 0) < 10,
         isBestseller: product.isBestseller || false,
@@ -297,12 +113,7 @@ export default function CategoriesPage() {
     });
   }, [apiProducts]);
 
-  // Use only real approved products from API and calculate dynamic ranges
-  const products = useMemo(() => {
-    return apiProductsTransformed; // Include all transformed products
-  }, [apiProductsTransformed]);
-
-  // Calculate dynamic price range from real product data
+  // Calculate dynamic price range
   const realPriceRange = useMemo(() => {
     if (products.length === 0) return [0, 100];
     const prices = products.map((p: any) => p.price).filter((p: any) => p > 0);
@@ -312,212 +123,55 @@ export default function CategoriesPage() {
     return [minPrice, maxPrice];
   }, [products]);
 
-  // Update price range when real data loads
+  // Update price range when data loads
   useEffect(() => {
     if (priceRange[0] === 0 && priceRange[1] === 0 && realPriceRange[1] > 0) {
       setPriceRange([realPriceRange[0], realPriceRange[1]]);
     }
   }, [realPriceRange, priceRange]);
 
-  // Get available brands from real data (no empty brands)
+  // Get available brands
   const availableBrands = useMemo(() => {
     const brands = Array.from(new Set(products.map((p: any) => p.brand).filter(Boolean)));
     return brands.sort();
   }, [products]);
 
-  // Show all rating levels (1-5 stars) regardless of current product data
-  const availableRatings = [5, 4, 3, 2, 1]; // Always show all rating options
-
-  // Load recently viewed from localStorage only (no auto-population)
-  useEffect(() => {
-    const saved = localStorage.getItem('aveenix-recently-viewed');
-    if (saved) {
-      setRecentlyViewed(JSON.parse(saved));
-    }
-  }, []);
-
-  // Helper functions
-  const toggleCategory = (categoryId: string) => {
-    setExpandedCategories(prev => 
-      prev.includes(categoryId) 
-        ? prev.filter(id => id !== categoryId)
-        : [...prev, categoryId]
-    );
-  };
-
-  // Expand/Collapse All Categories
-  const toggleAllCategories = () => {
-    if (allExpanded) {
-      setExpandedCategories([]);
-      setAllExpanded(false);
-    } else {
-      setExpandedCategories(categories.map(cat => cat.id));
-      setAllExpanded(true);
-    }
-  };
-
-  const selectCategory = (categoryId: string, subcategoryId?: string) => {
-    setIsSwitchingCategory(true);
-    setIsLoading(true);
-    setTimeout(() => {
-      setSelectedCategory(categoryId);
-      setSelectedSubcategory(subcategoryId || '');
-      setDisplayedProducts(12); // Reset to initial amount
-      setIsLoading(false);
-      setIsSwitchingCategory(false);
-    }, 300);
-  };
-
-  // Clear all filters function
-  const clearAllFilters = () => {
-    setPriceRange([realPriceRange[0], realPriceRange[1]]);
-    setSelectedBrands([]);
-    setRatingFilter(0);
-    setShowOnSaleOnly(false);
-    setSelectedCategory('all');
-    setSelectedSubcategory('');
-  };
-
-  // Load saved filters and recently viewed from localStorage
-  useEffect(() => {
-    const saved = localStorage.getItem('aveenix-saved-filters');
-    const recent = localStorage.getItem('aveenix-recently-viewed');
-    
-    if (saved) {
-      setSavedFilters(JSON.parse(saved));
-    }
-    if (recent) {
-      setRecentlyViewed(JSON.parse(recent));
-    }
-  }, []);
-
-  // Save current filter combination
-  const saveCurrentFilter = () => {
-    if (!filterName.trim()) return;
-    
-    const filterCombination = {
-      id: Date.now().toString(),
-      name: filterName,
-      filters: {
-        category: selectedCategory,
-        subcategory: selectedSubcategory,
-        priceRange,
-        brands: selectedBrands,
-        rating: ratingFilter,
-
-        onSaleOnly: showOnSaleOnly
-      },
-      savedAt: new Date().toISOString(),
-      productCount: filteredProducts.length
-    };
-    
-    const newSavedFilters = [...savedFilters, filterCombination];
-    setSavedFilters(newSavedFilters);
-    localStorage.setItem('aveenix-saved-filters', JSON.stringify(newSavedFilters));
-    setFilterName('');
-    setShowSaveFilterModal(false);
-  };
-
-  // Apply saved filter
-  const applySavedFilter = (savedFilter: any) => {
-    const { filters } = savedFilter;
-    setSelectedCategory(filters.category);
-    setSelectedSubcategory(filters.subcategory);
-    setPriceRange(filters.priceRange);
-    setSelectedBrands(filters.brands);
-    setRatingFilter(filters.rating);
-    setShowOnSaleOnly(filters.onSaleOnly);
-    setShowFilterHistory(false);
-  };
-
-  // Delete saved filter
-  const deleteSavedFilter = (filterId: string) => {
-    const updatedFilters = savedFilters.filter(f => f.id !== filterId);
-    setSavedFilters(updatedFilters);
-    localStorage.setItem('aveenix-saved-filters', JSON.stringify(updatedFilters));
-  };
-
-  // Add product to recently viewed
-  const addToRecentlyViewed = (productId: string) => {
-    const updated = [productId, ...recentlyViewed.filter(id => id !== productId)].slice(0, 10);
-    setRecentlyViewed(updated);
-    localStorage.setItem('aveenix-recently-viewed', JSON.stringify(updated));
-    console.log('Added to recently viewed:', productId, 'Total recent:', updated.length);
-  };
-
-  // Removed populateRecentlyViewed function - no longer auto-populating with fake data
-
-  // Get recently viewed products
-  const getRecentlyViewedProducts = () => {
-    return recentlyViewed.map(id => products.find((p: any) => p.id === id)).filter(Boolean);
-  };
-
-  // Removed getAllBrands function - now using availableBrands useMemo instead
-
-  // Category mapping logic (must match backend storage.ts exactly)
-  const getCategoryMappedNames = (categoryName: string): string[] => {
-    const categoryMapping: { [key: string]: string[] } = {
-      'Electronics & Technology': ['Electronics', 'Computers', 'Smartphones', 'Electronics & Technology'],
-      'Fashion & Apparel': ['Clothing', 'Footwear', 'Fashion & Apparel'],
-      'Home & Garden': ['Home & Garden', 'Home Appliances'],
-      'Automotive': ['Automotive'],
-      'Arts & Crafts': ['Arts & Crafts'],
-      'Health & Beauty': ['Health & Beauty'],
-      'Books & Media': ['Books & Media'],
-      'Baby & Kids': ['Baby & Kids'],
-      'Food & Beverages': ['Food & Beverages'],
-      'Sports & Outdoors': ['Sports & Outdoors'],
-      'Office & Business': ['Office & Business'],
-      'Pet Supplies': ['Pet Supplies'],
-      'Jewelry & Accessories': ['Jewelry & Accessories'],
-      'Tools & Hardware': ['Tools & Hardware']
-    };
-
-    return categoryMapping[categoryName] || [categoryName];
-  };
-
-  // Filter and sort products
+  // Filter products based on selection and filters
   const filteredProducts = useMemo(() => {
-    let filtered = products.filter((product: any) => {
-      // Category filter - FIXED: When "All Categories" is selected, show all products
-      if (selectedCategory !== 'all') {
+    let filtered = products;
+
+    // Category filter
+    if (selectedCategory !== 'all') {
+      filtered = filtered.filter((product: any) => {
         if (selectedSubcategory) {
-          if (product.categoryId !== selectedSubcategory) return false;
-        } else {
-          // For API products, match by main category name using exact mapping logic from backend
-          const category = categories.find(cat => cat.id === selectedCategory);
-          if (category) {
-            // Get the mapped category names that should be included
-            const mappedCategoryNames = getCategoryMappedNames(category.name);
-            
-            // Check if product category matches any of the mapped categories (case insensitive)
-            const productCategoryNormalized = product.category.toLowerCase().trim();
-            const matchesAnyMappedCategory = mappedCategoryNames.some(mappedName => 
-              productCategoryNormalized === mappedName.toLowerCase().trim()
-            );
-            
-            if (!matchesAnyMappedCategory) return false;
-          }
+          // Filter by subcategory logic would go here
+          return product.categoryId === selectedCategory;
         }
-      }
-      // When selectedCategory === 'all', skip category filtering entirely
-      
-      // Price filter - make more lenient for initial display
-      if (priceRange[0] > 0 || priceRange[1] < 10000) {
-        if (product.price < priceRange[0] || product.price > priceRange[1]) return false;
-      }
-      
-      // Brand filter
-      if (selectedBrands.length > 0 && !selectedBrands.includes(product.brand)) return false;
-      
-      // Rating filter
-      if (ratingFilter > 0 && product.rating < ratingFilter) return false;
-      
-      // Sale filter
-      if (showOnSaleOnly && !product.isOnSale) return false;
-      
-      return true;
-    });
+        return product.categoryId === selectedCategory;
+      });
+    }
+
+    // Price filter
+    filtered = filtered.filter((product: any) => 
+      product.price >= priceRange[0] && product.price <= priceRange[1]
+    );
+
+    // Brand filter
+    if (selectedBrands.length > 0) {
+      filtered = filtered.filter((product: any) => 
+        selectedBrands.includes(product.brand)
+      );
+    }
+
+    // Rating filter
+    if (ratingFilter > 0) {
+      filtered = filtered.filter((product: any) => product.rating >= ratingFilter);
+    }
+
+    // On sale filter
+    if (showOnSaleOnly) {
+      filtered = filtered.filter((product: any) => product.isOnSale);
+    }
 
     // Sort products
     switch (sortBy) {
@@ -531,374 +185,60 @@ export default function CategoriesPage() {
         filtered.sort((a: any, b: any) => b.rating - a.rating);
         break;
       case 'newest':
-        // Would sort by date if available
+        filtered.sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
         break;
-      case 'bestselling':
-        filtered.sort((a: any, b: any) => b.reviewCount - a.reviewCount);
+      case 'bestseller':
+        filtered.sort((a: any, b: any) => Number(b.isBestseller) - Number(a.isBestseller));
         break;
       default:
-        // relevance - keep original order
+        // Keep relevance order (default API order)
         break;
     }
 
     return filtered;
-  }, [products, selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, showOnSaleOnly, sortBy, categories]);
+  }, [products, selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, showOnSaleOnly, sortBy]);
 
-  // Load More functionality (replaces pagination)
-  const loadMoreProducts = async () => {
-    setIsLoadingMore(true);
-    // Simulate loading delay for better UX
-    await new Promise(resolve => setTimeout(resolve, 500));
-    setDisplayedProducts(prev => Math.min(prev + productsPerPage, filteredProducts.length));
-    setIsLoadingMore(false);
+  // Category selection handlers
+  const handleSelectCategory = (categoryId: string, subcategoryId?: string) => {
+    setSelectedCategory(categoryId);
+    setSelectedSubcategory(subcategoryId || '');
+    setDisplayedProducts(12);
   };
 
-  // Get products to display (for Load More)
-  const getDisplayedProducts = () => {
-    return filteredProducts.slice(0, displayedProducts);
-  };
-
-  const hasMoreProducts = displayedProducts < filteredProducts.length;
-
-  // Calculate active filters count
-  const activeFiltersCount = useMemo(() => {
-    let count = 0;
-    // Include category and subcategory filters in the count
-    if (selectedCategory && selectedCategory !== 'all') count++;
-    if (selectedSubcategory && selectedSubcategory !== '') count++;
-    if (priceRange[0] > realPriceRange[0] || priceRange[1] < realPriceRange[1]) count++;
-    if (selectedBrands.length > 0) count++;
-    if (ratingFilter > 0) count++;
-    if (showOnSaleOnly) count++;
-    return count;
-  }, [selectedCategory, selectedSubcategory, priceRange, realPriceRange, selectedBrands, ratingFilter, showOnSaleOnly]);
-
-  // Category Tree Component
-  const CategoryTree = () => (
-    <div className="space-y-1">
-      <div className="p-3 border-b bg-gradient-to-r from-primary/5 to-primary/10 rounded-t-lg">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--primary-color)' }}>
-              <Layers className="h-5 w-5 text-white" />
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg" style={{ color: 'var(--primary-color)' }}>
-                All Categories <span className="text-sm font-normal text-muted-foreground">Browse all products</span>
-              </h3>
-            </div>
-          </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={toggleAllCategories}
-            className="text-xs h-8 px-3 gap-1 border-primary/20 hover:border-primary/40 text-primary hover:text-primary"
-          >
-            {allExpanded ? (
-              <>
-                <Minimize className="h-3 w-3" />
-                Collapse
-              </>
-            ) : (
-              <>
-                <Expand className="h-3 w-3" />
-                Expand
-              </>
-            )}
-          </Button>
-        </div>
-      </div>
-      
-      {categoriesLoading ? (
-        <CategoryLoadingSkeleton />
-      ) : categories.length === 0 ? (
-        <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-          <Layers className="w-12 h-12 mx-auto mb-4 opacity-50" />
-          <p>No categories available</p>
-        </div>
-      ) : (
-        categories.map(category => (
-        <div key={category.id} className="space-y-1">
-          <div 
-            className={`flex items-center p-1.5 mx-2 rounded-lg cursor-pointer transition-colors hover:bg-muted ${
-              selectedCategory === category.id ? 'bg-primary/10 text-primary' : ''
-            }`}
-            onClick={() => {
-              toggleCategory(category.id);
-              selectCategory(category.id);
-            }}
-          >
-            {expandedCategories.includes(category.id) ? (
-              <ChevronDown className="h-4 w-4 mr-2" />
-            ) : (
-              <ChevronRight className="h-4 w-4 mr-2" />
-            )}
-            {React.createElement(category.icon, { 
-              className: "h-4 w-4 mr-2", 
-              style: { color: 'var(--primary-color)' } 
-            })}
-            <span className="flex-1 text-sm font-medium">{category.name}</span>
-            <Badge 
-              variant="secondary" 
-              className="text-xs font-semibold px-2 py-1"
-              style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
-            >
-              {category.productCount.toLocaleString()}
-            </Badge>
-          </div>
-          
-          {expandedCategories.includes(category.id) && (
-            <div className="ml-8 space-y-1">
-              {category.subcategories.map((subcategory: any) => (
-                <div
-                  key={subcategory.id}
-                  className={`flex items-center p-1.5 rounded cursor-pointer transition-colors hover:bg-muted ${
-                    selectedSubcategory === subcategory.id ? 'bg-primary/10 text-primary' : ''
-                  }`}
-                  style={selectedSubcategory === subcategory.id ? { color: 'var(--primary-color)', backgroundColor: 'rgba(250, 204, 21, 0.1)' } : {}}
-                  onClick={() => selectCategory(category.id, subcategory.id)}
-                >
-                  <subcategory.icon 
-                    className="h-3 w-3 mr-2" 
-                    style={{ 
-                      color: selectedSubcategory === subcategory.id ? 'var(--primary-color)' : '#9CA3AF' 
-                    }} 
-                  />
-                  <span className="flex-1 text-sm">{subcategory.name}</span>
-                  <div className="flex items-center gap-2">
-                    {subcategory.trending && (
-                      <div className="flex items-center gap-1">
-                        <Flame className="h-3 w-3 text-orange-500" />
-                        <Badge variant="destructive" className="text-xs bg-orange-500 hover:bg-orange-600">
-                          Hot
-                        </Badge>
-                      </div>
-                    )}
-                    <Badge 
-                      variant="outline" 
-                      className="text-xs border-primary/20 text-primary"
-                    >
-                      {subcategory.productCount.toLocaleString()}
-                    </Badge>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-        ))
-      )}
-    </div>
-  );
-
-
-
-  // Generate active filter labels
-  const getActiveFilterLabels = () => {
-    const labels: Array<{type: string, label: string, clear: () => void}> = [];
-    
-    // Category filter
-    if (selectedCategory !== 'all') {
-      const categoryName = categories.find(cat => cat.id === selectedCategory)?.name || 'Category';
-      labels.push({
-        type: 'category',
-        label: selectedSubcategory ? 
-          `${categoryName} > ${categories.find(cat => cat.id === selectedCategory)?.subcategories.find((sub: any) => sub.id === selectedSubcategory)?.name}` :
-          categoryName,
-        clear: () => {
-          setSelectedCategory('all');
-          setSelectedSubcategory('');
-        }
-      });
-    }
-    
-    // On Sale filter
-    if (showOnSaleOnly) {
-      labels.push({
-        type: 'sale',
-        label: 'On Sale',
-        clear: () => setShowOnSaleOnly(false)
-      });
-    }
-    
-    // Rating filter
-    if (ratingFilter > 0) {
-      labels.push({
-        type: 'rating',
-        label: `${ratingFilter}+ Stars`,
-        clear: () => setRatingFilter(0)
-      });
-    }
-    
-    // Price range filter (only if not at full range)
-    if (priceRange[0] !== realPriceRange[0] || priceRange[1] !== realPriceRange[1]) {
-      labels.push({
-        type: 'price',
-        label: `$${priceRange[0]} - $${priceRange[1]}`,
-        clear: () => setPriceRange([realPriceRange[0], realPriceRange[1]])
-      });
-    }
-    
-    // Brand filters
-    selectedBrands.forEach(brand => {
-      labels.push({
-        type: 'brand',
-        label: brand,
-        clear: () => setSelectedBrands(prev => prev.filter(b => b !== brand))
-      });
-    });
-    
-    return labels;
-  };
-
-  // Filter Panel Component
-  const FilterPanel = () => {
-
-    return (
-      <Card className="mb-3">
-        <CardContent className="p-3">
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="font-medium flex items-center gap-2">
-              <Filter className="h-4 w-4" />
-              Filters
-              {activeFiltersCount > 0 && (
-                <Badge variant="secondary" className="text-xs">
-                  {activeFiltersCount} active
-                </Badge>
-              )}
-            </h3>
-            
-            <div className="flex items-center gap-2">
-              {activeFiltersCount > 0 && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    clearAllFilters();
-                    setDisplayedProducts(12);
-                  }}
-                  className="text-xs"
-                >
-                  Clear All
-                </Button>
-              )}
-              
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
-              >
-                {showAdvancedFilters ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-              </Button>
-            </div>
-          </div>
-          
-          {/* Quick Filters - Always Visible */}
-          <div className="space-y-3 mb-3">
-            {/* First Row - On Sale Button */}
-            <div className="flex items-center">
-              <Button
-                variant={showOnSaleOnly ? "default" : "outline"}
-                size="sm"
-                onClick={() => setShowOnSaleOnly(!showOnSaleOnly)}
-              >
-                On Sale
-              </Button>
-            </div>
-            
-            {/* Second Row - Star Rating Dropdown */}
-            <div className="flex items-center">
-              <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
-                <SelectTrigger className="w-full h-9">
-                  <div className="flex items-center gap-2">
-                    {ratingFilter === 0 ? (
-                      <>
-                        <Star className="h-4 w-4" style={{ color: 'var(--primary-color)' }} />
-                        <span>Any Rating</span>
-                      </>
-                    ) : (
-                      <>
-                        <div className="flex">
-                          {[...Array(ratingFilter)].map((_, i) => (
-                            <Star key={i} className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                          ))}
-                        </div>
-                        <span>{ratingFilter}+ Stars</span>
-                      </>
-                    )}
-                  </div>
-                </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="0">
-                  <div className="flex items-center gap-2">
-                    <span className="w-4 h-4 flex items-center justify-center text-sm" style={{ color: 'var(--primary-color)' }}>✓</span>
-                    <span>Any Rating</span>
-                  </div>
-                </SelectItem>
-                {availableRatings.map(rating => (
-                  <SelectItem key={rating} value={rating.toString()}>
-                    <div className="flex items-center gap-2">
-                      <div className="flex">
-                        {[...Array(rating)].map((_, i) => (
-                          <Star key={i} className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                        ))}
-                      </div>
-                      <span>{rating}+ Stars</span>
-                    </div>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            </div>
-          </div>
-        
-          {showAdvancedFilters && (
-            <div className="space-y-3 border-t border-gray-200 dark:border-gray-700 pt-3">
-              {/* Price Range */}
-              <div>
-                <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">
-                  Price Range: ${priceRange[0]} - ${priceRange[1]}
-                </label>
-                <Slider
-                  value={priceRange}
-                  onValueChange={(value) => setPriceRange(value as [number, number])}
-                  min={realPriceRange[0]}
-                  max={realPriceRange[1]}
-                  step={Math.max(1, Math.floor((realPriceRange[1] - realPriceRange[0]) / 100))}
-                  className="mb-2"
-                />
-              </div>
-              
-              {/* Brand Filter */}
-              <div>
-                <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Brands</label>
-                <div className="grid grid-cols-1 gap-2">
-                  {(availableBrands as string[]).map((brand: string) => (
-                    <div key={brand} className="flex items-center space-x-2">
-                      <Checkbox
-                        id={brand}
-                        checked={selectedBrands.includes(brand)}
-                        onCheckedChange={(checked) => {
-                          if (checked) {
-                            setSelectedBrands([...selectedBrands, brand]);
-                          } else {
-                            setSelectedBrands(selectedBrands.filter(b => b !== brand));
-                          }
-                        }}
-                      />
-                      <label htmlFor={brand} className="text-sm text-gray-700 dark:text-gray-300 cursor-pointer">{brand}</label>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+  const handleToggleCategory = (categoryId: string) => {
+    setExpandedCategories(prev =>
+      prev.includes(categoryId)
+        ? prev.filter(id => id !== categoryId)
+        : [...prev, categoryId]
     );
   };
 
-  // SEO metadata
+  const handleToggleAllCategories = () => {
+    if (allExpanded) {
+      setExpandedCategories([]);
+    } else {
+      setExpandedCategories(categories.map(cat => cat.id));
+    }
+    setAllExpanded(!allExpanded);
+  };
+
+  // Filter handlers
+  const handleClearAllFilters = () => {
+    setPriceRange([realPriceRange[0], realPriceRange[1]]);
+    setSelectedBrands([]);
+    setRatingFilter(0);
+    setShowOnSaleOnly(false);
+  };
+
+  const handleLoadMore = () => {
+    setIsLoadingMore(true);
+    setTimeout(() => {
+      setDisplayedProducts(prev => prev + 12);
+      setIsLoadingMore(false);
+    }, 500);
+  };
+
+  // SEO
   const selectedCategoryName = selectedCategory === 'all' 
     ? 'All Products' 
     : categories.find(c => c.id === selectedCategory)?.name || 'Categories';
@@ -907,633 +247,118 @@ export default function CategoriesPage() {
   const seoDescription = selectedCategory === 'all' 
     ? `Shop from our extensive collection of ${filteredProducts.length}+ products across all categories. Find electronics, clothing, home goods, and more at competitive prices.`
     : `Discover ${filteredProducts.length}+ products in ${selectedCategoryName}. Quality items with fast shipping and excellent customer service.`;
-  
-  const seoKeywords = selectedCategory === 'all'
-    ? 'online shopping, products, electronics, clothing, home goods, competitive prices'
-    : `${selectedCategoryName.toLowerCase()}, online shopping, ${selectedCategoryName.toLowerCase()} products, buy ${selectedCategoryName.toLowerCase()}`;
 
   return (
     <MainEcommerceLayout>
       <SEO 
         title={seoTitle}
         description={seoDescription}
-        keywords={seoKeywords}
+        keywords={`${selectedCategoryName.toLowerCase()}, online shopping, ${selectedCategoryName.toLowerCase()} products`}
         canonicalUrl={`https://aveenix.com/categories${selectedCategory !== 'all' ? `?category=${selectedCategory}` : ''}`}
       />
       <OfflineIndicator />
       <ErrorBoundary>
-      <div className="bg-gray-50 dark:bg-gray-900 min-h-screen">
-        <div className="max-w-[1500px] mx-auto px-2 pt-0 pb-2">
-        {/* Simple Breadcrumb Navigation - Above Everything */}
-        <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 px-3 py-2 rounded-lg mb-3">
-          <Home 
-            className="h-4 w-4 cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors" 
-            onClick={() => {
-              selectCategory('all');
-              setSelectedSubcategory('');
-            }}
-          />
-          <span 
-            className="cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
-            onClick={() => {
-              selectCategory('all');
-              setSelectedSubcategory('');
-            }}
-          >
-            Home
-          </span>
-          
-          <ChevronRight className="h-4 w-4" />
-          <span 
-            className="cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
-            onClick={() => {
-              selectCategory('all');
-              setSelectedSubcategory('');
-            }}
-          >
-            Shop
-          </span>
-          
-          {selectedCategory !== 'all' && (
-            <>
+        <div className="bg-orange-50 dark:bg-orange-950 min-h-screen">
+          <div className="max-w-[1500px] mx-auto px-2 pt-0 pb-2">
+            
+            {/* Breadcrumb Navigation */}
+            <div className="flex items-center gap-1 text-sm text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-900 px-3 py-2 rounded-lg mb-3">
+              <Home 
+                className="h-4 w-4 cursor-pointer hover:text-orange-800 dark:hover:text-orange-200 transition-colors" 
+                onClick={() => {
+                  handleSelectCategory('all');
+                }}
+              />
+              <span 
+                className="cursor-pointer hover:text-orange-800 dark:hover:text-orange-200 transition-colors"
+                onClick={() => handleSelectCategory('all')}
+              >
+                Home
+              </span>
+              
               <ChevronRight className="h-4 w-4" />
               <span 
-                className={`cursor-pointer transition-colors ${!selectedSubcategory ? 'text-gray-900 dark:text-white font-medium' : 'hover:text-gray-800 dark:hover:text-gray-200'}`}
-                onClick={() => setSelectedSubcategory('')}
+                className="cursor-pointer hover:text-orange-800 dark:hover:text-orange-200 transition-colors"
+                onClick={() => handleSelectCategory('all')}
               >
-                {categories.find(cat => cat.id === selectedCategory)?.name}
+                Shop
               </span>
-            </>
-          )}
-          
-          {selectedSubcategory && (
-            <>
-              <ChevronRight className="h-4 w-4" />
-              <span className="text-gray-900 dark:text-white font-medium">
-                {categories
-                  .find(cat => cat.id === selectedCategory)
-                  ?.subcategories.find((sub: any) => sub.id === selectedSubcategory)?.name
-                }
-              </span>
-            </>
-          )}
-        </div>
-        
-        <div className="grid lg:grid-cols-[300px_1fr] gap-4">
-          {/* Left Sidebar */}
-          <div className="space-y-3">
-
-            {/* Categories Tree */}
-            <Card>
-              <CardContent className="p-0">
-                <CategoryTree />
-              </CardContent>
-            </Card>
-            
-            {/* Filters */}
-            <FilterPanel />
-          </div>
-          
-          {/* Right Content Area */}
-          <div className="space-y-3">
-
-
-                {/* Enhanced View and Sort Controls */}
-                <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-3">
-              {/* Active Filter Badges Row */}
-              {getActiveFilterLabels().length > 0 && (
-                <div className="mb-4 pb-4 border-b border-gray-200 dark:border-gray-700">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Active Filters:</span>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {getActiveFilterLabels().map((filter, index) => (
-                      <Badge 
-                        key={`${filter.type}-${index}`}
-                        variant="secondary" 
-                        className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 border border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-600"
-                      >
-                        {filter.label}
-                        <button
-                          onClick={filter.clear}
-                          className="ml-2 text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"
-                        >
-                          ×
-                        </button>
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
+              
+              {selectedCategory !== 'all' && (
+                <>
+                  <ChevronRight className="h-4 w-4" />
+                  <span 
+                    className={`cursor-pointer transition-colors ${!selectedSubcategory ? 'text-orange-900 dark:text-orange-100 font-medium' : 'hover:text-orange-800 dark:hover:text-orange-200'}`}
+                    onClick={() => setSelectedSubcategory('')}
+                  >
+                    {categories.find(cat => cat.id === selectedCategory)?.name}
+                  </span>
+                </>
               )}
               
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                {/* Enhanced Products Count with Filter Feedback - Now on LEFT */}
-                <div className="text-base font-semibold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-700 px-4 py-2 rounded-lg">
-                  {activeFiltersCount > 0 ? (
-                    <span>
-                      Showing <span style={{ color: 'var(--primary-color)' }}>{getDisplayedProducts().length}</span> of <span style={{ color: 'var(--primary-color)' }}>{filteredProducts.length}</span> products matching your filters
-                    </span>
-                  ) : (
-                    <span>
-                      Showing <span style={{ color: 'var(--primary-color)' }}>{getDisplayedProducts().length}</span> of <span style={{ color: 'var(--primary-color)' }}>{filteredProducts.length}</span> products
-                    </span>
-                  )}
-                </div>
-                
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                  {/* Sort Selector - Now FIRST on RIGHT */}
-                  <Select value={sortBy} onValueChange={setSortBy}>
-                    <SelectTrigger className="w-48">
-                      <SelectValue placeholder="Sort by" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="relevance">Most Relevant</SelectItem>
-                      <SelectItem value="price-low">Price: Low to High</SelectItem>
-                      <SelectItem value="price-high">Price: High to Low</SelectItem>
-                      <SelectItem value="rating">Highest Rated</SelectItem>
-                      <SelectItem value="newest">Newest First</SelectItem>
-                      <SelectItem value="bestselling">Best Selling</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  
-                  {/* Enhanced View Toggle - Now SECOND on RIGHT */}
-                  <div className="flex items-center gap-1 p-1 bg-gray-100 dark:bg-gray-700 rounded-lg">
-                    <Button
-                      variant={viewMode === 'grid' ? 'default' : 'ghost'}
-                      size="sm"
-                      onClick={() => setViewMode('grid')}
-                      className={`px-4 py-2 ${viewMode === 'grid' ? 'shadow-sm text-white' : ''}`}
-                      style={viewMode === 'grid' ? { backgroundColor: 'var(--primary-color)' } : {}}
-                    >
-                      <Grid3x3 className="h-4 w-4 mr-2" />
-                      Grid
-                    </Button>
-                    <Button
-                      variant={viewMode === 'list' ? 'default' : 'ghost'}
-                      size="sm"
-                      onClick={() => setViewMode('list')}
-                      className={`px-4 py-2 ${viewMode === 'list' ? 'shadow-sm text-white' : ''}`}
-                      style={viewMode === 'list' ? { backgroundColor: 'var(--primary-color)' } : {}}
-                    >
-                      <List className="h-4 w-4 mr-2" />
-                      List
-                    </Button>
-                  </div>
-
-                  {/* Advanced Filter Controls */}
-                  <div className="flex items-center gap-2">
-                    {/* Filter History Button */}
-                    {savedFilters.length > 0 && (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setShowFilterHistory(!showFilterHistory)}
-                        className="text-xs h-8 px-3 border-blue-300 text-blue-600 hover:bg-blue-50 hover:border-blue-400 dark:border-blue-700 dark:text-blue-400 dark:hover:bg-blue-950"
-                      >
-                        <BarChart3 className="h-3 w-3 mr-1" />
-                        History ({savedFilters.length})
-                      </Button>
-                    )}
-                    
-                    {/* Save Filter Button */}
-                    {activeFiltersCount > 0 && (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setShowSaveFilterModal(true)}
-                        className="text-xs h-8 px-3 border-green-300 text-green-600 hover:bg-green-50 hover:border-green-400 dark:border-green-700 dark:text-green-400 dark:hover:bg-green-950"
-                      >
-                        Save Filter
-                      </Button>
-                    )}
-                    
-                    {/* Active Filters Indicator with Clear Button */}
-                    {activeFiltersCount > 0 && (
-                      <div className="flex items-center gap-2">
-                        <Badge 
-                          variant="secondary" 
-                          className="text-sm px-3 py-1 font-medium"
-                          style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
-                        >
-                          {activeFiltersCount} filter{activeFiltersCount > 1 ? 's' : ''} active
-                        </Badge>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => {
-                            clearAllFilters();
-                            // Reset displayed products count when clearing filters
-                            setDisplayedProducts(12);
-                          }}
-                          className="text-xs h-8 px-3 border-red-300 text-red-600 hover:bg-red-50 hover:border-red-400 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-950"
-                        >
-                          Clear All
-                        </Button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            {/* Products Display with Smooth Transitions */}
-            {(isLoading || isSwitchingCategory || isProductsLoading) ? (
-              /* Enhanced Loading State */
-              <div className="flex items-center justify-center py-20">
-                <div className="text-center space-y-6">
-                  <div className="w-20 h-20 mx-auto border-4 border-gray-200 border-t-primary rounded-full animate-spin" style={{ borderTopColor: 'var(--primary-color)' }}></div>
-                  <div className="space-y-2">
-                    <div className="text-lg font-medium text-gray-600 dark:text-gray-400">
-                      {isSwitchingCategory ? 'Switching category...' : 'Loading products...'}
-                    </div>
-                    <div className="text-sm text-gray-500 dark:text-gray-500">
-                      {isSwitchingCategory ? 'Preparing your new product selection' : 'Please wait while we fetch the latest products'}
-                    </div>
-                  </div>
-                  {/* Progress dots animation */}
-                  <div className="flex justify-center space-x-1">
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
-                  </div>
-                </div>
-              </div>
-            ) : filteredProducts.length === 0 ? (
-              /* Empty State */
-              <div className="flex flex-col items-center justify-center py-20 text-center space-y-6">
-                <div className="w-24 h-24 mx-auto rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-                  <Filter className="h-12 w-12 text-gray-400" />
-                </div>
-                <div className="space-y-2">
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white">No products found</h3>
-                  <p className="text-gray-500 dark:text-gray-400 max-w-md">
-                    {activeFiltersCount > 0 
-                      ? "We couldn't find any products matching your current filters. Try adjusting your search criteria."
-                      : "No products available in this category at the moment."
+              {selectedSubcategory && (
+                <>
+                  <ChevronRight className="h-4 w-4" />
+                  <span className="text-orange-900 dark:text-orange-100 font-medium">
+                    {categories
+                      .find(cat => cat.id === selectedCategory)
+                      ?.subcategories.find((sub: any) => sub.id === selectedSubcategory)?.name
                     }
-                  </p>
-                </div>
-                {activeFiltersCount > 0 && (
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <Button
-                      onClick={clearAllFilters}
-                      className="px-6 py-2 text-white"
-                      style={{ backgroundColor: 'var(--primary-color)' }}
-                    >
-                      Clear All Filters
-                    </Button>
-                    <Button
-                      variant="outline"
-                      onClick={() => setSelectedCategory('all')}
-                      className="px-6 py-2"
-                    >
-                      Browse All Categories
-                    </Button>
-                  </div>
-                )}
-              </div>
-            ) : (
-              /* Products Grid with Fade-in Animation */
-              <div className={`${viewMode === 'grid' ? 
-                "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5" :
-                "space-y-3"
-              } animate-in fade-in-50 duration-500`}>
-                {(isSwitchingCategory ? [] : getDisplayedProducts()).map((product: any, index: number) => (
-                  <div 
-                    key={product.id}
-                    className="animate-in fade-in-50 slide-in-from-bottom-4"
-                    style={{ animationDelay: `${index * 50}ms`, animationDuration: '400ms' }}
-                  >
-                    <LazyProductCard product={product} />
-                  </div>
-                ))}
-              </div>
-            )}
+                  </span>
+                </>
+              )}
+            </div>
             
-            {/* Load More Button - Clean and Simple */}
-            {!isLoading && !isSwitchingCategory && !isProductsLoading && hasMoreProducts && (
-              <div className="flex justify-center mt-8 gap-4">
-                <Button
-                  onClick={loadMoreProducts}
-                  disabled={isLoadingMore}
-                  className="px-8 py-3 bg-primary hover:bg-primary/90 text-white flex items-center gap-2 text-base font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-200"
-                  style={{ backgroundColor: 'var(--primary-color)' }}
-                >
-                  {isLoadingMore && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>}
-                  {isLoadingMore ? 'Loading more products...' : `Load More Products (${filteredProducts.length - displayedProducts} remaining)`}
-                </Button>
-                
-                {/* Test Button for Recently Viewed - Removed as function doesn't exist */}
+            <div className="grid lg:grid-cols-[300px_1fr] gap-4">
+              {/* Desktop Sidebar */}
+              <div className="hidden lg:block">
+                <CategorySidebar
+                  categories={categories}
+                  selectedCategory={selectedCategory}
+                  selectedSubcategory={selectedSubcategory}
+                  expandedCategories={expandedCategories}
+                  allExpanded={allExpanded}
+                  onSelectCategory={handleSelectCategory}
+                  onToggleCategory={handleToggleCategory}
+                  onToggleAllCategories={handleToggleAllCategories}
+                  isLoading={categoriesLoading}
+                />
               </div>
-            )}
-            
-            {/* Show when all products are loaded */}
-            {!isLoading && !isSwitchingCategory && !isProductsLoading && displayedProducts >= filteredProducts.length && filteredProducts.length > 12 && (
-              <div className="text-center mt-8 py-4">
-                <p className="text-gray-500 dark:text-gray-400 text-sm">
-                  Showing all {filteredProducts.length} products
-                </p>
-              </div>
-            )}
-
-            {/* New Arrivals Section */}
-            {!isLoading && !isSwitchingCategory && !isProductsLoading && (
-              <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
-                <div className="mb-6">
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                    New Arrivals
-                  </h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
-                    Fresh products just added to our catalog
-                  </p>
-                </div>
-                
-                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
-                  {products
-                    .filter((product: any) => {
-                      if (!product.isNew) return false;
-                      if (selectedCategory === 'all') return true;
-                      
-                      // Match by category
-                      const category = categories.find(cat => cat.id === selectedCategory);
-                      if (category) {
-                        const productCategoryNormalized = product.category.toLowerCase().trim();
-                        const mainCategoryNormalized = category.name.toLowerCase().trim();
-                        return productCategoryNormalized === mainCategoryNormalized || 
-                               productCategoryNormalized.includes(mainCategoryNormalized) || 
-                               mainCategoryNormalized.includes(productCategoryNormalized);
-                      }
-                      return false;
-                    })
-                    .slice(0, 5)
-                    .map((product: any, index: number) => (
-                      <div 
-                        key={product.id}
-                        className="animate-in fade-in-50 slide-in-from-bottom-4"
-                        style={{ animationDelay: `${index * 100}ms`, animationDuration: '500ms' }}
-                      >
-                        <LazyProductCard product={product} />
-                      </div>
-                    ))}
-                </div>
-
-                <div className="text-center mt-6">
-                  <Button
-                    variant="outline"
-                    onClick={() => {
-                      const categoryName = selectedCategory === 'all' ? 'All Categories' : categories.find(cat => cat.id === selectedCategory)?.name;
-                      alert(`View all new arrivals in ${categoryName}`);
-                    }}
-                    className="px-6 py-2 border-2"
-                    style={{ 
-                      borderColor: 'var(--primary-color)', 
-                      color: 'var(--primary-color)' 
-                    }}
-                  >
-                    View All New Arrivals
-                  </Button>
-                </div>
-              </div>
-            )}
-
-            {/* Recently Viewed Section - only show when products exist */}
-            {!isLoading && !isSwitchingCategory && !isProductsLoading && getRecentlyViewedProducts().length > 0 && (
-              <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
-                <div className="mb-6">
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                    Recently Viewed
-                  </h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
-                    Products you've recently browsed
-                  </p>
-                </div>
-                
-                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
-                  {getRecentlyViewedProducts().slice(0, 5).map((product: any, index: number) => (
-                    <div 
-                      key={product.id}
-                      className="animate-in fade-in-50 slide-in-from-bottom-4"
-                      style={{ animationDelay: `${index * 100}ms`, animationDuration: '500ms' }}
-                    >
-                      <LazyProductCard product={product} />
-                    </div>
-                  ))}
-                </div>
-
-                <div className="text-center mt-6">
-                  <Button
-                    variant="outline"
-                    onClick={() => {
-                      alert(`View all recently viewed products`);
-                    }}
-                    className="px-6 py-2 border-2"
-                    style={{ 
-                      borderColor: 'var(--primary-color)', 
-                      color: 'var(--primary-color)' 
-                    }}
-                  >
-                    View All Recently Viewed
-                  </Button>
-                </div>
-              </div>
-            )}
-
-            {/* Customers Also Viewed Section */}
-            {!isLoading && !isSwitchingCategory && !isProductsLoading && (
-              <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
-                <div className="mb-6">
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                    Customers Also Viewed
-                  </h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
-                    Products frequently viewed by other customers
-                  </p>
-                </div>
-                
-                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
-                  {products
-                    .filter((product: any) => selectedCategory === 'all' || product.categoryId === selectedCategory || (product.category && product.category.toLowerCase() === categories.find(cat => cat.id === selectedCategory)?.name.toLowerCase()))
-                    .sort(() => Math.random() - 0.5) // Random selection for "also viewed"
-                    .slice(0, 5)
-                    .map((product: any, index: number) => (
-                      <div 
-                        key={product.id}
-                        className="animate-in fade-in-50 slide-in-from-bottom-4"
-                        style={{ animationDelay: `${index * 100}ms`, animationDuration: '500ms' }}
-                      >
-                        <LazyProductCard product={product} />
-                      </div>
-                    ))}
-                </div>
-
-                <div className="text-center mt-6">
-                  <Button
-                    variant="outline"
-                    onClick={() => {
-                      const categoryName = selectedCategory === 'all' ? 'All Categories' : categories.find(cat => cat.id === selectedCategory)?.name;
-                      alert(`View more popular products in ${categoryName}`);
-                    }}
-                    className="px-6 py-2 border-2"
-                    style={{ 
-                      borderColor: 'var(--primary-color)', 
-                      color: 'var(--primary-color)' 
-                    }}
-                  >
-                    View More Popular Products
-                  </Button>
-                </div>
-              </div>
-            )}
-
-            {/* Best Sellers in This Category Section */}
-            {!isLoading && !isSwitchingCategory && !isProductsLoading && (
-              <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
-                <div className="mb-6">
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                    Best Sellers in {selectedCategory === 'all' ? 'All Categories' : categories.find(cat => cat.id === selectedCategory)?.name || 'This Category'}
-                  </h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
-                    Top-selling products with highest customer satisfaction
-                  </p>
-                </div>
-                
-                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
-                  {products
-                    .filter((product: any) => selectedCategory === 'all' || product.categoryId === selectedCategory || (product.category && product.category.toLowerCase() === categories.find(cat => cat.id === selectedCategory)?.name.toLowerCase()))
-                    .sort((a: any, b: any) => b.reviewCount - a.reviewCount) // Sort by popularity
-                    .slice(0, 5)
-                    .map((product: any, index: number) => (
-                      <div 
-                        key={product.id}
-                        className="animate-in fade-in-50 slide-in-from-bottom-4"
-                        style={{ animationDelay: `${index * 100}ms`, animationDuration: '500ms' }}
-                      >
-                        <LazyProductCard product={product} />
-                      </div>
-                    ))}
-                </div>
-
-                <div className="text-center mt-6">
-                  <Button
-                    variant="outline"
-                    onClick={() => {
-                      // You can implement navigation to a dedicated bestsellers page
-                      const categoryName = selectedCategory === 'all' ? 'All Categories' : categories.find(cat => cat.id === selectedCategory)?.name;
-                      alert(`View all best sellers in ${categoryName}`);
-                    }}
-                    className="px-6 py-2 border-2"
-                    style={{ 
-                      borderColor: 'var(--primary-color)', 
-                      color: 'var(--primary-color)' 
-                    }}
-                  >
-                    View All Best Sellers
-                  </Button>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Save Filter Modal */}
-        {showSaveFilterModal && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl max-w-md w-full mx-4">
-              <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Save Filter Combination</h3>
+              
+              {/* Main Content */}
               <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Filter Name</label>
-                  <input
-                    type="text"
-                    value={filterName}
-                    onChange={(e) => setFilterName(e.target.value)}
-                    placeholder="e.g., Gaming Headsets Under $100"
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-700 dark:text-white"
-                  />
-                </div>
-                <div className="text-sm text-gray-500 dark:text-gray-400">
-                  Current filters: {activeFiltersCount} active • {filteredProducts.length} products found
-                </div>
-                <div className="flex justify-end gap-2">
-                  <Button
-                    variant="outline"
-                    onClick={() => setShowSaveFilterModal(false)}
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    onClick={saveCurrentFilter}
-                    disabled={!filterName.trim()}
-                    className="text-white"
-                    style={{ backgroundColor: 'var(--primary-color)' }}
-                  >
-                    Save Filter
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+                {/* Mobile Filters */}
+                <MobileFilters
+                  priceRange={priceRange}
+                  realPriceRange={realPriceRange as [number, number]}
+                  selectedBrands={selectedBrands}
+                  availableBrands={availableBrands as string[]}
+                  ratingFilter={ratingFilter}
+                  showOnSaleOnly={showOnSaleOnly}
+                  onPriceRangeChange={(range) => setPriceRange(range)}
+                  onBrandsChange={(brands) => setSelectedBrands(brands)}
+                  onRatingChange={setRatingFilter}
+                  onSaleToggle={setShowOnSaleOnly}
+                  onClearAll={handleClearAllFilters}
+                />
 
-        {/* Filter History Modal */}
-        {showFilterHistory && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[80vh] overflow-auto">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Saved Filter Combinations</h3>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowFilterHistory(false)}
-                >
-                  ✕
-                </Button>
-              </div>
-              <div className="space-y-3">
-                {savedFilters.map(filter => (
-                  <div key={filter.id} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-                    <div className="flex items-start justify-between mb-2">
-                      <div className="flex-1">
-                        <h4 className="font-medium text-gray-900 dark:text-white">{filter.name}</h4>
-                        <p className="text-sm text-gray-500 dark:text-gray-400">
-                          {filter.productCount} products • Saved {new Date(filter.savedAt).toLocaleDateString()}
-                        </p>
-                      </div>
-                      <div className="flex gap-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => applySavedFilter(filter)}
-                          className="text-xs"
-                        >
-                          Apply
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => deleteSavedFilter(filter.id)}
-                          className="text-xs text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
-                        >
-                          Delete
-                        </Button>
-                      </div>
-                    </div>
-                    <div className="text-xs text-gray-600 dark:text-gray-400">
-                      {filter.filters.category !== 'all' && `Category: ${categories.find(c => c.id === filter.filters.category)?.name || filter.filters.category}`}
-                      {filter.filters.brands.length > 0 && ` • Brands: ${filter.filters.brands.join(', ')}`}
-                      {filter.filters.priceRange[0] > 0 || filter.filters.priceRange[1] < 5000 && ` • Price: $${filter.filters.priceRange[0]} - $${filter.filters.priceRange[1]}`}
-                      {filter.filters.rating > 0 && ` • Rating: ${filter.filters.rating}+ stars`}
-                      {filter.filters.inStockOnly && ` • In stock only`}
-                      {filter.filters.onSaleOnly && ` • On sale only`}
-                    </div>
-                  </div>
-                ))}
+                {/* Product Grid */}
+                <ProductGrid
+                  products={filteredProducts}
+                  viewMode={viewMode}
+                  sortBy={sortBy}
+                  displayedProducts={displayedProducts}
+                  isLoading={isProductsLoading}
+                  isLoadingMore={isLoadingMore}
+                  onViewModeChange={setViewMode}
+                  onSortChange={setSortBy}
+                  onLoadMore={handleLoadMore}
+                  selectedCategoryName={selectedCategoryName}
+                />
               </div>
             </div>
           </div>
-        )}
         </div>
-      </div>
       </ErrorBoundary>
     </MainEcommerceLayout>
   );
