@@ -880,6 +880,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Quality assessment function for Q&A pairs
+  const isQualityQA = (question: string, answer: string): { isQuality: boolean, reason?: string } => {
+    const lowQualityPatterns = [
+      /^(hi|hello|hey|thanks|thank you|ok|okay)$/i,
+      /^.{1,5}$/,
+      /^(test|testing|1|2|3|a|yes|no)$/i,
+      /^\?+$/,
+    ];
+    
+    const lowQualityAnswerPatterns = [
+      /I'm here to help/i,
+      /Could you provide more details/i,
+      /I understand you're asking/i,
+      /^.{1,20}$/,
+    ];
+    
+    const productSpecificKeywords = [
+      'product', 'price', 'shipping', 'return', 'warranty', 'specification', 
+      'feature', 'material', 'size', 'color', 'delivery', 'installation',
+      'compatibility', 'quality', 'durability', 'brand', 'model', 'version',
+      'dimension', 'weight', 'review', 'compare', 'difference', 'recommend'
+    ];
+    
+    if (lowQualityPatterns.some(pattern => pattern.test(question.trim()))) {
+      return { isQuality: false, reason: 'Low quality question' };
+    }
+    
+    if (lowQualityAnswerPatterns.some(pattern => pattern.test(answer.trim()))) {
+      return { isQuality: false, reason: 'Generic or incomplete answer' };
+    }
+    
+    const hasProductContent = productSpecificKeywords.some(keyword => 
+      question.toLowerCase().includes(keyword) || answer.toLowerCase().includes(keyword)
+    );
+    
+    if (!hasProductContent) {
+      return { isQuality: false, reason: 'Not product-specific' };
+    }
+    
+    const isSubstantial = question.length >= 10 && answer.length >= 50;
+    if (!isSubstantial) {
+      return { isQuality: false, reason: 'Too brief' };
+    }
+    
+    return { isQuality: true };
+  };
+
   // Product Q&A Knowledge Base API
   app.post('/api/products/qa', async (req, res) => {
     try {
@@ -887,6 +934,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       if (!productId || !question || !answer) {
         return res.status(400).json({ error: 'Product ID, question, and answer are required' });
+      }
+
+      // Quality check - only save valuable Q&A pairs
+      const qualityCheck = isQualityQA(question, answer);
+      if (!qualityCheck.isQuality) {
+        console.log(`[Q&A Filter] Discarded low-quality Q&A: ${qualityCheck.reason}`);
+        return res.status(200).json({ 
+          success: false, 
+          message: 'Q&A not saved - not suitable for knowledge base',
+          reason: qualityCheck.reason 
+        });
       }
 
       const qaData = await storage.createProductQA({
@@ -900,6 +958,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         customerName: customerName || null
       });
 
+      console.log(`[Q&A Filter] ✅ Saved high-quality Q&A for product ${productId}`);
       res.status(201).json({ success: true, qa: qaData });
     } catch (error) {
       console.error('Error saving Q&A:', error);

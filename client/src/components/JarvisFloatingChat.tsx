@@ -3,6 +3,52 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Shield, MessageCircle, X, Send, Heart, Users } from 'lucide-react';
 
+// Quality assessment function to filter valuable Q&A pairs
+const isQualityQA = (question: string, answer: string): boolean => {
+  // Filter out low-quality questions
+  const lowQualityPatterns = [
+    /^(hi|hello|hey|thanks|thank you|ok|okay)$/i,
+    /^.{1,5}$/,  // Very short questions
+    /^(test|testing|1|2|3|a|yes|no)$/i,
+    /^\?+$/,  // Just question marks
+  ];
+  
+  // Filter out low-quality answers
+  const lowQualityAnswerPatterns = [
+    /I'm here to help/i,
+    /Could you provide more details/i,
+    /I understand you're asking/i,
+    /^.{1,20}$/,  // Very short answers
+  ];
+  
+  // Check for product-specific content
+  const productSpecificKeywords = [
+    'product', 'price', 'shipping', 'return', 'warranty', 'specification', 
+    'feature', 'material', 'size', 'color', 'delivery', 'installation',
+    'compatibility', 'quality', 'durability', 'brand', 'model', 'version'
+  ];
+  
+  // Question quality checks
+  if (lowQualityPatterns.some(pattern => pattern.test(question.trim()))) {
+    return false;
+  }
+  
+  // Answer quality checks
+  if (lowQualityAnswerPatterns.some(pattern => pattern.test(answer.trim()))) {
+    return false;
+  }
+  
+  // Must contain product-specific content
+  const hasProductContent = productSpecificKeywords.some(keyword => 
+    question.toLowerCase().includes(keyword) || answer.toLowerCase().includes(keyword)
+  );
+  
+  // Must be substantial enough
+  const isSubstantial = question.length >= 10 && answer.length >= 50;
+  
+  return hasProductContent && isSubstantial;
+};
+
 interface ChatMessage {
   id: string;
   text: string;
@@ -117,8 +163,8 @@ export default function JarvisFloatingChat() {
         };
         setChatMessages(prev => [...prev, jarvisResponse]);
         
-        // Store Q&A pair for potential sharing (only for product-related questions)
-        if (productContext && productContext.productId) {
+        // Store Q&A pair for potential sharing (only for product-related questions that meet quality criteria)
+        if (productContext && productContext.productId && isQualityQA(questionText, result.answer)) {
           setLastQAPair({ question: questionText, answer: result.answer });
           // Show share prompt after a brief delay
           setTimeout(() => setShowSharePrompt(true), 2000);
@@ -142,7 +188,7 @@ export default function JarvisFloatingChat() {
     if (shouldShare && lastQAPair && productContext) {
       try {
         // Save Q&A to knowledge base
-        await fetch('/api/products/qa', {
+        const response = await fetch('/api/products/qa', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -154,16 +200,34 @@ export default function JarvisFloatingChat() {
           })
         });
         
+        const result = await response.json();
+        
         // Add a system message to chat
         setChatMessages(prev => [...prev, {
           id: 'shared-notification',
-          text: "✅ Thank you! Your Q&A has been shared to help future customers.",
+          text: result.success 
+            ? "✅ Thank you! Your valuable Q&A has been added to our knowledge base." 
+            : "ℹ️ Thanks for offering to share! This conversation will remain private.",
           sender: 'jarvis',
           time: new Date().toLocaleTimeString()
         }]);
       } catch (error) {
         console.error('Error sharing Q&A:', error);
+        setChatMessages(prev => [...prev, {
+          id: 'error-notification',
+          text: "ℹ️ Your conversation will remain private.",
+          sender: 'jarvis',
+          time: new Date().toLocaleTimeString()
+        }]);
       }
+    } else if (!shouldShare) {
+      // User chose to keep it private
+      setChatMessages(prev => [...prev, {
+        id: 'private-notification',
+        text: "✅ Your conversation will remain private and secure.",
+        sender: 'jarvis',
+        time: new Date().toLocaleTimeString()
+      }]);
     }
     
     // Reset sharing states
@@ -280,7 +344,7 @@ export default function JarvisFloatingChat() {
             </div>
             
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
-              Would you like to share this helpful Q&A with future customers? It will help them get instant answers about {productContext?.productName}.
+              This Q&A looks valuable! Would you like to share it with future customers? Only high-quality, product-specific conversations get saved to help others.
             </p>
             
             <div className="flex gap-3">
