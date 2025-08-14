@@ -2881,43 +2881,61 @@ export default function ProductDetailPage() {
                       <Package className="w-5 h-5 mr-2" />
                       Package Details
                     </h4>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-3">
                       {processedContent?.shippingInfo?.dimensions && (
-                        <div className="flex justify-between items-center py-2">
-                          <span className="font-medium text-blue-700 dark:text-blue-300">Package Size:</span>
-                          <span className="text-blue-600 dark:text-blue-400">
-                            {processedContent.shippingInfo.dimensions}
-                          </span>
+                        <div className="flex items-start space-x-3">
+                          <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                          <div className="flex-1">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Package Size: </span>
+                            <span className="text-blue-600 dark:text-blue-400">
+                              {processedContent.shippingInfo.dimensions}
+                            </span>
+                          </div>
                         </div>
                       )}
                       {processedContent?.shippingInfo?.weight && (
-                        <div className="flex justify-between items-center py-2">
-                          <span className="font-medium text-blue-700 dark:text-blue-300">Weight:</span>
-                          <span className="text-blue-600 dark:text-blue-400">{processedContent.shippingInfo.weight}</span>
+                        <div className="flex items-start space-x-3">
+                          <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                          <div className="flex-1">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Weight: </span>
+                            <span className="text-blue-600 dark:text-blue-400">{processedContent.shippingInfo.weight}</span>
+                          </div>
                         </div>
                       )}
                       {processedContent?.shippingInfo?.shippingPriority && (
-                        <div className="flex justify-between items-center py-2">
-                          <span className="font-medium text-blue-700 dark:text-blue-300">Shipping Priority:</span>
-                          <span className="text-blue-600 dark:text-blue-400">{processedContent.shippingInfo.shippingPriority}</span>
+                        <div className="flex items-start space-x-3">
+                          <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                          <div className="flex-1">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Shipping Priority: </span>
+                            <span className="text-blue-600 dark:text-blue-400">{processedContent.shippingInfo.shippingPriority}</span>
+                          </div>
                         </div>
                       )}
                       {processedContent?.shippingInfo?.origin && (
-                        <div className="flex justify-between items-center py-2">
-                          <span className="font-medium text-blue-700 dark:text-blue-300">Origin:</span>
-                          <span className="text-blue-600 dark:text-blue-400">{processedContent.shippingInfo.origin}</span>
+                        <div className="flex items-start space-x-3">
+                          <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                          <div className="flex-1">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Origin: </span>
+                            <span className="text-blue-600 dark:text-blue-400">{processedContent.shippingInfo.origin}</span>
+                          </div>
                         </div>
                       )}
                       {processedContent?.shippingInfo?.sku && (
-                        <div className="flex justify-between items-center py-2">
-                          <span className="font-medium text-blue-700 dark:text-blue-300">SKU:</span>
-                          <span className="text-blue-600 dark:text-blue-400 font-mono text-sm">{processedContent.shippingInfo.sku}</span>
+                        <div className="flex items-start space-x-3">
+                          <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                          <div className="flex-1">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">SKU: </span>
+                            <span className="text-blue-600 dark:text-blue-400 font-mono text-sm">{processedContent.shippingInfo.sku}</span>
+                          </div>
                         </div>
                       )}
                       {processedContent?.shippingInfo?.bestselerRank && (
-                        <div className="flex justify-between items-center py-2">
-                          <span className="font-medium text-blue-700 dark:text-blue-300">Bestseller Rank:</span>
-                          <span className="text-blue-600 dark:text-blue-400 text-sm">{processedContent.shippingInfo.bestselerRank}</span>
+                        <div className="flex items-start space-x-3">
+                          <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                          <div className="flex-1">
+                            <span className="font-medium text-blue-700 dark:text-blue-300">Bestseller Rank: </span>
+                            <span className="text-blue-600 dark:text-blue-400 text-sm">{processedContent.shippingInfo.bestselerRank}</span>
+                          </div>
                         </div>
                       )}
                     </div>
