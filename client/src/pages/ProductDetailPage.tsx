@@ -2189,14 +2189,66 @@ export default function ProductDetailPage() {
               </TabsContent>
 
               <TabsContent value="specifications" className="mt-6">
-                <div className="max-w-[1500px] space-y-6">
-                  <h3 className="text-xl font-semibold mb-4">Technical Specifications</h3>
+                <div className="max-w-[1500px]">
+                  <h3 className="text-xl font-semibold mb-6">Technical Specifications</h3>
                   
-                  {/* Enhanced Specs for Eyewear Products */}
-                  {product?.category?.toLowerCase().includes('sunglasses') || product?.category?.toLowerCase().includes('glasses') ? (
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                      {/* Lens Specifications */}
-                      <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-5 border border-blue-200 dark:border-blue-800">
+                  {/* Main Content Grid - Side by Side Layout */}
+                  <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    
+                    {/* Left Column: Care Instructions & Package Contents */}
+                    <div className="xl:col-span-1 space-y-6">
+                      
+                      {/* Care Instructions - Moved here for better layout */}
+                      {processedContent?.shippingInfo?.careInstructions && (
+                        <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-6 border border-purple-200 dark:border-purple-800">
+                          <h4 className="text-lg font-semibold mb-4 text-purple-800 dark:text-purple-200 flex items-center">
+                            <Heart className="w-5 h-5 mr-2" />
+                            Care Instructions
+                          </h4>
+                          <div className="flex items-center space-x-3">
+                            <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+                              <Check className="w-4 h-4 text-white" />
+                            </div>
+                            <div>
+                              <span className="font-medium text-purple-700 dark:text-purple-300">{processedContent.shippingInfo.careInstructions}</span>
+                              <p className="text-sm text-purple-600 dark:text-purple-400 mt-1">Easy maintenance for long-lasting quality</p>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                      
+                      {/* Package Contents - Moved here for better layout */}
+                      {processedContent?.packageContents && (
+                        <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-6 border border-green-200 dark:border-green-800">
+                          <div className="flex items-center justify-between mb-4">
+                            <h4 className="text-lg font-semibold text-green-800 dark:text-green-200 flex items-center">
+                              <Package className="w-5 h-5 mr-2" />
+                              Package Contents
+                            </h4>
+                            <Badge variant="secondary" className="bg-green-100 text-green-700 hover:bg-green-200 dark:bg-green-800 dark:text-green-200">
+                              From Product Data
+                            </Badge>
+                          </div>
+                          <div className="space-y-3">
+                            {processedContent.packageContents.map((item, index) => (
+                              <div key={index} className="flex items-center space-x-3">
+                                <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                                  <Check className="w-3 h-3 text-white" />
+                                </div>
+                                <span className="text-green-700 dark:text-green-300 font-medium">{item}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Center Column: Technical Specifications */}
+                    <div className="xl:col-span-2 space-y-6">
+                      
+                      {/* Enhanced Specs for Eyewear Products */}
+                      {product?.category?.toLowerCase().includes('sunglasses') || product?.category?.toLowerCase().includes('glasses') ? (
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <h4 className="text-lg font-semibold mb-4 text-blue-800 dark:text-blue-200 flex items-center">
                           <Eye className="w-5 h-5 mr-2" />
                           Lens Technology
@@ -2461,7 +2513,9 @@ export default function ProductDetailPage() {
                         <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">24/7 Support</span>
                       </div>
                     </div>
-                  </div>
+                      
+                    </div> {/* End Center Column */}
+                  </div> {/* End Main Content Grid */}
                 </div>
               </TabsContent>
 
