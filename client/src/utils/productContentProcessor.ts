@@ -25,6 +25,12 @@ export interface ProcessedProductContent {
     dimensions?: string;
     weight?: string;
     origin?: string;
+    packageInfo?: string;
+    sku?: string;
+    firstAvailable?: string;
+    shippingPriority?: string;
+    bestselerRank?: string;
+    careInstructions?: string;
   };
 }
 
@@ -332,14 +338,61 @@ export class ProductContentProcessor {
   }
 
   /**
-   * Extract shipping and product info
+   * Extract shipping and product info from authentic import data
    */
   private static extractShippingInfo(text: string): ProcessedProductContent['shippingInfo'] {
     const info: ProcessedProductContent['shippingInfo'] = {};
     
-    // Extract size chart reference
-    if (text.toLowerCase().includes('size chart')) {
-      info.dimensions = 'See size chart for measurements';
+    // Extract package dimensions from import data
+    const dimensionsMatch = text.match(/Package Dimensions[^:]*:\s*([^\n]+)/i);
+    if (dimensionsMatch) {
+      const dimText = dimensionsMatch[1];
+      // Parse format like "12.71 x 10.39 x 1.3 inches; 1.23 Pounds"
+      const sizeMatch = dimText.match(/([\d.]+)\s*x\s*([\d.]+)\s*x\s*([\d.]+)\s*inches/i);
+      const weightMatch = dimText.match(/([\d.]+)\s*Pounds?/i);
+      
+      if (sizeMatch) {
+        info.dimensions = `${sizeMatch[1]}" × ${sizeMatch[2]}" × ${sizeMatch[3]}"`;
+      }
+      if (weightMatch) {
+        info.weight = `${weightMatch[1]} lbs`;
+      }
+      info.packageInfo = dimText.trim();
+    }
+    
+    // Extract department/origin information
+    const departmentMatch = text.match(/Department[^:]*:\s*([^\n]+)/i);
+    if (departmentMatch) {
+      info.origin = departmentMatch[1].trim();
+    }
+    
+    // Extract ASIN for tracking
+    const asinMatch = text.match(/ASIN[^:]*:\s*([^\n]+)/i);
+    if (asinMatch) {
+      info.sku = asinMatch[1].trim();
+    }
+    
+    // Extract availability date
+    const dateMatch = text.match(/Date First Available[^:]*:\s*([^\n]+)/i);
+    if (dateMatch) {
+      info.firstAvailable = dateMatch[1].trim();
+    }
+    
+    // Determine shipping priority from bestseller rank
+    const rankMatch = text.match(/Best Sellers Rank:\s*#([\d,]+)\s*in\s*([^(]+)/i);
+    if (rankMatch) {
+      const rank = parseInt(rankMatch[1].replace(/,/g, ''));
+      if (rank < 50000) {
+        info.shippingPriority = "High Priority - Popular Item";
+      } else {
+        info.shippingPriority = "Standard Priority";
+      }
+      info.bestselerRank = `#${rankMatch[1]} in ${rankMatch[2].trim()}`;
+    }
+    
+    // Extract care instructions
+    if (text.toLowerCase().includes('machine wash')) {
+      info.careInstructions = "Machine washable";
     }
     
     return Object.keys(info).length > 0 ? info : undefined;
