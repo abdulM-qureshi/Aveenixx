@@ -1593,15 +1593,17 @@ export default function ProductDetailPage() {
                     <div className="flex items-center space-x-1">
                       <div className="flex">
                         {[...Array(5)].map((_, i) => {
-                          const rating = parseFloat(product?.rating?.toString() || '0');
+                          const rating = parseFloat(String(product?.rating || '0'));
                           const filled = i < Math.floor(rating);
+                          console.log(`Star ${i}: rating=${rating}, filled=${filled}, Math.floor=${Math.floor(rating)}`);
                           return (
                             <Star
                               key={i}
+                              fill={filled ? '#facc15' : '#d1d5db'}
                               className={`w-4 h-4 ${
                                 filled
-                                  ? 'fill-yellow-400 text-yellow-400'
-                                  : 'fill-gray-300 text-gray-300 dark:fill-gray-600 dark:text-gray-600'
+                                  ? 'text-yellow-400'
+                                  : 'text-gray-300 dark:text-gray-600'
                               }`}
                             />
                           );
@@ -1613,10 +1615,14 @@ export default function ProductDetailPage() {
                     </div>
                     <span className="text-sm text-gray-500">
                       SKU: {(() => {
-                        if (product?.sku && product.sku.trim() && product.sku !== 'N/A') {
-                          return product.sku;
+                        const sku = product?.sku;
+                        const asin = product?.platformSpecificData?.woocommerce?.meta_data?.product_asin;
+                        console.log('SKU Debug:', { sku, asin, skuEmpty: !sku || sku.trim() === '' });
+                        
+                        if (!sku || sku.trim() === '' || sku === 'N/A') {
+                          return asin || 'N/A';
                         }
-                        return product?.platformSpecificData?.woocommerce?.meta_data?.product_asin || 'N/A';
+                        return sku;
                       })()}
                     </span>
                   </div>
