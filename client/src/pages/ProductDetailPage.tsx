@@ -1914,27 +1914,61 @@ export default function ProductDetailPage() {
                     <h3 className="text-xl font-semibold mb-4">Product Description</h3>
                     <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
                       {product?.description ? (
-                        <div className="text-gray-700 dark:text-gray-300 leading-relaxed space-y-4">
+                        <div className="text-gray-700 dark:text-gray-300 leading-relaxed space-y-6">
                           {processedContent?.cleanDescription ? (
-                            // Use the intelligently processed description
-                            processedContent.cleanDescription
-                              .split('\n')
-                              .filter(paragraph => paragraph.trim().length > 0)
-                              .map((paragraph, index) => (
-                                <div key={index} className="text-base leading-7">
-                                  {paragraph.startsWith('•') ? (
-                                    <ul className="list-disc list-inside space-y-1 ml-4">
-                                      {paragraph.split('\n').map((item, itemIndex) => (
-                                        <li key={itemIndex} className="text-gray-700 dark:text-gray-300">
-                                          {item.replace('•', '').trim()}
-                                        </li>
-                                      ))}
-                                    </ul>
-                                  ) : (
-                                    <p>{paragraph}</p>
-                                  )}
-                                </div>
-                              ))
+                            // Use the intelligently processed description with better layout
+                            (() => {
+                              const sections = processedContent.cleanDescription.split('\n\n');
+                              return sections.map((section, sectionIndex) => {
+                                if (section.includes('Perfect For:')) {
+                                  // Horizontal layout for "Perfect For" section
+                                  const lines = section.split('\n');
+                                  const title = lines[0];
+                                  const items = lines.slice(1);
+                                  
+                                  return (
+                                    <div key={sectionIndex} className="space-y-3">
+                                      <h4 className="font-semibold text-gray-900 dark:text-white">{title}</h4>
+                                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                        {items.map((item, itemIndex) => (
+                                          <div key={itemIndex} className="flex items-center text-sm text-gray-600 dark:text-gray-400">
+                                            <span className="text-green-500 mr-2">✓</span>
+                                            {item.replace('•', '').trim()}
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </div>
+                                  );
+                                } else if (section.includes('Why Choose This Product:')) {
+                                  // Compact layout for benefits
+                                  const lines = section.split('\n');
+                                  const title = lines[0];
+                                  const items = lines.slice(1);
+                                  
+                                  return (
+                                    <div key={sectionIndex} className="space-y-3">
+                                      <h4 className="font-semibold text-gray-900 dark:text-white">{title}</h4>
+                                      <div className="grid grid-cols-1 gap-2">
+                                        {items.map((item, itemIndex) => (
+                                          <div key={itemIndex} className="flex items-start text-sm text-gray-600 dark:text-gray-400">
+                                            <span className="text-blue-500 mr-2 mt-1">•</span>
+                                            <span>{item.replace('•', '').trim()}</span>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </div>
+                                  );
+                                } else if (section.trim()) {
+                                  // Product overview paragraph
+                                  return (
+                                    <div key={sectionIndex} className="text-base leading-7">
+                                      <p>{section.trim()}</p>
+                                    </div>
+                                  );
+                                }
+                                return null;
+                              });
+                            })()
                           ) : (
                             // Fallback to original cleaned description
                             product.description

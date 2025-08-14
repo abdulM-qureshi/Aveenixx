@@ -72,22 +72,16 @@ export class ProductContentProcessor {
       description += brandInfo + '\n\n';
     }
     
-    // Add key benefits section
+    // Add key benefits section (consolidated)
     const benefits = this.extractKeyBenefits(text);
     if (benefits.length > 0) {
-      description += 'Why Choose This Product:\n' + benefits.map(b => `• ${b}`).join('\n') + '\n\n';
+      description += 'Why Choose This Product:\n' + benefits.slice(0, 4).map(b => `• ${b}`).join('\n') + '\n\n';
     }
     
-    // Add usage scenarios
+    // Add usage scenarios (keep concise)
     const usageScenarios = this.extractUsageScenarios(text);
     if (usageScenarios.length > 0) {
-      description += 'Perfect For:\n' + usageScenarios.map(u => `• ${u}`).join('\n') + '\n\n';
-    }
-    
-    // Extract and format key features
-    const features = this.extractFeatures(text);
-    if (features.length > 0) {
-      description += 'Key Features:\n' + features.map(f => `• ${f}`).join('\n');
+      description += 'Perfect For:\n' + usageScenarios.slice(0, 3).map(u => `• ${u}`).join('\n');
     }
     
     // Limit to reasonable length (300-500 words)
