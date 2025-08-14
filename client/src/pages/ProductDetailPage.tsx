@@ -2453,7 +2453,21 @@ export default function ProductDetailPage() {
                         <span className="font-semibold">Earn Rewards</span>
                         <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">Points & Cashback</span>
                       </div>
-                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                      <div 
+                        className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
+                        onClick={() => {
+                          // Trigger Jarvis chat with help context
+                          const helpContext = `I need help with this product: ${product?.name}. I'm looking at the specifications and have questions about the product details, shipping, or ordering process.`;
+                          window.dispatchEvent(new CustomEvent('openJarvisChat', { 
+                            detail: { 
+                              productContext: helpContext,
+                              productName: product?.name,
+                              productId: product?.id,
+                              chatType: 'help_centre'
+                            } 
+                          }));
+                        }}
+                      >
                         <HelpCircle className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
                         <span className="font-semibold">Help Centre</span>
                         <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">24/7 Support</span>
