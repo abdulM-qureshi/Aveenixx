@@ -2412,23 +2412,27 @@ export default function ProductDetailPage() {
                       </div>
                     )}
 
-                    {/* Trust & Security Badges */}
+                    {/* Platform Features & Benefits */}
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
+                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center hover:shadow-md transition-shadow cursor-pointer">
                         <Shield className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
                         <span className="font-semibold">Secure Payment</span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">SSL Protected</span>
                       </div>
-                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
-                        <RotateCcw className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
-                        <span className="font-semibold">30-Day Returns</span>
+                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center hover:shadow-md transition-shadow cursor-pointer">
+                        <Zap className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                        <span className="font-semibold">Fast Shipping</span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">Express Available</span>
                       </div>
-                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
-                        <Award className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
-                        <span className="font-semibold">2-Year Warranty</span>
+                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center hover:shadow-md transition-shadow cursor-pointer">
+                        <Star className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                        <span className="font-semibold">Earn Rewards</span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">Cashback Program</span>
                       </div>
-                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center">
-                        <Headphones className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
-                        <span className="font-semibold">24/7 Support</span>
+                      <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center hover:shadow-md transition-shadow cursor-pointer">
+                        <HelpCircle className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
+                        <span className="font-semibold">Help Centre</span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">24/7 Support</span>
                       </div>
                     </div>
                   </div>
