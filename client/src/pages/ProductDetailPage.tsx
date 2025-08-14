@@ -327,9 +327,9 @@ export default function ProductDetailPage() {
         generateCategoryPath(convertedProduct.category);
         setStockLevel(assessStockLevel(convertedProduct.stockCount));
         setPriceHistory({
-          current: convertedProduct.price,
-          previous: convertedProduct.originalPrice,
-          trend: convertedProduct.originalPrice && convertedProduct.originalPrice > convertedProduct.price ? 'down' : 'stable'
+          current: parseFloat(convertedProduct.price) || 0,
+          previous: parseFloat(convertedProduct.originalPrice || "0") || undefined,
+          trend: convertedProduct.originalPrice && parseFloat(convertedProduct.originalPrice) > parseFloat(convertedProduct.price) ? 'down' : 'stable'
         });
         setLastUpdated(new Date().toLocaleDateString());
         
@@ -920,7 +920,7 @@ export default function ProductDetailPage() {
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": parseFloat(product.rating || "4.4"),
-        "reviewCount": product.reviews
+        "reviewCount": Array.isArray(product.reviews) ? product.reviews.length : 0
       }
     };
     setStructuredData(structuredData);
@@ -1596,18 +1596,18 @@ export default function ProductDetailPage() {
                           <Star
                             key={i}
                             className={`w-4 h-4 ${
-                              i < Math.floor(product?.rating || 0)
+                              i < Math.floor(parseFloat(product?.rating?.toString() || '0'))
                                 ? 'fill-yellow-400 text-yellow-400'
-                                : 'text-gray-300'
+                                : 'text-gray-300 dark:text-gray-600'
                             }`}
                           />
                         ))}
                       </div>
                       <span className="text-sm text-gray-600 dark:text-gray-400">
-                        {product?.rating} ({product?.reviews} reviews)
+                        {product?.rating || 0} ({Array.isArray(product?.reviews) ? product.reviews.length : 0} reviews)
                       </span>
                     </div>
-                    <span className="text-sm text-gray-500">SKU: {product?.sku}</span>
+                    <span className="text-sm text-gray-500">SKU: {product?.sku || product?.platformSpecificData?.woocommerce?.meta_data?.product_asin || 'N/A'}</span>
                   </div>
 
                   {/* Amazon ASIN Badge & Price Update Info */}
@@ -1742,8 +1742,8 @@ export default function ProductDetailPage() {
                     </div>
                   )}
 
-                  {/* Enhanced Price History & Smart Analysis */}
-                  {priceHistory && (
+                  {/* Enhanced Price History & Smart Analysis - Only show if prices actually differ */}
+                  {priceHistory && priceHistory.current !== priceHistory.previous && (
                     <div className="space-y-2 p-3 bg-gradient-to-r from-emerald-50 to-blue-50 dark:from-emerald-900/20 dark:to-blue-900/20 rounded-lg border border-emerald-200 dark:border-emerald-800">
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-medium text-emerald-800 dark:text-emerald-200">Price Trend</span>
@@ -1951,7 +1951,7 @@ export default function ProductDetailPage() {
                     <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-medium">Pay in Full</span>
-                        <span className="text-lg font-bold">${(parseFloat(currentPrice) * quantity).toFixed(2)}</span>
+                        <span className="text-lg font-bold">${(parseFloat(currentPrice.toString()) * quantity).toFixed(2)}</span>
                       </div>
                       <p className="text-xs text-gray-600 dark:text-gray-400">One-time payment</p>
                     </div>
@@ -1965,7 +1965,7 @@ export default function ProductDetailPage() {
                     className="w-full h-12 text-base font-semibold"
                     style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
                     onClick={handleAddToCart}
-                    disabled={product?.inStock === false || isAddingToCart}
+                    disabled={product?.isInStock === false || isAddingToCart}
                   >
                     {isAddingToCart ? (
                       <>
@@ -1975,7 +1975,7 @@ export default function ProductDetailPage() {
                     ) : (
                       <>
                         <ShoppingCart className="w-4 h-4 mr-2" />
-                        Add to Cart - ${(parseFloat(currentPrice) * quantity).toFixed(2)}
+                        Add to Cart - ${(parseFloat(currentPrice.toString()) * quantity).toFixed(2)}
                       </>
                     )}
                   </Button>
@@ -1984,7 +1984,7 @@ export default function ProductDetailPage() {
                     variant="outline"
                     className="w-full h-11 border-blue-200 text-blue-600 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-400 dark:hover:bg-blue-900/20"
                     onClick={handleBuyNow}
-                    disabled={product?.inStock === false || isBuyingNow}
+                    disabled={product?.isInStock === false || isBuyingNow}
                   >
                     {isBuyingNow ? (
                       <>
