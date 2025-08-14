@@ -2777,7 +2777,7 @@ export default function ProductDetailPage() {
                         }}
                       >
                         <Bot className="w-4 h-4 mr-2" />
-                        Ask Jarvis AI
+                        Ask a Question
                       </Button>
                     </div>
                     
