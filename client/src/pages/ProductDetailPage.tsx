@@ -1592,22 +1592,33 @@ export default function ProductDetailPage() {
                   <div className="flex items-center space-x-4 mb-3">
                     <div className="flex items-center space-x-1">
                       <div className="flex">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className={`w-4 h-4 ${
-                              i < Math.floor(parseFloat(product?.rating?.toString() || '0'))
-                                ? 'fill-yellow-400 text-yellow-400'
-                                : 'fill-gray-300 text-gray-300 dark:fill-gray-600 dark:text-gray-600'
-                            }`}
-                          />
-                        ))}
+                        {[...Array(5)].map((_, i) => {
+                          const rating = parseFloat(product?.rating?.toString() || '0');
+                          const filled = i < Math.floor(rating);
+                          return (
+                            <Star
+                              key={i}
+                              className={`w-4 h-4 ${
+                                filled
+                                  ? 'fill-yellow-400 text-yellow-400'
+                                  : 'fill-gray-300 text-gray-300 dark:fill-gray-600 dark:text-gray-600'
+                              }`}
+                            />
+                          );
+                        })}
                       </div>
                       <span className="text-sm text-gray-600 dark:text-gray-400">
                         {product?.rating || 0} ({Array.isArray(product?.reviews) ? product.reviews.length : 0} reviews)
                       </span>
                     </div>
-                    <span className="text-sm text-gray-500">SKU: {product?.sku || product?.platformSpecificData?.woocommerce?.meta_data?.product_asin || 'N/A'}</span>
+                    <span className="text-sm text-gray-500">
+                      SKU: {(() => {
+                        if (product?.sku && product.sku.trim() && product.sku !== 'N/A') {
+                          return product.sku;
+                        }
+                        return product?.platformSpecificData?.woocommerce?.meta_data?.product_asin || 'N/A';
+                      })()}
+                    </span>
                   </div>
 
                   {/* Amazon ASIN Badge & Price Update Info */}
