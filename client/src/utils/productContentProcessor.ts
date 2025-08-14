@@ -32,6 +32,7 @@ export interface ProcessedProductContent {
     bestselerRank?: string;
     careInstructions?: string;
   };
+  packageContents?: string[];
 }
 
 export class ProductContentProcessor {
@@ -48,6 +49,7 @@ export class ProductContentProcessor {
     const reviewSummary = this.extractReviewSummary(rawDescription);
     const extractedReviews = this.extractReviews(rawDescription);
     const shippingInfo = this.extractShippingInfo(rawDescription);
+    const packageContents = this.extractPackageContents(rawDescription);
 
     return {
       cleanDescription,
@@ -57,7 +59,8 @@ export class ProductContentProcessor {
       videos,
       reviewSummary,
       extractedReviews,
-      shippingInfo
+      shippingInfo,
+      packageContents
     };
   }
 
@@ -609,5 +612,61 @@ export class ProductContentProcessor {
     }
     
     return truncated + '...';
+  }
+
+  /**
+   * Extract package contents from product data
+   */
+  private static extractPackageContents(text: string): string[] | undefined {
+    const contents: string[] = [];
+    const cleanText = this.sanitizeText(text);
+    
+    // Look for "Set Includes" information
+    const setIncludesMatch = cleanText.match(/Set Includes[^:]*:\s*([^\n<]+)/i);
+    if (setIncludesMatch) {
+      const setContents = this.sanitizeText(setIncludesMatch[1]);
+      if (setContents && !setContents.includes('function') && setContents.length > 5) {
+        contents.push(setContents.trim());
+      }
+    }
+    
+    // Look for "Package includes" or "What's in the box"
+    const packageIncludesMatch = cleanText.match(/(?:Package includes|What'?s in the box)[^:]*:\s*([^\n<]+)/i);
+    if (packageIncludesMatch) {
+      const packageContents = this.sanitizeText(packageIncludesMatch[1]);
+      if (packageContents && !packageContents.includes('function') && packageContents.length > 5) {
+        contents.push(packageContents.trim());
+      }
+    }
+    
+    // Look for item count patterns (like "2 pieces", "3-piece set")
+    const itemCountMatch = cleanText.match(/(\d+[\s-]?(?:piece|pc|item|part)(?:s?)\s*(?:set|pack)?)/gi);
+    if (itemCountMatch && itemCountMatch.length > 0) {
+      const uniqueCounts = [...new Set(itemCountMatch.map(match => match.trim()))];
+      contents.push(...uniqueCounts);
+    }
+    
+    // Look for clothing-specific set information
+    if (cleanText.toLowerCase().includes('shirt') && cleanText.toLowerCase().includes('pants')) {
+      contents.push('1 Shirt', '1 Pants');
+    } else if (cleanText.toLowerCase().includes('top') && cleanText.toLowerCase().includes('bottom')) {
+      contents.push('1 Top', '1 Bottom');
+    }
+    
+    // Extract from specifications if available
+    const specifications = this.extractSpecifications(text);
+    if (specifications['Set Includes']) {
+      const setIncludes = specifications['Set Includes'];
+      if (!contents.includes(setIncludes)) {
+        contents.push(setIncludes);
+      }
+    }
+    
+    // Remove duplicates and filter out invalid entries
+    const uniqueContents = [...new Set(contents)]
+      .filter(item => item.length > 2 && !item.includes('function'))
+      .slice(0, 10); // Limit to 10 items max
+    
+    return uniqueContents.length > 0 ? uniqueContents : undefined;
   }
 }
