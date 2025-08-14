@@ -2958,7 +2958,26 @@ export default function ProductManagement() {
                         style={importManagerStatus.startsWith('pricing') ? { backgroundColor: 'var(--primary-color)' } : { borderColor: 'var(--primary-color)', color: 'var(--primary-color)' }}
                       >
                         <Tag className="w-4 h-4 mr-2" />
-                        Pricing ({allProductsForCounts.filter((p: Product) => p.approvalStatus === 'pricing').length})
+                        {importManagerStatus === 'pricing' 
+                          ? `Pricing (${allProductsForCounts.filter((p: Product) => p.approvalStatus === 'pricing').length})`
+                          : importManagerStatus === 'pricing-affiliate'
+                          ? `Affiliate (${allProductsForCounts.filter((p: Product) => p.approvalStatus === 'pricing' && p.productType === 'affiliate').length})`
+                          : importManagerStatus === 'pricing-dropship'
+                          ? `Dropship (${allProductsForCounts.filter((p: Product) => p.approvalStatus === 'pricing' && p.productType === 'dropship').length})`
+                          : importManagerStatus === 'pricing-physical'
+                          ? `Physical (${allProductsForCounts.filter((p: Product) => p.approvalStatus === 'pricing' && p.productType === 'physical').length})`
+                          : importManagerStatus === 'pricing-consumable'
+                          ? `Consumable (${allProductsForCounts.filter((p: Product) => p.approvalStatus === 'pricing' && p.productType === 'consumable').length})`
+                          : importManagerStatus === 'pricing-service'
+                          ? `Service (${allProductsForCounts.filter((p: Product) => p.approvalStatus === 'pricing' && p.productType === 'service').length})`
+                          : importManagerStatus === 'pricing-digital'
+                          ? `Digital (${allProductsForCounts.filter((p: Product) => p.approvalStatus === 'pricing' && p.productType === 'digital').length})`
+                          : importManagerStatus === 'pricing-custom'
+                          ? `Custom (${allProductsForCounts.filter((p: Product) => p.approvalStatus === 'pricing' && p.productType === 'custom').length})`
+                          : importManagerStatus === 'pricing-multivendor'
+                          ? `Multivendor (${allProductsForCounts.filter((p: Product) => p.approvalStatus === 'pricing' && p.productType === 'multivendor').length})`
+                          : `Pricing (${allProductsForCounts.filter((p: Product) => p.approvalStatus === 'pricing').length})`
+                        }
                         <ChevronDown className="w-3 h-3 ml-1" />
                       </Button>
                     </DropdownMenuTrigger>
