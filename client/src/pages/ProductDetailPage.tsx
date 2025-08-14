@@ -271,7 +271,7 @@ export default function ProductDetailPage() {
           price: foundProduct.price,
           originalPrice: foundProduct.originalPrice || foundProduct.price,
           images: allImages,
-          // rating handled separately - not in ExtendedProduct interface
+          rating: foundProduct.rating, // Include rating from API
           reviews: foundProduct.reviewCount || foundProduct.reviews || 0,
           badge: foundProduct.isNew ? 'New' : foundProduct.isBestseller ? 'Bestseller' : foundProduct.isOnSale ? 'Sale' : undefined,
           category: foundProduct.category,
@@ -303,7 +303,7 @@ export default function ProductDetailPage() {
             // Ensure key fields are always present
             "Brand": foundProduct.brand || "Not specified",
             "Category": foundProduct.category || "Not specified", 
-            "SKU": foundProduct.sku || foundProduct.id,
+            "SKU": foundProduct.sku || foundProduct.platformSpecificData?.woocommerce?.meta_data?.product_asin || "N/A",
             "Source Platform": detectSourcePlatform(foundProduct.affiliateUrl).displayName,
             "Product Type": foundProduct.productType || "Not specified"
           },
@@ -311,7 +311,7 @@ export default function ProductDetailPage() {
           dimensions: foundProduct.dimensions,
           weight: foundProduct.weight,
           warranty: foundProduct.warranty || "",
-          sku: foundProduct.sku || foundProduct.id,
+          sku: foundProduct.sku || foundProduct.platformSpecificData?.woocommerce?.meta_data?.product_asin || "",
           colors: foundProduct.colors || [],
           sizes: foundProduct.sizes || [],
           shippingInfo: foundProduct.shippingInfo || null,
@@ -1595,7 +1595,6 @@ export default function ProductDetailPage() {
                         {[...Array(5)].map((_, i) => {
                           const rating = parseFloat(String(product?.rating || '0'));
                           const filled = i < Math.floor(rating);
-                          console.log(`Star ${i}: rating=${rating}, filled=${filled}, Math.floor=${Math.floor(rating)}`);
                           return (
                             <Star
                               key={i}
@@ -1617,7 +1616,6 @@ export default function ProductDetailPage() {
                       SKU: {(() => {
                         const sku = product?.sku;
                         const asin = product?.platformSpecificData?.woocommerce?.meta_data?.product_asin;
-                        console.log('SKU Debug:', { sku, asin, skuEmpty: !sku || sku.trim() === '' });
                         
                         if (!sku || sku.trim() === '' || sku === 'N/A') {
                           return asin || 'N/A';
@@ -1951,18 +1949,6 @@ export default function ProductDetailPage() {
                 <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4">
                   <div className="flex items-center justify-between mb-3">
                     <h4 className="text-sm font-medium text-gray-900 dark:text-white">Payment Options</h4>
-                    <button 
-                      className="text-xs hover:underline"
-                      style={{ color: 'var(--primary-color)' }}
-                      onClick={() => {
-                        toast({
-                          title: "Payment Plans",
-                          description: "Multiple payment options available at checkout including installments and financing",
-                        });
-                      }}
-                    >
-                      See All Plans
-                    </button>
                   </div>
                   <div className="space-y-2">
                     <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
