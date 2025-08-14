@@ -64,16 +64,16 @@ export function CategorySidebar({
   );
 
   return (
-    <Card className="bg-orange-50 dark:bg-orange-950 border-orange-200 dark:border-orange-800">
+    <Card className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
       <CardContent className="p-4">
         {/* Category Header */}
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-orange-800 dark:text-orange-200">Categories</h3>
+          <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200">Categories</h3>
           <Button
             variant="ghost"
             size="sm"
             onClick={onToggleAllCategories}
-            className="text-orange-600 hover:text-orange-700 hover:bg-orange-100 dark:hover:bg-orange-900"
+            className="text-gray-600 hover:text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700"
           >
             {allExpanded ? <Minimize className="h-4 w-4" /> : <Expand className="h-4 w-4" />}
           </Button>
