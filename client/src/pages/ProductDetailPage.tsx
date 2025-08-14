@@ -2440,7 +2440,7 @@ export default function ProductDetailPage() {
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                       <div 
                         className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
-                        onClick={() => setLocation('/security-policy')}
+                        onClick={() => setLocation('/security')}
                       >
                         <Shield className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
                         <span className="font-semibold">Secure Payment</span>
@@ -2448,7 +2448,7 @@ export default function ProductDetailPage() {
                       </div>
                       <div 
                         className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
-                        onClick={() => setLocation('/shipping-policy')}
+                        onClick={() => setLocation('/shipping')}
                       >
                         <Truck className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
                         <span className="font-semibold">Fast Shipping</span>
@@ -2456,7 +2456,7 @@ export default function ProductDetailPage() {
                       </div>
                       <div 
                         className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg border text-center cursor-pointer hover:shadow-md hover:scale-105 transition-all duration-200"
-                        onClick={() => setLocation('/legal-policy')}
+                        onClick={() => setLocation('/legal')}
                       >
                         <Gift className="w-8 h-8 mb-2" style={{ color: 'var(--primary-color)' }} />
                         <span className="font-semibold">Earn Rewards</span>
