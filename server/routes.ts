@@ -4195,7 +4195,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const reviews = await storage.getReviews(productId);
       
       // Return only authentic review data - no fake/mock data
-      const authenticReviews = reviews.map(review => ({
+      const authenticReviews = (reviews || []).map(review => ({
         id: review.id,
         productId: review.productId,
         reviewerName: review.reviewerName,
@@ -4211,7 +4211,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(authenticReviews);
     } catch (error) {
       console.error('Error fetching reviews:', error);
-      res.status(500).json({ error: 'Failed to fetch reviews' });
+      // Return empty array instead of error for better UX
+      res.json([]);
     }
   });
 

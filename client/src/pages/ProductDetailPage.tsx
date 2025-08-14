@@ -277,7 +277,7 @@ export default function ProductDetailPage() {
           category: foundProduct.category,
           brand: foundProduct.brand,
           // inStock handled via isInStock property
-          stockCount: foundProduct.stockQuantity || (foundProduct.isInStock ? 100 : 0),
+          stockCount: foundProduct.stockQuantity || (foundProduct.inStock === false ? 0 : 100),
           // discount: foundProduct.discountPercentage, // Removed - not in interface
           isPopular: foundProduct.isBestseller,
           isNew: foundProduct.isNew,
@@ -1712,17 +1712,18 @@ export default function ProductDetailPage() {
                 <div className="space-y-2">
                   <div className="flex items-center space-x-3">
                     <span className="text-3xl font-bold text-gray-900 dark:text-white">
-                      ${parseFloat(currentPrice).toFixed(2)}
+                      ${parseFloat(currentPrice.toString()).toFixed(2)}
                     </span>
-                    {product?.originalPrice && (
-                      <span className="text-xl text-gray-500 line-through">
-                        ${parseFloat(product.originalPrice).toFixed(2)}
-                      </span>
-                    )}
-                    {product?.discount && (
-                      <Badge className="bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200">
-                        Save ${(parseFloat(product.originalPrice || "0") - parseFloat(currentPrice)).toFixed(2)}
-                      </Badge>
+                    {product?.originalPrice && 
+                     parseFloat(product.originalPrice) > parseFloat(currentPrice.toString()) && (
+                      <>
+                        <span className="text-xl text-gray-500 line-through">
+                          ${parseFloat(product.originalPrice).toFixed(2)}
+                        </span>
+                        <Badge className="bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200">
+                          {Math.round(((parseFloat(product.originalPrice) - parseFloat(currentPrice.toString())) / parseFloat(product.originalPrice)) * 100)}% OFF
+                        </Badge>
+                      </>
                     )}
                   </div>
 
@@ -1806,13 +1807,13 @@ export default function ProductDetailPage() {
                   }
                 </p>
 
-                {/* Stock Status */}
+                {/* Stock Status - Fixed to show In Stock by default when no explicit stock data */}
                 <div className="flex items-center space-x-2">
-                  {product?.inStock ? (
+                  {product?.inStock !== false ? (
                     <>
                       <Check className="w-5 h-5 text-green-500" />
                       <span className="text-green-600 dark:text-green-400 font-medium">
-                        {product?.stockCount > 0 ? `In Stock (${product.stockCount} available)` : 'In Stock'}
+                        {product?.stockCount && product.stockCount > 0 ? `In Stock (${product.stockCount} available)` : 'In Stock'}
                       </span>
                     </>
                   ) : (
@@ -1964,7 +1965,7 @@ export default function ProductDetailPage() {
                     className="w-full h-12 text-base font-semibold"
                     style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
                     onClick={handleAddToCart}
-                    disabled={!product?.inStock || isAddingToCart}
+                    disabled={product?.inStock === false || isAddingToCart}
                   >
                     {isAddingToCart ? (
                       <>
@@ -1983,7 +1984,7 @@ export default function ProductDetailPage() {
                     variant="outline"
                     className="w-full h-11 border-blue-200 text-blue-600 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-400 dark:hover:bg-blue-900/20"
                     onClick={handleBuyNow}
-                    disabled={!product?.inStock || isBuyingNow}
+                    disabled={product?.inStock === false || isBuyingNow}
                   >
                     {isBuyingNow ? (
                       <>
