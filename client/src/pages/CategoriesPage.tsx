@@ -592,7 +592,12 @@ export default function CategoriesPage() {
             variant="outline"
             size="sm"
             onClick={toggleAllCategories}
-            className="text-xs h-8 px-3 gap-1 !border-green-500 hover:!border-green-600 !bg-green-50 hover:!bg-green-100 !text-green-600 hover:!text-green-700 dark:!bg-green-900/20 dark:hover:!bg-green-900/30 dark:!text-green-400"
+            className="text-xs h-8 px-3 gap-1 border-primary hover:border-primary bg-primary/10 hover:bg-primary/20 text-primary hover:text-primary"
+            style={{ 
+              borderColor: 'var(--primary-color)', 
+              backgroundColor: 'var(--primary-color)20', 
+              color: 'var(--primary-color)' 
+            }}
           >
             {allExpanded ? (
               <>
@@ -634,12 +639,14 @@ export default function CategoriesPage() {
               <ChevronRight className="h-4 w-4 mr-2" />
             )}
             {React.createElement(category.icon, { 
-              className: "h-4 w-4 mr-2 !text-green-600", 
+              className: "h-4 w-4 mr-2", 
+              style: { color: 'var(--primary-color)' } 
             })}
             <span className="flex-1 text-sm font-medium">{category.name}</span>
             <Badge 
               variant="secondary" 
-              className="text-xs font-semibold px-2 py-1 !bg-green-600 !text-white"
+              className="text-xs font-semibold px-2 py-1"
+              style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}
             >
               {category.productCount.toLocaleString()}
             </Badge>
@@ -651,14 +658,16 @@ export default function CategoriesPage() {
                 <div
                   key={subcategory.id}
                   className={`flex items-center p-1.5 rounded cursor-pointer transition-colors hover:bg-muted ${
-                    selectedSubcategory === subcategory.id ? '!text-green-600 !bg-green-50 dark:!bg-green-900/20' : ''
+                    selectedSubcategory === subcategory.id ? 'bg-primary/10 text-primary' : ''
                   }`}
+                  style={selectedSubcategory === subcategory.id ? { color: 'var(--primary-color)', backgroundColor: 'var(--primary-color)20' } : {}}
                   onClick={() => selectCategory(category.id, subcategory.id)}
                 >
                   <subcategory.icon 
-                    className={`h-3 w-3 mr-2 ${
-                      selectedSubcategory === subcategory.id ? '!text-green-600' : 'text-gray-400'
-                    }`}
+                    className="h-3 w-3 mr-2" 
+                    style={{ 
+                      color: selectedSubcategory === subcategory.id ? 'var(--primary-color)' : '#9CA3AF' 
+                    }} 
                   />
                   <span className="flex-1 text-sm">{subcategory.name}</span>
                   <div className="flex items-center gap-2">
