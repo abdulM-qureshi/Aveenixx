@@ -302,30 +302,31 @@ export function registerEcommerceRoutes(app: Express) {
       
       if (req.user?.id) {
         // Authenticated user - get from database
-        cart = await storage.getUserCart(req.user.id);
+        cart = await storage.getCart(req.user.id);
       } else {
         // Guest user - get from session
-        cart = req.session.guestCart || [];
+        cart = req.session?.guestCart || [];
       }
       
       res.json(cart);
     } catch (error) {
+      console.error('Cart API Error:', error);
       res.status(500).json({ error: "Failed to fetch cart" });
     }
   });
 
   // Add item to cart (supports guest carts)
-  app.post("/api/cart", async (req, res) => {
+  app.post("/api/cart", async (req: any, res: any) => {
     try {
       const { productId, quantity = 1 } = req.body;
       
       if (req.user?.id) {
         // Authenticated user - save to database
-        const cartData = insertCartSchema.parse({
+        const cartData = {
           productId,
           quantity,
           userId: req.user.id
-        });
+        };
         const cartItem = await storage.addToCart(cartData);
         res.status(201).json(cartItem);
       } else {
@@ -335,7 +336,7 @@ export function registerEcommerceRoutes(app: Express) {
         }
         
         // Find existing item
-        const existingIndex = req.session.guestCart.findIndex(item => item.productId === productId);
+        const existingIndex = req.session.guestCart.findIndex((item: any) => item.productId === productId);
         
         if (existingIndex >= 0) {
           // Update quantity
@@ -350,12 +351,10 @@ export function registerEcommerceRoutes(app: Express) {
           });
         }
         
-        res.status(201).json({ message: "Item added to cart" });
+        res.status(201).json({ message: "Item added to cart", cartItems: req.session.guestCart });
       }
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        return res.status(400).json({ error: "Invalid cart data", details: error.errors });
-      }
+    } catch (error: any) {
+      console.error('Add to Cart Error:', error);
       res.status(500).json({ error: "Failed to add item to cart" });
     }
   });
@@ -366,7 +365,7 @@ export function registerEcommerceRoutes(app: Express) {
       const cartItemId = parseInt(req.params.id);
       const { quantity } = req.body;
       
-      const cartItem = await storage.updateCartItem(cartItemId, quantity, req.user.id);
+      const cartItem = await storage.updateCartItem(cartItemId, quantity);
       if (!cartItem) {
         return res.status(404).json({ error: "Cart item not found" });
       }
@@ -381,7 +380,7 @@ export function registerEcommerceRoutes(app: Express) {
   app.delete("/api/cart/:id", requireAuth, async (req, res) => {
     try {
       const cartItemId = parseInt(req.params.id);
-      const success = await storage.removeFromCart(cartItemId, req.user.id);
+      const success = await storage.removeFromCart(cartItemId);
       
       if (!success) {
         return res.status(404).json({ error: "Cart item not found" });
@@ -399,7 +398,7 @@ export function registerEcommerceRoutes(app: Express) {
   app.get("/api/wishlist", requireAuth, async (req, res) => {
     try {
       const userId = req.user.id;
-      const wishlist = await storage.getUserWishlist(userId);
+      const wishlist = await storage.getWishlist(userId);
       res.json(wishlist);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch wishlist" });
