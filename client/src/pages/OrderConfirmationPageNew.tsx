@@ -234,14 +234,14 @@ export default function OrderConfirmationPageNew() {
                       <p className="text-sm text-gray-600 dark:text-gray-400">
                         <strong>Confirmation sent to:</strong> {order.guestInfo?.email || order.customer?.email}
                       </p>
-                      {order.shipping.estimatedDelivery && (
+                      {order.estimatedDelivery && (
                         <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                          <strong>Estimated delivery:</strong> {order.shipping.estimatedDelivery}
+                          <strong>Estimated delivery:</strong> {order.estimatedDelivery}
                         </p>
                       )}
-                      {order.shipping.trackingNumber && (
+                      {order.trackingNumber && (
                         <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                          <strong>Tracking number:</strong> {order.shipping.trackingNumber}
+                          <strong>Tracking number:</strong> {order.trackingNumber}
                         </p>
                       )}
                     </div>
@@ -295,19 +295,19 @@ export default function OrderConfirmationPageNew() {
                       Shipping Address
                     </h4>
                     <div className="p-3 bg-gray-50 dark:bg-gray-800 rounded-lg text-sm">
-                      <p className="font-medium">{order.shipping.address.fullName}</p>
-                      <p>{order.shipping.address.address}</p>
-                      <p>{order.shipping.address.city}, {order.shipping.address.state} {order.shipping.address.zipCode}</p>
-                      {order.shipping.address.phone && <p>Phone: {order.shipping.address.phone}</p>}
+                      <p className="font-medium">{order.shippingAddress.fullName}</p>
+                      <p>{order.shippingAddress.address}</p>
+                      <p>{order.shippingAddress.city}, {order.shippingAddress.state} {order.shippingAddress.zipCode}</p>
+                      {order.shippingAddress.phone && <p>Phone: {order.shippingAddress.phone}</p>}
                     </div>
                   </div>
                   
                   <div>
                     <h4 className="font-medium mb-2">Shipping Method</h4>
                     <div className="p-3 bg-gray-50 dark:bg-gray-800 rounded-lg text-sm">
-                      <p className="font-medium">{getShippingMethodName(order.shipping.method)}</p>
+                      <p className="font-medium">{getShippingMethodName(order.shippingMethod)}</p>
                       <p className="text-gray-600 dark:text-gray-400">
-                        Cost: {order.shipping.cost > 0 ? `$${order.shipping.cost.toFixed(2)}` : 'FREE'}
+                        Cost: {order.shippingCost > 0 ? `$${order.shippingCost.toFixed(2)}` : 'FREE'}
                       </p>
                     </div>
                   </div>
@@ -325,20 +325,20 @@ export default function OrderConfirmationPageNew() {
                 <CardContent>
                   <div className="p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
                     <div className="flex items-center gap-3">
-                      {order.payment.method === 'card' ? (
+                      {order.paymentMethod === 'card' ? (
                         <CreditCard className="w-5 h-5" />
                       ) : (
                         <span className="text-xl">
-                          {order.payment.method === 'paypal' ? '💳' : 
-                           order.payment.method === 'apple' ? '🍎' : '🌐'}
+                          {order.paymentMethod === 'paypal' ? '💳' : 
+                           order.paymentMethod === 'apple' ? '🍎' : '🌐'}
                         </span>
                       )}
                       <div>
                         <p className="font-medium">
-                          {order.payment.method === 'card' 
-                            ? `${order.payment.brand} •••• ${order.payment.last4}`
-                            : order.payment.method === 'paypal' ? 'PayPal' :
-                              order.payment.method === 'apple' ? 'Apple Pay' : 'Google Pay'
+                          {order.paymentMethod === 'card' 
+                            ? `Credit Card •••• ••••`
+                            : order.paymentMethod === 'paypal' ? 'PayPal' :
+                              order.paymentMethod === 'apple' ? 'Apple Pay' : 'Google Pay'
                           }
                         </p>
                         <p className="text-sm text-gray-600 dark:text-gray-400">
