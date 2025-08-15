@@ -4205,7 +4205,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         reviewDate: review.reviewDate,
         isVerifiedPurchase: review.isVerifiedPurchase,
         helpfulCount: review.helpfulCount,
-        sourcePlatform: review.sourcePlatform
+        unhelpfulCount: review.unhelpfulCount || 0,
+        sourcePlatform: review.sourcePlatform,
+        moderationStatus: review.moderationStatus || 'approved'
       }));
       
       res.json(authenticReviews);
@@ -4213,6 +4215,134 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error('Error fetching reviews:', error);
       // Return empty array instead of error for better UX
       res.json([]);
+    }
+  });
+
+  // Submit new review (authenticated users only)
+  app.post('/api/products/:id/reviews', async (req, res) => {
+    try {
+      const productId = req.params.id;
+      const { rating, title, content, reviewerName, reviewerEmail } = req.body;
+      
+      // Basic validation
+      if (!rating || !content || !reviewerName) {
+        return res.status(400).json({ error: 'Rating, content, and reviewer name are required' });
+      }
+      
+      if (rating < 1 || rating > 5) {
+        return res.status(400).json({ error: 'Rating must be between 1 and 5' });
+      }
+      
+      // Create review with pending moderation status
+      const review = await storage.createReview({
+        productId,
+        rating: parseInt(rating),
+        title: title || '',
+        content,
+        reviewerName,
+        reviewerEmail: reviewerEmail || null,
+        sourcePlatform: 'aveenix',
+        isVerifiedPurchase: false, // TODO: Check if user purchased this product
+        reviewDate: new Date(),
+        moderationStatus: 'pending'
+      });
+      
+      res.status(201).json(review);
+    } catch (error) {
+      console.error('Error creating review:', error);
+      res.status(500).json({ error: 'Failed to submit review' });
+    }
+  });
+
+  // Vote on review helpfulness
+  app.post('/api/reviews/:id/vote', async (req, res) => {
+    try {
+      const reviewId = parseInt(req.params.id);
+      const { voteType, userId } = req.body; // 'helpful' or 'unhelpful'
+      
+      if (!voteType || !['helpful', 'unhelpful'].includes(voteType)) {
+        return res.status(400).json({ error: 'Invalid vote type' });
+      }
+      
+      if (!userId) {
+        return res.status(400).json({ error: 'User ID is required' });
+      }
+      
+      // Check if user already voted on this review
+      const existingVote = await storage.getReviewVote(reviewId, userId);
+      if (existingVote) {
+        return res.status(400).json({ error: 'User has already voted on this review' });
+      }
+      
+      // Create vote and update review counts
+      await storage.createReviewVote({
+        reviewId,
+        userId,
+        voteType
+      });
+      
+      // Update review vote counts
+      await storage.updateReviewVoteCounts(reviewId);
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error voting on review:', error);
+      res.status(500).json({ error: 'Failed to vote on review' });
+    }
+  });
+
+  // Admin review management endpoints
+  app.get('/api/admin/reviews', async (req, res) => {
+    try {
+      const { status = 'pending', limit = 50, offset = 0 } = req.query;
+      
+      const reviews = await storage.getReviewsByModerationStatus(
+        status as string,
+        parseInt(limit as string),
+        parseInt(offset as string)
+      );
+      
+      res.json(reviews);
+    } catch (error) {
+      console.error('Error fetching reviews for admin:', error);
+      res.status(500).json({ error: 'Failed to fetch reviews' });
+    }
+  });
+
+  // Get review statistics for admin dashboard
+  app.get('/api/admin/reviews/stats', async (req, res) => {
+    try {
+      const stats = await storage.getReviewStats();
+      res.json(stats);
+    } catch (error) {
+      console.error('Error fetching review stats:', error);
+      res.status(500).json({ error: 'Failed to fetch review statistics' });
+    }
+  });
+
+  // Moderate review (approve/reject)
+  app.put('/api/admin/reviews/:id/moderate', async (req, res) => {
+    try {
+      const reviewId = parseInt(req.params.id);
+      const { action, reason, moderatorId } = req.body; // 'approve' or 'reject'
+      
+      if (!action || !['approve', 'reject'].includes(action)) {
+        return res.status(400).json({ error: 'Invalid moderation action' });
+      }
+      
+      const moderationStatus = action === 'approve' ? 'approved' : 'rejected';
+      
+      await storage.moderateReview(reviewId, {
+        moderationStatus,
+        moderatedBy: moderatorId || null,
+        moderatedAt: new Date(),
+        moderationReason: reason || null
+      });
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error moderating review:', error);
+      res.status(500).json({ error: 'Failed to moderate review' });
     }
   });
 

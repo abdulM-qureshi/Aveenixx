@@ -15,6 +15,9 @@ import { useToast } from "@/hooks/use-toast";
 import { useCart } from "@/contexts/CartContext";
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 import ProductCard from "@/components/ProductCard";
+import { ReviewSummary } from "@/components/reviews/ReviewSummary";
+import { ReviewsList } from "@/components/reviews/ReviewsList";
+import { ReviewSubmissionModal } from "@/components/reviews/ReviewSubmissionModal";
 import type { Product } from "@shared/schema";
 
 interface ProductVariant {
@@ -109,7 +112,7 @@ export default function ProductDetailPage() {
   const [product, setProduct] = useState<ExtendedProduct | null>(null);
   const [products, setProducts] = useState<any[]>([]);
   const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
-  const [productReviews, setProductReviews] = useState<Review[]>([]);
+  
   
   // Enhanced state management
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -133,10 +136,7 @@ export default function ProductDetailPage() {
   const [lastUpdated, setLastUpdated] = useState<string>('');
   const [sourceInfo, setSourceInfo] = useState<{store: string, platform: string} | null>(null);
   
-  // Enhancement 3: Enhanced Review System
-  const [reviewStats, setReviewStats] = useState<{[key: number]: number}>({});
-  const [reviewSort, setReviewSort] = useState<'newest' | 'oldest' | 'highest' | 'lowest' | 'helpful'>('newest');
-  const [filteredReviews, setFilteredReviews] = useState<Review[]>([]);
+  // Reviews are now handled by the ReviewSystem component
   
   // Enhancement 4: Smart Product Recommendations
   const [recentlyViewed, setRecentlyViewed] = useState<string[]>([]);
@@ -423,38 +423,7 @@ export default function ProductDetailPage() {
     fetchRelatedProducts();
   }, [product]);
 
-  // Load product reviews when product loads
-  useEffect(() => {
-    const fetchProductReviews = async () => {
-      if (!product) return;
-      
-      try {
-        const response = await fetch(`/api/products/${product.id}/reviews`);
-        if (response.ok) {
-          const reviews = await response.json();
-          setProductReviews(reviews);
-          calculateReviewStats(reviews);
-          setFilteredReviews(reviews);
-        }
-      } catch (error) {
-        console.error('Error fetching product reviews:', error);
-        setProductReviews([]);
-      }
-    };
-
-    fetchProductReviews();
-  }, [product]);
-
-  // Calculate review statistics from authentic data
-  const calculateReviewStats = (reviews: Review[]) => {
-    const stats: {[key: number]: number} = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0};
-    reviews.forEach(review => {
-      if (review.rating >= 1 && review.rating <= 5) {
-        stats[review.rating]++;
-      }
-    });
-    setReviewStats(stats);
-  };
+  // Reviews are now handled by the ReviewSystem component
 
   // Enhanced smart recommendations using authentic product data
   useEffect(() => {
@@ -2784,272 +2753,28 @@ export default function ProductDetailPage() {
               </TabsContent>
 
               <TabsContent value="reviews" className="mt-5" id="reviews-section">
-                <div className="max-w-[1500px]">
-                  <div className="flex justify-between items-center mb-4">
-                    <h3 className="text-xl font-semibold">Customer Reviews</h3>
-                    <Button
-                      variant="outline"
-                      onClick={() => setShowReviewModal(true)}
+                <div className="max-w-[1500px] space-y-6">
+                  {/* Review Summary */}
+                  <ReviewSummary productId={product?.id || ''} />
+                  
+                  {/* Write Review Button */}
+                  <div className="flex justify-between items-center">
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+                      All Reviews
+                    </h3>
+                    <ReviewSubmissionModal 
+                      productId={product?.id || ''} 
+                      productName={product?.name || ''}
                     >
-                      Write a Review
-                    </Button>
-                  </div>
-
-                  {/* Rating Overview - Enhanced with Processed Data */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div className="text-center">
-                      <div className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
-                        {processedContent?.reviewSummary?.averageRating || product?.rating || 4.4}
-                      </div>
-                      <div className="flex justify-center mb-2">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className={`w-6 h-6 ${
-                              i < Math.floor(processedContent?.reviewSummary?.averageRating || product?.rating || 4.4)
-                                ? 'fill-yellow-400 text-yellow-400'
-                                : 'text-gray-300'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <p className="text-gray-600 dark:text-gray-400">
-                        Based on {processedContent?.reviewSummary?.totalReviews?.toLocaleString() || product?.reviews || '2,217'} reviews
-                      </p>
-                    </div>
-                    
-                    <div className="space-y-2">
-                      {[5, 4, 3, 2, 1].map((rating) => (
-                        <div key={rating} className="flex items-center space-x-2">
-                          <span className="text-sm font-medium w-8">{rating}★</span>
-                          <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                            <div
-                              className="bg-yellow-400 h-2 rounded-full"
-                              style={{ width: `${rating === 5 ? 60 : rating === 4 ? 30 : rating === 3 ? 8 : rating === 2 ? 1 : 1}%` }}
-                            ></div>
-                          </div>
-                          <span className="text-sm text-gray-500 w-8">
-                            {rating === 5 ? '60%' : rating === 4 ? '30%' : rating === 3 ? '8%' : '1%'}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Enhanced Review Filtering & Analytics - With Real Data */}
-                  <div className="space-y-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg mb-6">
-                    <h4 className="font-semibold text-gray-900 dark:text-white">Review Insights</h4>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-                      <div className="p-3 bg-white dark:bg-gray-800 rounded-lg">
-                        <div className="text-lg font-bold text-blue-600">
-                          {processedContent?.reviewSummary?.totalReviews?.toLocaleString() || '2,217'}
-                        </div>
-                        <div className="text-xs text-gray-600 dark:text-gray-400">Total Reviews</div>
-                      </div>
-                      <div className="p-3 bg-white dark:bg-gray-800 rounded-lg">
-                        <div className="text-lg font-bold text-green-600">
-                          90%
-                        </div>
-                        <div className="text-xs text-gray-600 dark:text-gray-400">Positive</div>
-                      </div>
-                      <div className="p-3 bg-white dark:bg-gray-800 rounded-lg">
-                        <div className="text-lg font-bold text-yellow-600">
-                          8%
-                        </div>
-                        <div className="text-xs text-gray-600 dark:text-gray-400">Neutral</div>
-                      </div>
-                      <div className="p-3 bg-white dark:bg-gray-800 rounded-lg">
-                        <div className="text-lg font-bold text-red-600">
-                          2%
-                        </div>
-                        <div className="text-xs text-gray-600 dark:text-gray-400">Critical</div>
-                      </div>
-                    </div>
-                    
-                    {/* Customer Highlights from Processed Data */}
-                    {processedContent?.reviewSummary?.highlights && (
-                      <div className="mt-4">
-                        <h5 className="font-medium text-gray-900 dark:text-white mb-2">Customer Highlights</h5>
-                        <div className="space-y-1">
-                          {processedContent.reviewSummary.highlights.slice(0, 3).map((highlight, index) => (
-                            <div key={index} className="text-sm text-gray-700 dark:text-gray-300 flex items-start">
-                              <span className="text-green-500 mr-2 mt-1">•</span>
-                              <span>{highlight}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    
-                    {/* Review Filters */}
-                    <div className="flex flex-wrap gap-2">
-                      <div className="flex gap-1">
-                        <Button
-                          variant={reviewSort === 'newest' ? 'default' : 'outline'}
-                          size="sm"
-                          onClick={() => setReviewSort('newest')}
-                        >
-                          Newest
-                        </Button>
-                        <Button
-                          variant={reviewSort === 'highest' ? 'default' : 'outline'}
-                          size="sm"
-                          onClick={() => setReviewSort('highest')}
-                        >
-                          Highest Rated
-                        </Button>
-                      </div>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setFilteredReviews(productReviews.filter(r => r.rating >= 4))}
-                      >
-                        Positive Only
+                      <Button className="bg-yellow-500 hover:bg-yellow-600 text-white">
+                        <Star className="w-4 h-4 mr-2" />
+                        Write a Review
                       </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setFilteredReviews(productReviews.filter(r => r.verified))}
-                      >
-                        Verified Only
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setFilteredReviews(productReviews)}
-                      >
-                        Show All
-                      </Button>
-                    </div>
+                    </ReviewSubmissionModal>
                   </div>
-
-                  {/* Individual Reviews - Enhanced with Processed Content */}
-                  <div className="space-y-4">
-                    {processedContent?.extractedReviews && processedContent.extractedReviews.length > 0 ? (
-                      processedContent.extractedReviews.map((review, index) => (
-                        <div key={index} className="border-b border-gray-200 dark:border-gray-700 pb-4 last:border-b-0">
-                          <div className="flex justify-between items-start mb-2">
-                            <div className="flex items-center space-x-3">
-                              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
-                                {review.author.charAt(0)}
-                              </div>
-                              <div>
-                                <div className="font-medium">{review.author}</div>
-                                <div className="flex items-center space-x-2">
-                                  <div className="flex">
-                                    {[...Array(5)].map((_, i) => (
-                                      <Star
-                                        key={i}
-                                        className={`w-4 h-4 ${
-                                          i < review.rating
-                                            ? 'fill-yellow-400 text-yellow-400'
-                                            : 'text-gray-300'
-                                        }`}
-                                      />
-                                    ))}
-                                  </div>
-                                  <span className="text-sm text-gray-500">Recent purchase</span>
-                                </div>
-                              </div>
-                            </div>
-                            <Badge variant={review.verified ? "default" : "secondary"}>
-                              {review.verified ? "Verified Purchase" : "Customer"}
-                            </Badge>
-                          </div>
-                          <p className="text-gray-600 dark:text-gray-400 mb-3 leading-relaxed">{review.comment}</p>
-                          {review.helpful !== undefined && (
-                            <div className="flex items-center space-x-4 text-sm">
-                              <span className="text-gray-500">Was this helpful?</span>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="text-green-600 hover:text-green-700"
-                              >
-                                👍 Yes ({review.helpful})
-                              </Button>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="text-red-600 hover:text-red-700"
-                              >
-                                👎 No
-                              </Button>
-                            </div>
-                          )}
-                        </div>
-                      ))
-                    ) : product?.customerReviews && product.customerReviews.length > 0 ? (
-                      // Fallback to original reviews if processed reviews aren't available
-                      product.customerReviews.map((review, index) => (
-                        <div key={index} className="border-b border-gray-200 dark:border-gray-700 pb-4 last:border-b-0">
-                          <div className="flex justify-between items-start mb-2">
-                            <div className="flex items-center space-x-3">
-                              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
-                                {review.name.charAt(0)}
-                              </div>
-                              <div>
-                                <div className="font-medium">{review.name}</div>
-                                <div className="flex items-center space-x-2">
-                                  <div className="flex">
-                                    {[...Array(5)].map((_, i) => (
-                                      <Star
-                                        key={i}
-                                        className={`w-4 h-4 ${
-                                          i < review.rating
-                                            ? 'fill-yellow-400 text-yellow-400'
-                                            : 'text-gray-300'
-                                        }`}
-                                      />
-                                    ))}
-                                  </div>
-                                  <span className="text-sm text-gray-500">{review.date}</span>
-                                </div>
-                              </div>
-                            </div>
-                            <Badge variant={review.verified ? "default" : "secondary"}>
-                              {review.verified ? "Verified Purchase" : "Unverified"}
-                            </Badge>
-                          </div>
-                          <p className="text-gray-600 dark:text-gray-400 mb-3">{review.comment}</p>
-                          {review.helpful !== undefined && (
-                            <div className="flex items-center space-x-4 text-sm">
-                              <span className="text-gray-500">Was this helpful?</span>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="text-green-600 hover:text-green-700"
-                              >
-                                👍 Yes ({review.helpful})
-                              </Button>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="text-red-600 hover:text-red-700"
-                              >
-                                👎 No
-                              </Button>
-                            </div>
-                          )}
-                        </div>
-                      ))
-                    ) : (
-                      <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-6 text-center">
-                        <div className="text-gray-400 dark:text-gray-500 mb-4">
-                          <Star className="w-16 h-16 mx-auto mb-3 opacity-50" />
-                        </div>
-                        <p className="text-gray-500 dark:text-gray-400 mb-4">No customer reviews available yet.</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                          Be the first to share your experience with this product!
-                        </p>
-                        <Button
-                          variant="outline"
-                          onClick={() => setShowReviewModal(true)}
-                        >
-                          Write the First Review
-                        </Button>
-                      </div>
-                    )}
-                  </div>
+                  
+                  {/* Reviews List */}
+                  <ReviewsList productId={product?.id || ''} />
 
                   {/* Q&A Section */}
                   <div className="mt-8 pt-6 border-t">

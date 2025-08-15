@@ -1,11 +1,12 @@
 import { 
-  users, products, categories, orders, orderItems, reviews, wishlist, cart, 
+  users, products, categories, orders, orderItems, reviews, reviewVotes, wishlist, cart, 
   addresses, promoCodes, vendors, productAttributes, attributeValues,
   inventoryLocations, inventoryItems, stockMovements, inventoryAlerts, stockTransfers,
   productQA,
   type User, type InsertUser, type Product, type InsertProduct, 
   type Category, type InsertCategory, type Order, type InsertOrder,
   type OrderItem, type InsertOrderItem, type Review, type InsertReview,
+  type ReviewVote, type InsertReviewVote,
   type Wishlist, type InsertWishlist, type Cart, type InsertCart,
   type Address, type InsertAddress, type PromoCode, type InsertPromoCode,
   type Vendor, type InsertVendor, type OrderWithItems, type ProductWithReviews,
@@ -93,6 +94,19 @@ export interface IStorage {
   getReviews(productId: string): Promise<Review[]>;
   createReview(review: InsertReview): Promise<Review>;
   createReviews(reviews: InsertReview[]): Promise<Review[]>;
+  getReviewsByModerationStatus(status: string, limit?: number, offset?: number): Promise<Review[]>;
+  getReviewStats(): Promise<{pending: number, approved: number, rejected: number, total: number}>;
+  moderateReview(reviewId: number, moderation: {
+    moderationStatus: string;
+    moderatedBy?: number | null;
+    moderatedAt?: Date;
+    moderationReason?: string | null;
+  }): Promise<Review | undefined>;
+  
+  // Review voting system
+  createReviewVote(vote: InsertReviewVote): Promise<ReviewVote>;
+  getReviewVote(reviewId: number, userId: number): Promise<ReviewVote | undefined>;
+  updateReviewVoteCounts(reviewId: number): Promise<boolean>;
   
   // Promo codes
   getPromoCode(code: string): Promise<PromoCode | undefined>;
@@ -440,12 +454,102 @@ export class DatabaseStorage implements IStorage {
 
   // Review management
   async getReviews(productId: string): Promise<Review[]> {
-    return await db.select().from(reviews).where(eq(reviews.productId, productId));
+    // Only return approved reviews for public display
+    return await db.select()
+      .from(reviews)
+      .where(and(
+        eq(reviews.productId, productId),
+        eq(reviews.moderationStatus, 'approved')
+      ))
+      .orderBy(desc(reviews.createdAt));
   }
 
   async createReview(reviewData: InsertReview): Promise<Review> {
     const [review] = await db.insert(reviews).values(reviewData).returning();
     return review;
+  }
+
+  async getReviewsByModerationStatus(status: string, limit: number = 50, offset: number = 0): Promise<Review[]> {
+    return await db.select()
+      .from(reviews)
+      .where(eq(reviews.moderationStatus, status))
+      .limit(limit)
+      .offset(offset)
+      .orderBy(desc(reviews.createdAt));
+  }
+
+  async getReviewStats(): Promise<{pending: number, approved: number, rejected: number, total: number}> {
+    const [stats] = await db.select({
+      pending: sql<number>`COUNT(CASE WHEN moderation_status = 'pending' THEN 1 END)`,
+      approved: sql<number>`COUNT(CASE WHEN moderation_status = 'approved' THEN 1 END)`,
+      rejected: sql<number>`COUNT(CASE WHEN moderation_status = 'rejected' THEN 1 END)`,
+      total: sql<number>`COUNT(*)`
+    }).from(reviews);
+    
+    return {
+      pending: Number(stats.pending || 0),
+      approved: Number(stats.approved || 0),
+      rejected: Number(stats.rejected || 0),
+      total: Number(stats.total || 0)
+    };
+  }
+
+  async moderateReview(reviewId: number, moderation: {
+    moderationStatus: string;
+    moderatedBy?: number | null;
+    moderatedAt?: Date;
+    moderationReason?: string | null;
+  }): Promise<Review | undefined> {
+    const [review] = await db.update(reviews)
+      .set({
+        moderationStatus: moderation.moderationStatus,
+        moderatedBy: moderation.moderatedBy,
+        moderatedAt: moderation.moderatedAt,
+        moderationReason: moderation.moderationReason,
+        updatedAt: new Date()
+      })
+      .where(eq(reviews.id, reviewId))
+      .returning();
+    return review;
+  }
+
+  // Review voting system
+  async createReviewVote(vote: InsertReviewVote): Promise<ReviewVote> {
+    const [reviewVote] = await db.insert(reviewVotes).values(vote).returning();
+    return reviewVote;
+  }
+
+  async getReviewVote(reviewId: number, userId: number): Promise<ReviewVote | undefined> {
+    const [vote] = await db.select()
+      .from(reviewVotes)
+      .where(and(eq(reviewVotes.reviewId, reviewId), eq(reviewVotes.userId, userId)));
+    return vote;
+  }
+
+  async updateReviewVoteCounts(reviewId: number): Promise<boolean> {
+    try {
+      // Count helpful and unhelpful votes
+      const [counts] = await db.select({
+        helpful: sql<number>`COUNT(CASE WHEN vote_type = 'helpful' THEN 1 END)`,
+        unhelpful: sql<number>`COUNT(CASE WHEN vote_type = 'unhelpful' THEN 1 END)`
+      })
+      .from(reviewVotes)
+      .where(eq(reviewVotes.reviewId, reviewId));
+
+      // Update the review with new counts
+      await db.update(reviews)
+        .set({
+          helpfulCount: Number(counts.helpful || 0),
+          unhelpfulCount: Number(counts.unhelpful || 0),
+          updatedAt: new Date()
+        })
+        .where(eq(reviews.id, reviewId));
+
+      return true;
+    } catch (error) {
+      console.error('Error updating review vote counts:', error);
+      return false;
+    }
   }
 
   // Promo codes

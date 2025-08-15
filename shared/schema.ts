@@ -157,9 +157,13 @@ export const products = pgTable("products", {
 }));
 
 // Reviews table for authentic product reviews from external platforms
+// Review moderation status enum
+export const reviewModerationStatusEnum = pgEnum("review_moderation_status", ["pending", "approved", "rejected"]);
+
 export const reviews = pgTable("reviews", {
   id: serial("id").primaryKey(),
   productId: text("product_id").references(() => products.id, { onDelete: 'cascade' }).notNull(),
+  userId: integer("user_id").references(() => users.id, { onDelete: 'set null' }), // Link to authenticated users
   externalId: text("external_id"), // Original review ID from source platform
   sourcePlatform: sourcePlatformEnum("source_platform").default("aveenix"),
   
@@ -173,7 +177,14 @@ export const reviews = pgTable("reviews", {
   // Review metadata
   isVerifiedPurchase: boolean("is_verified_purchase").default(false),
   helpfulCount: integer("helpful_count").default(0), // How many found this helpful
+  unhelpfulCount: integer("unhelpful_count").default(0), // How many found this unhelpful
   reviewDate: timestamp("review_date").notNull(), // When review was originally posted
+  
+  // Moderation system
+  moderationStatus: reviewModerationStatusEnum("moderation_status").default("pending"),
+  moderatedBy: integer("moderated_by").references(() => users.id, { onDelete: 'set null' }),
+  moderatedAt: timestamp("moderated_at"),
+  moderationReason: text("moderation_reason"), // Reason for rejection if applicable
   
   // Platform-specific data
   platformSpecificData: jsonb("platform_specific_data").$type<Record<string, any>>(),
@@ -184,9 +195,23 @@ export const reviews = pgTable("reviews", {
   updatedAt: timestamp("updated_at").defaultNow(),
 }, (table) => ({
   productIdIdx: index("reviews_product_id_idx").on(table.productId),
+  userIdIdx: index("reviews_user_id_idx").on(table.userId),
   sourcePlatformIdx: index("reviews_source_platform_idx").on(table.sourcePlatform),
   externalIdIdx: index("reviews_external_id_idx").on(table.externalId),
   ratingIdx: index("reviews_rating_idx").on(table.rating),
+  moderationStatusIdx: index("reviews_moderation_status_idx").on(table.moderationStatus),
+}));
+
+// Table for tracking helpful/unhelpful votes
+export const reviewVotes = pgTable("review_votes", {
+  id: serial("id").primaryKey(),
+  reviewId: integer("review_id").references(() => reviews.id, { onDelete: 'cascade' }).notNull(),
+  userId: integer("user_id").references(() => users.id, { onDelete: 'cascade' }).notNull(),
+  voteType: text("vote_type").notNull(), // 'helpful' or 'unhelpful'
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => ({
+  reviewUserIdx: index("review_votes_review_user_idx").on(table.reviewId, table.userId),
+  userIdIdx: index("review_votes_user_id_idx").on(table.userId),
 }));
 
 export const categories = pgTable("categories", {
@@ -689,6 +714,13 @@ export const insertReviewSchema = createInsertSchema(reviews).omit({
   id: true,
   createdAt: true,
   updatedAt: true,
+  moderatedBy: true,
+  moderatedAt: true,
+});
+
+export const insertReviewVoteSchema = createInsertSchema(reviewVotes).omit({
+  id: true,
+  createdAt: true,
 });
 
 export const insertWishlistSchema = createInsertSchema(wishlist).omit({
@@ -787,6 +819,8 @@ export type OrderItem = typeof orderItems.$inferSelect;
 export type InsertOrderItem = z.infer<typeof insertOrderItemSchema>;
 export type Review = typeof reviews.$inferSelect;
 export type InsertReview = z.infer<typeof insertReviewSchema>;
+export type ReviewVote = typeof reviewVotes.$inferSelect;
+export type InsertReviewVote = z.infer<typeof insertReviewVoteSchema>;
 
 export type Wishlist = typeof wishlist.$inferSelect;
 export type InsertWishlist = z.infer<typeof insertWishlistSchema>;
@@ -796,8 +830,6 @@ export type PromoCode = typeof promoCodes.$inferSelect;
 export type InsertPromoCode = z.infer<typeof insertPromoCodeSchema>;
 export type Vendor = typeof vendors.$inferSelect;
 export type InsertVendor = z.infer<typeof insertVendorSchema>;
-export type ProductQA = typeof productQA.$inferSelect;
-export type InsertProductQA = z.infer<typeof insertProductQASchema>;
 export type ImportSession = typeof importSessions.$inferSelect;
 export type InsertImportSession = z.infer<typeof insertImportSessionSchema>;
 export type PlatformSyncLog = typeof platformSyncLogs.$inferSelect;
