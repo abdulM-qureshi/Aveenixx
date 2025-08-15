@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 
 export interface CartItem {
   id: string;
@@ -12,7 +12,8 @@ export interface CartItem {
 
 interface CartContextType {
   cartItems: CartItem[];
-  addToCart: (product: Omit<CartItem, 'quantity'>, quantity?: number) => void;
+  isLoading: boolean;
+  addToCart: (product: Omit<CartItem, 'quantity'>, quantity?: number) => Promise<void>;
   removeFromCart: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
@@ -69,9 +70,82 @@ const initialCartItems: CartItem[] = [
 ];
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [cartItems, setCartItems] = useState<CartItem[]>(initialCartItems);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const addToCart = (product: Omit<CartItem, 'quantity'>, quantity = 1) => {
+  // Load cart on component mount
+  useEffect(() => {
+    const loadCart = async () => {
+      try {
+        // Try to load from API first
+        const response = await fetch('/api/cart');
+        if (response.ok) {
+          const cartData = await response.json();
+          // Convert API format to CartItem format if needed
+          setCartItems(cartData);
+        } else {
+          // Fallback to localStorage for guests
+          const savedCart = localStorage.getItem('guestCart');
+          if (savedCart) {
+            setCartItems(JSON.parse(savedCart));
+          } else {
+            // Use initial demo items if nothing else available
+            setCartItems(initialCartItems);
+            localStorage.setItem('guestCart', JSON.stringify(initialCartItems));
+          }
+        }
+      } catch (error) {
+        console.error('Error loading cart:', error);
+        // Fallback to localStorage
+        const savedCart = localStorage.getItem('guestCart');
+        if (savedCart) {
+          setCartItems(JSON.parse(savedCart));
+        } else {
+          setCartItems(initialCartItems);
+          localStorage.setItem('guestCart', JSON.stringify(initialCartItems));
+        }
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadCart();
+  }, []);
+
+  // Save to localStorage whenever cart changes
+  useEffect(() => {
+    if (!isLoading && cartItems.length > 0) {
+      localStorage.setItem('guestCart', JSON.stringify(cartItems));
+    }
+  }, [cartItems, isLoading]);
+
+  const addToCart = async (product: Omit<CartItem, 'quantity'>, quantity = 1) => {
+    try {
+      // Try to add via API first
+      const response = await fetch('/api/cart', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          productId: product.id, 
+          quantity 
+        })
+      });
+      
+      if (response.ok) {
+        // API succeeded, reload cart
+        const updatedCart = await fetch('/api/cart').then(r => r.json());
+        setCartItems(updatedCart);
+      } else {
+        // API failed, update local state
+        updateLocalCart(product, quantity);
+      }
+    } catch (error) {
+      console.error('Error adding to cart:', error);
+      updateLocalCart(product, quantity);
+    }
+  };
+
+  const updateLocalCart = (product: Omit<CartItem, 'quantity'>, quantity = 1) => {
     setCartItems(prevItems => {
       const existingItem = prevItems.find(item => item.id === product.id);
       
@@ -120,6 +194,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const value: CartContextType = {
     cartItems,
+    isLoading,
     addToCart,
     removeFromCart,
     updateQuantity,

@@ -262,42 +262,87 @@ export function registerCompleteEcommerceRoutes(app: Express) {
   
   // ==================== CART ROUTES ====================
   
-  // Get user's cart
-  app.get("/api/cart", authenticate, async (req: any, res) => {
+  // Get user's cart (supports guest carts via session)
+  app.get("/api/cart", async (req: any, res) => {
     try {
-      const cartItems = await storage.getCart(req.user.id);
+      let cartItems = [];
       
-      // Get product details for each cart item
-      const cartWithProducts = await Promise.all(
-        cartItems.map(async (item) => {
-          const product = await storage.getProduct(item.productId.toString());
-          return {
-            ...item,
-            product
-          };
-        })
-      );
+      if (req.user?.id) {
+        // Authenticated user - get from database
+        cartItems = await storage.getCart(req.user.id);
+      } else {
+        // Guest user - get from session
+        cartItems = req.session?.guestCart || [];
+      }
+      
+      // Get product details for each cart item (only if there are items)
+      let cartWithProducts = [];
+      if (cartItems.length > 0) {
+        cartWithProducts = await Promise.all(
+          cartItems.map(async (item) => {
+            try {
+              const product = await storage.getProduct(item.productId.toString());
+              return {
+                ...item,
+                product
+              };
+            } catch (err) {
+              console.error(`Error getting product ${item.productId}:`, err);
+              return { ...item, product: null };
+            }
+          })
+        );
+      }
       
       res.json(cartWithProducts);
     } catch (error) {
       console.error("Get cart error:", error);
+      console.error("Session data:", req.session);
       res.status(500).json({ error: "Failed to fetch cart" });
     }
   });
   
-  // Add to cart
-  app.post("/api/cart", authenticate, async (req: any, res) => {
+  // Add to cart (supports guest carts)  
+  app.post("/api/cart", async (req: any, res) => {
     try {
-      const cartData = insertCartSchema.parse({
-        ...req.body,
-        userId: req.user.id
-      });
+      const { productId, quantity = 1 } = req.body;
       
-      const cartItem = await storage.addToCart(cartData);
-      res.status(201).json({
-        message: "Item added to cart",
-        cartItem
-      });
+      if (req.user?.id) {
+        // Authenticated user - save to database
+        const cartData = insertCartSchema.parse({
+          productId,
+          quantity,
+          userId: req.user.id
+        });
+        const cartItem = await storage.addToCart(cartData);
+        res.status(201).json({
+          message: "Item added to cart",
+          cartItem
+        });
+      } else {
+        // Guest user - save to session
+        if (!req.session.guestCart) {
+          req.session.guestCart = [];
+        }
+        
+        // Find existing item
+        const existingIndex = req.session.guestCart.findIndex(item => item.productId === productId);
+        
+        if (existingIndex >= 0) {
+          // Update quantity
+          req.session.guestCart[existingIndex].quantity += quantity;
+        } else {
+          // Add new item
+          req.session.guestCart.push({
+            id: Date.now().toString(),
+            productId,
+            quantity,
+            createdAt: new Date()
+          });
+        }
+        
+        res.status(201).json({ message: "Item added to cart" });
+      }
     } catch (error) {
       console.error("Add to cart error:", error);
       res.status(400).json({ error: "Failed to add item to cart" });

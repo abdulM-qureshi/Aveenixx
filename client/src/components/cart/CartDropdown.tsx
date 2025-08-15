@@ -13,7 +13,7 @@ interface CartDropdownProps {
 export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
   const [isAnimating, setIsAnimating] = useState(false);
   const [, setLocation] = useLocation();
-  const { cartItems, updateQuantity, removeFromCart, getTotalPrice } = useCart();
+  const { cartItems, isLoading, updateQuantity, removeFromCart, getTotalPrice } = useCart();
 
   const subtotal = getTotalPrice();
 

@@ -295,27 +295,63 @@ export function registerEcommerceRoutes(app: Express) {
 
   // CART ROUTES
 
-  // Get user's cart
-  app.get("/api/cart", requireAuth, async (req, res) => {
+  // Get user's cart (supports guest carts via session)
+  app.get("/api/cart", async (req, res) => {
     try {
-      const userId = req.user.id;
-      const cart = await storage.getUserCart(userId);
+      let cart = [];
+      
+      if (req.user?.id) {
+        // Authenticated user - get from database
+        cart = await storage.getUserCart(req.user.id);
+      } else {
+        // Guest user - get from session
+        cart = req.session.guestCart || [];
+      }
+      
       res.json(cart);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch cart" });
     }
   });
 
-  // Add item to cart
-  app.post("/api/cart", requireAuth, async (req, res) => {
+  // Add item to cart (supports guest carts)
+  app.post("/api/cart", async (req, res) => {
     try {
-      const cartData = insertCartSchema.parse({
-        ...req.body,
-        userId: req.user.id
-      });
+      const { productId, quantity = 1 } = req.body;
       
-      const cartItem = await storage.addToCart(cartData);
-      res.status(201).json(cartItem);
+      if (req.user?.id) {
+        // Authenticated user - save to database
+        const cartData = insertCartSchema.parse({
+          productId,
+          quantity,
+          userId: req.user.id
+        });
+        const cartItem = await storage.addToCart(cartData);
+        res.status(201).json(cartItem);
+      } else {
+        // Guest user - save to session
+        if (!req.session.guestCart) {
+          req.session.guestCart = [];
+        }
+        
+        // Find existing item
+        const existingIndex = req.session.guestCart.findIndex(item => item.productId === productId);
+        
+        if (existingIndex >= 0) {
+          // Update quantity
+          req.session.guestCart[existingIndex].quantity += quantity;
+        } else {
+          // Add new item
+          req.session.guestCart.push({
+            id: Date.now().toString(),
+            productId,
+            quantity,
+            createdAt: new Date()
+          });
+        }
+        
+        res.status(201).json({ message: "Item added to cart" });
+      }
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ error: "Invalid cart data", details: error.errors });
