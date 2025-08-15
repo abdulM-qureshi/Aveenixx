@@ -1,4 +1,4 @@
-import { useParams, useLocation, setLocation, Link } from "wouter";
+import { useParams, useLocation, Link } from "wouter";
 import { useState, useEffect } from "react";
 import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown, Activity, Linkedin, Youtube, Bell, Scale, Flame, Trophy, Sparkles, Tag, BarChart3, Globe, FileText, Settings, Shirt, Info, Calendar, Bot } from "lucide-react";
 import { detectSourcePlatform, getSourceVerificationMessage } from "@/utils/sourcePlatformDetector";
@@ -19,7 +19,7 @@ import { ReviewSummary } from "@/components/reviews/ReviewSummary";
 import { ReviewsList } from "@/components/reviews/ReviewsList";
 import { ReviewSubmissionModal } from "@/components/reviews/ReviewSubmissionModal";
 import { QuestionsAnswers } from "@/components/reviews/QuestionsAnswers";
-import BuyNowModal from "@/components/BuyNowModal";
+
 import type { Product } from "@shared/schema";
 
 interface ProductVariant {
@@ -178,7 +178,7 @@ export default function ProductDetailPage() {
   const [showStickyCart, setShowStickyCart] = useState(false);
   const [showMobileGallery, setShowMobileGallery] = useState(false);
   const [showReviewModal, setShowReviewModal] = useState(false);
-  const [showBuyNowModal, setShowBuyNowModal] = useState(false);
+
   // Removed Q&A modal - using direct Jarvis chat instead
   // Q&A states removed - using direct Jarvis integration instead
 
@@ -790,7 +790,7 @@ export default function ProductDetailPage() {
     
     setIsBuyingNow(true);
     
-    // Prepare product data for Buy Now Modal
+    // Prepare product data for checkout
     const buyNowProduct = {
       id: product.id,
       name: product.name,
@@ -801,11 +801,13 @@ export default function ProductDetailPage() {
       category: product.category
     };
     
-    // Store in session storage for the modal
+    // Store in session storage for checkout pages
     sessionStorage.setItem('buyNowProduct', JSON.stringify(buyNowProduct));
     
     setIsBuyingNow(false);
-    setShowBuyNowModal(true);
+    
+    // Navigate directly to checkout page
+    setLocation('/checkout/quick');
   };
 
   const nextImage = () => {
@@ -3448,22 +3450,7 @@ export default function ProductDetailPage() {
           </div>
         </div>
 
-        {/* Buy Now Modal */}
-        {showBuyNowModal && product && (
-          <BuyNowModal
-            isOpen={showBuyNowModal}
-            onClose={() => setShowBuyNowModal(false)}
-            product={{
-              id: product.id,
-              name: product.name,
-              price: currentPrice || product.price,
-              image: product.images?.[currentImageIndex] || product.images?.[0] || product.image,
-              brand: product.brand,
-              category: product.category
-            }}
-            initialQuantity={quantity}
-          />
-        )}
+
       </div>
     </MainEcommerceLayout>
   );
