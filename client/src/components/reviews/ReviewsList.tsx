@@ -282,7 +282,7 @@ export function ReviewsList({ productId }: ReviewsListProps) {
         <div className="flex items-center space-x-2">
           <Filter className="w-5 h-5 text-gray-500" />
           <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-            Showing {filteredReviews.length} of {reviewsArray.filter((r: Review) => r.moderationStatus === 'approved').length} reviews
+            Showing {filteredReviews.length} of {allReviews.filter((r: Review) => r.moderationStatus === 'approved').length} reviews
           </span>
         </div>
         

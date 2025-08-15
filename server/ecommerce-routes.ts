@@ -239,25 +239,24 @@ export function registerEcommerceRoutes(app: Express) {
   // Get product reviews
   app.get("/api/products/:id/reviews", async (req, res) => {
     try {
-      const productId = parseInt(req.params.id);
-      const { page = 1, limit = 10 } = req.query;
+      const productId = req.params.id; // Keep as string
+      console.log(`[DEBUG] Fetching reviews for productId: ${productId}`);
       
-      const reviews = await storage.getProductReviews(
-        productId,
-        parseInt(page as string),
-        parseInt(limit as string)
-      );
+      const reviews = await storage.getReviews(productId); // Use correct method name
+      console.log(`[DEBUG] Found ${reviews.length} reviews for product ${productId}`);
       
       res.json(reviews);
     } catch (error) {
-      res.status(500).json({ error: "Failed to fetch reviews" });
+      console.error('Error fetching reviews:', error);
+      console.error('Error details:', error.message, error.stack);
+      res.status(500).json({ error: "Failed to fetch reviews", details: error.message });
     }
   });
 
   // Create product review
   app.post("/api/products/:id/reviews", requireAuth, async (req, res) => {
     try {
-      const productId = parseInt(req.params.id);
+      const productId = req.params.id; // Keep as string
       const reviewData = insertReviewSchema.parse({
         ...req.body,
         productId,
