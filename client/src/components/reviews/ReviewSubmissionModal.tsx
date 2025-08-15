@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -23,6 +23,64 @@ export function ReviewSubmissionModal({ productId, productName, children }: Revi
   const [content, setContent] = useState('');
   const [reviewerName, setReviewerName] = useState('');
   const [reviewerEmail, setReviewerEmail] = useState('');
+
+  // Auto-generate title suggestions based on product name and rating
+  const generateTitleSuggestion = (rating: number, productName: string) => {
+    if (!rating || !productName) return '';
+    
+    // Extract key product terms (remove common words)
+    const cleanProductName = productName
+      .replace(/\b(the|and|or|but|in|on|at|to|for|of|with|by)\b/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    
+    // Get first few meaningful words
+    const productWords = cleanProductName.split(' ').slice(0, 3).join(' ');
+    
+    const suggestions = {
+      5: [
+        `Excellent ${productWords}!`,
+        `Love this ${productWords}`,
+        `Perfect ${productWords}`,
+        `Amazing quality ${productWords}`
+      ],
+      4: [
+        `Great ${productWords}`,
+        `Really good ${productWords}`,
+        `Solid ${productWords}`,
+        `Happy with this ${productWords}`
+      ],
+      3: [
+        `Decent ${productWords}`,
+        `Good ${productWords}`,
+        `Okay ${productWords}`,
+        `Average ${productWords}`
+      ],
+      2: [
+        `Could be better ${productWords}`,
+        `Issues with ${productWords}`,
+        `Not great ${productWords}`,
+        `Disappointing ${productWords}`
+      ],
+      1: [
+        `Poor quality ${productWords}`,
+        `Not recommended ${productWords}`,
+        `Terrible ${productWords}`,
+        `Waste of money ${productWords}`
+      ]
+    };
+    
+    const ratingSuggestions = suggestions[rating as keyof typeof suggestions] || [];
+    return ratingSuggestions[0] || '';
+  };
+
+  // Auto-populate title when rating changes
+  useEffect(() => {
+    if (rating > 0 && !title.trim()) {
+      const suggestion = generateTitleSuggestion(rating, productName);
+      setTitle(suggestion);
+    }
+  }, [rating, productName, title]);
   
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -151,9 +209,14 @@ export function ReviewSubmissionModal({ productId, productName, children }: Revi
               id="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Summarize your review..."
+              placeholder="Auto-generated based on your rating, or write your own..."
               maxLength={100}
             />
+            {rating > 0 && !title.trim() && (
+              <p className="text-xs text-blue-600 dark:text-blue-400">
+                💡 Tip: A title will be auto-generated based on your rating
+              </p>
+            )}
           </div>
 
           {/* Review Content */}
