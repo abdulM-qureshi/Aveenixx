@@ -295,10 +295,10 @@ export default function OrderConfirmationPageNew() {
                       Shipping Address
                     </h4>
                     <div className="p-3 bg-gray-50 dark:bg-gray-800 rounded-lg text-sm">
-                      <p className="font-medium">{order.shippingAddress.fullName}</p>
-                      <p>{order.shippingAddress.address}</p>
-                      <p>{order.shippingAddress.city}, {order.shippingAddress.state} {order.shippingAddress.zipCode}</p>
-                      {order.shippingAddress.phone && <p>Phone: {order.shippingAddress.phone}</p>}
+                      <p className="font-medium">{order.shippingAddress?.fullName || 'N/A'}</p>
+                      <p>{order.shippingAddress?.address || 'N/A'}</p>
+                      <p>{order.shippingAddress?.city || 'N/A'}, {order.shippingAddress?.state || 'N/A'} {order.shippingAddress?.zipCode || 'N/A'}</p>
+                      {order.shippingAddress?.phone && <p>Phone: {order.shippingAddress.phone}</p>}
                     </div>
                   </div>
                   
