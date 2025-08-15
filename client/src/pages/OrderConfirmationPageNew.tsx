@@ -254,24 +254,24 @@ export default function OrderConfirmationPageNew() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Package className="w-5 h-5" />
-                    Order Items ({order.items.length} {order.items.length === 1 ? 'item' : 'items'})
+                    Order Items ({order.items?.length || 0} {(order.items?.length || 0) === 1 ? 'item' : 'items'})
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    {order.items.map((item, index) => (
+                    {order.items?.map((item, index) => (
                       <div key={index} className="flex gap-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
                         <img 
-                          src={item.image} 
-                          alt={item.name}
+                          src={item.image || '/placeholder-product.png'} 
+                          alt={item.name || 'Product'}
                           className="w-16 h-16 object-cover rounded-lg"
                         />
                         <div className="flex-1">
-                          <h4 className="font-medium text-sm line-clamp-2">{item.name}</h4>
+                          <h4 className="font-medium text-sm line-clamp-2">{item.name || 'Product'}</h4>
                           {item.brand && <p className="text-xs text-gray-500">{item.brand}</p>}
                           <div className="flex justify-between items-center mt-2">
-                            <span className="text-sm">Qty: {item.quantity}</span>
-                            <span className="font-semibold">${(item.price * item.quantity).toFixed(2)}</span>
+                            <span className="text-sm">Qty: {item.quantity || 1}</span>
+                            <span className="font-semibold">${((item.price || 0) * (item.quantity || 1)).toFixed(2)}</span>
                           </div>
                         </div>
                       </div>
@@ -362,25 +362,25 @@ export default function OrderConfirmationPageNew() {
                   <div className="space-y-2">
                     <div className="flex justify-between text-sm">
                       <span>Subtotal</span>
-                      <span>${order.totals.subtotal.toFixed(2)}</span>
+                      <span>${(order.subtotal || 0).toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span>Shipping</span>
                       <span>
-                        {order.totals.shipping > 0 
-                          ? `$${order.totals.shipping.toFixed(2)}` 
+                        {(order.shippingCost || 0) > 0 
+                          ? `$${order.shippingCost.toFixed(2)}` 
                           : 'FREE'
                         }
                       </span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span>Tax</span>
-                      <span>${order.totals.tax.toFixed(2)}</span>
+                      <span>${(order.tax || 0).toFixed(2)}</span>
                     </div>
                     <Separator />
                     <div className="flex justify-between font-bold text-lg">
                       <span>Total Paid</span>
-                      <span>${order.totals.total.toFixed(2)}</span>
+                      <span>${(order.total || 0).toFixed(2)}</span>
                     </div>
                   </div>
 
