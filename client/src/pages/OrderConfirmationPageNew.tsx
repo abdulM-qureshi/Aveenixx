@@ -232,7 +232,7 @@ export default function OrderConfirmationPageNew() {
 
                     <div className="p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
                       <p className="text-sm text-gray-600 dark:text-gray-400">
-                        <strong>Confirmation sent to:</strong> {order.customer.email}
+                        <strong>Confirmation sent to:</strong> {order.guestInfo?.email || order.customer?.email}
                       </p>
                       {order.shipping.estimatedDelivery && (
                         <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
