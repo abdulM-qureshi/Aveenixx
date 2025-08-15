@@ -18,6 +18,7 @@ import ProductCard from "@/components/ProductCard";
 import { ReviewSummary } from "@/components/reviews/ReviewSummary";
 import { ReviewsList } from "@/components/reviews/ReviewsList";
 import { ReviewSubmissionModal } from "@/components/reviews/ReviewSubmissionModal";
+import { QuestionsAnswers } from "@/components/reviews/QuestionsAnswers";
 import type { Product } from "@shared/schema";
 
 interface ProductVariant {
@@ -2753,28 +2754,55 @@ export default function ProductDetailPage() {
               </TabsContent>
 
               <TabsContent value="reviews" className="mt-5" id="reviews-section">
-                <div className="max-w-[1500px] space-y-6">
-                  {/* Review Summary */}
-                  <ReviewSummary productId={product?.id || ''} />
+                <div className="max-w-[1500px] space-y-8">
+                  {/* Enhanced Review Summary with Analytics */}
+                  <ReviewSummary 
+                    productId={product?.id || ''} 
+                    onWriteReview={() => {
+                      // This will be handled by the modal trigger in the summary
+                      const modalTrigger = document.querySelector('[data-review-modal-trigger]') as HTMLButtonElement;
+                      if (modalTrigger) modalTrigger.click();
+                    }}
+                  />
                   
-                  {/* Write Review Button */}
-                  <div className="flex justify-between items-center">
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
-                      All Reviews
-                    </h3>
+                  {/* Hidden Review Modal Trigger */}
+                  <div className="hidden">
                     <ReviewSubmissionModal 
                       productId={product?.id || ''} 
                       productName={product?.name || ''}
                     >
-                      <Button className="bg-yellow-500 hover:bg-yellow-600 text-white">
+                      <Button data-review-modal-trigger className="bg-yellow-500 hover:bg-yellow-600 text-white">
                         <Star className="w-4 h-4 mr-2" />
                         Write a Review
                       </Button>
                     </ReviewSubmissionModal>
                   </div>
                   
-                  {/* Reviews List */}
-                  <ReviewsList productId={product?.id || ''} />
+                  {/* Enhanced Reviews List with Filtering */}
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">
+                      All Reviews
+                    </h3>
+                    <ReviewsList productId={product?.id || ''} />
+                  </div>
+
+                  {/* Questions & Answers Section */}
+                  <div className="pt-8 border-t border-gray-200 dark:border-gray-700">
+                    <QuestionsAnswers 
+                      productId={product?.id || ''} 
+                      productName={product?.name}
+                      onAskQuestion={() => {
+                        const productContext = `I have a question about the ${product?.name}. Current price: $${product?.price}. Category: ${product?.category}.`;
+                        window.dispatchEvent(new CustomEvent('openJarvisChat', { 
+                          detail: { 
+                            productContext,
+                            productName: product?.name,
+                            productId: product?.id 
+                          } 
+                        }));
+                      }}
+                    />
+                  </div>
 
                   {/* Q&A Section */}
                   <div className="mt-8 pt-6 border-t">

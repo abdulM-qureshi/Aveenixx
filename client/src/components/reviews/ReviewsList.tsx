@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Star, ThumbsUp, ThumbsDown, CheckCircle } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Star, ThumbsUp, ThumbsDown, CheckCircle, Filter } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 
@@ -27,6 +28,8 @@ interface ReviewsListProps {
 
 export function ReviewsList({ productId }: ReviewsListProps) {
   const [userVotes, setUserVotes] = useState<Record<number, string>>({});
+  const [filterBy, setFilterBy] = useState<string>('all');
+  const [sortBy, setSortBy] = useState<string>('newest');
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -40,10 +43,17 @@ export function ReviewsList({ productId }: ReviewsListProps) {
 
   const voteOnReviewMutation = useMutation({
     mutationFn: async ({ reviewId, voteType }: { reviewId: number; voteType: 'helpful' | 'unhelpful' }) => {
-      return apiRequest(`/api/reviews/${reviewId}/vote`, {
+      const response = await fetch(`/api/reviews/${reviewId}/vote`, {
         method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify({ voteType, userId }),
       });
+      if (!response.ok) {
+        throw new Error('Failed to vote on review');
+      }
+      return response.json();
     },
     onSuccess: (_, { reviewId, voteType }) => {
       setUserVotes(prev => ({ ...prev, [reviewId]: voteType }));
@@ -123,7 +133,7 @@ export function ReviewsList({ productId }: ReviewsListProps) {
     );
   }
 
-  if (reviews.length === 0) {
+  if (reviewsArray.length === 0) {
     return (
       <div className="text-center py-8">
         <p className="text-gray-600 dark:text-gray-400">No reviews yet for this product.</p>
@@ -132,21 +142,129 @@ export function ReviewsList({ productId }: ReviewsListProps) {
     );
   }
 
-  // Filter only approved reviews for display
-  const approvedReviews = reviews.filter((review: Review) => review.moderationStatus === 'approved');
+  // Filter and sort reviews
+  const reviewsArray = Array.isArray(reviews) ? reviews : [];
+  let filteredReviews = reviewsArray.filter((review: Review) => review.moderationStatus === 'approved');
+  
+  // Apply filters
+  if (filterBy === 'verified') {
+    filteredReviews = filteredReviews.filter((review: Review) => review.isVerifiedPurchase);
+  } else if (filterBy === 'positive') {
+    filteredReviews = filteredReviews.filter((review: Review) => review.rating >= 4);
+  } else if (filterBy === 'critical') {
+    filteredReviews = filteredReviews.filter((review: Review) => review.rating <= 2);
+  } else if (filterBy === 'highest_rated') {
+    filteredReviews = filteredReviews.filter((review: Review) => review.rating === 5);
+  }
 
-  if (approvedReviews.length === 0) {
+  // Apply sorting
+  filteredReviews.sort((a: Review, b: Review) => {
+    switch (sortBy) {
+      case 'newest':
+        return new Date(b.reviewDate).getTime() - new Date(a.reviewDate).getTime();
+      case 'oldest':
+        return new Date(a.reviewDate).getTime() - new Date(b.reviewDate).getTime();
+      case 'highest_rated':
+        return b.rating - a.rating;
+      case 'lowest_rated':
+        return a.rating - b.rating;
+      case 'most_helpful':
+        return b.helpfulCount - a.helpfulCount;
+      default:
+        return 0;
+    }
+  });
+
+  if (filteredReviews.length === 0) {
     return (
-      <div className="text-center py-8">
-        <p className="text-gray-600 dark:text-gray-400">No approved reviews yet for this product.</p>
-        <p className="text-sm text-gray-500 dark:text-gray-500 mt-1">Be the first to write a review!</p>
+      <div className="space-y-6">
+        {/* Filter Controls */}
+        <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+          <div className="flex items-center space-x-2">
+            <Filter className="w-5 h-5 text-gray-500" />
+            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Filter Reviews:</span>
+          </div>
+          
+          <div className="flex flex-wrap gap-3">
+            <Select value={filterBy} onValueChange={setFilterBy}>
+              <SelectTrigger className="w-[140px]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Reviews</SelectItem>
+                <SelectItem value="verified">Verified Only</SelectItem>
+                <SelectItem value="positive">Positive Only</SelectItem>
+                <SelectItem value="critical">Critical Only</SelectItem>
+                <SelectItem value="highest_rated">Highest Rated</SelectItem>
+              </SelectContent>
+            </Select>
+            
+            <Select value={sortBy} onValueChange={setSortBy}>
+              <SelectTrigger className="w-[120px]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="newest">Newest</SelectItem>
+                <SelectItem value="oldest">Oldest</SelectItem>
+                <SelectItem value="highest_rated">Highest Rated</SelectItem>
+                <SelectItem value="lowest_rated">Lowest Rated</SelectItem>
+                <SelectItem value="most_helpful">Most Helpful</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        <div className="text-center py-8">
+          <p className="text-gray-600 dark:text-gray-400">No reviews match your current filters.</p>
+          <p className="text-sm text-gray-500 dark:text-gray-500 mt-1">Try adjusting your filter settings.</p>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      {approvedReviews.map((review: Review) => (
+      {/* Filter Controls */}
+      <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+        <div className="flex items-center space-x-2">
+          <Filter className="w-5 h-5 text-gray-500" />
+          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            Showing {filteredReviews.length} of {reviewsArray.filter((r: Review) => r.moderationStatus === 'approved').length} reviews
+          </span>
+        </div>
+        
+        <div className="flex flex-wrap gap-3">
+          <Select value={filterBy} onValueChange={setFilterBy}>
+            <SelectTrigger className="w-[140px]">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Reviews</SelectItem>
+              <SelectItem value="verified">Verified Only</SelectItem>
+              <SelectItem value="positive">Positive Only</SelectItem>
+              <SelectItem value="critical">Critical Only</SelectItem>
+              <SelectItem value="highest_rated">Highest Rated</SelectItem>
+            </SelectContent>
+          </Select>
+          
+          <Select value={sortBy} onValueChange={setSortBy}>
+            <SelectTrigger className="w-[120px]">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="newest">Newest</SelectItem>
+              <SelectItem value="oldest">Oldest</SelectItem>
+              <SelectItem value="highest_rated">Highest Rated</SelectItem>
+              <SelectItem value="lowest_rated">Lowest Rated</SelectItem>
+              <SelectItem value="most_helpful">Most Helpful</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      {/* Reviews List */}
+      <div className="space-y-4">
+        {filteredReviews.map((review: Review) => (
         <div key={review.id} className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
           {/* Review Header */}
           <div className="flex items-start justify-between mb-3">
@@ -227,7 +345,8 @@ export function ReviewsList({ productId }: ReviewsListProps) {
             </div>
           </div>
         </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }
