@@ -183,25 +183,18 @@ export default function QuickCheckoutPage() {
         quantity: quantity,
         price: product.price
       }],
-      customer: { email: formData.email },
-      shipping: {
-        address: formData.shippingAddress,
-        method: formData.shippingMethod,
-        cost: calculateShippingCost()
-      },
-      billing: {
-        address: formData.sameAsBilling ? formData.shippingAddress : formData.billingAddress
-      },
-      payment: {
-        method: formData.paymentMethod
-      },
-      totals: {
+      shippingAddress: formData.shippingAddress,
+      shippingMethod: formData.shippingMethod,
+      paymentMethod: formData.paymentMethod,
+      pricing: {
         subtotal: calculateSubtotal(),
-        shipping: calculateShippingCost(),
+        shippingCost: calculateShippingCost(),
         tax: calculateTax(),
         total: calculateTotal()
       },
-      quickCheckout: true
+      guest: {
+        email: formData.email
+      }
     };
 
     createOrderMutation.mutate(orderData);
