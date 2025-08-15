@@ -119,10 +119,11 @@ export default function QuickCheckoutPage() {
     onSuccess: (data) => {
       navigate(`/order/confirmation/${data.orderId}`);
     },
-    onError: (error) => {
+    onError: (error: any) => {
+      console.error('Order submission error:', error);
       toast({
         title: "Order Error",
-        description: "Failed to create order. Please try again.",
+        description: error?.message || "Failed to create order. Please try again.",
         variant: "destructive",
       });
       setIsProcessing(false);
@@ -166,7 +167,9 @@ export default function QuickCheckoutPage() {
   };
 
   const handleSubmit = async () => {
-    if (!formData.email || !formData.shippingAddress.fullName || !formData.shippingAddress.address) {
+    // Validate required fields
+    if (!formData.email || !formData.shippingAddress.fullName || !formData.shippingAddress.address || 
+        !formData.shippingAddress.city || !formData.shippingAddress.state || !formData.shippingAddress.zipCode) {
       toast({
         title: "Missing Information",
         description: "Please fill in all required fields.",
@@ -196,6 +199,8 @@ export default function QuickCheckoutPage() {
         email: formData.email
       }
     };
+
+    console.log('Submitting order data:', orderData); // Debug log
 
     createOrderMutation.mutate(orderData);
   };
