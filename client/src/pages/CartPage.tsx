@@ -8,6 +8,9 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
+import { useCart } from "@/contexts/CartContext";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 
 const mockCart = [
   {
@@ -72,37 +75,61 @@ const shippingOptions = [
   { id: "overnight", name: "Overnight Shipping", price: 29.99, time: "1 business day", description: "Next day delivery" }
 ];
 
+interface PromoCode {
+  code: string;
+  discount: number;
+  description: string;
+  freeShipping?: boolean;
+}
+
 function CartContent() {
-  const [cart, setCart] = useState(mockCart);
+  const { cartItems: cart, updateQuantity: updateCartQuantity, removeFromCart } = useCart();
   const [, navigate] = useLocation();
   const [promoCode, setPromoCode] = useState("");
-  const [appliedPromo, setAppliedPromo] = useState(null);
+  const [appliedPromo, setAppliedPromo] = useState<PromoCode | null>(null);
   const [selectedShipping, setSelectedShipping] = useState("standard");
   const [showShippingCalc, setShowShippingCalc] = useState(false);
-  const [savedItems, setSavedItems] = useState([]);
+  const [savedItems, setSavedItems] = useState<any[]>([]);
   const { toast } = useToast();
+  const queryClient = useQueryClient();
 
-  const updateQuantity = (id: string, delta: number) => {
-    setCart(cart.map(item =>
-      item.id === id
-        ? { ...item, quantity: Math.max(1, item.quantity + delta) }
-        : item
-    ));
+  const updateQuantity = async (id: string, delta: number) => {
+    const item = cart.find(item => item.id === id);
+    if (item) {
+      const newQuantity = Math.max(1, item.quantity + delta);
+      try {
+        await updateCartQuantity(id, newQuantity);
+      } catch (error) {
+        toast({
+          title: "Error updating quantity",
+          description: "Failed to update item quantity",
+          variant: "destructive",
+        });
+      }
+    }
   };
 
-  const removeItem = (id: string) => {
-    setCart(cart.filter(item => item.id !== id));
-    toast({
-      title: "Item removed",
-      description: "Item has been removed from your cart",
-    });
+  const removeItem = async (id: string) => {
+    try {
+      await removeFromCart(id);
+      toast({
+        title: "Item removed",
+        description: "Item has been removed from your cart",
+      });
+    } catch (error) {
+      toast({
+        title: "Error removing item",
+        description: "Failed to remove item from cart",
+        variant: "destructive",
+      });
+    }
   };
 
   const saveForLater = (id: string) => {
-    const item = cart.find(item => item.id === id);
+    const item = cart.find((item: any) => item.id === id);
     if (item) {
       setSavedItems([...savedItems, item]);
-      setCart(cart.filter(item => item.id !== id));
+      removeFromCart(id);
       toast({
         title: "Item saved",
         description: "Item has been saved for later",
@@ -110,15 +137,24 @@ function CartContent() {
     }
   };
 
-  const moveToCart = (id: string) => {
-    const item = savedItems.find(item => item.id === id);
+  const moveToCart = async (id: string) => {
+    const item = savedItems.find((item: any) => item.id === id);
     if (item) {
-      setCart([...cart, item]);
-      setSavedItems(savedItems.filter(item => item.id !== id));
-      toast({
-        title: "Item moved to cart",
-        description: "Item has been moved back to your cart",
-      });
+      try {
+        // Add back to cart via API
+        await updateCartQuantity(item.id, item.quantity);
+        setSavedItems(savedItems.filter((item: any) => item.id !== id));
+        toast({
+          title: "Item moved to cart",
+          description: "Item has been moved back to your cart",
+        });
+      } catch (error) {
+        toast({
+          title: "Error moving item",
+          description: "Failed to move item back to cart",
+          variant: "destructive",
+        });
+      }
     }
   };
 
@@ -148,8 +184,8 @@ function CartContent() {
     });
   };
 
-  const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const totalSavings = cart.reduce((acc, item) => 
+  const subtotal = cart.reduce((acc: number, item: any) => acc + (item.price || 0) * item.quantity, 0);
+  const totalSavings = cart.reduce((acc: number, item: any) => 
     acc + (item.originalPrice ? (item.originalPrice - item.price) * item.quantity : 0), 0
   );
   const promoDiscount = appliedPromo ? subtotal * appliedPromo.discount : 0;
@@ -157,7 +193,7 @@ function CartContent() {
   const shippingCost = appliedPromo?.freeShipping || (subtotal > 50 && selectedShipping === "standard") ? 0 : selectedShippingOption?.price || 0;
   const tax = (subtotal - promoDiscount) * 0.08; // 8% tax
   const total = subtotal - promoDiscount + shippingCost + tax;
-  const totalWeight = cart.reduce((acc, item) => acc + item.weight * item.quantity, 0);
+  const totalWeight = cart.reduce((acc: number, item: any) => acc + (item.weight || 0.5) * item.quantity, 0);
 
   if (cart.length === 0 && savedItems.length === 0) {
     return (
@@ -204,11 +240,11 @@ function CartContent() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
         {/* Cart Items */}
         <div className="lg:col-span-2 space-y-3 sm:space-y-4">
-          {cart.map(item => (
+          {cart.map((item: any) => (
             <Card key={item.id} className="overflow-hidden bg-white dark:bg-gray-800 rounded-lg shadow-sm">
               <CardContent className="p-4 sm:p-6">
                 <div className="flex items-start gap-3 sm:gap-4">
-                  <Link href={`/product/${item.id}`} className="flex-shrink-0">
+                  <Link href={`/product/${item.productId || item.id}`} className="flex-shrink-0">
                     <img 
                       src={item.image} 
                       alt={item.name} 
@@ -217,10 +253,10 @@ function CartContent() {
                   </Link>
                   
                   <div className="flex-1 min-w-0">
-                    <Link href={`/product/${item.id}`} className="block hover:text-yellow-600 transition-colors">
+                    <Link href={`/product/${item.productId || item.id}`} className="block hover:text-yellow-600 transition-colors">
                       <h3 className="font-semibold text-base sm:text-lg text-gray-900 dark:text-white mb-1 line-clamp-2">{item.name}</h3>
                     </Link>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{item.brand}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{item.brand || 'Brand'}</p>
                     
                     <div className="flex flex-wrap gap-2 sm:gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2 sm:mb-3">
                       {item.color && <span>Color: {item.color}</span>}
