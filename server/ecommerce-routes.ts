@@ -313,7 +313,7 @@ export function registerEcommerceRoutes(app: Express) {
                 ...cartItem,
                 name: product.name,
                 price: parseFloat(product.price || '0'),
-                image: product.images?.[0] || '/placeholder-image.jpg'
+                image: product.imageUrl || product.imageUrl2 || '/placeholder-image.jpg'
               });
             }
           } catch (err) {
@@ -332,7 +332,7 @@ export function registerEcommerceRoutes(app: Express) {
                 ...cartItem,
                 name: product.name,
                 price: parseFloat(product.price || '0'),
-                image: product.images?.[0] || '/placeholder-image.jpg'
+                image: product.imageUrl || product.imageUrl2 || '/placeholder-image.jpg'
               });
             }
           } catch (err) {
