@@ -84,6 +84,8 @@ export default function OrderConfirmationPageNew() {
   };
 
   const getStatusColor = (status: string) => {
+    if (!status) return 'bg-gray-100 text-gray-800';
+    
     switch (status.toLowerCase()) {
       case 'confirmed':
       case 'processing':
@@ -200,7 +202,7 @@ export default function OrderConfirmationPageNew() {
                       Order Status
                     </span>
                     <Badge className={getStatusColor(order.status)}>
-                      {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                      {order.status ? (order.status.charAt(0).toUpperCase() + order.status.slice(1)) : 'Processing'}
                     </Badge>
                   </CardTitle>
                 </CardHeader>
@@ -216,7 +218,7 @@ export default function OrderConfirmationPageNew() {
                       </div>
                     </div>
                     
-                    {order.status === 'processing' && (
+                    {order.status && order.status === 'processing' && (
                       <div className="flex items-center gap-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
                         <Clock className="w-5 h-5 text-blue-600" />
                         <div>
