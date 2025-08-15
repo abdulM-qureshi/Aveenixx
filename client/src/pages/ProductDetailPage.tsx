@@ -19,6 +19,7 @@ import { ReviewSummary } from "@/components/reviews/ReviewSummary";
 import { ReviewsList } from "@/components/reviews/ReviewsList";
 import { ReviewSubmissionModal } from "@/components/reviews/ReviewSubmissionModal";
 import { QuestionsAnswers } from "@/components/reviews/QuestionsAnswers";
+import BuyNowModal from "@/components/BuyNowModal";
 import type { Product } from "@shared/schema";
 
 interface ProductVariant {
@@ -177,6 +178,7 @@ export default function ProductDetailPage() {
   const [showStickyCart, setShowStickyCart] = useState(false);
   const [showMobileGallery, setShowMobileGallery] = useState(false);
   const [showReviewModal, setShowReviewModal] = useState(false);
+  const [showBuyNowModal, setShowBuyNowModal] = useState(false);
   // Removed Q&A modal - using direct Jarvis chat instead
   // Q&A states removed - using direct Jarvis integration instead
 
@@ -784,10 +786,26 @@ export default function ProductDetailPage() {
   };
 
   const handleBuyNow = async () => {
+    if (!product) return;
+    
     setIsBuyingNow(true);
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // Prepare product data for Buy Now Modal
+    const buyNowProduct = {
+      id: product.id,
+      name: product.name,
+      price: currentPrice || product.price,
+      image: product.images?.[currentImageIndex] || product.images?.[0] || product.image,
+      quantity: quantity,
+      brand: product.brand,
+      category: product.category
+    };
+    
+    // Store in session storage for the modal
+    sessionStorage.setItem('buyNowProduct', JSON.stringify(buyNowProduct));
+    
     setIsBuyingNow(false);
-    setLocation("/checkout");
+    setShowBuyNowModal(true);
   };
 
   const nextImage = () => {
@@ -3429,6 +3447,23 @@ export default function ProductDetailPage() {
             </div>
           </div>
         </div>
+
+        {/* Buy Now Modal */}
+        {showBuyNowModal && product && (
+          <BuyNowModal
+            isOpen={showBuyNowModal}
+            onClose={() => setShowBuyNowModal(false)}
+            product={{
+              id: product.id,
+              name: product.name,
+              price: currentPrice || product.price,
+              image: product.images?.[currentImageIndex] || product.images?.[0] || product.image,
+              brand: product.brand,
+              category: product.category
+            }}
+            initialQuantity={quantity}
+          />
+        )}
       </div>
     </MainEcommerceLayout>
   );

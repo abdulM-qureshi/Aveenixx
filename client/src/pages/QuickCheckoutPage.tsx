@@ -1,0 +1,538 @@
+import { useState, useEffect } from 'react';
+import { useLocation } from 'wouter';
+import { useQuery, useMutation } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
+import { useToast } from '@/hooks/use-toast';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Separator } from '@/components/ui/separator';
+import { Badge } from '@/components/ui/badge';
+import { Checkbox } from '@/components/ui/checkbox';
+import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
+import {
+  ArrowLeft,
+  Shield,
+  Truck,
+  CreditCard,
+  MapPin,
+  Clock,
+  CheckCircle,
+  AlertCircle
+} from 'lucide-react';
+
+interface QuickCheckoutFormData {
+  email: string;
+  shippingAddress: {
+    fullName: string;
+    address: string;
+    city: string;
+    state: string;
+    zipCode: string;
+    phone: string;
+  };
+  billingAddress: {
+    fullName: string;
+    address: string;
+    city: string;
+    state: string;
+    zipCode: string;
+    phone: string;
+  };
+  shippingMethod: string;
+  paymentMethod: string;
+  saveAddress: boolean;
+  sameAsBilling: boolean;
+}
+
+const shippingOptions = [
+  { id: "standard", name: "Standard Shipping", price: 9.99, time: "5-7 business days", description: "Free on orders over $50" },
+  { id: "express", name: "Express Shipping", price: 19.99, time: "2-3 business days", description: "Faster delivery" },
+  { id: "overnight", name: "Overnight Shipping", price: 29.99, time: "1 business day", description: "Next day delivery" }
+];
+
+const paymentMethods = [
+  { id: "card", name: "Credit/Debit Card", icon: CreditCard, description: "Visa, Mastercard, American Express" },
+  { id: "paypal", name: "PayPal", icon: "💳", description: "Pay with your PayPal account" },
+  { id: "apple", name: "Apple Pay", icon: "🍎", description: "Touch ID or Face ID" },
+  { id: "google", name: "Google Pay", icon: "🌐", description: "Pay with Google" }
+];
+
+export default function QuickCheckoutPage() {
+  const [, navigate] = useLocation();
+  const { toast } = useToast();
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  // Get product and quantity from session storage (set by Buy Now Modal)
+  const [productData, setProductData] = useState<any>(null);
+  const [quantity, setQuantity] = useState(1);
+
+  useEffect(() => {
+    // Get buy now product data from session storage
+    const buyNowProduct = JSON.parse(sessionStorage.getItem('buyNowProduct') || 'null');
+    if (buyNowProduct) {
+      setProductData(buyNowProduct);
+      setQuantity(buyNowProduct.quantity || 1);
+    } else {
+      // Redirect back to home if no product data
+      navigate('/');
+    }
+  }, [navigate]);
+
+  const [formData, setFormData] = useState<QuickCheckoutFormData>({
+    email: '',
+    shippingAddress: {
+      fullName: '',
+      address: '',
+      city: '',
+      state: '',
+      zipCode: '',
+      phone: ''
+    },
+    billingAddress: {
+      fullName: '',
+      address: '',
+      city: '',
+      state: '',
+      zipCode: '',
+      phone: ''
+    },
+    shippingMethod: 'standard',
+    paymentMethod: 'card',
+    saveAddress: false,
+    sameAsBilling: true
+  });
+
+  // Use product data from session storage instead of API call
+  const product = productData;
+  const productLoading = !productData;
+
+  const createOrderMutation = useMutation({
+    mutationFn: async (orderData: any) => {
+      return await apiRequest('/api/orders', {
+        method: 'POST',
+        body: JSON.stringify(orderData)
+      });
+    },
+    onSuccess: (data) => {
+      navigate(`/order/confirmation/${data.orderId}`);
+    },
+    onError: (error) => {
+      toast({
+        title: "Order Error",
+        description: "Failed to create order. Please try again.",
+        variant: "destructive",
+      });
+      setIsProcessing(false);
+    }
+  });
+
+  const updateFormData = (field: string, value: any) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const updateShippingAddress = (field: string, value: string) => {
+    setFormData(prev => ({
+      ...prev,
+      shippingAddress: {
+        ...prev.shippingAddress,
+        [field]: value
+      }
+    }));
+    
+    // Auto-sync billing address if same as shipping
+    if (formData.sameAsBilling) {
+      setFormData(prev => ({
+        ...prev,
+        billingAddress: {
+          ...prev.shippingAddress,
+          [field]: value
+        }
+      }));
+    }
+  };
+
+  const handleSameAsBilling = (checked: boolean) => {
+    setFormData(prev => ({
+      ...prev,
+      sameAsBilling: checked,
+      billingAddress: checked ? prev.shippingAddress : prev.billingAddress
+    }));
+  };
+
+  const handleSubmit = async () => {
+    if (!formData.email || !formData.shippingAddress.fullName || !formData.shippingAddress.address) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all required fields.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsProcessing(true);
+
+    const orderData = {
+      items: [{
+        productId: product.id,
+        quantity: quantity,
+        price: product.price
+      }],
+      customer: { email: formData.email },
+      shipping: {
+        address: formData.shippingAddress,
+        method: formData.shippingMethod,
+        cost: calculateShippingCost()
+      },
+      billing: {
+        address: formData.sameAsBilling ? formData.shippingAddress : formData.billingAddress
+      },
+      payment: {
+        method: formData.paymentMethod
+      },
+      totals: {
+        subtotal: calculateSubtotal(),
+        shipping: calculateShippingCost(),
+        tax: calculateTax(),
+        total: calculateTotal()
+      },
+      quickCheckout: true
+    };
+
+    createOrderMutation.mutate(orderData);
+  };
+
+  const calculateSubtotal = () => product ? product.price * quantity : 0;
+  const calculateShippingCost = () => {
+    const option = shippingOptions.find(opt => opt.id === formData.shippingMethod);
+    const subtotal = calculateSubtotal();
+    return option && !(option.id === 'standard' && subtotal > 50) ? option.price : 0;
+  };
+  const calculateTax = () => calculateSubtotal() * 0.08;
+  const calculateTotal = () => calculateSubtotal() + calculateShippingCost() + calculateTax();
+
+  if (productLoading) {
+    return (
+      <MainEcommerceLayout>
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-yellow-500 mx-auto mb-4"></div>
+            <p className="text-gray-600 dark:text-gray-400">Loading product details...</p>
+          </div>
+        </div>
+      </MainEcommerceLayout>
+    );
+  }
+
+  if (!product) {
+    return (
+      <MainEcommerceLayout>
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+          <div className="text-center">
+            <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-4" />
+            <p className="text-gray-600 dark:text-gray-400">Product not found</p>
+            <Button onClick={() => navigate('/')} className="mt-4">
+              Return Home
+            </Button>
+          </div>
+        </div>
+      </MainEcommerceLayout>
+    );
+  }
+
+  return (
+    <MainEcommerceLayout>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="max-w-6xl mx-auto px-4">
+          {/* Header */}
+          <div className="flex items-center gap-4 mb-6">
+            <Button variant="outline" size="sm" onClick={() => navigate(-1)}>
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back
+            </Button>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Quick Checkout</h1>
+            <Badge className="bg-blue-100 text-blue-800">Express Purchase</Badge>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Left Column - Forms */}
+            <div className="lg:col-span-2 space-y-6">
+              
+              {/* Contact Information */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <MapPin className="w-5 h-5" />
+                    Contact Information
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <Label htmlFor="email">Email Address *</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => updateFormData('email', e.target.value)}
+                      placeholder="your@email.com"
+                      required
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Shipping Address */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Truck className="w-5 h-5" />
+                    Shipping Address
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="fullName">Full Name *</Label>
+                      <Input
+                        id="fullName"
+                        value={formData.shippingAddress.fullName}
+                        onChange={(e) => updateShippingAddress('fullName', e.target.value)}
+                        placeholder="John Doe"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="phone">Phone Number</Label>
+                      <Input
+                        id="phone"
+                        value={formData.shippingAddress.phone}
+                        onChange={(e) => updateShippingAddress('phone', e.target.value)}
+                        placeholder="(555) 123-4567"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <Label htmlFor="address">Street Address *</Label>
+                    <Input
+                      id="address"
+                      value={formData.shippingAddress.address}
+                      onChange={(e) => updateShippingAddress('address', e.target.value)}
+                      placeholder="123 Main Street"
+                      required
+                    />
+                  </div>
+                  <div className="grid grid-cols-3 gap-4">
+                    <div>
+                      <Label htmlFor="city">City *</Label>
+                      <Input
+                        id="city"
+                        value={formData.shippingAddress.city}
+                        onChange={(e) => updateShippingAddress('city', e.target.value)}
+                        placeholder="New York"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="state">State *</Label>
+                      <Input
+                        id="state"
+                        value={formData.shippingAddress.state}
+                        onChange={(e) => updateShippingAddress('state', e.target.value)}
+                        placeholder="NY"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="zipCode">ZIP Code *</Label>
+                      <Input
+                        id="zipCode"
+                        value={formData.shippingAddress.zipCode}
+                        onChange={(e) => updateShippingAddress('zipCode', e.target.value)}
+                        placeholder="10001"
+                        required
+                      />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Shipping Method */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Clock className="w-5 h-5" />
+                    Shipping Method
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <RadioGroup 
+                    value={formData.shippingMethod} 
+                    onValueChange={(value) => updateFormData('shippingMethod', value)}
+                  >
+                    {shippingOptions.map((option) => (
+                      <div key={option.id} className="flex items-center space-x-2 p-3 border rounded-lg">
+                        <RadioGroupItem value={option.id} id={option.id} />
+                        <div className="flex-1 flex justify-between items-center">
+                          <div>
+                            <Label htmlFor={option.id}>{option.name}</Label>
+                            <p className="text-sm text-gray-500">{option.time}</p>
+                            <p className="text-xs text-gray-400">{option.description}</p>
+                          </div>
+                          <div className="text-right">
+                            {option.id === 'standard' && calculateSubtotal() > 50 ? (
+                              <span className="text-green-600 font-medium">FREE</span>
+                            ) : (
+                              <span className="font-medium">${option.price.toFixed(2)}</span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </RadioGroup>
+                </CardContent>
+              </Card>
+
+              {/* Payment Method */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <CreditCard className="w-5 h-5" />
+                    Payment Method
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <RadioGroup 
+                    value={formData.paymentMethod} 
+                    onValueChange={(value) => updateFormData('paymentMethod', value)}
+                  >
+                    {paymentMethods.map((method) => (
+                      <div key={method.id} className="flex items-center space-x-2 p-3 border rounded-lg">
+                        <RadioGroupItem value={method.id} id={method.id} />
+                        <div className="flex items-center gap-3">
+                          {typeof method.icon === 'string' ? (
+                            <span className="text-2xl">{method.icon}</span>
+                          ) : (
+                            <method.icon className="w-6 h-6" />
+                          )}
+                          <div>
+                            <Label htmlFor={method.id}>{method.name}</Label>
+                            <p className="text-sm text-gray-500">{method.description}</p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </RadioGroup>
+
+                  {formData.paymentMethod === 'card' && (
+                    <div className="space-y-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="col-span-2">
+                          <Label htmlFor="cardNumber">Card Number</Label>
+                          <Input
+                            id="cardNumber"
+                            placeholder="1234 5678 9012 3456"
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="expiry">Expiry Date</Label>
+                          <Input
+                            id="expiry"
+                            placeholder="MM/YY"
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="cvv">CVV</Label>
+                          <Input
+                            id="cvv"
+                            placeholder="123"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Right Column - Order Summary */}
+            <div className="lg:col-span-1">
+              <Card className="sticky top-4">
+                <CardHeader>
+                  <CardTitle>Order Summary</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {/* Product */}
+                  <div className="flex gap-3">
+                    <img 
+                      src={product.image} 
+                      alt={product.name}
+                      className="w-16 h-16 object-cover rounded-lg"
+                    />
+                    <div className="flex-1">
+                      <h3 className="font-medium text-sm line-clamp-2">{product.name}</h3>
+                      <p className="text-xs text-gray-500">{product.brand}</p>
+                      <p className="text-sm font-semibold">${product.price.toFixed(2)} × {quantity}</p>
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  {/* Order totals */}
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span>Subtotal</span>
+                      <span>${calculateSubtotal().toFixed(2)}</span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span>Shipping</span>
+                      <span>{calculateShippingCost() > 0 ? `$${calculateShippingCost().toFixed(2)}` : 'FREE'}</span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span>Tax</span>
+                      <span>${calculateTax().toFixed(2)}</span>
+                    </div>
+                    <Separator />
+                    <div className="flex justify-between font-bold text-lg">
+                      <span>Total</span>
+                      <span>${calculateTotal().toFixed(2)}</span>
+                    </div>
+                  </div>
+
+                  {/* Security badge */}
+                  <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
+                    <div className="flex items-center gap-2 text-blue-700 dark:text-blue-300">
+                      <Shield className="w-4 h-4" />
+                      <span className="text-xs">Secure checkout protected by SSL</span>
+                    </div>
+                  </div>
+
+                  {/* Submit button */}
+                  <Button 
+                    onClick={handleSubmit}
+                    disabled={isProcessing || createOrderMutation.isPending}
+                    className="w-full bg-yellow-500 hover:bg-yellow-600"
+                  >
+                    {isProcessing || createOrderMutation.isPending ? (
+                      'Processing...'
+                    ) : (
+                      `Complete Purchase - $${calculateTotal().toFixed(2)}`
+                    )}
+                  </Button>
+
+                  <p className="text-xs text-gray-500 text-center">
+                    By placing this order, you agree to our Terms of Service and Privacy Policy
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </div>
+    </MainEcommerceLayout>
+  );
+}

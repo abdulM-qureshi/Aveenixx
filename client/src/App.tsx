@@ -20,7 +20,12 @@ import Success from "@/pages/Success";
 import StripeCheckout from "@/pages/StripeCheckout";
 import PayPalCheckout from "@/pages/PayPalCheckout";
 import OrderConfirmationPage from "@/pages/OrderConfirmationPage";
+import OrderConfirmationPageNew from "@/pages/OrderConfirmationPageNew";
 import ThankYouPage from "@/pages/ThankYouPage";
+import QuickCheckoutPage from "@/pages/QuickCheckoutPage";
+import AddressSelectionPage from "@/pages/AddressSelectionPage";
+import PaymentMethodPage from "@/pages/PaymentMethodPage";
+import OrderReviewPage from "@/pages/OrderReviewPage";
 import CategoriesPage from "@/pages/CategoriesPage";
 import CategoryPage from "@/pages/CategoryPage";
 import ShopPage from "@/pages/ShopPage";
@@ -106,11 +111,16 @@ function Router() {
       <Route path="/products/:id" component={ProductDetailPage} />
       <Route path="/cart" component={CartPage} />
       <Route path="/checkout" component={CheckoutPage} />
+      <Route path="/checkout/quick" component={QuickCheckoutPage} />
+      <Route path="/checkout/address" component={AddressSelectionPage} />
+      <Route path="/checkout/payment" component={PaymentMethodPage} />
+      <Route path="/checkout/review" component={OrderReviewPage} />
       <Route path="/checkout/success" component={CheckoutSuccessPage} />
       <Route path="/stripe-checkout" component={StripeCheckout} />
       <Route path="/paypal-checkout" component={PayPalCheckout} />
       <Route path="/success" component={Success} />
-      <Route path="/order/confirmation/:orderId" component={OrderConfirmationPage} />
+      <Route path="/order/confirmation/:orderId" component={OrderConfirmationPageNew} />
+      <Route path="/order/legacy/:orderId" component={OrderConfirmationPage} />
       <Route path="/thank-you" component={ThankYouPage} />
 
       <Route path="/categories" component={CategoriesPage} />
