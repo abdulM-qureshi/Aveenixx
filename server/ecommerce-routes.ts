@@ -296,19 +296,51 @@ export function registerEcommerceRoutes(app: Express) {
   // CART ROUTES
 
   // Get user's cart (supports guest carts via session)
-  app.get("/api/cart", async (req, res) => {
+  app.get("/api/cart", async (req: any, res: any) => {
     try {
-      let cart = [];
+      let cartItems = [];
       
       if (req.user?.id) {
         // Authenticated user - get from database
-        cart = await storage.getCart(req.user.id);
+        const dbCart = await storage.getCart(req.user.id);
+        
+        // Fetch product details for each cart item
+        for (const cartItem of dbCart) {
+          try {
+            const product = await storage.getProduct(cartItem.productId);
+            if (product) {
+              cartItems.push({
+                ...cartItem,
+                name: product.name,
+                price: parseFloat(product.price || '0'),
+                image: product.images?.[0] || '/placeholder-image.jpg'
+              });
+            }
+          } catch (err) {
+            console.error('Error fetching product for cart item:', cartItem.productId, err);
+          }
+        }
       } else {
-        // Guest user - get from session
-        cart = req.session?.guestCart || [];
+        // Guest user - get from session and enrich with product data
+        const sessionCart = req.session?.guestCart || [];
+        
+        for (const cartItem of sessionCart) {
+          try {
+            const product = await storage.getProduct(cartItem.productId);
+            if (product) {
+              cartItems.push({
+                ...cartItem,
+                name: product.name,
+                price: parseFloat(product.price || '0'),
+                image: product.images?.[0] || '/placeholder-image.jpg'
+              });
+            }
+          } catch (err) {
+            console.error('Error fetching product for cart item:', cartItem.productId, err);
+          }
+        }
       }
-      
-      res.json(cart);
+      res.json(cartItems);
     } catch (error) {
       console.error('Cart API Error:', error);
       res.status(500).json({ error: "Failed to fetch cart" });
