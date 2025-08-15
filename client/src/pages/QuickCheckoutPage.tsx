@@ -111,10 +111,8 @@ export default function QuickCheckoutPage() {
 
   const createOrderMutation = useMutation({
     mutationFn: async (orderData: any) => {
-      return await apiRequest('/api/orders', {
-        method: 'POST',
-        body: JSON.stringify(orderData)
-      });
+      const response = await apiRequest('POST', '/api/orders', orderData);
+      return await response.json();
     },
     onSuccess: (data) => {
       navigate(`/order/confirmation/${data.orderId}`);
