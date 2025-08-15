@@ -41,6 +41,9 @@ export function ReviewsList({ productId }: ReviewsListProps) {
     queryFn: () => apiRequest(`/api/products/${productId}/reviews`),
   });
 
+  // Initialize reviewsArray first for consistent access
+  const reviewsArray = Array.isArray(reviews) ? reviews : [];
+
   const voteOnReviewMutation = useMutation({
     mutationFn: async ({ reviewId, voteType }: { reviewId: number; voteType: 'helpful' | 'unhelpful' }) => {
       const response = await fetch(`/api/reviews/${reviewId}/vote`, {
@@ -143,7 +146,6 @@ export function ReviewsList({ productId }: ReviewsListProps) {
   }
 
   // Filter and sort reviews
-  const reviewsArray = Array.isArray(reviews) ? reviews : [];
   let filteredReviews = reviewsArray.filter((review: Review) => review.moderationStatus === 'approved');
   
   // Apply filters
