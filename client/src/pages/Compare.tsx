@@ -47,21 +47,26 @@ export default function Compare() {
   // Fetch all products from API for search
   const { data: allProducts = [], isLoading } = useQuery({
     queryKey: ['/api/products'],
-    select: (data: any[]) => data.map(product => ({
-      id: product.id,
-      name: product.name,
-      brand: product.brand || 'Unknown Brand',
-      price: Number(product.price) || 0,
-      originalPrice: Number(product.originalPrice) || undefined,
-      rating: Number(product.rating) || 0,
-      reviewCount: Number(product.reviewCount) || 0,
-      image: product.image || '/api/placeholder/400/400',
-      category: product.category || 'Uncategorized',
-      features: product.features || {},
-      specifications: product.specifications || {},
-      availability: product.availability || 'in-stock',
-      shippingInfo: product.shippingInfo || 'Standard shipping available'
-    }))
+    select: (data: any[]) => data.map(product => {
+      // Create a placeholder image URL based on the product name
+      const fallbackImage = `https://images.unsplash.com/400x400/?${encodeURIComponent(product.name?.slice(0, 30) || 'product')}`;
+      
+      return {
+        id: product.id,
+        name: product.name,
+        brand: product.brand || 'Unknown Brand',
+        price: Number(product.price) || 0,
+        originalPrice: Number(product.originalPrice) || undefined,
+        rating: Number(product.rating) || 0,
+        reviewCount: Number(product.reviewCount) || 0,
+        image: product.image || fallbackImage,
+        category: product.category || 'Uncategorized',
+        features: product.features || {},
+        specifications: product.specifications || {},
+        availability: product.availability || 'in-stock',
+        shippingInfo: product.shippingInfo || 'Standard shipping available'
+      };
+    })
   });
 
   // Load compare list from localStorage on mount
@@ -208,15 +213,33 @@ export default function Compare() {
                       className="flex items-center gap-2 p-2 border rounded hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer"
                       onClick={() => addProduct(product)}
                     >
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        className="w-8 h-8 object-cover rounded"
-                        onError={(e) => {
-                          const target = e.target as HTMLImageElement;
-                          target.src = '/api/placeholder/400/400';
-                        }}
-                      />
+                      <div className="w-8 h-8 bg-gray-100 rounded flex items-center justify-center">
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          className="w-8 h-8 object-cover rounded"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.style.display = 'none';
+                            const parent = target.parentElement;
+                            if (parent && !parent.querySelector('.fallback-icon')) {
+                              const fallback = document.createElement('div');
+                              fallback.className = 'fallback-icon text-gray-400 text-xs';
+                              fallback.textContent = '📦';
+                              parent.appendChild(fallback);
+                            }
+                          }}
+                          onLoad={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.style.display = 'block';
+                            const parent = target.parentElement;
+                            const fallback = parent?.querySelector('.fallback-icon');
+                            if (fallback) {
+                              fallback.remove();
+                            }
+                          }}
+                        />
+                      </div>
                       <div className="flex-1 min-w-0">
                         <h4 className="font-medium truncate text-xs">{product.name}</h4>
                         <p className="text-blue-600 dark:text-blue-400 font-semibold text-xs">
@@ -251,15 +274,33 @@ export default function Compare() {
                     <X className="h-3 w-3" />
                   </Button>
                   <div className="text-center space-y-2">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="w-16 h-16 object-cover rounded mx-auto"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = '/api/placeholder/400/400';
-                      }}
-                    />
+                    <div className="w-16 h-16 mx-auto bg-gray-100 rounded flex items-center justify-center">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-16 h-16 object-cover rounded"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.style.display = 'none';
+                          const parent = target.parentElement;
+                          if (parent && !parent.querySelector('.fallback-text')) {
+                            const fallback = document.createElement('div');
+                            fallback.className = 'fallback-text text-xs text-gray-500 text-center px-1';
+                            fallback.textContent = product.name.slice(0, 20) + '...';
+                            parent.appendChild(fallback);
+                          }
+                        }}
+                        onLoad={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.style.display = 'block';
+                          const parent = target.parentElement;
+                          const fallback = parent?.querySelector('.fallback-text');
+                          if (fallback) {
+                            fallback.remove();
+                          }
+                        }}
+                      />
+                    </div>
                     <div>
                       <h3 className="font-medium text-xs text-gray-900 dark:text-white line-clamp-2 mb-1">
                         {product.name}
