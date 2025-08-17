@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation, Link } from "wouter";
 import { Plus, Minus, Trash2, ShoppingCart, Heart, Gift, Truck, Calculator, Tag, ArrowRight, Home, ChevronRight, Clock, CheckCircle, AlertCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -83,7 +83,7 @@ interface PromoCode {
 }
 
 function CartContent() {
-  const { cartItems: cart, updateQuantity: updateCartQuantity, removeFromCart } = useCart();
+  const { cartItems: cart, updateQuantity: updateCartQuantity, removeFromCart, addToCart } = useCart();
   const [, navigate] = useLocation();
   const [promoCode, setPromoCode] = useState("");
   const [appliedPromo, setAppliedPromo] = useState<PromoCode | null>(null);
@@ -92,6 +92,36 @@ function CartContent() {
   const [savedItems, setSavedItems] = useState<any[]>([]);
   const { toast } = useToast();
   const queryClient = useQueryClient();
+
+  // Handle session storage data from checkout page
+  useEffect(() => {
+    const checkoutData = sessionStorage.getItem('addToCartFromCheckout');
+    if (checkoutData) {
+      try {
+        const { product, quantity } = JSON.parse(checkoutData);
+        
+        // Add product to cart
+        addToCart({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          sku: product.sku || product.id,
+          brand: product.brand
+        }, quantity);
+
+        // Clear session storage
+        sessionStorage.removeItem('addToCartFromCheckout');
+        
+        toast({
+          title: "Product Added to Cart",
+          description: `${product.name} has been added to your cart for editing.`,
+        });
+      } catch (error) {
+        console.error('Error adding product from checkout:', error);
+      }
+    }
+  }, [addToCart, toast]);
 
   const updateQuantity = async (id: string, delta: number) => {
     const item = cart.find(item => item.id === id);

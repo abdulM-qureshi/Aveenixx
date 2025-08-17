@@ -246,13 +246,40 @@ export default function QuickCheckoutPage() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
         <div className="max-w-6xl mx-auto px-4">
           {/* Header */}
-          <div className="flex items-center gap-4 mb-6">
-            <Button variant="outline" size="sm" onClick={() => navigate(-1)}>
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back
-            </Button>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Quick Checkout</h1>
-            <Badge className="bg-blue-100 text-blue-800">Express Purchase</Badge>
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-4">
+              <Button variant="outline" size="sm" onClick={() => navigate(-1)}>
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back
+              </Button>
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Quick Checkout</h1>
+              <Badge className="bg-blue-100 text-blue-800">Express Purchase</Badge>
+            </div>
+            <div className="flex items-center gap-3">
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => navigate('/cart')}
+                className="text-blue-600 border-blue-600 hover:bg-blue-50"
+              >
+                View Full Cart
+              </Button>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => {
+                  // Add current product to cart and go to cart page
+                  sessionStorage.setItem('addToCartFromCheckout', JSON.stringify({
+                    product: productData,
+                    quantity: quantity
+                  }));
+                  navigate('/cart');
+                }}
+                className="text-green-600 border-green-600 hover:bg-green-50"
+              >
+                Add to Cart & Edit
+              </Button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -472,7 +499,28 @@ export default function QuickCheckoutPage() {
                     <div className="flex-1">
                       <h3 className="font-medium text-sm line-clamp-2">{product.name}</h3>
                       <p className="text-xs text-gray-500">{product.brand}</p>
-                      <p className="text-sm font-semibold">${product.price.toFixed(2)} × {quantity}</p>
+                      <div className="flex items-center justify-between mt-1">
+                        <p className="text-sm font-semibold">${product.price.toFixed(2)} × {quantity}</p>
+                        <div className="flex items-center gap-1">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                            className="h-6 w-6 p-0"
+                          >
+                            -
+                          </Button>
+                          <span className="w-8 text-center text-sm">{quantity}</span>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setQuantity(quantity + 1)}
+                            className="h-6 w-6 p-0"
+                          >
+                            +
+                          </Button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
