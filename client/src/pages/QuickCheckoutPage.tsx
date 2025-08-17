@@ -118,7 +118,7 @@ export default function QuickCheckoutPage() {
 
   // Use product data from session storage instead of API call
   const product = productData;
-  const productLoading = !productData;
+  const productLoading = !useFullCart && !productData;
 
   const createOrderMutation = useMutation({
     mutationFn: async (orderData: any) => {
@@ -252,7 +252,7 @@ export default function QuickCheckoutPage() {
     );
   }
 
-  if (!product) {
+  if (!useFullCart && !product) {
     return (
       <MainEcommerceLayout>
         <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
