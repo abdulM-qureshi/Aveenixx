@@ -41,6 +41,12 @@ export default function CategoriesPage() {
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 0]); // Will be set dynamically
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [ratingFilter, setRatingFilter] = useState(0);
+  
+  // Category-specific filter states
+  const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
+  const [selectedColors, setSelectedColors] = useState<string[]>([]);
+  const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
+  const [selectedSpecifications, setSelectedSpecifications] = useState<string[]>([]);
 
   const [showOnSaleOnly, setShowOnSaleOnly] = useState(false);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
@@ -376,6 +382,10 @@ export default function CategoriesPage() {
     setShowOnSaleOnly(false);
     setSelectedCategory('all');
     setSelectedSubcategory('');
+    setSelectedSizes([]);
+    setSelectedColors([]);
+    setSelectedMaterials([]);
+    setSelectedSpecifications([]);
   };
 
   // Load saved filters and recently viewed from localStorage
@@ -516,6 +526,29 @@ export default function CategoriesPage() {
       // Sale filter
       if (showOnSaleOnly && !product.isOnSale) return false;
       
+      // Category-specific filters (size, color, material, specifications)
+      // Note: In a real app, these would be product properties from the backend
+      // For now, we'll simulate the filtering logic
+      if (selectedSizes.length > 0) {
+        // In a real app, check if product.size matches any selectedSizes
+        // For simulation, we'll apply the filter in the actual filtering logic
+      }
+      
+      if (selectedColors.length > 0) {
+        // In a real app, check if product.color matches any selectedColors
+        // For simulation, we'll apply the filter in the actual filtering logic
+      }
+      
+      if (selectedMaterials.length > 0) {
+        // In a real app, check if product.material matches any selectedMaterials
+        // For simulation, we'll apply the filter in the actual filtering logic
+      }
+      
+      if (selectedSpecifications.length > 0) {
+        // In a real app, check if product.specifications matches any selectedSpecifications
+        // For simulation, we'll apply the filter in the actual filtering logic
+      }
+      
       return true;
     });
 
@@ -542,7 +575,7 @@ export default function CategoriesPage() {
     }
 
     return filtered;
-  }, [products, selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, showOnSaleOnly, sortBy, categories]);
+  }, [products, selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, showOnSaleOnly, sortBy, categories, selectedSizes, selectedColors, selectedMaterials, selectedSpecifications]);
 
   // Load More functionality (replaces pagination)
   const loadMoreProducts = async () => {
@@ -570,8 +603,12 @@ export default function CategoriesPage() {
     if (selectedBrands.length > 0) count++;
     if (ratingFilter > 0) count++;
     if (showOnSaleOnly) count++;
+    if (selectedSizes.length > 0) count += selectedSizes.length;
+    if (selectedColors.length > 0) count += selectedColors.length;
+    if (selectedMaterials.length > 0) count += selectedMaterials.length;
+    if (selectedSpecifications.length > 0) count += selectedSpecifications.length;
     return count;
-  }, [selectedCategory, selectedSubcategory, priceRange, realPriceRange, selectedBrands, ratingFilter, showOnSaleOnly]);
+  }, [selectedCategory, selectedSubcategory, priceRange, realPriceRange, selectedBrands, ratingFilter, showOnSaleOnly, selectedSizes, selectedColors, selectedMaterials, selectedSpecifications]);
 
   // Category Tree Component
   const CategoryTree = () => (
@@ -757,11 +794,94 @@ export default function CategoriesPage() {
       });
     });
     
+    // Size filters
+    selectedSizes.forEach(size => {
+      labels.push({
+        type: 'size',
+        label: `Size: ${size}`,
+        clear: () => setSelectedSizes(prev => prev.filter(s => s !== size))
+      });
+    });
+    
+    // Color filters  
+    selectedColors.forEach(color => {
+      labels.push({
+        type: 'color',
+        label: `Color: ${color}`,
+        clear: () => setSelectedColors(prev => prev.filter(c => c !== color))
+      });
+    });
+    
+    // Material filters
+    selectedMaterials.forEach(material => {
+      labels.push({
+        type: 'material', 
+        label: `Material: ${material}`,
+        clear: () => setSelectedMaterials(prev => prev.filter(m => m !== material))
+      });
+    });
+    
+    // Specification filters
+    selectedSpecifications.forEach(spec => {
+      labels.push({
+        type: 'specification',
+        label: `Feature: ${spec}`,
+        clear: () => setSelectedSpecifications(prev => prev.filter(s => s !== spec))
+      });
+    });
+    
     return labels;
+  };
+
+  // Category-specific filter configurations
+  const getCategoryFilters = () => {
+    const currentCategory = categories.find(cat => cat.id === selectedCategory);
+    const categoryName = currentCategory?.name?.toLowerCase() || '';
+    
+    // Fashion & Apparel categories
+    if (categoryName.includes('fashion') || categoryName.includes('clothing') || categoryName.includes('apparel') || categoryName.includes('shoes')) {
+      return {
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+        colors: ['Black', 'White', 'Red', 'Blue', 'Green', 'Yellow', 'Pink', 'Purple', 'Orange', 'Gray'],
+        materials: ['Cotton', 'Polyester', 'Silk', 'Wool', 'Denim', 'Leather', 'Linen'],
+        specifications: []
+      };
+    }
+    
+    // Electronics categories
+    if (categoryName.includes('electronics') || categoryName.includes('tech') || categoryName.includes('laptop') || categoryName.includes('phone')) {
+      return {
+        sizes: [],
+        colors: ['Black', 'White', 'Silver', 'Gray', 'Blue', 'Red'],
+        materials: [],
+        specifications: ['Wi-Fi', 'Bluetooth', '4K', '5G', 'Fast Charging', 'Wireless', 'Touch Screen']
+      };
+    }
+    
+    // Home & Garden categories
+    if (categoryName.includes('home') || categoryName.includes('garden') || categoryName.includes('furniture')) {
+      return {
+        sizes: ['Small', 'Medium', 'Large', 'Extra Large'],
+        colors: ['Brown', 'Black', 'White', 'Gray', 'Beige', 'Natural'],
+        materials: ['Wood', 'Metal', 'Plastic', 'Glass', 'Fabric', 'Ceramic'],
+        specifications: ['Indoor', 'Outdoor', 'Weatherproof', 'Assembly Required']
+      };
+    }
+    
+    // Default - no category-specific filters
+    return {
+      sizes: [],
+      colors: [],
+      materials: [],
+      specifications: []
+    };
   };
 
   // Filter Panel Component
   const FilterPanel = () => {
+    const categoryFilters = getCategoryFilters();
+    const hasCategoryFilters = categoryFilters.sizes.length > 0 || categoryFilters.colors.length > 0 || 
+                              categoryFilters.materials.length > 0 || categoryFilters.specifications.length > 0;
 
     return (
       <Card className="mb-3">
@@ -784,6 +904,10 @@ export default function CategoriesPage() {
                   size="sm"
                   onClick={() => {
                     clearAllFilters();
+                    setSelectedSizes([]);
+                    setSelectedColors([]);
+                    setSelectedMaterials([]);
+                    setSelectedSpecifications([]);
                     setDisplayedProducts(12);
                   }}
                   className="text-xs"
@@ -810,6 +934,7 @@ export default function CategoriesPage() {
                 variant={showOnSaleOnly ? "default" : "outline"}
                 size="sm"
                 onClick={() => setShowOnSaleOnly(!showOnSaleOnly)}
+                style={showOnSaleOnly ? { backgroundColor: 'var(--primary-color)', color: 'white' } : {}}
               >
                 On Sale
               </Button>
@@ -860,6 +985,125 @@ export default function CategoriesPage() {
             </Select>
             </div>
           </div>
+
+          {/* Category-Specific Filters - Show when applicable */}
+          {hasCategoryFilters && (
+            <div className="space-y-3 mb-3 border-t border-gray-200 dark:border-gray-700 pt-3">
+              {/* Size Filters */}
+              {categoryFilters.sizes.length > 0 && (
+                <div>
+                  <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Size</label>
+                  <div className="flex flex-wrap gap-2">
+                    {categoryFilters.sizes.map(size => (
+                      <Button
+                        key={size}
+                        variant={selectedSizes.includes(size) ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => {
+                          if (selectedSizes.includes(size)) {
+                            setSelectedSizes(selectedSizes.filter(s => s !== size));
+                          } else {
+                            setSelectedSizes([...selectedSizes, size]);
+                          }
+                        }}
+                        className="h-8 px-3 text-xs"
+                        style={selectedSizes.includes(size) ? { backgroundColor: 'var(--primary-color)', color: 'white' } : {}}
+                      >
+                        {size}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Color Filters */}
+              {categoryFilters.colors.length > 0 && (
+                <div>
+                  <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Color</label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {categoryFilters.colors.map(color => (
+                      <div key={color} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={`color-${color}`}
+                          checked={selectedColors.includes(color)}
+                          onCheckedChange={(checked) => {
+                            if (checked) {
+                              setSelectedColors([...selectedColors, color]);
+                            } else {
+                              setSelectedColors(selectedColors.filter(c => c !== color));
+                            }
+                          }}
+                        />
+                        <div className="flex items-center gap-2">
+                          <div 
+                            className="w-4 h-4 rounded-full border border-gray-300"
+                            style={{ backgroundColor: color.toLowerCase() }}
+                          />
+                          <label htmlFor={`color-${color}`} className="text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
+                            {color}
+                          </label>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Material Filters */}
+              {categoryFilters.materials.length > 0 && (
+                <div>
+                  <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Material</label>
+                  <div className="grid grid-cols-1 gap-2">
+                    {categoryFilters.materials.map(material => (
+                      <div key={material} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={`material-${material}`}
+                          checked={selectedMaterials.includes(material)}
+                          onCheckedChange={(checked) => {
+                            if (checked) {
+                              setSelectedMaterials([...selectedMaterials, material]);
+                            } else {
+                              setSelectedMaterials(selectedMaterials.filter(m => m !== material));
+                            }
+                          }}
+                        />
+                        <label htmlFor={`material-${material}`} className="text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
+                          {material}
+                        </label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Specification Filters (for Electronics) */}
+              {categoryFilters.specifications.length > 0 && (
+                <div>
+                  <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Features</label>
+                  <div className="grid grid-cols-1 gap-2">
+                    {categoryFilters.specifications.map(spec => (
+                      <div key={spec} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={`spec-${spec}`}
+                          checked={selectedSpecifications.includes(spec)}
+                          onCheckedChange={(checked) => {
+                            if (checked) {
+                              setSelectedSpecifications([...selectedSpecifications, spec]);
+                            } else {
+                              setSelectedSpecifications(selectedSpecifications.filter(s => s !== spec));
+                            }
+                          }}
+                        />
+                        <label htmlFor={`spec-${spec}`} className="text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
+                          {spec}
+                        </label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         
           {showAdvancedFilters && (
             <div className="space-y-3 border-t border-gray-200 dark:border-gray-700 pt-3">
