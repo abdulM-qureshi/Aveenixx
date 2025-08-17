@@ -1,20 +1,16 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { 
   Bell, 
   Filter, 
   Check, 
-  X, 
-  Archive, 
-  Trash2, 
   CheckCircle, 
+  X, 
+  ShoppingCart, 
   AlertTriangle, 
-  Info, 
-  Star,
-  Package,
-  Shield,
-  Tag,
-  Clock,
-  ChevronDown,
+  Shield, 
+  Star, 
+  CreditCard, 
   Settings
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -70,67 +66,23 @@ const mockNotifications: Notification[] = [
     important: false,
     actionable: true,
     category: 'Inventory'
-  },
-  {
-    id: '4',
-    type: 'security',
-    title: 'New Login Detected',
-    message: 'Someone signed in to your account from New York, NY. If this wasn\'t you, please secure your account.',
-    time: '2 days ago',
-    read: false,
-    important: true,
-    actionable: true,
-    category: 'Security'
-  },
-  {
-    id: '5',
-    type: 'payment',
-    title: 'Payment Confirmation',
-    message: 'Payment of $299.99 has been processed for Order #ORD-2024-002.',
-    time: '3 days ago',
-    read: true,
-    important: false,
-    actionable: false,
-    category: 'Payments'
-  },
-  {
-    id: '6',
-    type: 'system',
-    title: 'System Maintenance Scheduled',
-    message: 'Scheduled maintenance will occur on Sunday, 2:00 AM - 4:00 AM EST. Services may be temporarily unavailable.',
-    time: '1 week ago',
-    read: true,
-    important: false,
-    actionable: false,
-    category: 'System'
-  },
-  {
-    id: '7',
-    type: 'review',
-    title: 'Review Your Recent Purchase',
-    message: 'How was your experience with the Wireless Headphones? Your feedback helps other customers.',
-    time: '1 week ago',
-    read: false,
-    important: false,
-    actionable: true,
-    category: 'Reviews'
   }
 ];
 
 const getNotificationIcon = (type: string) => {
   switch (type) {
     case 'order':
-      return Package;
+      return ShoppingCart;
     case 'promotion':
-      return Tag;
+      return Bell;
     case 'security':
       return Shield;
     case 'system':
       return Settings;
     case 'restock':
-      return Star;
+      return Bell;
     case 'review':
-      return CheckCircle;
+      return Star;
     case 'payment':
       return CheckCircle;
     default:
@@ -160,7 +112,62 @@ const getNotificationColor = (type: string) => {
 };
 
 export default function Notifications() {
-  const [notifications, setNotifications] = useState<Notification[]>(mockNotifications);
+  const [priceNotificationIds, setPriceNotificationIds] = useState<string[]>([]);
+  const [priceNotifications, setPriceNotifications] = useState<any[]>([]);
+
+  // Fetch all products from API
+  const { data: allProducts = [], isLoading } = useQuery({
+    queryKey: ['/api/products'],
+    select: (data: any[]) => data.map(product => ({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price) || 0,
+      originalPrice: Number(product.originalPrice) || undefined,
+      image: product.imageUrl || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=300&fit=crop',
+      category: product.category || 'Uncategorized'
+    }))
+  });
+
+  // Load price notifications from localStorage on mount
+  useEffect(() => {
+    const savedNotifications = JSON.parse(localStorage.getItem('priceNotifications') || '[]');
+    setPriceNotificationIds(savedNotifications);
+    
+    // Create notifications for products with price alerts
+    if (savedNotifications.length > 0 && allProducts.length > 0) {
+      const notifications = allProducts
+        .filter(product => savedNotifications.includes(product.id))
+        .map(product => ({
+          id: `price-${product.id}`,
+          type: 'restock' as const,
+          title: `Price Alert: ${product.name}`,
+          message: `Current price: $${product.price}. You'll be notified of any price changes.`,
+          time: 'Just added',
+          read: false,
+          important: false,
+          actionable: true,
+          category: 'Price Alerts'
+        }));
+      
+      setPriceNotifications(notifications);
+    }
+  }, [allProducts]);
+
+  const removeNotification = (productId: string) => {
+    const cleanId = productId.replace('price-', '');
+    const newNotifications = priceNotificationIds.filter(id => id !== cleanId);
+    setPriceNotificationIds(newNotifications);
+    setPriceNotifications(priceNotifications.filter(notif => !notif.id.includes(cleanId)));
+    localStorage.setItem('priceNotifications', JSON.stringify(newNotifications));
+  };
+
+  // Combine mock notifications with price notifications
+  const allNotifications = [...mockNotifications, ...priceNotifications];
+  const [notifications, setNotifications] = useState<Notification[]>(allNotifications);
+
+  useEffect(() => {
+    setNotifications([...mockNotifications, ...priceNotifications]);
+  }, [priceNotifications]);
 
   const [filterType, setFilterType] = useState('all');
   const [filterStatus, setFilterStatus] = useState('all');
@@ -198,344 +205,228 @@ export default function Notifications() {
     return filtered;
   }, [notifications, filterType, filterStatus, sortBy]);
 
-  const unreadCount = notifications.filter(n => !n.read).length;
-  const importantCount = notifications.filter(n => n.important && !n.read).length;
-
-  const handleMarkAsRead = (id: string) => {
-    setNotifications(prev =>
-      prev.map(n => (n.id === id ? { ...n, read: true } : n))
-    );
+  const markAsRead = (id: string) => {
+    setNotifications(notifications.map(notification => 
+      notification.id === id ? { ...notification, read: true } : notification
+    ));
   };
 
-  const handleMarkAsUnread = (id: string) => {
-    setNotifications(prev =>
-      prev.map(n => (n.id === id ? { ...n, read: false } : n))
-    );
+  const markAllAsRead = () => {
+    setNotifications(notifications.map(notification => ({ ...notification, read: true })));
   };
 
-  const handleDeleteNotification = (id: string) => {
-    setNotifications(prev => prev.filter(n => n.id !== id));
-    setSelectedNotifications(prev => prev.filter(selected => selected !== id));
-  };
-
-  const handleSelectAll = () => {
-    if (selectedNotifications.length === filteredNotifications.length) {
-      setSelectedNotifications([]);
+  const deleteNotification = (id: string) => {
+    if (id.startsWith('price-')) {
+      removeNotification(id);
     } else {
-      setSelectedNotifications(filteredNotifications.map(n => n.id));
+      setNotifications(notifications.filter(notification => notification.id !== id));
     }
   };
 
-  const handleBulkMarkAsRead = () => {
-    setNotifications(prev =>
-      prev.map(n => 
-        selectedNotifications.includes(n.id) ? { ...n, read: true } : n
-      )
-    );
-    setSelectedNotifications([]);
-  };
-
-  const handleBulkDelete = () => {
-    setNotifications(prev => 
-      prev.filter(n => !selectedNotifications.includes(n.id))
-    );
-    setSelectedNotifications([]);
-  };
-
-  const handleMarkAllAsRead = () => {
-    setNotifications(prev =>
-      prev.map(n => ({ ...n, read: true }))
-    );
-  };
+  const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
-    <MainEcommerceLayout 
-      subtitle="Notifications"
-      showEcommerceActions={false}
-      showProductCategories={false}
-    >
-      <div className="max-w-6xl mx-auto px-2 sm:px-4 lg:px-8 py-6">
-        {/* Header */}
-        <div className="mb-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center space-x-3">
-              <div className="p-2 sm:p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full">
-                <Bell className="w-6 h-6 sm:w-8 sm:h-8 text-blue-600 dark:text-blue-400" />
-              </div>
-              <div>
-                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
-                  Notifications
-                </h1>
-                <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
-                  Manage all your notifications in one place
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-2 sm:space-x-3">
-              <Badge variant="secondary" className="text-xs">
-                {unreadCount} unread
+    <MainEcommerceLayout>
+      <div className="container mx-auto px-4 py-8">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            Notifications
+            {unreadCount > 0 && (
+              <Badge className="ml-3" style={{ backgroundColor: 'var(--primary-color)' }}>
+                {unreadCount} new
               </Badge>
-              {importantCount > 0 && (
-                <Badge variant="destructive" className="text-xs">
-                  {importantCount} important
-                </Badge>
-              )}
-            </div>
+            )}
+          </h1>
+          <p className="text-gray-600 dark:text-gray-400">
+            Stay updated with order status, promotions, and important updates
+          </p>
+        </div>
+
+        {/* Quick Actions */}
+        <div className="flex flex-wrap items-center justify-between mb-6 gap-4">
+          <div className="flex items-center space-x-3">
+            <Button 
+              onClick={markAllAsRead}
+              disabled={unreadCount === 0}
+              style={{ 
+                backgroundColor: unreadCount > 0 ? 'var(--primary-color)' : undefined,
+                borderColor: unreadCount > 0 ? 'var(--primary-color)' : undefined
+              }}
+            >
+              <Check className="w-4 h-4 mr-2" />
+              Mark All Read
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => setShowFilters(!showFilters)}
+            >
+              <Filter className="w-4 h-4 mr-2" />
+              Filters
+            </Button>
+          </div>
+          
+          <div className="text-sm text-gray-600 dark:text-gray-400">
+            {filteredNotifications.length} of {notifications.length} notifications
           </div>
         </div>
 
-        {/* Controls */}
-        <div className="mb-5 space-y-4">
-          {/* Filter Toggle */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center space-x-4">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-                All Notifications
-              </h2>
-              <span className="text-sm text-gray-500 dark:text-gray-400">
-                {filteredNotifications.length} of {notifications.length} notifications
-              </span>
-            </div>
-            <div className="flex items-center space-x-2 flex-wrap">
-              <Button
-                variant="outline"
-                onClick={() => setShowFilters(!showFilters)}
-                className="flex items-center space-x-1 sm:space-x-2 text-sm"
-              >
-                <Filter className="w-4 h-4" />
-                <span className="hidden sm:inline">Filters</span>
-                <ChevronDown className={`w-4 h-4 transition-transform ${showFilters ? 'rotate-180' : ''}`} />
-              </Button>
-              <Button
-                onClick={handleMarkAllAsRead}
-                variant="outline"
-                className="flex items-center space-x-1 sm:space-x-2 text-sm"
-              >
-                <CheckCircle className="w-4 h-4" />
-                <span className="hidden sm:inline">Mark All Read</span>
-              </Button>
-            </div>
+        {/* Filters */}
+        {showFilters && (
+          <Card className="mb-6">
+            <CardContent className="p-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
+                    Type
+                  </label>
+                  <Select value={filterType} onValueChange={setFilterType}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Types</SelectItem>
+                      <SelectItem value="order">Orders</SelectItem>
+                      <SelectItem value="promotion">Promotions</SelectItem>
+                      <SelectItem value="restock">Price Alerts</SelectItem>
+                      <SelectItem value="security">Security</SelectItem>
+                      <SelectItem value="system">System</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
+                    Status
+                  </label>
+                  <Select value={filterStatus} onValueChange={setFilterStatus}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All</SelectItem>
+                      <SelectItem value="unread">Unread</SelectItem>
+                      <SelectItem value="read">Read</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
+                    Sort by
+                  </label>
+                  <Select value={sortBy} onValueChange={setSortBy}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="newest">Newest First</SelectItem>
+                      <SelectItem value="oldest">Oldest First</SelectItem>
+                      <SelectItem value="important">Important First</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Loading State */}
+        {isLoading && (
+          <div className="text-center py-12">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 mx-auto mb-4" style={{ borderColor: 'var(--primary-color)' }}></div>
+            <p className="text-gray-600 dark:text-gray-400">Loading notifications...</p>
           </div>
+        )}
 
-          {/* Advanced Filters */}
-          {showFilters && (
-            <Card className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
-              <CardContent className="p-4">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      Type
-                    </label>
-                    <Select value={filterType} onValueChange={setFilterType}>
-                      <SelectTrigger className="bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600">
-                        <SelectValue placeholder="All Types" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="all">All Types</SelectItem>
-                        <SelectItem value="order">Orders</SelectItem>
-                        <SelectItem value="promotion">Promotions</SelectItem>
-                        <SelectItem value="security">Security</SelectItem>
-                        <SelectItem value="system">System</SelectItem>
-                        <SelectItem value="restock">Restock</SelectItem>
-                        <SelectItem value="review">Reviews</SelectItem>
-                        <SelectItem value="payment">Payments</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      Status
-                    </label>
-                    <Select value={filterStatus} onValueChange={setFilterStatus}>
-                      <SelectTrigger className="bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600">
-                        <SelectValue placeholder="All Status" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="all">All Status</SelectItem>
-                        <SelectItem value="unread">Unread</SelectItem>
-                        <SelectItem value="read">Read</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      Sort By
-                    </label>
-                    <Select value={sortBy} onValueChange={setSortBy}>
-                      <SelectTrigger className="bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600">
-                        <SelectValue placeholder="Sort by" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="newest">Newest First</SelectItem>
-                        <SelectItem value="oldest">Oldest First</SelectItem>
-                        <SelectItem value="important">Important First</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          )}
-
-          {/* Bulk Actions */}
-          {selectedNotifications.length > 0 && (
-            <Card className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    {selectedNotifications.length} selected
-                  </span>
-                  <div className="flex items-center space-x-2">
-                    <Button
-                      onClick={handleBulkMarkAsRead}
-                      variant="outline"
-                      size="sm"
-                    >
-                      <Check className="w-4 h-4 mr-2" />
-                      Mark as Read
-                    </Button>
-                    <Button
-                      onClick={handleBulkDelete}
-                      variant="outline"
-                      size="sm"
-                    >
-                      <Trash2 className="w-4 h-4 mr-2" />
-                      Delete
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          )}
-        </div>
+        {/* Empty State */}
+        {!isLoading && filteredNotifications.length === 0 && (
+          <div className="text-center py-12">
+            <Bell className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No notifications</h3>
+            <p className="text-gray-600 dark:text-gray-400">
+              You're all caught up! New notifications will appear here.
+            </p>
+          </div>
+        )}
 
         {/* Notifications List */}
-        <div className="space-y-3">
-          {/* Select All */}
-          <div className="flex items-center space-x-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-            <input
-              type="checkbox"
-              checked={selectedNotifications.length === filteredNotifications.length}
-              onChange={handleSelectAll}
-              className="w-4 h-4 text-blue-600 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 rounded focus:ring-blue-500 dark:focus:ring-blue-600"
-            />
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-              Select All ({filteredNotifications.length})
-            </span>
-          </div>
-
-          {/* Notifications */}
-          {filteredNotifications.map((notification) => {
-            const IconComponent = getNotificationIcon(notification.type);
-            const isSelected = selectedNotifications.includes(notification.id);
-            
-            return (
-              <Card 
-                key={notification.id} 
-                className={`transition-all duration-200 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 ${
-                  !notification.read ? 'bg-blue-50 dark:bg-blue-900/10 border-blue-200 dark:border-blue-800' : ''
-                } ${isSelected ? 'ring-2 ring-blue-500' : ''}`}
-              >
-                <CardContent className="p-4">
-                  <div className="flex items-start space-x-4">
-                    <input
-                      type="checkbox"
-                      checked={isSelected}
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          setSelectedNotifications(prev => [...prev, notification.id]);
-                        } else {
-                          setSelectedNotifications(prev => prev.filter(id => id !== notification.id));
-                        }
-                      }}
-                      className="w-4 h-4 text-blue-600 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 rounded mt-1 focus:ring-blue-500 dark:focus:ring-blue-600"
-                    />
-                    
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center ${getNotificationColor(notification.type)}`}>
-                      <IconComponent className="w-5 h-5 text-white" />
-                    </div>
-                    
-                    <div className="flex-1 min-w-0 pr-2">
-                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center space-x-2">
-                            <h3 className={`font-medium text-gray-900 dark:text-white ${!notification.read ? 'font-semibold' : ''} truncate`}>
+        {!isLoading && (
+          <div className="space-y-4">
+            {filteredNotifications.map((notification) => {
+              const IconComponent = getNotificationIcon(notification.type);
+              
+              return (
+                <Card 
+                  key={notification.id} 
+                  className={`transition-colors hover:shadow-lg ${
+                    !notification.read ? 'border-l-4' : ''
+                  }`}
+                  style={!notification.read ? { borderLeftColor: 'var(--primary-color)' } : {}}
+                >
+                  <CardContent className="p-4">
+                    <div className="flex items-start space-x-4">
+                      <div 
+                        className={`p-2 rounded-full ${getNotificationColor(notification.type)}`}
+                      >
+                        <IconComponent className="w-4 h-4 text-white" />
+                      </div>
+                      
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <h3 className={`text-sm font-medium ${
+                              !notification.read 
+                                ? 'text-gray-900 dark:text-white' 
+                                : 'text-gray-600 dark:text-gray-400'
+                            }`}>
                               {notification.title}
+                              {notification.important && (
+                                <Badge variant="destructive" className="ml-2 text-xs">
+                                  Important
+                                </Badge>
+                              )}
                             </h3>
-                            {notification.important && (
-                              <Badge variant="destructive" className="text-xs flex-shrink-0">
-                                Important
+                            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                              {notification.message}
+                            </p>
+                            <div className="flex items-center mt-2 space-x-4">
+                              <span className="text-xs text-gray-500">
+                                {notification.time}
+                              </span>
+                              <Badge variant="outline" className="text-xs">
+                                {notification.category}
                               </Badge>
-                            )}
-                            {!notification.read && (
-                              <div className="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0" />
-                            )}
-                          </div>
-                          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 line-clamp-2">
-                            {notification.message}
-                          </p>
-                          <div className="flex items-center space-x-4 mt-2">
-                            <div className="flex items-center text-xs text-gray-500 dark:text-gray-400">
-                              <Clock className="w-4 h-4 mr-1 flex-shrink-0" />
-                              {notification.time}
                             </div>
-                            <Badge variant="outline" className="text-xs border-gray-300 dark:border-gray-600 flex-shrink-0">
-                              {notification.category}
-                            </Badge>
                           </div>
-                        </div>
-                        
-                        <div className="flex items-center space-x-1 flex-shrink-0">
-                          {notification.actionable && (
-                            <Button variant="outline" size="sm" className="text-xs px-2 py-1">
-                              View
-                            </Button>
-                          )}
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => notification.read ? handleMarkAsUnread(notification.id) : handleMarkAsRead(notification.id)}
-                            className="p-1 h-8 w-8"
-                          >
-                            {notification.read ? (
-                              <Bell className="w-4 h-4" />
-                            ) : (
-                              <Check className="w-4 h-4" />
+                          
+                          <div className="flex items-center space-x-2 ml-4">
+                            {!notification.read && (
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => markAsRead(notification.id)}
+                                className="text-blue-600 hover:text-blue-700"
+                              >
+                                <Check className="w-4 h-4" />
+                              </Button>
                             )}
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleDeleteNotification(notification.id)}
-                            className="p-1 h-8 w-8"
-                          >
-                            <X className="w-4 h-4" />
-                          </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => deleteNotification(notification.id)}
+                              className="text-red-600 hover:text-red-700"
+                            >
+                              <X className="w-4 h-4" />
+                            </Button>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-
-        {/* Empty State */}
-        {filteredNotifications.length === 0 && (
-          <Card className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
-            <CardContent className="p-12 text-center">
-              <Bell className="w-16 h-16 text-gray-400 dark:text-gray-500 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
-                No notifications found
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400">
-                {filterType !== 'all' || filterStatus !== 'all'
-                  ? 'Try adjusting your filters.'
-                  : 'You\'re all caught up! No notifications to display.'}
-              </p>
-            </CardContent>
-          </Card>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
         )}
       </div>
     </MainEcommerceLayout>

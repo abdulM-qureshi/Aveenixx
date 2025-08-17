@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -13,10 +14,64 @@ import {
 import { Link } from 'wouter';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 
+interface FavouriteItem {
+  id: string;
+  name: string;
+  price: number;
+  originalPrice?: number;
+  image: string;
+  category: string;
+  rating: number;
+  reviewCount: number;
+  inStock: boolean;
+  discount?: number;
+}
+
 export default function Favourites() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [favouritesList, setFavouritesList] = useState<string[]>([]);
+  const [favouriteItems, setFavouriteItems] = useState<FavouriteItem[]>([]);
 
-  const favouriteItems = [
+  // Fetch all products from API
+  const { data: allProducts = [], isLoading } = useQuery({
+    queryKey: ['/api/products'],
+    select: (data: any[]) => data.map(product => ({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price) || 0,
+      originalPrice: Number(product.originalPrice) || undefined,
+      image: product.imageUrl || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=300&fit=crop',
+      category: product.category || 'Uncategorized',
+      rating: Number(product.rating) || 0,
+      reviewCount: Number(product.reviewCount) || 0,
+      inStock: product.inStock !== false,
+      discount: product.originalPrice && product.price ? 
+        Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) : undefined
+    }))
+  });
+
+  // Load favourites from localStorage on mount
+  useEffect(() => {
+    const savedFavourites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    setFavouritesList(savedFavourites);
+    
+    // If we have favourites in localStorage, load them into favouriteItems
+    if (savedFavourites.length > 0 && allProducts.length > 0) {
+      const favProducts = allProducts.filter(product => 
+        savedFavourites.includes(product.id)
+      );
+      setFavouriteItems(favProducts);
+    }
+  }, [allProducts]);
+
+  const removeFavourite = (productId: string) => {
+    const newFavourites = favouritesList.filter(id => id !== productId);
+    setFavouritesList(newFavourites);
+    setFavouriteItems(favouriteItems.filter(item => item.id !== productId));
+    localStorage.setItem('favorites', JSON.stringify(newFavourites));
+  };
+
+  const staticFavouriteItems = [
     {
       id: 1,
       name: 'Premium Coffee Beans - Dark Roast',
@@ -223,13 +278,38 @@ export default function Favourites() {
           </div>
         </div>
 
+        {/* Loading State */}
+        {isLoading && (
+          <div className="text-center py-12">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 mx-auto mb-4" style={{ borderColor: 'var(--primary-color)' }}></div>
+            <p className="text-gray-600 dark:text-gray-400">Loading your favourites...</p>
+          </div>
+        )}
+
+        {/* Empty State */}
+        {!isLoading && favouriteItems.length === 0 && (
+          <div className="text-center py-12">
+            <Heart className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No favourites yet</h3>
+            <p className="text-gray-600 dark:text-gray-400 mb-4">
+              Add products to your favourites by clicking the heart icon on product cards
+            </p>
+            <Link href="/">
+              <Button style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
+                Start Shopping
+              </Button>
+            </Link>
+          </div>
+        )}
+
         {/* Favourites Grid */}
-        <div className={`grid ${
-          viewMode === 'grid' 
-            ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' 
-            : 'grid-cols-1'
-        } gap-6`}>
-          {favouriteItems.map((item) => (
+        {!isLoading && favouriteItems.length > 0 && (
+          <div className={`grid ${
+            viewMode === 'grid' 
+              ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' 
+              : 'grid-cols-1'
+          } gap-6`}>
+            {favouriteItems.map((item) => (
             <Card key={item.id} className="hover:shadow-lg transition-shadow">
               <CardContent className="p-4">
                 <div className={`${viewMode === 'list' ? 'flex space-x-4' : ''}`}>
@@ -246,7 +326,7 @@ export default function Favourites() {
                         className="absolute top-2 left-2 text-white"
                         style={{ backgroundColor: 'var(--primary-color)' }}
                       >
-                        {item.discount}
+                        {item.discount}% OFF
                       </Badge>
                     )}
                     {!item.inStock && (
@@ -280,22 +360,22 @@ export default function Favourites() {
                         ))}
                       </div>
                       <span className="text-sm text-gray-600 dark:text-gray-400">
-                        {item.rating} ({item.reviews})
+                        {item.rating} ({item.reviewCount})
                       </span>
                     </div>
                     
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-2">
-                        <span className="font-bold text-gray-900 dark:text-white">{item.price}</span>
+                        <span className="font-bold text-gray-900 dark:text-white">${item.price}</span>
                         {item.originalPrice && (
-                          <span className="text-sm text-gray-500 line-through">{item.originalPrice}</span>
+                          <span className="text-sm text-gray-500 line-through">${item.originalPrice}</span>
                         )}
                       </div>
                     </div>
                     
                     <div className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
-                      <p>Purchased {item.purchaseCount} time{item.purchaseCount > 1 ? 's' : ''}</p>
-                      <p>Last: {item.lastPurchased}</p>
+                      <p>Recently added to favourites</p>
+                      <p>Category: {item.category}</p>
                     </div>
                     
                     <div className="flex space-x-2">
@@ -315,6 +395,7 @@ export default function Favourites() {
                         variant="outline" 
                         size="sm" 
                         className="text-red-600 hover:text-red-700"
+                        onClick={() => removeFavourite(item.id)}
                       >
                         <X className="w-4 h-4" />
                       </Button>
@@ -324,23 +405,6 @@ export default function Favourites() {
               </CardContent>
             </Card>
           ))}
-        </div>
-
-        {/* Empty State (if no favourites) */}
-        {favouriteItems.length === 0 && (
-          <div className="text-center py-16">
-            <Heart className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-xl font-medium text-gray-900 dark:text-white mb-2">
-              No favourites yet
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">
-              Start adding items you frequently purchase to quickly reorder them
-            </p>
-            <Link href="/">
-              <Button style={{ backgroundColor: 'var(--primary-color)', borderColor: 'var(--primary-color)' }}>
-                Browse Products
-              </Button>
-            </Link>
           </div>
         )}
         </div>

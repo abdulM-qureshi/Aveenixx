@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { 
   Search, 
   Plus, 
@@ -59,125 +60,41 @@ export default function Compare() {
   const [priceAlerts, setPriceAlerts] = useState<{[key: string]: boolean}>({});
   const [comparisonName, setComparisonName] = useState('');
   const [showSaveModal, setShowSaveModal] = useState(false);
+  const [compareList, setCompareList] = useState<string[]>([]);
 
-  // Sample products for demonstration
-  const allProducts: Product[] = [
-    {
-      id: '1',
-      name: 'Wireless Bluetooth Headphones Pro',
-      brand: 'TechSound',
-      price: 89.99,
-      originalPrice: 199.99,
-      rating: 4.8,
-      reviewCount: 1247,
-      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop',
-      category: 'Electronics',
-      features: {
-        'Noise Canceling': true,
-        'Wireless': true,
-        'Battery Life': '30 hours',
-        'Water Resistant': true,
-        'Voice Assistant': true,
-        'Quick Charge': true
-      },
-      specifications: {
-        'Driver Size': '40mm',
-        'Frequency Response': '20Hz - 20kHz',
-        'Impedance': '32 ohms',
-        'Weight': '250g',
-        'Bluetooth Version': '5.0',
-        'Charging Time': '2 hours'
-      },
-      availability: 'in-stock',
-      shippingInfo: 'Free shipping, arrives tomorrow'
-    },
-    {
-      id: '2',
-      name: 'Premium Wireless Earbuds',
-      brand: 'AudioMax',
-      price: 129.99,
-      originalPrice: 179.99,
-      rating: 4.6,
-      reviewCount: 892,
-      image: 'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=300&h=300&fit=crop',
-      category: 'Electronics',
-      features: {
-        'Noise Canceling': true,
-        'Wireless': true,
-        'Battery Life': '24 hours',
-        'Water Resistant': true,
-        'Voice Assistant': true,
-        'Quick Charge': false
-      },
-      specifications: {
-        'Driver Size': '11mm',
-        'Frequency Response': '20Hz - 40kHz',
-        'Impedance': '16 ohms',
-        'Weight': '5.4g per earbud',
-        'Bluetooth Version': '5.2',
-        'Charging Time': '1.5 hours'
-      },
-      availability: 'in-stock',
-      shippingInfo: 'Free shipping, arrives in 2-3 days'
-    },
-    {
-      id: '3',
-      name: 'Gaming Mechanical Keyboard',
-      brand: 'GamePro',
-      price: 159.99,
-      rating: 4.7,
-      reviewCount: 743,
-      image: 'https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=300&h=300&fit=crop',
-      category: 'Electronics',
-      features: {
-        'RGB Lighting': true,
-        'Mechanical Switches': true,
-        'Programmable Keys': true,
-        'USB Passthrough': true,
-        'Wrist Rest': true,
-        'Wireless': false
-      },
-      specifications: {
-        'Switch Type': 'Cherry MX Blue',
-        'Key Layout': 'Full Size (104 keys)',
-        'Polling Rate': '1000Hz',
-        'Response Time': '1ms',
-        'Cable Length': '1.8m',
-        'Weight': '1.2kg'
-      },
-      availability: 'low-stock',
-      shippingInfo: 'Free shipping, arrives in 3-5 days'
-    },
-    {
-      id: '4',
-      name: 'Ergonomic Office Chair',
-      brand: 'ComfortSeating',
-      price: 299.99,
-      originalPrice: 499.99,
-      rating: 4.5,
-      reviewCount: 1834,
-      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=300&fit=crop',
-      category: 'Furniture',
-      features: {
-        'Lumbar Support': true,
-        'Adjustable Height': true,
-        'Armrest Adjustment': true,
-        'Reclining': true,
-        'Swivel Base': true,
-        'Memory Foam': true
-      },
-      specifications: {
-        'Max Weight Capacity': '300 lbs',
-        'Seat Height Range': '18-22 inches',
-        'Backrest Height': '26 inches',
-        'Seat Dimensions': '20" x 20"',
-        'Base Diameter': '27 inches',
-        'Warranty': '5 years'
-      },
-      availability: 'in-stock',
-      shippingInfo: 'Free shipping, arrives in 5-7 days'
+  // Fetch all products from API for search
+  const { data: allProducts = [], isLoading } = useQuery({
+    queryKey: ['/api/products'],
+    select: (data: any[]) => data.map(product => ({
+      id: product.id,
+      name: product.name,
+      brand: product.brand || 'Unknown Brand',
+      price: Number(product.price) || 0,
+      originalPrice: Number(product.originalPrice) || undefined,
+      rating: Number(product.rating) || 0,
+      reviewCount: Number(product.reviewCount) || 0,
+      image: product.imageUrl || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=300&fit=crop',
+      category: product.category || 'Uncategorized',
+      features: product.features || {},
+      specifications: product.specifications || {},
+      availability: product.inStock ? 'in-stock' : 'out-of-stock',
+      shippingInfo: product.shippingInfo || 'Standard shipping available'
+    }))
+  });
+
+  // Load compare list from localStorage on mount
+  useEffect(() => {
+    const savedCompareList = JSON.parse(localStorage.getItem('compareList') || '[]');
+    setCompareList(savedCompareList);
+    
+    // If we have products in compare list, load them into selectedProducts
+    if (savedCompareList.length > 0 && allProducts.length > 0) {
+      const compareProducts = allProducts.filter(product => 
+        savedCompareList.includes(product.id)
+      );
+      setSelectedProducts(compareProducts);
     }
-  ];
+  }, [allProducts]);
 
   useEffect(() => {
     if (searchTerm) {
@@ -200,17 +117,31 @@ export default function Compare() {
     if (selectedProducts.find(p => p.id === product.id)) {
       return; // Product already added
     }
-    setSelectedProducts([...selectedProducts, product]);
+    const newSelectedProducts = [...selectedProducts, product];
+    setSelectedProducts(newSelectedProducts);
+    
+    // Update localStorage
+    const newCompareList = [...compareList, product.id];
+    setCompareList(newCompareList);
+    localStorage.setItem('compareList', JSON.stringify(newCompareList));
+    
     setSearchTerm('');
     setSearchResults([]);
   };
 
   const removeProductFromCompare = (productId: string) => {
     setSelectedProducts(selectedProducts.filter(p => p.id !== productId));
+    
+    // Update localStorage
+    const newCompareList = compareList.filter(id => id !== productId);
+    setCompareList(newCompareList);
+    localStorage.setItem('compareList', JSON.stringify(newCompareList));
   };
 
   const clearAllProducts = () => {
     setSelectedProducts([]);
+    setCompareList([]);
+    localStorage.setItem('compareList', JSON.stringify([]));
   };
 
   const saveComparison = () => {
