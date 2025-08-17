@@ -49,8 +49,20 @@ export default function Compare() {
   const { data: allProducts = [], isLoading } = useQuery({
     queryKey: ['/api/products'],
     select: (data: any[]) => data.map(product => {
-      // Create a placeholder image URL based on the product name
-      const fallbackImage = `https://images.unsplash.com/400x400/?${encodeURIComponent(product.name?.slice(0, 30) || 'product')}`;
+      // Generate category-based fallback image
+      const categoryImages: Record<string, string> = {
+        'Office & Business': 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=400&fit=crop',
+        'Pet Supplies': 'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=400&fit=crop',
+        'Automotive': 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&h=400&fit=crop',
+        'Fashion & Apparel': 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&h=400&fit=crop',
+        'Electronics & Technology': 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&h=400&fit=crop',
+        'Home & Garden': 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=400&fit=crop',
+        'Health & Beauty': 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=400&fit=crop',
+        'Sports & Recreation': 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop'
+      };
+      
+      const defaultImage = 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=400&fit=crop';
+      const fallbackImage = categoryImages[product.category] || defaultImage;
       
       return {
         id: product.id,
@@ -152,7 +164,7 @@ export default function Compare() {
                 Compare Products
               </h1>
               <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
-                Select multiple products to compare their features, pricing, and specifications side-by-side. Make informed decisions with detailed comparisons.
+                Select up to 4 products to compare their features, pricing, and specifications side-by-side. Make informed decisions with detailed comparisons.
               </p>
             </div>
           </div>
@@ -170,7 +182,7 @@ export default function Compare() {
             <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
               <BarChart3 className="h-4 w-4" />
               <span className="text-sm font-medium">
-                {selectedProducts.length} of 4 products
+                {selectedProducts.length} of 4 products selected
               </span>
             </div>
             {selectedProducts.length > 0 && (
@@ -237,8 +249,16 @@ export default function Compare() {
                       className="flex items-center gap-2 p-2 border rounded hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer"
                       onClick={() => addProduct(product)}
                     >
-                      <div className="w-8 h-8 bg-gray-200 dark:bg-gray-600 rounded flex items-center justify-center text-lg">
-                        📦
+                      <div className="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded overflow-hidden">
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          className="w-8 h-8 object-cover"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.src = 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=400&fit=crop';
+                          }}
+                        />
                       </div>
                       <div className="flex-1 min-w-0">
                         <h4 className="font-medium truncate text-xs">{product.name}</h4>
@@ -274,8 +294,16 @@ export default function Compare() {
                     <X className="h-3 w-3" />
                   </Button>
                   <div className="text-center space-y-2">
-                    <div className="w-16 h-16 mx-auto bg-gray-200 dark:bg-gray-600 rounded flex items-center justify-center text-xs text-gray-500 dark:text-gray-400 text-center p-1 leading-tight">
-                      {product.name.slice(0, 30)}...
+                    <div className="w-16 h-16 mx-auto bg-gray-100 dark:bg-gray-700 rounded overflow-hidden">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-16 h-16 object-cover"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=400&fit=crop';
+                        }}
+                      />
                     </div>
                     <div>
                       <h3 className="font-medium text-xs text-gray-900 dark:text-white line-clamp-2 mb-1">
