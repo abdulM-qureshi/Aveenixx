@@ -23,51 +23,8 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-// Initial cart items (can be moved to localStorage later)
-const initialCartItems: CartItem[] = [
-  {
-    id: '1',
-    name: 'Wireless Bluetooth Headphones',
-    price: 79.99,
-    quantity: 1,
-    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&crop=center'
-  },
-  {
-    id: '2',
-    name: 'Smart Watch Series 7',
-    price: 199.99,
-    quantity: 2,
-    image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop&crop=center'
-  },
-  {
-    id: '3',
-    name: 'Gaming Mouse Pro',
-    price: 89.99,
-    quantity: 1,
-    image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?w=400&h=400&fit=crop&crop=center'
-  },
-  {
-    id: '4',
-    name: 'iPhone 15 Pro Max',
-    price: 1199.99,
-    quantity: 1,
-    image: 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&h=400&fit=crop&crop=center'
-  },
-  {
-    id: '5',
-    name: 'MacBook Pro 16"',
-    price: 2499.99,
-    quantity: 1,
-    image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop&crop=center'
-  },
-  {
-    id: '6',
-    name: 'AirPods Pro 2',
-    price: 249.99,
-    quantity: 2,
-    image: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400&h=400&fit=crop&crop=center'
-  }
-];
+// Cart starts empty - items are loaded from API
+const initialCartItems: CartItem[] = [];
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
@@ -82,13 +39,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
           const data = await response.json();
           // Transform API response to match CartItem interface
           const transformedItems = data.map((item: any) => ({
-            id: item.productId || item.id,
-            name: item.product?.name || item.name || 'Unknown Product',
-            price: item.product?.price || item.price || 0,
+            id: item.id, // Use the cart item ID, not productId
+            name: item.name || 'Unknown Product',
+            price: parseFloat(item.price || '0'),
             quantity: item.quantity || 1,
-            image: item.product?.images?.[0] || item.product?.image || item.image || '',
-            sku: item.product?.sku || item.sku,
-            brand: item.product?.brand || item.brand
+            image: item.image || '',
+            sku: item.sku,
+            brand: item.brand
           }));
           setCartItems(transformedItems);
         }
@@ -166,16 +123,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
       });
       
       if (response.ok) {
-        // API succeeded, reload cart
-        const updatedCart = await fetch('/api/cart').then(r => r.json());
+        // API succeeded, reload cart from server
+        const cartResponse = await fetch('/api/cart');
+        const updatedCart = await cartResponse.json();
         const transformedItems = updatedCart.map((item: any) => ({
-          id: item.productId || item.id,
-          name: item.product?.name || item.name || 'Unknown Product',
-          price: item.product?.price || item.price || 0,
+          id: item.id,
+          name: item.name || 'Unknown Product',
+          price: parseFloat(item.price || '0'),
           quantity: item.quantity || 1,
-          image: item.product?.images?.[0] || item.product?.image || item.image || '',
-          sku: item.product?.sku || item.sku,
-          brand: item.product?.brand || item.brand
+          image: item.image || '',
+          sku: item.sku,
+          brand: item.brand
         }));
         setCartItems(transformedItems);
       } else {
@@ -204,16 +162,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
       });
       
       if (response.ok) {
-        // API succeeded, reload cart
-        const updatedCart = await fetch('/api/cart').then(r => r.json());
+        // API succeeded, reload cart from server for quantity update
+        const cartResponse = await fetch('/api/cart');
+        const updatedCart = await cartResponse.json();
         const transformedItems = updatedCart.map((item: any) => ({
-          id: item.productId || item.id,
-          name: item.product?.name || item.name || 'Unknown Product',
-          price: item.product?.price || item.price || 0,
+          id: item.id,
+          name: item.name || 'Unknown Product',
+          price: parseFloat(item.price || '0'),
           quantity: item.quantity || 1,
-          image: item.product?.images?.[0] || item.product?.image || item.image || '',
-          sku: item.product?.sku || item.sku,
-          brand: item.product?.brand || item.brand
+          image: item.image || '',
+          sku: item.sku,
+          brand: item.brand
         }));
         setCartItems(transformedItems);
       } else {
