@@ -79,6 +79,9 @@ export default function Wishlist() {
     setWishlistIds(newWishlist);
     setWishlistItems(wishlistItems.filter(item => item.id !== productId));
     localStorage.setItem('wishlist', JSON.stringify(newWishlist));
+    
+    // Dispatch custom event to update navbar count
+    window.dispatchEvent(new CustomEvent('wishlistUpdated'));
   };
 
   return (

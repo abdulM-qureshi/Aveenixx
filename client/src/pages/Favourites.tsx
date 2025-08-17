@@ -50,9 +50,9 @@ export default function Favourites() {
     }))
   });
 
-  // Load favourites from localStorage on mount
+  // Load favourites from localStorage on mount (using 'priceNotifications' key for consistency)
   useEffect(() => {
-    const savedFavourites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    const savedFavourites = JSON.parse(localStorage.getItem('priceNotifications') || '[]');
     setFavouritesList(savedFavourites);
     
     // If we have favourites in localStorage, load them into favouriteItems
@@ -68,7 +68,10 @@ export default function Favourites() {
     const newFavourites = favouritesList.filter(id => id !== productId);
     setFavouritesList(newFavourites);
     setFavouriteItems(favouriteItems.filter(item => item.id !== productId));
-    localStorage.setItem('favorites', JSON.stringify(newFavourites));
+    localStorage.setItem('priceNotifications', JSON.stringify(newFavourites));
+    
+    // Dispatch custom event to update navbar count
+    window.dispatchEvent(new CustomEvent('favouritesUpdated'));
   };
 
   const staticFavouriteItems = [

@@ -18,32 +18,57 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [compareCount, setCompareCount] = useState(0);
+  const [favouritesCount, setFavouritesCount] = useState(0);
+  const [wishlistCount, setWishlistCount] = useState(0);
   const { user, isLoggedIn } = useAuth();
   const { getTotalPrice, getTotalItems } = useCart();
 
-  // Load compare count from localStorage
+  // Load counts from localStorage
   useEffect(() => {
-    const updateCompareCount = () => {
-      const savedList = localStorage.getItem('compareList');
-      if (savedList) {
-        const compareList = JSON.parse(savedList);
+    const updateCounts = () => {
+      // Compare count
+      const savedCompareList = localStorage.getItem('compareList');
+      if (savedCompareList) {
+        const compareList = JSON.parse(savedCompareList);
         setCompareCount(compareList.length);
       } else {
         setCompareCount(0);
       }
+
+      // Favourites count (stored as 'priceNotifications')
+      const savedFavouritesList = localStorage.getItem('priceNotifications');
+      if (savedFavouritesList) {
+        const favouritesList = JSON.parse(savedFavouritesList);
+        setFavouritesCount(favouritesList.length);
+      } else {
+        setFavouritesCount(0);
+      }
+
+      // Wishlist count
+      const savedWishlist = localStorage.getItem('wishlist');
+      if (savedWishlist) {
+        const wishlist = JSON.parse(savedWishlist);
+        setWishlistCount(wishlist.length);
+      } else {
+        setWishlistCount(0);
+      }
     };
 
-    updateCompareCount();
+    updateCounts();
     
     // Listen for storage changes
-    window.addEventListener('storage', updateCompareCount);
+    window.addEventListener('storage', updateCounts);
     
-    // Also listen for custom compare events
-    window.addEventListener('compareUpdated', updateCompareCount);
+    // Listen for custom events
+    window.addEventListener('compareUpdated', updateCounts);
+    window.addEventListener('favouritesUpdated', updateCounts);
+    window.addEventListener('wishlistUpdated', updateCounts);
     
     return () => {
-      window.removeEventListener('storage', updateCompareCount);
-      window.removeEventListener('compareUpdated', updateCompareCount);
+      window.removeEventListener('storage', updateCounts);
+      window.removeEventListener('compareUpdated', updateCounts);
+      window.removeEventListener('favouritesUpdated', updateCounts);
+      window.removeEventListener('wishlistUpdated', updateCounts);
     };
   }, []);
 
@@ -78,13 +103,23 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
                   </span>
                 )}
               </Link>
-              <Link href="/favourites" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
+              <Link href="/favourites" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal relative">
                 <i className="fas fa-heart mr-2 text-sm"></i>
                 <span>Favourites</span>
+                {favouritesCount > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
+                    {favouritesCount}
+                  </span>
+                )}
               </Link>
-              <Link href="/wishlist" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
+              <Link href="/wishlist" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal relative">
                 <i className="far fa-star mr-2 text-sm"></i>
                 <span>Wishlist</span>
+                {wishlistCount > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
+                    {wishlistCount}
+                  </span>
+                )}
               </Link>
 
               <button 

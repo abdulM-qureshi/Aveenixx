@@ -95,16 +95,14 @@ export default function ProductCard({
       setLocalWishlist(newWishlist);
       localStorage.setItem('wishlist', JSON.stringify(newWishlist));
       
+      // Dispatch custom event to update navbar count
+      window.dispatchEvent(new CustomEvent('wishlistUpdated'));
+      
       const message = localWishlist.includes(product.id) 
         ? "Product removed from wishlist" 
-        : "Product added to wishlist - Click to view";
+        : "Product added to wishlist";
       
       showToast(message, 'bg-green-500');
-      
-      // Navigate to wishlist after a brief delay for better UX
-      if (!localWishlist.includes(product.id)) {
-        setTimeout(() => setLocation('/wishlist'), 1000);
-      }
     }
   };
 
@@ -147,16 +145,14 @@ export default function ProductCard({
       setLocalNotifications(newNotifications);
       localStorage.setItem('priceNotifications', JSON.stringify(newNotifications));
       
+      // Dispatch custom event to update navbar count
+      window.dispatchEvent(new CustomEvent('favouritesUpdated'));
+      
       const message = localNotifications.includes(product.id) 
-        ? "Price notifications disabled for this product" 
-        : "Price alerts enabled - Click to manage";
+        ? "Removed from favourites" 
+        : "Added to favourites";
       
-      showToast(message, 'bg-yellow-500');
-      
-      // Navigate to notifications after a brief delay for better UX
-      if (!localNotifications.includes(product.id)) {
-        setTimeout(() => setLocation('/notifications'), 1000);
-      }
+      showToast(message, 'bg-purple-500');
     }
   };
 
@@ -171,18 +167,16 @@ export default function ProductCard({
         : [...localActualWishlist, product.id];
       
       setLocalActualWishlist(newFavorites);
-      localStorage.setItem('favorites', JSON.stringify(newFavorites));
+      localStorage.setItem('priceNotifications', JSON.stringify(newFavorites));
+      
+      // Dispatch custom event to update navbar count  
+      window.dispatchEvent(new CustomEvent('favouritesUpdated'));
       
       const message = localActualWishlist.includes(product.id) 
         ? "Product removed from favorites" 
-        : "Product added to favorites - Click to view";
+        : "Product added to favorites";
       
       showToast(message, 'bg-purple-500');
-      
-      // Navigate to favourites after a brief delay for better UX
-      if (!localActualWishlist.includes(product.id)) {
-        setTimeout(() => setLocation('/favourites'), 1000);
-      }
     }
   };
 
