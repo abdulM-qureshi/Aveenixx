@@ -95,37 +95,31 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
           {showEcommerceActions ? (
             <div className="flex space-x-4 md:space-x-6 items-center text-gray-900 dark:text-white">
               <Link href="/compare" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal relative">
-                <div className="relative">
-                  <Scale className="w-4 h-4 mr-2" />
-                  {compareCount > 0 && (
-                    <span className="absolute -top-2 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
-                      {compareCount}
-                    </span>
-                  )}
-                </div>
+                <Scale className="w-4 h-4 mr-2" />
                 <span>Compare</span>
+                {compareCount > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
+                    {compareCount}
+                  </span>
+                )}
               </Link>
               <Link href="/favourites" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal relative">
-                <div className="relative">
-                  <i className="fas fa-heart mr-2 text-sm"></i>
-                  {favouritesCount > 0 && (
-                    <span className="absolute -top-2 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
-                      {favouritesCount}
-                    </span>
-                  )}
-                </div>
+                <i className="fas fa-heart mr-2 text-sm"></i>
                 <span>Favourites</span>
+                {favouritesCount > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
+                    {favouritesCount}
+                  </span>
+                )}
               </Link>
               <Link href="/wishlist" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal relative">
-                <div className="relative">
-                  <i className="far fa-star mr-2 text-sm"></i>
-                  {wishlistCount > 0 && (
-                    <span className="absolute -top-2 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
-                      {wishlistCount}
-                    </span>
-                  )}
-                </div>
+                <i className="far fa-star mr-2 text-sm"></i>
                 <span>Wishlist</span>
+                {wishlistCount > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
+                    {wishlistCount}
+                  </span>
+                )}
               </Link>
 
               <button 
