@@ -868,6 +868,116 @@ export default function CategoriesPage() {
       };
     }
     
+    // Sports & Outdoors categories
+    if (categoryName.includes('sports') || categoryName.includes('outdoor') || categoryName.includes('fitness') || categoryName.includes('exercise')) {
+      return {
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'One Size'],
+        colors: ['Black', 'White', 'Red', 'Blue', 'Green', 'Orange', 'Yellow', 'Gray'],
+        materials: ['Polyester', 'Nylon', 'Cotton', 'Mesh', 'Waterproof', 'Breathable'],
+        specifications: ['Waterproof', 'UV Protection', 'Quick Dry', 'Anti-Slip', 'Lightweight', 'Portable']
+      };
+    }
+    
+    // Automotive categories
+    if (categoryName.includes('automotive') || categoryName.includes('car') || categoryName.includes('vehicle')) {
+      return {
+        sizes: ['Universal', 'Compact', 'Mid-Size', 'Full-Size', 'Truck/SUV'],
+        colors: ['Black', 'Gray', 'Chrome', 'Red', 'Blue', 'Clear'],
+        materials: ['Metal', 'Plastic', 'Rubber', 'Leather', 'Carbon Fiber'],
+        specifications: ['OEM Compatible', 'Universal Fit', 'Weather Resistant', 'Easy Install', 'LED', 'Wireless']
+      };
+    }
+    
+    // Health & Beauty categories
+    if (categoryName.includes('health') || categoryName.includes('beauty') || categoryName.includes('cosmetic') || categoryName.includes('skincare')) {
+      return {
+        sizes: ['Travel Size', 'Regular', 'Large', 'Family Size'],
+        colors: ['Clear', 'Light', 'Medium', 'Dark', 'Natural', 'Various'],
+        materials: ['Natural', 'Organic', 'Synthetic', 'Hypoallergenic', 'Dermatologist Tested'],
+        specifications: ['Paraben Free', 'Cruelty Free', 'Vegan', 'SPF Protection', 'Waterproof', 'Long Lasting']
+      };
+    }
+    
+    // Books & Media categories
+    if (categoryName.includes('books') || categoryName.includes('media') || categoryName.includes('entertainment')) {
+      return {
+        sizes: ['Paperback', 'Hardcover', 'Large Print', 'Pocket Size'],
+        colors: [],
+        materials: ['Paper', 'Digital', 'Audio'],
+        specifications: ['New Release', 'Bestseller', 'Award Winner', 'Series', 'Illustrated', 'Educational']
+      };
+    }
+    
+    // Baby & Kids categories
+    if (categoryName.includes('baby') || categoryName.includes('kids') || categoryName.includes('children') || categoryName.includes('toy')) {
+      return {
+        sizes: ['Newborn', '0-6M', '6-12M', '12-18M', '18-24M', '2T', '3T', '4T', '5T'],
+        colors: ['Pink', 'Blue', 'Yellow', 'Green', 'Red', 'Purple', 'Multi-Color', 'Neutral'],
+        materials: ['Cotton', 'Soft Fabric', 'Plastic', 'Wood', 'Non-Toxic', 'BPA Free'],
+        specifications: ['Age Appropriate', 'Educational', 'Safety Tested', 'Machine Washable', 'Interactive', 'Developmental']
+      };
+    }
+    
+    // Food & Beverages categories
+    if (categoryName.includes('food') || categoryName.includes('beverage') || categoryName.includes('snack') || categoryName.includes('drink')) {
+      return {
+        sizes: ['Single Serve', 'Family Size', 'Bulk Pack', 'Travel Size'],
+        colors: [],
+        materials: ['Organic', 'Natural', 'Gluten Free', 'Non-GMO', 'Preservative Free'],
+        specifications: ['Sugar Free', 'Low Sodium', 'High Protein', 'Vegan', 'Keto Friendly', 'Kosher', 'Halal']
+      };
+    }
+    
+    // Tools & Hardware categories
+    if (categoryName.includes('tools') || categoryName.includes('hardware') || categoryName.includes('construction')) {
+      return {
+        sizes: ['Compact', 'Standard', 'Heavy Duty', 'Professional'],
+        colors: ['Black', 'Red', 'Yellow', 'Blue', 'Orange', 'Green'],
+        materials: ['Steel', 'Aluminum', 'Plastic', 'Carbon Steel', 'Stainless Steel'],
+        specifications: ['Cordless', 'Corded', 'Battery Powered', 'Ergonomic', 'Precision', 'Heavy Duty']
+      };
+    }
+    
+    // Office & Business categories
+    if (categoryName.includes('office') || categoryName.includes('business') || categoryName.includes('stationery')) {
+      return {
+        sizes: ['A4', 'Letter', 'Legal', 'Small', 'Standard', 'Large'],
+        colors: ['Black', 'Blue', 'Red', 'Green', 'Clear', 'White', 'Assorted'],
+        materials: ['Paper', 'Plastic', 'Metal', 'Fabric', 'Leather', 'Recycled'],
+        specifications: ['Wireless', 'USB', 'Bluetooth', 'Eco-Friendly', 'Refillable', 'Multi-Function']
+      };
+    }
+    
+    // Arts & Crafts categories
+    if (categoryName.includes('arts') || categoryName.includes('crafts') || categoryName.includes('creative') || categoryName.includes('hobby')) {
+      return {
+        sizes: ['Mini', 'Small', 'Standard', 'Large', 'Jumbo'],
+        colors: ['Primary Colors', 'Pastels', 'Neon', 'Metallic', 'Earth Tones', 'Mixed'],
+        materials: ['Paper', 'Canvas', 'Wood', 'Fabric', 'Plastic', 'Metal', 'Clay'],
+        specifications: ['Non-Toxic', 'Washable', 'Acid Free', 'Archival Quality', 'Kid Safe', 'Professional Grade']
+      };
+    }
+    
+    // Pet Supplies categories
+    if (categoryName.includes('pet') || categoryName.includes('animal') || categoryName.includes('dog') || categoryName.includes('cat')) {
+      return {
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+        colors: ['Black', 'Brown', 'Blue', 'Red', 'Pink', 'Green', 'Multi-Color'],
+        materials: ['Nylon', 'Leather', 'Cotton', 'Stainless Steel', 'Plastic', 'Natural'],
+        specifications: ['Machine Washable', 'Chew Resistant', 'Non-Slip', 'Adjustable', 'Interactive', 'Dental Health']
+      };
+    }
+    
+    // Jewelry & Accessories categories
+    if (categoryName.includes('jewelry') || categoryName.includes('accessories') || categoryName.includes('watch') || categoryName.includes('bag')) {
+      return {
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'One Size', 'Adjustable'],
+        colors: ['Gold', 'Silver', 'Rose Gold', 'Black', 'White', 'Brown', 'Multi-Color'],
+        materials: ['Sterling Silver', 'Gold Plated', 'Stainless Steel', 'Leather', 'Fabric', 'Gemstone'],
+        specifications: ['Hypoallergenic', 'Water Resistant', 'Adjustable', 'Handmade', 'Vintage Style', 'Designer']
+      };
+    }
+    
     // Default - no category-specific filters
     return {
       sizes: [],
