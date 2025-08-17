@@ -83,12 +83,14 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
                 onClick={() => setIsCartOpen(true)}
                 className="transition-colors flex items-center hover-color-text text-sm font-normal ml-2 relative"
               >
-                <ShoppingCart className="w-4 h-4 mr-2" />
-                {getTotalItems() > 0 && (
-                  <span className="absolute -top-1 -left-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-semibold">
-                    {getTotalItems()}
-                  </span>
-                )}
+                <div className="relative">
+                  <ShoppingCart className="w-4 h-4 mr-2" />
+                  {getTotalItems() > 0 && (
+                    <span className="absolute -top-2 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-semibold text-[10px]">
+                      {getTotalItems()}
+                    </span>
+                  )}
+                </div>
                 <span className="hidden md:block">Cart</span>
                 <span className="ml-1 text-sm font-semibold hidden lg:inline">${getTotalPrice().toFixed(2)}</span>
               </button>
