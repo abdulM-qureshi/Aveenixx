@@ -768,40 +768,20 @@ export default function ProductDetailPage() {
     setIsAddingToCart(true);
     
     try {
-      // Call the real API to add to cart
-      const response = await fetch('/api/cart', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          productId: product.id,
-          quantity: quantity
-        })
+      // Use the cart context which handles both API and local state
+      await addToCart({
+        id: product.id,
+        name: product.name,
+        price: parseFloat(currentPrice.toString()),
+        image: product.images?.[0] || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&crop=center',
+        sku: product.sku,
+        brand: product.brand
+      }, quantity);
+      
+      toast({
+        title: "Added to Cart",
+        description: `${quantity} x ${product?.name || 'Product'} added to your cart`,
       });
-
-      if (response.ok) {
-        // Add to cart using the context for local state
-        addToCart({
-          id: product.id,
-          name: product.name,
-          price: parseFloat(currentPrice.toString()),
-          image: product.images?.[0] || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&crop=center',
-          sku: product.sku,
-          brand: product.brand
-        }, quantity);
-        
-        toast({
-          title: "Added to Cart",
-          description: `${quantity} x ${product?.name || 'Product'} added to your cart`,
-        });
-      } else {
-        toast({
-          title: "Error",
-          description: "Failed to add item to cart. Please try again.",
-          variant: "destructive"
-        });
-      }
     } catch (error) {
       console.error('Add to cart error:', error);
       toast({
