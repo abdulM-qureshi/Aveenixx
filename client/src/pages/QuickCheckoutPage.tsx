@@ -126,6 +126,7 @@ export default function QuickCheckoutPage() {
       return await response.json();
     },
     onSuccess: (data) => {
+      setIsProcessing(false);
       navigate(`/order/confirmation/${data.orderId}`);
     },
     onError: (error: any) => {
@@ -190,11 +191,17 @@ export default function QuickCheckoutPage() {
     setIsProcessing(true);
 
     const orderData = {
-      items: [{
-        productId: product.id,
-        quantity: quantity,
-        price: product.price
-      }],
+      items: useFullCart 
+        ? cartItems.map(item => ({
+            productId: item.productId,
+            quantity: item.quantity,
+            price: item.price
+          }))
+        : [{
+            productId: product.id,
+            quantity: quantity,
+            price: product.price
+          }],
       shippingAddress: formData.shippingAddress,
       shippingMethod: formData.shippingMethod,
       paymentMethod: formData.paymentMethod,
@@ -204,7 +211,7 @@ export default function QuickCheckoutPage() {
         tax: calculateTax(),
         total: calculateTotal()
       },
-      guest: {
+      guestInfo: {
         email: formData.email
       }
     };
