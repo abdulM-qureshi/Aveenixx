@@ -49,21 +49,6 @@ export default function Compare() {
   const { data: allProducts = [], isLoading } = useQuery({
     queryKey: ['/api/products'],
     select: (data: any[]) => data.map(product => {
-      // Generate category-based fallback image
-      const categoryImages: Record<string, string> = {
-        'Office & Business': 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=400&fit=crop',
-        'Pet Supplies': 'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=400&fit=crop',
-        'Automotive': 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&h=400&fit=crop',
-        'Fashion & Apparel': 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&h=400&fit=crop',
-        'Electronics & Technology': 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&h=400&fit=crop',
-        'Home & Garden': 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=400&fit=crop',
-        'Health & Beauty': 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=400&fit=crop',
-        'Sports & Recreation': 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop'
-      };
-      
-      const defaultImage = 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=400&fit=crop';
-      const fallbackImage = categoryImages[product.category] || defaultImage;
-      
       return {
         id: product.id,
         name: product.name,
@@ -72,11 +57,11 @@ export default function Compare() {
         originalPrice: Number(product.originalPrice) || undefined,
         rating: Number(product.rating) || 0,
         reviewCount: Number(product.reviewCount) || 0,
-        image: product.image || fallbackImage,
+        image: product.imageUrl || product.imageUrl2 || product.imageUrl3 || product.imageUrl4,
         category: product.category || 'Uncategorized',
         features: product.features || {},
         specifications: product.specifications || {},
-        availability: product.availability || 'in-stock',
+        availability: product.isInStock ? 'in-stock' : 'out-of-stock',
         shippingInfo: product.shippingInfo || 'Standard shipping available'
       };
     })
@@ -250,15 +235,23 @@ export default function Compare() {
                       onClick={() => addProduct(product)}
                     >
                       <div className="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded overflow-hidden">
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          className="w-8 h-8 object-cover"
-                          onError={(e) => {
-                            const target = e.target as HTMLImageElement;
-                            target.src = 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=400&fit=crop';
-                          }}
-                        />
+                        {product.image ? (
+                          <img
+                            src={product.image}
+                            alt={product.name}
+                            className="w-8 h-8 object-cover"
+                            onError={(e) => {
+                              const target = e.target as HTMLImageElement;
+                              target.style.display = 'none';
+                              const parent = target.parentElement;
+                              if (parent) {
+                                parent.innerHTML = '<div class="w-8 h-8 bg-gray-200 dark:bg-gray-600 rounded flex items-center justify-center text-xs">📦</div>';
+                              }
+                            }}
+                          />
+                        ) : (
+                          <div className="w-8 h-8 bg-gray-200 dark:bg-gray-600 rounded flex items-center justify-center text-xs">📦</div>
+                        )}
                       </div>
                       <div className="flex-1 min-w-0">
                         <h4 className="font-medium truncate text-xs">{product.name}</h4>
@@ -295,15 +288,23 @@ export default function Compare() {
                   </Button>
                   <div className="text-center space-y-2">
                     <div className="w-16 h-16 mx-auto bg-gray-100 dark:bg-gray-700 rounded overflow-hidden">
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        className="w-16 h-16 object-cover"
-                        onError={(e) => {
-                          const target = e.target as HTMLImageElement;
-                          target.src = 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=400&fit=crop';
-                        }}
-                      />
+                      {product.image ? (
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          className="w-16 h-16 object-cover"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.style.display = 'none';
+                            const parent = target.parentElement;
+                            if (parent) {
+                              parent.innerHTML = '<div class="w-16 h-16 bg-gray-200 dark:bg-gray-600 rounded flex items-center justify-center text-sm">📦</div>';
+                            }
+                          }}
+                        />
+                      ) : (
+                        <div className="w-16 h-16 bg-gray-200 dark:bg-gray-600 rounded flex items-center justify-center text-sm">📦</div>
+                      )}
                     </div>
                     <div>
                       <h3 className="font-medium text-xs text-gray-900 dark:text-white line-clamp-2 mb-1">
