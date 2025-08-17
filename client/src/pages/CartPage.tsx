@@ -558,7 +558,7 @@ function CartContent() {
                 
                 <div className="mt-4 sm:mt-6 space-y-2 sm:space-y-3">
                   <Button 
-                    onClick={() => navigate("/checkout")}
+                    onClick={() => navigate("/checkout/quick")}
                     className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-3 text-sm sm:text-base"
                   >
                     Proceed to Checkout

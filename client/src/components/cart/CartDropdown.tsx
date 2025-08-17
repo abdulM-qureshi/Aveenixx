@@ -45,7 +45,7 @@ export default function CartDropdown({ isOpen, onClose }: CartDropdownProps) {
 
   const handleProceedToCheckout = () => {
     onClose();
-    setLocation('/checkout');
+    setLocation('/checkout/quick');
   };
 
   const handleViewCart = () => {
