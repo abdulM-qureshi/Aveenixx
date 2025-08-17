@@ -3,6 +3,7 @@ import { useLocation } from 'wouter';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
+import { useCart } from '@/contexts/CartContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -20,7 +21,8 @@ import {
   MapPin,
   Clock,
   CheckCircle,
-  AlertCircle
+  AlertCircle,
+  Trash2
 } from 'lucide-react';
 
 interface QuickCheckoutFormData {
@@ -64,22 +66,31 @@ export default function QuickCheckoutPage() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
   const [isProcessing, setIsProcessing] = useState(false);
+  const { cartItems, updateQuantity: updateCartQuantity, removeFromCart } = useCart();
 
   // Get product and quantity from session storage (set by Buy Now Modal)
   const [productData, setProductData] = useState<any>(null);
   const [quantity, setQuantity] = useState(1);
+  const [useFullCart, setUseFullCart] = useState(false);
 
   useEffect(() => {
+    // Check if there are existing cart items
+    if (cartItems.length > 0) {
+      setUseFullCart(true);
+      return;
+    }
+
     // Get buy now product data from session storage
     const buyNowProduct = JSON.parse(sessionStorage.getItem('buyNowProduct') || 'null');
     if (buyNowProduct) {
       setProductData(buyNowProduct);
       setQuantity(buyNowProduct.quantity || 1);
+      setUseFullCart(false);
     } else {
-      // Redirect back to home if no product data
+      // Redirect back to home if no product data and no cart items
       navigate('/');
     }
-  }, [navigate]);
+  }, [navigate, cartItems]);
 
   const [formData, setFormData] = useState<QuickCheckoutFormData>({
     email: '',
@@ -203,14 +214,30 @@ export default function QuickCheckoutPage() {
     createOrderMutation.mutate(orderData);
   };
 
-  const calculateSubtotal = () => product ? product.price * quantity : 0;
+  const calculateSubtotal = () => {
+    if (useFullCart) {
+      return cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    }
+    return product ? product.price * quantity : 0;
+  };
+  
   const calculateShippingCost = () => {
     const option = shippingOptions.find(opt => opt.id === formData.shippingMethod);
     const subtotal = calculateSubtotal();
     return option && !(option.id === 'standard' && subtotal > 50) ? option.price : 0;
   };
+  
   const calculateTax = () => calculateSubtotal() * 0.08;
   const calculateTotal = () => calculateSubtotal() + calculateShippingCost() + calculateTax();
+
+  const updateSingleProductQuantity = (newQuantity: number) => {
+    setQuantity(Math.max(1, newQuantity));
+  };
+
+  const removeSingleProduct = () => {
+    sessionStorage.removeItem('buyNowProduct');
+    navigate('/');
+  };
 
   if (productLoading) {
     return (
@@ -262,22 +289,7 @@ export default function QuickCheckoutPage() {
                 onClick={() => navigate('/cart')}
                 className="text-blue-600 border-blue-600 hover:bg-blue-50"
               >
-                View Full Cart
-              </Button>
-              <Button 
-                variant="outline" 
-                size="sm" 
-                onClick={() => {
-                  // Add current product to cart and go to cart page
-                  sessionStorage.setItem('addToCartFromCheckout', JSON.stringify({
-                    product: productData,
-                    quantity: quantity
-                  }));
-                  navigate('/cart');
-                }}
-                className="text-green-600 border-green-600 hover:bg-green-50"
-              >
-                Add to Cart & Edit
+                Edit Full Cart
               </Button>
             </div>
           </div>
@@ -489,40 +501,98 @@ export default function QuickCheckoutPage() {
                   <CardTitle>Order Summary</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  {/* Product */}
-                  <div className="flex gap-3">
-                    <img 
-                      src={product.image} 
-                      alt={product.name}
-                      className="w-16 h-16 object-cover rounded-lg"
-                    />
-                    <div className="flex-1">
-                      <h3 className="font-medium text-sm line-clamp-2">{product.name}</h3>
-                      <p className="text-xs text-gray-500">{product.brand}</p>
-                      <div className="flex items-center justify-between mt-1">
-                        <p className="text-sm font-semibold">${product.price.toFixed(2)} × {quantity}</p>
-                        <div className="flex items-center gap-1">
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                            className="h-6 w-6 p-0"
-                          >
-                            -
-                          </Button>
-                          <span className="w-8 text-center text-sm">{quantity}</span>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => setQuantity(quantity + 1)}
-                            className="h-6 w-6 p-0"
-                          >
-                            +
-                          </Button>
+                  {/* Products */}
+                  {useFullCart ? (
+                    /* Full Cart Display */
+                    cartItems.map((item) => (
+                      <div key={item.id} className="flex gap-3 border-b pb-3 last:border-b-0">
+                        <img 
+                          src={item.image} 
+                          alt={item.name}
+                          className="w-16 h-16 object-cover rounded-lg"
+                        />
+                        <div className="flex-1">
+                          <h3 className="font-medium text-sm line-clamp-2">{item.name}</h3>
+                          <p className="text-xs text-gray-500">{item.brand}</p>
+                          <div className="flex items-center justify-between mt-1">
+                            <p className="text-sm font-semibold">${item.price.toFixed(2)} × {item.quantity}</p>
+                            <div className="flex items-center gap-1">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => updateCartQuantity(item.id, Math.max(1, item.quantity - 1))}
+                                className="h-6 w-6 p-0"
+                              >
+                                -
+                              </Button>
+                              <span className="w-8 text-center text-sm">{item.quantity}</span>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => updateCartQuantity(item.id, item.quantity + 1)}
+                                className="h-6 w-6 p-0"
+                              >
+                                +
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => removeFromCart(item.id)}
+                                className="h-6 w-6 p-0 text-red-500 hover:bg-red-50"
+                              >
+                                <Trash2 className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
+                    ))
+                  ) : (
+                    /* Single Product Display */
+                    product && (
+                      <div className="flex gap-3">
+                        <img 
+                          src={product.image} 
+                          alt={product.name}
+                          className="w-16 h-16 object-cover rounded-lg"
+                        />
+                        <div className="flex-1">
+                          <h3 className="font-medium text-sm line-clamp-2">{product.name}</h3>
+                          <p className="text-xs text-gray-500">{product.brand}</p>
+                          <div className="flex items-center justify-between mt-1">
+                            <p className="text-sm font-semibold">${product.price.toFixed(2)} × {quantity}</p>
+                            <div className="flex items-center gap-1">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => updateSingleProductQuantity(quantity - 1)}
+                                className="h-6 w-6 p-0"
+                              >
+                                -
+                              </Button>
+                              <span className="w-8 text-center text-sm">{quantity}</span>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => updateSingleProductQuantity(quantity + 1)}
+                                className="h-6 w-6 p-0"
+                              >
+                                +
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={removeSingleProduct}
+                                className="h-6 w-6 p-0 text-red-500 hover:bg-red-50"
+                              >
+                                <Trash2 className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  )}
 
                   <Separator />
 
