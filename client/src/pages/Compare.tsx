@@ -61,7 +61,7 @@ export default function Compare() {
         category: product.category || 'Uncategorized',
         features: product.features || {},
         specifications: product.specifications || {},
-        availability: product.isInStock ? 'in-stock' : 'out-of-stock',
+        availability: (product.isInStock ? 'in-stock' : 'out-of-stock') as 'in-stock' | 'low-stock' | 'out-of-stock',
         shippingInfo: product.shippingInfo || 'Standard shipping available'
       };
     })
@@ -87,11 +87,11 @@ export default function Compare() {
   const filteredProducts = allProducts.filter(product =>
     product.name.toLowerCase().includes(searchTerm.toLowerCase()) &&
     !selectedProducts.some(selected => selected.id === product.id) &&
-    selectedProducts.length < 4
+    selectedProducts.length < 8
   );
 
   const addProduct = (product: Product) => {
-    if (selectedProducts.length < 4) {
+    if (selectedProducts.length < 8) {
       const newSelectedProducts = [...selectedProducts, product];
       setSelectedProducts(newSelectedProducts);
       
@@ -149,7 +149,7 @@ export default function Compare() {
                 Compare Products
               </h1>
               <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
-                Select up to 4 products to compare their features, pricing, and specifications side-by-side. Make informed decisions with detailed comparisons.
+                Select up to 8 products to compare their features, pricing, and specifications side-by-side. Make informed decisions with detailed comparisons.
               </p>
             </div>
           </div>
@@ -167,7 +167,7 @@ export default function Compare() {
             <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
               <BarChart3 className="h-4 w-4" />
               <span className="text-sm font-medium">
-                {selectedProducts.length} of 4 products selected
+                {selectedProducts.length} of 8 products selected
               </span>
             </div>
             {selectedProducts.length > 0 && (
