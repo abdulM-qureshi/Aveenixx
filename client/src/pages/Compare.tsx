@@ -86,19 +86,19 @@ export default function Compare() {
 
   const filteredProducts = allProducts.filter(product =>
     product.name.toLowerCase().includes(searchTerm.toLowerCase()) &&
-    !selectedProducts.some(selected => selected.id === product.id) &&
-    selectedProducts.length < 8
+    !selectedProducts.some(selected => selected.id === product.id)
   );
 
   const addProduct = (product: Product) => {
-    if (selectedProducts.length < 8) {
-      const newSelectedProducts = [...selectedProducts, product];
-      setSelectedProducts(newSelectedProducts);
-      
-      const newCompareList = [...compareList, product.id];
-      setCompareList(newCompareList);
-      localStorage.setItem('compareList', JSON.stringify(newCompareList));
-    }
+    const newSelectedProducts = [...selectedProducts, product];
+    setSelectedProducts(newSelectedProducts);
+    
+    const newCompareList = [...compareList, product.id];
+    setCompareList(newCompareList);
+    localStorage.setItem('compareList', JSON.stringify(newCompareList));
+    
+    // Dispatch custom event to update navbar count
+    window.dispatchEvent(new CustomEvent('compareUpdated'));
   };
 
   const removeProduct = (productId: string) => {
@@ -108,12 +108,18 @@ export default function Compare() {
     const newCompareList = compareList.filter(id => id !== productId);
     setCompareList(newCompareList);
     localStorage.setItem('compareList', JSON.stringify(newCompareList));
+    
+    // Dispatch custom event to update navbar count
+    window.dispatchEvent(new CustomEvent('compareUpdated'));
   };
 
   const clearAll = () => {
     setSelectedProducts([]);
     setCompareList([]);
     localStorage.removeItem('compareList');
+    
+    // Dispatch custom event to update navbar count
+    window.dispatchEvent(new CustomEvent('compareUpdated'));
   };
 
   const getAllSpecifications = () => {
@@ -149,7 +155,7 @@ export default function Compare() {
                 Compare Products
               </h1>
               <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
-                Select up to 8 products to compare their features, pricing, and specifications side-by-side. Make informed decisions with detailed comparisons.
+                Compare products' features, pricing, and specifications side-by-side. Add as many products as you need to make informed decisions.
               </p>
             </div>
           </div>
@@ -167,7 +173,7 @@ export default function Compare() {
             <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
               <BarChart3 className="h-4 w-4" />
               <span className="text-sm font-medium">
-                {selectedProducts.length} of 8 products selected
+                {selectedProducts.length} products selected
               </span>
             </div>
             {selectedProducts.length > 0 && (

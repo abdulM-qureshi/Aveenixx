@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ShoppingCart, Scale, User } from "lucide-react";
 import { Link } from "wouter";
 import MobileMenu from "./MobileMenu";
@@ -17,8 +17,35 @@ interface MainNavbarProps {
 export default function MainNavbar({ showSearch = true, showEcommerceActions = true, subtitle = "Express" }: MainNavbarProps) {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [compareCount, setCompareCount] = useState(0);
   const { user, isLoggedIn } = useAuth();
   const { getTotalPrice, getTotalItems } = useCart();
+
+  // Load compare count from localStorage
+  useEffect(() => {
+    const updateCompareCount = () => {
+      const savedList = localStorage.getItem('compareList');
+      if (savedList) {
+        const compareList = JSON.parse(savedList);
+        setCompareCount(compareList.length);
+      } else {
+        setCompareCount(0);
+      }
+    };
+
+    updateCompareCount();
+    
+    // Listen for storage changes
+    window.addEventListener('storage', updateCompareCount);
+    
+    // Also listen for custom compare events
+    window.addEventListener('compareUpdated', updateCompareCount);
+    
+    return () => {
+      window.removeEventListener('storage', updateCompareCount);
+      window.removeEventListener('compareUpdated', updateCompareCount);
+    };
+  }, []);
 
   return (
     <>
@@ -42,9 +69,14 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
           )}
           {showEcommerceActions ? (
             <div className="flex space-x-4 md:space-x-6 items-center text-gray-900 dark:text-white">
-              <Link href="/compare" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
+              <Link href="/compare" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal relative">
                 <Scale className="w-4 h-4 mr-2" />
                 <span>Compare</span>
+                {compareCount > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
+                    {compareCount}
+                  </span>
+                )}
               </Link>
               <Link href="/favourites" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal">
                 <i className="fas fa-heart mr-2 text-sm"></i>

@@ -114,10 +114,7 @@ export default function ProductCard({
     if (onToggleCompare) {
       onToggleCompare(product.id);
     } else {
-      if (!localCompare.includes(product.id) && localCompare.length >= 4) {
-        showToast('You can only compare up to 4 products', 'bg-red-500');
-        return;
-      }
+
       
       const newCompare = localCompare.includes(product.id) 
         ? localCompare.filter(id => id !== product.id)
@@ -126,16 +123,14 @@ export default function ProductCard({
       setLocalCompare(newCompare);
       localStorage.setItem('compareList', JSON.stringify(newCompare));
       
+      // Dispatch custom event to update navbar count
+      window.dispatchEvent(new CustomEvent('compareUpdated'));
+      
       const message = localCompare.includes(product.id) 
         ? "Product removed from compare list" 
-        : "Product added to compare - Click to view";
+        : "Product added to compare list";
       
       showToast(message, 'bg-blue-500');
-      
-      // Navigate to compare after a brief delay for better UX
-      if (!localCompare.includes(product.id)) {
-        setTimeout(() => setLocation('/compare'), 1000);
-      }
     }
   };
 
