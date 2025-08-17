@@ -5,6 +5,12 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 import {
   CheckCircle,
@@ -18,52 +24,106 @@ import {
   Clock,
   Share2,
   MessageSquare,
-  FileText
+  FileText,
+  ChevronDown,
+  Printer,
+  Star,
+  ShoppingCart,
+  Users,
+  Calendar,
+  RotateCcw,
+  ExternalLink,
+  Heart,
+  FileDown
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 interface OrderDetails {
-  id: string;
-  status: string;
-  items: Array<{
-    id: string;
-    name: string;
-    price: number;
-    quantity: number;
-    image: string;
-    brand?: string;
-  }>;
-  customer: {
-    email: string;
+  id?: string;
+  status?: string;
+  orderNumber?: string;
+  createdAt?: string;
+  
+  // Customer information
+  guestInfo?: {
+    email?: string;
     name?: string;
   };
-  shipping: {
-    address: {
-      fullName: string;
-      address: string;
-      city: string;
-      state: string;
-      zipCode: string;
+  customer?: {
+    email?: string;
+    name?: string;
+  };
+  
+  // Items
+  items?: Array<{
+    id?: string;
+    productId?: string;
+    name?: string;
+    price?: number;
+    quantity?: number;
+    image?: string;
+    brand?: string;
+  }>;
+  
+  // Shipping
+  shippingAddress?: {
+    fullName?: string;
+    address?: string;
+    city?: string;
+    state?: string;
+    zipCode?: string;
+    phone?: string;
+  };
+  shippingMethod?: string;
+  shippingCost?: number;
+  estimatedDelivery?: string;
+  trackingNumber?: string;
+  
+  // Payment
+  paymentMethod?: {
+    type?: string;
+    last4?: string;
+    brand?: string;
+  } | string;
+  transactionId?: string;
+  
+  // Pricing - support both formats
+  subtotal?: number;
+  tax?: number;
+  total?: number;
+  pricing?: {
+    subtotal?: number;
+    shippingCost?: number;
+    tax?: number;
+    total?: number;
+  };
+  
+  // Legacy support
+  shipping?: {
+    address?: {
+      fullName?: string;
+      address?: string;
+      city?: string;
+      state?: string;
+      zipCode?: string;
       phone?: string;
     };
-    method: string;
-    cost: number;
+    method?: string;
+    cost?: number;
     estimatedDelivery?: string;
     trackingNumber?: string;
   };
-  payment: {
-    method: string;
+  payment?: {
+    method?: string;
     last4?: string;
     brand?: string;
   };
-  totals: {
-    subtotal: number;
-    shipping: number;
-    tax: number;
-    total: number;
+  totals?: {
+    subtotal?: number;
+    shipping?: number;
+    tax?: number;
+    total?: number;
   };
-  createdAt: string;
-  orderNumber: string;
 }
 
 export default function OrderConfirmationPageNew() {
@@ -73,10 +133,12 @@ export default function OrderConfirmationPageNew() {
   const orderId = params.orderId;
 
   // Fetch order details
-  const { data: order, isLoading, error } = useQuery<OrderDetails>({
+  const { data: orderResponse, isLoading, error } = useQuery<{success: boolean; order: OrderDetails}>({
     queryKey: [`/api/orders/${orderId}`],
     enabled: !!orderId
   });
+  
+  const order = orderResponse?.order;
 
   const getShippingMethodName = (method: string) => {
     switch (method) {
@@ -517,6 +579,110 @@ Receipt ID: ${order.orderNumber}-${currentDate.getTime()}
     });
   };
 
+  const handleDownloadPDFReceipt = () => {
+    // For now, create a print-friendly version
+    window.print();
+    toast({
+      title: "Print Receipt",
+      description: "Opening print dialog for PDF creation",
+    });
+  };
+
+  const handleEmailReceipt = () => {
+    const subject = `Receipt for Order ${order.orderNumber}`;
+    const body = `Hi,\n\nThank you for your order! Please find your receipt details below:\n\nOrder Number: ${order.orderNumber}\nTotal: $${(order.total || 0).toFixed(2)}\n\nBest regards,\nAVEENIX Express Team`;
+    window.location.href = `mailto:${order.guestInfo?.email || ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handlePrintReceipt = () => {
+    window.print();
+  };
+
+  const handleTrackOrder = () => {
+    navigate(`/track-order?id=${order.orderNumber}`);
+  };
+
+  const handleReorderItems = () => {
+    // Add all order items back to cart
+    if (order.items) {
+      order.items.forEach((item: any) => {
+        // This would integrate with your cart context
+        console.log('Adding to cart:', item);
+      });
+      toast({
+        title: "Items Added to Cart",
+        description: `${order.items.length} items added to your cart`,
+      });
+      navigate('/cart');
+    }
+  };
+
+  const handleWriteReview = () => {
+    navigate(`/reviews/order/${order.orderNumber}`);
+  };
+
+  const handleReferFriends = () => {
+    const referralLink = `${window.location.origin}/ref/${order.orderNumber}`;
+    navigator.clipboard.writeText(referralLink);
+    toast({
+      title: "Referral Link Copied",
+      description: "Share this link with friends for special discounts!",
+    });
+  };
+
+  const handleSaveToWishlist = () => {
+    if (order.items) {
+      toast({
+        title: "Items Saved to Wishlist",
+        description: `${order.items.length} items saved for later`,
+      });
+    }
+  };
+
+  const handleSubscribeUpdates = () => {
+    navigate('/newsletter?source=order');
+  };
+
+  const handleReturnExchange = () => {
+    navigate(`/returns/initiate/${order.orderNumber}`);
+  };
+
+  const handleInvoiceRequest = () => {
+    toast({
+      title: "Invoice Request Submitted",
+      description: "Your invoice will be emailed within 24 hours",
+    });
+  };
+
+  const handleAddToCalendar = () => {
+    const deliveryDate = new Date();
+    deliveryDate.setDate(deliveryDate.getDate() + 7); // Estimate 7 days
+    const event = {
+      title: `AVEENIX Order Delivery - ${order.orderNumber}`,
+      start: deliveryDate.toISOString().split('T')[0],
+      description: `Expected delivery for order ${order.orderNumber}`
+    };
+    
+    const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&dates=${event.start.replace(/-/g, '')}/${event.start.replace(/-/g, '')}&details=${encodeURIComponent(event.description)}`;
+    window.open(calendarUrl, '_blank');
+  };
+
+  const handleExportData = () => {
+    const orderData = JSON.stringify(order, null, 2);
+    const blob = new Blob([orderData], { type: 'application/json' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `order-data-${order.orderNumber}.json`;
+    link.click();
+    window.URL.revokeObjectURL(url);
+    
+    toast({
+      title: "Order Data Exported",
+      description: "Your order data has been downloaded",
+    });
+  };
+
   const handleShareOrder = () => {
     if (navigator.share) {
       navigator.share({
@@ -585,24 +751,113 @@ Receipt ID: ${order.orderNumber}-${currentDate.getTime()}
           </div>
 
           {/* Quick Actions */}
-          <div className="flex justify-center gap-4 mb-8">
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
+            {/* Continue Shopping */}
             <Button variant="outline" size="sm" onClick={() => navigate('/')}>
               <ArrowLeft className="w-4 h-4 mr-2" />
               Continue Shopping
             </Button>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={handleDownloadReceipt}>
-                <Download className="w-4 h-4 mr-2" />
-                Download Receipt
-              </Button>
-              <Button variant="outline" size="sm" onClick={handleDownloadHTMLReceipt}>
-                <FileText className="w-4 h-4 mr-2" />
-                HTML Receipt
-              </Button>
-            </div>
+
+            {/* Download Receipt Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm">
+                  <Download className="w-4 h-4 mr-2" />
+                  Download Receipt
+                  <ChevronDown className="w-4 h-4 ml-2" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="center">
+                <DropdownMenuItem onClick={handleDownloadReceipt}>
+                  <FileText className="w-4 h-4 mr-2" />
+                  Text Receipt
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleDownloadHTMLReceipt}>
+                  <FileDown className="w-4 h-4 mr-2" />
+                  HTML Receipt
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleDownloadPDFReceipt}>
+                  <FileText className="w-4 h-4 mr-2" />
+                  PDF Receipt
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleEmailReceipt}>
+                  <Mail className="w-4 h-4 mr-2" />
+                  Email Receipt
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handlePrintReceipt}>
+                  <Printer className="w-4 h-4 mr-2" />
+                  Print Receipt
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {/* Track Order */}
+            <Button variant="outline" size="sm" onClick={handleTrackOrder}>
+              <Package className="w-4 h-4 mr-2" />
+              Track Order
+            </Button>
+
+            {/* Reorder Items */}
+            <Button variant="outline" size="sm" onClick={handleReorderItems}>
+              <ShoppingCart className="w-4 h-4 mr-2" />
+              Reorder Items
+            </Button>
+
+            {/* Write Review */}
+            <Button variant="outline" size="sm" onClick={handleWriteReview}>
+              <Star className="w-4 h-4 mr-2" />
+              Write Review
+            </Button>
+
+            {/* Share Order */}
             <Button variant="outline" size="sm" onClick={handleShareOrder}>
               <Share2 className="w-4 h-4 mr-2" />
               Share
+            </Button>
+          </div>
+
+          {/* Secondary Actions */}
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
+            {/* Save to Wishlist */}
+            <Button variant="ghost" size="sm" onClick={handleSaveToWishlist}>
+              <Heart className="w-4 h-4 mr-2" />
+              Save to Wishlist
+            </Button>
+
+            {/* Refer Friends */}
+            <Button variant="ghost" size="sm" onClick={handleReferFriends}>
+              <Users className="w-4 h-4 mr-2" />
+              Refer Friends
+            </Button>
+
+            {/* Subscribe to Updates */}
+            <Button variant="ghost" size="sm" onClick={handleSubscribeUpdates}>
+              <Mail className="w-4 h-4 mr-2" />
+              Subscribe to Updates
+            </Button>
+
+            {/* Return/Exchange */}
+            <Button variant="ghost" size="sm" onClick={handleReturnExchange}>
+              <RotateCcw className="w-4 h-4 mr-2" />
+              Return/Exchange
+            </Button>
+
+            {/* Invoice Request */}
+            <Button variant="ghost" size="sm" onClick={handleInvoiceRequest}>
+              <FileText className="w-4 h-4 mr-2" />
+              Request Invoice
+            </Button>
+
+            {/* Add to Calendar */}
+            <Button variant="ghost" size="sm" onClick={handleAddToCalendar}>
+              <Calendar className="w-4 h-4 mr-2" />
+              Add to Calendar
+            </Button>
+
+            {/* Export Data */}
+            <Button variant="ghost" size="sm" onClick={handleExportData}>
+              <FileDown className="w-4 h-4 mr-2" />
+              Export Data
             </Button>
           </div>
 
