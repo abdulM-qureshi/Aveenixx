@@ -832,14 +832,7 @@ Receipt ID: ${order.orderNumber}-${currentDate.getTime()}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="center">
-                <DropdownMenuItem onClick={handleReorderItems}>
-                  <ShoppingCart className="w-4 h-4 mr-2" />
-                  Reorder Items
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleSaveToWishlist}>
-                  <Heart className="w-4 h-4 mr-2" />
-                  Save to Wishlist
-                </DropdownMenuItem>
+
                 <DropdownMenuItem onClick={handleReferFriends}>
                   <Users className="w-4 h-4 mr-2" />
                   Refer Friends
