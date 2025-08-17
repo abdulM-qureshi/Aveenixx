@@ -810,6 +810,10 @@ Receipt ID: ${order.orderNumber}-${currentDate.getTime()}
                   <Printer className="w-4 h-4 mr-2" />
                   Print Receipt
                 </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleExportData}>
+                  <FileDown className="w-4 h-4 mr-2" />
+                  Export Data
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -855,10 +859,6 @@ Receipt ID: ${order.orderNumber}-${currentDate.getTime()}
                 <DropdownMenuItem onClick={handleAddToCalendar}>
                   <Calendar className="w-4 h-4 mr-2" />
                   Add to Calendar
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleExportData}>
-                  <FileDown className="w-4 h-4 mr-2" />
-                  Export Data
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
