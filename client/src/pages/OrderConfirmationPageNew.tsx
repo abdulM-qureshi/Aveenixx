@@ -16,8 +16,10 @@ import {
   Download,
   ArrowLeft,
   Clock,
-  Share2
+  Share2,
+  MessageSquare
 } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 interface OrderDetails {
   id: string;
@@ -66,6 +68,7 @@ interface OrderDetails {
 export default function OrderConfirmationPageNew() {
   const params = useParams();
   const [, navigate] = useLocation();
+  const { toast } = useToast();
   const orderId = params.orderId;
 
   // Fetch order details
@@ -102,8 +105,52 @@ export default function OrderConfirmationPageNew() {
   };
 
   const handleDownloadReceipt = () => {
-    // Generate and download receipt PDF
-    console.log('Downloading receipt for order:', orderId);
+    // Generate and download receipt as PDF
+    const receiptContent = `
+AVEENIX EXPRESS - ORDER RECEIPT
+==============================
+
+Order Number: ${order.orderNumber}
+Date: ${new Date(order.createdAt).toLocaleDateString()}
+Status: ${order.status || 'Confirmed'}
+
+CUSTOMER INFORMATION:
+${order.guestInfo?.email || 'N/A'}
+
+SHIPPING ADDRESS:
+${order.shippingAddress?.fullName || 'N/A'}
+${order.shippingAddress?.address || 'N/A'}
+${order.shippingAddress?.city || 'N/A'}, ${order.shippingAddress?.state || 'N/A'} ${order.shippingAddress?.zipCode || 'N/A'}
+
+ORDER ITEMS:
+${order.items?.map((item: any, index: number) => 
+  `${index + 1}. ${item.name || `Product ${item.productId}`} - Qty: ${item.quantity} - $${(item.price * item.quantity).toFixed(2)}`
+).join('\n') || 'No items found'}
+
+ORDER SUMMARY:
+Subtotal: $${(order.subtotal || 0).toFixed(2)}
+Shipping: ${(order.shippingCost || 0) > 0 ? `$${order.shippingCost.toFixed(2)}` : 'FREE'}
+Tax: $${(order.tax || 0).toFixed(2)}
+Total: $${(order.total || 0).toFixed(2)}
+
+Thank you for shopping with AVEENIX!
+`;
+
+    // Create and download the receipt file
+    const blob = new Blob([receiptContent], { type: 'text/plain' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `aveenix-receipt-${order.orderNumber}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+    
+    toast({
+      title: "Receipt Downloaded",
+      description: "Your order receipt has been saved to your downloads.",
+    });
   };
 
   const handleShareOrder = () => {
@@ -389,9 +436,23 @@ export default function OrderConfirmationPageNew() {
                     <div className="text-center">
                       <h4 className="font-medium mb-2">Need Help?</h4>
                       <div className="space-y-2">
-                        <Button variant="outline" size="sm" className="w-full">
-                          <Mail className="w-4 h-4 mr-2" />
-                          Contact Support
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="w-full"
+                          onClick={() => {
+                            // Open Jarvis chat for order support
+                            const event = new CustomEvent('openJarvisChat', {
+                              detail: {
+                                initialMessage: `I need help with my order ${order.orderNumber}. Can you assist me?`,
+                                context: 'order_support'
+                              }
+                            });
+                            window.dispatchEvent(event);
+                          }}
+                        >
+                          <MessageSquare className="w-4 h-4 mr-2" />
+                          Ask a Question
                         </Button>
                         <Button 
                           variant="outline" 
