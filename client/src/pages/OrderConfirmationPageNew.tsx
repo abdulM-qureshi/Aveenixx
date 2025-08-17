@@ -17,7 +17,8 @@ import {
   ArrowLeft,
   Clock,
   Share2,
-  MessageSquare
+  MessageSquare,
+  FileText
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -105,51 +106,414 @@ export default function OrderConfirmationPageNew() {
   };
 
   const handleDownloadReceipt = () => {
-    // Generate and download receipt as PDF
+    const currentDate = new Date();
+    const orderDate = order.createdAt ? new Date(order.createdAt) : currentDate;
+    
     const receiptContent = `
-AVEENIX EXPRESS - ORDER RECEIPT
-==============================
+═══════════════════════════════════════════════════════════════
+                        AVEENIX EXPRESS
+        Your Trusted Global E-Commerce Platform
+═══════════════════════════════════════════════════════════════
 
-Order Number: ${order.orderNumber}
-Date: ${new Date(order.createdAt).toLocaleDateString()}
-Status: ${order.status || 'Confirmed'}
+📧 support@aveenix.com | 🌐 www.aveenix.com | 📞 1-800-AVEENIX
 
-CUSTOMER INFORMATION:
-${order.guestInfo?.email || 'N/A'}
+                        OFFICIAL RECEIPT
+                     Order #${order.orderNumber || 'N/A'}
 
-SHIPPING ADDRESS:
-${order.shippingAddress?.fullName || 'N/A'}
-${order.shippingAddress?.address || 'N/A'}
-${order.shippingAddress?.city || 'N/A'}, ${order.shippingAddress?.state || 'N/A'} ${order.shippingAddress?.zipCode || 'N/A'}
+───────────────────────────────────────────────────────────────
+ORDER DETAILS
+───────────────────────────────────────────────────────────────
+Order Date:     ${orderDate.toLocaleDateString('en-US', { 
+  weekday: 'long', 
+  year: 'numeric', 
+  month: 'long', 
+  day: 'numeric' 
+})}
+Order Time:     ${orderDate.toLocaleTimeString('en-US')}
+Order Status:   ${(order.status || 'Confirmed').toUpperCase()}
+Payment Status: PAID
+Order Type:     ${order.items?.length === 1 ? 'Single Item Purchase' : 'Multi-Item Order'}
 
-ORDER ITEMS:
-${order.items?.map((item: any, index: number) => 
-  `${index + 1}. ${item.name || `Product ${item.productId}`} - Qty: ${item.quantity} - $${(item.price * item.quantity).toFixed(2)}`
-).join('\n') || 'No items found'}
+───────────────────────────────────────────────────────────────
+CUSTOMER INFORMATION
+───────────────────────────────────────────────────────────────
+Email:          ${order.guestInfo?.email || order.customer?.email || 'N/A'}
+Customer Type:  ${order.guestInfo ? 'Guest Customer' : 'Registered Customer'}
 
-ORDER SUMMARY:
-Subtotal: $${(order.subtotal || 0).toFixed(2)}
-Shipping: ${(order.shippingCost || 0) > 0 ? `$${order.shippingCost.toFixed(2)}` : 'FREE'}
-Tax: $${(order.tax || 0).toFixed(2)}
-Total: $${(order.total || 0).toFixed(2)}
+───────────────────────────────────────────────────────────────
+SHIPPING DETAILS
+───────────────────────────────────────────────────────────────
+Ship To:        ${order.shippingAddress?.fullName || 'N/A'}
+Address:        ${order.shippingAddress?.address || 'N/A'}
+City/State:     ${order.shippingAddress?.city || 'N/A'}, ${order.shippingAddress?.state || 'N/A'}
+ZIP Code:       ${order.shippingAddress?.zipCode || 'N/A'}
+Phone:          ${order.shippingAddress?.phone || 'Not provided'}
+Shipping Method: ${order.shippingMethod === 'standard' ? 'Standard Shipping (5-7 business days)' :
+                  order.shippingMethod === 'express' ? 'Express Shipping (2-3 business days)' :
+                  order.shippingMethod === 'overnight' ? 'Overnight Shipping (1 business day)' :
+                  'Standard Shipping'}
 
-Thank you for shopping with AVEENIX!
+───────────────────────────────────────────────────────────────
+ORDER ITEMS
+───────────────────────────────────────────────────────────────
+${order.items?.map((item: any, index: number) => {
+  const itemTotal = (item.price || 0) * (item.quantity || 1);
+  return `${String(index + 1).padStart(2, '0')}. ${(item.name || `Product ${item.productId || 'Unknown'}`).substring(0, 45)}
+    Product ID: ${item.productId || 'N/A'}
+    Unit Price: $${(item.price || 0).toFixed(2)}
+    Quantity:   ${item.quantity || 1}
+    Subtotal:   $${itemTotal.toFixed(2)}
+    `;
+}).join('\n') || 'No items found in this order'}
+
+───────────────────────────────────────────────────────────────
+PAYMENT INFORMATION
+───────────────────────────────────────────────────────────────
+Payment Method: ${order.paymentMethod?.type || order.paymentMethod || 'Credit Card'}
+${order.paymentMethod?.last4 ? `Card Number: ****-****-****-${order.paymentMethod.last4}` : ''}
+${order.paymentMethod?.brand ? `Card Type: ${order.paymentMethod.brand}` : ''}
+Transaction ID: ${order.transactionId || order.orderNumber || 'N/A'}
+Payment Date:   ${orderDate.toLocaleDateString('en-US')}
+
+───────────────────────────────────────────────────────────────
+ORDER SUMMARY
+───────────────────────────────────────────────────────────────
+Items Subtotal:         $${(order.subtotal || order.pricing?.subtotal || 0).toFixed(2)}
+Shipping & Handling:    ${(order.shippingCost || order.pricing?.shippingCost || 0) > 0 ? 
+  `$${(order.shippingCost || order.pricing?.shippingCost).toFixed(2)}` : 'FREE'}
+Tax (${((order.tax || order.pricing?.tax || 0) / (order.subtotal || order.pricing?.subtotal || 1) * 100).toFixed(1)}%):                $${(order.tax || order.pricing?.tax || 0).toFixed(2)}
+───────────────────────────────────────────────────────────────
+TOTAL PAID:             $${(order.total || order.pricing?.total || 0).toFixed(2)}
+═══════════════════════════════════════════════════════════════
+
+───────────────────────────────────────────────────────────────
+IMPORTANT INFORMATION
+───────────────────────────────────────────────────────────────
+• Save this receipt for your records
+• For returns/exchanges, keep original packaging
+• Track your order at: www.aveenix.com/track
+• Customer service: support@aveenix.com
+• Return policy: 30 days from delivery date
+• Estimated delivery: ${order.estimatedDelivery || '5-7 business days'}
+${order.trackingNumber ? `• Tracking number: ${order.trackingNumber}` : '• Tracking info will be provided when shipped'}
+
+───────────────────────────────────────────────────────────────
+THANK YOU FOR CHOOSING AVEENIX EXPRESS!
+───────────────────────────────────────────────────────────────
+We appreciate your business and trust in our platform.
+Follow us: @AveenixExpress | Newsletter: aveenix.com/newsletter
+
+Receipt generated on: ${currentDate.toLocaleString('en-US')}
+Receipt ID: ${order.orderNumber}-${currentDate.getTime()}
+
+═══════════════════════════════════════════════════════════════
 `;
 
-    // Create and download the receipt file
-    const blob = new Blob([receiptContent], { type: 'text/plain' });
+    // Create and download the enhanced receipt file
+    const blob = new Blob([receiptContent], { type: 'text/plain;charset=utf-8' });
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `aveenix-receipt-${order.orderNumber}.txt`;
+    link.download = `AVEENIX-Receipt-${order.orderNumber || 'ORDER'}-${orderDate.toISOString().split('T')[0]}.txt`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     window.URL.revokeObjectURL(url);
     
     toast({
-      title: "Receipt Downloaded",
-      description: "Your order receipt has been saved to your downloads.",
+      title: "Professional Receipt Downloaded",
+      description: `Complete order receipt saved as AVEENIX-Receipt-${order.orderNumber || 'ORDER'}.txt`,
+    });
+  };
+
+  const handleDownloadHTMLReceipt = () => {
+    const currentDate = new Date();
+    const orderDate = order.createdAt ? new Date(order.createdAt) : currentDate;
+    
+    const htmlContent = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVEENIX Receipt - Order ${order.orderNumber || 'N/A'}</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            background: #f8fafc;
+            color: #1e293b;
+        }
+        .receipt { 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); 
+            overflow: hidden;
+        }
+        .header { 
+            background: linear-gradient(135deg, #facc15 0%, #ea580c 100%); 
+            color: white; 
+            padding: 30px; 
+            text-align: center; 
+        }
+        .header h1 { 
+            font-size: 2.5rem; 
+            margin: 0; 
+            font-weight: 700; 
+            letter-spacing: 0.05em;
+        }
+        .header p { 
+            margin: 8px 0 0 0; 
+            opacity: 0.9; 
+            font-size: 1.1rem;
+        }
+        .content { 
+            padding: 30px; 
+        }
+        .section { 
+            margin-bottom: 30px; 
+            border-bottom: 2px solid #e2e8f0; 
+            padding-bottom: 20px; 
+        }
+        .section:last-child { 
+            border-bottom: none; 
+            margin-bottom: 0; 
+        }
+        .section-title { 
+            font-size: 1.3rem; 
+            font-weight: 600; 
+            color: #ea580c; 
+            margin-bottom: 15px; 
+            padding-bottom: 8px;
+            border-bottom: 1px solid #fef3c7;
+        }
+        .info-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 2fr; 
+            gap: 12px; 
+            margin-bottom: 10px; 
+        }
+        .label { 
+            font-weight: 600; 
+            color: #374151; 
+        }
+        .value { 
+            color: #1f2937; 
+        }
+        .item-card { 
+            background: #f8fafc; 
+            border: 1px solid #e2e8f0; 
+            border-radius: 8px; 
+            padding: 16px; 
+            margin-bottom: 12px; 
+        }
+        .item-header { 
+            font-weight: 600; 
+            font-size: 1.1rem; 
+            color: #1e293b; 
+            margin-bottom: 8px; 
+        }
+        .total-section { 
+            background: #fef3c7; 
+            border-radius: 8px; 
+            padding: 20px; 
+            border: 2px solid #facc15; 
+        }
+        .total-row { 
+            display: grid; 
+            grid-template-columns: 1fr auto; 
+            margin-bottom: 8px; 
+            padding: 4px 0;
+        }
+        .total-final { 
+            font-size: 1.4rem; 
+            font-weight: 700; 
+            color: #ea580c; 
+            border-top: 2px solid #ea580c; 
+            padding-top: 12px; 
+            margin-top: 12px; 
+        }
+        .footer { 
+            background: #1e293b; 
+            color: white; 
+            padding: 25px; 
+            text-align: center; 
+        }
+        .footer h3 { 
+            color: #facc15; 
+            margin-bottom: 15px; 
+        }
+        .contact-info { 
+            margin: 15px 0; 
+            opacity: 0.9; 
+        }
+        .status-badge { 
+            display: inline-block; 
+            padding: 6px 12px; 
+            background: #10b981; 
+            color: white; 
+            border-radius: 20px; 
+            font-weight: 600; 
+            font-size: 0.9rem; 
+        }
+        @media print {
+            body { background: white; }
+            .receipt { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt">
+        <div class="header">
+            <h1>AVEENIX EXPRESS</h1>
+            <p>Your Trusted Global E-Commerce Platform</p>
+            <div style="margin-top: 20px;">
+                <span class="status-badge">OFFICIAL RECEIPT</span>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <div class="section-title">📄 Order Information</div>
+                <div class="info-grid">
+                    <span class="label">Order Number:</span>
+                    <span class="value"><strong>${order.orderNumber || 'N/A'}</strong></span>
+                    <span class="label">Order Date:</span>
+                    <span class="value">${orderDate.toLocaleDateString('en-US', { 
+                        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+                    })}</span>
+                    <span class="label">Order Time:</span>
+                    <span class="value">${orderDate.toLocaleTimeString('en-US')}</span>
+                    <span class="label">Status:</span>
+                    <span class="value"><span class="status-badge">${(order.status || 'Confirmed').toUpperCase()}</span></span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">👤 Customer Details</div>
+                <div class="info-grid">
+                    <span class="label">Email:</span>
+                    <span class="value">${order.guestInfo?.email || order.customer?.email || 'N/A'}</span>
+                    <span class="label">Customer Type:</span>
+                    <span class="value">${order.guestInfo ? 'Guest Customer' : 'Registered Customer'}</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🚚 Shipping Information</div>
+                <div class="info-grid">
+                    <span class="label">Ship To:</span>
+                    <span class="value">${order.shippingAddress?.fullName || 'N/A'}</span>
+                    <span class="label">Address:</span>
+                    <span class="value">${order.shippingAddress?.address || 'N/A'}</span>
+                    <span class="label">City, State:</span>
+                    <span class="value">${order.shippingAddress?.city || 'N/A'}, ${order.shippingAddress?.state || 'N/A'}</span>
+                    <span class="label">ZIP Code:</span>
+                    <span class="value">${order.shippingAddress?.zipCode || 'N/A'}</span>
+                    <span class="label">Phone:</span>
+                    <span class="value">${order.shippingAddress?.phone || 'Not provided'}</span>
+                    <span class="label">Shipping Method:</span>
+                    <span class="value">${order.shippingMethod === 'standard' ? 'Standard Shipping (5-7 days)' :
+                        order.shippingMethod === 'express' ? 'Express Shipping (2-3 days)' :
+                        order.shippingMethod === 'overnight' ? 'Overnight Shipping (1 day)' : 'Standard Shipping'}</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🛍️ Order Items</div>
+                ${order.items?.map((item: any, index: number) => {
+                    const itemTotal = (item.price || 0) * (item.quantity || 1);
+                    return `
+                    <div class="item-card">
+                        <div class="item-header">${String(index + 1).padStart(2, '0')}. ${item.name || `Product ${item.productId || 'Unknown'}`}</div>
+                        <div class="info-grid">
+                            <span class="label">Product ID:</span>
+                            <span class="value">${item.productId || 'N/A'}</span>
+                            <span class="label">Unit Price:</span>
+                            <span class="value">$${(item.price || 0).toFixed(2)}</span>
+                            <span class="label">Quantity:</span>
+                            <span class="value">${item.quantity || 1}</span>
+                            <span class="label">Subtotal:</span>
+                            <span class="value"><strong>$${itemTotal.toFixed(2)}</strong></span>
+                        </div>
+                    </div>`;
+                }).join('') || '<p>No items found in this order</p>'}
+            </div>
+
+            <div class="section">
+                <div class="section-title">💳 Payment Information</div>
+                <div class="info-grid">
+                    <span class="label">Payment Method:</span>
+                    <span class="value">${order.paymentMethod?.type || order.paymentMethod || 'Credit Card'}</span>
+                    ${order.paymentMethod?.last4 ? `
+                    <span class="label">Card Number:</span>
+                    <span class="value">****-****-****-${order.paymentMethod.last4}</span>` : ''}
+                    ${order.paymentMethod?.brand ? `
+                    <span class="label">Card Type:</span>
+                    <span class="value">${order.paymentMethod.brand}</span>` : ''}
+                    <span class="label">Transaction ID:</span>
+                    <span class="value">${order.transactionId || order.orderNumber || 'N/A'}</span>
+                    <span class="label">Payment Date:</span>
+                    <span class="value">${orderDate.toLocaleDateString('en-US')}</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">💰 Order Summary</div>
+                <div class="total-section">
+                    <div class="total-row">
+                        <span>Items Subtotal:</span>
+                        <span>$${(order.subtotal || order.pricing?.subtotal || 0).toFixed(2)}</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Shipping & Handling:</span>
+                        <span>${(order.shippingCost || order.pricing?.shippingCost || 0) > 0 ? 
+                            `$${(order.shippingCost || order.pricing?.shippingCost).toFixed(2)}` : 'FREE'}</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax (${((order.tax || order.pricing?.tax || 0) / (order.subtotal || order.pricing?.subtotal || 1) * 100).toFixed(1)}%):</span>
+                        <span>$${(order.tax || order.pricing?.tax || 0).toFixed(2)}</span>
+                    </div>
+                    <div class="total-row total-final">
+                        <span>TOTAL PAID:</span>
+                        <span>$${(order.total || order.pricing?.total || 0).toFixed(2)}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>Thank You for Choosing AVEENIX EXPRESS!</h3>
+            <div class="contact-info">
+                📧 support@aveenix.com | 🌐 www.aveenix.com | 📞 1-800-AVEENIX<br>
+                Follow us: @AveenixExpress | Newsletter: aveenix.com/newsletter
+            </div>
+            <hr style="border: 1px solid #facc15; margin: 20px 0;">
+            <p style="font-size: 0.9rem; opacity: 0.8;">
+                Receipt generated on: ${currentDate.toLocaleString('en-US')}<br>
+                Receipt ID: ${order.orderNumber}-${currentDate.getTime()}
+            </p>
+        </div>
+    </div>
+</body>
+</html>`;
+
+    // Create and download the HTML receipt
+    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `AVEENIX-Receipt-${order.orderNumber || 'ORDER'}-${orderDate.toISOString().split('T')[0]}.html`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+    
+    toast({
+      title: "HTML Receipt Downloaded",
+      description: "Professional HTML receipt ready for viewing and printing",
     });
   };
 
@@ -226,10 +590,16 @@ Thank you for shopping with AVEENIX!
               <ArrowLeft className="w-4 h-4 mr-2" />
               Continue Shopping
             </Button>
-            <Button variant="outline" size="sm" onClick={handleDownloadReceipt}>
-              <Download className="w-4 h-4 mr-2" />
-              Download Receipt
-            </Button>
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm" onClick={handleDownloadReceipt}>
+                <Download className="w-4 h-4 mr-2" />
+                Download Receipt
+              </Button>
+              <Button variant="outline" size="sm" onClick={handleDownloadHTMLReceipt}>
+                <FileText className="w-4 h-4 mr-2" />
+                HTML Receipt
+              </Button>
+            </div>
             <Button variant="outline" size="sm" onClick={handleShareOrder}>
               <Share2 className="w-4 h-4 mr-2" />
               Share
