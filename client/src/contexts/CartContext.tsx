@@ -73,46 +73,41 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Load cart on component mount
+  // Load cart items from API on mount
   useEffect(() => {
-    const loadCart = async () => {
+    const fetchCart = async () => {
       try {
-        // Try to load from API first
         const response = await fetch('/api/cart');
         if (response.ok) {
-          const cartData = await response.json();
-          // Convert API format to CartItem format if needed
-          setCartItems(cartData);
-        } else {
-          // Fallback to localStorage for guests
-          const savedCart = localStorage.getItem('guestCart');
-          if (savedCart) {
-            setCartItems(JSON.parse(savedCart));
-          } else {
-            // Use initial demo items if nothing else available
-            setCartItems(initialCartItems);
-            localStorage.setItem('guestCart', JSON.stringify(initialCartItems));
-          }
+          const data = await response.json();
+          // Transform API response to match CartItem interface
+          const transformedItems = data.map((item: any) => ({
+            id: item.productId || item.id,
+            name: item.product?.name || item.name || 'Unknown Product',
+            price: item.product?.price || item.price || 0,
+            quantity: item.quantity || 1,
+            image: item.product?.images?.[0] || item.product?.image || item.image || '',
+            sku: item.product?.sku || item.sku,
+            brand: item.product?.brand || item.brand
+          }));
+          setCartItems(transformedItems);
         }
       } catch (error) {
-        console.error('Error loading cart:', error);
-        // Fallback to localStorage
-        const savedCart = localStorage.getItem('guestCart');
+        console.error('Failed to fetch cart:', error);
+        // Fall back to local storage if API fails
+        const savedCart = localStorage.getItem('cartItems');
         if (savedCart) {
           setCartItems(JSON.parse(savedCart));
-        } else {
-          setCartItems(initialCartItems);
-          localStorage.setItem('guestCart', JSON.stringify(initialCartItems));
         }
       } finally {
         setIsLoading(false);
       }
     };
 
-    loadCart();
+    fetchCart();
   }, []);
 
-  // Save to localStorage whenever cart changes
+  // Save to localStorage whenever cart changes (backup)
   useEffect(() => {
     if (!isLoading && cartItems.length > 0) {
       localStorage.setItem('guestCart', JSON.stringify(cartItems));
