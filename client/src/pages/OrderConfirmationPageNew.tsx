@@ -140,6 +140,28 @@ export default function OrderConfirmationPageNew() {
   
   const order = orderResponse?.order;
 
+  // Helper functions for safe data access
+  const getOrderNumber = () => order?.orderNumber || order?.id || 'N/A';
+  const getOrderDate = () => {
+    try {
+      const date = order?.createdAt || order?.date;
+      return date ? new Date(date).toLocaleDateString() : 'N/A';
+    } catch {
+      return 'N/A';
+    }
+  };
+  const getSubtotal = () => order?.pricing?.subtotal || order?.subtotal || 0;
+  const getShippingCost = () => order?.pricing?.shippingCost || order?.shippingCost || 0;
+  const getTax = () => order?.pricing?.tax || order?.tax || 0;
+  const getTotal = () => order?.pricing?.total || order?.total || 0;
+  const getPaymentMethod = () => {
+    const pm = order?.paymentMethod;
+    if (typeof pm === 'string') return { type: pm };
+    return pm || {};
+  };
+  const getEstimatedDelivery = () => order?.estimatedDelivery || 'N/A';
+  const getTrackingNumber = () => order?.trackingNumber || null;
+
   const getShippingMethodName = (method: string) => {
     switch (method) {
       case 'standard': return 'Standard Shipping';
@@ -180,7 +202,7 @@ export default function OrderConfirmationPageNew() {
 📧 support@aveenix.com | 🌐 www.aveenix.com | 📞 1-800-AVEENIX
 
                         OFFICIAL RECEIPT
-                     Order #${order.orderNumber || 'N/A'}
+                     Order #${getOrderNumber()}
 
 ───────────────────────────────────────────────────────────────
 ORDER DETAILS
@@ -750,7 +772,7 @@ Receipt ID: ${order.orderNumber}-${currentDate.getTime()}
             </p>
           </div>
 
-          {/* Quick Actions */}
+          {/* Simplified Action Buttons */}
           <div className="flex flex-wrap justify-center gap-3 mb-8">
             {/* Continue Shopping */}
             <Button variant="outline" size="sm" onClick={() => navigate('/')}>
@@ -791,74 +813,55 @@ Receipt ID: ${order.orderNumber}-${currentDate.getTime()}
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* Track Order */}
-            <Button variant="outline" size="sm" onClick={handleTrackOrder}>
-              <Package className="w-4 h-4 mr-2" />
-              Track Order
-            </Button>
-
-            {/* Reorder Items */}
-            <Button variant="outline" size="sm" onClick={handleReorderItems}>
-              <ShoppingCart className="w-4 h-4 mr-2" />
-              Reorder Items
-            </Button>
-
-            {/* Write Review */}
-            <Button variant="outline" size="sm" onClick={handleWriteReview}>
-              <Star className="w-4 h-4 mr-2" />
-              Write Review
-            </Button>
-
             {/* Share Order */}
             <Button variant="outline" size="sm" onClick={handleShareOrder}>
               <Share2 className="w-4 h-4 mr-2" />
               Share
             </Button>
-          </div>
 
-          {/* Secondary Actions */}
-          <div className="flex flex-wrap justify-center gap-2 mb-8">
-            {/* Save to Wishlist */}
-            <Button variant="ghost" size="sm" onClick={handleSaveToWishlist}>
-              <Heart className="w-4 h-4 mr-2" />
-              Save to Wishlist
-            </Button>
-
-            {/* Refer Friends */}
-            <Button variant="ghost" size="sm" onClick={handleReferFriends}>
-              <Users className="w-4 h-4 mr-2" />
-              Refer Friends
-            </Button>
-
-            {/* Subscribe to Updates */}
-            <Button variant="ghost" size="sm" onClick={handleSubscribeUpdates}>
-              <Mail className="w-4 h-4 mr-2" />
-              Subscribe to Updates
-            </Button>
-
-            {/* Return/Exchange */}
-            <Button variant="ghost" size="sm" onClick={handleReturnExchange}>
-              <RotateCcw className="w-4 h-4 mr-2" />
-              Return/Exchange
-            </Button>
-
-            {/* Invoice Request */}
-            <Button variant="ghost" size="sm" onClick={handleInvoiceRequest}>
-              <FileText className="w-4 h-4 mr-2" />
-              Request Invoice
-            </Button>
-
-            {/* Add to Calendar */}
-            <Button variant="ghost" size="sm" onClick={handleAddToCalendar}>
-              <Calendar className="w-4 h-4 mr-2" />
-              Add to Calendar
-            </Button>
-
-            {/* Export Data */}
-            <Button variant="ghost" size="sm" onClick={handleExportData}>
-              <FileDown className="w-4 h-4 mr-2" />
-              Export Data
-            </Button>
+            {/* More Actions Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm">
+                  More Actions
+                  <ChevronDown className="w-4 h-4 ml-2" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="center">
+                <DropdownMenuItem onClick={handleReorderItems}>
+                  <ShoppingCart className="w-4 h-4 mr-2" />
+                  Reorder Items
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleSaveToWishlist}>
+                  <Heart className="w-4 h-4 mr-2" />
+                  Save to Wishlist
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleReferFriends}>
+                  <Users className="w-4 h-4 mr-2" />
+                  Refer Friends
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleSubscribeUpdates}>
+                  <Mail className="w-4 h-4 mr-2" />
+                  Subscribe to Updates
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleReturnExchange}>
+                  <RotateCcw className="w-4 h-4 mr-2" />
+                  Return/Exchange
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleInvoiceRequest}>
+                  <FileText className="w-4 h-4 mr-2" />
+                  Request Invoice
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleAddToCalendar}>
+                  <Calendar className="w-4 h-4 mr-2" />
+                  Add to Calendar
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleExportData}>
+                  <FileDown className="w-4 h-4 mr-2" />
+                  Export Data
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
