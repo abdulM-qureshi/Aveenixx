@@ -98,7 +98,7 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
                 <Scale className="w-4 h-4 mr-2" />
                 <span>Compare</span>
                 {compareCount > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
+                  <span className="ml-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
                     {compareCount}
                   </span>
                 )}
@@ -107,7 +107,7 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
                 <i className="fas fa-heart mr-2 text-sm"></i>
                 <span>Favourites</span>
                 {favouritesCount > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
+                  <span className="ml-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
                     {favouritesCount}
                   </span>
                 )}
@@ -116,7 +116,7 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
                 <i className="far fa-star mr-2 text-sm"></i>
                 <span>Wishlist</span>
                 {wishlistCount > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
+                  <span className="ml-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
                     {wishlistCount}
                   </span>
                 )}
