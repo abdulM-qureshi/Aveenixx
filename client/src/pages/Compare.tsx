@@ -10,7 +10,8 @@ import {
   BarChart3,
   Save,
   Share2,
-  Download
+  Download,
+  Filter
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -130,14 +131,37 @@ export default function Compare() {
   return (
     <MainEcommerceLayout>
       <div className="space-y-4">
-        {/* Compact Header */}
-        <div className="text-center bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-4 rounded-lg">
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
-            Compare Products
-          </h1>
-          <p className="text-sm text-gray-600 dark:text-gray-300">
-            Compare features, pricing, and specifications side-by-side
-          </p>
+        {/* Standard Hero Banner */}
+        <div className="relative bg-gray-50 dark:bg-gray-800 overflow-hidden">
+          <div className="absolute inset-0" style={{
+            background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 15%, transparent) 0%, color-mix(in srgb, var(--primary-color) 8%, transparent) 50%, color-mix(in srgb, var(--primary-color) 12%, transparent) 100%)'
+          }}></div>
+          
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div className="text-center">
+              <div className="flex items-center justify-center mb-3">
+                <div className="p-3 rounded-full backdrop-blur-sm border" style={{
+                  backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, white)',
+                  borderColor: 'color-mix(in srgb, var(--primary-color) 20%, #d1d5db)'
+                }}>
+                  <Filter className="w-8 h-8" style={{ color: 'var(--primary-color)' }} />
+                </div>
+              </div>
+              
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-3">
+                Compare Products
+              </h1>
+              <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
+                Select multiple products to compare their features, pricing, and specifications side-by-side. Make informed decisions with detailed comparisons.
+              </p>
+            </div>
+          </div>
+          
+          {/* Decorative Elements */}
+          <div className="absolute top-0 left-0 w-24 h-24 rounded-full -translate-x-12 -translate-y-12 animate-pulse" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+          <div className="absolute bottom-0 right-0 w-32 h-32 rounded-full translate-x-16 translate-y-16 animate-pulse delay-1000" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 5%, transparent)' }}></div>
+          <div className="absolute top-1/2 left-1/4 w-16 h-16 rounded-full animate-bounce delay-500" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
+          <div className="absolute top-1/3 right-1/3 w-8 h-8 rounded-full animate-ping delay-700" style={{ backgroundColor: 'color-mix(in srgb, var(--primary-color) 10%, transparent)' }}></div>
         </div>
 
         {/* Compact Controls */}
@@ -213,32 +237,8 @@ export default function Compare() {
                       className="flex items-center gap-2 p-2 border rounded hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer"
                       onClick={() => addProduct(product)}
                     >
-                      <div className="w-8 h-8 bg-gray-100 rounded flex items-center justify-center">
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          className="w-8 h-8 object-cover rounded"
-                          onError={(e) => {
-                            const target = e.target as HTMLImageElement;
-                            target.style.display = 'none';
-                            const parent = target.parentElement;
-                            if (parent && !parent.querySelector('.fallback-icon')) {
-                              const fallback = document.createElement('div');
-                              fallback.className = 'fallback-icon text-gray-400 text-xs';
-                              fallback.textContent = '📦';
-                              parent.appendChild(fallback);
-                            }
-                          }}
-                          onLoad={(e) => {
-                            const target = e.target as HTMLImageElement;
-                            target.style.display = 'block';
-                            const parent = target.parentElement;
-                            const fallback = parent?.querySelector('.fallback-icon');
-                            if (fallback) {
-                              fallback.remove();
-                            }
-                          }}
-                        />
+                      <div className="w-8 h-8 bg-gray-200 dark:bg-gray-600 rounded flex items-center justify-center text-lg">
+                        📦
                       </div>
                       <div className="flex-1 min-w-0">
                         <h4 className="font-medium truncate text-xs">{product.name}</h4>
@@ -274,32 +274,8 @@ export default function Compare() {
                     <X className="h-3 w-3" />
                   </Button>
                   <div className="text-center space-y-2">
-                    <div className="w-16 h-16 mx-auto bg-gray-100 rounded flex items-center justify-center">
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        className="w-16 h-16 object-cover rounded"
-                        onError={(e) => {
-                          const target = e.target as HTMLImageElement;
-                          target.style.display = 'none';
-                          const parent = target.parentElement;
-                          if (parent && !parent.querySelector('.fallback-text')) {
-                            const fallback = document.createElement('div');
-                            fallback.className = 'fallback-text text-xs text-gray-500 text-center px-1';
-                            fallback.textContent = product.name.slice(0, 20) + '...';
-                            parent.appendChild(fallback);
-                          }
-                        }}
-                        onLoad={(e) => {
-                          const target = e.target as HTMLImageElement;
-                          target.style.display = 'block';
-                          const parent = target.parentElement;
-                          const fallback = parent?.querySelector('.fallback-text');
-                          if (fallback) {
-                            fallback.remove();
-                          }
-                        }}
-                      />
+                    <div className="w-16 h-16 mx-auto bg-gray-200 dark:bg-gray-600 rounded flex items-center justify-center text-xs text-gray-500 dark:text-gray-400 text-center p-1 leading-tight">
+                      {product.name.slice(0, 30)}...
                     </div>
                     <div>
                       <h3 className="font-medium text-xs text-gray-900 dark:text-white line-clamp-2 mb-1">
