@@ -1,9 +1,10 @@
 import { Product } from "@shared/schema";
-import { Heart, Eye, Scale, Bell, Star } from "lucide-react";
+import { Heart, Eye, Scale, Bell, Star, ShoppingCart } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { detectSourcePlatform } from "@/utils/sourcePlatformDetector";
+import { useCart } from "@/contexts/CartContext";
 
 interface ProductCardProps {
   product: Product;
@@ -36,7 +37,10 @@ export default function ProductCard({
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
   const { elementRef, hasIntersected } = useIntersectionObserver({ threshold: 0.1, rootMargin: '100px' });
+  const { addToCart } = useCart();
+  const [, setLocation] = useLocation();
 
   // Local state management for when no parent state is provided
   const [localWishlist, setLocalWishlist] = useState<string[]>([]);
@@ -93,9 +97,14 @@ export default function ProductCard({
       
       const message = localWishlist.includes(product.id) 
         ? "Product removed from wishlist" 
-        : "Product added to wishlist";
+        : "Product added to wishlist - Click to view";
       
       showToast(message, 'bg-green-500');
+      
+      // Navigate to wishlist after a brief delay for better UX
+      if (!localWishlist.includes(product.id)) {
+        setTimeout(() => setLocation('/wishlist'), 1000);
+      }
     }
   };
 
@@ -119,9 +128,14 @@ export default function ProductCard({
       
       const message = localCompare.includes(product.id) 
         ? "Product removed from compare list" 
-        : "Product added to compare list";
+        : "Product added to compare - Click to view";
       
       showToast(message, 'bg-blue-500');
+      
+      // Navigate to compare after a brief delay for better UX
+      if (!localCompare.includes(product.id)) {
+        setTimeout(() => setLocation('/compare'), 1000);
+      }
     }
   };
 
@@ -140,9 +154,14 @@ export default function ProductCard({
       
       const message = localNotifications.includes(product.id) 
         ? "Price notifications disabled for this product" 
-        : "You'll be notified about price changes";
+        : "Price alerts enabled - Click to manage";
       
       showToast(message, 'bg-yellow-500');
+      
+      // Navigate to notifications after a brief delay for better UX
+      if (!localNotifications.includes(product.id)) {
+        setTimeout(() => setLocation('/notifications'), 1000);
+      }
     }
   };
 
@@ -161,9 +180,14 @@ export default function ProductCard({
       
       const message = localActualWishlist.includes(product.id) 
         ? "Product removed from favorites" 
-        : "Product added to favorites";
+        : "Product added to favorites - Click to view";
       
       showToast(message, 'bg-purple-500');
+      
+      // Navigate to favourites after a brief delay for better UX
+      if (!localActualWishlist.includes(product.id)) {
+        setTimeout(() => setLocation('/favourites'), 1000);
+      }
     }
   };
 
@@ -192,6 +216,31 @@ export default function ProductCard({
       window.open(`/product/${product.id}`, '_blank');
       
       showToast('Quick view opened in new tab', 'bg-indigo-500');
+    }
+  };
+
+  const handleAddToCartClick = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    setIsAddingToCart(true);
+    
+    try {
+      await addToCart({
+        id: product.id,
+        name: product.name,
+        price: Number(product.price) || 0,
+        image: product.imageUrl,
+        sku: product.sku || undefined,
+        brand: product.brand || undefined
+      });
+      
+      showToast('Product added to cart successfully!', 'bg-green-500');
+    } catch (error) {
+      console.error('Error adding product to cart:', error);
+      showToast('Failed to add product to cart. Please try again.', 'bg-red-500');
+    } finally {
+      setIsAddingToCart(false);
     }
   };
 
@@ -420,8 +469,23 @@ export default function ProductCard({
             )}
           </div>
         </div>
-        <button className="w-full mt-2 py-1.5 rounded text-sm font-semibold transition-colors text-white hover-color-bg" style={{ backgroundColor: 'var(--primary-color)' }}>
-          Add to Cart
+        <button 
+          onClick={handleAddToCartClick}
+          disabled={isAddingToCart}
+          className="w-full mt-2 py-1.5 rounded text-sm font-semibold transition-all duration-200 text-white hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2" 
+          style={{ backgroundColor: 'var(--primary-color)' }}
+        >
+          {isAddingToCart ? (
+            <>
+              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              Adding...
+            </>
+          ) : (
+            <>
+              <ShoppingCart className="w-4 h-4" />
+              Add to Cart
+            </>
+          )}
         </button>
       </div>
       </div>
