@@ -158,21 +158,81 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
   };
 
-  const removeFromCart = (id: string) => {
-    setCartItems(prevItems => prevItems.filter(item => item.id !== id));
+  const removeFromCart = async (id: string) => {
+    try {
+      // Call API to remove item
+      const response = await fetch(`/api/cart/${id}`, {
+        method: 'DELETE',
+      });
+      
+      if (response.ok) {
+        // API succeeded, reload cart
+        const updatedCart = await fetch('/api/cart').then(r => r.json());
+        const transformedItems = updatedCart.map((item: any) => ({
+          id: item.productId || item.id,
+          name: item.product?.name || item.name || 'Unknown Product',
+          price: item.product?.price || item.price || 0,
+          quantity: item.quantity || 1,
+          image: item.product?.images?.[0] || item.product?.image || item.image || '',
+          sku: item.product?.sku || item.sku,
+          brand: item.product?.brand || item.brand
+        }));
+        setCartItems(transformedItems);
+      } else {
+        // API failed, update local state only
+        setCartItems(prevItems => prevItems.filter(item => item.id !== id));
+      }
+    } catch (error) {
+      console.error('Error removing from cart:', error);
+      // Fallback to local state update
+      setCartItems(prevItems => prevItems.filter(item => item.id !== id));
+    }
   };
 
-  const updateQuantity = (id: string, newQuantity: number) => {
+  const updateQuantity = async (id: string, newQuantity: number) => {
     if (newQuantity === 0) {
-      removeFromCart(id);
+      await removeFromCart(id);
       return;
     }
     
-    setCartItems(prevItems =>
-      prevItems.map(item =>
-        item.id === id ? { ...item, quantity: newQuantity } : item
-      )
-    );
+    try {
+      // Call API to update quantity
+      const response = await fetch(`/api/cart/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ quantity: newQuantity })
+      });
+      
+      if (response.ok) {
+        // API succeeded, reload cart
+        const updatedCart = await fetch('/api/cart').then(r => r.json());
+        const transformedItems = updatedCart.map((item: any) => ({
+          id: item.productId || item.id,
+          name: item.product?.name || item.name || 'Unknown Product',
+          price: item.product?.price || item.price || 0,
+          quantity: item.quantity || 1,
+          image: item.product?.images?.[0] || item.product?.image || item.image || '',
+          sku: item.product?.sku || item.sku,
+          brand: item.product?.brand || item.brand
+        }));
+        setCartItems(transformedItems);
+      } else {
+        // API failed, update local state only
+        setCartItems(prevItems =>
+          prevItems.map(item =>
+            item.id === id ? { ...item, quantity: newQuantity } : item
+          )
+        );
+      }
+    } catch (error) {
+      console.error('Error updating quantity:', error);
+      // Fallback to local state update
+      setCartItems(prevItems =>
+        prevItems.map(item =>
+          item.id === id ? { ...item, quantity: newQuantity } : item
+        )
+      );
+    }
   };
 
   const clearCart = () => {

@@ -349,35 +349,67 @@ export function registerCompleteEcommerceRoutes(app: Express) {
     }
   });
   
-  // Update cart item
-  app.put("/api/cart/:id", authenticate, async (req: any, res) => {
+  // Update cart item (supports guest carts)
+  app.put("/api/cart/:id", async (req: any, res) => {
     try {
       const { quantity } = req.body;
       
-      const cartItem = await storage.updateCartItem(parseInt(req.params.id), quantity);
-      if (!cartItem) {
-        return res.status(404).json({ error: "Cart item not found" });
+      if (req.user?.id) {
+        // Authenticated user - update in database
+        const cartItem = await storage.updateCartItem(parseInt(req.params.id), quantity);
+        if (!cartItem) {
+          return res.status(404).json({ error: "Cart item not found" });
+        }
+        
+        res.json({
+          message: "Cart item updated",
+          cartItem
+        });
+      } else {
+        // Guest user - update in session
+        if (!req.session.guestCart) {
+          return res.status(404).json({ error: "Cart not found" });
+        }
+        
+        const itemIndex = req.session.guestCart.findIndex(item => item.id === req.params.id);
+        if (itemIndex === -1) {
+          return res.status(404).json({ error: "Cart item not found" });
+        }
+        
+        req.session.guestCart[itemIndex].quantity = quantity;
+        res.json({ message: "Cart item updated" });
       }
-      
-      res.json({
-        message: "Cart item updated",
-        cartItem
-      });
     } catch (error) {
       console.error("Update cart error:", error);
       res.status(400).json({ error: "Failed to update cart item" });
     }
   });
   
-  // Remove from cart
-  app.delete("/api/cart/:id", authenticate, async (req: any, res) => {
+  // Remove from cart (supports guest carts)
+  app.delete("/api/cart/:id", async (req: any, res) => {
     try {
-      const success = await storage.removeFromCart(parseInt(req.params.id));
-      if (!success) {
-        return res.status(404).json({ error: "Cart item not found" });
+      if (req.user?.id) {
+        // Authenticated user - remove from database
+        const success = await storage.removeFromCart(parseInt(req.params.id));
+        if (!success) {
+          return res.status(404).json({ error: "Cart item not found" });
+        }
+        
+        res.json({ message: "Item removed from cart" });
+      } else {
+        // Guest user - remove from session
+        if (!req.session.guestCart) {
+          return res.status(404).json({ error: "Cart not found" });
+        }
+        
+        const itemIndex = req.session.guestCart.findIndex(item => item.id === req.params.id);
+        if (itemIndex === -1) {
+          return res.status(404).json({ error: "Cart item not found" });
+        }
+        
+        req.session.guestCart.splice(itemIndex, 1);
+        res.json({ message: "Item removed from cart" });
       }
-      
-      res.json({ message: "Item removed from cart" });
     } catch (error) {
       console.error("Remove from cart error:", error);
       res.status(500).json({ error: "Failed to remove item from cart" });
