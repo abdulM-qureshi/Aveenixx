@@ -854,7 +854,7 @@ export default function CategoriesPage() {
                                     setSelectedCategory(category.id);
                                   }}
                                 >
-                                  <span className="w-2 h-2 rounded-full bg-gray-400 mr-2"></span>
+                                  {React.createElement(getIconByName(subcategory.icon), { className: "w-3 h-3 mr-2" })}
                                   {subcategory.name}
                                   <Badge variant="secondary" className="ml-auto text-xs">
                                     {products.filter((p: any) => p.subcategoryId === subcategory.id).length}
