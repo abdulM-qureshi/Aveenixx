@@ -97,6 +97,9 @@ export default function CategoriesPage() {
     'Rose Gold': '#F97316'
   };
 
+  // Data fetching - must come first
+  const { data: categories = [] } = useQuery({ queryKey: ['/api/categories'] });
+
   // Dynamic category filters using useQuery to fetch from API
   const categoryName = categories.find(cat => cat.id === selectedCategory)?.name || 'all';
   
@@ -120,11 +123,6 @@ export default function CategoriesPage() {
     };
   };
 
-
-
-  // Data fetching
-  const { data: categories = [] } = useQuery({ queryKey: ['/api/categories'] });
-  
   // Determine which API to use based on category selection
   const shouldFetchByCategory = selectedCategory !== 'all' && selectedCategory !== '';
   const apiCategoryName = Array.isArray(categories) ? categories.find((cat: any) => cat.id === parseInt(selectedCategory))?.name || selectedCategory : selectedCategory;
