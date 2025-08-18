@@ -8,7 +8,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
 import { MobileFilterDrawer } from '@/components/MobileFilterDrawer';
 import { MobileFilterModal } from '@/components/MobileFilterModal';
-import { MobileCategoryModal } from '@/components/MobileCategoryModal';
+
 import { ProductGridSkeleton } from '@/components/ProductCardSkeleton';
 import { SEO } from '@/components/SEO';
 import { Card, CardContent } from '@/components/ui/card';
@@ -63,7 +63,6 @@ export default function CategoriesPage() {
   const [availabilityFilter, setAvailabilityFilter] = useState<string>('all');
   const [discountFilter, setDiscountFilter] = useState<string>('all');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
   
   // QuickView modal state
   const [quickViewProduct, setQuickViewProduct] = useState<any | null>(null);
@@ -1026,16 +1025,8 @@ export default function CategoriesPage() {
 
               {/* Main Content */}
               <div className="flex-1 min-w-0">
-                {/* Mobile Navigation Buttons */}
-                <div className="lg:hidden mb-4 grid grid-cols-2 gap-2">
-                  <Button
-                    variant="outline"
-                    onClick={() => setMobileCategoriesOpen(true)}
-                    className="flex items-center justify-center gap-2"
-                  >
-                    <Grid3x3 className="h-4 w-4" />
-                    Categories
-                  </Button>
+                {/* Mobile Filter Button */}
+                <div className="lg:hidden mb-4 flex justify-center">
                   <Button
                     variant="outline"
                     onClick={() => setMobileFiltersOpen(true)}
@@ -1472,19 +1463,7 @@ export default function CategoriesPage() {
         </div>
       </MobileFilterModal>
 
-      {/* Mobile Category Modal */}
-      <MobileCategoryModal
-        isOpen={mobileCategoriesOpen}
-        onClose={() => setMobileCategoriesOpen(false)}
-        categories={categories}
-        selectedCategory={selectedCategory}
-        selectedSubcategory={selectedSubcategory}
-        onCategorySelect={(categoryId) => {
-          setSelectedCategory(categoryId);
-          setSelectedSubcategory('');
-        }}
-        onSubcategorySelect={setSelectedSubcategory}
-      />
+
     </MainEcommerceLayout>
   );
 }
