@@ -80,8 +80,7 @@ export default function QuickViewModal({
         image: product.imageUrl,
         sku: product.sku || undefined,
         brand: product.brand || undefined,
-        // quantity: quantity  // Use the selected quantity - will be handled by addToCart
-      });
+      }, quantity); // Pass the selected quantity as second parameter
       showToast(`${quantity} item${quantity > 1 ? 's' : ''} added to cart successfully!`);
     } catch (error) {
       console.error('Error adding product to cart:', error);
