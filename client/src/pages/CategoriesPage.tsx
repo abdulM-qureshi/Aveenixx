@@ -872,7 +872,7 @@ export default function CategoriesPage() {
                             </div>
                             <div className="flex items-center gap-1">
                               <Badge variant="secondary" className="text-xs">
-                                {products.filter((p: any) => p.categoryId === category.id).length}
+                                {category.productCount || 0}
                               </Badge>
                               {category.subcategories && category.subcategories.length > 0 && (
                                 expandedCategories.includes(category.id) ? 
@@ -903,7 +903,7 @@ export default function CategoriesPage() {
                                   {React.createElement(getIconByName(subcategory.icon), { className: "w-3 h-3 mr-2" })}
                                   {subcategory.name}
                                   <Badge variant="secondary" className="ml-auto text-xs">
-                                    {products.filter((p: any) => p.subcategoryId === subcategory.id).length}
+                                    {subcategory.productCount || 0}
                                   </Badge>
                                 </Button>
                               ))}
