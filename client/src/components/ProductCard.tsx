@@ -51,15 +51,15 @@ export default function ProductCard({
   // Load saved data from localStorage on component mount
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const savedWishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+      const savedFavorites = JSON.parse(localStorage.getItem('favorites') || '[]');
       const savedCompare = JSON.parse(localStorage.getItem('compareList') || '[]');
       const savedNotifications = JSON.parse(localStorage.getItem('priceNotifications') || '[]');
-      const savedFavorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+      const savedWishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
       
-      setLocalWishlist(savedWishlist);
+      setLocalWishlist(savedFavorites); // Heart = Favourites
       setLocalCompare(savedCompare);
       setLocalNotifications(savedNotifications);
-      setLocalActualWishlist(savedFavorites);
+      setLocalActualWishlist(savedWishlist); // Star = Wishlist
     }
   }, []);
 
@@ -81,28 +81,28 @@ export default function ProductCard({
   const isInNotifications = onToggleNotification ? notificationProducts.includes(product.id) : localNotifications.includes(product.id);
   const isInActualWishlist = onToggleActualWishlist ? actualWishlistProducts.includes(product.id) : localActualWishlist.includes(product.id);
 
-  // Handle icon clicks
+  // Handle heart button (Favourites)
   const handleWishlistClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (onToggleWishlist) {
       onToggleWishlist(product.id);
     } else {
-      const newWishlist = localWishlist.includes(product.id) 
+      const newFavorites = localWishlist.includes(product.id) 
         ? localWishlist.filter(id => id !== product.id)
         : [...localWishlist, product.id];
       
-      setLocalWishlist(newWishlist);
-      localStorage.setItem('wishlist', JSON.stringify(newWishlist));
+      setLocalWishlist(newFavorites);
+      localStorage.setItem('favorites', JSON.stringify(newFavorites));
       
       // Dispatch custom event to update navbar count
-      window.dispatchEvent(new CustomEvent('wishlistUpdated'));
+      window.dispatchEvent(new CustomEvent('favouritesUpdated'));
       
       const message = localWishlist.includes(product.id) 
-        ? "Product removed from wishlist" 
-        : "Product added to wishlist";
+        ? "Product removed from favourites" 
+        : "Product added to favourites";
       
-      showToast(message, 'bg-green-500');
+      showToast(message, 'bg-red-500');
     }
   };
 
@@ -132,6 +132,7 @@ export default function ProductCard({
     }
   };
 
+  // Handle bell button (Price Notifications)
   const handleNotificationClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -145,38 +146,36 @@ export default function ProductCard({
       setLocalNotifications(newNotifications);
       localStorage.setItem('priceNotifications', JSON.stringify(newNotifications));
       
-      // Dispatch custom event to update navbar count
-      window.dispatchEvent(new CustomEvent('favouritesUpdated'));
-      
       const message = localNotifications.includes(product.id) 
-        ? "Removed from favourites" 
-        : "Added to favourites";
+        ? "Price notifications disabled" 
+        : "Price notifications enabled";
       
-      showToast(message, 'bg-purple-500');
+      showToast(message, 'bg-blue-500');
     }
   };
 
+  // Handle star button (Wishlist)
   const handleActualWishlistClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (onToggleActualWishlist) {
       onToggleActualWishlist(product.id);
     } else {
-      const newFavorites = localActualWishlist.includes(product.id) 
+      const newWishlist = localActualWishlist.includes(product.id) 
         ? localActualWishlist.filter(id => id !== product.id)
         : [...localActualWishlist, product.id];
       
-      setLocalActualWishlist(newFavorites);
-      localStorage.setItem('priceNotifications', JSON.stringify(newFavorites));
+      setLocalActualWishlist(newWishlist);
+      localStorage.setItem('wishlist', JSON.stringify(newWishlist));
       
       // Dispatch custom event to update navbar count  
-      window.dispatchEvent(new CustomEvent('favouritesUpdated'));
+      window.dispatchEvent(new CustomEvent('wishlistUpdated'));
       
       const message = localActualWishlist.includes(product.id) 
-        ? "Product removed from favorites" 
-        : "Product added to favorites";
+        ? "Product removed from wishlist" 
+        : "Product added to wishlist";
       
-      showToast(message, 'bg-purple-500');
+      showToast(message, 'bg-yellow-500');
     }
   };
 
