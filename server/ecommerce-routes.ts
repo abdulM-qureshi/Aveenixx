@@ -29,7 +29,7 @@ import {
 } from "../shared/utils";
 import { db } from "./db";
 import { categories } from "../shared/schema";
-import { eq, desc, asc, like, and, or, isNull, sql } from "drizzle-orm";
+import { eq, desc, asc, like, and, or, isNull, sql, count, sum, gte, lte, inArray, isNotNull } from "drizzle-orm";
 import qualityControlRoutes from "./routes/qualityControlRoutes";
 
 // Authentication middleware
@@ -531,8 +531,29 @@ export function registerEcommerceRoutes(app: Express) {
     try {
       // Get only main categories (parent_id IS NULL)
       const mainCategories = await db.select().from(categories).where(sql`parent_id IS NULL`).orderBy(asc(categories.sortOrder));
-      res.json(mainCategories);
+      
+      // Get subcategories for each main category
+      const categoriesWithSubcategories = await Promise.all(
+        mainCategories.map(async (category) => {
+          const subcategories = await db
+            .select()
+            .from(categories)
+            .where(and(
+              eq(categories.parentId, category.id),
+              eq(categories.isActive, true)
+            ))
+            .orderBy(asc(categories.sortOrder));
+          
+          return {
+            ...category,
+            subcategories: subcategories || []
+          };
+        })
+      );
+      
+      res.json(categoriesWithSubcategories);
     } catch (error) {
+      console.error('Error fetching categories with subcategories:', error);
       res.status(500).json({ error: "Failed to fetch categories" });
     }
   });
