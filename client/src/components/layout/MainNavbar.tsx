@@ -35,8 +35,8 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
         setCompareCount(0);
       }
 
-      // Favourites count (stored as 'priceNotifications')
-      const savedFavouritesList = localStorage.getItem('priceNotifications');
+      // Favourites count (stored as 'favorites')
+      const savedFavouritesList = localStorage.getItem('favorites');
       if (savedFavouritesList) {
         const favouritesList = JSON.parse(savedFavouritesList);
         setFavouritesCount(favouritesList.length);
