@@ -246,7 +246,43 @@ export class DatabaseStorage implements IStorage {
     // CRITICAL: Only show published products in public listing
     conditions.push(eq(products.approvalStatus, 'published'));
     
-    if (filters.category) conditions.push(eq(products.category, filters.category));
+    if (filters.category) {
+      // Handle category mapping - frontend might send different format than database
+      const categoryFilter = filters.category;
+      
+      // Create flexible category matching conditions
+      const categoryConditions = [
+        eq(products.category, categoryFilter), // Exact match
+        like(products.category, `%${categoryFilter}%`), // Partial match
+      ];
+      
+      // Add case-insensitive matching for common category mappings
+      if (categoryFilter.toLowerCase().includes('electronic')) {
+        categoryConditions.push(like(products.category, '%Electronic%'));
+        categoryConditions.push(eq(products.category, 'Electronics'));
+        categoryConditions.push(eq(products.category, 'Electronics & Technology'));
+      }
+      
+      if (categoryFilter.toLowerCase().includes('automotive') || categoryFilter.toLowerCase().includes('auto')) {
+        categoryConditions.push(like(products.category, '%Automotive%'));
+      }
+      
+      if (categoryFilter.toLowerCase().includes('home') || categoryFilter.toLowerCase().includes('garden')) {
+        categoryConditions.push(like(products.category, '%Home%'));
+        categoryConditions.push(like(products.category, '%Garden%'));
+      }
+      
+      if (categoryFilter.toLowerCase().includes('pet')) {
+        categoryConditions.push(like(products.category, '%Pet%'));
+      }
+      
+      if (categoryFilter.toLowerCase().includes('sport')) {
+        categoryConditions.push(like(products.category, '%Sport%'));
+        categoryConditions.push(like(products.category, '%Outdoor%'));
+      }
+      
+      conditions.push(or(...categoryConditions));
+    }
     if (filters.search) conditions.push(like(products.name, `%${filters.search}%`));
     if (filters.minPrice) conditions.push(gte(products.price, filters.minPrice.toString()));
     if (filters.maxPrice) conditions.push(lte(products.price, filters.maxPrice.toString()));
