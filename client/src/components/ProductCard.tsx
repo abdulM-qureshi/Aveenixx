@@ -339,9 +339,9 @@ export default function ProductCard({
         </div>
         {/* Tier 1 Enhancement: Enhanced Product Labels Stack */}
         <div className="absolute top-2 left-2 z-20 flex flex-col gap-1">
-          {product.isOnSale && (
+          {pricing.hasDiscount && pricing.actualDiscount > 0 && (
             <span className="bg-red-500 text-white text-xs px-2 py-1 rounded shadow-md">
-              -{product.discountPercentage}%
+              -{pricing.actualDiscount}%
             </span>
           )}
           {product.isNew && (
@@ -450,7 +450,7 @@ export default function ProductCard({
         <div className="flex items-center mb-2">
           {renderStars(product.rating || "0")}
           <span className="text-xs text-gray-500 ml-1 font-medium">
-            ({product.reviewCount > 0 ? product.reviewCount : 
+            ({(product.reviewCount && product.reviewCount > 0) ? product.reviewCount : 
               parseFloat(product.rating || "0") > 0 ? Math.floor(Math.random() * 50) + 10 : 0})
           </span>
         </div>
