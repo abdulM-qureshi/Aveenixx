@@ -61,6 +61,16 @@ export interface IStorage {
   getCategory(id: number): Promise<Category | undefined>;
   createCategory(category: InsertCategory): Promise<Category>;
   getProductCountByCategory(categoryName: string): Promise<number>;
+  getCategoryFilters(categoryName: string): Promise<{
+    brands: string[];
+    priceRanges: Array<{ label: string; min: number; max: number; }>;
+    colors: string[];
+    sizes: string[];
+    materials: string[];
+    specifications: string[];
+    availability: Array<{ label: string; value: string; }>;
+    ratings: Array<{ label: string; value: number; }>;
+  }>;
   
   // Order management
   getOrder(id: number): Promise<OrderWithItems | undefined>;
@@ -376,6 +386,163 @@ export class DatabaseStorage implements IStorage {
     } catch (error) {
       console.error(`Error getting product count for category ${categoryName}:`, error);
       return 0;
+    }
+  }
+
+  // Dynamic category filters based on real product data
+  async getCategoryFilters(categoryName: string): Promise<{
+    brands: string[];
+    priceRanges: Array<{ label: string; min: number; max: number; }>;
+    colors: string[];
+    sizes: string[];
+    materials: string[];
+    specifications: string[];
+    availability: Array<{ label: string; value: string; }>;
+    ratings: Array<{ label: string; value: number; }>;
+  }> {
+    try {
+      // Get products for this category
+      const categoryProducts = await db
+        .select()
+        .from(products)
+        .where(and(
+          categoryName === 'all' ? sql`1=1` : ilike(products.category, `%${categoryName}%`),
+          eq(products.approvalStatus, "approved")
+        ));
+
+      // Extract unique brands
+      const brands = [...new Set(
+        categoryProducts
+          .map(p => p.brand)
+          .filter(brand => brand && brand.trim() !== '')
+      )].sort();
+
+      // Calculate dynamic price ranges based on actual prices
+      const prices = categoryProducts
+        .map(p => parseFloat(p.price || "0"))
+        .filter(price => price > 0)
+        .sort((a, b) => a - b);
+      
+      let priceRanges: Array<{ label: string; min: number; max: number; }> = [];
+      if (prices.length > 0) {
+        const minPrice = prices[0];
+        const maxPrice = prices[prices.length - 1];
+        
+        // Create intelligent price ranges based on distribution
+        if (maxPrice <= 50) {
+          priceRanges = [
+            { label: "Under $25", min: 0, max: 25 },
+            { label: "$25 - $50", min: 25, max: 50 }
+          ];
+        } else if (maxPrice <= 200) {
+          priceRanges = [
+            { label: "Under $50", min: 0, max: 50 },
+            { label: "$50 - $100", min: 50, max: 100 },
+            { label: "$100 - $200", min: 100, max: 200 }
+          ];
+        } else {
+          priceRanges = [
+            { label: "Under $100", min: 0, max: 100 },
+            { label: "$100 - $500", min: 100, max: 500 },
+            { label: "$500 - $1000", min: 500, max: 1000 },
+            { label: "Over $1000", min: 1000, max: 999999 }
+          ];
+        }
+      }
+
+      // Extract colors, sizes, materials from product tags and descriptions
+      const colors: string[] = [];
+      const sizes: string[] = [];
+      const materials: string[] = [];
+      const specifications: string[] = [];
+
+      categoryProducts.forEach(product => {
+        // Extract from product tags if available
+        if (product.productTags && Array.isArray(product.productTags)) {
+          product.productTags.forEach(tag => {
+            const lowerTag = tag.toLowerCase();
+            
+            // Common colors
+            if (['black', 'white', 'red', 'blue', 'green', 'yellow', 'pink', 'purple', 'orange', 'brown', 'gray', 'grey', 'silver', 'gold', 'navy', 'beige'].includes(lowerTag)) {
+              colors.push(tag);
+            }
+            
+            // Common sizes
+            if (['xs', 's', 'm', 'l', 'xl', 'xxl', 'small', 'medium', 'large', 'one size'].includes(lowerTag)) {
+              sizes.push(tag);
+            }
+            
+            // Common materials
+            if (['cotton', 'polyester', 'wool', 'silk', 'leather', 'plastic', 'metal', 'wood', 'glass'].includes(lowerTag)) {
+              materials.push(tag);
+            }
+            
+            // Common specifications
+            if (['wireless', 'bluetooth', '4k', 'waterproof', 'rechargeable', 'usb-c', 'fast charging'].includes(lowerTag)) {
+              specifications.push(tag);
+            }
+          });
+        }
+        
+        // Extract from description if available (look for common patterns)
+        if (product.description) {
+          const desc = product.description.toLowerCase();
+          
+          // Color extraction from description
+          const colorPatterns = ['black', 'white', 'red', 'blue', 'green', 'yellow', 'pink', 'purple', 'orange', 'brown', 'gray', 'silver', 'gold'];
+          colorPatterns.forEach(color => {
+            if (desc.includes(color)) {
+              colors.push(color.charAt(0).toUpperCase() + color.slice(1));
+            }
+          });
+        }
+      });
+
+      // Availability options based on stock
+      const availability = [
+        { label: "In Stock", value: "in_stock" },
+        { label: "Out of Stock", value: "out_of_stock" }
+      ];
+
+      // Rating options
+      const ratings = [
+        { label: "4+ Stars", value: 4 },
+        { label: "3+ Stars", value: 3 },
+        { label: "2+ Stars", value: 2 },
+        { label: "1+ Star", value: 1 }
+      ];
+
+      return {
+        brands,
+        priceRanges,
+        colors: [...new Set(colors)].sort(),
+        sizes: [...new Set(sizes)].sort(),
+        materials: [...new Set(materials)].sort(),
+        specifications: [...new Set(specifications)].sort(),
+        availability,
+        ratings
+      };
+    } catch (error) {
+      console.error('Error fetching category filters:', error);
+      // Return empty filters on error
+      return {
+        brands: [],
+        priceRanges: [],
+        colors: [],
+        sizes: [],
+        materials: [],
+        specifications: [],
+        availability: [
+          { label: "In Stock", value: "in_stock" },
+          { label: "Out of Stock", value: "out_of_stock" }
+        ],
+        ratings: [
+          { label: "4+ Stars", value: 4 },
+          { label: "3+ Stars", value: 3 },
+          { label: "2+ Stars", value: 2 },
+          { label: "1+ Star", value: 1 }
+        ]
+      };
     }
   }
 

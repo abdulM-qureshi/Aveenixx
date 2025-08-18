@@ -97,235 +97,37 @@ export default function CategoriesPage() {
     'Rose Gold': '#F97316'
   };
 
-  // Get category-specific filters based on selected category
+  // Dynamic category filters using useQuery to fetch from API
+  const categoryName = categories.find(cat => cat.id === selectedCategory)?.name || 'all';
+  
+  const { data: categoryFilters, isLoading: filtersLoading } = useQuery({
+    queryKey: ['/api/categories', categoryName, 'filters'],
+    queryFn: () => fetch(`/api/categories/${encodeURIComponent(categoryName)}/filters`).then(res => res.json()),
+    enabled: !!categoryName
+  });
+
+  // Fallback to empty filters while loading or on error
   const getCategoryFilters = () => {
-    const categoryName = categories.find(cat => cat.id === selectedCategory)?.name?.toLowerCase() || '';
-    
-    // Fashion & Clothing categories
-    if (categoryName.includes('fashion') || categoryName.includes('clothing') || categoryName.includes('apparel')) {
-      return {
-        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-        colors: ['Black', 'White', 'Red', 'Blue', 'Gray', 'Navy', 'Brown', 'Green'],
-        materials: ['Cotton', 'Polyester', 'Wool', 'Silk', 'Linen', 'Denim'],
-        specifications: []
-      };
-    }
-    
-    // Electronics & Technology categories  
-    if (categoryName.includes('electronics') || categoryName.includes('tech') || categoryName.includes('computer')) {
-      return {
-        sizes: [],
-        colors: ['Black', 'White', 'Silver', 'Gray', 'Blue', 'Red'],
-        materials: [],
-        specifications: ['Wireless', 'Bluetooth', '4K', 'USB-C', 'Fast Charging', 'Water Resistant']
-      };
-    }
-    
-    // Home & Garden categories
-    if (categoryName.includes('home') || categoryName.includes('garden') || categoryName.includes('furniture') || categoryName.includes('decor')) {
-      return {
-        sizes: ['Small', 'Medium', 'Large', 'XL'],
-        colors: ['White', 'Black', 'Brown', 'Gray', 'Beige', 'Blue', 'Green'],
-        materials: ['Wood', 'Metal', 'Plastic', 'Glass', 'Fabric', 'Leather'],
-        specifications: []
-      };
-    }
-    
-    // Health & Beauty categories
-    if (categoryName.includes('health') || categoryName.includes('beauty') || categoryName.includes('wellness') || categoryName.includes('skincare')) {
-      return {
-        sizes: ['Travel Size', 'Regular', 'Large', 'Value Size'],
-        colors: ['Clear', 'White', 'Pink', 'Blue', 'Gold', 'Silver'],
-        materials: ['Organic', 'Natural', 'Synthetic', 'Mineral', 'Herbal'],
-        specifications: ['Hypoallergenic', 'Paraben-Free', 'Cruelty-Free', 'Vegan', 'Dermatologist Tested', 'SPF Protection']
-      };
-    }
-    
-    // Sports & Outdoors categories
-    if (categoryName.includes('sports') || categoryName.includes('outdoor') || categoryName.includes('fitness') || categoryName.includes('exercise')) {
-      return {
-        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'One Size'],
-        colors: ['Black', 'Navy', 'Red', 'Blue', 'Gray', 'Green', 'Orange', 'Yellow'],
-        materials: ['Polyester', 'Nylon', 'Spandex', 'Cotton', 'Mesh', 'Waterproof'],
-        specifications: ['Moisture Wicking', 'UV Protection', 'Breathable', 'Quick Dry', 'Anti-Odor', 'Reflective']
-      };
-    }
-    
-    // Automotive categories
-    if (categoryName.includes('automotive') || categoryName.includes('auto') || categoryName.includes('car') || categoryName.includes('vehicle')) {
-      return {
-        sizes: ['Universal', 'Compact', 'Mid-Size', 'Full-Size', 'Truck', 'SUV'],
-        colors: ['Black', 'Gray', 'Chrome', 'Red', 'Blue', 'Clear'],
-        materials: ['Metal', 'Plastic', 'Rubber', 'Leather', 'Carbon Fiber', 'Aluminum'],
-        specifications: ['OEM Compatible', 'Weatherproof', 'Heavy Duty', 'Easy Install', 'Professional Grade', 'Warranty Included']
-      };
-    }
-    
-    // Books & Media categories
-    if (categoryName.includes('book') || categoryName.includes('media') || categoryName.includes('reading') || categoryName.includes('literature')) {
-      return {
-        sizes: ['Pocket', 'Paperback', 'Hardcover', 'Large Print', 'Audio'],
-        colors: [],
-        materials: ['Paperback', 'Hardcover', 'Digital', 'Audio'],
-        specifications: ['New Release', 'Bestseller', 'Award Winner', 'Classic', 'Educational', 'Reference']
-      };
-    }
-    
-    // Toys & Games categories
-    if (categoryName.includes('toy') || categoryName.includes('game') || categoryName.includes('kids') || categoryName.includes('children')) {
-      return {
-        sizes: ['Small', 'Medium', 'Large', 'Jumbo'],
-        colors: ['Multi-Color', 'Red', 'Blue', 'Pink', 'Green', 'Yellow', 'Purple'],
-        materials: ['Plastic', 'Wood', 'Fabric', 'Metal', 'Cardboard', 'Eco-Friendly'],
-        specifications: ['Educational', 'Interactive', 'STEM', 'Creative', 'Outdoor', 'Indoor', 'Age 3+', 'Age 8+']
-      };
-    }
-    
-    // Food & Beverages categories
-    if (categoryName.includes('food') || categoryName.includes('beverage') || categoryName.includes('drink') || categoryName.includes('snack')) {
-      return {
-        sizes: ['Single Serve', 'Family Size', 'Bulk', 'Travel Size'],
-        colors: [],
-        materials: [],
-        specifications: ['Organic', 'Non-GMO', 'Gluten-Free', 'Vegan', 'Sugar-Free', 'Natural', 'Fair Trade']
-      };
-    }
-    
-    // Office & Business categories
-    if (categoryName.includes('office') || categoryName.includes('business') || categoryName.includes('stationery')) {
-      return {
-        sizes: ['A4', 'Letter', 'Legal', 'Small', 'Standard', 'Large'],
-        colors: ['Black', 'Blue', 'Red', 'Green', 'Clear', 'White', 'Assorted'],
-        materials: ['Paper', 'Plastic', 'Metal', 'Fabric', 'Leather', 'Recycled'],
-        specifications: ['Wireless', 'USB', 'Bluetooth', 'Eco-Friendly', 'Refillable', 'Multi-Function']
-      };
-    }
-    
-    // Arts & Crafts categories
-    if (categoryName.includes('arts') || categoryName.includes('crafts') || categoryName.includes('creative') || categoryName.includes('hobby')) {
-      return {
-        sizes: ['Mini', 'Small', 'Standard', 'Large', 'Jumbo'],
-        colors: ['Primary Colors', 'Pastels', 'Neon', 'Metallic', 'Earth Tones', 'Mixed'],
-        materials: ['Paper', 'Canvas', 'Wood', 'Fabric', 'Plastic', 'Metal', 'Clay'],
-        specifications: ['Non-Toxic', 'Washable', 'Acid Free', 'Archival Quality', 'Kid Safe', 'Professional Grade']
-      };
-    }
-    
-    // Pet Supplies categories
-    if (categoryName.includes('pet') || categoryName.includes('animal') || categoryName.includes('dog') || categoryName.includes('cat')) {
-      return {
-        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-        colors: ['Black', 'Brown', 'Blue', 'Red', 'Pink', 'Green', 'Multi-Color'],
-        materials: ['Nylon', 'Leather', 'Cotton', 'Stainless Steel', 'Plastic', 'Natural'],
-        specifications: ['Machine Washable', 'Chew Resistant', 'Non-Slip', 'Adjustable', 'Interactive', 'Dental Health']
-      };
-    }
-    
-    // Baby & Kids categories
-    if (categoryName.includes('baby') || categoryName.includes('infant') || categoryName.includes('toddler')) {
-      return {
-        sizes: ['Newborn', '0-3M', '3-6M', '6-12M', '12-18M', '18-24M', '2T', '3T', '4T'],
-        colors: ['Pink', 'Blue', 'Yellow', 'White', 'Green', 'Purple', 'Multi-Color'],
-        materials: ['Cotton', 'Organic Cotton', 'Bamboo', 'Polyester', 'Plastic', 'Silicone'],
-        specifications: ['BPA-Free', 'Hypoallergenic', 'Machine Washable', 'Safety Tested', 'Non-Toxic', 'Age Appropriate']
-      };
-    }
-    
-    // Jewelry & Accessories categories
-    if (categoryName.includes('jewelry') || categoryName.includes('accessories') || categoryName.includes('watch') || categoryName.includes('bag')) {
-      return {
-        sizes: ['XS', 'S', 'M', 'L', 'XL', 'One Size', 'Adjustable'],
-        colors: ['Gold', 'Silver', 'Rose Gold', 'Black', 'White', 'Brown', 'Multi-Color'],
-        materials: ['Sterling Silver', 'Gold Plated', 'Stainless Steel', 'Leather', 'Fabric', 'Gemstone'],
-        specifications: ['Hypoallergenic', 'Water Resistant', 'Adjustable', 'Handmade', 'Vintage Style', 'Designer']
-      };
-    }
-    
-    // Tools & Hardware categories
-    if (categoryName.includes('tools') || categoryName.includes('hardware') || categoryName.includes('equipment')) {
-      return {
-        sizes: ['Compact', 'Standard', 'Heavy Duty', 'Professional'],
-        colors: ['Black', 'Red', 'Blue', 'Yellow', 'Orange', 'Gray'],
-        materials: ['Steel', 'Aluminum', 'Plastic', 'Carbon Steel', 'Stainless Steel'],
-        specifications: ['Cordless', 'Rechargeable', 'Professional Grade', 'Lifetime Warranty', 'Precision', 'Multi-Tool']
-      };
-    }
-    
-    // Industrial & Scientific categories
-    if (categoryName.includes('industrial') || categoryName.includes('scientific') || categoryName.includes('lab') || categoryName.includes('research')) {
-      return {
-        sizes: ['Micro', 'Standard', 'Large', 'Industrial'],
-        colors: ['Clear', 'White', 'Black', 'Stainless'],
-        materials: ['Glass', 'Stainless Steel', 'Plastic', 'Ceramic', 'PTFE'],
-        specifications: ['Lab Grade', 'Autoclavable', 'Chemical Resistant', 'Precision', 'Calibrated', 'ISO Certified']
-      };
-    }
-    
-    // Musical Instruments categories
-    if (categoryName.includes('music') || categoryName.includes('instrument') || categoryName.includes('audio')) {
-      return {
-        sizes: ['1/4', '1/2', '3/4', 'Full Size', 'Travel', 'Standard'],
-        colors: ['Natural', 'Black', 'White', 'Sunburst', 'Red', 'Blue'],
-        materials: ['Wood', 'Metal', 'Plastic', 'Carbon Fiber', 'Composite'],
-        specifications: ['Professional', 'Student', 'Beginner', 'Electric', 'Acoustic', 'Digital']
-      };
-    }
-    
-    // Collectibles & Antiques categories
-    if (categoryName.includes('collectible') || categoryName.includes('antique') || categoryName.includes('vintage')) {
-      return {
-        sizes: ['Small', 'Medium', 'Large', 'Miniature'],
-        colors: [],
-        materials: ['Ceramic', 'Metal', 'Glass', 'Wood', 'Plastic', 'Paper'],
-        specifications: ['Authentic', 'Limited Edition', 'Vintage', 'Mint Condition', 'Rare', 'Certificate of Authenticity']
-      };
-    }
-    
-    // Travel & Luggage categories
-    if (categoryName.includes('travel') || categoryName.includes('luggage') || categoryName.includes('bag')) {
-      return {
-        sizes: ['Carry-On', 'Medium', 'Large', 'Extra Large', 'Set'],
-        colors: ['Black', 'Navy', 'Gray', 'Red', 'Blue', 'Brown'],
-        materials: ['Hardshell', 'Softside', 'Leather', 'Nylon', 'Polyester'],
-        specifications: ['TSA Lock', 'Expandable', 'Spinner Wheels', 'Lightweight', 'Durable', 'Warranty']
-      };
-    }
-    
-    // Party & Events categories
-    if (categoryName.includes('party') || categoryName.includes('event') || categoryName.includes('celebration')) {
-      return {
-        sizes: ['Small', 'Medium', 'Large', 'Bulk Pack'],
-        colors: ['Multi-Color', 'Gold', 'Silver', 'Pink', 'Blue', 'Red', 'Rainbow'],
-        materials: ['Paper', 'Plastic', 'Foil', 'Fabric', 'Latex'],
-        specifications: ['Biodegradable', 'Reusable', 'Disposable', 'Theme Pack', 'All-in-One', 'Premium Quality']
-      };
-    }
-    
-    // Religious & Spiritual categories
-    if (categoryName.includes('religious') || categoryName.includes('spiritual') || categoryName.includes('faith')) {
-      return {
-        sizes: ['Pocket', 'Standard', 'Large Print', 'Gift Edition'],
-        colors: ['Gold', 'Silver', 'Black', 'White', 'Brown'],
-        materials: ['Leather', 'Hardcover', 'Paperback', 'Metal', 'Wood'],
-        specifications: ['Blessed', 'Handcrafted', 'Traditional', 'Modern', 'Gift Boxed', 'Authentic']
-      };
-    }
-    
-    // Default - no filters
-    return {
-      sizes: [],
+    return categoryFilters || {
+      brands: [],
+      priceRanges: [],
       colors: [],
+      sizes: [],
       materials: [],
-      specifications: []
+      specifications: [],
+      availability: [],
+      ratings: []
     };
   };
+
+
 
   // Data fetching
   const { data: categories = [] } = useQuery({ queryKey: ['/api/categories'] });
   
   // Determine which API to use based on category selection
   const shouldFetchByCategory = selectedCategory !== 'all' && selectedCategory !== '';
-  const categoryName = Array.isArray(categories) ? categories.find((cat: any) => cat.id === parseInt(selectedCategory))?.name || selectedCategory : selectedCategory;
+  const apiCategoryName = Array.isArray(categories) ? categories.find((cat: any) => cat.id === parseInt(selectedCategory))?.name || selectedCategory : selectedCategory;
   
   // Fetch all products (for default view)
   const { data: allProducts = [] } = useQuery({
@@ -335,9 +137,9 @@ export default function CategoriesPage() {
   
   // Fetch products by category name when category is selected
   const { data: categoryProducts = [] } = useQuery({
-    queryKey: ['/api/products', 'category', categoryName],
-    queryFn: () => fetch(`/api/products?category=${encodeURIComponent(categoryName)}`).then(res => res.json()),
-    enabled: shouldFetchByCategory && !selectedSubcategory && !!categoryName
+    queryKey: ['/api/products', 'category', apiCategoryName],
+    queryFn: () => fetch(`/api/products?category=${encodeURIComponent(apiCategoryName)}`).then(res => res.json()),
+    enabled: shouldFetchByCategory && !selectedSubcategory && !!apiCategoryName
   });
   
   // Fetch products by subcategory when subcategory is selected
@@ -354,35 +156,25 @@ export default function CategoriesPage() {
 
 
 
-  // Brand filter - fetch brands from database API or fallback to product extraction
-  const { data: brandData = [] } = useQuery({
-    queryKey: ['/api/brands/by-category', selectedCategory],
-    enabled: !!selectedCategory && selectedCategory !== 'all',
-  });
-
-  // Fallback: extract brands from current products if API fails
-  const fallbackBrands = useMemo(() => {
-    if (!Array.isArray(products) || products.length === 0) return [];
-    const brands = [...new Set(products.map((p: any) => p.brand).filter(Boolean))];
-    return brands.sort();
-  }, [products]);
-
-  // Extract brand names for filtering (use fallback if API returns empty)
+  // Use dynamic filter brands instead of separate brand API
   const availableBrands = useMemo(() => {
-    if (Array.isArray(brandData) && brandData.length > 0) {
-      return brandData.map((brand: any) => brand.name).sort();
-    }
-    // Fallback to brands extracted from current products
-    return fallbackBrands;
-  }, [brandData, fallbackBrands]);
+    return categoryFilters?.brands || [];
+  }, [categoryFilters]);
 
+  // Use dynamic price ranges from filters
   const realPriceRange = useMemo(() => {
+    if (categoryFilters?.priceRanges && categoryFilters.priceRanges.length > 0) {
+      const minPrice = Math.min(...categoryFilters.priceRanges.map(r => r.min));
+      const maxPrice = Math.max(...categoryFilters.priceRanges.map(r => r.max));
+      return [minPrice, maxPrice];
+    }
+    // Fallback to extracting from products
     if (products.length === 0) return [0, 1000];
     const prices = products.map((p: any) => p.price);
     return [Math.floor(Math.min(...prices)), Math.ceil(Math.max(...prices))];
-  }, [products]);
+  }, [categoryFilters, products]);
 
-  const availableRatings = [1, 2, 3, 4, 5];
+
 
   // Initialize category from URL
   useEffect(() => {
@@ -637,22 +429,27 @@ export default function CategoriesPage() {
 
           {/* Basic Filters */}
           <div className="space-y-3 mb-3">
-            {/* Availability Filter */}
-            <div className="flex items-center">
-              <Select value={availabilityFilter} onValueChange={setAvailabilityFilter}>
-                <SelectTrigger className="w-full h-9">
+            {/* Availability Filter using dynamic data */}
+            {categoryFilters?.availability && categoryFilters.availability.length > 0 && (
+              <div className="flex items-center">
+                <Select value={availabilityFilter} onValueChange={setAvailabilityFilter}>
+                  <SelectTrigger className="w-full h-9">
                   <SelectValue placeholder="Availability" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Products</SelectItem>
-                  <SelectItem value="in-stock">In Stock</SelectItem>
-                  <SelectItem value="out-of-stock">Out of Stock</SelectItem>
-                  <SelectItem value="limited">Limited Stock</SelectItem>
+                  <SelectItem value="all">All Items</SelectItem>
+                  {categoryFilters.availability.map(option => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
-              </Select>
-            </div>
+                </Select>
+              </div>
+            )}
             
-            {/* Rating Filter */}
+            {/* Rating Filter - using dynamic data */}
+            {categoryFilters?.ratings && categoryFilters.ratings.length > 0 && (
             <div className="flex items-center">
               <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
                 <SelectTrigger className="w-full h-9">
@@ -681,21 +478,22 @@ export default function CategoriesPage() {
                       <span>Any Rating</span>
                     </div>
                   </SelectItem>
-                  {availableRatings.map(rating => (
-                    <SelectItem key={rating} value={rating.toString()}>
+                  {categoryFilters.ratings.map(rating => (
+                    <SelectItem key={rating.value} value={rating.value.toString()}>
                       <div className="flex items-center gap-2">
                         <div className="flex">
-                          {[...Array(rating)].map((_, i) => (
+                          {[...Array(rating.value)].map((_, i) => (
                             <Star key={i} className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
                           ))}
                         </div>
-                        <span>{rating}+ Stars</span>
+                        <span>{rating.label}</span>
                       </div>
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
-            </div>
+              </div>
+            )}
           </div>
 
           {/* Category-Specific Filters */}

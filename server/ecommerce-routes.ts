@@ -558,6 +558,18 @@ export function registerEcommerceRoutes(app: Express) {
     }
   });
 
+  // Dynamic Category Filters endpoint - replaces hardcoded filters with real product data
+  app.get('/api/categories/:categoryName/filters', async (req, res) => {
+    try {
+      const categoryName = decodeURIComponent(req.params.categoryName);
+      const filters = await storage.getCategoryFilters(categoryName);
+      res.json(filters);
+    } catch (error) {
+      console.error('Error fetching category filters:', error);
+      res.status(500).json({ error: 'Failed to fetch category filters' });
+    }
+  });
+
   // Route removed - master categories with counts is handled in routes.ts
 
   // Get master categories with product counts
