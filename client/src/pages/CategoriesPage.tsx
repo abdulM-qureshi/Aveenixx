@@ -452,11 +452,51 @@ export default function CategoriesPage() {
       case 'price-high':
         return filtered.sort((a: any, b: any) => b.price - a.price);
       case 'rating':
-        return filtered.sort((a: any, b: any) => (b.averageRating || 0) - (a.averageRating || 0));
+        // Sort by rating (products with ratings first, then by rating value)
+        return filtered.sort((a: any, b: any) => {
+          const aRating = a.averageRating || 0;
+          const bRating = b.averageRating || 0;
+          if (aRating === 0 && bRating === 0) return 0; // Both have no rating
+          if (aRating === 0) return 1; // a has no rating, put it last
+          if (bRating === 0) return -1; // b has no rating, put it last
+          return bRating - aRating; // Sort by rating descending
+        });
+      case 'popular':
+        // Sort by a popularity score based on multiple factors
+        return filtered.sort((a: any, b: any) => {
+          const aPopularity = (a.averageRating || 2.5) * (a.reviewCount || 1) + (a.soldCount || 0) * 0.1;
+          const bPopularity = (b.averageRating || 2.5) * (b.reviewCount || 1) + (b.soldCount || 0) * 0.1;
+          return bPopularity - aPopularity;
+        });
       case 'newest':
-        return filtered.sort((a: any, b: any) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
+        // Sort by ID (higher ID = newer product) as fallback for createdAt
+        return filtered.sort((a: any, b: any) => {
+          const aDate = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+          const bDate = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+          if (aDate && bDate) return bDate - aDate; // Use actual dates if available
+          // Fallback to product ID (assuming higher ID = newer)
+          const aId = parseInt(a.id.replace(/\D/g, '')) || 0;
+          const bId = parseInt(b.id.replace(/\D/g, '')) || 0;
+          return bId - aId;
+        });
+      case 'discount':
+        // Sort by discount percentage (if available) or lower price
+        return filtered.sort((a: any, b: any) => {
+          const aDiscount = a.discountPercentage || 0;
+          const bDiscount = b.discountPercentage || 0;
+          if (aDiscount === bDiscount) {
+            // If same discount, sort by lower price
+            return a.price - b.price;
+          }
+          return bDiscount - aDiscount;
+        });
       default:
-        return filtered;
+        // Most Relevant - smart sorting by multiple factors
+        return filtered.sort((a: any, b: any) => {
+          const aRelevance = (a.averageRating || 2.5) + (a.reviewCount || 0) * 0.01 + (a.soldCount || 0) * 0.001;
+          const bRelevance = (b.averageRating || 2.5) + (b.reviewCount || 0) * 0.01 + (b.soldCount || 0) * 0.001;
+          return bRelevance - aRelevance;
+        });
     }
   }, [products, selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, selectedSizes, selectedColors, selectedMaterials, selectedSpecifications, sortBy]);
 
@@ -562,8 +602,10 @@ export default function CategoriesPage() {
                   <SelectItem value="relevance">Most Relevant</SelectItem>
                   <SelectItem value="price-low">Price: Low to High</SelectItem>
                   <SelectItem value="price-high">Price: High to Low</SelectItem>
-                  <SelectItem value="rating">Highest Rated</SelectItem>
-                  <SelectItem value="newest">Newest First</SelectItem>
+                  <SelectItem value="rating">Top Rated</SelectItem>
+                  <SelectItem value="popular">Most Popular</SelectItem>
+                  <SelectItem value="newest">Recently Added</SelectItem>
+                  <SelectItem value="discount">Best Deals</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -987,8 +1029,10 @@ export default function CategoriesPage() {
                         <SelectItem value="relevance">Most Relevant</SelectItem>
                         <SelectItem value="price-low">Price: Low to High</SelectItem>
                         <SelectItem value="price-high">Price: High to Low</SelectItem>
-                        <SelectItem value="rating">Rating</SelectItem>
-                        <SelectItem value="newest">Newest</SelectItem>
+                        <SelectItem value="rating">Top Rated</SelectItem>
+                        <SelectItem value="popular">Most Popular</SelectItem>
+                        <SelectItem value="newest">Recently Added</SelectItem>
+                        <SelectItem value="discount">Best Deals</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
