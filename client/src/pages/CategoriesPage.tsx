@@ -324,7 +324,7 @@ export default function CategoriesPage() {
   
   // Determine which API to use based on category selection
   const shouldFetchByCategory = selectedCategory !== 'all' && selectedCategory !== '';
-  const categoryName = (categories as any[]).find((cat: any) => cat.id === parseInt(selectedCategory))?.name || selectedCategory;
+  const categoryName = Array.isArray(categories) ? categories.find((cat: any) => cat.id === parseInt(selectedCategory))?.name || selectedCategory : selectedCategory;
   
   // Fetch all products (for default view)
   const { data: allProducts = [] } = useQuery({
@@ -353,16 +353,27 @@ export default function CategoriesPage() {
 
 
 
-  // Brand filter - fetch brands from database API
+  // Brand filter - fetch brands from database API or fallback to product extraction
   const { data: brandData = [] } = useQuery({
     queryKey: ['/api/brands/by-category', selectedCategory],
     enabled: !!selectedCategory && selectedCategory !== 'all',
   });
 
-  // Extract brand names for filtering
+  // Fallback: extract brands from current products if API fails
+  const fallbackBrands = useMemo(() => {
+    if (!Array.isArray(products) || products.length === 0) return [];
+    const brands = [...new Set(products.map((p: any) => p.brand).filter(Boolean))];
+    return brands.sort();
+  }, [products]);
+
+  // Extract brand names for filtering (use fallback if API returns empty)
   const availableBrands = useMemo(() => {
-    return brandData.map((brand: any) => brand.name).sort();
-  }, [brandData]);
+    if (Array.isArray(brandData) && brandData.length > 0) {
+      return brandData.map((brand: any) => brand.name).sort();
+    }
+    // Fallback to brands extracted from current products
+    return fallbackBrands;
+  }, [brandData, fallbackBrands]);
 
   const realPriceRange = useMemo(() => {
     if (products.length === 0) return [0, 1000];
