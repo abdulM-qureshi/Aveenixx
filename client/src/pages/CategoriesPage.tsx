@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link } from 'wouter';
+import { Link, useLocation, useSearch } from 'wouter';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 import LazyProductCard from '@/components/LazyProductCard';
 import QuickViewModal from '@/components/QuickViewModal';
@@ -26,8 +26,16 @@ import {
 import { getIconByName } from '@/utils/iconMapping';
 
 export default function CategoriesPage() {
+  // URL parameter handling
+  const [location] = useLocation();
+  const search = useSearch();
+  
+  // Parse URL parameters
+  const urlParams = new URLSearchParams(search);
+  const categoryFromUrl = urlParams.get('category') || 'all';
+  
   // State management
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedCategory, setSelectedCategory] = useState<string>(categoryFromUrl);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('');
   const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -312,7 +320,35 @@ export default function CategoriesPage() {
 
   // Data fetching
   const { data: categories = [] } = useQuery({ queryKey: ['/api/categories'] });
-  const { data: products = [] } = useQuery({ queryKey: ['/api/products'] });
+  
+  // Determine which API to use based on category selection
+  const shouldFetchByCategory = selectedCategory !== 'all' && selectedCategory;
+  const categoryName = categories.find((cat: any) => cat.id === parseInt(selectedCategory))?.name || selectedCategory;
+  
+  // Fetch all products (for default view)
+  const { data: allProducts = [] } = useQuery({
+    queryKey: ['/api/products'],
+    enabled: !shouldFetchByCategory
+  });
+  
+  // Fetch products by category name when category is selected
+  const { data: categoryProducts = [] } = useQuery({
+    queryKey: ['/api/products', 'category', categoryName],
+    queryFn: () => fetch(`/api/products?category=${encodeURIComponent(categoryName)}`).then(res => res.json()),
+    enabled: shouldFetchByCategory && !selectedSubcategory
+  });
+  
+  // Fetch products by subcategory when subcategory is selected
+  const { data: subcategoryProducts = [], isLoading: subcategoryLoading } = useQuery({
+    queryKey: ['/api/products/by-subcategory', selectedSubcategory],
+    queryFn: () => fetch(`/api/products/by-subcategory/${encodeURIComponent(selectedSubcategory)}`).then(res => res.json()),
+    enabled: !!selectedSubcategory
+  });
+  
+  // Choose which products to use
+  const products = selectedSubcategory ? subcategoryProducts : 
+                   shouldFetchByCategory ? categoryProducts : 
+                   allProducts;
 
 
 
@@ -330,6 +366,15 @@ export default function CategoriesPage() {
 
   const availableRatings = [1, 2, 3, 4, 5];
 
+  // Initialize category from URL
+  useEffect(() => {
+    const urlParams = new URLSearchParams(search);
+    const categoryFromUrl = urlParams.get('category');
+    if (categoryFromUrl && categoryFromUrl !== selectedCategory) {
+      setSelectedCategory(categoryFromUrl);
+    }
+  }, [search]);
+
   // Initialize price range when products are loaded
   useEffect(() => {
     if (products.length > 0 && priceRange[0] === 0 && priceRange[1] === 0) {
@@ -340,14 +385,6 @@ export default function CategoriesPage() {
   // Filter products
   const filteredProducts = useMemo(() => {
     let filtered = products;
-
-    // Category filter
-    if (selectedCategory !== 'all') {
-      filtered = filtered.filter((product: any) =>
-        product.categoryId === selectedCategory ||
-        (selectedSubcategory && product.subcategoryId === selectedSubcategory)
-      );
-    }
 
     // Price filter
     filtered = filtered.filter((product: any) =>
