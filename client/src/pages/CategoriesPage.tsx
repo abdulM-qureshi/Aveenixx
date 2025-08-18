@@ -71,7 +71,7 @@ export default function CategoriesPage() {
   const getCategoryFilters = () => {
     const categoryName = categories.find(cat => cat.id === selectedCategory)?.name?.toLowerCase() || '';
     
-    // Fashion categories
+    // Fashion & Clothing categories
     if (categoryName.includes('fashion') || categoryName.includes('clothing') || categoryName.includes('apparel')) {
       return {
         sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
@@ -81,7 +81,7 @@ export default function CategoriesPage() {
       };
     }
     
-    // Electronics categories  
+    // Electronics & Technology categories  
     if (categoryName.includes('electronics') || categoryName.includes('tech') || categoryName.includes('computer')) {
       return {
         sizes: [],
@@ -91,13 +91,193 @@ export default function CategoriesPage() {
       };
     }
     
-    // Home categories
-    if (categoryName.includes('home') || categoryName.includes('furniture') || categoryName.includes('decor')) {
+    // Home & Garden categories
+    if (categoryName.includes('home') || categoryName.includes('garden') || categoryName.includes('furniture') || categoryName.includes('decor')) {
       return {
         sizes: ['Small', 'Medium', 'Large', 'XL'],
         colors: ['White', 'Black', 'Brown', 'Gray', 'Beige', 'Blue', 'Green'],
         materials: ['Wood', 'Metal', 'Plastic', 'Glass', 'Fabric', 'Leather'],
         specifications: []
+      };
+    }
+    
+    // Health & Beauty categories
+    if (categoryName.includes('health') || categoryName.includes('beauty') || categoryName.includes('wellness') || categoryName.includes('skincare')) {
+      return {
+        sizes: ['Travel Size', 'Regular', 'Large', 'Value Size'],
+        colors: ['Clear', 'White', 'Pink', 'Blue', 'Gold', 'Silver'],
+        materials: ['Organic', 'Natural', 'Synthetic', 'Mineral', 'Herbal'],
+        specifications: ['Hypoallergenic', 'Paraben-Free', 'Cruelty-Free', 'Vegan', 'Dermatologist Tested', 'SPF Protection']
+      };
+    }
+    
+    // Sports & Outdoors categories
+    if (categoryName.includes('sports') || categoryName.includes('outdoor') || categoryName.includes('fitness') || categoryName.includes('exercise')) {
+      return {
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'One Size'],
+        colors: ['Black', 'Navy', 'Red', 'Blue', 'Gray', 'Green', 'Orange', 'Yellow'],
+        materials: ['Polyester', 'Nylon', 'Spandex', 'Cotton', 'Mesh', 'Waterproof'],
+        specifications: ['Moisture Wicking', 'UV Protection', 'Breathable', 'Quick Dry', 'Anti-Odor', 'Reflective']
+      };
+    }
+    
+    // Automotive categories
+    if (categoryName.includes('automotive') || categoryName.includes('auto') || categoryName.includes('car') || categoryName.includes('vehicle')) {
+      return {
+        sizes: ['Universal', 'Compact', 'Mid-Size', 'Full-Size', 'Truck', 'SUV'],
+        colors: ['Black', 'Gray', 'Chrome', 'Red', 'Blue', 'Clear'],
+        materials: ['Metal', 'Plastic', 'Rubber', 'Leather', 'Carbon Fiber', 'Aluminum'],
+        specifications: ['OEM Compatible', 'Weatherproof', 'Heavy Duty', 'Easy Install', 'Professional Grade', 'Warranty Included']
+      };
+    }
+    
+    // Books & Media categories
+    if (categoryName.includes('book') || categoryName.includes('media') || categoryName.includes('reading') || categoryName.includes('literature')) {
+      return {
+        sizes: ['Pocket', 'Paperback', 'Hardcover', 'Large Print', 'Audio'],
+        colors: [],
+        materials: ['Paperback', 'Hardcover', 'Digital', 'Audio'],
+        specifications: ['New Release', 'Bestseller', 'Award Winner', 'Classic', 'Educational', 'Reference']
+      };
+    }
+    
+    // Toys & Games categories
+    if (categoryName.includes('toy') || categoryName.includes('game') || categoryName.includes('kids') || categoryName.includes('children')) {
+      return {
+        sizes: ['Small', 'Medium', 'Large', 'Jumbo'],
+        colors: ['Multi-Color', 'Red', 'Blue', 'Pink', 'Green', 'Yellow', 'Purple'],
+        materials: ['Plastic', 'Wood', 'Fabric', 'Metal', 'Cardboard', 'Eco-Friendly'],
+        specifications: ['Educational', 'Interactive', 'STEM', 'Creative', 'Outdoor', 'Indoor', 'Age 3+', 'Age 8+']
+      };
+    }
+    
+    // Food & Beverages categories
+    if (categoryName.includes('food') || categoryName.includes('beverage') || categoryName.includes('drink') || categoryName.includes('snack')) {
+      return {
+        sizes: ['Single Serve', 'Family Size', 'Bulk', 'Travel Size'],
+        colors: [],
+        materials: [],
+        specifications: ['Organic', 'Non-GMO', 'Gluten-Free', 'Vegan', 'Sugar-Free', 'Natural', 'Fair Trade']
+      };
+    }
+    
+    // Office & Business categories
+    if (categoryName.includes('office') || categoryName.includes('business') || categoryName.includes('stationery')) {
+      return {
+        sizes: ['A4', 'Letter', 'Legal', 'Small', 'Standard', 'Large'],
+        colors: ['Black', 'Blue', 'Red', 'Green', 'Clear', 'White', 'Assorted'],
+        materials: ['Paper', 'Plastic', 'Metal', 'Fabric', 'Leather', 'Recycled'],
+        specifications: ['Wireless', 'USB', 'Bluetooth', 'Eco-Friendly', 'Refillable', 'Multi-Function']
+      };
+    }
+    
+    // Arts & Crafts categories
+    if (categoryName.includes('arts') || categoryName.includes('crafts') || categoryName.includes('creative') || categoryName.includes('hobby')) {
+      return {
+        sizes: ['Mini', 'Small', 'Standard', 'Large', 'Jumbo'],
+        colors: ['Primary Colors', 'Pastels', 'Neon', 'Metallic', 'Earth Tones', 'Mixed'],
+        materials: ['Paper', 'Canvas', 'Wood', 'Fabric', 'Plastic', 'Metal', 'Clay'],
+        specifications: ['Non-Toxic', 'Washable', 'Acid Free', 'Archival Quality', 'Kid Safe', 'Professional Grade']
+      };
+    }
+    
+    // Pet Supplies categories
+    if (categoryName.includes('pet') || categoryName.includes('animal') || categoryName.includes('dog') || categoryName.includes('cat')) {
+      return {
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+        colors: ['Black', 'Brown', 'Blue', 'Red', 'Pink', 'Green', 'Multi-Color'],
+        materials: ['Nylon', 'Leather', 'Cotton', 'Stainless Steel', 'Plastic', 'Natural'],
+        specifications: ['Machine Washable', 'Chew Resistant', 'Non-Slip', 'Adjustable', 'Interactive', 'Dental Health']
+      };
+    }
+    
+    // Baby & Kids categories
+    if (categoryName.includes('baby') || categoryName.includes('infant') || categoryName.includes('toddler')) {
+      return {
+        sizes: ['Newborn', '0-3M', '3-6M', '6-12M', '12-18M', '18-24M', '2T', '3T', '4T'],
+        colors: ['Pink', 'Blue', 'Yellow', 'White', 'Green', 'Purple', 'Multi-Color'],
+        materials: ['Cotton', 'Organic Cotton', 'Bamboo', 'Polyester', 'Plastic', 'Silicone'],
+        specifications: ['BPA-Free', 'Hypoallergenic', 'Machine Washable', 'Safety Tested', 'Non-Toxic', 'Age Appropriate']
+      };
+    }
+    
+    // Jewelry & Accessories categories
+    if (categoryName.includes('jewelry') || categoryName.includes('accessories') || categoryName.includes('watch') || categoryName.includes('bag')) {
+      return {
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'One Size', 'Adjustable'],
+        colors: ['Gold', 'Silver', 'Rose Gold', 'Black', 'White', 'Brown', 'Multi-Color'],
+        materials: ['Sterling Silver', 'Gold Plated', 'Stainless Steel', 'Leather', 'Fabric', 'Gemstone'],
+        specifications: ['Hypoallergenic', 'Water Resistant', 'Adjustable', 'Handmade', 'Vintage Style', 'Designer']
+      };
+    }
+    
+    // Tools & Hardware categories
+    if (categoryName.includes('tools') || categoryName.includes('hardware') || categoryName.includes('equipment')) {
+      return {
+        sizes: ['Compact', 'Standard', 'Heavy Duty', 'Professional'],
+        colors: ['Black', 'Red', 'Blue', 'Yellow', 'Orange', 'Gray'],
+        materials: ['Steel', 'Aluminum', 'Plastic', 'Carbon Steel', 'Stainless Steel'],
+        specifications: ['Cordless', 'Rechargeable', 'Professional Grade', 'Lifetime Warranty', 'Precision', 'Multi-Tool']
+      };
+    }
+    
+    // Industrial & Scientific categories
+    if (categoryName.includes('industrial') || categoryName.includes('scientific') || categoryName.includes('lab') || categoryName.includes('research')) {
+      return {
+        sizes: ['Micro', 'Standard', 'Large', 'Industrial'],
+        colors: ['Clear', 'White', 'Black', 'Stainless'],
+        materials: ['Glass', 'Stainless Steel', 'Plastic', 'Ceramic', 'PTFE'],
+        specifications: ['Lab Grade', 'Autoclavable', 'Chemical Resistant', 'Precision', 'Calibrated', 'ISO Certified']
+      };
+    }
+    
+    // Musical Instruments categories
+    if (categoryName.includes('music') || categoryName.includes('instrument') || categoryName.includes('audio')) {
+      return {
+        sizes: ['1/4', '1/2', '3/4', 'Full Size', 'Travel', 'Standard'],
+        colors: ['Natural', 'Black', 'White', 'Sunburst', 'Red', 'Blue'],
+        materials: ['Wood', 'Metal', 'Plastic', 'Carbon Fiber', 'Composite'],
+        specifications: ['Professional', 'Student', 'Beginner', 'Electric', 'Acoustic', 'Digital']
+      };
+    }
+    
+    // Collectibles & Antiques categories
+    if (categoryName.includes('collectible') || categoryName.includes('antique') || categoryName.includes('vintage')) {
+      return {
+        sizes: ['Small', 'Medium', 'Large', 'Miniature'],
+        colors: [],
+        materials: ['Ceramic', 'Metal', 'Glass', 'Wood', 'Plastic', 'Paper'],
+        specifications: ['Authentic', 'Limited Edition', 'Vintage', 'Mint Condition', 'Rare', 'Certificate of Authenticity']
+      };
+    }
+    
+    // Travel & Luggage categories
+    if (categoryName.includes('travel') || categoryName.includes('luggage') || categoryName.includes('bag')) {
+      return {
+        sizes: ['Carry-On', 'Medium', 'Large', 'Extra Large', 'Set'],
+        colors: ['Black', 'Navy', 'Gray', 'Red', 'Blue', 'Brown'],
+        materials: ['Hardshell', 'Softside', 'Leather', 'Nylon', 'Polyester'],
+        specifications: ['TSA Lock', 'Expandable', 'Spinner Wheels', 'Lightweight', 'Durable', 'Warranty']
+      };
+    }
+    
+    // Party & Events categories
+    if (categoryName.includes('party') || categoryName.includes('event') || categoryName.includes('celebration')) {
+      return {
+        sizes: ['Small', 'Medium', 'Large', 'Bulk Pack'],
+        colors: ['Multi-Color', 'Gold', 'Silver', 'Pink', 'Blue', 'Red', 'Rainbow'],
+        materials: ['Paper', 'Plastic', 'Foil', 'Fabric', 'Latex'],
+        specifications: ['Biodegradable', 'Reusable', 'Disposable', 'Theme Pack', 'All-in-One', 'Premium Quality']
+      };
+    }
+    
+    // Religious & Spiritual categories
+    if (categoryName.includes('religious') || categoryName.includes('spiritual') || categoryName.includes('faith')) {
+      return {
+        sizes: ['Pocket', 'Standard', 'Large Print', 'Gift Edition'],
+        colors: ['Gold', 'Silver', 'Black', 'White', 'Brown'],
+        materials: ['Leather', 'Hardcover', 'Paperback', 'Metal', 'Wood'],
+        specifications: ['Blessed', 'Handcrafted', 'Traditional', 'Modern', 'Gift Boxed', 'Authentic']
       };
     }
     
@@ -624,18 +804,66 @@ export default function CategoriesPage() {
                       </Button>
                       
                       {categories.map((category: any) => (
-                        <Button
-                          key={category.id}
-                          variant={selectedCategory === category.id ? 'default' : 'ghost'}
-                          className="w-full justify-start text-left h-8"
-                          onClick={() => selectCategory(category.id)}
-                        >
-                          {React.createElement(getIconByName(category.icon), { className: "w-4 h-4 mr-2" })}
-                          {category.name}
-                          <Badge variant="secondary" className="ml-auto text-xs">
-                            {products.filter((p: any) => p.categoryId === category.id).length}
-                          </Badge>
-                        </Button>
+                        <div key={category.id}>
+                          <Button
+                            variant={selectedCategory === category.id ? 'default' : 'ghost'}
+                            className="w-full justify-between text-left h-8"
+                            onClick={() => {
+                              if (selectedCategory === category.id) {
+                                // Toggle expansion
+                                if (expandedCategories.includes(category.id)) {
+                                  setExpandedCategories(expandedCategories.filter(id => id !== category.id));
+                                } else {
+                                  setExpandedCategories([...expandedCategories, category.id]);
+                                }
+                              } else {
+                                selectCategory(category.id);
+                                if (!expandedCategories.includes(category.id)) {
+                                  setExpandedCategories([...expandedCategories, category.id]);
+                                }
+                              }
+                            }}
+                          >
+                            <div className="flex items-center">
+                              {React.createElement(getIconByName(category.icon), { className: "w-4 h-4 mr-2" })}
+                              {category.name}
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Badge variant="secondary" className="text-xs">
+                                {products.filter((p: any) => p.categoryId === category.id).length}
+                              </Badge>
+                              {category.subcategories && category.subcategories.length > 0 && (
+                                expandedCategories.includes(category.id) ? 
+                                <ChevronUp className="h-3 w-3" /> : 
+                                <ChevronDown className="h-3 w-3" />
+                              )}
+                            </div>
+                          </Button>
+                          
+                          {/* Subcategories */}
+                          {category.subcategories && category.subcategories.length > 0 && expandedCategories.includes(category.id) && (
+                            <div className="ml-4 mt-1 space-y-1">
+                              {category.subcategories.map((subcategory: any) => (
+                                <Button
+                                  key={subcategory.id}
+                                  variant={selectedSubcategory === subcategory.id ? 'default' : 'ghost'}
+                                  size="sm"
+                                  className="w-full justify-start text-left h-7 text-xs"
+                                  onClick={() => {
+                                    setSelectedSubcategory(subcategory.id);
+                                    setSelectedCategory(category.id);
+                                  }}
+                                >
+                                  <span className="w-2 h-2 rounded-full bg-gray-400 mr-2"></span>
+                                  {subcategory.name}
+                                  <Badge variant="secondary" className="ml-auto text-xs">
+                                    {products.filter((p: any) => p.subcategoryId === subcategory.id).length}
+                                  </Badge>
+                                </Button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       ))}
                     </div>
                   </CardContent>
