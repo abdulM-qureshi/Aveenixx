@@ -1026,16 +1026,16 @@ export default function CategoriesPage() {
               {/* Main Content */}
               <div className="flex-1 min-w-0">
                 {/* Mobile Filter Button */}
-                <div className="lg:hidden mb-4 flex justify-center">
+                <div className="lg:hidden mb-4">
                   <Button
                     variant="outline"
                     onClick={() => setMobileFiltersOpen(true)}
-                    className="flex items-center justify-center gap-2"
+                    className="w-full flex items-center justify-center gap-2 py-3 text-base font-medium border-2 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)]"
                   >
-                    <Filter className="h-4 w-4" />
-                    Filters
+                    <Filter className="h-5 w-5" />
+                    Filters & Sort
                     {activeFiltersCount > 0 && (
-                      <Badge variant="secondary" className="ml-1">
+                      <Badge variant="secondary" className="ml-2 bg-[var(--primary-color)] text-white">
                         {activeFiltersCount}
                       </Badge>
                     )}
@@ -1056,15 +1056,19 @@ export default function CategoriesPage() {
 
                 </div>
 
-                {/* Filter Bar */}
-                <div className="flex items-center justify-between mb-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm text-gray-600 dark:text-gray-400">
-                      Showing {Math.min(displayedProducts, filteredProducts.length)} of {filteredProducts.length} products matching your filters
+                {/* Filter Bar - Mobile Optimized */}
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  {/* Mobile: First row - Product count and sort */}
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
+                    <span className="text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap">
+                      <span className="hidden sm:inline">Showing {Math.min(displayedProducts, filteredProducts.length)} of </span>
+                      <span className="sm:hidden">{Math.min(displayedProducts, filteredProducts.length)}/</span>
+                      {filteredProducts.length} products
+                      <span className="hidden sm:inline"> matching your filters</span>
                     </span>
                     
                     <Select value={sortBy} onValueChange={setSortBy}>
-                      <SelectTrigger className="w-40 min-w-32">
+                      <SelectTrigger className="w-full sm:w-48 min-w-0">
                         <SelectValue placeholder="Sort by" />
                       </SelectTrigger>
                       <SelectContent>
@@ -1079,30 +1083,35 @@ export default function CategoriesPage() {
                     </Select>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <Button
-                      variant={viewMode === 'grid' ? 'default' : 'outline'}
-                      size="sm"
-                      className={viewMode === 'grid' ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white border-[var(--primary-color)]' : ''}
-                      onClick={() => setViewMode('grid')}
-                    >
-                      <Grid3x3 className="h-4 w-4" />
-                      Grid
-                    </Button>
-                    <Button
-                      variant={viewMode === 'list' ? 'default' : 'outline'}
-                      size="sm"
-                      className={viewMode === 'list' ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white border-[var(--primary-color)]' : ''}
-                      onClick={() => setViewMode('list')}
-                    >
-                      <List className="h-4 w-4" />
-                      List
-                    </Button>
+                  {/* Mobile: Second row - View toggle buttons */}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex border rounded-lg overflow-hidden bg-white dark:bg-gray-700">
+                      <Button
+                        variant={viewMode === 'grid' ? 'default' : 'ghost'}
+                        size="sm"
+                        className={`rounded-none px-4 py-2 ${viewMode === 'grid' ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white border-[var(--primary-color)]' : 'hover:bg-gray-100 dark:hover:bg-gray-600'}`}
+                        onClick={() => setViewMode('grid')}
+                      >
+                        <Grid3x3 className="h-4 w-4" />
+                        <span className="ml-1 hidden sm:inline">Grid</span>
+                      </Button>
+                      <Button
+                        variant={viewMode === 'list' ? 'default' : 'ghost'}
+                        size="sm"
+                        className={`rounded-none px-4 py-2 border-l ${viewMode === 'list' ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white border-[var(--primary-color)]' : 'hover:bg-gray-100 dark:hover:bg-gray-600'}`}
+                        onClick={() => setViewMode('list')}
+                      >
+                        <List className="h-4 w-4" />
+                        <span className="ml-1 hidden sm:inline">List</span>
+                      </Button>
+                    </div>
                     
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="text-green-600 border-green-600 hover:bg-green-50 dark:hover:bg-green-950"
+                    {/* Hide save/load buttons on mobile, show on desktop */}
+                    <div className="hidden sm:flex gap-2">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-green-600 border-green-600 hover:bg-green-50 dark:hover:bg-green-950"
                       onClick={() => {
                         // Save current filter state to localStorage
                         const filterState = {
@@ -1219,6 +1228,7 @@ export default function CategoriesPage() {
                         Clear All
                       </Button>
                     )}
+                    </div>
                   </div>
                 </div>
 
