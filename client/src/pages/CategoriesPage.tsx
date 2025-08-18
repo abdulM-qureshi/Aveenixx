@@ -38,6 +38,7 @@ export default function CategoriesPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>(categoryFromUrl);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('');
   const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
+  const [categoriesCollapsed, setCategoriesCollapsed] = useState<boolean>(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [sortBy, setSortBy] = useState('relevance');
   const [displayedProducts, setDisplayedProducts] = useState(12);
@@ -900,11 +901,26 @@ export default function CategoriesPage() {
                 {/* Categories */}
                 <Card className="mb-3">
                   <CardContent className="p-3">
-                    <h3 className="font-medium mb-3 flex items-center gap-2">
-                      <Layers className="h-4 w-4" />
-                      Categories
-                    </h3>
-                    <div className="space-y-1">
+                    <div className="flex items-center justify-between mb-3">
+                      <h3 className="font-medium flex items-center gap-2">
+                        <Layers className="h-4 w-4" />
+                        Categories
+                      </h3>
+                      <button
+                        onClick={() => setCategoriesCollapsed(!categoriesCollapsed)}
+                        className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
+                        title={categoriesCollapsed ? "Expand categories" : "Collapse categories"}
+                      >
+                        {categoriesCollapsed ? (
+                          <ChevronDown className="h-4 w-4 text-gray-600 dark:text-gray-400" />
+                        ) : (
+                          <ChevronUp className="h-4 w-4 text-gray-600 dark:text-gray-400" />
+                        )}
+                      </button>
+                    </div>
+                    <div className="border-b border-gray-200 dark:border-gray-700 mb-3"></div>
+                    {!categoriesCollapsed && (
+                      <div className="space-y-1">
                       <Button
                         variant={selectedCategory === 'all' ? 'default' : 'ghost'}
                         className={`w-full justify-start text-left h-8 ${
@@ -990,7 +1006,8 @@ export default function CategoriesPage() {
                           )}
                         </div>
                       ))}
-                    </div>
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
 
