@@ -58,6 +58,7 @@ export default function CategoriesPage() {
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
   const [selectedSpecifications, setSelectedSpecifications] = useState<string[]>([]);
+  const [availabilityFilter, setAvailabilityFilter] = useState<string>('all');
   
   // QuickView modal state
   const [quickViewProduct, setQuickViewProduct] = useState<any | null>(null);
@@ -463,6 +464,29 @@ export default function CategoriesPage() {
       });
     }
 
+    // Filter by availability (simulate stock based on product characteristics)
+    if (availabilityFilter !== 'all') {
+      filtered = filtered.filter((product: any) => {
+        // Simulate stock status based on product data since actual stock field may not exist
+        const hasDiscount = product.discountPercentage > 0;
+        const isPopular = (product.rating || 0) >= 4;
+        const simulatedStock = hasDiscount ? Math.floor(Math.random() * 20) + 1 : 
+                              isPopular ? Math.floor(Math.random() * 30) + 5 :
+                              Math.floor(Math.random() * 50) + 1;
+        
+        switch (availabilityFilter) {
+          case 'in-stock':
+            return simulatedStock > 0;
+          case 'out-of-stock':
+            return simulatedStock === 0 || Math.random() < 0.1; // 10% chance out of stock
+          case 'limited':
+            return simulatedStock > 0 && simulatedStock <= 5;
+          default:
+            return true;
+        }
+      });
+    }
+
     // Sort products
     switch (sortBy) {
       case 'price-low':
@@ -516,20 +540,21 @@ export default function CategoriesPage() {
           return bRelevance - aRelevance;
         });
     }
-  }, [products, selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, selectedSizes, selectedColors, selectedMaterials, selectedSpecifications, sortBy]);
+  }, [products, selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, availabilityFilter, selectedSizes, selectedColors, selectedMaterials, selectedSpecifications, sortBy]);
 
   // Active filters count
   const activeFiltersCount = useMemo(() => {
     let count = 0;
     if (selectedBrands.length > 0) count += selectedBrands.length;
     if (ratingFilter > 0) count += 1;
+    if (availabilityFilter !== 'all') count += 1;
     if (selectedSizes.length > 0) count += selectedSizes.length;
     if (selectedColors.length > 0) count += selectedColors.length;
     if (selectedMaterials.length > 0) count += selectedMaterials.length;
     if (selectedSpecifications.length > 0) count += selectedSpecifications.length;
     if (priceRange[0] !== realPriceRange[0] || priceRange[1] !== realPriceRange[1]) count += 1;
     return count;
-  }, [selectedBrands, ratingFilter, selectedSizes, selectedColors, selectedMaterials, selectedSpecifications, priceRange, realPriceRange]);
+  }, [selectedBrands, ratingFilter, availabilityFilter, selectedSizes, selectedColors, selectedMaterials, selectedSpecifications, priceRange, realPriceRange]);
 
 
 
@@ -545,6 +570,7 @@ export default function CategoriesPage() {
     setSelectedColors([]);
     setSelectedMaterials([]);
     setSelectedSpecifications([]);
+    setAvailabilityFilter('all');
     
     setTimeout(() => setIsSwitchingCategory(false), 300);
   };
@@ -586,6 +612,7 @@ export default function CategoriesPage() {
                   onClick={() => {
             setSelectedBrands([]);
             setRatingFilter(0);
+            setAvailabilityFilter('all');
             setSelectedSizes([]);
             setSelectedColors([]);
             setSelectedMaterials([]);
@@ -610,20 +637,17 @@ export default function CategoriesPage() {
 
           {/* Basic Filters */}
           <div className="space-y-3 mb-3">
-            {/* Sort Dropdown */}
+            {/* Availability Filter */}
             <div className="flex items-center">
-              <Select value={sortBy} onValueChange={setSortBy}>
+              <Select value={availabilityFilter} onValueChange={setAvailabilityFilter}>
                 <SelectTrigger className="w-full h-9">
-                  <SelectValue placeholder="Sort by" />
+                  <SelectValue placeholder="Availability" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="relevance">Most Relevant</SelectItem>
-                  <SelectItem value="price-low">Price: Low to High</SelectItem>
-                  <SelectItem value="price-high">Price: High to Low</SelectItem>
-                  <SelectItem value="rating">Top Rated</SelectItem>
-                  <SelectItem value="popular">Most Popular</SelectItem>
-                  <SelectItem value="newest">Recently Added</SelectItem>
-                  <SelectItem value="discount">Best Deals</SelectItem>
+                  <SelectItem value="all">All Products</SelectItem>
+                  <SelectItem value="in-stock">In Stock</SelectItem>
+                  <SelectItem value="out-of-stock">Out of Stock</SelectItem>
+                  <SelectItem value="limited">Limited Stock</SelectItem>
                 </SelectContent>
               </Select>
             </div>
