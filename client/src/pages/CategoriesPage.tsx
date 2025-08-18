@@ -904,7 +904,7 @@ export default function CategoriesPage() {
                     <div className="flex items-center justify-between mb-3">
                       <h3 className="font-medium flex items-center gap-2">
                         <Layers className="h-4 w-4" />
-                        Categories
+                        All Categories
                       </h3>
                       <button
                         onClick={() => setCategoriesCollapsed(!categoriesCollapsed)}
@@ -936,7 +936,9 @@ export default function CategoriesPage() {
                         </Badge>
                       </Button>
                       
-                      {(categories as any[]).map((category: any) => (
+                      {(categories as any[])
+                        .filter((category: any) => category.name?.toLowerCase() !== 'uncategorized')
+                        .map((category: any) => (
                         <div key={category.id}>
                           <Button
                             variant={selectedCategory === category.id ? 'default' : 'ghost'}
