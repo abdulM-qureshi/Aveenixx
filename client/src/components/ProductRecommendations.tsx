@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { ProductCard } from "./ProductCard";
+import ProductCard from "./ProductCard";
 import { Product } from "@shared/schema";
 
 interface ProductRecommendationsProps {
@@ -55,9 +55,6 @@ export function ProductRecommendations({
           <ProductCard
             key={product.id}
             product={product}
-            showWishlist={true}
-            showQuickView={true}
-            className="w-full"
           />
         ))}
       </div>
