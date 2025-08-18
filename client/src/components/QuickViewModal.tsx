@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Heart, Scale, ShoppingCart, Star, Bell, X, Clock } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
+import { useToast } from '@/hooks/use-toast';
 import type { Product } from '@shared/schema';
 
 interface QuickViewModalProps {
@@ -30,6 +31,7 @@ export default function QuickViewModal({
   notificationProducts = []
 }: QuickViewModalProps) {
   const { addToCart } = useCart();
+  const { toast } = useToast();
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -61,15 +63,11 @@ export default function QuickViewModal({
   const isInCompare = savedCompare.includes(product.id);
   const hasNotification = savedNotifications.includes(product.id);
 
-  const showToast = (message: string, bgColor: string = 'bg-[var(--primary-color)]') => {
-    const toast = document.createElement('div');
-    toast.className = `fixed top-4 right-4 ${bgColor} text-white px-4 py-2 rounded-lg shadow-lg z-50 transition-opacity`;
-    toast.textContent = message;
-    document.body.appendChild(toast);
-    setTimeout(() => {
-      toast.style.opacity = '0';
-      setTimeout(() => document.body.removeChild(toast), 300);
-    }, 2000);
+  const showToast = (message: string) => {
+    toast({
+      description: message,
+      duration: 2000,
+    });
   };
 
   const handleAddToCart = async () => {
@@ -82,12 +80,12 @@ export default function QuickViewModal({
         image: product.imageUrl,
         sku: product.sku || undefined,
         brand: product.brand || undefined,
-        quantity: quantity  // Use the selected quantity
+        // quantity: quantity  // Use the selected quantity - will be handled by addToCart
       });
       showToast(`${quantity} item${quantity > 1 ? 's' : ''} added to cart successfully!`);
     } catch (error) {
       console.error('Error adding product to cart:', error);
-      showToast('Failed to add product to cart. Please try again.', 'bg-red-500');
+      showToast('Failed to add product to cart. Please try again.');
     } finally {
       setIsAddingToCart(false);
     }
@@ -182,20 +180,29 @@ export default function QuickViewModal({
     const ratingNum = parseFloat(rating);
     const fullStars = Math.floor(ratingNum);
     const hasHalfStar = ratingNum % 1 !== 0;
+    const emptyStars = 5 - Math.ceil(ratingNum);
     
     return (
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-2">
         <div className="flex text-yellow-400 text-sm">
+          {/* Full stars */}
           {[...Array(fullStars)].map((_, i) => (
-            <Star key={i} className="h-4 w-4 fill-current" />
+            <Star key={`full-${i}`} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
           ))}
-          {hasHalfStar && <Star className="h-4 w-4 fill-current opacity-50" />}
-          {[...Array(5 - Math.ceil(ratingNum))].map((_, i) => (
-            <Star key={i + fullStars} className="h-4 w-4 text-gray-300" />
+          {/* Half star */}
+          {hasHalfStar && (
+            <div key="half" className="relative">
+              <Star className="h-4 w-4 text-gray-300" />
+              <Star className="h-4 w-4 fill-yellow-400 text-yellow-400 absolute top-0 left-0" style={{ clipPath: 'inset(0 50% 0 0)' }} />
+            </div>
+          )}
+          {/* Empty stars */}
+          {[...Array(emptyStars)].map((_, i) => (
+            <Star key={`empty-${i}`} className="h-4 w-4 text-gray-300" />
           ))}
         </div>
         <span className="text-sm text-gray-600 dark:text-gray-400">
-          {rating} ({product.reviewCount || 0} reviews)
+          {rating} {product?.reviewCount > 0 ? `(${product.reviewCount} reviews)` : '(No reviews yet)'}
         </span>
       </div>
     );
@@ -215,7 +222,7 @@ export default function QuickViewModal({
           <div className="space-y-3">
             <div className="aspect-square bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden max-h-80">
               <img
-                src={images[selectedImage]}
+                src={images[selectedImage] || ''}
                 alt={product.name}
                 className="w-full h-full object-cover"
               />
@@ -234,7 +241,7 @@ export default function QuickViewModal({
                     }`}
                   >
                     <img
-                      src={image}
+                      src={image || ''}
                       alt={`${product.name} - view ${index + 1}`}
                       className="w-full h-full object-cover"
                     />
@@ -256,7 +263,20 @@ export default function QuickViewModal({
             </div>
 
             {/* Rating */}
-            {product.rating && renderStars(product.rating.toString())}
+            {product.rating && Number(product.rating) > 0 ? (
+              renderStars(product.rating.toString())
+            ) : (
+              <div className="flex items-center gap-1">
+                <div className="flex text-gray-300 text-sm">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4" />
+                  ))}
+                </div>
+                <span className="text-sm text-gray-500 dark:text-gray-400">
+                  No reviews yet
+                </span>
+              </div>
+            )}
 
             {/* Price */}
             <div className="flex items-center gap-2">
