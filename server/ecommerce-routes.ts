@@ -157,7 +157,14 @@ export function registerEcommerceRoutes(app: Express) {
       const { categoryName } = req.params;
       const limit = parseInt(req.query.limit as string) || 6;
       
-      const products = await storage.getNewArrivalsByCategory(categoryName, limit);
+      // If categoryName is a number (ID), get the category name first
+      let actualCategoryName = categoryName;
+      if (!isNaN(parseInt(categoryName))) {
+        const category = await storage.getCategory(parseInt(categoryName));
+        actualCategoryName = category?.name || categoryName;
+      }
+      
+      const products = await storage.getNewArrivalsByCategory(actualCategoryName, limit);
       res.json(products);
     } catch (error) {
       console.error('Error fetching new arrivals:', error);
@@ -171,7 +178,14 @@ export function registerEcommerceRoutes(app: Express) {
       const { categoryName } = req.params;
       const limit = parseInt(req.query.limit as string) || 6;
       
-      const products = await storage.getBestSellersByCategory(categoryName, limit);
+      // If categoryName is a number (ID), get the category name first
+      let actualCategoryName = categoryName;
+      if (!isNaN(parseInt(categoryName))) {
+        const category = await storage.getCategory(parseInt(categoryName));
+        actualCategoryName = category?.name || categoryName;
+      }
+      
+      const products = await storage.getBestSellersByCategory(actualCategoryName, limit);
       res.json(products);
     } catch (error) {
       console.error('Error fetching best sellers:', error);
@@ -185,7 +199,14 @@ export function registerEcommerceRoutes(app: Express) {
       const { categoryName } = req.params;
       const limit = parseInt(req.query.limit as string) || 6;
       
-      const products = await storage.getCustomersAlsoViewedByCategory(categoryName, limit);
+      // If categoryName is a number (ID), get the category name first
+      let actualCategoryName = categoryName;
+      if (!isNaN(parseInt(categoryName))) {
+        const category = await storage.getCategory(parseInt(categoryName));
+        actualCategoryName = category?.name || categoryName;
+      }
+      
+      const products = await storage.getCustomersAlsoViewedByCategory(actualCategoryName, limit);
       res.json(products);
     } catch (error) {
       console.error('Error fetching customers also viewed:', error);

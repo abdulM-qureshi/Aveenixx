@@ -368,11 +368,15 @@ export class DatabaseStorage implements IStorage {
 
   // Product recommendation methods
   async getNewArrivalsByCategory(categoryName: string, limit: number = 6): Promise<Product[]> {
+    // Map common category variations - "Electronics & Technology" -> "Electronics"
+    const mappedCategory = categoryName.includes('Electronics') ? 'Electronics' : categoryName;
+    
     const conditions = [
       eq(products.approvalStatus, 'published'),
       or(
-        eq(products.category, categoryName),
-        like(products.category, `%${categoryName}%`)
+        eq(products.category, mappedCategory),
+        like(products.category, `%${mappedCategory}%`),
+        ilike(products.category, `%${mappedCategory}%`)
       )
     ];
 
@@ -383,11 +387,15 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getBestSellersByCategory(categoryName: string, limit: number = 6): Promise<Product[]> {
+    // Map common category variations - "Electronics & Technology" -> "Electronics"
+    const mappedCategory = categoryName.includes('Electronics') ? 'Electronics' : categoryName;
+    
     const conditions = [
       eq(products.approvalStatus, 'published'),
       or(
-        eq(products.category, categoryName),
-        like(products.category, `%${categoryName}%`)
+        eq(products.category, mappedCategory),
+        like(products.category, `%${mappedCategory}%`),
+        ilike(products.category, `%${mappedCategory}%`)
       )
     ];
 
@@ -398,11 +406,15 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getCustomersAlsoViewedByCategory(categoryName: string, limit: number = 6): Promise<Product[]> {
+    // Map common category variations - "Electronics & Technology" -> "Electronics"
+    const mappedCategory = categoryName.includes('Electronics') ? 'Electronics' : categoryName;
+    
     const conditions = [
       eq(products.approvalStatus, 'published'),
       or(
-        eq(products.category, categoryName),
-        like(products.category, `%${categoryName}%`)
+        eq(products.category, mappedCategory),
+        like(products.category, `%${mappedCategory}%`),
+        ilike(products.category, `%${mappedCategory}%`)
       )
     ];
 
