@@ -77,6 +77,8 @@ export const products = pgTable("products", {
   saleStartDate: timestamp("sale_start_date"), // Sale period start
   saleEndDate: timestamp("sale_end_date"), // Sale period end
   totalSales: integer("total_sales").default(0), // Social proof through sales volume
+  viewCount: integer("view_count").default(0), // Track product views for recommendations
+  salesCount: integer("sales_count").default(0), // Track actual sales for best sellers
   
   rating: decimal("rating", { precision: 2, scale: 1 }).default("0"),
   reviewCount: integer("review_count").default(0),

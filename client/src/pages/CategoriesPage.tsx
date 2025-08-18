@@ -8,6 +8,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
 import { MobileFilterDrawer } from '@/components/MobileFilterDrawer';
 import { MobileFilterModal } from '@/components/MobileFilterModal';
+import { ProductRecommendations } from '@/components/ProductRecommendations';
 
 import { ProductGridSkeleton } from '@/components/ProductCardSkeleton';
 import { SEO } from '@/components/SEO';
@@ -1311,6 +1312,30 @@ export default function CategoriesPage() {
                         </Button>
                       </div>
                     )}
+
+                    {/* Product Recommendations */}
+                    <div className="mt-16 space-y-12">
+                      <ProductRecommendations
+                        categoryName={selectedCategory}
+                        type="new-arrivals"
+                        title="New Arrivals"
+                        limit={6}
+                      />
+                      
+                      <ProductRecommendations
+                        categoryName={selectedCategory}
+                        type="customers-also-viewed"
+                        title="Customers Also Viewed"
+                        limit={6}
+                      />
+                      
+                      <ProductRecommendations
+                        categoryName={selectedCategory}
+                        type="best-sellers"
+                        title="Best Sellers in This Category"
+                        limit={6}
+                      />
+                    </div>
                   </>
                 )}
               </div>

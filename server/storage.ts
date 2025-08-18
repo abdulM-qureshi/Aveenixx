@@ -48,6 +48,12 @@ export interface IStorage {
   getProductsByType(productType: string): Promise<Product[]>;
   getImportedProductIds(platform: string): Promise<string[]>;
   
+  // Product recommendations
+  getNewArrivalsByCategory(categoryName: string, limit?: number): Promise<Product[]>;
+  getBestSellersByCategory(categoryName: string, limit?: number): Promise<Product[]>;
+  getCustomersAlsoViewedByCategory(categoryName: string, limit?: number): Promise<Product[]>;
+  incrementProductViewCount(productId: string): Promise<void>;
+  
   // Product approval management
   getProductsByApprovalStatus(status: string): Promise<Product[]>;
   updateProductApprovalStatus(productId: string, status: string): Promise<Product | undefined>;
@@ -358,6 +364,67 @@ export class DatabaseStorage implements IStorage {
 
   async getProductsByType(productType: string): Promise<Product[]> {
     return await db.select().from(products).where(eq(products.productType, productType));
+  }
+
+  // Product recommendation methods
+  async getNewArrivalsByCategory(categoryName: string, limit: number = 6): Promise<Product[]> {
+    const conditions = [
+      eq(products.approvalStatus, 'published'),
+      or(
+        eq(products.category, categoryName),
+        like(products.category, `%${categoryName}%`)
+      )
+    ];
+
+    return await db.select().from(products)
+      .where(and(...conditions))
+      .orderBy(desc(products.createdAt))
+      .limit(limit);
+  }
+
+  async getBestSellersByCategory(categoryName: string, limit: number = 6): Promise<Product[]> {
+    const conditions = [
+      eq(products.approvalStatus, 'published'),
+      or(
+        eq(products.category, categoryName),
+        like(products.category, `%${categoryName}%`)
+      )
+    ];
+
+    return await db.select().from(products)
+      .where(and(...conditions))
+      .orderBy(desc(products.salesCount), desc(products.totalSales))
+      .limit(limit);
+  }
+
+  async getCustomersAlsoViewedByCategory(categoryName: string, limit: number = 6): Promise<Product[]> {
+    const conditions = [
+      eq(products.approvalStatus, 'published'),
+      or(
+        eq(products.category, categoryName),
+        like(products.category, `%${categoryName}%`)
+      )
+    ];
+
+    return await db.select().from(products)
+      .where(and(...conditions))
+      .orderBy(desc(products.viewCount), desc(products.rating))
+      .limit(limit);
+  }
+
+  async incrementProductViewCount(productId: string): Promise<void> {
+    await db.update(products)
+      .set({ viewCount: sql`${products.viewCount} + 1` })
+      .where(eq(products.id, productId));
+  }
+
+  async incrementProductViewCount(productId: string): Promise<void> {
+    await db.update(products)
+      .set({ 
+        viewCount: sql`${products.viewCount} + 1`,
+        updatedAt: new Date()
+      })
+      .where(eq(products.id, productId));
   }
 
   // Category management

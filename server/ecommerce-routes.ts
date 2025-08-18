@@ -149,6 +149,62 @@ export function registerEcommerceRoutes(app: Express) {
     }
   });
 
+  // PRODUCT RECOMMENDATION ROUTES
+  
+  // Get new arrivals by category
+  app.get("/api/categories/:categoryName/new-arrivals", async (req, res) => {
+    try {
+      const { categoryName } = req.params;
+      const limit = parseInt(req.query.limit as string) || 6;
+      
+      const products = await storage.getNewArrivalsByCategory(categoryName, limit);
+      res.json(products);
+    } catch (error) {
+      console.error('Error fetching new arrivals:', error);
+      res.status(500).json({ error: "Failed to fetch new arrivals" });
+    }
+  });
+
+  // Get best sellers by category
+  app.get("/api/categories/:categoryName/best-sellers", async (req, res) => {
+    try {
+      const { categoryName } = req.params;
+      const limit = parseInt(req.query.limit as string) || 6;
+      
+      const products = await storage.getBestSellersByCategory(categoryName, limit);
+      res.json(products);
+    } catch (error) {
+      console.error('Error fetching best sellers:', error);
+      res.status(500).json({ error: "Failed to fetch best sellers" });
+    }
+  });
+
+  // Get customers also viewed by category
+  app.get("/api/categories/:categoryName/customers-also-viewed", async (req, res) => {
+    try {
+      const { categoryName } = req.params;
+      const limit = parseInt(req.query.limit as string) || 6;
+      
+      const products = await storage.getCustomersAlsoViewedByCategory(categoryName, limit);
+      res.json(products);
+    } catch (error) {
+      console.error('Error fetching customers also viewed:', error);
+      res.status(500).json({ error: "Failed to fetch customers also viewed" });
+    }
+  });
+
+  // Track product view (increment view count)
+  app.post("/api/products/:id/view", async (req, res) => {
+    try {
+      const { id } = req.params;
+      await storage.incrementProductViewCount(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error tracking product view:', error);
+      res.status(500).json({ error: "Failed to track product view" });
+    }
+  });
+
   // ORDER ROUTES
 
   // Get user's orders
