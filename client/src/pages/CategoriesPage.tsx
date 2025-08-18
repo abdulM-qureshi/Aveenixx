@@ -898,6 +898,30 @@ export default function CategoriesPage() {
                     </p>
                   </div>
 
+
+                </div>
+
+                {/* Filter Bar */}
+                <div className="flex items-center justify-between mb-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm text-gray-600 dark:text-gray-400">
+                      Showing {Math.min(displayedProducts, filteredProducts.length)} of {filteredProducts.length} products matching your filters
+                    </span>
+                    
+                    <Select value={sortBy} onValueChange={setSortBy}>
+                      <SelectTrigger className="w-32">
+                        <SelectValue placeholder="Sort by" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="relevance">Most Relevant</SelectItem>
+                        <SelectItem value="price-low">Price: Low to High</SelectItem>
+                        <SelectItem value="price-high">Price: High to Low</SelectItem>
+                        <SelectItem value="rating">Rating</SelectItem>
+                        <SelectItem value="newest">Newest</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
                   <div className="flex items-center gap-2">
                     <Button
                       variant={viewMode === 'grid' ? 'default' : 'outline'}
@@ -906,6 +930,7 @@ export default function CategoriesPage() {
                       onClick={() => setViewMode('grid')}
                     >
                       <Grid3x3 className="h-4 w-4" />
+                      Grid
                     </Button>
                     <Button
                       variant={viewMode === 'list' ? 'default' : 'outline'}
@@ -914,6 +939,19 @@ export default function CategoriesPage() {
                       onClick={() => setViewMode('list')}
                     >
                       <List className="h-4 w-4" />
+                      List
+                    </Button>
+                    
+                    <Button variant="outline" size="sm" className="text-green-600 border-green-600 hover:bg-green-50">
+                      Save Filter
+                    </Button>
+                    
+                    <Button variant="default" size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
+                      2 filters active
+                    </Button>
+                    
+                    <Button variant="outline" size="sm" className="text-red-600 border-red-600 hover:bg-red-50">
+                      Clear All
                     </Button>
                   </div>
                 </div>
