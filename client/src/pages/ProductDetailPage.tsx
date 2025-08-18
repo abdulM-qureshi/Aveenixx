@@ -1759,10 +1759,11 @@ export default function ProductDetailPage() {
                     <span className="text-sm text-gray-500">
                       SKU: {(() => {
                         const sku = product?.sku;
+                        const productId = product?.id; // Use WooCommerce product ID as SKU
                         const asin = product?.platformSpecificData?.woocommerce?.meta_data?.product_asin;
                         
                         if (!sku || sku.trim() === '' || sku === 'N/A') {
-                          return asin || 'N/A';
+                          return productId || asin || 'N/A';
                         }
                         return sku;
                       })()}
