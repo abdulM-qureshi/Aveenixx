@@ -75,6 +75,34 @@
   scrollbar-width: none;
 }
 
+/* Mobile image loading optimizations */
+@media screen and (max-width: 768px) {
+  img {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+  }
+  
+  /* Samsung Internet specific optimizations */
+  @supports (-webkit-appearance: none) {
+    img {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: auto;
+    }
+  }
+  
+  /* Force hardware acceleration on mobile */
+  .hw-accel {
+    -webkit-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+    -webkit-perspective: 1000px;
+    perspective: 1000px;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+}
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }

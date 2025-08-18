@@ -297,14 +297,20 @@ export default function ProductCard({
             </div>
           )}
           
-          {/* Main Product Image - only load when in viewport */}
-          {hasIntersected && (
+          {/* Main Product Image - load immediately on mobile, lazy load on desktop */}
+          {(hasIntersected || (typeof window !== 'undefined' && window.innerWidth <= 768)) && (
             <img 
               src={product.imageUrl} 
               alt={product.name} 
-              loading="lazy"
+              loading={(typeof window !== 'undefined' && window.innerWidth <= 768) ? "eager" : "lazy"}
               onLoad={() => setImageLoaded(true)}
               onError={() => setImageError(true)}
+              style={{ 
+                WebkitBackfaceVisibility: 'hidden',
+                backfaceVisibility: 'hidden',
+                WebkitTransform: 'translate3d(0,0,0)',
+                transform: 'translate3d(0,0,0)'
+              }}
               className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 hw-accel ${
                 isHovered ? 'scale-110 brightness-110' : 'scale-100'
               } ${
