@@ -32,7 +32,7 @@ export default function CategoriesPage() {
   
   // Parse URL parameters
   const urlParams = new URLSearchParams(search);
-  const categoryFromUrl = urlParams.get('category') || 'all';
+  const categoryFromUrl = urlParams.get('category') || 'electronics';
   
   // State management
   const [selectedCategory, setSelectedCategory] = useState<string>(categoryFromUrl);
@@ -849,14 +849,10 @@ export default function CategoriesPage() {
   };
 
   // SEO metadata
-  const selectedCategoryName = selectedCategory === 'all' 
-    ? 'All Products' 
-    : (categories as any[]).find((c: any) => c.id === parseInt(selectedCategory))?.name || 'Categories';
+  const selectedCategoryName = (categories as any[]).find((c: any) => c.id === parseInt(selectedCategory))?.name || 'Categories';
   
   const seoTitle = `${selectedCategoryName} - Browse Products | Aveenix`;
-  const seoDescription = selectedCategory === 'all' 
-    ? `Shop from our extensive collection of ${filteredProducts.length}+ products across all categories. Find electronics, clothing, home goods, and more at competitive prices.`
-    : `Discover ${filteredProducts.length}+ products in ${selectedCategoryName}. Quality items with fast shipping and excellent customer service.`;
+  const seoDescription = `Browse ${filteredProducts.length}+ ${selectedCategoryName?.toLowerCase() || 'category'} products. Find quality items at competitive prices with fast shipping and excellent customer service.`;
 
   return (
     <MainEcommerceLayout>
@@ -864,7 +860,7 @@ export default function CategoriesPage() {
         title={seoTitle}
         description={seoDescription}
         keywords={`${selectedCategoryName.toLowerCase()}, online shopping, products`}
-        canonicalUrl={`https://aveenix.com/categories${selectedCategory !== 'all' ? `?category=${selectedCategory}` : ''}`}
+        canonicalUrl={`https://aveenix.com/categories?category=${selectedCategory}`}
       />
       <OfflineIndicator />
       <ErrorBoundary>
@@ -875,14 +871,14 @@ export default function CategoriesPage() {
               <Home 
                 className="h-4 w-4 cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors" 
                 onClick={() => {
-                  selectCategory('all');
+                  selectCategory('electronics');
                   setSelectedSubcategory('');
                 }}
               />
               <span 
                 className="cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
                 onClick={() => {
-                  selectCategory('all');
+                  selectCategory('electronics');
                   setSelectedSubcategory('');
                 }}
               >
@@ -929,21 +925,7 @@ export default function CategoriesPage() {
                     </div>
                     <div className="border-b border-gray-200 dark:border-gray-700 mb-3"></div>
                     <div className="space-y-1">
-                      <Button
-                        variant={selectedCategory === 'all' ? 'default' : 'ghost'}
-                        className={`w-full justify-start text-left h-8 ${
-                          selectedCategory === 'all' 
-                            ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white' 
-                            : ''
-                        }`}
-                        onClick={() => selectCategory('all')}
-                      >
-                        All Products
-                        <Badge variant="secondary" className="ml-auto text-xs">
-                          {products.length}
-                        </Badge>
-                      </Button>
-                      
+
                       {(categories as any[])
                         .filter((category: any) => category.name?.toLowerCase() !== 'uncategorized')
                         .map((category: any) => (
@@ -1186,7 +1168,7 @@ export default function CategoriesPage() {
                         size="sm" 
                         className="text-red-600 border-red-600 hover:bg-red-50"
                         onClick={() => {
-                          setSelectedCategory('all');
+                          setSelectedCategory('electronics');
                           setSelectedSubcategory('');
                           setSelectedBrands([]);
                           setRatingFilter(0);
