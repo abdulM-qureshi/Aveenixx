@@ -34,6 +34,44 @@ export default function ProductCard({
   onToggleActualWishlist,
   onQuickView
 }: ProductCardProps) {
+  // Calculate correct pricing values
+  const calculatePricing = () => {
+    const originalPrice = parseFloat(product.originalPrice || product.price);
+    const currentPrice = parseFloat(product.price);
+    const salePrice = product.salePrice ? parseFloat(product.salePrice) : null;
+    const discountPercentage = product.discountPercentage || 0;
+    
+    // If we have a salePrice, use it
+    if (salePrice && salePrice < originalPrice) {
+      return {
+        displayPrice: salePrice.toFixed(2),
+        originalPrice: originalPrice.toFixed(2),
+        actualDiscount: Math.round(((originalPrice - salePrice) / originalPrice) * 100),
+        hasDiscount: true
+      };
+    }
+    
+    // If discountPercentage exists but no salePrice, calculate it
+    if (discountPercentage > 0 && !salePrice) {
+      const calculatedSalePrice = originalPrice * (1 - discountPercentage / 100);
+      return {
+        displayPrice: calculatedSalePrice.toFixed(2),
+        originalPrice: originalPrice.toFixed(2),
+        actualDiscount: discountPercentage,
+        hasDiscount: true
+      };
+    }
+    
+    // No discount
+    return {
+      displayPrice: currentPrice.toFixed(2),
+      originalPrice: null,
+      actualDiscount: 0,
+      hasDiscount: false
+    };
+  };
+  
+  const pricing = calculatePricing();
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -197,7 +235,7 @@ export default function ProductCard({
       await addToCart({
         id: product.id,
         name: product.name,
-        price: Number(product.price) || 0,
+        price: Number(pricing.displayPrice) || 0,
         image: product.imageUrl,
         sku: product.sku || undefined,
         brand: product.brand || undefined
@@ -420,15 +458,18 @@ export default function ProductCard({
         <div className="flex items-center justify-between mb-2">
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
+              {/* Show calculated display price */}
               <span className="text-base font-bold" style={{ color: 'var(--primary-color)' }}>
-                ${product.price}
+                ${pricing.displayPrice}
               </span>
-              {product.originalPrice && (
-                <span className="text-xs text-gray-500 line-through">${product.originalPrice}</span>
+              {/* Show original price as strikethrough when there's a discount */}
+              {pricing.hasDiscount && pricing.originalPrice && (
+                <span className="text-xs text-gray-500 line-through">${pricing.originalPrice}</span>
               )}
-              {product.isOnSale && product.discountPercentage && (
+              {/* Show actual discount percentage */}
+              {pricing.hasDiscount && pricing.actualDiscount > 0 && (
                 <span className="text-xs text-red-600 font-medium">
-                  Save {product.discountPercentage}%
+                  Save {pricing.actualDiscount}%
                 </span>
               )}
             </div>
