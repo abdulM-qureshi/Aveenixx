@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ShoppingCart, Scale, User } from "lucide-react";
+import { ShoppingCart, Scale, User, Bell } from "lucide-react";
 import { Link } from "wouter";
 import MobileMenu from "./MobileMenu";
 import CartDropdown from "../cart/CartDropdown";
@@ -20,6 +20,7 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
   const [compareCount, setCompareCount] = useState(0);
   const [favouritesCount, setFavouritesCount] = useState(0);
   const [wishlistCount, setWishlistCount] = useState(0);
+  const [notificationsCount, setNotificationsCount] = useState(0);
   const { user, isLoggedIn } = useAuth();
   const { getTotalPrice, getTotalItems } = useCart();
 
@@ -52,6 +53,15 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
       } else {
         setWishlistCount(0);
       }
+
+      // Price notifications count
+      const savedNotifications = localStorage.getItem('priceNotifications');
+      if (savedNotifications) {
+        const notifications = JSON.parse(savedNotifications);
+        setNotificationsCount(notifications.length);
+      } else {
+        setNotificationsCount(0);
+      }
     };
 
     updateCounts();
@@ -63,12 +73,16 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
     window.addEventListener('compareUpdated', updateCounts);
     window.addEventListener('favouritesUpdated', updateCounts);
     window.addEventListener('wishlistUpdated', updateCounts);
+    window.addEventListener('notificationsUpdated', updateCounts);
+    window.addEventListener('updateHeaderCounts', updateCounts);
     
     return () => {
       window.removeEventListener('storage', updateCounts);
       window.removeEventListener('compareUpdated', updateCounts);
       window.removeEventListener('favouritesUpdated', updateCounts);
       window.removeEventListener('wishlistUpdated', updateCounts);
+      window.removeEventListener('notificationsUpdated', updateCounts);
+      window.removeEventListener('updateHeaderCounts', updateCounts);
     };
   }, []);
 
@@ -118,6 +132,15 @@ export default function MainNavbar({ showSearch = true, showEcommerceActions = t
                 {wishlistCount > 0 && (
                   <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
                     {wishlistCount}
+                  </span>
+                )}
+              </Link>
+              <Link href="/notifications" className="hidden md:flex transition-colors items-center hover-color-text text-sm font-normal relative">
+                <Bell className="w-4 h-4 mr-2" />
+                <span>Alerts</span>
+                {notificationsCount > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
+                    {notificationsCount}
                   </span>
                 )}
               </Link>

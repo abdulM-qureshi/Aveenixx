@@ -81,9 +81,10 @@ export default function QuickViewModal({
         price: Number(product.price) || 0,
         image: product.imageUrl,
         sku: product.sku || undefined,
-        brand: product.brand || undefined
+        brand: product.brand || undefined,
+        quantity: quantity  // Use the selected quantity
       });
-      showToast('Product added to cart successfully!');
+      showToast(`${quantity} item${quantity > 1 ? 's' : ''} added to cart successfully!`);
     } catch (error) {
       console.error('Error adding product to cart:', error);
       showToast('Failed to add product to cart. Please try again.', 'bg-red-500');
@@ -107,12 +108,16 @@ export default function QuickViewModal({
     }
     
     localStorage.setItem('wishlist', JSON.stringify(newWishlist));
+    // Also update favorites for consistency with header component
+    localStorage.setItem('favorites', JSON.stringify(newWishlist));
     
     // Force component re-render
     setRefreshKey(prev => prev + 1);
     
-    // Dispatch custom event to update navbar count
+    // Dispatch custom events to update navbar counts
     window.dispatchEvent(new CustomEvent('wishlistUpdated'));
+    window.dispatchEvent(new CustomEvent('favouritesUpdated'));
+    window.dispatchEvent(new CustomEvent('updateHeaderCounts'));
     
     if (onAddToWishlist) {
       onAddToWishlist(product.id);
@@ -137,6 +142,10 @@ export default function QuickViewModal({
     // Force component re-render
     setRefreshKey(prev => prev + 1);
     
+    // Dispatch custom events to update navbar counts
+    window.dispatchEvent(new CustomEvent('compareUpdated'));
+    window.dispatchEvent(new CustomEvent('updateHeaderCounts'));
+    
     if (onAddToCompare) {
       onAddToCompare(product.id);
     }
@@ -159,6 +168,10 @@ export default function QuickViewModal({
     
     // Force component re-render
     setRefreshKey(prev => prev + 1);
+    
+    // Dispatch custom events to update navbar counts  
+    window.dispatchEvent(new CustomEvent('notificationsUpdated'));
+    window.dispatchEvent(new CustomEvent('updateHeaderCounts'));
     
     if (onAddToNotification) {
       onAddToNotification(product.id);
@@ -238,12 +251,12 @@ export default function QuickViewModal({
                 {product.name}
               </h2>
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                {product.brand}
+                {product.brand || 'AVEENIX'}
               </p>
             </div>
 
             {/* Rating */}
-            {product.rating && renderStars(product.rating)}
+            {product.rating && renderStars(product.rating.toString())}
 
             {/* Price */}
             <div className="flex items-center gap-2">
@@ -265,11 +278,11 @@ export default function QuickViewModal({
             {/* Stock Status */}
             <div className="flex items-center gap-2">
               <Badge className="bg-[var(--primary-color)] bg-opacity-20 text-[var(--primary-color)]">
-                {product.inStock ? 'In Stock' : 'Limited Stock'}
+                {product.isInStock ? 'In Stock' : 'Limited Stock'}
               </Badge>
               <span className="text-sm text-gray-500 flex items-center">
                 <Clock className="w-3 h-3 mr-1" />
-                {product.estimatedDelivery || '2-3 days delivery'}
+                2-3 days delivery
               </span>
             </div>
 
