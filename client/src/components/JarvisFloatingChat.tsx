@@ -238,7 +238,7 @@ export default function JarvisFloatingChat() {
   return (
     <>
       {/* Floating Chat Button */}
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="fixed bottom-20 right-4 z-50">
         <Button
           onClick={handleToggleChat}
           className="w-14 h-14 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200 flex items-center justify-center"
@@ -253,7 +253,7 @@ export default function JarvisFloatingChat() {
 
       {/* Chat Modal */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 z-50 w-80 sm:w-96">
+        <div className="fixed bottom-36 right-4 z-50 w-80 sm:w-96">
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-2xl border dark:border-gray-700 h-96 flex flex-col">
             {/* Chat Header */}
             <div className="flex items-center justify-between p-4 border-b dark:border-gray-700 bg-gradient-to-r from-purple-600 to-blue-600 rounded-t-lg">
