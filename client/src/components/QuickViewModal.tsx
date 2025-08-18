@@ -359,7 +359,7 @@ export default function QuickViewModal({
                   onClick={handleWishlistClick}
                   className={`${isInWishlist ? 'text-[var(--primary-color)] border-[var(--primary-color)]' : ''}`}
                 >
-                  <Heart className="w-3 h-3 mr-1" />
+                  <Heart className={`w-3 h-3 mr-1 ${isInWishlist ? 'fill-current' : ''}`} />
                   <span className="text-xs">Wishlist</span>
                 </Button>
 
