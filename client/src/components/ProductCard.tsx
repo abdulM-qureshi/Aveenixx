@@ -41,12 +41,13 @@ export default function ProductCard({
     const salePrice = product.salePrice ? parseFloat(product.salePrice) : null;
     const discountPercentage = product.discountPercentage || 0;
     
-    // If we have a salePrice, use it
+    // If we have a salePrice, use it and calculate actual discount
     if (salePrice && salePrice < originalPrice) {
+      const actualDiscount = Math.round(((originalPrice - salePrice) / originalPrice) * 100);
       return {
         displayPrice: salePrice.toFixed(2),
         originalPrice: originalPrice.toFixed(2),
-        actualDiscount: Math.round(((originalPrice - salePrice) / originalPrice) * 100),
+        actualDiscount: actualDiscount,
         hasDiscount: true
       };
     }
