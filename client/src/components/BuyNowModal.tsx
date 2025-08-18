@@ -163,7 +163,7 @@ export default function BuyNowModal({ isOpen, onClose, product, quantity = 1 }: 
                 <p className="text-gray-600 dark:text-gray-400">{product.brand}</p>
                 <p className="font-bold text-xl">${product.price.toFixed(2)}</p>
                 <div className="flex items-center gap-2 mt-1">
-                  <Badge className="bg-green-100 text-green-800">
+                  <Badge className="bg-[var(--primary-color)] bg-opacity-20 text-[var(--primary-color)]">
                     {product.inStock ? 'In Stock' : 'Limited Stock'}
                   </Badge>
                   <span className="text-sm text-gray-500 flex items-center">

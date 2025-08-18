@@ -64,7 +64,7 @@ export default function ProductCard({
   }, []);
 
   // Utility function for toast notifications
-  const showToast = (message: string, bgColor: string = 'bg-green-500') => {
+  const showToast = (message: string, bgColor: string = 'bg-[var(--primary-color)]') => {
     const toast = document.createElement('div');
     toast.className = `fixed top-4 right-4 ${bgColor} text-white px-4 py-2 rounded-lg shadow-lg z-50 transition-opacity`;
     toast.textContent = message;
@@ -203,7 +203,7 @@ export default function ProductCard({
       // Navigate to product page in new tab for quick view
       window.open(`/product/${product.id}`, '_blank');
       
-      showToast('Quick view opened in new tab', 'bg-indigo-500');
+      showToast('Quick view opened in new tab', 'bg-[var(--primary-color)]');
     }
   };
 
@@ -223,7 +223,7 @@ export default function ProductCard({
         brand: product.brand || undefined
       });
       
-      showToast('Product added to cart successfully!', 'bg-green-500');
+      showToast('Product added to cart successfully!', 'bg-[var(--primary-color)]');
     } catch (error) {
       console.error('Error adding product to cart:', error);
       showToast('Failed to add product to cart. Please try again.', 'bg-red-500');
@@ -326,13 +326,13 @@ export default function ProductCard({
             </span>
           )}
           {product.isNew && (
-            <span className="bg-green-500 text-white text-xs px-2 py-1 rounded shadow-md">New</span>
+            <span className="bg-[var(--primary-color)] text-white text-xs px-2 py-1 rounded shadow-md">New</span>
           )}
           {product.isBestseller && (
-            <span className="bg-blue-500 text-white text-xs px-2 py-1 rounded shadow-md">Bestseller</span>
+            <span className="bg-[var(--primary-color)] text-white text-xs px-2 py-1 rounded shadow-md">Bestseller</span>
           )}
           {product.isFeatured && (
-            <span className="bg-purple-500 text-white text-xs px-2 py-1 rounded shadow-md">Featured</span>
+            <span className="bg-[var(--primary-color)] text-white text-xs px-2 py-1 rounded shadow-md">Featured</span>
           )}
         </div>
         {/* All Icons in Vertical Stack */}

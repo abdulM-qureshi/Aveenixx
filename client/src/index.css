@@ -371,6 +371,8 @@ body {
   --aveenix-dark: hsl(220, 13%, 18%);
   --primary-color: #FACC15;
   --primary-color-dark: #D69E2E;
+  --primary-color-light: #FEF3C7;
+  --primary-color-bg: rgba(250, 204, 21, 0.1);
 }
 
 /* Theme color utility classes */
@@ -419,6 +421,49 @@ body {
 /* Enhanced smooth transitions for theme elements */
 .theme-transition {
   transition: var(--theme-transition);
+}
+
+/* Slider component color overrides to use global primary color */
+[data-radix-slider-root] {
+  --slider-track-bg: #e2e8f0;
+  --slider-range-bg: var(--primary-color);
+  --slider-thumb-bg: var(--primary-color);
+  --slider-thumb-border: var(--primary-color);
+}
+
+[data-radix-slider-root] [data-radix-slider-track] {
+  background-color: var(--slider-track-bg);
+}
+
+[data-radix-slider-root] [data-radix-slider-range] {
+  background-color: var(--slider-range-bg) !important;
+}
+
+[data-radix-slider-root] [data-radix-slider-thumb] {
+  background-color: var(--slider-thumb-bg) !important;
+  border-color: var(--slider-thumb-border) !important;
+}
+
+.dark [data-radix-slider-root] {
+  --slider-track-bg: #374151;
+}
+
+/* Global color utilities to replace hardcoded colors */
+.bg-primary { background-color: var(--primary-color) !important; }
+.bg-primary-light { background-color: var(--primary-color-light) !important; }
+.bg-primary-dark { background-color: var(--primary-color-dark) !important; }
+.text-primary { color: var(--primary-color) !important; }
+.border-primary { border-color: var(--primary-color) !important; }
+
+/* Override common hardcoded color patterns */
+.bg-green-500, .bg-blue-500, .bg-purple-500 { 
+  background-color: var(--primary-color) !important; 
+}
+.text-green-800, .text-blue-800, .text-purple-800 { 
+  color: var(--primary-color) !important; 
+}
+.bg-green-100, .bg-blue-100, .bg-purple-100 { 
+  background-color: var(--primary-color-bg) !important; 
 }
 
 /* Enhanced button animations - consolidated above */
