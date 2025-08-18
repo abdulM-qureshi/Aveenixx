@@ -1012,10 +1012,11 @@ export class DatabaseStorage implements IStorage {
         );
       } else {
         // Fallback: try to match subcategory name in product name or category
+        const searchPattern = `%${subcategoryLower}%`;
         conditions.push(
           or(
-            sql`LOWER(${products.name}) LIKE '%${subcategoryLower}%'`,
-            sql`LOWER(${products.category}) LIKE '%${subcategoryLower}%'`
+            sql`LOWER(${products.name}) LIKE ${searchPattern}`,
+            sql`LOWER(${products.category}) LIKE ${searchPattern}`
           )
         );
       }

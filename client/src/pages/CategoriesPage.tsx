@@ -967,15 +967,15 @@ export default function CategoriesPage() {
                               {category.subcategories.map((subcategory: any) => (
                                 <Button
                                   key={subcategory.id}
-                                  variant={selectedSubcategory === subcategory.id ? 'default' : 'ghost'}
+                                  variant={selectedSubcategory === subcategory.name ? 'default' : 'ghost'}
                                   size="sm"
                                   className={`w-full justify-start text-left h-7 text-xs ${
-                                    selectedSubcategory === subcategory.id 
+                                    selectedSubcategory === subcategory.name 
                                       ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white' 
                                       : ''
                                   }`}
                                   onClick={() => {
-                                    setSelectedSubcategory(subcategory.id);
+                                    setSelectedSubcategory(subcategory.name);
                                     setSelectedCategory(category.id);
                                   }}
                                 >
