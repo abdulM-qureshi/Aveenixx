@@ -176,7 +176,8 @@ export default function QuickViewModal({
   const renderStars = (rating: string) => {
     const ratingNum = parseFloat(rating) || 0;
     
-    if (ratingNum === 0) {
+    // Show empty stars with "No reviews yet" only if rating is actually 0 or empty
+    if (!rating || rating === '0' || rating === '0.0' || ratingNum === 0) {
       return (
         <div className="flex items-center gap-2">
           <div className="flex text-gray-300 text-sm">
@@ -277,7 +278,7 @@ export default function QuickViewModal({
 
             {/* Rating */}
             <div>
-              {renderStars(product.rating ? product.rating.toString() : '0')}
+              {renderStars(product.rating || '0')}
             </div>
 
             {/* Price */}
@@ -356,10 +357,10 @@ export default function QuickViewModal({
                   variant="outline"
                   size="sm"
                   onClick={handleWishlistClick}
-                  className={`${isInWishlist ? 'text-red-500 border-red-500' : ''}`}
+                  className={`${isInWishlist ? 'text-[var(--primary-color)] border-[var(--primary-color)]' : ''}`}
                 >
-                  <Heart className={`w-3 h-3 mr-1 ${isInWishlist ? 'fill-current' : ''}`} />
-                  <span className="text-xs">{isInWishlist ? 'Saved' : 'Wishlist'}</span>
+                  <Heart className="w-3 h-3 mr-1" />
+                  <span className="text-xs">Wishlist</span>
                 </Button>
 
                 <Button
