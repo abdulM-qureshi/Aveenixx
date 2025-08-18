@@ -265,11 +265,11 @@ export default function CategoriesPage() {
                               Math.floor(Math.random() * 50) + 1;
         
         switch (availabilityFilter) {
-          case 'in-stock':
+          case 'in_stock':
             return simulatedStock > 0;
-          case 'out-of-stock':
+          case 'out_of_stock':
             return simulatedStock === 0 || Math.random() < 0.1; // 10% chance out of stock
-          case 'limited':
+          case 'limited_stock':
             return simulatedStock > 0 && simulatedStock <= 5;
           default:
             return true;
