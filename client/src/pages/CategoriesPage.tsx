@@ -44,7 +44,6 @@ export default function CategoriesPage() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [sortBy, setSortBy] = useState('relevance');
   const [displayedProducts, setDisplayedProducts] = useState(12);
-  const [resultsPerPage, setResultsPerPage] = useState(24);
   const [isLoading, setIsLoading] = useState(false);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [isSwitchingCategory, setIsSwitchingCategory] = useState(false);
@@ -1042,75 +1041,34 @@ export default function CategoriesPage() {
 
                 </div>
 
-                {/* Enhanced Filter Bar - Mobile Optimized */}
-                <div className="flex flex-col gap-3 mb-4 p-4 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700 rounded-lg border border-gray-200 dark:border-gray-600">
-                  {/* Enhanced product summary with active filters */}
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className="font-medium text-gray-900 dark:text-white">
-                          Showing {Math.min(displayedProducts, filteredProducts.length)} of {filteredProducts.length} products
-                        </span>
-                        {selectedSubcategory && (
-                          <span className="text-gray-600 dark:text-gray-400">
-                            in {selectedSubcategory}
-                          </span>
-                        )}
-                        {activeFiltersCount > 0 && (
-                          <Badge variant="secondary" className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
-                            {activeFiltersCount} filter{activeFiltersCount > 1 ? 's' : ''} active
-                          </Badge>
-                        )}
-                      </div>
-                      {activeFiltersCount > 0 && (
-                        <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                          {selectedBrands.length > 0 && `Brands: ${selectedBrands.join(', ')} • `}
-                          {ratingFilter > 0 && `${ratingFilter}+ stars • `}
-                          {selectedSizes.length > 0 && `Sizes: ${selectedSizes.join(', ')} • `}
-                          {selectedColors.length > 0 && `Colors: ${selectedColors.join(', ')}`}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Controls row - Sort, Results per page, View mode */}
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                {/* Filter Bar - Mobile Optimized */}
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  {/* Mobile: First row - Product count, sort, and filter */}
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
+                    <span className="text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap">
+                      <span className="hidden sm:inline">Showing {Math.min(displayedProducts, filteredProducts.length)} of </span>
+                      <span className="sm:hidden">{Math.min(displayedProducts, filteredProducts.length)}/</span>
+                      {filteredProducts.length} products
+                      <span className="hidden sm:inline"> matching your filters</span>
+                    </span>
+                    
                     <div className="flex gap-2 sm:gap-3 flex-1 sm:flex-none">
-                      {/* Enhanced Sort Options */}
                       <Select value={sortBy} onValueChange={setSortBy}>
                         <SelectTrigger className="flex-1 sm:w-48 min-w-0">
                           <SelectValue placeholder="Sort by" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="relevance">Best Match</SelectItem>
-                          <SelectItem value="popular">Most Popular</SelectItem>
-                          <SelectItem value="rating">Customer Rating</SelectItem>
+                          <SelectItem value="relevance">Most Relevant</SelectItem>
                           <SelectItem value="price-low">Price: Low to High</SelectItem>
                           <SelectItem value="price-high">Price: High to Low</SelectItem>
+                          <SelectItem value="rating">Top Rated</SelectItem>
+                          <SelectItem value="popular">Most Popular</SelectItem>
+                          <SelectItem value="newest">Recently Added</SelectItem>
                           <SelectItem value="discount">Best Deals</SelectItem>
-                          <SelectItem value="newest">Newest Arrivals</SelectItem>
-                          <SelectItem value="reviews">Most Reviews</SelectItem>
-                          <SelectItem value="featured">Featured Items</SelectItem>
-                        </SelectContent>
-                      </Select>
-
-                      {/* Results per page control */}
-                      <Select value={resultsPerPage.toString()} onValueChange={(value) => {
-                        setResultsPerPage(parseInt(value));
-                        setDisplayedProducts(parseInt(value));
-                      }}>
-                        <SelectTrigger className="w-20 sm:w-24">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="12">12</SelectItem>
-                          <SelectItem value="24">24</SelectItem>
-                          <SelectItem value="48">48</SelectItem>
-                          <SelectItem value="96">96</SelectItem>
                         </SelectContent>
                       </Select>
                       
-                      {/* Mobile Filter Button */}
+                      {/* Mobile Filter Button - moved to toolbar */}
                       <Button
                         variant="outline"
                         onClick={() => setMobileFiltersOpen(true)}
@@ -1125,117 +1083,231 @@ export default function CategoriesPage() {
                         )}
                       </Button>
                     </div>
+                  </div>
 
-                    {/* View mode and action buttons */}
-                    <div className="flex items-center gap-3">
-                      {/* View Toggle */}
-                      <div className="flex border rounded-lg overflow-hidden bg-white dark:bg-gray-700">
-                        <Button
-                          variant={viewMode === 'grid' ? 'default' : 'ghost'}
-                          size="sm"
-                          className={`rounded-none px-3 py-2 ${viewMode === 'grid' ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white border-[var(--primary-color)]' : 'hover:bg-gray-100 dark:hover:bg-gray-600'}`}
-                          onClick={() => setViewMode('grid')}
-                        >
-                          <Grid3x3 className="h-4 w-4" />
-                          <span className="ml-1 hidden sm:inline">Grid</span>
-                        </Button>
-                        <Button
-                          variant={viewMode === 'list' ? 'default' : 'ghost'}
-                          size="sm"
-                          className={`rounded-none px-3 py-2 border-l ${viewMode === 'list' ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white border-[var(--primary-color)]' : 'hover:bg-gray-100 dark:hover:bg-gray-600'}`}
-                          onClick={() => setViewMode('list')}
-                        >
-                          <List className="h-4 w-4" />
-                          <span className="ml-1 hidden sm:inline">List</span>
-                        </Button>
-                      </div>
-
-                      {/* Action buttons - Clear filters if any active */}
-                      {activeFiltersCount > 0 && (
-                        <Button 
-                          variant="outline" 
-                          size="sm" 
-                          className="text-red-600 border-red-600 hover:bg-red-50 dark:hover:bg-red-900"
-                          onClick={() => {
-                            setSelectedCategory('electronics');
-                            setSelectedSubcategory('');
-                            setSelectedBrands([]);
-                            setRatingFilter(0);
-                            setSelectedSizes([]);
-                            setSelectedColors([]);
-                            setSelectedMaterials([]);
-                            setSelectedSpecifications([]);
-                            setPriceRange(realPriceRange as [number, number]);
-                            setAvailabilityFilter('all');
-                          }}
-                        >
-                          Clear All
-                        </Button>
-                      )}
+                  {/* Mobile: Second row - View toggle buttons */}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex border rounded-lg overflow-hidden bg-white dark:bg-gray-700">
+                      <Button
+                        variant={viewMode === 'grid' ? 'default' : 'ghost'}
+                        size="sm"
+                        className={`rounded-none px-4 py-2 ${viewMode === 'grid' ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white border-[var(--primary-color)]' : 'hover:bg-gray-100 dark:hover:bg-gray-600'}`}
+                        onClick={() => setViewMode('grid')}
+                      >
+                        <Grid3x3 className="h-4 w-4" />
+                        <span className="ml-1 hidden sm:inline">Grid</span>
+                      </Button>
+                      <Button
+                        variant={viewMode === 'list' ? 'default' : 'ghost'}
+                        size="sm"
+                        className={`rounded-none px-4 py-2 border-l ${viewMode === 'list' ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white border-[var(--primary-color)]' : 'hover:bg-gray-100 dark:hover:bg-gray-600'}`}
+                        onClick={() => setViewMode('list')}
+                      >
+                        <List className="h-4 w-4" />
+                        <span className="ml-1 hidden sm:inline">List</span>
+                      </Button>
+                    </div>
+                    
+                    {/* Hide save/load buttons on mobile, show on desktop */}
+                    <div className="hidden sm:flex gap-2">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-green-600 border-green-600 hover:bg-green-50 dark:hover:bg-green-950"
+                      onClick={() => {
+                        // Save current filter state to localStorage
+                        const filterState = {
+                          selectedCategory,
+                          selectedSubcategory,
+                          priceRange,
+                          selectedBrands,
+                          ratingFilter,
+                          selectedSizes,
+                          selectedColors,
+                          selectedMaterials,
+                          selectedSpecifications,
+                          sortBy,
+                          savedAt: new Date().toISOString(),
+                          categoryName: (categories as any[]).find((c: any) => c.id === parseInt(selectedCategory))?.name || 'All Categories'
+                        };
+                        localStorage.setItem('savedFilters', JSON.stringify(filterState));
+                        
+                        // Show success notification
+                        const notification = document.createElement('div');
+                        notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg z-50 transition-all duration-300';
+                        notification.textContent = '✓ Filter settings saved successfully!';
+                        document.body.appendChild(notification);
+                        
+                        // Remove notification after 3 seconds
+                        setTimeout(() => {
+                          notification.style.opacity = '0';
+                          setTimeout(() => {
+                            if (document.body.contains(notification)) {
+                              document.body.removeChild(notification);
+                            }
+                          }, 300);
+                        }, 3000);
+                      }}
+                    >
+                      Save Filter
+                    </Button>
+                    
+                    {localStorage.getItem('savedFilters') && (
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-blue-600 border-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950"
+                        onClick={() => {
+                          try {
+                            const savedFilters = JSON.parse(localStorage.getItem('savedFilters') || '{}');
+                            
+                            // Apply saved filters
+                            if (savedFilters.selectedCategory) setSelectedCategory(savedFilters.selectedCategory);
+                            if (savedFilters.selectedSubcategory) setSelectedSubcategory(savedFilters.selectedSubcategory);
+                            if (savedFilters.priceRange) setPriceRange(savedFilters.priceRange);
+                            if (savedFilters.selectedBrands) setSelectedBrands(savedFilters.selectedBrands);
+                            if (savedFilters.ratingFilter) setRatingFilter(savedFilters.ratingFilter);
+                            if (savedFilters.selectedSizes) setSelectedSizes(savedFilters.selectedSizes);
+                            if (savedFilters.selectedColors) setSelectedColors(savedFilters.selectedColors);
+                            if (savedFilters.selectedMaterials) setSelectedMaterials(savedFilters.selectedMaterials);
+                            if (savedFilters.selectedSpecifications) setSelectedSpecifications(savedFilters.selectedSpecifications);
+                            if (savedFilters.sortBy) setSortBy(savedFilters.sortBy);
+                            
+                            // Show success notification
+                            const notification = document.createElement('div');
+                            notification.className = 'fixed top-4 right-4 bg-blue-500 text-white px-4 py-2 rounded-lg shadow-lg z-50 transition-all duration-300';
+                            notification.textContent = `✓ Loaded filters from ${new Date(savedFilters.savedAt || Date.now()).toLocaleDateString()}`;
+                            document.body.appendChild(notification);
+                            
+                            setTimeout(() => {
+                              notification.style.opacity = '0';
+                              setTimeout(() => {
+                                if (document.body.contains(notification)) {
+                                  document.body.removeChild(notification);
+                                }
+                              }, 300);
+                            }, 3000);
+                          } catch (error) {
+                            console.error('Error loading saved filters:', error);
+                          }
+                        }}
+                      >
+                        Load Saved
+                      </Button>
+                    )}
+                    
+                    {activeFiltersCount > 0 && (
+                      <Button 
+                        variant="default" 
+                        size="sm" 
+                        className="bg-blue-600 hover:bg-blue-700 text-white"
+                        onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
+                      >
+                        {activeFiltersCount} filters active
+                      </Button>
+                    )}
+                    
+                    {activeFiltersCount > 0 && (
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-red-600 border-red-600 hover:bg-red-50"
+                        onClick={() => {
+                          setSelectedCategory('electronics');
+                          setSelectedSubcategory('');
+                          setSelectedBrands([]);
+                          setRatingFilter(0);
+                          setSelectedSizes([]);
+                          setSelectedColors([]);
+                          setSelectedMaterials([]);
+                          setSelectedSpecifications([]);
+                          setPriceRange(realPriceRange as [number, number]);
+                          setAvailabilityFilter('all');
+                          setDiscountFilter('all');
+                          setExpandedCategories([]);
+                        }}
+                      >
+                        Clear All
+                      </Button>
+                    )}
                     </div>
                   </div>
                 </div>
 
-                {/* Product Grid/List */}
-                {isLoading ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    {Array.from({ length: 12 }).map((_, i) => (
-                      <div key={i} className="animate-pulse">
-                        <div className="bg-gray-200 dark:bg-gray-700 h-64 rounded-lg mb-4"></div>
-                        <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded mb-2"></div>
-                        <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-2/3"></div>
-                      </div>
-                    ))}
-                  </div>
+                {/* Product Grid */}
+                {isSwitchingCategory ? (
+                  <ProductGridSkeleton count={12} />
                 ) : filteredProducts.length === 0 ? (
-                  <div className="text-center py-16">
-                    <div className="text-6xl mb-4">🔍</div>
-                    <h3 className="text-xl font-semibold mb-2">No products found</h3>
-                    <p className="text-gray-600 dark:text-gray-400 mb-4">
-                      Try adjusting your filters or search terms
-                    </p>
-                    <Button 
-                      variant="outline" 
-                      onClick={() => {
-                        setSelectedCategory('electronics');
-                        setSelectedSubcategory('');
-                        setSelectedBrands([]);
-                        setRatingFilter(0);
-                        setSelectedSizes([]);
-                        setSelectedColors([]);
-                        setSelectedMaterials([]);
-                        setSelectedSpecifications([]);
-                        setPriceRange(realPriceRange as [number, number]);
-                        setAvailabilityFilter('all');
-                      }}
-                    >
-                      Clear all filters
-                    </Button>
+                  /* No Results State */
+                  <div className="text-center py-12">
+                    <div className="max-w-md mx-auto">
+                      <div className="mb-4">
+                        <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-full mb-4">
+                          <Filter className="h-8 w-8 text-gray-400" />
+                        </div>
+                      </div>
+                      <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                        No products found
+                      </h3>
+                      <p className="text-gray-500 dark:text-gray-400 mb-6">
+                        Try adjusting your filters or search criteria to find what you're looking for.
+                      </p>
+                      <div className="space-y-2">
+                        <p className="text-sm font-medium text-gray-900 dark:text-white">Suggestions:</p>
+                        <div className="flex flex-wrap gap-2 justify-center">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              setSelectedBrands([]);
+                              setRatingFilter(0);
+                              setAvailabilityFilter('all');
+                              setDiscountFilter('all');
+                            }}
+                            className="text-xs"
+                          >
+                            Clear all filters
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setSelectedCategory('electronics')}
+                            className="text-xs"
+                          >
+                            Browse all Electronics
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 ) : (
                   <>
-                    <div className={viewMode === 'grid' 
-                      ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" 
-                      : "space-y-4"
-                    }>
-                      {filteredProducts.slice(0, displayedProducts).map((product) => (
-                        <ProductCard
-                          key={product.id}
-                          product={product}
+                    <div className={`grid gap-4 ${
+                      viewMode === 'grid' 
+                        ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5' 
+                        : 'grid-cols-1'
+                    }`}>
+                      {filteredProducts.slice(0, displayedProducts).map((product: any, index: number) => (
+                        <LazyProductCard 
+                          key={product.id} 
+                          product={product} 
+                          index={index}
                           viewMode={viewMode}
+                          onQuickView={handleQuickView}
                         />
                       ))}
                     </div>
 
-                    {/* Load More Button */}
-                    {displayedProducts < filteredProducts.length && (
+                    {/* Load More */}
+                    {filteredProducts.length > displayedProducts && (
                       <div className="text-center mt-8">
                         <Button
-                          onClick={() => setDisplayedProducts(prev => Math.min(prev + resultsPerPage, filteredProducts.length))}
-                          variant="outline"
-                          className="px-8 py-2"
+                          onClick={loadMoreProducts}
+                          disabled={isLoadingMore}
+                          size="lg"
+                          className="px-8"
                         >
-                          Load More Products ({filteredProducts.length - displayedProducts} remaining)
+                          {isLoadingMore ? 'Loading...' : `Load More (${filteredProducts.length - displayedProducts} remaining)`}
                         </Button>
                       </div>
                     )}
@@ -1246,6 +1318,13 @@ export default function CategoriesPage() {
           </div>
         </div>
       </ErrorBoundary>
+      
+      {/* QuickView Modal */}
+      <QuickViewModal
+        product={quickViewProduct}
+        isOpen={showQuickView}
+        onClose={closeQuickView}
+      />
 
       {/* Mobile Filter Modal */}
       <MobileFilterModal
@@ -1264,10 +1343,11 @@ export default function CategoriesPage() {
           setPriceRange(realPriceRange as [number, number]);
           setAvailabilityFilter('all');
           setDiscountFilter('all');
+          setExpandedCategories([]);
           setMobileFiltersOpen(false);
         }}
       >
-        {/* Mobile filter content */}
+        {/* Same filter content as desktop sidebar */}
         <div className="space-y-4">
           {/* Active Filters Display */}
           {activeFiltersCount > 0 && (
