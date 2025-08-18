@@ -415,11 +415,12 @@ export default function CategoriesPage() {
       );
     }
 
-    // Rating filter
+    // Rating filter - check both averageRating and rating fields
     if (ratingFilter > 0) {
-      filtered = filtered.filter((product: any) =>
-        product.averageRating >= ratingFilter
-      );
+      filtered = filtered.filter((product: any) => {
+        const productRating = product.averageRating || product.rating || 0;
+        return productRating >= ratingFilter;
+      });
     }
 
     // Category-specific filters
@@ -831,7 +832,11 @@ export default function CategoriesPage() {
                   min={realPriceRange[0]}
                   max={realPriceRange[1]}
                   step={Math.max(1, Math.floor((realPriceRange[1] - realPriceRange[0]) / 100))}
-                  className="mb-2"
+                  className="mb-2 cursor-pointer"
+                  style={{
+                    '--slider-thumb-size': '20px',
+                    '--slider-track-height': '6px'
+                  } as React.CSSProperties}
                 />
               </div>
               
