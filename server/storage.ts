@@ -126,7 +126,6 @@ export interface IStorage {
   // Product category filtering
   getProductsByCategory(category: string): Promise<Product[]>;
   getProductsBySubcategory(subcategory: string): Promise<Product[]>;
-  getBestRatedAndBestSellersByCategory(limit?: number): Promise<{ category: string; products: Product[] }[]>;
   
   // ===== INVENTORY MANAGEMENT =====
   
@@ -1031,59 +1030,6 @@ export class DatabaseStorage implements IStorage {
       return result;
     } catch (error) {
       console.error('Error in getProductsBySubcategory:', error);
-      return [];
-    }
-  }
-
-  async getBestRatedAndBestSellersByCategory(limit: number = 5): Promise<{ category: string; products: Product[] }[]> {
-    try {
-      console.log('[DEBUG] getBestRatedAndBestSellersByCategory: Starting query...');
-      
-      // Get all distinct categories first
-      const categoriesResult = await db.select({ category: products.category })
-        .from(products)
-        .where(eq(products.approvalStatus, 'published'))
-        .groupBy(products.category);
-      
-      const categoriesWithProducts = [];
-      
-      // For each category, get best rated and best sellers
-      for (const categoryRow of categoriesResult) {
-        const category = categoryRow.category;
-        
-        // Get best rated products (rating >= 4.0) and best sellers for this category
-        let query = db.select().from(products)
-          .where(
-            and(
-              eq(products.category, category),
-              eq(products.approvalStatus, 'published'),
-              or(
-                gte(products.rating, "4.0"), // Best rated (4+ stars)
-                eq(products.isBestseller, true), // Bestsellers
-                gte(products.totalSales, 10) // High sales volume
-              )
-            )
-          )
-          .orderBy(desc(products.rating), desc(products.totalSales)) // Order by rating first, then sales
-          .limit(limit);
-        
-        const categoryProducts = await query;
-        
-        if (categoryProducts.length > 0) {
-          categoriesWithProducts.push({
-            category: category,
-            products: categoryProducts
-          });
-        }
-      }
-      
-      // Limit to top 5 categories and return up to 25 total products (5x5)
-      const result = categoriesWithProducts.slice(0, 5);
-      console.log(`[DEBUG] getBestRatedAndBestSellersByCategory: Found ${result.length} categories with products`);
-      return result;
-      
-    } catch (error) {
-      console.error('Error in getBestRatedAndBestSellersByCategory:', error);
       return [];
     }
   }

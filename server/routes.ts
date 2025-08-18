@@ -295,18 +295,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get best rated and best sellers by category for categories page landing - MUST BE BEFORE /api/products/:id
-  app.get('/api/products/best-rated-and-bestsellers', async (req, res) => {
-    try {
-      const limit = parseInt(req.query.limit as string) || 5;
-      const result = await storage.getBestRatedAndBestSellersByCategory(limit);
-      res.json(result);
-    } catch (error) {
-      console.error('Error fetching best rated and bestsellers:', error);
-      res.status(500).json({ error: 'Failed to fetch best rated and bestsellers' });
-    }
-  });
-
   // Products API for product detail pages
   app.get('/api/products/:id', async (req, res) => {
     try {
@@ -909,8 +897,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: 'Failed to fetch products by subcategory' });
     }
   });
-
-
 
   // Quality assessment function for Q&A pairs
   const isQualityQA = (question: string, answer: string): { isQuality: boolean, reason?: string } => {

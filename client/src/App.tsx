@@ -26,7 +26,7 @@ import QuickCheckoutPage from "@/pages/QuickCheckoutPage";
 import AddressSelectionPage from "@/pages/AddressSelectionPage";
 import PaymentMethodPage from "@/pages/PaymentMethodPage";
 import OrderReviewPage from "@/pages/OrderReviewPage";
-import CategoriesPage from "@/pages/CategoriesPageClean";
+import CategoriesPage from "@/pages/CategoriesPage";
 import CategoryPage from "@/pages/CategoryPage";
 import ShopPage from "@/pages/ShopPage";
 import CategoriesAll from "@/pages/CategoriesAll";

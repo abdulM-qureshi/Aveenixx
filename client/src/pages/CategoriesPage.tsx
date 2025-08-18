@@ -32,7 +32,7 @@ export default function CategoriesPage() {
   
   // Parse URL parameters
   const urlParams = new URLSearchParams(search);
-  const categoryFromUrl = urlParams.get('category') || '';
+  const categoryFromUrl = urlParams.get('category') || 'electronics';
   
   // State management
   const [selectedCategory, setSelectedCategory] = useState<string>(categoryFromUrl);
@@ -325,19 +325,11 @@ export default function CategoriesPage() {
   // Determine which API to use based on category selection
   const shouldFetchByCategory = selectedCategory !== 'all' && selectedCategory !== '';
   const categoryName = (categories as any[]).find((cat: any) => cat.id === parseInt(selectedCategory))?.name || selectedCategory;
-  const isDefaultView = !selectedCategory && !selectedSubcategory;
   
-  // Fetch best rated and bestsellers for default view (first visit)
-  const { data: bestRatedData = [], isLoading: bestRatedLoading } = useQuery({
-    queryKey: ['/api/products/best-rated-and-bestsellers'],
-    queryFn: () => fetch('/api/products/best-rated-and-bestsellers?limit=5').then(res => res.json()),
-    enabled: isDefaultView
-  });
-  
-  // Fetch all products (fallback if no best rated data)
+  // Fetch all products (for default view)
   const { data: allProducts = [] } = useQuery({
     queryKey: ['/api/products'],
-    enabled: !shouldFetchByCategory && !isDefaultView
+    enabled: !shouldFetchByCategory
   });
   
   // Fetch products by category name when category is selected
@@ -354,10 +346,9 @@ export default function CategoriesPage() {
     enabled: !!selectedSubcategory
   });
   
-  // Choose which products to use - flatten best rated data for product display
+  // Choose which products to use
   const products = selectedSubcategory ? subcategoryProducts : 
                    shouldFetchByCategory ? categoryProducts : 
-                   isDefaultView ? bestRatedData.flatMap((cat: any) => cat.products) :
                    allProducts;
 
 
@@ -872,8 +863,7 @@ export default function CategoriesPage() {
         canonicalUrl={`https://aveenix.com/categories?category=${selectedCategory}`}
       />
       <OfflineIndicator />
-      <>
-        <ErrorBoundary>
+      <ErrorBoundary>
         <div className="bg-gray-50 dark:bg-gray-900 min-h-screen">
           <div className="max-w-[1500px] mx-auto px-2 pt-0 pb-2">
             {/* Breadcrumb Navigation */}
@@ -1022,42 +1012,38 @@ export default function CategoriesPage() {
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-                      {isDefaultView ? 'Best Rated & Best Sellers' : selectedCategoryName}
+                      {selectedCategoryName}
                     </h1>
                     <p className="text-gray-600 dark:text-gray-400">
-                      {isDefaultView ? 
-                        `Discover top-quality products from our most popular categories` : 
-                        `${filteredProducts.length} products found`
-                      }
+                      {filteredProducts.length} products found
                     </p>
                   </div>
 
 
                 </div>
 
-                {/* Filter Bar - hidden in default best rated view */}
-                {!isDefaultView && (
-                  <div className="flex items-center justify-between mb-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                    <div className="flex items-center gap-3">
-                      <span className="text-sm text-gray-600 dark:text-gray-400">
-                        Showing {Math.min(displayedProducts, filteredProducts.length)} of {filteredProducts.length} products matching your filters
-                      </span>
+                {/* Filter Bar */}
+                <div className="flex items-center justify-between mb-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm text-gray-600 dark:text-gray-400">
+                      Showing {Math.min(displayedProducts, filteredProducts.length)} of {filteredProducts.length} products matching your filters
+                    </span>
                     
-                      <Select value={sortBy} onValueChange={setSortBy}>
-                        <SelectTrigger className="w-40 min-w-32">
-                          <SelectValue placeholder="Sort by" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="relevance">Most Relevant</SelectItem>
-                          <SelectItem value="price-low">Price: Low to High</SelectItem>
-                          <SelectItem value="price-high">Price: High to Low</SelectItem>
-                          <SelectItem value="rating">Top Rated</SelectItem>
-                          <SelectItem value="popular">Most Popular</SelectItem>
-                          <SelectItem value="newest">Recently Added</SelectItem>
-                          <SelectItem value="discount">Best Deals</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
+                    <Select value={sortBy} onValueChange={setSortBy}>
+                      <SelectTrigger className="w-40 min-w-32">
+                        <SelectValue placeholder="Sort by" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="relevance">Most Relevant</SelectItem>
+                        <SelectItem value="price-low">Price: Low to High</SelectItem>
+                        <SelectItem value="price-high">Price: High to Low</SelectItem>
+                        <SelectItem value="rating">Top Rated</SelectItem>
+                        <SelectItem value="popular">Most Popular</SelectItem>
+                        <SelectItem value="newest">Recently Added</SelectItem>
+                        <SelectItem value="discount">Best Deals</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
 
                   <div className="flex items-center gap-2">
                     <Button
@@ -1198,93 +1184,41 @@ export default function CategoriesPage() {
                       </Button>
                     )}
                   </div>
-                )}
+                </div>
 
                 {/* Product Grid */}
-                {isSwitchingCategory || bestRatedLoading ? (
+                {isSwitchingCategory ? (
                   <ProductGridSkeleton count={12} />
                 ) : (
                   <>
-                    {/* Category-based view for Best Rated & Best Sellers */}
-                    {isDefaultView && bestRatedData.length > 0 ? (
-                      <div className="space-y-8">
-                        {bestRatedData.map((categoryGroup: any, groupIndex: number) => (
-                          <div key={groupIndex} className="space-y-4">
-                            <div className="flex items-center justify-between">
-                              <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                                <Trophy className="h-5 w-5 text-yellow-500" />
-                                {categoryGroup.category}
-                              </h2>
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => {
-                                  // Find category ID and switch to it
-                                  const category = (categories as any[]).find((cat: any) => 
-                                    cat.name.toLowerCase().includes(categoryGroup.category.toLowerCase())
-                                  );
-                                  if (category) {
-                                    setSelectedCategory(category.id.toString());
-                                    setSelectedSubcategory('');
-                                  }
-                                }}
-                                className="text-xs"
-                              >
-                                View All
-                                <ChevronRight className="h-3 w-3 ml-1" />
-                              </Button>
-                            </div>
-                            <div className={`grid gap-4 ${
-                              viewMode === 'grid' 
-                                ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5' 
-                                : 'grid-cols-1'
-                            }`}>
-                              {categoryGroup.products.map((product: any, index: number) => (
-                                <LazyProductCard 
-                                  key={product.id} 
-                                  product={product} 
-                                  index={index}
-                                  viewMode={viewMode}
-                                  onQuickView={handleQuickView}
-                                />
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      /* Regular product grid for category/subcategory views */
-                      <>
-                        <div className={`grid gap-4 ${
-                          viewMode === 'grid' 
-                            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5' 
-                            : 'grid-cols-1'
-                        }`}>
-                          {filteredProducts.slice(0, displayedProducts).map((product: any, index: number) => (
-                            <LazyProductCard 
-                              key={product.id} 
-                              product={product} 
-                              index={index}
-                              viewMode={viewMode}
-                              onQuickView={handleQuickView}
-                            />
-                          ))}
-                        </div>
+                    <div className={`grid gap-4 ${
+                      viewMode === 'grid' 
+                        ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5' 
+                        : 'grid-cols-1'
+                    }`}>
+                      {filteredProducts.slice(0, displayedProducts).map((product: any, index: number) => (
+                        <LazyProductCard 
+                          key={product.id} 
+                          product={product} 
+                          index={index}
+                          viewMode={viewMode}
+                          onQuickView={handleQuickView}
+                        />
+                      ))}
+                    </div>
 
-                        {/* Load More */}
-                        {filteredProducts.length > displayedProducts && (
-                          <div className="text-center mt-8">
-                            <Button
-                              onClick={loadMoreProducts}
-                              disabled={isLoadingMore}
-                              size="lg"
-                              className="px-8"
-                            >
-                              {isLoadingMore ? 'Loading...' : `Load More (${filteredProducts.length - displayedProducts} remaining)`}
-                            </Button>
-                          </div>
-                        )}
-                      </>
+                    {/* Load More */}
+                    {filteredProducts.length > displayedProducts && (
+                      <div className="text-center mt-8">
+                        <Button
+                          onClick={loadMoreProducts}
+                          disabled={isLoadingMore}
+                          size="lg"
+                          className="px-8"
+                        >
+                          {isLoadingMore ? 'Loading...' : `Load More (${filteredProducts.length - displayedProducts} remaining)`}
+                        </Button>
+                      </div>
                     )}
                   </>
                 )}
@@ -1292,15 +1226,14 @@ export default function CategoriesPage() {
             </div>
           </div>
         </div>
-        </ErrorBoundary>
-        
-        {/* QuickView Modal */}
-        <QuickViewModal
-          product={quickViewProduct}
-          isOpen={showQuickView}
-          onClose={closeQuickView}
-        />
-      </>
+      </ErrorBoundary>
+      
+      {/* QuickView Modal */}
+      <QuickViewModal
+        product={quickViewProduct}
+        isOpen={showQuickView}
+        onClose={closeQuickView}
+      />
     </MainEcommerceLayout>
   );
 }
