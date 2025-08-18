@@ -41,6 +41,7 @@ export default function CategoriesPage() {
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [ratingFilter, setRatingFilter] = useState(0);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
+  const [appliedFilters, setAppliedFilters] = useState<any[]>([]);
   
   // Category-specific filter states
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
@@ -294,6 +295,8 @@ export default function CategoriesPage() {
   const { data: categories = [] } = useQuery({ queryKey: ['/api/categories'] });
   const { data: products = [] } = useQuery({ queryKey: ['/api/products'] });
 
+
+
   // Computed values
   const availableBrands = useMemo(() => {
     const brands = [...new Set(products.map((p: any) => p.brand).filter(Boolean))];
@@ -414,16 +417,7 @@ export default function CategoriesPage() {
     return count;
   }, [selectedBrands, ratingFilter, selectedSizes, selectedColors, selectedMaterials, selectedSpecifications, priceRange, realPriceRange]);
 
-  // Clear all filters
-  const clearAllFilters = () => {
-    setSelectedBrands([]);
-    setRatingFilter(0);
-    setSelectedSizes([]);
-    setSelectedColors([]);
-    setSelectedMaterials([]);
-    setSelectedSpecifications([]);
-    setPriceRange(realPriceRange as [number, number]);
-  };
+
 
   // Category selection
   const selectCategory = (categoryId: string) => {
@@ -475,7 +469,15 @@ export default function CategoriesPage() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={clearAllFilters}
+                  onClick={() => {
+            setSelectedBrands([]);
+            setRatingFilter(0);
+            setSelectedSizes([]);
+            setSelectedColors([]);
+            setSelectedMaterials([]);
+            setSelectedSpecifications([]);
+            setPriceRange(realPriceRange as [number, number]);
+          }}
                   className="text-xs"
                 >
                   Clear All
@@ -942,17 +944,62 @@ export default function CategoriesPage() {
                       List
                     </Button>
                     
-                    <Button variant="outline" size="sm" className="text-green-600 border-green-600 hover:bg-green-50">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="text-green-600 border-green-600 hover:bg-green-50"
+                      onClick={() => {
+                        // Save current filter state to localStorage
+                        const filterState = {
+                          selectedCategory,
+                          selectedSubcategory,
+                          priceRange,
+                          selectedBrands,
+                          ratingFilter,
+                          selectedSizes,
+                          selectedColors,
+                          selectedMaterials,
+                          selectedSpecifications
+                        };
+                        localStorage.setItem('savedFilters', JSON.stringify(filterState));
+                        // Show success toast or notification
+                      }}
+                    >
                       Save Filter
                     </Button>
                     
-                    <Button variant="default" size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
-                      2 filters active
-                    </Button>
+                    {activeFiltersCount > 0 && (
+                      <Button 
+                        variant="default" 
+                        size="sm" 
+                        className="bg-blue-600 hover:bg-blue-700 text-white"
+                        onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
+                      >
+                        {activeFiltersCount} filters active
+                      </Button>
+                    )}
                     
-                    <Button variant="outline" size="sm" className="text-red-600 border-red-600 hover:bg-red-50">
-                      Clear All
-                    </Button>
+                    {activeFiltersCount > 0 && (
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-red-600 border-red-600 hover:bg-red-50"
+                        onClick={() => {
+                          setSelectedCategory('all');
+                          setSelectedSubcategory('');
+                          setSelectedBrands([]);
+                          setRatingFilter(0);
+                          setSelectedSizes([]);
+                          setSelectedColors([]);
+                          setSelectedMaterials([]);
+                          setSelectedSpecifications([]);
+                          setPriceRange(realPriceRange as [number, number]);
+                          setExpandedCategories([]);
+                        }}
+                      >
+                        Clear All
+                      </Button>
+                    )}
                   </div>
                 </div>
 
