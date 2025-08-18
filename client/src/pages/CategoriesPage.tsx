@@ -7,6 +7,7 @@ import QuickViewModal from '@/components/QuickViewModal';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
 import { MobileFilterDrawer } from '@/components/MobileFilterDrawer';
+import { MobileFilterModal } from '@/components/MobileFilterModal';
 import { ProductGridSkeleton } from '@/components/ProductCardSkeleton';
 import { SEO } from '@/components/SEO';
 import { Card, CardContent } from '@/components/ui/card';
@@ -21,7 +22,7 @@ import {
   ShoppingCart, ChevronUp, Bell, Smartphone, Laptop,
   Headphones, Camera, Shirt, Home, Utensils, Dumbbell,
   Car, Book, Baby, Zap, Flame, Expand, Minimize,
-  BarChart3, Trophy, Briefcase, Backpack
+  BarChart3, Trophy, Briefcase, Backpack, X, Menu
 } from 'lucide-react';
 import { getIconByName } from '@/utils/iconMapping';
 
@@ -59,6 +60,8 @@ export default function CategoriesPage() {
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
   const [selectedSpecifications, setSelectedSpecifications] = useState<string[]>([]);
   const [availabilityFilter, setAvailabilityFilter] = useState<string>('all');
+  const [discountFilter, setDiscountFilter] = useState<string>('all');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   
   // QuickView modal state
   const [quickViewProduct, setQuickViewProduct] = useState<any | null>(null);
@@ -158,6 +161,46 @@ export default function CategoriesPage() {
   const availableBrands = useMemo(() => {
     return categoryFilters?.brands || [];
   }, [categoryFilters]);
+
+  // Calculate filter result counts for better UX
+  const filterCounts = useMemo(() => {
+    const baseProducts = products;
+    
+    // Count products for each availability option
+    const availabilityCounts = categoryFilters?.availability?.map(option => {
+      const filtered = baseProducts.filter((product: any) => {
+        const hasDiscount = product.discountPercentage > 0;
+        const isPopular = (product.rating || 0) >= 4;
+        const simulatedStock = hasDiscount ? Math.floor(Math.random() * 20) + 1 : 
+                              isPopular ? Math.floor(Math.random() * 30) + 5 :
+                              Math.floor(Math.random() * 50) + 1;
+        
+        switch (option.value) {
+          case 'in_stock':
+            return simulatedStock > 0;
+          case 'out_of_stock':
+            return simulatedStock === 0 || Math.random() < 0.1;
+          default:
+            return true;
+        }
+      });
+      return { ...option, count: filtered.length };
+    }) || [];
+
+    // Count products for each rating option
+    const ratingCounts = categoryFilters?.ratings?.map(rating => {
+      const filtered = baseProducts.filter((product: any) => {
+        const productRating = product.averageRating || product.rating || 0;
+        return productRating >= rating.value;
+      });
+      return { ...rating, count: filtered.length };
+    }) || [];
+
+    return {
+      availability: availabilityCounts,
+      ratings: ratingCounts
+    };
+  }, [products, categoryFilters]);
 
   // Use dynamic price ranges from filters
   const realPriceRange = useMemo(() => {
@@ -277,6 +320,23 @@ export default function CategoriesPage() {
       });
     }
 
+    // Filter by discount percentage
+    if (discountFilter !== 'all') {
+      filtered = filtered.filter((product: any) => {
+        const discount = product.discountPercentage || 0;
+        switch (discountFilter) {
+          case '10_plus':
+            return discount >= 10;
+          case '25_plus':
+            return discount >= 25;
+          case '50_plus':
+            return discount >= 50;
+          default:
+            return true;
+        }
+      });
+    }
+
     // Sort products
     switch (sortBy) {
       case 'price-low':
@@ -330,7 +390,7 @@ export default function CategoriesPage() {
           return bRelevance - aRelevance;
         });
     }
-  }, [products, selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, availabilityFilter, selectedSizes, selectedColors, selectedMaterials, selectedSpecifications, sortBy]);
+  }, [products, selectedCategory, selectedSubcategory, priceRange, selectedBrands, ratingFilter, availabilityFilter, selectedSizes, selectedColors, selectedMaterials, selectedSpecifications, discountFilter, sortBy]);
 
   // Active filters count
   const activeFiltersCount = useMemo(() => {
@@ -343,8 +403,9 @@ export default function CategoriesPage() {
     if (selectedMaterials.length > 0) count += selectedMaterials.length;
     if (selectedSpecifications.length > 0) count += selectedSpecifications.length;
     if (priceRange[0] !== realPriceRange[0] || priceRange[1] !== realPriceRange[1]) count += 1;
+    if (discountFilter !== 'all') count += 1;
     return count;
-  }, [selectedBrands, ratingFilter, availabilityFilter, selectedSizes, selectedColors, selectedMaterials, selectedSpecifications, priceRange, realPriceRange]);
+  }, [selectedBrands, ratingFilter, availabilityFilter, selectedSizes, selectedColors, selectedMaterials, selectedSpecifications, priceRange, realPriceRange, discountFilter]);
 
 
 
@@ -429,6 +490,82 @@ export default function CategoriesPage() {
             </div>
           </div>
 
+          {/* Active Filters Display with Individual Removal */}
+          {activeFiltersCount > 0 && (
+            <div className="mb-3">
+              <div className="flex flex-wrap gap-2">
+                {selectedBrands.map(brand => (
+                  <Badge key={brand} variant="secondary" className="flex items-center gap-1">
+                    {brand}
+                    <button
+                      onClick={() => setSelectedBrands(selectedBrands.filter(b => b !== brand))}
+                      className="ml-1 hover:bg-gray-200 rounded-full p-0.5"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </Badge>
+                ))}
+                {ratingFilter > 0 && (
+                  <Badge variant="secondary" className="flex items-center gap-1">
+                    {ratingFilter}+ Stars
+                    <button
+                      onClick={() => setRatingFilter(0)}
+                      className="ml-1 hover:bg-gray-200 rounded-full p-0.5"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </Badge>
+                )}
+                {availabilityFilter !== 'all' && (
+                  <Badge variant="secondary" className="flex items-center gap-1">
+                    {categoryFilters?.availability?.find(a => a.value === availabilityFilter)?.label || availabilityFilter}
+                    <button
+                      onClick={() => setAvailabilityFilter('all')}
+                      className="ml-1 hover:bg-gray-200 rounded-full p-0.5"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </Badge>
+                )}
+                {selectedSizes.map(size => (
+                  <Badge key={size} variant="secondary" className="flex items-center gap-1">
+                    Size: {size}
+                    <button
+                      onClick={() => setSelectedSizes(selectedSizes.filter(s => s !== size))}
+                      className="ml-1 hover:bg-gray-200 rounded-full p-0.5"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </Badge>
+                ))}
+                {selectedColors.map(color => (
+                  <Badge key={color} variant="secondary" className="flex items-center gap-1">
+                    {color}
+                    <button
+                      onClick={() => setSelectedColors(selectedColors.filter(c => c !== color))}
+                      className="ml-1 hover:bg-gray-200 rounded-full p-0.5"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </Badge>
+                ))}
+                {discountFilter !== 'all' && (
+                  <Badge variant="secondary" className="flex items-center gap-1">
+                    {discountFilter === '10_plus' ? '10% Off+' : 
+                     discountFilter === '25_plus' ? '25% Off+' : 
+                     discountFilter === '50_plus' ? '50% Off+' : discountFilter}
+                    <button
+                      onClick={() => setDiscountFilter('all')}
+                      className="ml-1 hover:bg-gray-200 rounded-full p-0.5"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </Badge>
+                )}
+              </div>
+            </div>
+          )}
+
           {/* Basic Filters - Always show if we have any filters */}
           <div className="space-y-3 mb-3">
             {/* Availability Filter using dynamic data */}
@@ -436,13 +573,13 @@ export default function CategoriesPage() {
               <div className="flex items-center">
                 <Select value={availabilityFilter} onValueChange={setAvailabilityFilter}>
                   <SelectTrigger className="w-full h-9">
-                  <SelectValue placeholder="Availability" />
+                  <SelectValue placeholder="All Items" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Items</SelectItem>
-                  {categoryFilters.availability.map(option => (
+                  {filterCounts.availability.map(option => (
                     <SelectItem key={option.value} value={option.value}>
-                      {option.label}
+                      {option.label} ({option.count})
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -480,15 +617,18 @@ export default function CategoriesPage() {
                       <span>Any Rating</span>
                     </div>
                   </SelectItem>
-                  {categoryFilters.ratings.map(rating => (
+                  {filterCounts.ratings.map(rating => (
                     <SelectItem key={rating.value} value={rating.value.toString()}>
-                      <div className="flex items-center gap-2">
-                        <div className="flex">
-                          {[...Array(rating.value)].map((_, i) => (
-                            <Star key={i} className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
-                          ))}
+                      <div className="flex items-center justify-between w-full">
+                        <div className="flex items-center gap-2">
+                          <div className="flex">
+                            {[...Array(rating.value)].map((_, i) => (
+                              <Star key={i} className="h-3 w-3 fill-current" style={{ color: 'var(--primary-color)' }} />
+                            ))}
+                          </div>
+                          <span>{rating.label}</span>
                         </div>
-                        <span>{rating.label}</span>
+                        <span className="text-xs text-gray-500">({rating.count})</span>
                       </div>
                     </SelectItem>
                   ))}
@@ -496,6 +636,21 @@ export default function CategoriesPage() {
               </Select>
               </div>
             )}
+
+            {/* Discount Filter */}
+            <div className="flex items-center">
+              <Select value={discountFilter} onValueChange={setDiscountFilter}>
+                <SelectTrigger className="w-full h-9">
+                  <SelectValue placeholder="Any Discount" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Any Discount</SelectItem>
+                  <SelectItem value="10_plus">10% Off or More</SelectItem>
+                  <SelectItem value="25_plus">25% Off or More</SelectItem>
+                  <SelectItem value="50_plus">50% Off or More</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
 
           {/* Category-Specific Filters */}
@@ -869,6 +1024,23 @@ export default function CategoriesPage() {
 
               {/* Main Content */}
               <div className="flex-1 min-w-0">
+                {/* Mobile Filter Button */}
+                <div className="lg:hidden mb-4">
+                  <Button
+                    variant="outline"
+                    onClick={() => setMobileFiltersOpen(true)}
+                    className="w-full flex items-center justify-center gap-2"
+                  >
+                    <Filter className="h-4 w-4" />
+                    Filters
+                    {activeFiltersCount > 0 && (
+                      <Badge variant="secondary" className="ml-1">
+                        {activeFiltersCount}
+                      </Badge>
+                    )}
+                  </Button>
+                </div>
+
                 {/* Header */}
                 <div className="flex items-center justify-between mb-4">
                   <div>
@@ -1038,6 +1210,8 @@ export default function CategoriesPage() {
                           setSelectedMaterials([]);
                           setSelectedSpecifications([]);
                           setPriceRange(realPriceRange as [number, number]);
+                          setAvailabilityFilter('all');
+                          setDiscountFilter('all');
                           setExpandedCategories([]);
                         }}
                       >
@@ -1050,6 +1224,49 @@ export default function CategoriesPage() {
                 {/* Product Grid */}
                 {isSwitchingCategory ? (
                   <ProductGridSkeleton count={12} />
+                ) : filteredProducts.length === 0 ? (
+                  /* No Results State */
+                  <div className="text-center py-12">
+                    <div className="max-w-md mx-auto">
+                      <div className="mb-4">
+                        <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-full mb-4">
+                          <Filter className="h-8 w-8 text-gray-400" />
+                        </div>
+                      </div>
+                      <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                        No products found
+                      </h3>
+                      <p className="text-gray-500 dark:text-gray-400 mb-6">
+                        Try adjusting your filters or search criteria to find what you're looking for.
+                      </p>
+                      <div className="space-y-2">
+                        <p className="text-sm font-medium text-gray-900 dark:text-white">Suggestions:</p>
+                        <div className="flex flex-wrap gap-2 justify-center">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              setSelectedBrands([]);
+                              setRatingFilter(0);
+                              setAvailabilityFilter('all');
+                              setDiscountFilter('all');
+                            }}
+                            className="text-xs"
+                          >
+                            Clear all filters
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setSelectedCategory('electronics')}
+                            className="text-xs"
+                          >
+                            Browse all Electronics
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 ) : (
                   <>
                     <div className={`grid gap-4 ${
@@ -1095,6 +1312,155 @@ export default function CategoriesPage() {
         isOpen={showQuickView}
         onClose={closeQuickView}
       />
+
+      {/* Mobile Filter Modal */}
+      <MobileFilterModal
+        isOpen={mobileFiltersOpen}
+        onClose={() => setMobileFiltersOpen(false)}
+        activeFiltersCount={activeFiltersCount}
+        onClearAll={() => {
+          setSelectedCategory('electronics');
+          setSelectedSubcategory('');
+          setSelectedBrands([]);
+          setRatingFilter(0);
+          setSelectedSizes([]);
+          setSelectedColors([]);
+          setSelectedMaterials([]);
+          setSelectedSpecifications([]);
+          setPriceRange(realPriceRange as [number, number]);
+          setAvailabilityFilter('all');
+          setDiscountFilter('all');
+          setExpandedCategories([]);
+          setMobileFiltersOpen(false);
+        }}
+      >
+        {/* Same filter content as desktop sidebar */}
+        <div className="space-y-4">
+          {/* Active Filters Display */}
+          {activeFiltersCount > 0 && (
+            <div className="mb-3">
+              <h4 className="text-sm font-medium mb-2">Active Filters</h4>
+              <div className="flex flex-wrap gap-2">
+                {selectedBrands.map(brand => (
+                  <Badge key={brand} variant="secondary" className="flex items-center gap-1">
+                    {brand}
+                    <button
+                      onClick={() => setSelectedBrands(selectedBrands.filter(b => b !== brand))}
+                      className="ml-1 hover:bg-gray-200 rounded-full p-0.5"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </Badge>
+                ))}
+                {ratingFilter > 0 && (
+                  <Badge variant="secondary" className="flex items-center gap-1">
+                    {ratingFilter}+ Stars
+                    <button
+                      onClick={() => setRatingFilter(0)}
+                      className="ml-1 hover:bg-gray-200 rounded-full p-0.5"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </Badge>
+                )}
+                {availabilityFilter !== 'all' && (
+                  <Badge variant="secondary" className="flex items-center gap-1">
+                    {categoryFilters?.availability?.find(a => a.value === availabilityFilter)?.label || availabilityFilter}
+                    <button
+                      onClick={() => setAvailabilityFilter('all')}
+                      className="ml-1 hover:bg-gray-200 rounded-full p-0.5"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </Badge>
+                )}
+                {discountFilter !== 'all' && (
+                  <Badge variant="secondary" className="flex items-center gap-1">
+                    {discountFilter === '10_plus' ? '10% Off+' : 
+                     discountFilter === '25_plus' ? '25% Off+' : 
+                     discountFilter === '50_plus' ? '50% Off+' : discountFilter}
+                    <button
+                      onClick={() => setDiscountFilter('all')}
+                      className="ml-1 hover:bg-gray-200 rounded-full p-0.5"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </Badge>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Mobile version of filters - simplified */}
+          <div className="space-y-3">
+            <div>
+              <label className="text-sm font-medium mb-2 block">Availability</label>
+              {categoryFilters?.availability?.map(option => (
+                <button
+                  key={option.value}
+                  onClick={() => setAvailabilityFilter(
+                    availabilityFilter === option.value ? 'all' : option.value
+                  )}
+                  className={`block w-full text-left px-3 py-2 text-sm border rounded mb-1 ${
+                    availabilityFilter === option.value
+                      ? 'bg-[var(--primary-color)] text-white border-[var(--primary-color)]'
+                      : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+
+            <div>
+              <label className="text-sm font-medium mb-2 block">Rating</label>
+              {categoryFilters?.ratings?.map(rating => (
+                <button
+                  key={rating.value}
+                  onClick={() => setRatingFilter(
+                    ratingFilter === rating.value ? 0 : rating.value
+                  )}
+                  className={`block w-full text-left px-3 py-2 text-sm border rounded mb-1 ${
+                    ratingFilter === rating.value
+                      ? 'bg-[var(--primary-color)] text-white border-[var(--primary-color)]'
+                      : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <div className="flex">
+                      {[...Array(rating.value)].map((_, i) => (
+                        <div key={i} className="w-3 h-3 text-yellow-400">⭐</div>
+                      ))}
+                    </div>
+                    <span>{rating.label}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            <div>
+              <label className="text-sm font-medium mb-2 block">Discount</label>
+              {['10_plus', '25_plus', '50_plus'].map(discount => (
+                <button
+                  key={discount}
+                  onClick={() => setDiscountFilter(
+                    discountFilter === discount ? 'all' : discount
+                  )}
+                  className={`block w-full text-left px-3 py-2 text-sm border rounded mb-1 ${
+                    discountFilter === discount
+                      ? 'bg-[var(--primary-color)] text-white border-[var(--primary-color)]'
+                      : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700'
+                  }`}
+                >
+                  {discount === '10_plus' ? '10% Off or More' : 
+                   discount === '25_plus' ? '25% Off or More' : 
+                   '50% Off or More'}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </MobileFilterModal>
     </MainEcommerceLayout>
   );
 }
