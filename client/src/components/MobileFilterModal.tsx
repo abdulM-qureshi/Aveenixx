@@ -21,15 +21,15 @@ export function MobileFilterModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-40 lg:hidden">
-      {/* Backdrop - only show behind the modal */}
+    <div className="fixed inset-0 z-50 lg:hidden">
+      {/* Backdrop */}
       <div 
-        className="fixed top-16 bottom-0 left-0 right-0 bg-black bg-opacity-50" 
+        className="absolute inset-0 bg-black bg-opacity-50" 
         onClick={onClose}
       />
       
-      {/* Modal - positioned below header */}
-      <div className="fixed top-16 bottom-0 right-0 w-full max-w-sm bg-white dark:bg-gray-900 shadow-xl overflow-y-auto border-l border-gray-200 dark:border-gray-700 z-10">
+      {/* Modal - full screen below header */}
+      <div className="absolute top-16 bottom-0 left-0 right-0 bg-white dark:bg-gray-900 overflow-y-auto">
         <div className="p-4 border-b border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
