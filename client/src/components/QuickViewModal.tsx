@@ -138,7 +138,7 @@ export default function QuickViewModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-3xl max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center justify-between">
             Quick View
@@ -153,10 +153,10 @@ export default function QuickViewModal({
           </DialogTitle>
         </DialogHeader>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Product Images */}
-          <div className="space-y-4">
-            <div className="aspect-square bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden">
+          <div className="space-y-3">
+            <div className="aspect-square bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden max-h-80">
               <img
                 src={images[selectedImage]}
                 alt={product.name}
@@ -170,7 +170,7 @@ export default function QuickViewModal({
                   <button
                     key={index}
                     onClick={() => setSelectedImage(index)}
-                    className={`flex-shrink-0 w-16 h-16 rounded border-2 overflow-hidden ${
+                    className={`flex-shrink-0 w-12 h-12 rounded border-2 overflow-hidden ${
                       selectedImage === index 
                         ? 'border-[var(--primary-color)]' 
                         : 'border-gray-200 dark:border-gray-700'
@@ -188,12 +188,12 @@ export default function QuickViewModal({
           </div>
 
           {/* Product Details */}
-          <div className="space-y-4">
+          <div className="space-y-3">
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+              <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 line-clamp-2">
                 {product.name}
               </h2>
-              <p className="text-lg text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 {product.brand}
               </p>
             </div>
@@ -232,8 +232,8 @@ export default function QuickViewModal({
             {/* Description */}
             {product.description && (
               <div>
-                <h4 className="font-semibold mb-2">Description</h4>
-                <p className="text-gray-600 dark:text-gray-400 line-clamp-4">
+                <h4 className="font-semibold mb-1 text-sm">Description</h4>
+                <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
                   {product.description}
                 </p>
               </div>
@@ -262,43 +262,45 @@ export default function QuickViewModal({
             </div>
 
             {/* Action Buttons */}
-            <div className="space-y-3">
+            <div className="space-y-2">
               <Button
                 onClick={handleAddToCart}
                 disabled={isAddingToCart}
                 className="w-full bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white"
-                size="lg"
               >
                 <ShoppingCart className="w-4 h-4 mr-2" />
                 {isAddingToCart ? 'Adding...' : 'Add to Cart'}
               </Button>
 
-              <div className="flex gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 <Button
                   variant="outline"
+                  size="sm"
                   onClick={handleWishlistClick}
-                  className={`flex-1 ${isInWishlist ? 'text-red-500 border-red-500' : ''}`}
+                  className={`${isInWishlist ? 'text-red-500 border-red-500' : ''}`}
                 >
-                  <Heart className={`w-4 h-4 mr-2 ${isInWishlist ? 'fill-current' : ''}`} />
-                  {isInWishlist ? 'Wishlisted' : 'Add to Wishlist'}
+                  <Heart className={`w-3 h-3 mr-1 ${isInWishlist ? 'fill-current' : ''}`} />
+                  <span className="text-xs">{isInWishlist ? 'Saved' : 'Wishlist'}</span>
                 </Button>
 
                 <Button
                   variant="outline"
+                  size="sm"
                   onClick={handleCompareClick}
-                  className={`flex-1 ${isInCompare ? 'text-[var(--primary-color)] border-[var(--primary-color)]' : ''}`}
+                  className={`${isInCompare ? 'text-[var(--primary-color)] border-[var(--primary-color)]' : ''}`}
                 >
-                  <Scale className={`w-4 h-4 mr-2 ${isInCompare ? 'fill-current' : ''}`} />
-                  {isInCompare ? 'Comparing' : 'Compare'}
+                  <Scale className={`w-3 h-3 mr-1 ${isInCompare ? 'fill-current' : ''}`} />
+                  <span className="text-xs">Compare</span>
                 </Button>
 
                 <Button
                   variant="outline"
+                  size="sm"
                   onClick={handleNotificationClick}
-                  className={`flex-1 ${hasNotification ? 'text-[var(--primary-color)] border-[var(--primary-color)]' : ''}`}
+                  className={`${hasNotification ? 'text-[var(--primary-color)] border-[var(--primary-color)]' : ''}`}
                 >
-                  <Bell className={`w-4 h-4 mr-2 ${hasNotification ? 'fill-current' : ''}`} />
-                  {hasNotification ? 'Alert Set' : 'Price Alert'}
+                  <Bell className={`w-3 h-3 mr-1 ${hasNotification ? 'fill-current' : ''}`} />
+                  <span className="text-xs">Alert</span>
                 </Button>
               </div>
             </div>
