@@ -38,7 +38,7 @@ export default function CategoriesPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>(categoryFromUrl);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('');
   const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
-  const [categoriesCollapsed, setCategoriesCollapsed] = useState<boolean>(false);
+  const [allSubcategoriesCollapsed, setAllSubcategoriesCollapsed] = useState<boolean>(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [sortBy, setSortBy] = useState('relevance');
   const [displayedProducts, setDisplayedProducts] = useState(12);
@@ -907,20 +907,28 @@ export default function CategoriesPage() {
                         All Categories
                       </h3>
                       <button
-                        onClick={() => setCategoriesCollapsed(!categoriesCollapsed)}
+                        onClick={() => {
+                          if (expandedCategories.length > 0) {
+                            // Collapse all subcategories
+                            setExpandedCategories([]);
+                            setAllSubcategoriesCollapsed(true);
+                          } else {
+                            // No subcategories are open, so this button doesn't need to do anything
+                            setAllSubcategoriesCollapsed(false);
+                          }
+                        }}
                         className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
-                        title={categoriesCollapsed ? "Expand categories" : "Collapse categories"}
+                        title={expandedCategories.length > 0 ? "Collapse all subcategories" : "All subcategories collapsed"}
                       >
-                        {categoriesCollapsed ? (
-                          <ChevronDown className="h-4 w-4 text-gray-600 dark:text-gray-400" />
-                        ) : (
+                        {expandedCategories.length > 0 ? (
                           <ChevronUp className="h-4 w-4 text-gray-600 dark:text-gray-400" />
+                        ) : (
+                          <ChevronDown className="h-4 w-4 text-gray-400 dark:text-gray-500" />
                         )}
                       </button>
                     </div>
                     <div className="border-b border-gray-200 dark:border-gray-700 mb-3"></div>
-                    {!categoriesCollapsed && (
-                      <div className="space-y-1">
+                    <div className="space-y-1">
                       <Button
                         variant={selectedCategory === 'all' ? 'default' : 'ghost'}
                         className={`w-full justify-start text-left h-8 ${
@@ -1008,8 +1016,7 @@ export default function CategoriesPage() {
                           )}
                         </div>
                       ))}
-                      </div>
-                    )}
+                    </div>
                   </CardContent>
                 </Card>
 
