@@ -16,6 +16,21 @@ export const movementTypeEnum = pgEnum("movement_type", ["in", "out", "transfer"
 export const stockStatusEnum = pgEnum("stock_status", ["in_stock", "low_stock", "out_of_stock", "overstock"]);
 export const affiliatePlatformEnum = pgEnum("affiliate_platform", ["amazon", "aliexpress", "walmart", "ebay", "shopify"]);
 
+// Brands table for authentic brand management
+export const brands = pgTable("brands", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull().unique(),
+  slug: text("slug").notNull().unique(),
+  description: text("description"),
+  logoUrl: text("logo_url"),
+  websiteUrl: text("website_url"),
+  isActive: boolean("is_active").default(true),
+  isFeatured: boolean("is_featured").default(false),
+  productCount: integer("product_count").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   username: text("username").notNull().unique(),
@@ -424,6 +439,19 @@ export const insertAutomationExecutionLogSchema = createInsertSchema(automationE
 export type InsertAutomationRule = z.infer<typeof insertAutomationRuleSchema>;
 export type InsertAutomationCondition = z.infer<typeof insertAutomationConditionSchema>;
 export type InsertAutomationExecutionLog = z.infer<typeof insertAutomationExecutionLogSchema>;
+
+// Brand types
+export type Brand = typeof brands.$inferSelect;
+export type InsertBrand = typeof brands.$inferInsert;
+
+export const insertBrandSchema = createInsertSchema(brands).omit({
+  id: true,
+  productCount: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertBrandType = z.infer<typeof insertBrandSchema>;
 
 export const productAttributeValues = pgTable("product_attribute_values", {
   id: serial("id").primaryKey(),

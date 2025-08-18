@@ -470,6 +470,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Register complete e-commerce routes with full functionality
   registerCompleteEcommerceRoutes(app);
 
+  // Brand management routes
+  const { registerBrandRoutes } = await import('./brand-routes');
+  registerBrandRoutes(app);
+
   // Register vendor routes
   app.use('/api/vendor', vendorRoutes);
 

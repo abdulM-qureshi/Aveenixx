@@ -353,11 +353,16 @@ export default function CategoriesPage() {
 
 
 
-  // Computed values
+  // Brand filter - fetch brands from database API
+  const { data: brandData = [] } = useQuery({
+    queryKey: ['/api/brands/by-category', selectedCategory],
+    enabled: !!selectedCategory && selectedCategory !== 'all',
+  });
+
+  // Extract brand names for filtering
   const availableBrands = useMemo(() => {
-    const brands = [...new Set(products.map((p: any) => p.brand).filter(Boolean))];
-    return brands.sort();
-  }, [products]);
+    return brandData.map((brand: any) => brand.name).sort();
+  }, [brandData]);
 
   const realPriceRange = useMemo(() => {
     if (products.length === 0) return [0, 1000];
