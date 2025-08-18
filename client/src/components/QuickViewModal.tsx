@@ -33,6 +33,7 @@ export default function QuickViewModal({
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   // Reset state when modal opens
   useEffect(() => {
@@ -51,9 +52,14 @@ export default function QuickViewModal({
     product.imageUrl4
   ].filter(Boolean);
 
-  const isInWishlist = wishlistProducts.includes(product.id);
-  const isInCompare = compareProducts.includes(product.id);
-  const hasNotification = notificationProducts.includes(product.id);
+  // Use localStorage to get current states (refresh when refreshKey changes)
+  const savedWishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+  const savedCompare = JSON.parse(localStorage.getItem('compareList') || '[]');
+  const savedNotifications = JSON.parse(localStorage.getItem('priceNotifications') || '[]');
+  
+  const isInWishlist = savedWishlist.includes(product.id);
+  const isInCompare = savedCompare.includes(product.id);
+  const hasNotification = savedNotifications.includes(product.id);
 
   const showToast = (message: string, bgColor: string = 'bg-[var(--primary-color)]') => {
     const toast = document.createElement('div');
@@ -87,29 +93,75 @@ export default function QuickViewModal({
   };
 
   const handleWishlistClick = () => {
+    // Use localStorage-based management since parent handlers may not be available
+    const savedWishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+    const isCurrentlyInWishlist = savedWishlist.includes(product.id);
+    
+    let newWishlist;
+    if (isCurrentlyInWishlist) {
+      newWishlist = savedWishlist.filter((id: string) => id !== product.id);
+      showToast('Removed from wishlist');
+    } else {
+      newWishlist = [...savedWishlist, product.id];
+      showToast('Added to wishlist');
+    }
+    
+    localStorage.setItem('wishlist', JSON.stringify(newWishlist));
+    
+    // Force component re-render
+    setRefreshKey(prev => prev + 1);
+    
+    // Dispatch custom event to update navbar count
+    window.dispatchEvent(new CustomEvent('wishlistUpdated'));
+    
     if (onAddToWishlist) {
       onAddToWishlist(product.id);
-      showToast(
-        isInWishlist ? 'Removed from wishlist' : 'Added to wishlist'
-      );
     }
   };
 
   const handleCompareClick = () => {
+    const savedCompare = JSON.parse(localStorage.getItem('compareList') || '[]');
+    const isCurrentlyInCompare = savedCompare.includes(product.id);
+    
+    let newCompare;
+    if (isCurrentlyInCompare) {
+      newCompare = savedCompare.filter((id: string) => id !== product.id);
+      showToast('Removed from comparison');
+    } else {
+      newCompare = [...savedCompare, product.id];
+      showToast('Added to comparison');
+    }
+    
+    localStorage.setItem('compareList', JSON.stringify(newCompare));
+    
+    // Force component re-render
+    setRefreshKey(prev => prev + 1);
+    
     if (onAddToCompare) {
       onAddToCompare(product.id);
-      showToast(
-        isInCompare ? 'Removed from comparison' : 'Added to comparison'
-      );
     }
   };
 
   const handleNotificationClick = () => {
+    const savedNotifications = JSON.parse(localStorage.getItem('priceNotifications') || '[]');
+    const currentlyHasNotification = savedNotifications.includes(product.id);
+    
+    let newNotifications;
+    if (currentlyHasNotification) {
+      newNotifications = savedNotifications.filter((id: string) => id !== product.id);
+      showToast('Price alert removed');
+    } else {
+      newNotifications = [...savedNotifications, product.id];
+      showToast('Price alert set!');
+    }
+    
+    localStorage.setItem('priceNotifications', JSON.stringify(newNotifications));
+    
+    // Force component re-render
+    setRefreshKey(prev => prev + 1);
+    
     if (onAddToNotification) {
       onAddToNotification(product.id);
-      showToast(
-        hasNotification ? 'Notification removed' : 'Price alert set!'
-      );
     }
   };
 
