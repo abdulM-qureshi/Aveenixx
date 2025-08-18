@@ -630,7 +630,7 @@ export default function CategoriesPage() {
                           className="w-full justify-start text-left h-8"
                           onClick={() => selectCategory(category.id)}
                         >
-                          <span className="mr-2">{getIconByName(category.icon)}</span>
+                          {React.createElement(getIconByName(category.icon), { className: "w-4 h-4 mr-2" })}
                           {category.name}
                           <Badge variant="secondary" className="ml-auto text-xs">
                             {products.filter((p: any) => p.categoryId === category.id).length}
