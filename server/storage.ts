@@ -17,7 +17,7 @@ import {
   type ProductQA, type InsertProductQA
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, like, or, desc, asc, gte, lte, count, sql, inArray, ilike } from "drizzle-orm";
+import { eq, and, like, or, desc, asc, gte, lte, count, sql, inArray, ilike, ne } from "drizzle-orm";
 
 export interface IStorage {
   // User management
@@ -888,49 +888,145 @@ export class DatabaseStorage implements IStorage {
     try {
       console.log(`[DEBUG] Searching for subcategory: "${subcategory}"`);
       
-      // Simple approach: get all products and filter by multiple criteria
-      const allProducts = await this.getAllProductsForManagement();
+      let query = db.select().from(products);
+      const conditions = [];
       
-      const filtered = allProducts.filter(product => {
-        // 1. Direct subcategory match
-        if (product.subcategory === subcategory) {
-          return true;
-        }
-        
-        // 2. Check WooCommerce categories in platformSpecificData
-        if (product.platformSpecificData) {
-          try {
-            const data = typeof product.platformSpecificData === 'string' 
-              ? JSON.parse(product.platformSpecificData) 
-              : product.platformSpecificData;
-              
-            if (data.woocommerce?.categories?.length) {
-              const found = data.woocommerce.categories.some((cat: any) => {
-                if (!cat.name) return false;
-                return cat.name.toLowerCase().includes(subcategory.toLowerCase()) ||
-                       subcategory.toLowerCase().includes(cat.name.toLowerCase());
-              });
-              if (found) return true;
-            }
-          } catch (e) {
-            // Ignore JSON parse errors
-          }
-        }
-        
-        // 3. For Car Accessories, check product names containing car-related keywords
-        if (subcategory.toLowerCase() === 'car accessories') {
-          const name = product.name?.toLowerCase() || '';
-          if (name.includes('car') || name.includes('auto') || name.includes('vehicle') || 
-              name.includes('automotive') || name.includes('motor')) {
-            return true;
-          }
-        }
-        
-        return false;
-      }).slice(0, 50);
+      // Only show published products
+      conditions.push(eq(products.approvalStatus, 'published'));
       
-      console.log(`[DEBUG] Found ${filtered.length} products for subcategory "${subcategory}"`);
-      return filtered;
+      const subcategoryLower = subcategory.toLowerCase();
+      
+      // Intelligent pattern matching for subcategories
+      if (subcategoryLower === 'women\'s clothing' || subcategoryLower === 'womens clothing') {
+        conditions.push(
+          and(
+            or(
+              sql`LOWER(${products.name}) LIKE '%women%'`,
+              sql`LOWER(${products.name}) LIKE '%lady%'`,
+              sql`LOWER(${products.name}) LIKE '%female%'`
+            ),
+            or(
+              sql`LOWER(${products.name}) LIKE '%clothing%'`,
+              sql`LOWER(${products.name}) LIKE '%shirt%'`,
+              sql`LOWER(${products.name}) LIKE '%dress%'`,
+              sql`LOWER(${products.name}) LIKE '%blouse%'`,
+              sql`LOWER(${products.name}) LIKE '%top%'`,
+              sql`LOWER(${products.name}) LIKE '%jacket%'`,
+              sql`LOWER(${products.name}) LIKE '%sweater%'`,
+              sql`LOWER(${products.name}) LIKE '%hoodie%'`,
+              sql`LOWER(${products.name}) LIKE '%cardigan%'`,
+              sql`LOWER(${products.category}) LIKE '%fashion%'`
+            )
+          )
+        );
+      } else if (subcategoryLower === 'men\'s clothing' || subcategoryLower === 'mens clothing') {
+        conditions.push(
+          and(
+            or(
+              sql`LOWER(${products.name}) LIKE '%men%'`,
+              sql`LOWER(${products.name}) LIKE '%male%'`,
+              sql`LOWER(${products.name}) LIKE '%boy%'`
+            ),
+            or(
+              sql`LOWER(${products.name}) LIKE '%clothing%'`,
+              sql`LOWER(${products.name}) LIKE '%shirt%'`,
+              sql`LOWER(${products.name}) LIKE '%t-shirt%'`,
+              sql`LOWER(${products.name}) LIKE '%polo%'`,
+              sql`LOWER(${products.name}) LIKE '%jacket%'`,
+              sql`LOWER(${products.name}) LIKE '%pants%'`,
+              sql`LOWER(${products.name}) LIKE '%jeans%'`,
+              sql`LOWER(${products.name}) LIKE '%shorts%'`,
+              sql`LOWER(${products.name}) LIKE '%hoodie%'`,
+              sql`LOWER(${products.category}) LIKE '%fashion%'`
+            )
+          )
+        );
+      } else if (subcategoryLower === 'shoes') {
+        conditions.push(
+          or(
+            sql`LOWER(${products.name}) LIKE '%shoe%'`,
+            sql`LOWER(${products.name}) LIKE '%sneaker%'`,
+            sql`LOWER(${products.name}) LIKE '%boot%'`,
+            sql`LOWER(${products.name}) LIKE '%sandal%'`,
+            sql`LOWER(${products.name}) LIKE '%heel%'`,
+            sql`LOWER(${products.name}) LIKE '%slipper%'`,
+            sql`LOWER(${products.name}) LIKE '%loafer%'`,
+            sql`LOWER(${products.name}) LIKE '%footwear%'`
+          )
+        );
+      } else if (subcategoryLower === 'bags & handbags' || subcategoryLower === 'bags and handbags') {
+        conditions.push(
+          or(
+            sql`LOWER(${products.name}) LIKE '%bag%'`,
+            sql`LOWER(${products.name}) LIKE '%handbag%'`,
+            sql`LOWER(${products.name}) LIKE '%purse%'`,
+            sql`LOWER(${products.name}) LIKE '%backpack%'`,
+            sql`LOWER(${products.name}) LIKE '%tote%'`,
+            sql`LOWER(${products.name}) LIKE '%wallet%'`,
+            sql`LOWER(${products.name}) LIKE '%clutch%'`
+          )
+        );
+      } else if (subcategoryLower === 'watches') {
+        conditions.push(
+          or(
+            sql`LOWER(${products.name}) LIKE '%watch%'`,
+            sql`LOWER(${products.name}) LIKE '%timepiece%'`,
+            sql`LOWER(${products.name}) LIKE '%smartwatch%'`,
+            sql`LOWER(${products.name}) LIKE '%wrist%'`
+          )
+        );
+      } else if (subcategoryLower === 'sunglasses') {
+        conditions.push(
+          or(
+            sql`LOWER(${products.name}) LIKE '%sunglasses%'`,
+            sql`LOWER(${products.name}) LIKE '%eyewear%'`,
+            sql`LOWER(${products.name}) LIKE '%glasses%'`,
+            sql`LOWER(${products.name}) LIKE '%shades%'`
+          )
+        );
+      } else if (subcategoryLower === 'activewear') {
+        conditions.push(
+          or(
+            sql`LOWER(${products.name}) LIKE '%activewear%'`,
+            sql`LOWER(${products.name}) LIKE '%sportswear%'`,
+            sql`LOWER(${products.name}) LIKE '%athletic%'`,
+            sql`LOWER(${products.name}) LIKE '%gym%'`,
+            sql`LOWER(${products.name}) LIKE '%workout%'`,
+            sql`LOWER(${products.name}) LIKE '%fitness%'`,
+            sql`LOWER(${products.name}) LIKE '%yoga%'`,
+            sql`LOWER(${products.name}) LIKE '%legging%'`,
+            sql`LOWER(${products.name}) LIKE '%sports bra%'`
+          )
+        );
+      } else if (subcategoryLower === 'underwear & lingerie' || subcategoryLower === 'underwear and lingerie') {
+        conditions.push(
+          or(
+            sql`LOWER(${products.name}) LIKE '%underwear%'`,
+            sql`LOWER(${products.name}) LIKE '%lingerie%'`,
+            sql`LOWER(${products.name}) LIKE '%bra%'`,
+            sql`LOWER(${products.name}) LIKE '%panties%'`,
+            sql`LOWER(${products.name}) LIKE '%boxer%'`,
+            sql`LOWER(${products.name}) LIKE '%briefs%'`,
+            sql`LOWER(${products.name}) LIKE '%intimate%'`
+          )
+        );
+      } else {
+        // Fallback: try to match subcategory name in product name or category
+        conditions.push(
+          or(
+            sql`LOWER(${products.name}) LIKE '%${subcategoryLower}%'`,
+            sql`LOWER(${products.category}) LIKE '%${subcategoryLower}%'`
+          )
+        );
+      }
+      
+      query = query.where(and(...conditions));
+      query = query.orderBy(asc(products.name));
+      query = query.limit(50); // Limit results for performance
+      
+      const result = await query;
+      console.log(`[DEBUG] Found ${result.length} products for subcategory "${subcategory}"`);
+      return result;
     } catch (error) {
       console.error('Error in getProductsBySubcategory:', error);
       return [];
