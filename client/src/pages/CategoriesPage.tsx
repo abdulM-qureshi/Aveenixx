@@ -379,6 +379,10 @@ export default function CategoriesPage() {
     const categoryFilters = getCategoryFilters();
     const hasCategoryFilters = categoryFilters.sizes.length > 0 || categoryFilters.colors.length > 0 || 
                               categoryFilters.materials.length > 0 || categoryFilters.specifications.length > 0;
+    
+    // Check if we have any filters at all (including availability, ratings, brands)
+    const hasAnyFilters = categoryFilters.availability.length > 0 || categoryFilters.ratings.length > 0 || 
+                         categoryFilters.brands.length > 0 || hasCategoryFilters;
 
     return (
       <Card className="mb-3">
@@ -425,7 +429,7 @@ export default function CategoriesPage() {
             </div>
           </div>
 
-          {/* Basic Filters */}
+          {/* Basic Filters - Always show if we have any filters */}
           <div className="space-y-3 mb-3">
             {/* Availability Filter using dynamic data */}
             {categoryFilters?.availability && categoryFilters.availability.length > 0 && (
@@ -446,7 +450,7 @@ export default function CategoriesPage() {
               </div>
             )}
             
-            {/* Rating Filter - using dynamic data */}
+            {/* Rating Filter - using dynamic data */}  
             {categoryFilters?.ratings && categoryFilters.ratings.length > 0 && (
             <div className="flex items-center">
               <Select value={ratingFilter.toString()} onValueChange={(value) => setRatingFilter(parseInt(value))}>
@@ -661,27 +665,43 @@ export default function CategoriesPage() {
               </div>
               
               {/* Brand Filter */}
-              <div>
-                <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Brands</label>
-                <div className="grid grid-cols-1 gap-2">
-                  {(availableBrands as string[]).map((brand: string) => (
-                    <div key={brand} className="flex items-center space-x-2">
-                      <Checkbox
-                        id={brand}
-                        checked={selectedBrands.includes(brand)}
-                        onCheckedChange={(checked) => {
-                          if (checked) {
-                            setSelectedBrands([...selectedBrands, brand]);
-                          } else {
-                            setSelectedBrands(selectedBrands.filter(b => b !== brand));
-                          }
-                        }}
-                      />
-                      <label htmlFor={brand} className="text-sm text-gray-700 dark:text-gray-300 cursor-pointer">{brand}</label>
-                    </div>
-                  ))}
+              {availableBrands.length > 0 && (
+                <div>
+                  <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Brands</label>
+                  <div className="grid grid-cols-1 gap-2">
+                    {(availableBrands as string[]).map((brand: string) => (
+                      <div key={brand} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={brand}
+                          checked={selectedBrands.includes(brand)}
+                          onCheckedChange={(checked) => {
+                            if (checked) {
+                              setSelectedBrands([...selectedBrands, brand]);
+                            } else {
+                              setSelectedBrands(selectedBrands.filter(b => b !== brand));
+                            }
+                          }}
+                        />
+                        <label htmlFor={brand} className="text-sm text-gray-700 dark:text-gray-300 cursor-pointer">{brand}</label>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
+            </div>
+          )}
+          {/* No Filters Message */}
+          {!hasAnyFilters && !showAdvancedFilters && (
+            <div className="text-center py-4">
+              <p className="text-sm text-gray-500 dark:text-gray-400">No specific filters available for this category</p>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShowAdvancedFilters(true)}
+                className="mt-2 text-xs"
+              >
+                Show Price Range
+              </Button>
             </div>
           )}
         </CardContent>
