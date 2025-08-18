@@ -794,7 +794,11 @@ export default function CategoriesPage() {
                     <div className="space-y-1">
                       <Button
                         variant={selectedCategory === 'all' ? 'default' : 'ghost'}
-                        className="w-full justify-start text-left h-8"
+                        className={`w-full justify-start text-left h-8 ${
+                          selectedCategory === 'all' 
+                            ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white' 
+                            : ''
+                        }`}
                         onClick={() => selectCategory('all')}
                       >
                         All Products
@@ -807,7 +811,11 @@ export default function CategoriesPage() {
                         <div key={category.id}>
                           <Button
                             variant={selectedCategory === category.id ? 'default' : 'ghost'}
-                            className="w-full justify-between text-left h-8"
+                            className={`w-full justify-between text-left h-8 ${
+                              selectedCategory === category.id 
+                                ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white' 
+                                : ''
+                            }`}
                             onClick={() => {
                               if (selectedCategory === category.id) {
                                 // Toggle expansion
@@ -848,7 +856,11 @@ export default function CategoriesPage() {
                                   key={subcategory.id}
                                   variant={selectedSubcategory === subcategory.id ? 'default' : 'ghost'}
                                   size="sm"
-                                  className="w-full justify-start text-left h-7 text-xs"
+                                  className={`w-full justify-start text-left h-7 text-xs ${
+                                    selectedSubcategory === subcategory.id 
+                                      ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white' 
+                                      : ''
+                                  }`}
                                   onClick={() => {
                                     setSelectedSubcategory(subcategory.id);
                                     setSelectedCategory(category.id);
@@ -890,6 +902,7 @@ export default function CategoriesPage() {
                     <Button
                       variant={viewMode === 'grid' ? 'default' : 'outline'}
                       size="sm"
+                      className={viewMode === 'grid' ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white border-[var(--primary-color)]' : ''}
                       onClick={() => setViewMode('grid')}
                     >
                       <Grid3x3 className="h-4 w-4" />
@@ -897,6 +910,7 @@ export default function CategoriesPage() {
                     <Button
                       variant={viewMode === 'list' ? 'default' : 'outline'}
                       size="sm"
+                      className={viewMode === 'list' ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white border-[var(--primary-color)]' : ''}
                       onClick={() => setViewMode('list')}
                     >
                       <List className="h-4 w-4" />
