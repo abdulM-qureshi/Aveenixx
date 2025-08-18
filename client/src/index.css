@@ -370,6 +370,7 @@ body {
   --aveenix-orange: hsl(21, 90%, 48%);
   --aveenix-dark: hsl(220, 13%, 18%);
   --primary-color: #FACC15;
+  --primary-color-dark: #D69E2E;
 }
 
 /* Theme color utility classes */

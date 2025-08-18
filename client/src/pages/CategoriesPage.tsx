@@ -578,8 +578,11 @@ export default function CategoriesPage() {
                             setSelectedSizes([...selectedSizes, size]);
                           }
                         }}
-                        className="h-8 px-3 text-xs"
-                        style={selectedSizes.includes(size) ? { backgroundColor: 'var(--primary-color)', color: 'white' } : {}}
+                        className={`h-8 px-3 text-xs ${
+                          selectedSizes.includes(size) 
+                            ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white border-[var(--primary-color)]' 
+                            : ''
+                        }`}
                       >
                         {size}
                       </Button>
@@ -598,9 +601,13 @@ export default function CategoriesPage() {
                         key={color}
                         className={`relative cursor-pointer transition-all duration-200 ${
                           selectedColors.includes(color) 
-                            ? 'ring-2 ring-offset-2 ring-blue-500 dark:ring-offset-gray-800' 
+                            ? 'ring-2 ring-offset-2 dark:ring-offset-gray-800' 
                             : 'hover:scale-110'
                         }`}
+                        style={selectedColors.includes(color) ? { 
+                          '--tw-ring-color': 'var(--primary-color)',
+                          '--tw-ring-opacity': '1'
+                        } as React.CSSProperties : {}}
                         onClick={() => {
                           if (selectedColors.includes(color)) {
                             setSelectedColors(selectedColors.filter(c => c !== color));
@@ -650,8 +657,11 @@ export default function CategoriesPage() {
                             setSelectedMaterials([...selectedMaterials, material]);
                           }
                         }}
-                        className="h-8 px-3 text-xs"
-                        style={selectedMaterials.includes(material) ? { backgroundColor: 'var(--primary-color)', color: 'white' } : {}}
+                        className={`h-8 px-3 text-xs ${
+                          selectedMaterials.includes(material) 
+                            ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white border-[var(--primary-color)]' 
+                            : ''
+                        }`}
                       >
                         {material}
                       </Button>
@@ -677,8 +687,11 @@ export default function CategoriesPage() {
                             setSelectedSpecifications([...selectedSpecifications, spec]);
                           }
                         }}
-                        className="h-8 px-3 text-xs"
-                        style={selectedSpecifications.includes(spec) ? { backgroundColor: 'var(--primary-color)', color: 'white' } : {}}
+                        className={`h-8 px-3 text-xs ${
+                          selectedSpecifications.includes(spec) 
+                            ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-color-dark)] text-white border-[var(--primary-color)]' 
+                            : ''
+                        }`}
                       >
                         {spec}
                       </Button>
