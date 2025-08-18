@@ -106,15 +106,12 @@ export default function QuickViewModal({
     }
     
     localStorage.setItem('wishlist', JSON.stringify(newWishlist));
-    // Also update favorites for consistency with header component
-    localStorage.setItem('favorites', JSON.stringify(newWishlist));
     
     // Force component re-render
     setRefreshKey(prev => prev + 1);
     
     // Dispatch custom events to update navbar counts
     window.dispatchEvent(new CustomEvent('wishlistUpdated'));
-    window.dispatchEvent(new CustomEvent('favouritesUpdated'));
     window.dispatchEvent(new CustomEvent('updateHeaderCounts'));
     
     if (onAddToWishlist) {
@@ -177,15 +174,31 @@ export default function QuickViewModal({
   };
 
   const renderStars = (rating: string) => {
-    const ratingNum = parseFloat(rating);
+    const ratingNum = parseFloat(rating) || 0;
+    
+    if (ratingNum === 0) {
+      return (
+        <div className="flex items-center gap-2">
+          <div className="flex text-gray-300 text-sm">
+            {[...Array(5)].map((_, i) => (
+              <Star key={i} className="h-4 w-4" />
+            ))}
+          </div>
+          <span className="text-sm text-gray-500 dark:text-gray-400">
+            No reviews yet
+          </span>
+        </div>
+      );
+    }
+
     const fullStars = Math.floor(ratingNum);
     const hasHalfStar = ratingNum % 1 !== 0;
     const emptyStars = 5 - Math.ceil(ratingNum);
     
     return (
       <div className="flex items-center gap-2">
-        <div className="flex text-yellow-400 text-sm">
-          {/* Full stars */}
+        <div className="flex text-sm">
+          {/* Full stars - filled yellow */}
           {[...Array(fullStars)].map((_, i) => (
             <Star key={`full-${i}`} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
           ))}
@@ -202,7 +215,7 @@ export default function QuickViewModal({
           ))}
         </div>
         <span className="text-sm text-gray-600 dark:text-gray-400">
-          {rating} {product?.reviewCount > 0 ? `(${product.reviewCount} reviews)` : '(No reviews yet)'}
+          {ratingNum.toFixed(1)} {product?.reviewCount > 0 ? `(${product.reviewCount} reviews)` : '(No reviews yet)'}
         </span>
       </div>
     );
@@ -263,20 +276,9 @@ export default function QuickViewModal({
             </div>
 
             {/* Rating */}
-            {product.rating && Number(product.rating) > 0 ? (
-              renderStars(product.rating.toString())
-            ) : (
-              <div className="flex items-center gap-1">
-                <div className="flex text-gray-300 text-sm">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4" />
-                  ))}
-                </div>
-                <span className="text-sm text-gray-500 dark:text-gray-400">
-                  No reviews yet
-                </span>
-              </div>
-            )}
+            <div>
+              {renderStars(product.rating ? product.rating.toString() : '0')}
+            </div>
 
             {/* Price */}
             <div className="flex items-center gap-2">
