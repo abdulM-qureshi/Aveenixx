@@ -5,9 +5,12 @@ const ProductCard = lazy(() => import('@/components/ProductCard'));
 
 interface LazyProductCardProps {
   product: any;
+  index?: number;
+  viewMode?: 'grid' | 'list';
+  onQuickView?: (productId: string) => void;
 }
 
-export default function LazyProductCard({ product }: LazyProductCardProps) {
+export default function LazyProductCard({ product, index, viewMode, onQuickView }: LazyProductCardProps) {
   return (
     <Suspense
       fallback={
@@ -21,7 +24,10 @@ export default function LazyProductCard({ product }: LazyProductCardProps) {
         </div>
       }
     >
-      <ProductCard product={product} />
+      <ProductCard 
+        product={product} 
+        onQuickView={onQuickView}
+      />
     </Suspense>
   );
 }

@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'wouter';
 import MainEcommerceLayout from '@/components/layout/MainEcommerceLayout';
 import LazyProductCard from '@/components/LazyProductCard';
+import QuickViewModal from '@/components/QuickViewModal';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
 import { MobileFilterDrawer } from '@/components/MobileFilterDrawer';
@@ -48,6 +49,24 @@ export default function CategoriesPage() {
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
   const [selectedSpecifications, setSelectedSpecifications] = useState<string[]>([]);
+  
+  // QuickView modal state
+  const [quickViewProduct, setQuickViewProduct] = useState<any | null>(null);
+  const [showQuickView, setShowQuickView] = useState(false);
+
+  // QuickView handler functions
+  const handleQuickView = (productId: string) => {
+    const product = products.find((p: any) => p.id === productId);
+    if (product) {
+      setQuickViewProduct(product);
+      setShowQuickView(true);
+    }
+  };
+
+  const closeQuickView = () => {
+    setShowQuickView(false);
+    setQuickViewProduct(null);
+  };
 
   // Simplified color swatches
   const colorSwatches: Record<string, string> = {
@@ -1032,6 +1051,7 @@ export default function CategoriesPage() {
                           product={product} 
                           index={index}
                           viewMode={viewMode}
+                          onQuickView={handleQuickView}
                         />
                       ))}
                     </div>
@@ -1056,6 +1076,13 @@ export default function CategoriesPage() {
           </div>
         </div>
       </ErrorBoundary>
+      
+      {/* QuickView Modal */}
+      <QuickViewModal
+        product={quickViewProduct}
+        isOpen={showQuickView}
+        onClose={closeQuickView}
+      />
     </MainEcommerceLayout>
   );
 }

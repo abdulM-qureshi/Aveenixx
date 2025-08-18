@@ -184,26 +184,6 @@ export default function ProductCard({
     e.stopPropagation();
     if (onQuickView) {
       onQuickView(product.id);
-    } else {
-      // Store product data for quick view
-      const quickViewData = {
-        id: product.id,
-        name: product.name,
-        price: product.price,
-        originalPrice: product.originalPrice,
-        imageUrl: product.imageUrl,
-        rating: product.rating,
-        reviewCount: product.reviewCount,
-        category: product.category,
-        brand: product.brand
-      };
-      
-      sessionStorage.setItem('quickViewProduct', JSON.stringify(quickViewData));
-      
-      // Navigate to product page in new tab for quick view
-      window.open(`/product/${product.id}`, '_blank');
-      
-      showToast('Quick view opened in new tab', 'bg-[var(--primary-color)]');
     }
   };
 
