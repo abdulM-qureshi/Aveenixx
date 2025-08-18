@@ -8,6 +8,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
 import { MobileFilterDrawer } from '@/components/MobileFilterDrawer';
 import { MobileFilterModal } from '@/components/MobileFilterModal';
+import { MobileCategoryModal } from '@/components/MobileCategoryModal';
 import { ProductGridSkeleton } from '@/components/ProductCardSkeleton';
 import { SEO } from '@/components/SEO';
 import { Card, CardContent } from '@/components/ui/card';
@@ -62,6 +63,7 @@ export default function CategoriesPage() {
   const [availabilityFilter, setAvailabilityFilter] = useState<string>('all');
   const [discountFilter, setDiscountFilter] = useState<string>('all');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
   
   // QuickView modal state
   const [quickViewProduct, setQuickViewProduct] = useState<any | null>(null);
@@ -104,7 +106,7 @@ export default function CategoriesPage() {
   const { data: categories = [] } = useQuery({ queryKey: ['/api/categories'] });
 
   // Dynamic category filters using useQuery to fetch from API
-  const categoryName = categories.find(cat => cat.id === selectedCategory)?.name || 'all';
+  const categoryName = categories.find((cat: any) => cat.id === selectedCategory)?.name || 'all';
   
   const { data: categoryFilters, isLoading: filtersLoading } = useQuery({
     queryKey: ['/api/categories', categoryName, 'filters'],
@@ -167,7 +169,7 @@ export default function CategoriesPage() {
     const baseProducts = products;
     
     // Count products for each availability option
-    const availabilityCounts = categoryFilters?.availability?.map(option => {
+    const availabilityCounts = categoryFilters?.availability?.map((option: any) => {
       const filtered = baseProducts.filter((product: any) => {
         const hasDiscount = product.discountPercentage > 0;
         const isPopular = (product.rating || 0) >= 4;
@@ -188,7 +190,7 @@ export default function CategoriesPage() {
     }) || [];
 
     // Count products for each rating option
-    const ratingCounts = categoryFilters?.ratings?.map(rating => {
+    const ratingCounts = categoryFilters?.ratings?.map((rating: any) => {
       const filtered = baseProducts.filter((product: any) => {
         const productRating = product.averageRating || product.rating || 0;
         return productRating >= rating.value;
@@ -205,8 +207,8 @@ export default function CategoriesPage() {
   // Use dynamic price ranges from filters
   const realPriceRange = useMemo(() => {
     if (categoryFilters?.priceRanges && categoryFilters.priceRanges.length > 0) {
-      const minPrice = Math.min(...categoryFilters.priceRanges.map(r => r.min));
-      const maxPrice = Math.max(...categoryFilters.priceRanges.map(r => r.max));
+      const minPrice = Math.min(...categoryFilters.priceRanges.map((r: any) => r.min));
+      const maxPrice = Math.max(...categoryFilters.priceRanges.map((r: any) => r.max));
       return [minPrice, maxPrice];
     }
     // Fallback to extracting from products
@@ -577,7 +579,7 @@ export default function CategoriesPage() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Items</SelectItem>
-                  {filterCounts.availability.map(option => (
+                  {filterCounts.availability.map((option: any) => (
                     <SelectItem key={option.value} value={option.value}>
                       {option.label} ({option.count})
                     </SelectItem>
@@ -617,7 +619,7 @@ export default function CategoriesPage() {
                       <span>Any Rating</span>
                     </div>
                   </SelectItem>
-                  {filterCounts.ratings.map(rating => (
+                  {filterCounts.ratings.map((rating: any) => (
                     <SelectItem key={rating.value} value={rating.value.toString()}>
                       <div className="flex items-center justify-between w-full">
                         <div className="flex items-center gap-2">
@@ -661,7 +663,7 @@ export default function CategoriesPage() {
                 <div>
                   <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Size</label>
                   <div className="flex flex-wrap gap-2">
-                    {categoryFilters.sizes.map(size => (
+                    {categoryFilters.sizes.map((size: any) => (
                       <Button
                         key={size}
                         variant={selectedSizes.includes(size) ? "default" : "outline"}
@@ -691,7 +693,7 @@ export default function CategoriesPage() {
                 <div>
                   <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Color</label>
                   <div className="flex flex-wrap gap-2">
-                    {categoryFilters.colors.map(color => (
+                    {categoryFilters.colors.map((color: any) => (
                       <div
                         key={color}
                         className={`relative cursor-pointer transition-all duration-200 ${
@@ -740,7 +742,7 @@ export default function CategoriesPage() {
                 <div>
                   <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Material</label>
                   <div className="flex flex-wrap gap-2">
-                    {categoryFilters.materials.map(material => (
+                    {categoryFilters.materials.map((material: any) => (
                       <Button
                         key={material}
                         variant={selectedMaterials.includes(material) ? "default" : "outline"}
@@ -770,7 +772,7 @@ export default function CategoriesPage() {
                 <div>
                   <label className="text-sm font-medium mb-2 block text-gray-900 dark:text-gray-100">Features</label>
                   <div className="flex flex-wrap gap-2">
-                    {categoryFilters.specifications.map(spec => (
+                    {categoryFilters.specifications.map((spec: any) => (
                       <Button
                         key={spec}
                         variant={selectedSpecifications.includes(spec) ? "default" : "outline"}
@@ -1024,12 +1026,20 @@ export default function CategoriesPage() {
 
               {/* Main Content */}
               <div className="flex-1 min-w-0">
-                {/* Mobile Filter Button */}
-                <div className="lg:hidden mb-4">
+                {/* Mobile Navigation Buttons */}
+                <div className="lg:hidden mb-4 grid grid-cols-2 gap-2">
+                  <Button
+                    variant="outline"
+                    onClick={() => setMobileCategoriesOpen(true)}
+                    className="flex items-center justify-center gap-2"
+                  >
+                    <Grid3x3 className="h-4 w-4" />
+                    Categories
+                  </Button>
                   <Button
                     variant="outline"
                     onClick={() => setMobileFiltersOpen(true)}
-                    className="w-full flex items-center justify-center gap-2"
+                    className="flex items-center justify-center gap-2"
                   >
                     <Filter className="h-4 w-4" />
                     Filters
@@ -1395,7 +1405,7 @@ export default function CategoriesPage() {
           <div className="space-y-3">
             <div>
               <label className="text-sm font-medium mb-2 block">Availability</label>
-              {categoryFilters?.availability?.map(option => (
+              {categoryFilters?.availability?.map((option: any) => (
                 <button
                   key={option.value}
                   onClick={() => setAvailabilityFilter(
@@ -1414,7 +1424,7 @@ export default function CategoriesPage() {
 
             <div>
               <label className="text-sm font-medium mb-2 block">Rating</label>
-              {categoryFilters?.ratings?.map(rating => (
+              {categoryFilters?.ratings?.map((rating: any) => (
                 <button
                   key={rating.value}
                   onClick={() => setRatingFilter(
@@ -1461,6 +1471,20 @@ export default function CategoriesPage() {
           </div>
         </div>
       </MobileFilterModal>
+
+      {/* Mobile Category Modal */}
+      <MobileCategoryModal
+        isOpen={mobileCategoriesOpen}
+        onClose={() => setMobileCategoriesOpen(false)}
+        categories={categories}
+        selectedCategory={selectedCategory}
+        selectedSubcategory={selectedSubcategory}
+        onCategorySelect={(categoryId) => {
+          setSelectedCategory(categoryId);
+          setSelectedSubcategory('');
+        }}
+        onSubcategorySelect={setSelectedSubcategory}
+      />
     </MainEcommerceLayout>
   );
 }
