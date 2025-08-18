@@ -322,8 +322,8 @@ export default function CategoriesPage() {
   const { data: categories = [] } = useQuery({ queryKey: ['/api/categories'] });
   
   // Determine which API to use based on category selection
-  const shouldFetchByCategory = selectedCategory !== 'all' && selectedCategory;
-  const categoryName = categories.find((cat: any) => cat.id === parseInt(selectedCategory))?.name || selectedCategory;
+  const shouldFetchByCategory = selectedCategory !== 'all' && selectedCategory !== '';
+  const categoryName = (categories as any[]).find((cat: any) => cat.id === parseInt(selectedCategory))?.name || selectedCategory;
   
   // Fetch all products (for default view)
   const { data: allProducts = [] } = useQuery({
@@ -335,7 +335,7 @@ export default function CategoriesPage() {
   const { data: categoryProducts = [] } = useQuery({
     queryKey: ['/api/products', 'category', categoryName],
     queryFn: () => fetch(`/api/products?category=${encodeURIComponent(categoryName)}`).then(res => res.json()),
-    enabled: shouldFetchByCategory && !selectedSubcategory
+    enabled: shouldFetchByCategory && !selectedSubcategory && !!categoryName
   });
   
   // Fetch products by subcategory when subcategory is selected
@@ -808,7 +808,7 @@ export default function CategoriesPage() {
   // SEO metadata
   const selectedCategoryName = selectedCategory === 'all' 
     ? 'All Products' 
-    : categories.find(c => c.id === selectedCategory)?.name || 'Categories';
+    : (categories as any[]).find((c: any) => c.id === parseInt(selectedCategory))?.name || 'Categories';
   
   const seoTitle = `${selectedCategoryName} - Browse Products | Aveenix`;
   const seoDescription = selectedCategory === 'all' 
@@ -878,7 +878,7 @@ export default function CategoriesPage() {
                         </Badge>
                       </Button>
                       
-                      {categories.map((category: any) => (
+                      {(categories as any[]).map((category: any) => (
                         <div key={category.id}>
                           <Button
                             variant={selectedCategory === category.id ? 'default' : 'ghost'}
@@ -980,7 +980,7 @@ export default function CategoriesPage() {
                     </span>
                     
                     <Select value={sortBy} onValueChange={setSortBy}>
-                      <SelectTrigger className="w-32">
+                      <SelectTrigger className="w-40 min-w-32">
                         <SelectValue placeholder="Sort by" />
                       </SelectTrigger>
                       <SelectContent>
@@ -1016,7 +1016,7 @@ export default function CategoriesPage() {
                     <Button 
                       variant="outline" 
                       size="sm" 
-                      className="text-green-600 border-green-600 hover:bg-green-50"
+                      className="text-green-600 border-green-600 hover:bg-green-50 dark:hover:bg-green-950"
                       onClick={() => {
                         // Save current filter state to localStorage
                         const filterState = {
@@ -1028,14 +1028,76 @@ export default function CategoriesPage() {
                           selectedSizes,
                           selectedColors,
                           selectedMaterials,
-                          selectedSpecifications
+                          selectedSpecifications,
+                          sortBy,
+                          savedAt: new Date().toISOString(),
+                          categoryName: (categories as any[]).find((c: any) => c.id === parseInt(selectedCategory))?.name || 'All Categories'
                         };
                         localStorage.setItem('savedFilters', JSON.stringify(filterState));
-                        // Show success toast or notification
+                        
+                        // Show success notification
+                        const notification = document.createElement('div');
+                        notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg z-50 transition-all duration-300';
+                        notification.textContent = '✓ Filter settings saved successfully!';
+                        document.body.appendChild(notification);
+                        
+                        // Remove notification after 3 seconds
+                        setTimeout(() => {
+                          notification.style.opacity = '0';
+                          setTimeout(() => {
+                            if (document.body.contains(notification)) {
+                              document.body.removeChild(notification);
+                            }
+                          }, 300);
+                        }, 3000);
                       }}
                     >
                       Save Filter
                     </Button>
+                    
+                    {localStorage.getItem('savedFilters') && (
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-blue-600 border-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950"
+                        onClick={() => {
+                          try {
+                            const savedFilters = JSON.parse(localStorage.getItem('savedFilters') || '{}');
+                            
+                            // Apply saved filters
+                            if (savedFilters.selectedCategory) setSelectedCategory(savedFilters.selectedCategory);
+                            if (savedFilters.selectedSubcategory) setSelectedSubcategory(savedFilters.selectedSubcategory);
+                            if (savedFilters.priceRange) setPriceRange(savedFilters.priceRange);
+                            if (savedFilters.selectedBrands) setSelectedBrands(savedFilters.selectedBrands);
+                            if (savedFilters.ratingFilter) setRatingFilter(savedFilters.ratingFilter);
+                            if (savedFilters.selectedSizes) setSelectedSizes(savedFilters.selectedSizes);
+                            if (savedFilters.selectedColors) setSelectedColors(savedFilters.selectedColors);
+                            if (savedFilters.selectedMaterials) setSelectedMaterials(savedFilters.selectedMaterials);
+                            if (savedFilters.selectedSpecifications) setSelectedSpecifications(savedFilters.selectedSpecifications);
+                            if (savedFilters.sortBy) setSortBy(savedFilters.sortBy);
+                            
+                            // Show success notification
+                            const notification = document.createElement('div');
+                            notification.className = 'fixed top-4 right-4 bg-blue-500 text-white px-4 py-2 rounded-lg shadow-lg z-50 transition-all duration-300';
+                            notification.textContent = `✓ Loaded filters from ${new Date(savedFilters.savedAt || Date.now()).toLocaleDateString()}`;
+                            document.body.appendChild(notification);
+                            
+                            setTimeout(() => {
+                              notification.style.opacity = '0';
+                              setTimeout(() => {
+                                if (document.body.contains(notification)) {
+                                  document.body.removeChild(notification);
+                                }
+                              }, 300);
+                            }, 3000);
+                          } catch (error) {
+                            console.error('Error loading saved filters:', error);
+                          }
+                        }}
+                      >
+                        Load Saved
+                      </Button>
+                    )}
                     
                     {activeFiltersCount > 0 && (
                       <Button 
