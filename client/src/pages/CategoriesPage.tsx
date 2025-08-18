@@ -1025,22 +1025,7 @@ export default function CategoriesPage() {
 
               {/* Main Content */}
               <div className="flex-1 min-w-0">
-                {/* Mobile Filter Button */}
-                <div className="lg:hidden mb-4">
-                  <Button
-                    variant="outline"
-                    onClick={() => setMobileFiltersOpen(true)}
-                    className="w-full flex items-center justify-center gap-2 py-3 text-base font-medium border-2 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)]"
-                  >
-                    <Filter className="h-5 w-5" />
-                    Filters & Sort
-                    {activeFiltersCount > 0 && (
-                      <Badge variant="secondary" className="ml-2 bg-[var(--primary-color)] text-white">
-                        {activeFiltersCount}
-                      </Badge>
-                    )}
-                  </Button>
-                </div>
+
 
                 {/* Header */}
                 <div className="flex items-center justify-between mb-4">
@@ -1058,7 +1043,7 @@ export default function CategoriesPage() {
 
                 {/* Filter Bar - Mobile Optimized */}
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                  {/* Mobile: First row - Product count and sort */}
+                  {/* Mobile: First row - Product count, sort, and filter */}
                   <div className="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
                     <span className="text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap">
                       <span className="hidden sm:inline">Showing {Math.min(displayedProducts, filteredProducts.length)} of </span>
@@ -1067,20 +1052,37 @@ export default function CategoriesPage() {
                       <span className="hidden sm:inline"> matching your filters</span>
                     </span>
                     
-                    <Select value={sortBy} onValueChange={setSortBy}>
-                      <SelectTrigger className="w-full sm:w-48 min-w-0">
-                        <SelectValue placeholder="Sort by" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="relevance">Most Relevant</SelectItem>
-                        <SelectItem value="price-low">Price: Low to High</SelectItem>
-                        <SelectItem value="price-high">Price: High to Low</SelectItem>
-                        <SelectItem value="rating">Top Rated</SelectItem>
-                        <SelectItem value="popular">Most Popular</SelectItem>
-                        <SelectItem value="newest">Recently Added</SelectItem>
-                        <SelectItem value="discount">Best Deals</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <div className="flex gap-2 sm:gap-3 flex-1 sm:flex-none">
+                      <Select value={sortBy} onValueChange={setSortBy}>
+                        <SelectTrigger className="flex-1 sm:w-48 min-w-0">
+                          <SelectValue placeholder="Sort by" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="relevance">Most Relevant</SelectItem>
+                          <SelectItem value="price-low">Price: Low to High</SelectItem>
+                          <SelectItem value="price-high">Price: High to Low</SelectItem>
+                          <SelectItem value="rating">Top Rated</SelectItem>
+                          <SelectItem value="popular">Most Popular</SelectItem>
+                          <SelectItem value="newest">Recently Added</SelectItem>
+                          <SelectItem value="discount">Best Deals</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      
+                      {/* Mobile Filter Button - moved to toolbar */}
+                      <Button
+                        variant="outline"
+                        onClick={() => setMobileFiltersOpen(true)}
+                        className="lg:hidden flex items-center justify-center gap-1 px-3 py-2 border-2 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] min-w-fit"
+                      >
+                        <Filter className="h-4 w-4" />
+                        <span className="hidden xs:inline">Filter</span>
+                        {activeFiltersCount > 0 && (
+                          <Badge variant="secondary" className="ml-1 bg-[var(--primary-color)] text-white text-xs px-1.5">
+                            {activeFiltersCount}
+                          </Badge>
+                        )}
+                      </Button>
+                    </div>
                   </div>
 
                   {/* Mobile: Second row - View toggle buttons */}
