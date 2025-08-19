@@ -547,7 +547,7 @@ function CartContent() {
                       onChange={(e) => setPromoCode(e.target.value)}
                       className="flex-1"
                     />
-                    <Button onClick={applyPromoCode} disabled={!promoCode.trim()} className="w-full sm:w-auto">
+                    <Button onClick={applyPromoCode} disabled={!promoCode.trim()} className="w-full sm:w-auto bg-[#FACC15] hover:bg-[#F59E0B] text-black">
                       Apply
                     </Button>
                   </div>
@@ -586,7 +586,7 @@ function CartContent() {
                             value={option.id}
                             checked={selectedShipping === option.id}
                             onChange={(e) => setSelectedShipping(e.target.value)}
-                            className="w-4 h-4 text-yellow-600"
+                            className="w-4 h-4 accent-[#FACC15]"
                           />
                           <label htmlFor={option.id} className="flex-1 cursor-pointer">
                             <div className="font-medium text-sm sm:text-base">{option.name}</div>
