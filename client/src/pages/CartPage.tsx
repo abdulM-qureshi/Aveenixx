@@ -242,7 +242,7 @@ function CartContent() {
           <p className="text-gray-600 dark:text-gray-400 mb-8">Discover amazing products and start shopping!</p>
           <Button 
             onClick={() => navigate("/")}
-            className="bg-[#FACC15] hover:bg-[#F59E0B] text-black font-semibold px-8 py-3"
+            className="bg-green-600 hover:bg-green-700 text-white font-semibold px-8 py-3"
           >
             Continue Shopping
           </Button>
@@ -547,7 +547,7 @@ function CartContent() {
                       onChange={(e) => setPromoCode(e.target.value)}
                       className="flex-1"
                     />
-                    <Button onClick={applyPromoCode} disabled={!promoCode.trim()} className="w-full sm:w-auto bg-[#FACC15] hover:bg-[#F59E0B] text-black">
+                    <Button onClick={applyPromoCode} disabled={!promoCode.trim()} className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white">
                       Apply
                     </Button>
                   </div>
@@ -586,7 +586,7 @@ function CartContent() {
                             value={option.id}
                             checked={selectedShipping === option.id}
                             onChange={(e) => setSelectedShipping(e.target.value)}
-                            className="w-4 h-4 accent-[#FACC15]"
+                            className="w-4 h-4 accent-green-600"
                           />
                           <label htmlFor={option.id} className="flex-1 cursor-pointer">
                             <div className="font-medium text-sm sm:text-base">{option.name}</div>
@@ -656,7 +656,7 @@ function CartContent() {
                 <div className="mt-3 space-y-2">
                   <Button 
                     onClick={() => navigate("/checkout/quick")}
-                    className="w-full bg-[#FACC15] hover:bg-[#F59E0B] text-black font-semibold py-3 text-sm sm:text-base"
+                    className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 text-sm sm:text-base"
                   >
                     Proceed to Checkout
                     <ArrowRight className="w-4 h-4 ml-2" />

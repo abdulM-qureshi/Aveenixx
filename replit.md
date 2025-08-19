@@ -96,7 +96,7 @@ Preferred communication style: Simple, everyday language.
 - **State Management**: React Context for theme management, TanStack Query for server state
 - **Routing**: Wouter for client-side routing with modular structure
 - **Build Tool**: Vite
-- **UI/UX Decisions**: Light/dark mode, mobile-first responsive design, Font Awesome icons, primary color #FACC15, accent #EA580C. Features a dual header layout system (StickyHeaderFull, StickyHeaderGeneric) for flexible navigation, a unified ProductCard component across customer-facing pages, and a consistent banner design system using `color-mix()` gradients. Includes a professional login modal and an advanced search interface with glass effects.
+- **UI/UX Decisions**: Light/dark mode, mobile-first responsive design, Font Awesome icons, primary color green-600, accent #EA580C. Features a dual header layout system (StickyHeaderFull, StickyHeaderGeneric) for flexible navigation, a unified ProductCard component across customer-facing pages, and a consistent banner design system using `color-mix()` gradients. Includes a professional login modal and an advanced search interface with glass effects.
 - **Implemented Features**: Comprehensive header components, product display, category sidebars, newsletter, comprehensive footer, theme toggle, promotional hero banners. All major sections (System Administration, Vendor, Business Apps, Custom Apps, Directory, E-Commerce, My Account, Settings) follow a unified Product Management template with distinct color themes and consistent tabbed interfaces, providing visual consistency and improved UX with inline content loading.
 
 ### Backend
