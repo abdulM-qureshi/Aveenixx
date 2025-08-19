@@ -13,8 +13,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useCart } from "@/contexts/CartContext";
+import { useAuth } from "@/components/providers/AuthProvider";
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 import ProductCard from "@/components/ProductCard";
+import LoginModal from "@/components/auth/LoginModal";
 import { ReviewSummary } from "@/components/ReviewSummary";
 import { ReviewsList } from "@/components/ReviewsList";
 import { ReviewSubmissionModal } from "@/components/ReviewSubmissionModal";
@@ -109,6 +111,7 @@ export default function ProductDetailPage() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const { addToCart } = useCart();
+  const { isLoggedIn } = useAuth();
   
   // Product data state
   const [product, setProduct] = useState<ExtendedProduct | null>(null);
@@ -171,6 +174,7 @@ export default function ProductDetailPage() {
   const [deliveryDate, setDeliveryDate] = useState('');
   const [zipCode, setZipCode] = useState('');
   const [showShippingCalculator, setShowShippingCalculator] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState(false);
   
 
   
@@ -765,6 +769,17 @@ export default function ProductDetailPage() {
   const handleAddToCart = async () => {
     if (!product) return;
     
+    // Check authentication first - required for ALL products
+    if (!isLoggedIn) {
+      setShowLoginModal(true);
+      toast({
+        title: "Login Required",
+        description: "Please log in to add items to your cart and track your rewards.",
+        variant: "destructive"
+      });
+      return;
+    }
+    
     setIsAddingToCart(true);
     
     try {
@@ -775,7 +790,10 @@ export default function ProductDetailPage() {
         price: parseFloat(currentPrice.toString()),
         image: product.images?.[0] || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&crop=center',
         sku: product.sku,
-        brand: product.brand
+        brand: product.brand,
+        productType: product.productType, // Add product type for cart separation
+        affiliateUrl: product.affiliateUrl, // Add affiliate URL for external redirects
+        sourcePlatform: product.sourcePlatform // Add source platform info
       }, quantity);
       
       toast({
@@ -797,6 +815,17 @@ export default function ProductDetailPage() {
   const handleBuyNow = async () => {
     if (!product) return;
     
+    // Check authentication first - required for ALL products
+    if (!isLoggedIn) {
+      setShowLoginModal(true);
+      toast({
+        title: "Login Required",
+        description: "Please log in to add items to your cart and track your rewards.",
+        variant: "destructive"
+      });
+      return;
+    }
+    
     setIsBuyingNow(true);
     
     try {
@@ -807,7 +836,10 @@ export default function ProductDetailPage() {
         price: parseFloat(currentPrice.toString()),
         image: product.images?.[0] || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&crop=center',
         sku: product.sku,
-        brand: product.brand
+        brand: product.brand,
+        productType: product.productType, // Add product type for cart separation
+        affiliateUrl: product.affiliateUrl, // Add affiliate URL for external redirects
+        sourcePlatform: product.sourcePlatform // Add source platform info
       }, quantity);
       
       toast({
@@ -815,8 +847,8 @@ export default function ProductDetailPage() {
         description: `${quantity} x ${product?.name || 'Product'} added to your cart`,
       });
       
-      // Navigate directly to quick checkout page
-      setLocation('/checkout/quick');
+      // Navigate to cart page instead of checkout to show transparency
+      setLocation('/cart');
       
     } catch (error) {
       console.error('Buy now error:', error);
@@ -3356,6 +3388,12 @@ export default function ProductDetailPage() {
 
 
       </div>
+      
+      {/* Login Modal */}
+      <LoginModal
+        isOpen={showLoginModal}
+        onClose={() => setShowLoginModal(false)}
+      />
     </MainEcommerceLayout>
   );
 }

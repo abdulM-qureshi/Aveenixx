@@ -8,6 +8,9 @@ export interface CartItem {
   image: string;
   sku?: string;
   brand?: string;
+  productType?: string; // For affiliate/dropship vs regular products
+  affiliateUrl?: string; // For external redirect links
+  sourcePlatform?: string; // For platform display (Amazon, AliExpress, etc.)
 }
 
 interface CartContextType {
@@ -45,7 +48,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
             quantity: item.quantity || 1,
             image: item.image || '',
             sku: item.sku,
-            brand: item.brand
+            brand: item.brand,
+            productType: item.productType,
+            affiliateUrl: item.affiliateUrl,
+            sourcePlatform: item.sourcePlatform
           }));
           setCartItems(transformedItems);
         }

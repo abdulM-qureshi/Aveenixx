@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation, Link } from "wouter";
-import { Plus, Minus, Trash2, ShoppingCart, Heart, Gift, Truck, Calculator, Tag, ArrowRight, Home, ChevronRight, Clock, CheckCircle, AlertCircle, X } from "lucide-react";
+import { Plus, Minus, Trash2, ShoppingCart, Heart, Gift, Truck, Calculator, Tag, ArrowRight, Home, ChevronRight, Clock, CheckCircle, AlertCircle, X, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -92,6 +92,14 @@ function CartContent() {
   const [savedItems, setSavedItems] = useState<any[]>([]);
   const { toast } = useToast();
   const queryClient = useQueryClient();
+
+  // Separate cart items into affiliate/external and regular Aveenix products
+  const affiliateProducts = cart.filter(item => 
+    item.productType === 'affiliate' || item.productType === 'dropship' || item.affiliateUrl
+  );
+  const regularProducts = cart.filter(item => 
+    !item.productType || (item.productType !== 'affiliate' && item.productType !== 'dropship' && !item.affiliateUrl)
+  );
 
   // Handle session storage data from checkout page
   useEffect(() => {
@@ -269,9 +277,96 @@ function CartContent() {
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
         {/* Cart Items */}
-        <div className="lg:col-span-2 space-y-3 sm:space-y-4">
-          {cart.map((item: any) => (
-            <Card key={item.id} className="overflow-hidden bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+        <div className="lg:col-span-2 space-y-6">
+          
+          {/* Affiliate/External Products Section */}
+          {affiliateProducts.length > 0 && (
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <ExternalLink className="w-5 h-5 text-blue-600" />
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                  External Marketplace Products
+                </h3>
+                <Badge variant="outline" className="text-xs">
+                  Checkout on original sites
+                </Badge>
+              </div>
+              
+              {affiliateProducts.map((item: any) => (
+                <Card key={item.id} className="overflow-hidden bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700">
+                  <CardContent className="p-4 sm:p-6">
+                    <div className="flex items-start gap-3 sm:gap-4">
+                      <Link href={`/product/${item.productId || item.id}`} className="flex-shrink-0">
+                        <img 
+                          src={item.image} 
+                          alt={item.name} 
+                          className="w-16 sm:w-20 md:w-24 h-16 sm:h-20 md:h-24 object-cover rounded-lg hover:opacity-80 transition-opacity" 
+                        />
+                      </Link>
+                      
+                      <div className="flex-1 min-w-0">
+                        <Link href={`/product/${item.productId || item.id}`} className="block hover:text-blue-600 transition-colors">
+                          <h4 className="font-semibold text-base sm:text-lg text-gray-900 dark:text-white mb-1 line-clamp-2">{item.name}</h4>
+                        </Link>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{item.brand || 'Brand'}</p>
+                        
+                        <div className="flex items-center gap-2 mb-3">
+                          <span className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
+                            ${item.price.toFixed(2)}
+                          </span>
+                          {item.sourcePlatform && (
+                            <Badge variant="outline" className="text-xs">
+                              From {item.sourcePlatform}
+                            </Badge>
+                          )}
+                        </div>
+                        
+                        <div className="flex items-center gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              if (item.affiliateUrl) {
+                                window.open(item.affiliateUrl, '_blank');
+                              }
+                            }}
+                            className="bg-blue-600 hover:bg-blue-700 text-white border-blue-600"
+                          >
+                            <ExternalLink className="w-4 h-4 mr-1" />
+                            Buy on {item.sourcePlatform || 'Original Site'}
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => removeFromCart(item.id)}
+                            className="text-red-600 hover:text-red-700"
+                          >
+                            <Trash2 className="w-4 h-4 mr-1" />
+                            Remove
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+              
+              {/* Separator */}
+              <div className="flex items-center my-6">
+                <div className="flex-1 h-px bg-gray-300 dark:bg-gray-600"></div>
+                <div className="px-4 text-sm text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-900">
+                  Aveenix Products
+                </div>
+                <div className="flex-1 h-px bg-gray-300 dark:bg-gray-600"></div>
+              </div>
+            </div>
+          )}
+          
+          {/* Regular Aveenix Products Section */}
+          {regularProducts.length > 0 && (
+            <div className="space-y-4">
+              {regularProducts.map((item: any) => (
+                <Card key={item.id} className="overflow-hidden bg-white dark:bg-gray-800 rounded-lg shadow-sm">
               <CardContent className="p-4 sm:p-6">
                 <div className="flex items-start gap-3 sm:gap-4">
                   <Link href={`/product/${item.productId || item.id}`} className="flex-shrink-0">
@@ -379,8 +474,10 @@ function CartContent() {
                   </div>
                 </div>
               </CardContent>
-            </Card>
-          ))}
+                </Card>
+              ))}
+            </div>
+          )}
 
           {/* Saved for Later */}
           {savedItems.length > 0 && (
