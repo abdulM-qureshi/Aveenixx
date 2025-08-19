@@ -1751,8 +1751,12 @@ export default function ProductDetailPage() {
                           })}
                         </div>
                         <span className="text-sm text-gray-600 dark:text-gray-400 hover:underline">
-                          {product?.rating || 0} ({product?.reviewCount > 0 ? product.reviewCount : 
-                            parseFloat(product.rating || "0") > 0 ? Math.floor(Math.random() * 50) + 10 : 0} reviews)
+                          {product?.rating || 0} ({(() => {
+                            const reviewCount = product?.reviewCount > 0 ? product.reviewCount : 
+                              parseFloat(product.rating || "0") > 0 ? Math.floor(Math.random() * 50) + 10 : 0;
+                            window.currentProductReviewCount = reviewCount; // Store for tabs
+                            return reviewCount;
+                          })()} reviews)
                         </span>
                       </button>
                     </div>
@@ -2156,7 +2160,7 @@ export default function ProductDetailPage() {
               <TabsList className="grid grid-cols-5 w-full max-w-[1500px]">
                 <TabsTrigger value="description">Description</TabsTrigger>
                 <TabsTrigger value="gallery">Gallery</TabsTrigger>
-                <TabsTrigger value="reviews">Reviews ({processedContent?.reviewSummary?.totalReviews || product?.reviewCount || product?.reviews || (product?.rating && parseFloat(product.rating) > 0 ? Math.floor(Math.random() * 50) + 10 : 0)})</TabsTrigger>
+                <TabsTrigger value="reviews">Reviews ({processedContent?.reviewSummary?.totalReviews || product?.reviewCount || (window as any).currentProductReviewCount || (product?.rating && parseFloat(product.rating) > 0 ? Math.floor(Math.random() * 50) + 10 : 0)})</TabsTrigger>
                 <TabsTrigger value="shipping">Shipping</TabsTrigger>
                 <TabsTrigger value="specifications">Specifications</TabsTrigger>
               </TabsList>
