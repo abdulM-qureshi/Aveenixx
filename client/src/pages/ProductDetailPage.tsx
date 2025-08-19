@@ -96,13 +96,46 @@ interface QAItem {
   category: 'product' | 'shipping' | 'technical' | 'compatibility';
 }
 
-// Removed mock product - using only real WooCommerce data from database
+// Helper functions for authentic review data processing
+function calculateRatingDistribution(reviews: any[]): { 5: number; 4: number; 3: number; 2: number; 1: number; } {
+  const distribution = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+  reviews.forEach(review => {
+    const rating = Math.round(review.rating);
+    if (rating >= 1 && rating <= 5) {
+      distribution[rating as keyof typeof distribution]++;
+    }
+  });
 
-// Reviews now loaded from real database data via productReviews state
+  // Convert to percentages
+  const total = reviews.length;
+  return {
+    5: Math.round((distribution[5] / total) * 100),
+    4: Math.round((distribution[4] / total) * 100),
+    3: Math.round((distribution[3] / total) * 100),
+    2: Math.round((distribution[2] / total) * 100),
+    1: Math.round((distribution[1] / total) * 100)
+  };
+}
 
-// Q&A section will show product-specific questions when implemented
+function calculateSentimentAnalysis(reviews: any[]): { positive: number; neutral: number; critical: number; } {
+  let positive = 0, neutral = 0, critical = 0;
+  
+  reviews.forEach(review => {
+    const rating = Math.round(review.rating);
+    if (rating >= 4) positive++;
+    else if (rating === 3) neutral++;
+    else critical++;
+  });
 
-// Removed mock related products - using real data from same category
+  const total = reviews.length;
+  return {
+    positive: Math.round((positive / total) * 100),
+    neutral: Math.round((neutral / total) * 100),
+    critical: Math.round((critical / total) * 100)
+  };
+}
+
+// Using only real WooCommerce data from database - no mock content
 
 export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -2822,16 +2855,46 @@ export default function ProductDetailPage() {
 
               <TabsContent value="reviews" className="mt-5" id="reviews-section">
                 <div className="max-w-[1500px] space-y-8">
-                  {/* Enhanced Review Summary with Analytics */}
-                  <ReviewSummary 
-                    productId={product?.id || ''} 
-                    reviewData={processedContent?.enhancedReviewData}
-                    onWriteReview={() => {
-                      // This will be handled by the modal trigger in the summary
-                      const modalTrigger = document.querySelector('[data-review-modal-trigger]') as HTMLButtonElement;
-                      if (modalTrigger) modalTrigger.click();
-                    }}
-                  />
+                  {/* Enhanced Review Summary with Analytics - Only Use Authentic Data */}
+                  {product?.reviews && product.reviews.length > 0 ? (
+                    <ReviewSummary 
+                      productId={product?.id || ''} 
+                      reviewData={{
+                        averageRating: product.rating || 0,
+                        totalReviews: product.reviewCount || 0,
+                        ratingDistribution: calculateRatingDistribution(product.reviews),
+                        sentimentAnalysis: calculateSentimentAnalysis(product.reviews),
+                        highlights: []
+                      }}
+                      onWriteReview={() => {
+                        // This will be handled by the modal trigger in the summary
+                        const modalTrigger = document.querySelector('[data-review-modal-trigger]') as HTMLButtonElement;
+                        if (modalTrigger) modalTrigger.click();
+                      }}
+                    />
+                  ) : (
+                    <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6 mb-6">
+                      <div className="flex items-center gap-3 mb-3">
+                        <Star className="w-6 h-6 text-blue-600" />
+                        <h3 className="text-lg font-semibold text-blue-900 dark:text-blue-100">
+                          Be the First to Review
+                        </h3>
+                      </div>
+                      <p className="text-blue-700 dark:text-blue-300 mb-4">
+                        This product doesn't have any authentic reviews yet. Share your experience to help others!
+                      </p>
+                      <Button 
+                        onClick={() => {
+                          const modalTrigger = document.querySelector('[data-review-modal-trigger]') as HTMLButtonElement;
+                          if (modalTrigger) modalTrigger.click();
+                        }}
+                        className="bg-blue-600 hover:bg-blue-700 text-white"
+                      >
+                        <Star className="w-4 h-4 mr-2" />
+                        Write First Review
+                      </Button>
+                    </div>
+                  )}
                   
                   {/* Hidden Review Modal Trigger */}
                   <div className="hidden">
@@ -2846,38 +2909,27 @@ export default function ProductDetailPage() {
                     </ReviewSubmissionModal>
                   </div>
                   
-                  {/* Enhanced Reviews List with Filtering */}
+                  {/* Enhanced Reviews List with Filtering - Only Show Authentic Database Reviews */}
                   <div>
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">
                       All Reviews
                     </h3>
-                    <ReviewsList 
-                      productId={product?.id || ''} 
-                      reviews={processedContent?.extractedReviews?.map(review => ({
-                        id: review.id,
-                        productId: product?.id || '',
-                        userId: null,
-                        externalId: review.id,
-                        sourcePlatform: 'woocommerce' as const,
-                        reviewerName: review.reviewerName,
-                        reviewerEmail: null,
-                        rating: review.rating,
-                        title: '',
-                        content: review.comment,
-                        isVerifiedPurchase: review.verified || false,
-                        helpfulCount: review.helpful || 0,
-                        unhelpfulCount: 0,
-                        reviewDate: new Date(review.date),
-                        moderationStatus: 'approved' as const,
-                        moderatedBy: null,
-                        moderatedAt: null,
-                        moderationReason: null,
-                        platformSpecificData: { hasPhotos: review.hasPhotos },
-                        lastSyncedAt: null,
-                        createdAt: new Date(),
-                        updatedAt: new Date()
-                      })) || []}
-                    />
+                    {product?.reviews && product.reviews.length > 0 ? (
+                      <ReviewsList 
+                        productId={product?.id || ''} 
+                        reviews={product.reviews}
+                      />
+                    ) : (
+                      <div className="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-8 text-center border border-gray-200 dark:border-gray-700">
+                        <Star className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                        <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+                          No authentic reviews available yet
+                        </h3>
+                        <p className="text-gray-600 dark:text-gray-400">
+                          This product hasn't received any verified reviews from our platform.
+                        </p>
+                      </div>
+                    )}
                   </div>
 
                   {/* Questions & Answers Section */}

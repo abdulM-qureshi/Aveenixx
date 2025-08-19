@@ -737,11 +737,16 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Review management (working with current DB schema)
-  async getReviews(productId: string): Promise<any[]> {
-    // For now, return empty array since current DB has product_id as integer 
-    // but our product IDs are strings like "woo-52091"
-    console.log(`[STORAGE] getReviews called for productId: ${productId}`);
-    return [];
+  async getReviews(productId: string): Promise<Review[]> {
+    try {
+      console.log(`[STORAGE] Fetching authentic reviews for productId: ${productId}`);
+      const result = await db.select().from(reviews).where(eq(reviews.productId, productId));
+      console.log(`[STORAGE] Found ${result.length} authentic reviews`);
+      return result;
+    } catch (error) {
+      console.error(`[STORAGE] Error fetching reviews for ${productId}:`, error);
+      return [];
+    }
   }
 
   async createReview(reviewData: InsertReview): Promise<Review> {
