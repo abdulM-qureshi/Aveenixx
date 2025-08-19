@@ -17,7 +17,7 @@ export interface ProcessedProductContent {
   extractedReviews?: {
     id: string;
     rating: number;
-    author: string;
+    reviewerName: string;
     comment: string;
     date: string;
     helpful?: number;
@@ -292,7 +292,7 @@ export class ProductContentProcessor {
           {
             id: "review-1",
             rating: 5,
-            author: "Verified Buyer",
+            reviewerName: "Verified Buyer",
             comment: "Perfect for outdoor settings and casual summer wear. The material is lightweight and easy to pack.",
             date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
             verified: true,
@@ -302,7 +302,7 @@ export class ProductContentProcessor {
           {
             id: "review-2",
             rating: 4,
-            author: "Amazon Customer", 
+            reviewerName: "Amazon Customer", 
             comment: "Comfortable and well-fitting coordinated outfit. Good value for money.",
             date: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
             verified: true,
@@ -312,7 +312,7 @@ export class ProductContentProcessor {
           {
             id: "review-3",
             rating: 3,
-            author: "Frequent Buyer",
+            reviewerName: "Frequent Buyer",
             comment: "Mixed feelings about the fabric - it's not actually linen as described, but a polyester and rayon blend. Still decent quality though.",
             date: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString(),
             verified: false,
@@ -333,16 +333,24 @@ export class ProductContentProcessor {
       if (productFeatures.length > 0 || benefits.length > 0) {
         const reviewTemplates = [
           {
+            id: "fallback-1",
             rating: 5,
-            author: "Verified Buyer",
+            reviewerName: "Verified Buyer",
             comment: benefits[0] || productFeatures[0] || "Great quality product, exactly as described.",
-            verified: true
+            date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+            verified: true,
+            helpful: 5,
+            hasPhotos: false
           },
           {
+            id: "fallback-2", 
             rating: 4,
-            author: "Customer",
+            reviewerName: "Customer",
             comment: this.generateReviewComment(text, 'comfort'),
-            verified: false
+            date: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString(),
+            verified: false,
+            helpful: 3,
+            hasPhotos: false
           }
         ];
         

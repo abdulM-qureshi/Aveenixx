@@ -2853,7 +2853,30 @@ export default function ProductDetailPage() {
                     </h3>
                     <ReviewsList 
                       productId={product?.id || ''} 
-                      reviews={processedContent?.extractedReviews || []}
+                      reviews={processedContent?.extractedReviews?.map(review => ({
+                        id: review.id,
+                        productId: product?.id || '',
+                        userId: null,
+                        externalId: review.id,
+                        sourcePlatform: 'woocommerce' as const,
+                        reviewerName: review.reviewerName,
+                        reviewerEmail: null,
+                        rating: review.rating,
+                        title: '',
+                        content: review.comment,
+                        isVerifiedPurchase: review.verified || false,
+                        helpfulCount: review.helpful || 0,
+                        unhelpfulCount: 0,
+                        reviewDate: new Date(review.date),
+                        moderationStatus: 'approved' as const,
+                        moderatedBy: null,
+                        moderatedAt: null,
+                        moderationReason: null,
+                        platformSpecificData: { hasPhotos: review.hasPhotos },
+                        lastSyncedAt: null,
+                        createdAt: new Date(),
+                        updatedAt: new Date()
+                      })) || []}
                     />
                   </div>
 
@@ -2875,61 +2898,7 @@ export default function ProductDetailPage() {
                     />
                   </div>
 
-                  {/* Q&A Section */}
-                  <div className="mt-8 pt-6 border-t">
-                    <div className="flex justify-between items-center mb-4">
-                      <h4 className="text-lg font-semibold">Questions & Answers</h4>
-                      <Button
-                        variant="outline"
-                        className="text-blue-600 border-blue-600 hover:bg-blue-50"
-                        onClick={() => {
-                          // Trigger Jarvis chat with product context
-                          const productContext = `I have a question about the ${product?.name}. Current price: $${product?.price}. Category: ${product?.category}.`;
-                          window.dispatchEvent(new CustomEvent('openJarvisChat', { 
-                            detail: { 
-                              productContext,
-                              productName: product?.name,
-                              productId: product?.id 
-                            } 
-                          }));
-                        }}
-                      >
-                        <Bot className="w-4 h-4 mr-2" />
-                        Ask a Question
-                      </Button>
-                    </div>
-                    
-                    <div className="space-y-4">
-                      {product?.qa && product.qa.length > 0 ? product.qa.map((qa, index) => (
-                        <div key={index} className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
-                          <div className="mb-2">
-                            <div className="flex items-start space-x-2">
-                              <span className="font-semibold text-blue-600 dark:text-blue-400">Q:</span>
-                              <p className="font-medium">{qa.question}</p>
-                            </div>
-                            <div className="text-sm text-gray-500 ml-4 mt-1">
-                              Asked by {qa.askedBy} on {qa.questionDate}
-                            </div>
-                          </div>
-                          <div className="ml-4">
-                            <div className="flex items-start space-x-2">
-                              <span className="font-semibold text-green-600 dark:text-green-400">A:</span>
-                              <div>
-                                <p className="text-gray-600 dark:text-gray-400">{qa.answer}</p>
-                                <div className="text-sm text-gray-500 mt-1">
-                                  Answered by {qa.answeredBy} on {qa.answerDate}
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      )) : (
-                        <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-6 text-center">
-                          <p className="text-gray-500 dark:text-gray-400">No questions and answers available yet.</p>
-                        </div>
-                      )}
-                    </div>
-                  </div>
+
                 </div>
               </TabsContent>
 
