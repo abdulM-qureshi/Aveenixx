@@ -815,8 +815,8 @@ export default function ProductDetailPage() {
         description: `${quantity} x ${product?.name || 'Product'} added to your cart`,
       });
       
-      // Navigate directly to checkout page
-      setLocation('/checkout');
+      // Navigate directly to quick checkout page
+      setLocation('/checkout/quick');
       
     } catch (error) {
       console.error('Buy now error:', error);
