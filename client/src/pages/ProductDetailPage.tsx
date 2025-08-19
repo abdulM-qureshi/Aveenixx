@@ -3242,10 +3242,8 @@ export default function ProductDetailPage() {
             const amazonCrossSells = product?.platformSpecificData?.woocommerce?.cross_sell_ids || [];
             const hasAmazonCrossSells = amazonCrossSells.length > 0;
             
-            // Filter different category products for cross-selling
-            const crossSellRecommendations = (relatedProducts || []).filter(p => 
-              p.category !== product?.category && p.id !== product?.id
-            ).slice(0, 5);
+            // Use same products as Related Products for cross-selling consistency
+            const crossSellRecommendations = (relatedProducts || []).slice(0, 5);
             
             return (
               <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
