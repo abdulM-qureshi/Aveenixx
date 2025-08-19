@@ -306,14 +306,14 @@ export default function QuickCheckoutPage() {
             <div className="lg:col-span-2 space-y-6">
               
               {/* Contact Information */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+              <Card className="bg-white dark:bg-gray-800 border-0 shadow-lg rounded-xl">
+                <CardHeader className="pb-6">
+                  <CardTitle className="flex items-center gap-3 text-lg font-semibold">
                     <MapPin className="w-5 h-5" />
                     Contact Information
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
                   <div>
                     <Label htmlFor="email">Email Address *</Label>
                     <Input
@@ -329,14 +329,14 @@ export default function QuickCheckoutPage() {
               </Card>
 
               {/* Shipping Address */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+              <Card className="bg-white dark:bg-gray-800 border-0 shadow-lg rounded-xl">
+                <CardHeader className="pb-6">
+                  <CardTitle className="flex items-center gap-3 text-lg font-semibold">
                     <Truck className="w-5 h-5" />
                     Shipping Address
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <Label htmlFor="fullName">Full Name *</Label>
@@ -404,9 +404,9 @@ export default function QuickCheckoutPage() {
               </Card>
 
               {/* Shipping Method */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+              <Card className="bg-white dark:bg-gray-800 border-0 shadow-lg rounded-xl">
+                <CardHeader className="pb-6">
+                  <CardTitle className="flex items-center gap-3 text-lg font-semibold">
                     <Clock className="w-5 h-5" />
                     Shipping Method
                   </CardTitle>
@@ -417,19 +417,19 @@ export default function QuickCheckoutPage() {
                     onValueChange={(value) => updateFormData('shippingMethod', value)}
                   >
                     {shippingOptions.map((option) => (
-                      <div key={option.id} className="flex items-center space-x-2 p-3 border rounded-lg">
+                      <div key={option.id} className="flex items-center space-x-3 p-4 border border-gray-200 dark:border-gray-600 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-primary transition-all duration-200">
                         <RadioGroupItem value={option.id} id={option.id} />
                         <div className="flex-1 flex justify-between items-center">
                           <div>
-                            <Label htmlFor={option.id}>{option.name}</Label>
-                            <p className="text-sm text-gray-500">{option.time}</p>
-                            <p className="text-xs text-gray-400">{option.description}</p>
+                            <Label htmlFor={option.id} className="font-medium text-base">{option.name}</Label>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">{option.time}</p>
+                            <p className="text-xs text-gray-500 dark:text-gray-500">{option.description}</p>
                           </div>
                           <div className="text-right">
                             {option.id === 'standard' && calculateSubtotal() > 50 ? (
-                              <span className="text-green-600 font-medium">FREE</span>
+                              <span className="text-green-600 dark:text-green-400 font-bold text-lg">FREE</span>
                             ) : (
-                              <span className="font-medium">${option.price.toFixed(2)}</span>
+                              <span className="font-semibold text-lg">${option.price.toFixed(2)}</span>
                             )}
                           </div>
                         </div>
@@ -440,30 +440,30 @@ export default function QuickCheckoutPage() {
               </Card>
 
               {/* Payment Method */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+              <Card className="bg-white dark:bg-gray-800 border-0 shadow-lg rounded-xl">
+                <CardHeader className="pb-6">
+                  <CardTitle className="flex items-center gap-3 text-lg font-semibold">
                     <CreditCard className="w-5 h-5" />
                     Payment Method
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
                   <RadioGroup 
                     value={formData.paymentMethod} 
                     onValueChange={(value) => updateFormData('paymentMethod', value)}
                   >
                     {paymentMethods.map((method) => (
-                      <div key={method.id} className="flex items-center space-x-2 p-3 border rounded-lg">
+                      <div key={method.id} className="flex items-center space-x-3 p-4 border border-gray-200 dark:border-gray-600 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-primary transition-all duration-200">
                         <RadioGroupItem value={method.id} id={method.id} />
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-4">
                           {typeof method.icon === 'string' ? (
                             <span className="text-2xl">{method.icon}</span>
                           ) : (
                             <method.icon className="w-6 h-6" />
                           )}
                           <div>
-                            <Label htmlFor={method.id}>{method.name}</Label>
-                            <p className="text-sm text-gray-500">{method.description}</p>
+                            <Label htmlFor={method.id} className="font-medium text-base">{method.name}</Label>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">{method.description}</p>
                           </div>
                         </div>
                       </div>
@@ -471,7 +471,7 @@ export default function QuickCheckoutPage() {
                   </RadioGroup>
 
                   {formData.paymentMethod === 'card' && (
-                    <div className="space-y-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                    <div className="space-y-6 p-6 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-600">
                       <div className="grid grid-cols-2 gap-4">
                         <div className="col-span-2">
                           <Label htmlFor="cardNumber">Card Number</Label>
@@ -503,11 +503,11 @@ export default function QuickCheckoutPage() {
 
             {/* Right Column - Order Summary */}
             <div className="lg:col-span-1">
-              <Card className="sticky top-4">
-                <CardHeader>
-                  <CardTitle>Order Summary</CardTitle>
+              <Card className="sticky top-4 bg-white dark:bg-gray-800 border-0 shadow-lg rounded-xl">
+                <CardHeader className="pb-6">
+                  <CardTitle className="text-lg font-semibold">Order Summary</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
                   {/* Products */}
                   {useFullCart ? (
                     /* Full Cart Display */
@@ -604,31 +604,33 @@ export default function QuickCheckoutPage() {
                   <Separator />
 
                   {/* Order totals */}
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Subtotal</span>
-                      <span>${calculateSubtotal().toFixed(2)}</span>
+                  <div className="space-y-4">
+                    <div className="flex justify-between text-base">
+                      <span className="text-gray-700 dark:text-gray-300">Subtotal</span>
+                      <span className="font-semibold">${calculateSubtotal().toFixed(2)}</span>
                     </div>
-                    <div className="flex justify-between text-sm">
-                      <span>Shipping</span>
-                      <span>{calculateShippingCost() > 0 ? `$${calculateShippingCost().toFixed(2)}` : 'FREE'}</span>
+                    <div className="flex justify-between text-base">
+                      <span className="text-gray-700 dark:text-gray-300">Shipping</span>
+                      <span className="font-semibold">{calculateShippingCost() > 0 ? `$${calculateShippingCost().toFixed(2)}` : (
+                        <span className="text-green-600 dark:text-green-400 font-bold">FREE</span>
+                      )}</span>
                     </div>
-                    <div className="flex justify-between text-sm">
-                      <span>Tax</span>
-                      <span>${calculateTax().toFixed(2)}</span>
+                    <div className="flex justify-between text-base">
+                      <span className="text-gray-700 dark:text-gray-300">Tax</span>
+                      <span className="font-semibold">${calculateTax().toFixed(2)}</span>
                     </div>
-                    <Separator />
-                    <div className="flex justify-between font-bold text-lg">
+                    <Separator className="my-4" />
+                    <div className="flex justify-between font-bold text-xl text-gray-900 dark:text-white">
                       <span>Total</span>
-                      <span>${calculateTotal().toFixed(2)}</span>
+                      <span className="text-2xl text-primary">${calculateTotal().toFixed(2)}</span>
                     </div>
                   </div>
 
                   {/* Security badge */}
-                  <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
-                    <div className="flex items-center gap-2 text-blue-700 dark:text-blue-300">
-                      <Shield className="w-4 h-4" />
-                      <span className="text-xs">Secure checkout protected by SSL</span>
+                  <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-200 dark:border-blue-700">
+                    <div className="flex items-center gap-3 text-blue-700 dark:text-blue-300">
+                      <Shield className="w-5 h-5" />
+                      <span className="text-sm font-medium">Secure checkout protected by SSL</span>
                     </div>
                   </div>
 
@@ -636,7 +638,7 @@ export default function QuickCheckoutPage() {
                   <Button 
                     onClick={handleSubmit}
                     disabled={isProcessing || createOrderMutation.isPending}
-                    className="w-full bg-yellow-500 hover:bg-yellow-600"
+                    className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold h-12 text-base rounded-xl shadow-lg hover:shadow-xl transition-all duration-200"
                   >
                     {isProcessing || createOrderMutation.isPending ? (
                       'Processing...'
