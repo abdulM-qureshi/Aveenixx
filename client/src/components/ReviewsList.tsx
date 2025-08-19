@@ -151,76 +151,84 @@ export function ReviewsList({ productId, reviews = [] }: ReviewsListProps) {
       </Card>
 
       {/* Enhanced Reviews List */}
-      <div className="space-y-6">
+      <div className="space-y-4">
         {filteredAndSortedReviews.map((review) => (
           <Card 
             key={review.id} 
-            className="border-2 border-gray-100 dark:border-gray-800 hover:border-yellow-200 dark:hover:border-yellow-800 transition-all duration-200 hover:shadow-lg"
+            className="border border-gray-200 dark:border-gray-700 hover:border-yellow-300 dark:hover:border-yellow-600 transition-all duration-200 hover:shadow-md"
           >
-            <CardContent className="p-6">
-              {/* Enhanced Review Header */}
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-md">
-                    <User className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center flex-wrap gap-2 mb-2">
-                      <span className="font-semibold text-lg text-gray-900 dark:text-white">
-                        {review.reviewerName}
+            <CardContent className="p-4">
+              {/* Compact Review Header */}
+              <div className="flex items-start gap-3 mb-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                  {review.reviewerName ? review.reviewerName.charAt(0).toUpperCase() : 'U'}
+                </div>
+                <div className="flex-1 min-w-0">
+                  {/* Top Row: Name, Badges, Date */}
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-semibold text-gray-900 dark:text-white text-sm">
+                        {review.reviewerName || 'Anonymous'}
                       </span>
                       {review.isVerifiedPurchase && (
-                        <Badge 
-                          variant="secondary" 
-                          className="text-xs bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400 border border-green-200 dark:border-green-800"
-                        >
+                        <Badge className="text-xs bg-green-100 text-green-700 hover:bg-green-100 border-green-200">
                           <CheckCircle className="w-3 h-3 mr-1" />
-                          Verified Purchase
+                          Verified
                         </Badge>
                       )}
                       {review.platformSpecificData?.hasPhotos && (
-                        <Badge 
-                          variant="secondary" 
-                          className="text-xs bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400 border border-blue-200 dark:border-blue-800"
-                        >
+                        <Badge className="text-xs bg-blue-100 text-blue-700 hover:bg-blue-100 border-blue-200">
                           <Camera className="w-3 h-3 mr-1" />
                           Photos
                         </Badge>
                       )}
                     </div>
-                    <div className="flex items-center space-x-3">
-                      <div className="flex">
-                        {[1, 2, 3, 4, 5].map((star) => (
-                          <Star
-                            key={star}
-                            className={`w-5 h-5 ${
-                              star <= review.rating
-                                ? 'text-yellow-400 fill-yellow-400'
-                                : 'text-gray-300 dark:text-gray-600'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <span className="text-sm font-medium text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded-md">
-                        {new Date(review.reviewDate).toLocaleDateString('en-US', { 
-                          year: 'numeric', 
-                          month: 'short', 
-                          day: 'numeric' 
-                        })}
-                      </span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                      {review.reviewDate && !isNaN(new Date(review.reviewDate).getTime()) 
+                        ? new Date(review.reviewDate).toLocaleDateString('en-US', { 
+                            month: 'short', 
+                            day: 'numeric',
+                            year: 'numeric'
+                          })
+                        : 'Recent'
+                      }
+                    </span>
+                  </div>
+                  
+                  {/* Rating Row */}
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="flex">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <Star
+                          key={star}
+                          className={`w-4 h-4 ${
+                            star <= review.rating
+                              ? 'text-yellow-400 fill-yellow-400'
+                              : 'text-gray-300 dark:text-gray-600'
+                          }`}
+                        />
+                      ))}
                     </div>
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      {review.rating}/5
+                    </span>
                   </div>
                 </div>
               </div>
 
-            {/* Review Content */}
-            <div className="mb-4">
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                {review.content}
-              </p>
-            </div>
-
-
+              {/* Review Content */}
+              <div className="ml-13">
+                <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-sm">
+                  {review.content || 'This customer left a rating without written feedback.'}
+                </p>
+                
+                {/* Show more for long reviews */}
+                {review.content && review.content.length > 200 && (
+                  <button className="text-yellow-600 hover:text-yellow-700 text-xs mt-2 font-medium">
+                    Read more
+                  </button>
+                )}
+              </div>
             </CardContent>
           </Card>
         ))}
@@ -228,10 +236,25 @@ export function ReviewsList({ productId, reviews = [] }: ReviewsListProps) {
 
       {/* Load More Reviews */}
       {filteredAndSortedReviews.length < reviews.length && (
-        <div className="text-center pt-4">
-          <Button variant="outline" className="px-6">
-            Load More Reviews
+        <div className="text-center pt-6">
+          <Button variant="outline" className="px-6 py-2 border-yellow-300 text-yellow-700 hover:bg-yellow-50 dark:border-yellow-600 dark:text-yellow-400 dark:hover:bg-yellow-900/20">
+            Load More Reviews ({reviews.length - filteredAndSortedReviews.length} remaining)
           </Button>
+        </div>
+      )}
+      
+      {/* No Results Message */}
+      {filteredAndSortedReviews.length === 0 && reviews.length > 0 && (
+        <div className="text-center py-8">
+          <div className="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+            <Search className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+            <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+              No reviews match your filters
+            </h3>
+            <p className="text-gray-600 dark:text-gray-400">
+              Try adjusting your search terms or filter criteria
+            </p>
+          </div>
         </div>
       )}
     </div>
