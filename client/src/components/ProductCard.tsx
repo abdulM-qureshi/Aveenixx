@@ -282,8 +282,8 @@ export default function ProductCard({
         <div className="aspect-[4/4] max-h-[220px] relative overflow-hidden bg-gray-100 dark:bg-gray-800">
           {/* Loading placeholder */}
           {!imageLoaded && !imageError && (
-            <div className="absolute inset-0 bg-gray-200 dark:bg-gray-700 animate-pulse flex items-center justify-center">
-              <div className="w-16 h-16 bg-gray-300 dark:bg-gray-600 rounded-full animate-pulse"></div>
+            <div className="absolute inset-0 bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
+              <div className="w-12 h-12 bg-gray-300 dark:bg-gray-600 rounded animate-pulse"></div>
             </div>
           )}
           
@@ -297,27 +297,31 @@ export default function ProductCard({
             </div>
           )}
           
-          {/* Main Product Image - load immediately on mobile, lazy load on desktop */}
-          {(hasIntersected || (typeof window !== 'undefined' && window.innerWidth <= 768)) && (
-            <img 
-              src={product.imageUrl} 
-              alt={product.name} 
-              loading={(typeof window !== 'undefined' && window.innerWidth <= 768) ? "eager" : "lazy"}
-              onLoad={() => setImageLoaded(true)}
-              onError={() => setImageError(true)}
-              style={{ 
-                WebkitBackfaceVisibility: 'hidden',
-                backfaceVisibility: 'hidden',
-                WebkitTransform: 'translate3d(0,0,0)',
-                transform: 'translate3d(0,0,0)'
-              }}
-              className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 hw-accel ${
-                isHovered ? 'scale-110 brightness-110' : 'scale-100'
-              } ${
-                imageLoaded && !imageError ? 'opacity-100' : 'opacity-0'
-              }`}
-            />
-          )}
+          {/* Main Product Image - Always load for recommendation sections */}
+          <img 
+            src={product.imageUrl || '/placeholder-image.jpg'} 
+            alt={product.name} 
+            loading="eager"
+            onLoad={() => {
+              console.log('Image loaded successfully:', product.imageUrl);
+              setImageLoaded(true);
+            }}
+            onError={(e) => {
+              console.log('Image failed to load:', product.imageUrl, e);
+              setImageError(true);
+            }}
+            style={{ 
+              WebkitBackfaceVisibility: 'hidden',
+              backfaceVisibility: 'hidden',
+              WebkitTransform: 'translate3d(0,0,0)',
+              transform: 'translate3d(0,0,0)'
+            }}
+            className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 hw-accel ${
+              isHovered ? 'scale-110 brightness-110' : 'scale-100'
+            } ${
+              imageLoaded && !imageError ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
 
           {/* Tier 1 Enhancement: Additional Images Gallery (3-4 max) */}
           {hasIntersected && isHovered && (product.imageUrl2 || product.imageUrl3 || product.imageUrl4) && (
