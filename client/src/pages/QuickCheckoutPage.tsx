@@ -624,7 +624,7 @@ export default function QuickCheckoutPage() {
                     <Separator className="my-4" />
                     <div className="flex justify-between font-bold text-xl text-gray-900 dark:text-white">
                       <span>Total</span>
-                      <span className="text-2xl text-gray-900 dark:text-white">${calculateTotal().toFixed(2)}</span>
+                      <span className="text-2xl" style={{ color: 'var(--primary-color)' }}>${calculateTotal().toFixed(2)}</span>
                     </div>
                   </div>
 
@@ -640,7 +640,13 @@ export default function QuickCheckoutPage() {
                   <Button 
                     onClick={handleSubmit}
                     disabled={isProcessing || createOrderMutation.isPending}
-                    className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold h-12 text-base rounded-xl shadow-lg hover:shadow-xl transition-all duration-200"
+                    className="w-full font-semibold h-12 text-base rounded-xl shadow-lg hover:shadow-xl transition-all duration-200"
+                    style={{ 
+                      backgroundColor: 'var(--primary-color)', 
+                      color: 'var(--primary-foreground)',
+                    }}
+                    onMouseEnter={(e) => e.target.style.backgroundColor = 'var(--primary-color-dark)'}
+                    onMouseLeave={(e) => e.target.style.backgroundColor = 'var(--primary-color)'}
                   >
                     {isProcessing || createOrderMutation.isPending ? (
                       'Processing...'
