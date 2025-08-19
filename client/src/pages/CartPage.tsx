@@ -242,7 +242,7 @@ function CartContent() {
           <p className="text-gray-600 dark:text-gray-400 mb-8">Discover amazing products and start shopping!</p>
           <Button 
             onClick={() => navigate("/")}
-            className="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-8 py-3"
+            className="bg-[#FACC15] hover:bg-[#F59E0B] text-black font-semibold px-8 py-3"
           >
             Continue Shopping
           </Button>
@@ -275,9 +275,9 @@ function CartContent() {
         )}
       </div>
       
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
         {/* Cart Items */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-3">
           
           {/* Affiliate/External Products Section */}
           {affiliateProducts.length > 0 && (
@@ -294,28 +294,28 @@ function CartContent() {
               
               {affiliateProducts.map((item: any) => (
                 <Card key={item.id} className="overflow-hidden bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700">
-                  <CardContent className="p-4 sm:p-6">
-                    <div className="flex items-start gap-3 sm:gap-4">
+                  <CardContent className="p-3 sm:p-4">
+                    <div className="flex items-start gap-3">
                       <Link href={`/product/${item.productId || item.id}`} className="flex-shrink-0">
                         <img 
                           src={item.image} 
                           alt={item.name} 
-                          className="w-16 sm:w-20 md:w-24 h-16 sm:h-20 md:h-24 object-cover rounded-lg hover:opacity-80 transition-opacity" 
+                          className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-md hover:opacity-80 transition-opacity" 
                         />
                       </Link>
                       
                       <div className="flex-1 min-w-0">
                         <Link href={`/product/${item.productId || item.id}`} className="block hover:text-blue-600 transition-colors">
-                          <h4 className="font-semibold text-base sm:text-lg text-gray-900 dark:text-white mb-1 line-clamp-2">{item.name}</h4>
+                          <h4 className="font-semibold text-sm sm:text-base text-gray-900 dark:text-white mb-1 line-clamp-2">{item.name}</h4>
                         </Link>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{item.brand || 'Brand'}</p>
+                        <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">{item.brand || 'Brand'}</p>
                         
-                        <div className="flex items-center gap-2 mb-3">
-                          <span className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="text-base font-bold text-gray-900 dark:text-white">
                             ${item.price.toFixed(2)}
                           </span>
                           {item.sourcePlatform && (
-                            <Badge variant="outline" className="text-xs">
+                            <Badge variant="outline" className="text-xs px-2 py-0.5">
                               From {item.sourcePlatform}
                             </Badge>
                           )}
@@ -352,9 +352,9 @@ function CartContent() {
               ))}
               
               {/* Separator */}
-              <div className="flex items-center my-6">
+              <div className="flex items-center my-4">
                 <div className="flex-1 h-px bg-gray-300 dark:bg-gray-600"></div>
-                <div className="px-4 text-sm text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-900">
+                <div className="px-3 text-xs text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-900">
                   Aveenix Products
                 </div>
                 <div className="flex-1 h-px bg-gray-300 dark:bg-gray-600"></div>
@@ -367,28 +367,28 @@ function CartContent() {
             <div className="space-y-4">
               {regularProducts.map((item: any) => (
                 <Card key={item.id} className="overflow-hidden bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardContent className="p-4 sm:p-6">
-                <div className="flex items-start gap-3 sm:gap-4">
+              <CardContent className="p-3 sm:p-4">
+                <div className="flex items-start gap-3">
                   <Link href={`/product/${item.productId || item.id}`} className="flex-shrink-0">
                     <img 
                       src={item.image} 
                       alt={item.name} 
-                      className="w-16 sm:w-20 md:w-24 h-16 sm:h-20 md:h-24 object-cover rounded-lg hover:opacity-80 transition-opacity" 
+                      className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-md hover:opacity-80 transition-opacity" 
                     />
                   </Link>
                   
                   <div className="flex-1 min-w-0">
                     <Link href={`/product/${item.productId || item.id}`} className="block hover:text-yellow-600 transition-colors">
-                      <h3 className="font-semibold text-base sm:text-lg text-gray-900 dark:text-white mb-1 line-clamp-2">{item.name}</h3>
+                      <h3 className="font-semibold text-sm sm:text-base text-gray-900 dark:text-white mb-1 line-clamp-2">{item.name}</h3>
                     </Link>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{item.brand || 'Brand'}</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">{item.brand || 'Brand'}</p>
                     
-                    <div className="flex flex-wrap gap-2 sm:gap-4 text-sm text-gray-600 dark:text-gray-400 mb-2 sm:mb-3">
+                    <div className="flex flex-wrap gap-2 text-xs text-gray-600 dark:text-gray-400 mb-2">
                       {item.color && <span>Color: {item.color}</span>}
                       {item.size && <span>Size: {item.size}</span>}
                     </div>
                     
-                    <div className="flex items-center gap-2 mb-2 sm:mb-3">
+                    <div className="flex items-center gap-2 mb-2">
                       <span className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
                         ${item.price.toFixed(2)}
                       </span>
@@ -404,14 +404,14 @@ function CartContent() {
                       )}
                     </div>
                     
-                    <div className="flex flex-wrap items-center gap-2 mb-2 sm:mb-3">
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
                       {item.inStock ? (
-                        <Badge className="bg-green-100 text-green-800 text-xs">
+                        <Badge className="bg-green-100 text-green-800 text-xs px-2 py-0.5">
                           <CheckCircle className="w-3 h-3 mr-1" />
-                          In Stock ({item.stockCount} available)
+                          In Stock
                         </Badge>
                       ) : (
-                        <Badge className="bg-red-100 text-red-800 text-xs">
+                        <Badge className="bg-red-100 text-red-800 text-xs px-2 py-0.5">
                           <AlertCircle className="w-3 h-3 mr-1" />
                           Out of Stock
                         </Badge>
@@ -422,29 +422,29 @@ function CartContent() {
                       </span>
                     </div>
                     
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                      <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1">
                         <Button
                           variant="outline"
                           size="sm"
                           onClick={() => updateQuantity(item.id, -1)}
                           disabled={item.quantity <= 1}
-                          className="w-8 h-8 p-0"
+                          className="w-7 h-7 p-0"
                         >
-                          <Minus className="w-4 h-4" />
+                          <Minus className="w-3 h-3" />
                         </Button>
-                        <span className="w-8 text-center font-medium text-sm">{item.quantity}</span>
+                        <span className="min-w-[1.5rem] text-center font-medium text-sm px-2">{item.quantity}</span>
                         <Button
                           variant="outline"
                           size="sm"
                           onClick={() => updateQuantity(item.id, 1)}
-                          className="w-8 h-8 p-0"
+                          className="w-7 h-7 p-0"
                         >
-                          <Plus className="w-4 h-4" />
+                          <Plus className="w-3 h-3" />
                         </Button>
                       </div>
                       
-                      <div className="flex items-center gap-1 sm:gap-2">
+                      <div className="flex items-center gap-1">
                         <Button
                           variant="ghost"
                           size="sm"
@@ -514,12 +514,12 @@ function CartContent() {
 
         {/* Order Summary */}
         <div className="lg:col-span-1">
-          <div className="sticky top-4 space-y-4 sm:space-y-6">
+          <div className="sticky top-4 space-y-3">
             {/* Promo Code */}
             <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader className="pb-3">
-                <CardTitle className="flex items-center text-base sm:text-lg">
-                  <Tag className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
+              <CardHeader className="pb-2">
+                <CardTitle className="flex items-center text-sm sm:text-base">
+                  <Tag className="w-4 h-4 mr-2" />
                   Promo Code
                 </CardTitle>
               </CardHeader>
@@ -557,17 +557,17 @@ function CartContent() {
 
             {/* Shipping Calculator */}
             <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader className="pb-3">
-                <CardTitle className="flex items-center justify-between text-base sm:text-lg">
+              <CardHeader className="pb-2">
+                <CardTitle className="flex items-center justify-between text-sm sm:text-base">
                   <div className="flex items-center">
-                    <Truck className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
+                    <Truck className="w-4 h-4 mr-2" />
                     Shipping
                   </div>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => setShowShippingCalc(!showShippingCalc)}
-                    className="text-sm"
+                    className="text-xs"
                   >
                     {showShippingCalc ? 'Hide' : 'Calculate'}
                   </Button>
@@ -611,11 +611,11 @@ function CartContent() {
 
             {/* Order Summary */}
             <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader className="pb-3">
-                <CardTitle className="text-base sm:text-lg">Order Summary</CardTitle>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm sm:text-base">Order Summary</CardTitle>
               </CardHeader>
               <CardContent className="pt-0">
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <div className="flex justify-between text-sm sm:text-base">
                     <span>Subtotal ({cart.length} items):</span>
                     <span className="font-medium">${subtotal.toFixed(2)}</span>
@@ -653,10 +653,10 @@ function CartContent() {
                   </div>
                 </div>
                 
-                <div className="mt-4 sm:mt-6 space-y-2 sm:space-y-3">
+                <div className="mt-3 space-y-2">
                   <Button 
                     onClick={() => navigate("/checkout/quick")}
-                    className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-3 text-sm sm:text-base"
+                    className="w-full bg-[#FACC15] hover:bg-[#F59E0B] text-black font-semibold py-3 text-sm sm:text-base"
                   >
                     Proceed to Checkout
                     <ArrowRight className="w-4 h-4 ml-2" />
