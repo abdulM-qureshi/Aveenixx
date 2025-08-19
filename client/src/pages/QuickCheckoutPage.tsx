@@ -278,7 +278,7 @@ export default function QuickCheckoutPage() {
   return (
     <MainEcommerceLayout>
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
-        <div className="max-w-6xl mx-auto px-4">
+        <div className="max-w-full md:max-w-[1500px] mx-auto px-3 sm:px-4">
           {/* Header */}
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-4">
