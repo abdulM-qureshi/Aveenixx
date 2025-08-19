@@ -49,17 +49,19 @@ interface QuickCheckoutFormData {
   sameAsBilling: boolean;
 }
 
+// Shipping options would typically be fetched from API in a real application
 const shippingOptions = [
   { id: "standard", name: "Standard Shipping", price: 9.99, time: "5-7 business days", description: "Free on orders over $50" },
   { id: "express", name: "Express Shipping", price: 19.99, time: "2-3 business days", description: "Faster delivery" },
   { id: "overnight", name: "Overnight Shipping", price: 29.99, time: "1 business day", description: "Next day delivery" }
 ];
 
+// Payment methods would typically be fetched from API based on merchant configuration
 const paymentMethods = [
   { id: "card", name: "Credit/Debit Card", icon: CreditCard, description: "Visa, Mastercard, American Express" },
-  { id: "paypal", name: "PayPal", icon: "💳", description: "Pay with your PayPal account" },
-  { id: "apple", name: "Apple Pay", icon: "🍎", description: "Touch ID or Face ID" },
-  { id: "google", name: "Google Pay", icon: "🌐", description: "Pay with Google" }
+  { id: "paypal", name: "PayPal", icon: CreditCard, description: "Pay with your PayPal account" },
+  { id: "apple", name: "Apple Pay", icon: CreditCard, description: "Touch ID or Face ID" },
+  { id: "google", name: "Google Pay", icon: CreditCard, description: "Pay with Google" }
 ];
 
 export default function QuickCheckoutPage() {
@@ -344,7 +346,7 @@ export default function QuickCheckoutPage() {
                         id="fullName"
                         value={formData.shippingAddress.fullName}
                         onChange={(e) => updateShippingAddress('fullName', e.target.value)}
-                        placeholder="John Doe"
+                        placeholder="Enter full name"
                         required
                       />
                     </div>
@@ -354,7 +356,7 @@ export default function QuickCheckoutPage() {
                         id="phone"
                         value={formData.shippingAddress.phone}
                         onChange={(e) => updateShippingAddress('phone', e.target.value)}
-                        placeholder="(555) 123-4567"
+                        placeholder="Phone number"
                       />
                     </div>
                   </div>
@@ -364,7 +366,7 @@ export default function QuickCheckoutPage() {
                       id="address"
                       value={formData.shippingAddress.address}
                       onChange={(e) => updateShippingAddress('address', e.target.value)}
-                      placeholder="123 Main Street"
+                      placeholder="Street address"
                       required
                     />
                   </div>
@@ -375,7 +377,7 @@ export default function QuickCheckoutPage() {
                         id="city"
                         value={formData.shippingAddress.city}
                         onChange={(e) => updateShippingAddress('city', e.target.value)}
-                        placeholder="New York"
+                        placeholder="City"
                         required
                       />
                     </div>
@@ -385,7 +387,7 @@ export default function QuickCheckoutPage() {
                         id="state"
                         value={formData.shippingAddress.state}
                         onChange={(e) => updateShippingAddress('state', e.target.value)}
-                        placeholder="NY"
+                        placeholder="State"
                         required
                       />
                     </div>
@@ -395,7 +397,7 @@ export default function QuickCheckoutPage() {
                         id="zipCode"
                         value={formData.shippingAddress.zipCode}
                         onChange={(e) => updateShippingAddress('zipCode', e.target.value)}
-                        placeholder="10001"
+                        placeholder="ZIP code"
                         required
                       />
                     </div>
@@ -477,7 +479,7 @@ export default function QuickCheckoutPage() {
                           <Label htmlFor="cardNumber">Card Number</Label>
                           <Input
                             id="cardNumber"
-                            placeholder="1234 5678 9012 3456"
+                            placeholder="Card number"
                           />
                         </div>
                         <div>
@@ -491,7 +493,7 @@ export default function QuickCheckoutPage() {
                           <Label htmlFor="cvv">CVV</Label>
                           <Input
                             id="cvv"
-                            placeholder="123"
+                            placeholder="CVV"
                           />
                         </div>
                       </div>
