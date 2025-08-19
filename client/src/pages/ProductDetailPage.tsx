@@ -3314,93 +3314,20 @@ export default function ProductDetailPage() {
                   Bundle Deal
                 </Badge>
               </div>
-              <Button 
-                variant="outline" 
-                size="sm" 
-                onClick={() => {
-                  const bundleProducts = relatedProducts.slice(0, 3);
-                  console.log('Adding bundle to cart:', bundleProducts.map(p => p.name));
-                }}
-              >
+              <Button variant="outline" size="sm" onClick={() => setLocation('/shop')}>
                 <Plus className="w-4 h-4 mr-1" />
                 Add Bundle to Cart
               </Button>
             </div>
             
-            <div className="text-sm text-gray-600 dark:text-gray-400 mb-6">
+            <div className="text-sm text-gray-600 dark:text-gray-400 mb-4">
               Customers frequently purchase these items together for better value
             </div>
 
-            {/* Bundle Display */}
-            <div className="flex flex-wrap items-center gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-              {/* Current Product */}
-              <div className="flex-1 min-w-[200px] text-center">
-                <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4">
-                  <img 
-                    src={product?.images?.[0] || product?.imageUrl || '/placeholder-image.jpg'} 
-                    alt={product?.name}
-                    className="w-20 h-20 object-cover mx-auto rounded mb-2"
-                  />
-                  <p className="font-medium text-sm text-gray-900 dark:text-white truncate">
-                    {product?.name}
-                  </p>
-                  <p className="text-lg font-bold text-green-600">
-                    ${product?.price}
-                  </p>
-                </div>
-              </div>
-
-              {/* Plus Symbol */}
-              <Plus className="w-6 h-6 text-gray-400 flex-shrink-0" />
-
-              {/* Bundle Products */}
-              {relatedProducts.slice(0, 2).map((bundleProduct, index) => (
-                <div key={bundleProduct.id} className="flex items-center">
-                  <div className="flex-1 min-w-[200px] text-center">
-                    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4">
-                      <img 
-                        src={bundleProduct?.images?.[0] || bundleProduct?.imageUrl || '/placeholder-image.jpg'} 
-                        alt={bundleProduct?.name}
-                        className="w-20 h-20 object-cover mx-auto rounded mb-2"
-                      />
-                      <p className="font-medium text-sm text-gray-900 dark:text-white truncate">
-                        {bundleProduct?.name}
-                      </p>
-                      <p className="text-lg font-bold text-green-600">
-                        ${bundleProduct?.price}
-                      </p>
-                    </div>
-                  </div>
-                  {index < 1 && <Plus className="w-6 h-6 text-gray-400 flex-shrink-0 ml-4" />}
-                </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+              {relatedProducts.slice(0, 5).map((bundleProduct) => (
+                <ProductCard key={bundleProduct.id} product={bundleProduct} />
               ))}
-
-              {/* Total Price */}
-              <div className="flex-1 min-w-[200px] text-center">
-                <div className="bg-gradient-to-r from-green-500 to-blue-500 text-white rounded-lg p-4">
-                  <p className="text-sm font-medium">Bundle Total</p>
-                  <p className="text-2xl font-bold">
-                    ${((parseFloat(product?.price || '0') + 
-                        relatedProducts.slice(0, 2).reduce((sum, p) => sum + parseFloat(p.price || '0'), 0)) * 0.95).toFixed(2)}
-                  </p>
-                  <p className="text-xs opacity-75">Save 5%</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Bundle Action */}
-            <div className="flex items-center justify-center mt-6">
-              <Button 
-                size="lg" 
-                className="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white px-8"
-                onClick={() => {
-                  const bundleProducts = [product, ...relatedProducts.slice(0, 2)];
-                  console.log('Adding complete bundle to cart:', bundleProducts.map(p => p?.name));
-                }}
-              >
-                <ShoppingBag className="w-5 h-5 mr-2" />
-                Add Complete Bundle - Save 5%
-              </Button>
             </div>
           </div>
         </div>
