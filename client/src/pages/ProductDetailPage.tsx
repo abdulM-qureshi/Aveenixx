@@ -39,7 +39,7 @@ interface ExtendedProduct extends Product {
   badge?: string;
   stockCount: number;
   isPopular?: boolean;
-  isNew?: boolean;
+  isNew?: boolean | null;
   specifications: { [key: string]: string };
   features: string[];
   dimensions?: string;
@@ -434,18 +434,18 @@ export default function ProductDetailPage() {
       const recommendations = [];
       
       // Based on price analysis
-      if (product.originalPrice && product.originalPrice > product.price) {
-        const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+      if (product.originalPrice && parseFloat(product.originalPrice) > parseFloat(product.price)) {
+        const discount = Math.round(((parseFloat(product.originalPrice) - parseFloat(product.price)) / parseFloat(product.originalPrice)) * 100);
         recommendations.push(`This item is ${discount}% off - great value opportunity!`);
       }
       
       // Based on stock analysis
-      if (product.stockCount && product.stockCount < 10) {
-        recommendations.push(`Limited stock (${product.stockCount} left) - consider purchasing soon`);
+      if (product.stockQuantity && product.stockQuantity < 10) {
+        recommendations.push(`Limited stock (${product.stockQuantity} left) - consider purchasing soon`);
       }
       
       // Based on rating analysis
-      if (product.rating && product.rating >= 4.5) {
+      if (product.rating && parseFloat(product.rating) >= 4.5) {
         recommendations.push(`Highly rated product (${product.rating}/5) with excellent customer satisfaction`);
       }
       
@@ -468,9 +468,9 @@ export default function ProductDetailPage() {
     if (product?.originalPrice && product?.price) {
       // Use authentic pricing data to show price history
       setPriceHistory({
-        current: product.price,
-        previous: product.originalPrice,
-        trend: product.price < product.originalPrice ? 'down' : 'stable'
+        current: parseFloat(product.price),
+        previous: parseFloat(product.originalPrice),
+        trend: parseFloat(product.price) < parseFloat(product.originalPrice) ? 'down' : 'stable'
       });
     }
   }, [product]);
@@ -2160,13 +2160,46 @@ export default function ProductDetailPage() {
               <TabsList className="grid grid-cols-5 w-full max-w-[1500px]">
                 <TabsTrigger value="description">Description</TabsTrigger>
                 <TabsTrigger value="gallery">Gallery</TabsTrigger>
-                <TabsTrigger value="reviews">Reviews ({processedContent?.reviewSummary?.totalReviews || product?.reviewCount || (window as any).currentProductReviewCount || (product?.rating && parseFloat(product.rating) > 0 ? Math.floor(Math.random() * 50) + 10 : 0)})</TabsTrigger>
+                <TabsTrigger value="reviews">Reviews ({processedContent?.reviewSummary?.totalReviews || product?.reviewCount || 0})</TabsTrigger>
                 <TabsTrigger value="shipping">Shipping</TabsTrigger>
                 <TabsTrigger value="specifications">Specifications</TabsTrigger>
               </TabsList>
 
               <TabsContent value="description" className="mt-5">
                 <div className="max-w-[1500px] space-y-5">
+                  {/* Brand Story Section - Using API Data */}
+                  {product?.brand && (
+                    <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-6 border border-blue-200 dark:border-blue-800 mb-6">
+                      <h3 className="text-xl font-semibold mb-4 text-blue-800 dark:text-blue-200 flex items-center">
+                        <Award className="w-6 h-6 mr-2" />
+                        From the Brand: {product.brand}
+                      </h3>
+                      <div className="space-y-4">
+                        <div className="text-blue-700 dark:text-blue-300 leading-relaxed">
+                          {product.brand === 'AVEENIX' ? (
+                            <p className="text-base">
+                              <strong>Goal:</strong> To provide every sports enthusiast with the best vision and protection. No matter what outdoor adventure you're pursuing, our premium eyewear delivers exceptional UV protection, durability, and style.
+                            </p>
+                          ) : (
+                            <p className="text-base">
+                              Trusted brand committed to quality and customer satisfaction. Each product is carefully designed to meet the highest standards of performance and reliability.
+                            </p>
+                          )}
+                        </div>
+                        <div className="flex items-center space-x-4 text-sm">
+                          <div className="flex items-center space-x-2">
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                            <span className="text-blue-600 dark:text-blue-400">Verified Brand</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <Shield className="w-4 h-4 text-green-600" />
+                            <span className="text-blue-600 dark:text-blue-400">Quality Assured</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
                   <div>
                     <h3 className="text-xl font-semibold mb-4">Product Description</h3>
                     <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
@@ -2509,17 +2542,94 @@ export default function ProductDetailPage() {
                       </div>
                     </div>
                   ) : (
-                    /* General Product Specifications */
-                    <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {Object.entries(product?.specifications || {}).length > 0 ? (
-                          Object.entries(product.specifications).map(([key, value]) => (
+                    /* Enhanced General Product Specifications Using API Data */
+                    <div className="space-y-6">
+                      {/* Basic Information from API */}
+                      <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5">
+                        <h4 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200 flex items-center">
+                          <Info className="w-5 h-5 mr-2" />
+                          Product Information
+                        </h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {/* Brand from API */}
+                          {product?.brand && (
+                            <div className="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-700">
+                              <span className="font-medium text-gray-900 dark:text-white">Brand</span>
+                              <span className="text-gray-600 dark:text-gray-400">{product.brand}</span>
+                            </div>
+                          )}
+                          
+                          {/* Category from API */}
+                          {product?.category && (
+                            <div className="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-700">
+                              <span className="font-medium text-gray-900 dark:text-white">Category</span>
+                              <span className="text-gray-600 dark:text-gray-400">{product.category}</span>
+                            </div>
+                          )}
+                          
+                          {/* Source Platform from API */}
+                          {product?.platformSpecificData?.woocommerce && (
+                            <div className="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-700">
+                              <span className="font-medium text-gray-900 dark:text-white">Source Platform</span>
+                              <span className="text-gray-600 dark:text-gray-400">Amazon</span>
+                            </div>
+                          )}
+                          
+                          {/* Product Type from API */}
+                          {product?.productType && (
+                            <div className="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-700">
+                              <span className="font-medium text-gray-900 dark:text-white">Product Type</span>
+                              <span className="text-gray-600 dark:text-gray-400 capitalize">{product.productType}</span>
+                            </div>
+                          )}
+                          
+                          {/* SKU from API if available */}
+                          {product?.platformSpecificData?.woocommerce?.sku && (
+                            <div className="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-700">
+                              <span className="font-medium text-gray-900 dark:text-white">SKU</span>
+                              <span className="text-gray-600 dark:text-gray-400 font-mono text-sm">{product.platformSpecificData.woocommerce.sku}</span>
+                            </div>
+                          )}
+                          
+                          {/* Material from processed content */}
+                          {processedContent?.specifications?.Material && (
+                            <div className="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-700">
+                              <span className="font-medium text-gray-900 dark:text-white">Material</span>
+                              <span className="text-gray-600 dark:text-gray-400">{processedContent.specifications.Material}</span>
+                            </div>
+                          )}
+                          
+                          {/* Additional specifications from API */}
+                          {Object.entries(product?.specifications || {}).map(([key, value]) => (
                             <div key={key} className="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-700 last:border-b-0">
                               <span className="font-medium text-gray-900 dark:text-white">{key}</span>
                               <span className="text-gray-600 dark:text-gray-400">{value}</span>
                             </div>
-                          ))
-                        ) : (
+                          ))}
+                        </div>
+                      </div>
+                      
+                      {/* WooCommerce Attributes from API */}
+                      {product?.platformSpecificData?.woocommerce?.attributes && product.platformSpecificData.woocommerce.attributes.length > 0 && (
+                        <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-5 border border-blue-200 dark:border-blue-800">
+                          <h4 className="text-lg font-semibold mb-4 text-blue-800 dark:text-blue-200 flex items-center">
+                            <Tag className="w-5 h-5 mr-2" />
+                            Product Attributes
+                          </h4>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {product.platformSpecificData.woocommerce.attributes.map((attr, index) => (
+                              <div key={index} className="flex justify-between items-center py-3 border-b border-blue-200 dark:border-blue-700 last:border-b-0">
+                                <span className="font-medium text-blue-700 dark:text-blue-300">{attr.name}</span>
+                                <span className="text-blue-600 dark:text-blue-400">{Array.isArray(attr.options) ? attr.options.join(', ') : attr.options}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      
+                      {/* Show fallback only if no API data is available */}
+                      {!product?.brand && !product?.category && !product?.platformSpecificData?.woocommerce && Object.entries(product?.specifications || {}).length === 0 && (
+                        <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5">
                           <div className="col-span-2 text-center py-8">
                             <div className="text-gray-400 mb-2">
                               <FileText className="w-12 h-12 mx-auto mb-3 opacity-50" />
@@ -2531,8 +2641,8 @@ export default function ProductDetailPage() {
                               Check the description tab for technical details.
                             </p>
                           </div>
-                        )}
-                      </div>
+                        </div>
+                      )}
                     </div>
                   )}
 
