@@ -225,14 +225,14 @@ function CheckoutContent() {
         <div className="lg:col-span-2 space-y-4 sm:space-y-6">
           {/* Step 1: Account */}
           {currentStep === 1 && (
-            <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+            <Card className="bg-white dark:bg-gray-800 border-0 shadow-lg rounded-xl">
               <CardHeader className="pb-3 sm:pb-6">
-                <CardTitle className="flex items-center text-base sm:text-lg">
-                  <User className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-                  Account Information
+                <CardTitle className="flex items-center text-lg font-semibold">
+                  <User className="w-5 h-5 mr-3" />
+                  Contact Information
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4 sm:space-y-6 pt-0">
+              <CardContent className="space-y-6 pt-0">
                 {/* Guest vs Registered Toggle */}
                 <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
                   <Button
@@ -283,9 +283,10 @@ function CheckoutContent() {
                         />
                       </div>
                     </div>
-                    <div className="bg-blue-50 dark:bg-blue-900/20 p-3 sm:p-4 rounded-lg">
-                      <p className="text-sm text-blue-800 dark:text-blue-300">
-                        💡 Create an account to save your information and track orders easily.
+                    <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-200 dark:border-blue-700">
+                      <p className="text-sm text-blue-800 dark:text-blue-300 flex items-center">
+                        <AlertCircle className="w-4 h-4 mr-2" />
+                        Create an account to save your information and track orders easily.
                       </p>
                     </div>
                   </div>
@@ -335,14 +336,14 @@ function CheckoutContent() {
 
           {/* Step 2: Shipping */}
           {currentStep === 2 && (
-            <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader className="pb-3 sm:pb-6">
-                <CardTitle className="flex items-center text-base sm:text-lg">
-                  <MapPin className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-                  Shipping Information
+            <Card className="bg-white dark:bg-gray-800 border-0 shadow-lg rounded-xl">
+              <CardHeader className="pb-6">
+                <CardTitle className="flex items-center text-lg font-semibold">
+                  <MapPin className="w-5 h-5 mr-3" />
+                  Shipping Address
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4 sm:space-y-6 pt-0">
+              <CardContent className="space-y-6 pt-0">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <div>
                     <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">First Name</label>
@@ -427,10 +428,13 @@ function CheckoutContent() {
                 </div>
 
                 {/* Shipping Options */}
-                <div className="space-y-3 sm:space-y-4">
-                  <h3 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">Shipping Method</h3>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3 pt-4 border-t border-gray-200 dark:border-gray-600">
+                    <Truck className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Shipping Method</h3>
+                  </div>
                   {shippingOptions.map(option => (
-                    <div key={option.id} className="flex items-center justify-between p-3 sm:p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer">
+                    <div key={option.id} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-600 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-primary transition-all duration-200 cursor-pointer">
                       <div className="flex items-center gap-2 sm:gap-3 flex-1">
                         <input
                           type="radio"
@@ -477,19 +481,19 @@ function CheckoutContent() {
 
           {/* Step 3: Payment */}
           {currentStep === 3 && (
-            <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader className="pb-3 sm:pb-6">
-                <CardTitle className="flex items-center text-base sm:text-lg">
-                  <CreditCard className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
+            <Card className="bg-white dark:bg-gray-800 border-0 shadow-lg rounded-xl">
+              <CardHeader className="pb-6">
+                <CardTitle className="flex items-center text-lg font-semibold">
+                  <CreditCard className="w-5 h-5 mr-3" />
                   Payment Information
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4 sm:space-y-6 pt-0">
+              <CardContent className="space-y-6 pt-0">
                 {/* Payment Methods */}
-                <div className="space-y-3 sm:space-y-4">
-                  <h3 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">Payment Method</h3>
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Payment Method</h3>
                   {paymentMethods.map(method => (
-                    <div key={method.id} className="flex items-center justify-between p-3 sm:p-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer">
+                    <div key={method.id} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-600 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-primary transition-all duration-200 cursor-pointer">
                       <div className="flex items-center gap-2 sm:gap-3 flex-1">
                         <input
                           type="radio"
@@ -581,14 +585,14 @@ function CheckoutContent() {
 
           {/* Step 4: Review */}
           {currentStep === 4 && (
-            <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader className="pb-3 sm:pb-6">
-                <CardTitle className="flex items-center text-base sm:text-lg">
-                  <Eye className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
+            <Card className="bg-white dark:bg-gray-800 border-0 shadow-lg rounded-xl">
+              <CardHeader className="pb-6">
+                <CardTitle className="flex items-center text-lg font-semibold">
+                  <Eye className="w-5 h-5 mr-3" />
                   Review Your Order
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4 sm:space-y-6 pt-0">
+              <CardContent className="space-y-6 pt-0">
                 {/* Order Summary */}
                 <div className="space-y-3 sm:space-y-4">
                   <h3 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">Order Items</h3>
@@ -672,51 +676,55 @@ function CheckoutContent() {
         {/* Order Summary Sidebar */}
         <div className="lg:col-span-1">
           <div className="sticky top-4">
-            <Card className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-              <CardHeader className="pb-3">
-                <CardTitle className="text-base sm:text-lg">Order Summary</CardTitle>
+            <Card className="bg-white dark:bg-gray-800 border-0 shadow-lg rounded-xl">
+              <CardHeader className="pb-6">
+                <CardTitle className="text-lg font-semibold">Order Summary</CardTitle>
               </CardHeader>
               <CardContent className="pt-0">
-                <div className="space-y-3">
-                  <div className="flex justify-between text-sm sm:text-base">
-                    <span>Subtotal ({mockCartItems.length} items):</span>
-                    <span className="font-medium">${subtotal.toFixed(2)}</span>
+                <div className="space-y-4">
+                  <div className="flex justify-between text-base">
+                    <span className="text-gray-700 dark:text-gray-300">Subtotal ({mockCartItems.length} items):</span>
+                    <span className="font-semibold">${subtotal.toFixed(2)}</span>
                   </div>
-                  <div className="flex justify-between text-sm sm:text-base">
-                    <span>Shipping:</span>
-                    <span className="font-medium">{shippingCost === 0 ? 'FREE' : `$${shippingCost.toFixed(2)}`}</span>
+                  <div className="flex justify-between text-base">
+                    <span className="text-gray-700 dark:text-gray-300">Shipping:</span>
+                    <span className="font-semibold">{shippingCost === 0 ? (
+                      <span className="text-green-600 dark:text-green-400 font-bold">FREE</span>
+                    ) : (
+                      `$${shippingCost.toFixed(2)}`
+                    )}</span>
                   </div>
-                  <div className="flex justify-between text-sm sm:text-base">
-                    <span>Tax:</span>
-                    <span className="font-medium">${tax.toFixed(2)}</span>
+                  <div className="flex justify-between text-base">
+                    <span className="text-gray-700 dark:text-gray-300">Tax:</span>
+                    <span className="font-semibold">${tax.toFixed(2)}</span>
                   </div>
-                  <Separator />
-                  <div className="flex justify-between font-bold text-base sm:text-lg">
+                  <Separator className="my-4" />
+                  <div className="flex justify-between font-bold text-xl text-gray-900 dark:text-white">
                     <span>Total:</span>
-                    <span className="text-lg sm:text-xl">${total.toFixed(2)}</span>
+                    <span className="text-2xl text-primary">${total.toFixed(2)}</span>
                   </div>
                 </div>
 
                 {subtotal > 50 && selectedShipping === "standard" && (
-                  <div className="mt-4 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                    <p className="text-sm text-green-800 dark:text-green-300 flex items-center">
-                      <CheckCircle className="w-4 h-4 mr-1" />
+                  <div className="mt-6 p-4 bg-green-50 dark:bg-green-900/20 rounded-xl border border-green-200 dark:border-green-700">
+                    <p className="text-sm text-green-800 dark:text-green-300 flex items-center font-medium">
+                      <CheckCircle className="w-4 h-4 mr-2" />
                       You qualify for free shipping!
                     </p>
                   </div>
                 )}
 
-                <div className="mt-4 sm:mt-6 space-y-2">
-                  <div className="flex items-center text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-                    <Truck className="w-4 h-4 mr-2" />
-                    Estimated delivery: 
-                    <span className="ml-1 font-medium">
+                <div className="mt-6 space-y-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl">
+                  <div className="flex items-center text-sm text-gray-700 dark:text-gray-300">
+                    <Truck className="w-4 h-4 mr-3 text-primary" />
+                    <span>Estimated delivery: </span>
+                    <span className="ml-1 font-semibold text-gray-900 dark:text-white">
                       {selectedShippingOption?.time}
                     </span>
                   </div>
-                  <div className="flex items-center text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-                    <Calendar className="w-4 h-4 mr-2" />
-                    Order by 2 PM for same day processing
+                  <div className="flex items-center text-sm text-gray-700 dark:text-gray-300">
+                    <Calendar className="w-4 h-4 mr-3 text-primary" />
+                    <span>Order by 2 PM for same day processing</span>
                   </div>
                 </div>
               </CardContent>
