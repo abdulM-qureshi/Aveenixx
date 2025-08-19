@@ -1938,16 +1938,16 @@ export default function ProductDetailPage() {
                 {/* Trust Badges - Moved under price for better conversion */}
                 <div className="grid grid-cols-2 gap-2 p-2.5 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-700">
                   <div className="flex items-center space-x-2">
-                    <Shield className="w-4 h-4 text-green-600 dark:text-green-400" />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">Secure Payment</span>
+                    <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400" />
+                    <span className="text-sm text-gray-700 dark:text-gray-300">Verified Seller</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Truck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">Fast Shipping</span>
+                    <Award className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                    <span className="text-sm text-gray-700 dark:text-gray-300">Authentic Product</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <RotateCcw className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">30-Day Returns</span>
+                    <Zap className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                    <span className="text-sm text-gray-700 dark:text-gray-300">Quality Tested</span>
                   </div>
                   <div className="flex items-center space-x-2">
                     <CreditCard className="w-4 h-4 text-orange-600 dark:text-orange-400" />
