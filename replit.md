@@ -1,6 +1,29 @@
 # AVEENIX Hub - Unified SaaS + E-Commerce Platform
 
-## Recent Major Completion - Strategic Product Recommendation Reorganization (August 19, 2025)
+## Recent Major Completion - Authentication-Gated Cart System (August 19, 2025)
+**STATUS: COMPLETED** - Comprehensive authentication-gated cart system with affiliate/regular product separation
+
+**Key Achievements:**
+- **Universal Login Requirement**: Implemented authentication gates for ALL products (affiliate and regular) to enable customer data tracking for commission rewards
+- **Product Type Separation**: Enhanced cart interface to support affiliate/dropship product metadata (productType, affiliateUrl, sourcePlatform)
+- **Visual Cart Segregation**: Redesigned cart page with clear visual separation between external marketplace products and Aveenix products
+- **External Marketplace Integration**: External products display "Buy on [Platform]" buttons that redirect to original marketplaces (Amazon, AliExpress, etc.)
+- **Transparent Cart Process**: All products go through cart first for transparency, then redirect appropriately based on product type
+
+**Technical Implementation:**
+- Updated CartItem interface with productType, affiliateUrl, and sourcePlatform fields
+- Modified ProductDetailPage with authentication checks in handleAddToCart and handleBuyNow functions
+- Implemented LoginModal integration for unauthenticated users
+- Created cart page sections with blue-tinted cards for affiliate products and standard cards for regular products
+- Added visual separators and different button styling for external vs internal checkout flows
+
+**Business Logic:**
+- Login required for ALL products to track customer data for commission rewards system
+- Affiliate products show external buy buttons above grey line separator from regular Aveenix products
+- Mixed cart behavior: affiliate products redirect to parent sites, regular products use Aveenix checkout
+- Logout mid-session requires re-login but parent site tracking continues via cookies
+
+## Previous Major Completion - Strategic Product Recommendation Reorganization (August 19, 2025)
 **STATUS: COMPLETED** - Comprehensive product recommendation sections restructured and optimized for conversion
 
 **Key Achievements:**
