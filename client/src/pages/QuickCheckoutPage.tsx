@@ -624,7 +624,7 @@ export default function QuickCheckoutPage() {
                     <Separator className="my-4" />
                     <div className="flex justify-between font-bold text-xl text-gray-900 dark:text-white">
                       <span>Total</span>
-                      <span className="text-2xl text-primary">${calculateTotal().toFixed(2)}</span>
+                      <span className="text-2xl">${calculateTotal().toFixed(2)}</span>
                     </div>
                   </div>
 
