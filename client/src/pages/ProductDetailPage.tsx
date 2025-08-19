@@ -799,53 +799,32 @@ export default function ProductDetailPage() {
     
     setIsBuyingNow(true);
     
-    // Show options for Buy Now
-    const userChoice = confirm("Quick Checkout or Add to Cart?\n\nOK = Quick Checkout (fastest)\nCancel = Add to Cart (edit quantities)");
-    
-    if (userChoice) {
-      // Quick Checkout Path
-      const buyNowProduct = {
+    try {
+      // Add to cart first
+      await addToCart({
         id: product.id,
         name: product.name,
-        price: currentPrice || product.price,
-        image: product.images?.[currentImageIndex] || product.images?.[0] || product.image,
-        quantity: quantity,
-        brand: product.brand,
-        category: product.category
-      };
+        price: parseFloat(currentPrice.toString()),
+        image: product.images?.[0] || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&crop=center',
+        sku: product.sku,
+        brand: product.brand
+      }, quantity);
       
-      // Store in session storage for checkout pages
-      sessionStorage.setItem('buyNowProduct', JSON.stringify(buyNowProduct));
+      toast({
+        title: "Added to Cart",
+        description: `${quantity} x ${product?.name || 'Product'} added to your cart`,
+      });
       
       // Navigate directly to checkout page
-      setLocation('/checkout/quick');
-    } else {
-      // Add to Cart Path
-      try {
-        await addToCart({
-          id: product.id,
-          name: product.name,
-          price: parseFloat(currentPrice.toString()),
-          image: product.images?.[0] || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&crop=center',
-          sku: product.sku,
-          brand: product.brand
-        }, quantity);
-        
-        toast({
-          title: "Added to Cart",
-          description: `${quantity} x ${product?.name || 'Product'} added to your cart`,
-        });
-        
-        // Navigate to cart page
-        setLocation('/cart');
-      } catch (error) {
-        console.error('Add to cart error:', error);
-        toast({
-          title: "Error",
-          description: "Failed to add item to cart. Please try again.",
-          variant: "destructive"
-        });
-      }
+      setLocation('/checkout');
+      
+    } catch (error) {
+      console.error('Buy now error:', error);
+      toast({
+        title: "Error",
+        description: "Failed to process your order. Please try again.",
+        variant: "destructive"
+      });
     }
     
     setIsBuyingNow(false);
