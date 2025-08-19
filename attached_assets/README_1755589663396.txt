@@ -1,0 +1,7 @@
+*** Merge into: shared/schema.ts ***
+1) Add enum definitions for fulfillment_status and return_status (if not present).
+2) Append pgTable definitions: payments, shipments, returns, order_notes.
+3) Export the new tables so your adapters can import them.
+4) Run:
+   npm run db:generate
+   npm run db:push
