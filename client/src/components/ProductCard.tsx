@@ -278,15 +278,27 @@ export default function ProductCard({
         onMouseLeave={() => setIsHovered(false)}
       >
       <div className="relative overflow-hidden rounded-md">
-        {/* Simplified Image Display */}
+        {/* Image Display */}
         <div className="aspect-[4/4] max-h-[220px] relative overflow-hidden bg-gray-100 dark:bg-gray-800">
           {product.imageUrl ? (
             <img 
-              src={product.imageUrl} 
+              src={product.imageUrl.includes('i1.wp.com') 
+                ? product.imageUrl.replace('https://i1.wp.com/', '').replace('?ssl=1', '') 
+                : product.imageUrl
+              } 
               alt={product.name} 
               className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+              loading="lazy"
               onLoad={() => setImageLoaded(true)}
-              onError={() => setImageError(true)}
+              onError={(e) => {
+                // Fallback to original URL if direct URL fails
+                const originalUrl = product.imageUrl;
+                if (e.currentTarget.src !== originalUrl) {
+                  e.currentTarget.src = originalUrl;
+                } else {
+                  setImageError(true);
+                }
+              }}
             />
           ) : (
             <div className="w-full h-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
