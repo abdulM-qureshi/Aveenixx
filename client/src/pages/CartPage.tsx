@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation, Link } from "wouter";
-import { Plus, Minus, Trash2, ShoppingCart, Heart, Gift, Truck, Calculator, Tag, ArrowRight, Home, ChevronRight, Clock, CheckCircle, AlertCircle, X, ExternalLink } from "lucide-react";
+import { Plus, Minus, Trash2, ShoppingCart, Heart, Gift, Truck, Calculator, Tag, ArrowRight, Home, ChevronRight, Clock, CheckCircle, AlertCircle, X, ExternalLink, Star, TrendingUp, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,6 +11,7 @@ import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 import { useCart } from "@/contexts/CartContext";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { useWishlist } from "@/hooks/useWishlist";
 
 const mockCart = [
   {
@@ -510,6 +511,9 @@ function CartContent() {
               </CardContent>
             </Card>
           )}
+
+          {/* Cart Upsell Sections */}
+          <CartUpsellSections />
         </div>
 
         {/* Order Summary */}
@@ -675,6 +679,168 @@ function CartContent() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+// Cart Upsell Sections Component
+function CartUpsellSections() {
+  const [wishlistIds, setWishlistIds] = useState<string[]>([]);
+  const [favoritesIds, setFavoritesIds] = useState<string[]>([]);
+  const [recentlyViewedIds, setRecentlyViewedIds] = useState<string[]>([]);
+  const { addToCart } = useCart();
+  const { toast } = useToast();
+
+  // Fetch all products for mapping IDs to product objects
+  const { data: allProducts = [] } = useQuery({
+    queryKey: ['/api/products'],
+  });
+
+  // Load data from localStorage
+  useEffect(() => {
+    const savedWishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+    const savedFavorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    const savedRecentlyViewed = JSON.parse(localStorage.getItem('recentlyViewed') || '[]');
+    
+    setWishlistIds(savedWishlist);
+    setFavoritesIds(savedFavorites);
+    setRecentlyViewedIds(savedRecentlyViewed);
+  }, []);
+
+  // Fetch best sellers and top rated products for fallbacks
+  const { data: bestSellers = [] } = useQuery({
+    queryKey: ['/api/products/best-sellers'],
+  });
+
+  const { data: topRated = [] } = useQuery({
+    queryKey: ['/api/products/top-rated'],
+  });
+
+  // Convert IDs to product objects
+  const wishlistProducts = allProducts.filter(product => wishlistIds.includes(product.id)).slice(0, 4);
+  const favoritesProducts = allProducts.filter(product => favoritesIds.includes(product.id)).slice(0, 4);
+  const recentlyViewedProducts = allProducts.filter(product => recentlyViewedIds.includes(product.id)).slice(0, 4);
+
+  // Smart fallback logic
+  const displayWishlistSection = wishlistProducts.length > 0;
+  const displayFavoritesSection = favoritesProducts.length > 0;
+  const displayRecentlyViewedSection = recentlyViewedProducts.length > 0;
+
+  // Fallback products
+  const fallbackBestSellers = bestSellers.slice(0, 4);
+  const fallbackTopRated = topRated.slice(0, 4);
+
+  const handleAddToCart = (product: any) => {
+    addToCart({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.mainImage,
+      quantity: 1
+    });
+    
+    toast({
+      title: "Added to cart",
+      description: `${product.name} has been added to your cart.`,
+    });
+  };
+
+  const UpsellProductCard = ({ product }: { product: any }) => (
+    <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 hover:shadow-md transition-shadow">
+      <Link href={`/product/${product.id}`}>
+        <div className="aspect-square bg-gray-100 dark:bg-gray-700 rounded-lg mb-3 overflow-hidden">
+          <img 
+            src={product.mainImage || product.image} 
+            alt={product.name}
+            className="w-full h-full object-cover hover:scale-105 transition-transform"
+          />
+        </div>
+      </Link>
+      <h4 className="font-semibold text-sm text-gray-900 dark:text-white mb-2 line-clamp-2">{product.name}</h4>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="font-bold text-primary">${product.price}</span>
+          {product.originalPrice && product.originalPrice > product.price && (
+            <span className="text-sm text-gray-500 line-through">${product.originalPrice}</span>
+          )}
+        </div>
+        <Button
+          size="sm"
+          onClick={() => handleAddToCart(product)}
+          className="text-xs px-3 py-1"
+        >
+          Add to Cart
+        </Button>
+      </div>
+    </div>
+  );
+
+  const UpsellSection = ({ 
+    title, 
+    icon: Icon, 
+    products, 
+    fallbackProducts, 
+    fallbackTitle 
+  }: { 
+    title: string;
+    icon: any;
+    products: any[];
+    fallbackProducts?: any[];
+    fallbackTitle?: string;
+  }) => {
+    const displayProducts = products.length > 0 ? products : fallbackProducts || [];
+    const displayTitle = products.length > 0 ? title : fallbackTitle || title;
+    
+    if (displayProducts.length === 0) return null;
+
+    return (
+      <Card className="bg-white dark:bg-gray-800">
+        <CardHeader className="pb-4">
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <Icon className="w-5 h-5" />
+            {displayTitle}
+            <span className="text-sm text-gray-500 font-normal">({displayProducts.length})</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {displayProducts.map(product => (
+              <UpsellProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    );
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Wishlist Section with Best Sellers Fallback */}
+      <UpsellSection
+        title="Complete Your Wishlist"
+        icon={Heart}
+        products={wishlistProducts}
+        fallbackProducts={fallbackBestSellers}
+        fallbackTitle="Best Sellers"
+      />
+
+      {/* Favorites Section with Top Rated Fallback */}
+      <UpsellSection
+        title="Your Favorites"
+        icon={Star}
+        products={favoritesProducts}
+        fallbackProducts={fallbackTopRated}
+        fallbackTitle="Top Rated Products"
+      />
+
+      {/* Recently Viewed Section (always shows if data exists) */}
+      {displayRecentlyViewedSection && (
+        <UpsellSection
+          title="Recently Viewed"
+          icon={Eye}
+          products={recentlyViewedProducts}
+        />
+      )}
     </div>
   );
 }

@@ -295,6 +295,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Best Sellers API endpoint
+  app.get('/api/products/best-sellers', async (req, res) => {
+    try {
+      const bestSellers = await storage.getProducts({
+        isBestseller: true,
+        page: 1,
+        limit: 12,
+        sortBy: 'viewCount',
+        sortOrder: 'desc'
+      });
+      res.json(bestSellers);
+    } catch (error) {
+      console.error('Error fetching best sellers:', error);
+      res.status(500).json({ error: 'Failed to fetch best sellers' });
+    }
+  });
+
+  // Top Rated API endpoint
+  app.get('/api/products/top-rated', async (req, res) => {
+    try {
+      const topRated = await storage.getProducts({
+        page: 1,
+        limit: 12,
+        sortBy: 'rating',
+        sortOrder: 'desc'
+      });
+      res.json(topRated);
+    } catch (error) {
+      console.error('Error fetching top rated products:', error);
+      res.status(500).json({ error: 'Failed to fetch top rated products' });
+    }
+  });
+
   // Products API for product detail pages
   app.get('/api/products/:id', async (req, res) => {
     try {
