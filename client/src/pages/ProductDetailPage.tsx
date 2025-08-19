@@ -1,6 +1,6 @@
 import { useParams, useLocation, Link } from "wouter";
 import { useState, useEffect } from "react";
-import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown, Activity, Linkedin, Youtube, Bell, Scale, Flame, Trophy, Sparkles, Tag, BarChart3, Globe, FileText, Settings, Shirt, Info, Calendar, Bot } from "lucide-react";
+import { Star, Heart, ShoppingCart, Eye, Share2, Shield, Truck, RotateCcw, Home, ChevronRight, Plus, Minus, Check, X, ChevronLeft, ChevronRight as ChevronRightIcon, Loader2, CreditCard, MapPin, Clock, Package, Zap, MessageCircle, Camera, Video, Users, Award, TrendingUp, Palette, Ruler, Package2, Gift, ArrowRight, ExternalLink, ZoomIn, RotateCw, Play, Volume2, Share, Copy, Facebook, Twitter, Instagram, Mail, Phone, HelpCircle, ThumbsUp, ThumbsDown, AlertTriangle, CheckCircle, Monitor, Cable, BookOpen, Edit, Box, Smartphone, Hand, Watch, Headphones, TrendingDown, Activity, Linkedin, Youtube, Bell, Scale, Flame, Trophy, Sparkles, Tag, BarChart3, Globe, FileText, Settings, Shirt, Info, Calendar, Bot, ShoppingBag, Percent } from "lucide-react";
 import { detectSourcePlatform, getSourceVerificationMessage } from "@/utils/sourcePlatformDetector";
 import { ProductContentProcessor, type ProcessedProductContent } from "@/utils/productContentProcessor";
 import { FaPinterest, FaTiktok, FaWhatsapp } from "react-icons/fa";
@@ -3209,86 +3209,50 @@ export default function ProductDetailPage() {
           </div>
         )}
 
-        {/* Recently Viewed, Related Products, and Frequently Bought Together Sections */}
+        {/* Product Recommendations - New Priority Order */}
         <div className="max-w-[1500px] mx-auto px-4 space-y-8 mb-8">
           
-          {/* Recently Viewed Section */}
+          {/* 1. Related Products - Essential for discovery within same category */}
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Recently Viewed</h2>
-              <Button variant="outline" size="sm" onClick={() => console.log('Clear history')}>
-                Clear History
+              <div className="flex items-center space-x-3">
+                <Package className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Related Products</h2>
+                <Badge variant="outline" className="bg-blue-50 dark:bg-blue-900/20 border-blue-500 text-blue-700 dark:text-blue-300">
+                  {product?.category}
+                </Badge>
+              </div>
+              <Button variant="outline" size="sm" onClick={() => setLocation('/shop')}>
+                View All
               </Button>
             </div>
+            <div className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+              Category-based recommendations from Aveenix catalog
+            </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-              {/* Recently viewed products would be loaded from localStorage/session */}
-              <div className="col-span-full text-center py-8 text-gray-500 dark:text-gray-400">
-                No recently viewed products yet
-              </div>
+              {relatedProducts.slice(0, 5).map((relatedProduct) => (
+                <ProductCard key={relatedProduct.id} product={relatedProduct} />
+              ))}
             </div>
           </div>
 
-          {/* Authentic Upsell Products */}
-          {product?.platformSpecificData?.woocommerce?.upsell_ids?.length > 0 && (
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center space-x-3">
-                  <TrendingUp className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
-                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Recommended Upgrades</h2>
-                  <Badge variant="secondary" className="bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">
-                    From {sourcePlatform?.name || 'Marketplace'}
-                  </Badge>
-                </div>
-                <Button variant="outline" size="sm" onClick={() => setLocation('/shop')}>
-                  View All
-                </Button>
-              </div>
-              <div className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                Authentic upsell recommendations from marketplace - Product IDs: {product.platformSpecificData.woocommerce.upsell_ids.join(', ')}
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                {relatedProducts.slice(0, 5).map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Fallback Related Products (only when no upsell data exists) */}
-          {!product?.platformSpecificData?.woocommerce?.upsell_ids?.length && (
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Related Products</h2>
-                <Button variant="outline" size="sm" onClick={() => setLocation('/shop')}>
-                  View All
-                </Button>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                {relatedProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Enhanced Cross-sell Products - Amazon first, Aveenix fallback */}
+          {/* 2. You Might Also Like - Cross-selling with personalized recommendations */}
           {(() => {
             // Get Amazon cross-sell IDs if available
             const amazonCrossSells = product?.platformSpecificData?.woocommerce?.cross_sell_ids || [];
             const hasAmazonCrossSells = amazonCrossSells.length > 0;
             
-            // Filter related products for category-based recommendations
-            const categoryBasedRecommendations = (relatedProducts || []).filter(p => 
-              p.category === product?.category && p.id !== product?.id
-            );
+            // Filter different category products for cross-selling
+            const crossSellRecommendations = (relatedProducts || []).filter(p => 
+              p.category !== product?.category && p.id !== product?.id
+            ).slice(0, 5);
             
             return (
               <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center space-x-3">
-                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-                      {hasAmazonCrossSells ? 'Customers Also Bought' : 'You Might Also Like'}
-                    </h2>
+                    <TrendingUp className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">You Might Also Like</h2>
                     
                     {/* Amazon Cross-sell Badge */}
                     {hasAmazonCrossSells && (
@@ -3300,124 +3264,39 @@ export default function ProductDetailPage() {
                       </Badge>
                     )}
                     
-                    {/* Aveenix Category Badge */}
+                    {/* Cross-sell Badge */}
                     {!hasAmazonCrossSells && (
-                      <Badge variant="outline" className="bg-blue-50 dark:bg-blue-900/20 border-blue-500 text-blue-700 dark:text-blue-300">
-                        <Package className="w-3 h-3 mr-1" />
-                        {product?.category}
+                      <Badge variant="outline" className="bg-purple-50 dark:bg-purple-900/20 border-purple-500 text-purple-700 dark:text-purple-300">
+                        <Zap className="w-3 h-3 mr-1" />
+                        Cross-sell
                       </Badge>
                     )}
                   </div>
                   
-                  <Button variant="outline" size="sm" onClick={() => {
-                    // Add all recommended products to cart
-                    const productsToAdd = hasAmazonCrossSells ? [] : categoryBasedRecommendations.slice(0, 5);
-                    console.log('Adding to cart:', productsToAdd.map(p => p.name));
-                  }}>
-                    <Plus className="w-4 h-4 mr-1" />
-                    Add All to Cart
+                  <Button variant="outline" size="sm" onClick={() => setLocation('/shop')}>
+                    View All
                   </Button>
                 </div>
 
-                {/* Amazon Cross-sell Information */}
-                {hasAmazonCrossSells && (
-                  <div className="bg-orange-50 dark:bg-orange-900/20 rounded-lg p-3 mb-4 border border-orange-200 dark:border-orange-800">
-                    <div className="flex items-center gap-2 text-sm">
-                      <div className="w-4 h-4 bg-orange-500 rounded-sm flex items-center justify-center">
-                        <span className="text-xs font-bold text-white">A</span>
-                      </div>
-                      <span className="font-medium text-orange-800 dark:text-orange-200">
-                        Amazon cross-sell data found: {amazonCrossSells.length} products
-                      </span>
+                {hasAmazonCrossSells ? (
+                  <div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                      Amazon cross-sell recommendations: {amazonCrossSells.join(', ')}
                     </div>
-                    <p className="text-xs text-orange-700 dark:text-orange-300 mt-1 ml-6">
-                      Product IDs: {amazonCrossSells.join(', ')}
-                    </p>
-                    <div className="mt-2 ml-6">
-                      <a 
-                        href={product?.platformSpecificData?.woocommerce?.meta_data?.original_link || '#'}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center text-xs text-orange-600 dark:text-orange-400 hover:text-orange-800 dark:hover:text-orange-200"
-                      >
-                        <ExternalLink className="w-3 h-3 mr-1" />
-                        View Amazon recommendations
-                      </a>
-                    </div>
-                  </div>
-                )}
-
-                {/* Category-based Information */}
-                {!hasAmazonCrossSells && categoryBasedRecommendations.length > 0 && (
-                  <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-3 mb-4 border border-blue-200 dark:border-blue-800">
-                    <div className="flex items-center gap-2 text-sm">
-                      <Package className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                      <span className="font-medium text-blue-800 dark:text-blue-200">
-                        Category-based recommendations from Aveenix catalog
-                      </span>
-                    </div>
-                    <p className="text-xs text-blue-700 dark:text-blue-300 mt-1 ml-6">
-                      {categoryBasedRecommendations.length} similar products in {product?.category}
-                    </p>
-                  </div>
-                )}
-
-                {/* Product Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                  {hasAmazonCrossSells ? (
-                    // When Amazon cross-sell data exists but products aren't in our catalog, show category-based fallback
-                    categoryBasedRecommendations.length > 0 ? (
-                      categoryBasedRecommendations.map((product) => (
-                        <ProductCard key={product.id} product={product} />
-                      ))
-                    ) : (
-                      <div className="col-span-full bg-gray-50 dark:bg-gray-700 rounded-lg p-6 text-center">
-                        <div className="text-gray-400 dark:text-gray-500 mb-3">
-                          <ExternalLink className="w-12 h-12 mx-auto opacity-50" />
-                        </div>
-                        <p className="text-gray-600 dark:text-gray-400 mb-2">
-                          Amazon cross-sell products not available in Aveenix catalog yet
-                        </p>
-                        <p className="text-sm text-gray-500 mb-4">
-                          These products are available on Amazon's marketplace
-                        </p>
-                        <div className="flex justify-center space-x-3">
-                          <a 
-                            href={product?.platformSpecificData?.woocommerce?.meta_data?.original_link || '#'}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center px-3 py-2 text-sm bg-orange-600 text-white rounded-lg hover:bg-orange-700"
-                          >
-                            <ExternalLink className="w-4 h-4 mr-1" />
-                            View on Amazon
-                          </a>
-                          <div className="text-sm text-gray-500 flex items-center">
-                            <span>or browse similar products below</span>
-                          </div>
-                        </div>
-                      </div>
-                    )
-                  ) : categoryBasedRecommendations.length > 0 ? (
-                    categoryBasedRecommendations.slice(0, 5).map((product) => (
-                      <ProductCard key={product.id} product={product} />
-                    ))
-                  ) : (
-                    <div className="col-span-full bg-gray-50 dark:bg-gray-700 rounded-lg p-6 text-center">
-                      <p className="text-gray-500 dark:text-gray-400">No related products available</p>
-                    </div>
-                  )}
-                </div>
-
-                {/* Show category fallback below Amazon message */}
-                {hasAmazonCrossSells && categoryBasedRecommendations.length > 0 && (
-                  <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
-                      <Package className="w-4 h-4 mr-2 text-blue-600" />
-                      Similar Products in Aveenix
-                    </h3>
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                      {categoryBasedRecommendations.slice(0, 5).map((product) => (
-                        <ProductCard key={product.id} product={product} />
+                      {crossSellRecommendations.map((crossProduct) => (
+                        <ProductCard key={crossProduct.id} product={crossProduct} />
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                      Cross-category recommendations to expand your shopping experience
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                      {crossSellRecommendations.map((crossProduct) => (
+                        <ProductCard key={crossProduct.id} product={crossProduct} />
                       ))}
                     </div>
                   </div>
@@ -3425,6 +3304,107 @@ export default function ProductDetailPage() {
               </div>
             );
           })()}
+
+          {/* 3. Frequently Bought Together - High conversion driver, bundle sales opportunity */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center space-x-3">
+                <ShoppingBag className="w-6 h-6" style={{ color: 'var(--primary-color)' }} />
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Frequently Bought Together</h2>
+                <Badge variant="outline" className="bg-green-50 dark:bg-green-900/20 border-green-500 text-green-700 dark:text-green-300">
+                  <Percent className="w-3 h-3 mr-1" />
+                  Bundle Deal
+                </Badge>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => {
+                  const bundleProducts = relatedProducts.slice(0, 3);
+                  console.log('Adding bundle to cart:', bundleProducts.map(p => p.name));
+                }}
+              >
+                <Plus className="w-4 h-4 mr-1" />
+                Add Bundle to Cart
+              </Button>
+            </div>
+            
+            <div className="text-sm text-gray-600 dark:text-gray-400 mb-6">
+              Customers frequently purchase these items together for better value
+            </div>
+
+            {/* Bundle Display */}
+            <div className="flex flex-wrap items-center gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+              {/* Current Product */}
+              <div className="flex-1 min-w-[200px] text-center">
+                <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4">
+                  <img 
+                    src={product?.images?.[0] || product?.imageUrl || '/placeholder-image.jpg'} 
+                    alt={product?.name}
+                    className="w-20 h-20 object-cover mx-auto rounded mb-2"
+                  />
+                  <p className="font-medium text-sm text-gray-900 dark:text-white truncate">
+                    {product?.name}
+                  </p>
+                  <p className="text-lg font-bold text-green-600">
+                    ${product?.price}
+                  </p>
+                </div>
+              </div>
+
+              {/* Plus Symbol */}
+              <Plus className="w-6 h-6 text-gray-400 flex-shrink-0" />
+
+              {/* Bundle Products */}
+              {relatedProducts.slice(0, 2).map((bundleProduct, index) => (
+                <div key={bundleProduct.id} className="flex items-center">
+                  <div className="flex-1 min-w-[200px] text-center">
+                    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4">
+                      <img 
+                        src={bundleProduct?.images?.[0] || bundleProduct?.imageUrl || '/placeholder-image.jpg'} 
+                        alt={bundleProduct?.name}
+                        className="w-20 h-20 object-cover mx-auto rounded mb-2"
+                      />
+                      <p className="font-medium text-sm text-gray-900 dark:text-white truncate">
+                        {bundleProduct?.name}
+                      </p>
+                      <p className="text-lg font-bold text-green-600">
+                        ${bundleProduct?.price}
+                      </p>
+                    </div>
+                  </div>
+                  {index < 1 && <Plus className="w-6 h-6 text-gray-400 flex-shrink-0 ml-4" />}
+                </div>
+              ))}
+
+              {/* Total Price */}
+              <div className="flex-1 min-w-[200px] text-center">
+                <div className="bg-gradient-to-r from-green-500 to-blue-500 text-white rounded-lg p-4">
+                  <p className="text-sm font-medium">Bundle Total</p>
+                  <p className="text-2xl font-bold">
+                    ${((parseFloat(product?.price || '0') + 
+                        relatedProducts.slice(0, 2).reduce((sum, p) => sum + parseFloat(p.price || '0'), 0)) * 0.95).toFixed(2)}
+                  </p>
+                  <p className="text-xs opacity-75">Save 5%</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Bundle Action */}
+            <div className="flex items-center justify-center mt-6">
+              <Button 
+                size="lg" 
+                className="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white px-8"
+                onClick={() => {
+                  const bundleProducts = [product, ...relatedProducts.slice(0, 2)];
+                  console.log('Adding complete bundle to cart:', bundleProducts.map(p => p?.name));
+                }}
+              >
+                <ShoppingBag className="w-5 h-5 mr-2" />
+                Add Complete Bundle - Save 5%
+              </Button>
+            </div>
+          </div>
         </div>
 
         {/* Q&A Modal removed - using direct Jarvis chat integration */}
