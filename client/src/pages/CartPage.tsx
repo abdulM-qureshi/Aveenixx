@@ -746,28 +746,50 @@ function CartUpsellSections() {
   };
 
   const UpsellProductCard = ({ product }: { product: any }) => (
-    <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 hover:shadow-md transition-shadow">
+    <div className="group bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 hover:shadow-lg hover:border-primary/20 transition-all duration-300">
       <Link href={`/product/${product.id}`}>
-        <div className="aspect-square bg-gray-100 dark:bg-gray-700 rounded-lg mb-3 overflow-hidden">
+        <div className="relative aspect-square bg-gray-50 dark:bg-gray-700 rounded-lg mb-4 overflow-hidden">
           <img 
-            src={product.mainImage || product.image} 
+            src={product.mainImage || product.imageUrl || product.image} 
             alt={product.name}
-            className="w-full h-full object-cover hover:scale-105 transition-transform"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
-        </div>
-      </Link>
-      <h4 className="font-semibold text-sm text-gray-900 dark:text-white mb-2 line-clamp-2">{product.name}</h4>
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="font-bold text-primary">${product.price}</span>
           {product.originalPrice && product.originalPrice > product.price && (
-            <span className="text-sm text-gray-500 line-through">${product.originalPrice}</span>
+            <div className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+              {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF
+            </div>
+          )}
+          {product.isBestseller && (
+            <div className="absolute top-2 right-2 bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+              BESTSELLER
+            </div>
           )}
         </div>
+      </Link>
+      
+      <div className="space-y-3">
+        <h4 className="font-semibold text-sm text-gray-900 dark:text-white line-clamp-2 group-hover:text-primary transition-colors leading-tight">{product.name}</h4>
+        
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="font-bold text-lg text-gray-900 dark:text-white">${product.price}</span>
+            {product.originalPrice && product.originalPrice > product.price && (
+              <span className="text-sm text-gray-500 line-through">${product.originalPrice}</span>
+            )}
+          </div>
+          
+          {product.rating && (
+            <div className="flex items-center gap-1">
+              <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+              <span className="text-xs text-gray-600 dark:text-gray-400">{product.rating}</span>
+            </div>
+          )}
+        </div>
+        
         <Button
-          size="sm"
           onClick={() => handleAddToCart(product)}
-          className="text-xs px-3 py-1"
+          className="w-full py-2 text-sm font-medium"
+          size="sm"
         >
           Add to Cart
         </Button>
@@ -793,17 +815,40 @@ function CartUpsellSections() {
     
     if (displayProducts.length === 0) return null;
 
+    const isUsingFallback = products.length === 0 && fallbackProducts && fallbackProducts.length > 0;
+
     return (
-      <Card className="bg-white dark:bg-gray-800">
-        <CardHeader className="pb-4">
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <Icon className="w-5 h-5" />
-            {displayTitle}
-            <span className="text-sm text-gray-500 font-normal">({displayProducts.length})</span>
-          </CardTitle>
+      <Card className="bg-white dark:bg-gray-800 border-0 shadow-lg">
+        <CardHeader className="pb-6">
+          <div className="flex items-center justify-between">
+            <CardTitle className="flex items-center gap-3 text-xl font-bold">
+              <div className="flex items-center gap-2">
+                <Icon className="w-6 h-6 text-primary" />
+                {displayTitle}
+              </div>
+              <span className="text-sm text-gray-500 font-normal bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded-full">
+                {displayProducts.length}
+              </span>
+            </CardTitle>
+            
+            {isUsingFallback && (
+              <Badge variant="secondary" className="text-xs">
+                Recommended for you
+              </Badge>
+            )}
+          </div>
+          
+          {isUsingFallback && (
+            <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
+              {fallbackTitle === "Best Sellers" 
+                ? "Popular products that other customers love"
+                : "Highly rated products you might enjoy"}
+            </p>
+          )}
         </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <CardContent className="pt-0">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {displayProducts.map(product => (
               <UpsellProductCard key={product.id} product={product} />
             ))}
@@ -814,7 +859,17 @@ function CartUpsellSections() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 py-6">
+      {/* Section Divider */}
+      <div className="flex items-center gap-4">
+        <Separator className="flex-1" />
+        <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
+          <Gift className="w-4 h-4" />
+          <span className="text-sm font-medium">You Might Also Like</span>
+        </div>
+        <Separator className="flex-1" />
+      </div>
+
       {/* Wishlist Section with Best Sellers Fallback */}
       <UpsellSection
         title="Complete Your Wishlist"
