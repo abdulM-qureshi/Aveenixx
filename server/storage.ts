@@ -122,6 +122,8 @@ export interface IStorage {
   // Review voting system
   createReviewVote(vote: InsertReviewVote): Promise<ReviewVote>;
   getReviewVote(reviewId: number, userId: number): Promise<ReviewVote | undefined>;
+  getUserReviewVote(reviewId: number, userId: number): Promise<ReviewVote | undefined>;
+  voteOnReview(reviewId: number, userId: number, voteType: string): Promise<{ success: boolean; helpfulCount: number; unhelpfulCount: number; }>;
   updateReviewVoteCounts(reviewId: number): Promise<boolean>;
   
   // Promo codes
@@ -802,6 +804,51 @@ export class DatabaseStorage implements IStorage {
       .from(reviewVotes)
       .where(and(eq(reviewVotes.reviewId, reviewId), eq(reviewVotes.userId, userId)));
     return vote;
+  }
+
+  async getUserReviewVote(reviewId: number, userId: number): Promise<ReviewVote | undefined> {
+    return this.getReviewVote(reviewId, userId);
+  }
+
+  async voteOnReview(reviewId: number, userId: number, voteType: string): Promise<{ success: boolean; helpfulCount: number; unhelpfulCount: number; }> {
+    try {
+      // Check if review exists
+      const [review] = await db.select().from(reviews).where(eq(reviews.id, reviewId));
+      if (!review) {
+        throw new Error('Review not found');
+      }
+
+      // Check if user has already voted
+      const existingVote = await this.getReviewVote(reviewId, userId);
+      if (existingVote) {
+        throw new Error('Vote already exists');
+      }
+
+      // Create the vote
+      await this.createReviewVote({
+        reviewId,
+        userId,
+        voteType
+      });
+
+      // Update vote counts
+      await this.updateReviewVoteCounts(reviewId);
+
+      // Get updated counts
+      const [updatedReview] = await db.select({
+        helpfulCount: reviews.helpfulCount,
+        unhelpfulCount: reviews.unhelpfulCount
+      }).from(reviews).where(eq(reviews.id, reviewId));
+
+      return {
+        success: true,
+        helpfulCount: updatedReview?.helpfulCount || 0,
+        unhelpfulCount: updatedReview?.unhelpfulCount || 0
+      };
+    } catch (error) {
+      console.error('Error voting on review:', error);
+      throw error;
+    }
   }
 
   async updateReviewVoteCounts(reviewId: number): Promise<boolean> {

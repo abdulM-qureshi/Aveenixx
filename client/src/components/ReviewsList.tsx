@@ -5,17 +5,10 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
-
-interface Review {
-  id: string;
-  rating: number;
-  author: string;
-  comment: string;
-  date: string;
-  helpful?: number;
-  verified?: boolean;
-  hasPhotos?: boolean;
-}
+import { useToast } from '@/hooks/use-toast';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
+import type { Review } from '@/shared/schema';
 
 interface ReviewsListProps {
   productId: string;
@@ -26,6 +19,87 @@ export function ReviewsList({ productId, reviews = [] }: ReviewsListProps) {
   const [sortBy, setSortBy] = useState('newest');
   const [filterBy, setFilterBy] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
+  const [votingStates, setVotingStates] = useState<Record<string, { loading: boolean; userVote: string | null; }>>({}); 
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  // Voting mutation
+  const voteMutation = useMutation({
+    mutationFn: async ({ reviewId, voteType }: { reviewId: string; voteType: 'helpful' | 'unhelpful' }) => {
+      return await apiRequest(`/api/reviews/${reviewId}/vote`, {
+        method: 'POST',
+        body: { voteType }
+      });
+    },
+    onSuccess: (data, variables) => {
+      // Update local voting state
+      setVotingStates(prev => ({
+        ...prev,
+        [variables.reviewId]: {
+          loading: false,
+          userVote: variables.voteType
+        }
+      }));
+      
+      // Show success toast
+      toast({
+        title: "Vote recorded",
+        description: `Your ${variables.voteType === 'helpful' ? 'helpful' : 'unhelpful'} vote has been recorded.`,
+      });
+      
+      // Invalidate reviews query to refresh vote counts
+      queryClient.invalidateQueries({ queryKey: [`/api/products/${productId}/reviews`] });
+    },
+    onError: (error: any) => {
+      // Handle authentication error  
+      if (error.message?.includes('401') || error.message?.includes('Unauthorized')) {
+        toast({
+          title: "Login required",
+          description: "Please log in to vote on reviews.",
+          variant: "destructive",
+        });
+        return;
+      }
+      
+      // Handle already voted error
+      if (error.message?.includes('409') || error.message?.includes('already voted')) {
+        toast({
+          title: "Already voted",
+          description: "You have already voted on this review.",
+          variant: "destructive",
+        });
+        return;
+      }
+      
+      // Generic error
+      toast({
+        title: "Error",
+        description: "Failed to record your vote. Please try again.",
+        variant: "destructive",
+      });
+    },
+    onMutate: (variables) => {
+      // Set loading state
+      setVotingStates(prev => ({
+        ...prev,
+        [variables.reviewId]: {
+          loading: true,
+          userVote: prev[variables.reviewId]?.userVote || null
+        }
+      }));
+    }
+  });
+
+  const handleVote = (reviewId: string, voteType: 'helpful' | 'unhelpful') => {
+    const currentState = votingStates[reviewId];
+    
+    // Prevent voting if already loading or already voted the same way
+    if (currentState?.loading || currentState?.userVote === voteType) {
+      return;
+    }
+    
+    voteMutation.mutate({ reviewId, voteType });
+  };
 
   // If no reviews exist, show clean empty state
   if (!reviews || reviews.length === 0) {
@@ -49,16 +123,16 @@ export function ReviewsList({ productId, reviews = [] }: ReviewsListProps) {
     // Apply search filter
     if (searchTerm.trim()) {
       result = result.filter(review => 
-        review.comment.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        review.author.toLowerCase().includes(searchTerm.toLowerCase())
+        review.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        review.reviewerName.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
 
     // Apply category filters
     if (filterBy === 'verified') {
-      result = result.filter(review => review.verified);
+      result = result.filter(review => review.isVerifiedPurchase);
     } else if (filterBy === 'photos') {
-      result = result.filter(review => review.hasPhotos);
+      result = result.filter(review => review.platformSpecificData?.hasPhotos);
     } else if (filterBy === 'positive') {
       result = result.filter(review => review.rating >= 4);
     } else if (filterBy === 'critical') {
@@ -67,15 +141,15 @@ export function ReviewsList({ productId, reviews = [] }: ReviewsListProps) {
 
     // Apply sorting
     if (sortBy === 'newest') {
-      result.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      result.sort((a, b) => new Date(b.reviewDate).getTime() - new Date(a.reviewDate).getTime());
     } else if (sortBy === 'oldest') {
-      result.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+      result.sort((a, b) => new Date(a.reviewDate).getTime() - new Date(b.reviewDate).getTime());
     } else if (sortBy === 'highest') {
       result.sort((a, b) => b.rating - a.rating);
     } else if (sortBy === 'lowest') {
       result.sort((a, b) => a.rating - b.rating);
     } else if (sortBy === 'helpful') {
-      result.sort((a, b) => (b.helpful || 0) - (a.helpful || 0));
+      result.sort((a, b) => (b.helpfulCount || 0) - (a.helpfulCount || 0));
     }
 
     return result;
@@ -179,9 +253,9 @@ export function ReviewsList({ productId, reviews = [] }: ReviewsListProps) {
                   <div className="flex-1">
                     <div className="flex items-center flex-wrap gap-2 mb-2">
                       <span className="font-semibold text-lg text-gray-900 dark:text-white">
-                        {review.author}
+                        {review.reviewerName}
                       </span>
-                      {review.verified && (
+                      {review.isVerifiedPurchase && (
                         <Badge 
                           variant="secondary" 
                           className="text-xs bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400 border border-green-200 dark:border-green-800"
@@ -190,7 +264,7 @@ export function ReviewsList({ productId, reviews = [] }: ReviewsListProps) {
                           Verified Purchase
                         </Badge>
                       )}
-                      {review.hasPhotos && (
+                      {review.platformSpecificData?.hasPhotos && (
                         <Badge 
                           variant="secondary" 
                           className="text-xs bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400 border border-blue-200 dark:border-blue-800"
@@ -241,7 +315,13 @@ export function ReviewsList({ productId, reviews = [] }: ReviewsListProps) {
                 <Button 
                   variant="ghost" 
                   size="sm" 
-                  className="text-gray-600 hover:text-green-600 dark:text-gray-400 dark:hover:text-green-400"
+                  onClick={() => handleVote(review.id, 'helpful')}
+                  disabled={votingStates[review.id]?.loading || votingStates[review.id]?.userVote === 'helpful'}
+                  className={`text-gray-600 hover:text-green-600 dark:text-gray-400 dark:hover:text-green-400 ${
+                    votingStates[review.id]?.userVote === 'helpful' 
+                      ? 'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20' 
+                      : ''
+                  }`}
                 >
                   <ThumbsUp className="w-4 h-4 mr-1" />
                   Yes
@@ -252,7 +332,13 @@ export function ReviewsList({ productId, reviews = [] }: ReviewsListProps) {
                 <Button 
                   variant="ghost" 
                   size="sm" 
-                  className="text-gray-600 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400"
+                  onClick={() => handleVote(review.id, 'unhelpful')}
+                  disabled={votingStates[review.id]?.loading || votingStates[review.id]?.userVote === 'unhelpful'}
+                  className={`text-gray-600 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400 ${
+                    votingStates[review.id]?.userVote === 'unhelpful' 
+                      ? 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20' 
+                      : ''
+                  }`}
                 >
                   <ThumbsDown className="w-4 h-4 mr-1" />
                   No

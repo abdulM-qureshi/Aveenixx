@@ -370,6 +370,42 @@ export function registerEcommerceRoutes(app: Express) {
     }
   });
 
+  // Vote on review helpfulness
+  app.post("/api/reviews/:id/vote", requireAuth, async (req, res) => {
+    try {
+      const reviewId = parseInt(req.params.id);
+      const { voteType } = req.body; // 'helpful' or 'unhelpful'
+      
+      if (!['helpful', 'unhelpful'].includes(voteType)) {
+        return res.status(400).json({ error: "Invalid vote type. Must be 'helpful' or 'unhelpful'" });
+      }
+      
+      const result = await storage.voteOnReview(reviewId, req.user.id, voteType);
+      res.json(result);
+    } catch (error) {
+      if (error.message === 'Review not found') {
+        return res.status(404).json({ error: "Review not found" });
+      }
+      if (error.message === 'Vote already exists') {
+        return res.status(409).json({ error: "You have already voted on this review" });
+      }
+      console.error('Error voting on review:', error);
+      res.status(500).json({ error: "Failed to vote on review" });
+    }
+  });
+
+  // Get user's vote on a review
+  app.get("/api/reviews/:id/vote", requireAuth, async (req, res) => {
+    try {
+      const reviewId = parseInt(req.params.id);
+      const vote = await storage.getUserReviewVote(reviewId, req.user.id);
+      res.json({ vote: vote?.voteType || null });
+    } catch (error) {
+      console.error('Error fetching review vote:', error);
+      res.status(500).json({ error: "Failed to fetch vote" });
+    }
+  });
+
   // CART ROUTES
 
   // Get user's cart (supports guest carts via session)
