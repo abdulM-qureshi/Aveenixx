@@ -15,10 +15,10 @@ import { useToast } from "@/hooks/use-toast";
 import { useCart } from "@/contexts/CartContext";
 import MainEcommerceLayout from "@/components/layout/MainEcommerceLayout";
 import ProductCard from "@/components/ProductCard";
-import { ReviewSummary } from "@/components/reviews/ReviewSummary";
-import { ReviewsList } from "@/components/reviews/ReviewsList";
-import { ReviewSubmissionModal } from "@/components/reviews/ReviewSubmissionModal";
-import { QuestionsAnswers } from "@/components/reviews/QuestionsAnswers";
+import { ReviewSummary } from "@/components/ReviewSummary";
+import { ReviewsList } from "@/components/ReviewsList";
+import { ReviewSubmissionModal } from "@/components/ReviewSubmissionModal";
+import { QuestionsAnswers } from "@/components/QuestionsAnswers";
 
 import type { Product } from "@shared/schema";
 
@@ -2825,6 +2825,7 @@ export default function ProductDetailPage() {
                   {/* Enhanced Review Summary with Analytics */}
                   <ReviewSummary 
                     productId={product?.id || ''} 
+                    reviewData={processedContent?.enhancedReviewData}
                     onWriteReview={() => {
                       // This will be handled by the modal trigger in the summary
                       const modalTrigger = document.querySelector('[data-review-modal-trigger]') as HTMLButtonElement;
@@ -2850,7 +2851,10 @@ export default function ProductDetailPage() {
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">
                       All Reviews
                     </h3>
-                    <ReviewsList productId={product?.id || ''} />
+                    <ReviewsList 
+                      productId={product?.id || ''} 
+                      reviews={processedContent?.extractedReviews || []}
+                    />
                   </div>
 
                   {/* Questions & Answers Section */}
